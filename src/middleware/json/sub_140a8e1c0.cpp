@@ -2,6 +2,7 @@
 // Walks a 0x28-byte record list resolving a3 through type-1 index / type-2 name lookups; finalizes via sub_140a7bad0 and returns a2.
 #include "types/Struct_140a87520.h"
 #include "types/JsonValueNode.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140a8e1c0_i: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -48,7 +49,7 @@ extern "C" unsigned long long* sub_140a8e1c0(Struct_140a8e1c0_a1* a1, unsigned l
             unsigned long long len = i->unk10;
             void* r = Json_Value_find((char*)a3, b, b + len);
             a3 = (Struct_140a87520*)r;
-            if (!r || r == DAT_14325a7f0)
+            if (!r || r == Json_Value_nullRef)
                 goto fail;
         }
         ++i;

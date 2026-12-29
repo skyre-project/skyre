@@ -1,4 +1,4 @@
-// name: ReleaseHeldAndFreeBlock  // src: GUESS (confidence: low) (releases the object at block+8 via vtable slot 2, clears it, then sized-frees block 0x80, a deleting)
+// name: BSGraphics::Renderer::DestroyPixelShader  // src: GUESS (confidence: high) (releases the D3D shader at +8, frees the 0x80 record; DeleteShaders calls it for pixelShaders)
 // Releases object at block+8 via vtable slot 2 (0x10), clears it, then frees block with size 0x80 (tail call).
 #include "public_slots.h"
 #include "types/Struct_141010250.h"

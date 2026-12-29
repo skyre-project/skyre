@@ -1,4 +1,4 @@
-// name: CopyOrZeroInit64  // src: GUESS (confidence: low) (copies 0x40 bytes or zeroes them, then sets +0x40/+0x44 and a self-pointer at +0x48; class unclear)
+// name: bnet::SecureSocket::SecurityBuffers::SecurityBuffers  // src: GUESS (confidence: medium) (copies four 16-byte security buffers and builds a descriptor with version 0, count 4 and pointer to them)
 // sub_141480c10: copies 0x40 bytes from src into self (with CRT invalid-parameter check) and initializes state at +0x40..+0x48
 #include <stdint.h>
 #include <intrin.h>

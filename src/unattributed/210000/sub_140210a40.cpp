@@ -16,7 +16,7 @@ struct Struct_140210a40_newNode {
 static_assert(sizeof(Struct_140210a40_newNode) == 0x400, "Struct_140210a40_newNode layout");
 }
 
-extern "C" void sub_140210be0(char* dst, unsigned dstStart, char* src, unsigned srcStart, unsigned count);
+extern "C" void BTreeNode_CopyKeysAndChildren(char* dst, unsigned dstStart, char* src, unsigned srcStart, unsigned count);  // 140210be0
 extern "C" void ShiftSlotRunUpByOne(char* node, unsigned idx, unsigned count);  // 140211f40
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c240
 
@@ -51,13 +51,13 @@ extern "C" long long sub_140210a40(Struct_140210a40_newNode* newNode /* src: GUE
             long long upKey = *pendingKey;  // src: GUESS (low)
             *pendingKey = node->upperKeys;
             newRightChild = node->upperChildren;
-            sub_140210be0((char*)newNode, 0, (char*)node, 0x20, insertPos - 0x20);
+            BTreeNode_CopyKeysAndChildren((char*)newNode, 0, (char*)node, 0x20, insertPos - 0x20);
             ((long long*)newNode)[insertPos - 0x20] = upKey;
             copyStart = insertPos - 0x1f;
             (&newNode->unk1F0)[rightIdx] = rightChild;
             needTail = rightIdx < 0x1f;
         }
-        if (needTail) sub_140210be0((char*)newNode, copyStart, (char*)node, copyStart + 0x1f, 0x1f - copyStart);
+        if (needTail) BTreeNode_CopyKeysAndChildren((char*)newNode, copyStart, (char*)node, copyStart + 0x1f, 0x1f - copyStart);
     }
     newNode->unk3FC = 0x1f;
     node->entryCount = 0x1f;

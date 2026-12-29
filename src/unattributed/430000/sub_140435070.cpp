@@ -13,7 +13,7 @@ struct Struct_140435070_self {
 static_assert(sizeof(Struct_140435070_self) == 0x18, "Struct_140435070_self layout");
 }
 
-extern "C" void sub_140435d30(void* p);
+extern "C" void BSFaceGenModelMeshData_Release(void* p);  // 140435d30
 
 // Refcounted pointer copy-assign at +0x10: AddRef new, store, release old; returns self.
 extern "C" char* sub_140435070(Struct_140435070_self* self /* src: GUESS (medium) */, Struct_140435070_self* src /* src: GUESS (medium) */) {
@@ -23,7 +23,7 @@ extern "C" char* sub_140435070(Struct_140435070_self* self /* src: GUESS (medium
         if (newPtr)
             _InterlockedIncrement((volatile long*)newPtr);  // AddRef before the old one is released
         self->unk10 = newPtr;
-        sub_140435d30(oldPtr);  // FaceGenJob::Release on the old pointer
+        BSFaceGenModelMeshData_Release(oldPtr);  // FaceGenJob::Release on the old pointer
     }
     return (char*)self;  // src: GUESS (low)
 }

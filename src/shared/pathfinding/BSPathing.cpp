@@ -743,7 +743,7 @@ extern "C" char BSNavmeshInfoSearch_Pathfind(void*, PathingLockData*, long long,
 extern "C" void BSScrapNavmeshInfoPath_ctor(void*);  // 1411b8d60
 extern "C" void BSScrapArray_Assign(long long, void*);  // 1411c3ee0
 extern "C" void BSTArray_BSTSmartPointer_PathNode_Assign(long long, void*);  // 1411c40a0
-extern "C" void sub_1404c3790(void*);
+extern "C" void BSScrapArray_dtor(void*);  // 1404c3790
 extern "C" char BSPrecomputedNavmeshInfoPathUtils_ReversePath(void*, Struct_14036d610*);  // 1411f1030
 extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f12b0(void*, void*, Struct_14036d610*);  // 1411f12b0
 extern "C" long long BSPrecomputedNavmeshInfoPathMap_GetPrecomputedPath(long long, long long, long long);  // 1411f0b00
@@ -762,7 +762,7 @@ struct Path {
     char m[0x20];
     Path() { BSScrapNavmeshInfoPath_ctor(this); }
     ~Path() {
-        sub_1404c3790(m);
+        BSScrapArray_dtor(m);
         if ((long long)((clib::BSScrapArray<void>*)a)->data) {
             BSScrapArrayAllocator_Deallocate(a);
             ((clib::BSScrapArray<void>*)a)->size = 0;
@@ -1239,7 +1239,7 @@ namespace {
 struct ScrapArray_1411be8f0;
 }
 extern "C" unsigned BSTArray_Add_f9830(Struct_140502030* a1, void* a2, float* a3);  // 1404f9830
-extern "C" char* sub_1411b6760(char* a1, char* a2);
+extern "C" char* BSPathingLocation_ctor_b6760(char* a1, char* a2);  // 1411b6760
 extern "C" void sub_1411c1490(Struct_140502030* a1, void* a2);
 extern "C" void IPathSmootherRayCast_dtor_0aa60(void** a);  // 14120aa60
 extern "C" char PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(void* a1, void* a2, void* a3, void* a4, char a5, char a6, char a7, char a8, void* a9);  // 14120b260
@@ -1363,7 +1363,7 @@ struct RayCastOutput {
 struct TempNode {
     char buf[0x30];
     __forceinline TempNode(NodeEndpoint* ep) {
-        sub_1411b6760(buf, (char*)ep);
+        BSPathingLocation_ctor_b6760(buf, (char*)ep);
     }
     __forceinline ~TempNode() {
         BSPathingLocation_dtor_b6ab0(buf);

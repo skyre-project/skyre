@@ -94,7 +94,7 @@ extern "C" long long BGSPackageDataList_GetByUID(Struct_14044bcd0* self, char ke
 extern "C" char BGSPackageDataList_GetUIDForData(long long* owner /* src: GUESS (medium) */, long long ptr /* src: GUESS (medium) */);  // 14044c140
 extern "C" char* sub_14044d790(char* a, char* b, char* c);
 typedef uint64_t u64;
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
@@ -336,7 +336,7 @@ uint64_t BGSProcedureBase::GetRegisteredInstance() {
     SKD_FN(14045c020);
     // vtable slot 0x1E (offset 0xF0) yields the lookup key for this object
     u64 keyValue = ((u64 (*)(char*))(*(const BGSProcedureBase_vtbl**)(this))->QType)((char*)this);  // src: GUESS (low)
-    Opaque_14045c020_manager* manager = (Opaque_14045c020_manager*)sub_14045adc0();  // src: GUESS (low)
+    Opaque_14045c020_manager* manager = (Opaque_14045c020_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
     char* found = (char*)BSTScatterTable_Lookup_5d070((char*)manager, (u64*)keyValue);  // src: GUESS (medium)
     if (found)
         // slot 1 (offset 0x08) of the found object's vtable, called on the object itself

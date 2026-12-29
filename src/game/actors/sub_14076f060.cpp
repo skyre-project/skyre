@@ -1,4 +1,4 @@
-// name: ActorStatics::GetInstance  // src: GUESS (confidence: low) (thread-safe function-local static guard, initialises three handle/array pairs, registers atexit clea)
+// name: PoisonedWeapon::GetEventSource  // src: GUESS (confidence: high) (static event source notified by PlayerCharacter::PoisonWeapon; the PoisonedWeapon stat incrementer registers on it)
 // sub_14076f060 -- thread-safe lazy construction of a function-local static: three {handle, array} pairs
 // (sub_140ce0cb0 / sub_140ce0970 initialisers at +0x00/+0x10, +0x18/+0x28, +0x30/+0x40), a qword at +0x48 and a
 // byte at +0x50, registered with atexit (sub_14179b720); the guard dword is at +0x58.  Returns the static.

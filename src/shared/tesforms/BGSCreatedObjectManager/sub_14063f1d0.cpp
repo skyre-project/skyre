@@ -22,7 +22,7 @@ struct Opaque_14063f1d0_autoLock;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 // 4 args (retail call at 0x14063f20d: rcx=a1+0x20, rdx=a2, r8=sub_140640050, r9b=0; no stack arg)
 extern "C" long long BGSCreatedObjectManager_FindOrCreateCreatedObject(void* a, long long b, void* c, bool d) throw(...);  // 140640850
-extern "C" TESForm* sub_140640050(void*, bool);
+extern "C" TESForm* MagicItemCreationHelpers_CreateNewEnchantment(void*, bool);  // 140640050
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 
 namespace {
@@ -57,5 +57,5 @@ struct AutoLock_14063f1d0 {
 extern "C" EnchantmentItem* /* src: FO4_PDB */ sub_14063f1d0(Struct_14063e910* self /* src: GUESS (medium) */, Struct_140640850* arEffectDataA /* name src: FO4_PDB */) throw(...) {
     // the lock is held across the call; the guard releases it on return
     AutoLock_14063f1d0 guard(self);
-    return (EnchantmentItem*)BGSCreatedObjectManager_FindOrCreateCreatedObject(&self->unk20, (__int64)arEffectDataA, (void*)sub_140640050, false);  // src: GUESS (low)
+    return (EnchantmentItem*)BGSCreatedObjectManager_FindOrCreateCreatedObject(&self->unk20, (__int64)arEffectDataA, (void*)MagicItemCreationHelpers_CreateNewEnchantment, false);  // src: GUESS (low)
 }

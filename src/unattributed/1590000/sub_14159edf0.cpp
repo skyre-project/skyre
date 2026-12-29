@@ -1,4 +1,4 @@
-// name: GetSingleton  // src: GUESS (confidence: low) (thread-safe local static guard, lazy ctor, atexit dtor registration, returns the instance; owning cl)
+// name: BSCacheDriveSystemUtility::QInstance  // src: GUESS (confidence: high) (returns the function static BSCacheDriveSystemUtility, built on first use)
 // sub_14159edf0 -- function-local-static getter (thread-safe static): lazily constructs the object at
 // DAT_143699ff0 under guard DAT_14369a010 (ctor sub_14159ef30, atexit dtor_1417c74a0) and returns it.
 #include "types/BSCacheDriveSystemUtility.h"

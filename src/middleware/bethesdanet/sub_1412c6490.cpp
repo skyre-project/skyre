@@ -22,7 +22,7 @@ extern "C" void sub_1412c6490(unsigned long long operation, void* unknown, BNetR
     AsyncRequestBase* base = BSPlatform_BSAsyncRequestMap_Find(operation);
     if (!base)
         return;
-    AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_14217e940, 0);
+    AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
     if (request && request->onResult.callable) {
         msvc::FunctionImplementation* callable = request->onResult.callable;
         using Call = void(msvc::FunctionImplementation * self, BNetResult * result, unsigned long long* operation);

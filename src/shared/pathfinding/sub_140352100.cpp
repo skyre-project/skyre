@@ -104,7 +104,7 @@ extern "C" bool TESObjectDOOR_TestFlagsBit3(char* a);  // 140283170
 extern "C" unsigned* TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* s);  // 1403010a0
 extern "C" bool Script_ParseParameters(Script* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" void sub_14036d610(char* self);
+extern "C" void BSScrapNavmeshInfoPath_dtor(char* self);  // 14036d610
 extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, char* key);  // 1404d71a0
 extern "C" void* Pathing_MakePathingLocation(void* a, void* b, TESObjectREFR* c);  // 1404d7280
 extern "C" void* Pathing_MakePathingLocation_d75a0(void* a, void* out, void* c, void* d, void* e);  // 1404d75a0
@@ -156,7 +156,7 @@ struct NavResult {
     uint64_t unk30;
     uint64_t count;
     NavResult() { BSScrapNavmeshInfoPath_ctor(pad); }
-    ~NavResult() { sub_14036d610(pad); }
+    ~NavResult() { BSScrapNavmeshInfoPath_dtor(pad); }
 };
 
 struct NavSearch {

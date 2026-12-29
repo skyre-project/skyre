@@ -13,8 +13,8 @@ struct Report {
 }
 
 extern "C" void bnet_Request_AddNumberHeader(bnet::Request* self);  // 1413d3e90: these three set more headers
-extern "C" void sub_1413d3e40(bnet::Request* self);
-extern "C" void sub_1413d3f00(bnet::Request* self, msvc::SharedPointer* session);  // takes over the share
+extern "C" void bnet_Request_AddGameSessionHeader(bnet::Request* self);  // 1413d3e40
+extern "C" void bnet_Request_AddPersistentUserIdHeader(bnet::Request* self, msvc::SharedPointer* session);  // 1413d3f00: takes over the share
 extern "C" void JsonWriter_BeginObject(void* json);  // 141301070: {
 extern "C" void JsonWriter_BeginObject_Named(void* json, const char* name);  // 141300ff0: a member that is an object
 extern "C" void JsonWriter_WriteTextMember(void* json, const char* name, const char* value);  // 14128ab20: a member
@@ -40,10 +40,10 @@ extern "C" bnet::Request* sub_141366650(bnet::Request* self, msvc::SharedPointer
     bnet_Request_AddStandardHeaders(self);
     bnet::SetSession(self, session);
     bnet_Request_AddNumberHeader(self);
-    sub_1413d3e40(self);
+    bnet_Request_AddGameSessionHeader(self);
     msvc::SharedPointer share;
     bnet::CopyShared(&share, session);
-    sub_1413d3f00(self, &share);
+    bnet_Request_AddPersistentUserIdHeader(self, &share);
     bnet_Request_AddHeader_d4050(self, "application/json");
     void* const json = bnet::WriterOf(self);
     JsonWriter_BeginObject(json);

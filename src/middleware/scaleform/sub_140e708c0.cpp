@@ -4,6 +4,7 @@
 #include "types/GFxDisplayContext.h"
 #include "types/Struct_140e708c0.h"
 #include "types/Struct_140e6f050.h"
+#include "global_names.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -130,7 +131,7 @@ extern "C" char sub_140e708c0(Struct_140e708c0_a1* self, Struct_140e708c0* objec
         if (nz && unk00->unk10 && unk00->unk0A) {
             float scaledSize = (float)unk00->unk18 * heightRatio + 0.5f;
             unsigned int paddedSize = ((unsigned int)((int)scaledSize + 3) >> 2) + (unsigned int)scaledSize;
-            int slotHeight = paddedSize > 0xFF ? 0xFF : (int)DAT_1420ce7f4[((Struct_140e708c0_self*)((char*)self + paddedSize))->unkC20];
+            int slotHeight = paddedSize > 0xFF ? 0xFF : (int)GFxFontCacheManagerImpl_FontSizeRamp[((Struct_140e708c0_self*)((char*)self + paddedSize))->unkC20];
             if (slotHeight != (unsigned char)unk00->unk0A)
                 return 0;
         }

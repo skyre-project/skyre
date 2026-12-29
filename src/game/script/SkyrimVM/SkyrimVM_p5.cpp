@@ -88,8 +88,8 @@ static_assert(sizeof(Struct_1409d8fb0_lockWord) == 0x8, "Struct_1409d8fb0_lockWo
 // Opaque_1409d8fb0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409d8fb0_ctx;
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" void sub_1409f1c30(void* self, void* arg);
-extern "C" int sub_1409e3770(SkyrimVM* a1);
+extern "C" void SkyrimVM_PushWaitCall(void* self, void* arg);  // 1409f1c30
+extern "C" int SkyrimVM_GetTimeIncludingMenus(SkyrimVM* a1);  // 1409e3770
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct Arg {
@@ -104,7 +104,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" unsigned sub_1409eb820(void* self, void* out);
+extern "C" unsigned SkyrimVM_RemoveQueuedUpdateEvent(void* self, void* out);  // 1409eb820
 namespace {
 struct Pair {
     __int64 a; /* src: GUESS (low) */
@@ -118,7 +118,7 @@ struct TagScope_1409d9990 {
 };
 }
 struct Opaque_1409d9a80_a2;
-extern "C" long long sub_1409e3d70(SkyrimVM* a1, void* a2, int a3, int a4, unsigned a5);
+extern "C" long long SkyrimVM_QueueLOSEventCheck(SkyrimVM* a1, void* a2, int a3, int a4, unsigned a5);  // 1409e3d70
 namespace {
 
 struct TagScope_1409d9a80 {
@@ -996,7 +996,7 @@ extern "C" void sub_1409f2e80(char* queue, long long member);
 extern "C" void sub_1409f2ff0(char* queue, long long member);
 extern "C" void sub_1409f3160(char* queue, long long member);
 extern "C" void BSTCommonMessageQueue_RemoveItem_f3440(char* queue, long long member);  // 1409f3440
-extern "C" void sub_1407b49d0(char* queue, long long member);
+extern "C" void BSTEventSource_TESFurnitureEvent_RegisterSink(char* queue, long long member);  // 1407b49d0
 extern "C" void BSTCommonMessageQueue_RemoveItem_f35b0(char* queue, long long member);  // 1409f35b0
 extern "C" void sub_1409f3720(char* queue, long long member);
 extern "C" void sub_14060b0a0(char* queue, long long member);
@@ -1017,9 +1017,9 @@ extern "C" void sub_1409f4e20(char* queue, long long member);
 extern "C" void BSTCommonMessageQueue_RemoveItem_f4cb0(char* queue, long long member);  // 1409f4cb0
 extern "C" void BSTCommonMessageQueue_RemoveItem_f4f90(char* queue, long long member);  // 1409f4f90
 extern "C" void sub_1409f5100(char* queue, long long member);
-extern "C" void sub_1406638b0(char* queue, long long member);
-extern "C" void sub_140663a30(char* queue, long long member);
-extern "C" void sub_140485650(char* queue, long long member);
+extern "C" void BSTEventSource_TESSleepStartEvent_RegisterSink(char* queue, long long member);  // 1406638b0
+extern "C" void BSTEventSource_TESSleepStopEvent_RegisterSink(char* queue, long long member);  // 140663a30
+extern "C" void BSTEventSource_TESSpellCastEvent_RegisterSink(char* queue, long long member);  // 140485650
 extern "C" void sub_1409f53e0(char* queue, long long member);
 extern "C" void sub_140770ee0(char* queue, long long member);
 extern "C" void sub_1409f5550(char* queue, long long member);
@@ -1373,9 +1373,9 @@ L8:
     return found;  // src: GUESS (low)
 }
 
-// sub_1409d8fb0  name: SkyrimVM::TimedWaitOnWaiter  // src: GUESS (confidence: low) (zero timeout dispatches waiter vtable slot 0x158; otherwise recursive thread-owned lock at self+0x6A)
+// sub_1409d8fb0  name: SkyrimVM::WaitMenuModeTime  // src: GUESS (confidence: medium) (what Papyrus Utility.WaitMenuMode calls: resumes the stack also while a menu is open)
 // sub_1409d8fb0: timed-lock wait helper; with a2<=0 dispatches a4->vfunc(0x158), else waits and notifies under TLS tag 0x14.
-long long SkyrimVM::TimedWaitOnWaiter(float timeoutSec /* src: GUESS (medium) */, unsigned tag /* src: GUESS (low) */, volatile long* waiter /* src: GUESS (medium) */) {
+long long SkyrimVM::WaitMenuModeTime(float timeoutSec /* src: GUESS (medium) */, unsigned tag /* src: GUESS (low) */, volatile long* waiter /* src: GUESS (medium) */) {
     SKD_FN(1409d8fb0);
     if (timeoutSec <= 0.0f) {
         char* vt = *(char**)waiter;  // src: GUESS (medium)
@@ -1385,7 +1385,7 @@ long long SkyrimVM::TimedWaitOnWaiter(float timeoutSec /* src: GUESS (medium) */
     int timeoutRaw = (int)(long long)(timeoutSec * 1000.0f);  // src: GUESS (medium)
     int timeoutMs = 0x5265C00;  // src: GUESS (medium)
     if ((unsigned)timeoutRaw < 0x5265C00u) timeoutMs = timeoutRaw;
-    int waitMs = timeoutMs + sub_1409e3770(this);  // src: GUESS (medium)
+    int waitMs = timeoutMs + SkyrimVM_GetTimeIncludingMenus(this);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope tagScope((char*)tlsBlock);  // src: GUESS (low)
     unsigned prevTag = tagScope.old;  // src: GUESS (medium)
@@ -1399,7 +1399,7 @@ long long SkyrimVM::TimedWaitOnWaiter(float timeoutSec /* src: GUESS (medium) */
         _InterlockedIncrement(waiter + 2);
         lockWord = (Struct_1409d8fb0_lockWord*)&this->queuedWaitEventLock;
     }
-    sub_1409f1c30(&this->queuedWaitMenuModeCalls, &arg);
+    SkyrimVM_PushWaitCall(&this->queuedWaitMenuModeCalls, &arg);
     if (arg.c) {
         if (_InterlockedExchangeAdd(arg.c + 2, -1) == 1)
             ((PolymorphicObject*)arg.c)->DeletingDtor(1);
@@ -1420,8 +1420,8 @@ long long SkyrimVM::TimedWaitOnWaiter(float timeoutSec /* src: GUESS (medium) */
     return prevTag;  // src: GUESS (low)
 }
 
-// sub_1409d9990  name: SkyrimVM::ReleaseObjectHandle  // src: GUESS (confidence: low) (locks vm+0x724, looks up handle via sub_1409eb820, conditionally dispatches vtbl+0x50 on vm+0x338)
-unsigned SkyrimVM::ReleaseObjectHandle_1409d9990(__int64 handle /* src: GUESS (low) */) {
+// sub_1409d9990  name: SkyrimVM::UnregisterForUpdateGameTime  // src: GUESS (confidence: high) (takes the handle out of queuedOnUpdateGameEvents and releases it; the Papyrus UnregisterForUpdateGameTime natives call it)
+unsigned SkyrimVM::UnregisterForUpdateGameTime(__int64 handle /* src: GUESS (low) */) {
     SKD_FN(1409d9990);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (g_tls_index));  // src: GUESS (medium) per-thread storage base
     TagScope_1409d9990 g((unsigned*)&tls->allocTag);  // src: GUESS (low) RAII tag restore
@@ -1432,7 +1432,7 @@ unsigned SkyrimVM::ReleaseObjectHandle_1409d9990(__int64 handle /* src: GUESS (l
     Pair p;  // src: GUESS (low) lookup key/out block
     p.a = handle;
     p.f = 0;
-    unsigned result = sub_1409eb820(&this->queuedOnUpdateGameEvents, &p);  // src: GUESS (medium) lookup status
+    unsigned result = SkyrimVM_RemoveQueuedUpdateEvent(&this->queuedOnUpdateGameEvents, &p);  // src: GUESS (medium) lookup status
     if (p.f)
         result = ((unsigned int (*)(void*, long long))(*(const BSScript__IObjectHandlePolicy_vtbl**)&this->handlePolicy)->ReleaseHandle)(&this->handlePolicy, handle);
 
@@ -1449,27 +1449,27 @@ unsigned SkyrimVM::ReleaseObjectHandle_1409d9990(__int64 handle /* src: GUESS (l
     return result;
 }
 
-// sub_1409d9a80  name: SkyrimVM::FindOrInsertScriptEventEntry  // src: GUESS (confidence: low) (Callee is ScriptEventMap::FindOrInsertEntry; runs under spin lock on SkyrimVM member; prerelease file BGSSkyri)
+// sub_1409d9a80  name: SkyrimVM::RegisterForLOS  // src: GUESS (confidence: high) (queues a line-of-sight check of kind 2 under its lock; the three Papyrus RegisterForLOS natives call it)
 // locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409d9a80: sets TLS alloc tag 0x14, locks BSSpinLock at this+0x700, and calls sub_1409e3d70(..., 2)
 // Draft fk04 checked line by line against the retail asm (2026-11-26); it was a trap stub.
-void SkyrimVM::FindOrInsertScriptEventEntry(void* a2__p, int a3, int a4) {
+void SkyrimVM::RegisterForLOS(void* a2__p, int a3, int a4) {
     SKD_FN(1409d9a80);
     Opaque_1409d9a80_a2* eventRecord = (Opaque_1409d9a80_a2*)a2__p;
     TagScope_1409d9a80 tag(0x14);
     BSSpinLockGuard guard((BSSpinLock*)&this->queuedLOSEventCheckLock);
-    sub_1409e3d70(this, eventRecord, a3, a4, 2);
+    SkyrimVM_QueueLOSEventCheck(this, eventRecord, a3, a4, 2);
 }
 
-// sub_1409d9b80  name: SkyrimVM::ExecuteWithOwnerLock  // src: GUESS (confidence: low) (takes recursive owner lock at self+0x700, calls one worker, releases with recursion count; SkyrimVM )
+// sub_1409d9b80  name: SkyrimVM::RegisterForSingleLOSGain  // src: GUESS (confidence: high) (queues a line-of-sight check of kind 0; called by the Papyrus RegisterForSingleLOSGain natives)
 // sub_1409d9b80: TLS-tagged scope around sub_1409e3d70, with owner/recursion-count release of the lock at this+0x700.
-unsigned SkyrimVM::ExecuteWithOwnerLock(long long eventKey /* src: GUESS (low) */, int a3, int a4) {
+unsigned SkyrimVM::RegisterForSingleLOSGain(long long eventKey /* src: GUESS (low) */, int a3, int a4) {
     SKD_FN(1409d9b80);
     TagScope_1409d9b80 g;
     // recursive owner lock stored at this+0x700: [0] = owner thread id, [4] = recursion count
     Struct_1409d9b80_ownerLock* ownerLock = (Struct_1409d9b80_ownerLock*)&this->queuedLOSEventCheckLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)ownerLock, 0);
-    unsigned status = ((int (*)(SkyrimVM* self, void* eventKey, int a3, int a4, int a5))sub_1409e3d70)(this, (void*)eventKey, a3, a4, 0);  // src: GUESS (medium)
+    unsigned status = ((int (*)(SkyrimVM* self, void* eventKey, int a3, int a4, int a5))SkyrimVM_QueueLOSEventCheck)(this, (void*)eventKey, a3, a4, 0);  // src: GUESS (medium)
     if (ownerLock && (_mm_lfence(), status = GetCurrentThreadId(), ownerLock->unk00 == status)) {
         if (*(volatile long*)&ownerLock->unk04 == 1) {
             // last recursion level: clear owner, then release
@@ -1484,16 +1484,16 @@ unsigned SkyrimVM::ExecuteWithOwnerLock(long long eventKey /* src: GUESS (low) *
     return status;  // src: GUESS (low)
 }
 
-// sub_1409d9c80  name: SkyrimVM::FindOrInsertScriptEvent  // src: GUESS (confidence: low) (wraps ScriptEventMap::FindOrInsertEntry with flag 1 under the this+0x700 lock; sibling passes 0)
+// sub_1409d9c80  name: SkyrimVM::RegisterForSingleLOSLost  // src: GUESS (confidence: high) (queues a line-of-sight check of kind 1; called by the Papyrus RegisterForSingleLOSLost natives)
 // Adds an entry to the queue of line-of-sight checks, or finds the one that is already there, under the lock of the queue.
 // sub_1409d9b80 does the same with 0 as the last argument.
-void SkyrimVM::FindOrInsertScriptEvent(void* keyOwner__p, int keyA, int keyB) {
+void SkyrimVM::RegisterForSingleLOSLost(void* keyOwner__p, int keyA, int keyB) {
     SKD_FN(1409d9c80);
     Opaque_1409d9c80_keyOwner* keyOwner = (Opaque_1409d9c80_keyOwner*)keyOwner__p;
     game::AllocationTag tag(kScriptTag);
     ((void (*)(clib::BSSpinLock* lock, unsigned int spins))BSRecursiveLock_Lock)(&this->queuedLOSEventCheckLock, 0);
     const spinlock::ScopedUnlock unlock = {&this->queuedLOSEventCheckLock};
-    sub_1409e3d70(this, keyOwner, keyA, keyB, 1);
+    SkyrimVM_QueueLOSEventCheck(this, keyOwner, keyA, keyB, 1);
 }
 
 // sub_1409d9d80  name: SkyrimVM::UnregisterForLOSEvents  // src: LE_MAP (?UnregisterForLOSEvents@SkyrimVM@@QAEX_KII@Z, matched within its source file (tools: small pool), confidence: medium: score 14.0, gap 4.3)
@@ -1515,9 +1515,9 @@ void SkyrimVM::UnregisterForLOSEvents(unsigned long long handle /* src: GUESS (h
     }
 }
 
-// sub_1409da4d0  name: SkyrimVM::FindRegisteredEventAndNotify  // src: GUESS (confidence: low) (locks table at self+0x7a0, hashes key into bucket list, on match calls vtable+0x50 and restores TLS )
+// sub_1409da4d0  name: SkyrimVM::UnregisterForTrackedStatsEvent  // src: GUESS (confidence: high) (erases the handle from registeredStatsEvents and releases it; the Papyrus natives of this name call it)
 // sub_1409da4d0: locked hash-table lookup (key -> entry), invokes vtable+0x50 on match, then releases the lock guard.
-int SkyrimVM::FindRegisteredEventAndNotify(unsigned long long key /* src: GUESS (medium) lookup key */) {
+int SkyrimVM::UnregisterForTrackedStatsEvent(unsigned long long key /* src: GUESS (medium) lookup key */) {
     SKD_FN(1409da4d0);
     unsigned hash;  // src: GUESS (medium) bucket hash of key
     unsigned long long k = key;  // src: GUESS (low) copy of key passed by address
@@ -1550,9 +1550,9 @@ int SkyrimVM::FindRegisteredEventAndNotify(unsigned long long key /* src: GUESS 
     return result;
 }
 
-// sub_1409da820  name: SkyrimVM::RemoveEventFilterEntry  // src: GUESS (confidence: low) (locks map at +0x8958, removes source ID from two subsets of the keyed entry, prunes it when empty)
+// sub_1409da820  name: SkyrimVM::RemoveInventoryEventFilter  // src: GUESS (confidence: high) (takes the form id out of both sets of the handle's filter, drops an empty filter; Papyrus RemoveInventoryEventFilter calls it)
 // Reconstruct sub_1409da820: remove ID from sub-sets of map +0x8958 entry and prune if empty
-void SkyrimVM::RemoveEventFilterEntry(u64 key /* src: GUESS (medium) */, TESForm* source /* src: GUESS (low) */) {
+void SkyrimVM::RemoveInventoryEventFilter(u64 key /* src: GUESS (medium) */, TESForm* source /* src: GUESS (low) */) {
     SKD_FN(1409da820);
     clib::BSTScatterTable* filterMap = &this->InventoryEventFilterMap;  // src: GUESS (medium) map at +0x8958, lock at +0x8950 [retyped filterMap -> clib::BSTScatterTable: GUESS (confidence: medium), read off the code]
     SpinLockGuard lockGuard((unsigned*)&this->InventoryEventFilterMapLock);
@@ -2074,7 +2074,7 @@ void SkyrimVM::RegisterForAllGameEvents() {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x78;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1407b49d0(singleton + 0x528, member);
+        BSTEventSource_TESFurnitureEvent_RegisterSink(singleton + 0x528, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
@@ -2200,19 +2200,19 @@ void SkyrimVM::RegisterForAllGameEvents() {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x128;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1406638b0(singleton + 0xd68, member);
+        BSTEventSource_TESSleepStartEvent_RegisterSink(singleton + 0xd68, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x130;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_140663a30(singleton + 0xdc0, member);
+        BSTEventSource_TESSleepStopEvent_RegisterSink(singleton + 0xdc0, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x138;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_140485650(singleton + 0xe18, member);
+        BSTEventSource_TESSpellCastEvent_RegisterSink(singleton + 0xe18, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
@@ -2616,7 +2616,7 @@ bool SkyrimVM::LoadWaitingTimer(BSMemStorage* stream /* src: GUESS (medium) */, 
     {
         // Entry holds a refcounted reference to the debug interface for the queued item
         Entry e((unsigned int)offset + currentTime, id, (char*)this->impl);  // src: GUESS (low)
-        ((bool (*)(char* a1, char* a2))sub_1409f1c30)((char*)queue, (char*)&e);
+        ((bool (*)(char* a1, char* a2))SkyrimVM_PushWaitCall)((char*)queue, (char*)&e);
     }
 
     return true;

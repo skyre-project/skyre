@@ -81,7 +81,7 @@ extern "C" char* HttpResponse_ctor(char* a1, long long a2, char* a3, long long a
 extern "C" void bnet_HttpResponse_Log(char* a1, unsigned long long* a2, unsigned long long* a3);  // 1413e10d0
 extern "C" bool sub_1413e2380(char* a);
 extern "C" void bnet_LogNetworkError(char* a, void* b);  // 1413e1ca0
-extern "C" long long sub_141343410(void* a1);
+extern "C" long long bnet_JsonNode_ClearChildren(void* a1);  // 141343410
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
@@ -142,7 +142,7 @@ extern "C" void sub_141447230(Struct_141447230_a1* self /* src: GUESS (medium) *
         sub_141446cc0((char*)self, v11);
         if (pair.fn)
             pair.fn(pair.a);
-        sub_141343410(O.raw + 0x1E00);
+        bnet_JsonNode_ClearChildren(O.raw + 0x1E00);
         void*& unk648 = ((Struct_141447230_raw*)O.raw)->unk648;
         if (unk648) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

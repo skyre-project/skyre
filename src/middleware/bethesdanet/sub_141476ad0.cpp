@@ -20,7 +20,7 @@ extern "C" long long bnet_MakeUtcTime(const DateTime* time);  // 141488170: nega
 
 static __forceinline bool Fail(const char* message, const char* text) {
     const int kWarningLevel = 3;
-    bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kWarningLevel, message, text);
+    bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kWarningLevel, message, text);
     return false;
 }
 

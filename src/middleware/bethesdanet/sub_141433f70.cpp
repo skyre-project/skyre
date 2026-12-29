@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_141433f70_self) == 0x190, "Struct_141433f70_self lay
 
 extern "C" void bnet_SharedMutex_lock();  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock();  // 141382250
-extern "C" void sub_141425170(void*, unsigned int, void*, void*);
+extern "C" void bnet_SetStepResult_25170(void*, unsigned int, void*, void*);  // 141425170
 
 namespace {
 struct LockGuard {
@@ -42,6 +42,6 @@ struct LockGuard {
 
 extern "C" void sub_141433f70(Struct_141433f70_self* self, Struct_141433f70_a2* a2) {
     LockGuard g((char*)&self->unk150);
-    sub_141425170(self->unk188, 5u, a2->unk10, &a2->unk18);
+    bnet_SetStepResult_25170(self->unk188, 5u, a2->unk10, &a2->unk18);
     self->unk148 = self->unk14C + self->unk148;
 }

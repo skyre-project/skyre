@@ -11,10 +11,10 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 
 extern "C" void sub_141271bd0(__int64 unusedArg /* src: GUESS (low) */, char a2, const char* a3) {
-    if (!a2 && !bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)(unsigned int)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+    if (!a2 && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)(unsigned int)g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", a3);
-        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory((void*)3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", a3);
     }
 }

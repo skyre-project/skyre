@@ -1,4 +1,4 @@
-// name: NiPointer<NiRefObject>::operator=  // src: GUESS (confidence: low) (refcount at +8 with DeleteThis on last release; source casts to NiRefObject; generic assign shape)
+// name: NiPointer<NiRefObject>::operator=  // src: GUESS (confidence: high) (Takes a reference on the new object, stores it, releases the old one; callers assign lights)
 // sub_1405c9ab0: smart-pointer assign (inc new refcount at +8, swap slot, release old via vfunc +8 on last ref)
 #include "types/NiRefObject.h"
 #include <intrin.h>

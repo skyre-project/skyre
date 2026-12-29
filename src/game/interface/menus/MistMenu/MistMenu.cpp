@@ -343,7 +343,7 @@ static_assert(sizeof(Struct_140965490_DAT_143258430) == 0xC8, "Struct_140965490_
 // Opaque_140965490_altTarget: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140965490_altTarget;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void sub_14020c650(void* node);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void TESModel_QueueChildData(TESModel* a, void* b, int c);  // 1401eb580
 extern "C" unsigned char MistMenu_InitLogo(void* self, float a2, void* p3, void* p4, void* p5);  // 140965e80
@@ -1007,7 +1007,7 @@ void* MistMenu::SetLogoNIF(TESModelTextureSwap* sourceModel /* src: GUESS (low) 
             Struct_140152b50* staleNode = (Struct_140152b50*)(((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->unkC0);  // src: GUESS (medium)
             if (staleNode) {
                 ((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->unkC0 = 0;
-                sub_14020c650(staleNode);
+                BSModelDB_ReleaseEntry(staleNode);
             }
             if (sourceModel && MistMenu_LogoNIF != *(char**)GetEmptyUserEvent()) {
                 TESModel_QueueChildData(sourceModel, 0, *(unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x5d4));

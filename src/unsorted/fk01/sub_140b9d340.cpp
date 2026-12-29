@@ -133,7 +133,7 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" __int64 sub_140b9dbf0(char* a1, bhkCharacterPointCollector* a2);
 extern "C" __int64 hkpCharacterProxy_fireConstraintsProcessed(ahkpCharacterProxy* self, __int64 a2, __int64 a3);  // 140ba0990
 extern "C" char addMaxSlopePlane(float a1, __m128* a2, int a3, __int64* a4);  // 140ba1790
-extern "C" void sub_140c2cf30(__m128* a1, __m128* a2);
+extern "C" void hkSimplexSolverSolve(__m128* a1, __m128* a2);  // 140c2cf30
 
 extern "C" __m128 DAT_1417f3db0;
 extern "C" __m128 DAT_1417f4250;
@@ -329,7 +329,7 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
         } while (idx < input.m_numConstraints);
     }
 
-    sub_140c2cf30((__m128*)&input, (__m128*)&output);
+    hkSimplexSolverSolve((__m128*)&input, (__m128*)&output);
 
     outResult[2] = zero;
     outResult[1] = zero;

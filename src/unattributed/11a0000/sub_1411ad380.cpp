@@ -1,6 +1,6 @@
 #include "types/PngReadContext.h"
 #include "types/Struct_141196a30.h"
-// name: SendPacketWithBigEndianHeader  // src: GUESS (confidence: low) (packs value as 4 big-endian bytes, writes header and payload via 1a1850, then flushes via 197330 and)
+// name: png_write_chunk_start  // src: GUESS (confidence: high) (writes length and four-letter chunk name, resets the crc and starts it with the name)
 // sub_1411ad380: if self, pack v big-endian into 4 bytes, call a1850(self,buf,4), a1850(self,p,4), 197330(self), 196a30(self,p,4)
 extern "C" void png_write_data_a1850(char* self, void* p, unsigned int n);  // 1411a1850
 extern "C" void png_reset_crc(char* self);  // 141197330

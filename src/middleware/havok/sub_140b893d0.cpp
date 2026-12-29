@@ -1,4 +1,4 @@
-// name: hkpBuildJacobianTask::layoutSolverBuffer  // src: GUESS (confidence: low) (sub_141108a30 calls it with the island, the solver buffer and its size; it lays out the jacobian buffer)
+// name: hkpConstraintSolverSetup::calcBufferOffsetsForSolve  // src: GUESS (confidence: high) (lays out the solver buffer for an island into the jacobian task header; calcBufferSize calls it)
 // sub_140b893d0: splits a solver buffer into its parts and stores the part pointers and the total size in the task header.
 // When a buffer is given it also writes the first schema record and an end marker after the last record. Returns the size.
 #include <cstdint>
@@ -93,8 +93,8 @@ extern "C" unsigned int sub_140b893d0(Struct_140b893d0_island* island /* src: GU
         first->unk20 = zero;
         first->unk70 = zero;
         first->row0 = kVec4_1_0_0_0_copy2;
-        first->row1 = DAT_1419ba7f0;
-        first->row2 = DAT_1419ba800;
+        first->row1 = kVec4_0_1_0_0_copy3;
+        first->row2 = kVec4_0_0_1_0_copy3;
         // end marker: a single byte after the last record
         *reinterpret_cast<unsigned char*>(&first[recordCount + 1].type) = 3;
     }

@@ -45,7 +45,7 @@ struct UI_bottomBar;
 struct UI_page;
 extern "C" char DAT_141b58240[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void sub_1415e6c50(void* self, void* arg);  // MenuEntry::BindWidget
+extern "C" void UI_bottomBar_Initialize(void* self, void* arg);  // 1415e6c50: MenuEntry::BindWidget
 extern "C" UI_bottomBar* UI_bottomBar_ctor(void* self, void* parent);  // 1415e6cf0: UI_bottomBar::UI_bottomBar
 extern "C" void CreationsMenu_RebuildBottomBar(UI_page* self);  // 1415f2570: CreationsMenu::RebuildBottomBar
 
@@ -70,7 +70,7 @@ extern "C" void sub_1415cc020(Struct_1415cc020_self* self /* src: GUESS (high) *
     if (mem)
         child = UI_bottomBar_ctor(mem, self);
     self->unk58 = child;
-    sub_1415e6c50(child, parent);
+    UI_bottomBar_Initialize(child, parent);
     // if the vtable is the default one, call the direct handler; otherwise dispatch virtually
     if ((char*)self->unk00 == UI_detailsPage_vftable)
         return CreationsMenu_RebuildBottomBar((UI_page*)self);

@@ -1,6 +1,7 @@
 // name: bnet::ServerAddress::Set  // src: GUESS (confidence: medium) (knows "http://", "https://", "ws://" and "wss://"; keeps host, port and whether it is secure)
 // Takes an address and a port apart. The connection is secure if the address says so or if the port is 443. An unknown scheme changes nothing.
 #include <stddef.h>
+#include "global_names.h"
 
 struct Text {
     const char* text;                   // 00
@@ -40,11 +41,11 @@ extern "C" void sub_1413851e0(const char* address, unsigned short port, Server* 
     Text scheme;
     GetScheme_dc180(&scheme, &whole);
     if (scheme.length == 0)
-        SetProtocol(self, Protocol::kHttp, address, port, DAT_1420d6020, sizeof("https://") - 1);
-    else if (scheme.length >= 4 && bnet_MemCompare(scheme.text, DAT_1420d6018, 4) == 0)
-        SetProtocol(self, Protocol::kHttp, address, port, DAT_1420d6020, sizeof("https://") - 1);
+        SetProtocol(self, Protocol::kHttp, address, port, g_pszHttpsScheme, sizeof("https://") - 1);
+    else if (scheme.length >= 4 && bnet_MemCompare(scheme.text, g_pszHttpScheme, 4) == 0)
+        SetProtocol(self, Protocol::kHttp, address, port, g_pszHttpsScheme, sizeof("https://") - 1);
     else if (scheme.length >= 2 && bnet_MemCompare(scheme.text, DAT_1420d6028, 2) == 0)
-        SetProtocol(self, Protocol::kWebSocket, address, port, DAT_1420d6030, sizeof("wss://") - 1);
+        SetProtocol(self, Protocol::kWebSocket, address, port, g_pszWebSocketSecureScheme, sizeof("wss://") - 1);
     else
         return;
     Text again = {address, bnet_StringLength(address)};

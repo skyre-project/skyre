@@ -1,4 +1,4 @@
-// name: AStarQueue<BSPathSmootherPOVNode,BSPathSmootherPOVLink>::AddNode  // src: FO4_PDB (?AddNode@?$AStarQueue@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@@@QEAAXPEAV?$AStarNode@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 12.5, 8.6 above the next one)
+// name: AStarQueue<BSPathSmootherPOVNode,BSPathSmootherPOVLink>::AddNode  // src: GUESS (confidence: high) (puts a node into one of 20 buckets by cost plus heuristic, kept in ascending order)
 // sub_14123e2a0: insert node a2 into the sorted bucket lists of the table a1 ({float limit; pad; 20 bucket head
 // pointers at +8}). Key = a2[0] + a2[1]; bucket = key*19/limit (19 when key >= limit); nodes are kept in ascending
 // key order and linked through next at +0x90 / back-pointer (address of the previous next slot) at +0x88.

@@ -114,7 +114,7 @@ extern "C" uint64_t sub_1412a4eb0(char* a1, uint64_t a2) {
         cb.vtbl = vtbl_141ad8068;
 
         ReqResult req;
-        sub_141323210(&req, DAT_1433516e0, sp.ptr, &cb);
+        sub_141323210(&req, g_BSPlatform_BNetUser, sp.ptr, &cb);
 
         if (cb.inner_fn) {
             cb.inner_fn(cb.inner_arg);

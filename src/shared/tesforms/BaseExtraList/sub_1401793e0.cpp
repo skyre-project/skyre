@@ -32,10 +32,10 @@ void BSReadWriteLock_LockForWrite(void* lock);  // write-lock enter
 void BSReadWriteLock_UnlockForWrite(void* lock);  // write-lock leave
 void* BGSLoadFormData_GetReference(void* p);  // current reference of the state (state+0x28)
 void* BaseExtraList_GetExtraByType(void* list, unsigned type);  // find extra of a type
-extern "C" void sub_14017fcd0(TESObjectREFR* ref, void*, int b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* ref, void*, int b);  // 14017fcd0
 void BGSDestructibleObjectForm_SetSelfDamage(void* ref, int a);
 void BSPointerHandleManagerInterface_GetSmartPointer(void* handle, long long* refOut);  // handle -> ref (refcounted)
-void sub_14017f180(void* arr, void* idPtr, int a, int b);
+void BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(void* arr, void* idPtr, int a, int b);
 void ExtraDataList_RemoveExtra(void* list, void* extra, int flag);  // remove extra from list
 char TESObjectREFR_GetTemporarilyPersistent(void* ref);
 void TESObjectREFR_SetRefPersists(void* ref, int a);
@@ -84,7 +84,7 @@ extern "C" void sub_1401793e0(ExtraList* list, BGSLoadGameBuffer* state) {
     } else {
         BSExtraData* extra58 = (BSExtraData*)BaseExtraList_GetExtraByType(list, 0x58);  // src: GUESS (medium)
         if (extra58 != 0 && FLD<long long>(extra58, 0x10) != 0)
-            sub_14017fcd0(cur, 0, 1);
+            TESObjectREFR_TrySet3D(cur, 0, 1);
         if (BaseExtraList_GetExtraByType(list, 0x55) != 0)
             BGSDestructibleObjectForm_SetSelfDamage(cur, 0);
 
@@ -112,7 +112,7 @@ extern "C" void sub_1401793e0(ExtraList* list, BGSLoadGameBuffer* state) {
                 DropRef((char*)back);
             Struct_1401793e0_arr* arr;
             if (back != 0 && (arr = (Struct_1401793e0_arr*)BaseExtraList_GetExtraByType(ow + 0x70, 0x39)) != 0) {
-                sub_14017f180(&arr->unk10, handle, 0, 0);
+                BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(&arr->unk10, handle, 0, 0);
                 if (FLD<long long>(arr, 0x18) == 0 && FLD<int>(arr, 0x10) == 0)
                     ExtraDataList_RemoveExtra(ow + 0x70, arr, 1);
             }

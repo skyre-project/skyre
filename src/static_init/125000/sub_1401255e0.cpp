@@ -39,12 +39,12 @@ static_assert(sizeof(Struct_1401255e0_v7) == 0x40, "Struct_1401255e0_v7 layout")
 }
 
 extern "C" char DAT_14369ae40[];
-extern "C" void sub_140124460(void* map, void** out, Struct_140123fa0* key);
-extern "C" void* sub_140125820(void*, void*, void** key);
+extern "C" void std_Tree_lower_bound(void* map, void** out, Struct_140123fa0* key);  // 140124460
+extern "C" void* std_Tree_Buynode_25820(void*, void*, void** key);  // 140125820
 extern "C" void std_Tree_Emplace_hint_unique(void*, void** out, void* where, void* key, void* node);  // 140125880
 
 extern "C" char* sub_1401255e0(char* a1, Struct_1401255e0_a2* out /* src: GUESS (medium) */, Struct_140123fa0* object /* src: GUESS (low) */) {
-    sub_140124460(a1, (void**)&a1, object);
+    std_Tree_lower_bound(a1, (void**)&a1, object);
     Struct_1401255e0_v7* v7 = (Struct_1401255e0_v7*)a1;
     if ((char*)v7 != *(char**)g_pMapNode) {
         const char* unk20 = (char*)&v7->unk20;
@@ -68,7 +68,7 @@ extern "C" char* sub_1401255e0(char* a1, Struct_1401255e0_a2* out /* src: GUESS 
         }
     }
     a1 = (char*)object;
-    Struct_1401255e0_v13* staticInitRecord = (Struct_1401255e0_v13*)sub_140125820(0, 0, (void**)&a1);
+    Struct_1401255e0_v13* staticInitRecord = (Struct_1401255e0_v13*)std_Tree_Buynode_25820(0, 0, (void**)&a1);
     std_Tree_Emplace_hint_unique(0, (void**)&a1, v7, (char*)&staticInitRecord->unk20, staticInitRecord);
     out->unk00 = a1;
     out->unk08 = 1;

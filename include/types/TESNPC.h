@@ -288,11 +288,11 @@ struct TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackC
     SKD_METHOD bool GetTintTextureFileName(char* buf /* src: GUESS (high) */, uint32_t size /* src: GUESS (medium) */); // sub_1403bfc70
     SKD_METHOD void ApplyAllCustomizationMorphs(Struct_140432b90* visitorCtx /* src: GUESS (low) */, BSFaceGenNiNode* visitorData /* src: GUESS (low) */); // sub_1403c01f0
     SKD_METHOD void ApplyAllCustomizationMorphs(BGSHeadPart* presetTarget /* src: GUESS (low) */, NiNode* presetRoot /* src: GUESS (low) */); // sub_1403c03e0
-    SKD_METHOD void ApplyCachedFaceGenEntry();          // sub_1403c14a0
+    SKD_METHOD void ClearHead();          // sub_1403c14a0
     SKD_METHOD void InitValues();                       // sub_1403c28e0
     SKD_METHOD void FixDisplayedHeadParts(TESObjectREFR* obj, char* own); // sub_1403c2940
     SKD_METHOD char PrepareHeadPart(void** holder /* src: GUESS (low) */, int* actor /* src: GUESS (low) */);      // sub_1403c34c0
-    SKD_METHOD void GatherActiveRaceParts(Opaque_1403c39c0_scrapArray__p* scrapArray__p); // sub_1403c39c0
+    SKD_METHOD void GenerateFlattenedHeadPartArray(Opaque_1403c39c0_scrapArray__p* scrapArray__p); // sub_1403c39c0
     SKD_METHOD void AttachHead(Actor* ref, void** slot);       // sub_1403c3cb0
     SKD_METHOD void sub_1403c3ec0(void** refOut /* src: GUESS (medium) */); // sub_1403c3ec0
     SKD_METHOD bool InitWornObject(Actor* refCandidateIn /* src: GUESS (low) */, void** mgrOut /* src: GUESS (low) */, Struct_140227f70* args /* src: GUESS (medium) */);          // sub_1403c4080

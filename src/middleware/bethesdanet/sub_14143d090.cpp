@@ -25,7 +25,7 @@ extern "C" char str_141af2028[];
 
 extern "C" void* sub_14143d090(Struct_14143d090_self* self, unsigned int a2, void* a3, int a4, unsigned long long* v /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
-    self->unk00 = DAT_141b178a0;
+    self->unk00 = bnet_Catalog_ListCategoryPathRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = v[0];
     self->unk23030 = v[1];

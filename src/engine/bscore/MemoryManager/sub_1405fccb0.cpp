@@ -1,4 +1,4 @@
-// name: AppendSharedRefNode  // src: GUESS (confidence: low) (allocates 0x20-byte node, copies a refcounted pair, appends to a list tail at +0x18, then releases a)
+// name: BNETRequestList::AppendCancelled  // src: GUESS (confidence: medium) (appends a node of operation id and shared pointer to the cancelled list that Take checks)
 #include "types/MemoryManager.h"
 #include <intrin.h>
 

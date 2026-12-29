@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void BSTEventSource_UnregisterSink(char* a1, void* a2);  // 1403cd9e0
-extern "C" void sub_1405ebbd0(char* a1, void* a2);
+extern "C" void BSTEventSource_MenuModeChangeEvent_UnregisterSink(char* a1, void* a2);  // 1405ebbd0
 extern "C" void BSTEventSource_UnregisterSink_45140(char* a1, void* a2);  // 140645140
 extern "C" void PlayerControls_UnregisterHandlers(void* self_);  // 1407b1000
 extern "C" void BSTEventSource_UnregisterSink_b5680(char* self, void* p);  // 1407b5680
@@ -83,7 +83,7 @@ struct Manager : BaseSinks {
         arr70.Clear();
         arr58.Clear();
 
-        sub_1405ebbd0(UI_pInstance + 0x60, &vt2);
+        BSTEventSource_MenuModeChangeEvent_UnregisterSink(UI_pInstance + 0x60, &vt2);
         BSTEventSource_UnregisterSink(UI_pInstance + 0x8, &vt1);
         BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, this);
         // ScriptEventSourceHolder::GetSingleton()

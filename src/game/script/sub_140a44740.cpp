@@ -18,7 +18,7 @@ extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" void sub_140a44740(BSScript__Internal__VirtualMachine* self /* src: GUESS (high) */, unsigned errorLevel /* src: GUESS (low) */, TESObjectREFR* container /* src: GUESS (medium) */, TESForm* filterForm /* src: GUESS (medium) */) {
     if (filterForm) {
-        if (container->GetCalcLevel()) {
+        if (container->GetContainer()) {
             TESObjectREFR* filterRef = filterForm->AsReference2();  // src: GUESS (low)
             unsigned char formType;  // src: GUESS (medium)
             if (filterRef)

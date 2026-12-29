@@ -39,7 +39,7 @@ struct Struct_140394c50_v5 {
 };
 static_assert(sizeof(Struct_140394c50_v5) == 0x10, "Struct_140394c50_v5 layout");
 }
-extern "C" void* sub_1403955c0(void* list, void* (*callback)(void*, long long), s64 userData);
+extern "C" void* BSSimpleList_TESQuest_RemoveAll(void* list, void* (*callback)(void*, long long), s64 userData);  // 1403955c0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct TagScope {
@@ -142,7 +142,7 @@ void BGSNote::ClearData() {
             *nextSlot = nullptr;
             Struct_1403945f0* cur = (Struct_1403945f0*)this->quests.next;
             if (cur) {
-                sub_1403955c0(cur, nullptr, 0);
+                BSSimpleList_TESQuest_RemoveAll(cur, nullptr, 0);
                 operator_delete_sized(cur, 0x10);
             }
             *(void***)&this->quests.next = next;
@@ -326,7 +326,7 @@ template <class T>
 __forceinline unsigned int FormIDIn(T* const& pointer) { return *(const unsigned int*)&pointer; }
 
 void FreeQuestNode(clib::BSSimpleList<TESQuest*>* node) {
-    sub_1403955c0(node, nullptr, 0);  // BSSimpleList::RemoveAll
+    BSSimpleList_TESQuest_RemoveAll(node, nullptr, 0);  // BSSimpleList::RemoveAll
     operator_delete_sized(node, sizeof(*node));
 }
 

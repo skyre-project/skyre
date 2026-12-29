@@ -73,7 +73,7 @@ struct BGSStoryTeller : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD void Revert();                           // sub_14053baf0
     SKD_METHOD long long AddWaitingStageForQuest(unsigned stageKey /* src: GUESS (medium) */, unsigned waitFirst /* src: GUESS (medium) */, unsigned waitSecond /* src: GUESS (medium) */); // sub_14053c0c0
     SKD_METHOD void RemoveWaitingStageForQuest(unsigned int auiQuestID /* name src: FO4_PDB */, int auiStageID /* name src: FO4_PDB */, int auiStageItemID /* name src: FO4_PDB */); // sub_14053c370
-    SKD_METHOD void ProcessItemArrayWithTag(int flags /* src: GUESS (low) */, void* context__p); // sub_14053bfc0
+    SKD_METHOD void BuildDialogueMenuTopicArrays(int flags /* src: GUESS (low) */, void* context__p); // sub_14053bfc0
 };
 
 static_assert(sizeof(BGSStoryTeller) == 0xD8, "BGSStoryTeller layout");

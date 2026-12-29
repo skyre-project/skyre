@@ -1,4 +1,4 @@
-// name: BSResource::ResolvePath  // src: GUESS (confidence: low) (checks drive colons and separators, appends "/" if missing, joins two tagged path strings)
+// name: GFxURLBuilder::DefaultBuildURL  // src: GUESS (confidence: high) (joins parent path and file name unless the name is absolute; used when no URL builder state is set)
 // sub_140df2c40: path-normalisation helper; resolves a2's path component into self (drive/separator checks, then appends "/" when needed).
 #include "global_names.h"  // global names
 

@@ -57,7 +57,7 @@ struct Struct_140e473a0_obj {
 static_assert(sizeof(Struct_140e473a0_obj) == 0xB28, "Struct_140e473a0_obj layout");
 }
 extern "C" void* Scaleform_Render_Text_GFxLineCursor_ctor(void* self);  // 140e472c0
-extern "C" void sub_140d4fb80(void* self);
+extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140e473a0(Struct_140e473a0_obj* self, GFxTextDocView* owner /* src: GUESS (medium) */, Opaque_140e473a0_value* value /* src: GUESS (low) */) {
@@ -84,7 +84,7 @@ extern "C" void* sub_140e473a0(Struct_140e473a0_obj* self, GFxTextDocView* owner
     obj->unk148 = 0;
     int* oldHandle = *(int* volatile*)&obj->unk158;  // src: GUESS (low) previous handle released below
     if (oldHandle)
-        sub_140d4fb80(oldHandle);  // ReleaseCountedObject
+        GFxFontHandle_Release(oldHandle);  // ReleaseCountedObject
     obj->unk158 = 0;
     Scaleform_Render_Text_GFxLineCursor_ctor(&obj->unk160);  // src: GUESS (low)
     Scaleform_Render_Text_GFxLineCursor_ctor(&obj->unk270);  // src: GUESS (low)

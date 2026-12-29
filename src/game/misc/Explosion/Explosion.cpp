@@ -448,7 +448,7 @@ struct Obj {};
 extern "C" int EffectItem_GetArea(void* a);  // 140148900
 extern "C" unsigned char EffectItem_IsHostile(char* a);  // 1401489c0
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, long long param_2);  // 14017e640
-extern "C" float sub_140261290(void* a);
+extern "C" float BGSExplosion_GetOuterRadius(void* a);  // 140261290
 extern "C" float sub_1402612d0(void* a);
 extern "C" void TESObjectCELL_AddReference_d6f80(long long* param_1, long long* param_2, unsigned char param_3);  // 1402d6f80
 extern "C" void sub_1402eedb0(char* a, char* b);
@@ -556,7 +556,7 @@ struct Explosion_1407e3d50 : ExplosionBase {
         sub_1402eedb0((char*)self, (char*)((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk4C);
 
         if (*(void**)srcRef != 0) {
-            self->radius = sub_140261290(self->data.objectReference) * *(float*)&((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk70;
+            self->radius = BGSExplosion_GetOuterRadius(self->data.objectReference) * *(float*)&((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk70;
             void* modelRoot = *(void**)&((Struct_1407e3be0_Explosion_1407e3d50_srcRef*)srcRef)->unk30;  // src: GUESS (low)
             if (modelRoot && EffectItem_GetArea(modelRoot) > 0) {
                 float factor = fMagicUnitsPerFoot;  // src: GUESS (medium) -- scale constant
@@ -907,7 +907,7 @@ __forceinline bool TimeLeft() {
 }
 
 }
-extern "C" NiCollisionObject* sub_1403fca90(char* a1);
+extern "C" NiCollisionObject* bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
 extern "C" float TESHavokUtilities_ScaleGameplayImpulseForce(float x, bhkRefObject* a2, bool a3);  // 1404047c0
 extern "C" char bhkRigidBody_SetMotionType(bhkRefObject* a1, int a2);  // 1410586b0
 extern "C" void bhkRigidBody_SetLinearImpulse(char* a1, char* a2);  // 141058f10
@@ -2242,7 +2242,7 @@ void Explosion::PushRigidBody(bhkRefObject* rigidBody /* src: GUESS (high) */) {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref1.p);
 
     if (ref1.p) {
-        NiCollisionObject* prop = sub_1403fca90((char*)rigidBody->referencedObject);
+        NiCollisionObject* prop = bhkNiCollisionObject_Getbhk((char*)rigidBody->referencedObject);
         TESObjectREFR* node = (TESObjectREFR*)(prop ? (void*)prop->sceneObject : nullptr);
         RefGuard_1407e8080 ref2((char*)TESObjectREFR_FindReferenceFor3D(node));
         if (ref2.p && ref2.p == ref1.p) {

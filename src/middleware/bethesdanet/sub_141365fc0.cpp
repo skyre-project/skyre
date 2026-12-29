@@ -71,7 +71,7 @@ extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* a2, __
         arg = (void*)url->unk00;
     bnet_Request_ctor_d39a0(rbx, 10, arg, 2, 0, 0);
 
-    rbx->unk00 = DAT_141af30b0;
+    rbx->unk00 = bnet_Mods_ContentRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&rbx->unk21FB8);
     rbx->unk23028 = a4[0];
     rbx->unk23030 = a4[1];

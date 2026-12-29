@@ -149,7 +149,7 @@ extern "C" void* DAT_143242650;
 extern "C" char TESObjectREFR_GetAction(char* a, int b);  // 1402e7a20
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void TESObjectREFR_ClearAction(TESObjectREFR* self, int op);  // 1402e7ac0
-extern "C" long long sub_1402e7a40(TESObjectREFR* self, int op);
+extern "C" long long TESObjectREFR_SetAction(TESObjectREFR* self, int op);  // 1402e7a40
 extern "C" bool TESObjectDOOR_TestFlagsBit4(char* a);  // 1402831c0
 extern "C" void* TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
@@ -157,7 +157,7 @@ extern "C" void TaskQueueInterface_QueueHavokRemove(void* target, char* obj);  /
 extern "C" bool bhkWorld_Activate(void* target, unsigned char val, unsigned char flag, char force);  // 14104cd50
 extern "C" char bhkWorld_RemoveObjects(void* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" void ExtraDataList_SetOpenCloseActivateRef(void* self, unsigned* param_2);  // 140169170
-extern "C" char* sub_1401d93c0(TESForm* form);
+extern "C" char* BGSOpenCloseForm_GetAsOpenCloseForm(TESForm* form);  // 1401d93c0
 namespace {
 enum OpenState { kNoState = 0,
                  kOpen = 1,
@@ -221,7 +221,7 @@ __forceinline OpenState StateOf(TESObjectREFR* self) {
 namespace {
 __forceinline void NoteState(TESObjectREFR* self, bool opens) {
     if (opens)
-        sub_1402e7a40(self, kOpenFlag);
+        TESObjectREFR_SetAction(self, kOpenFlag);
     else
         TESObjectREFR_ClearAction(self, kOpenFlag);
 }
@@ -321,7 +321,7 @@ void BGSOpenCloseForm::HandleActivate(TESObjectREFR* self, TESObjectREFR* activa
         self->AddChange(kOpenStateChanged);
         if (isAttached) {
             if (!opens || (char*)activator != g_pPlayer) return;
-            char* const form = sub_1401d93c0(self->data.objectReference);
+            char* const form = BGSOpenCloseForm_GetAsOpenCloseForm(self->data.objectReference);
             typedef char (*IsSlow)(char*);  // src: GUESS (low)
             if (!form || !((char (*)(char*))(*(const BGSOpenCloseForm_vtbl**)form)->GetBlockActivatesWhileOpening)(form)) return;  // class: GUESS (confidence: medium) (read, not recorded)
             PlayerCharacter* const player = (PlayerCharacter*)g_pPlayer;
@@ -332,7 +332,7 @@ void BGSOpenCloseForm::HandleActivate(TESObjectREFR* self, TESObjectREFR* activa
     } else {
         NoteState(self, opens);
     }
-    BGSOpenCloseForm* const form = (BGSOpenCloseForm*)sub_1401d93c0(self->data.objectReference);
+    BGSOpenCloseForm* const form = (BGSOpenCloseForm*)BGSOpenCloseForm_GetAsOpenCloseForm(self->data.objectReference);
     if (!form) return;
     if (opens)
         form->HandleOpen(self, activator);
@@ -372,7 +372,7 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* 
         if (cur != BSUntypedPointerHandle_16_10_hNull) {
             SP h;  // src: GUESS (low) (smart pointer to previous activator)
             BSPointerHandleManagerInterface_GetSmartPointer(&cur, (Struct_14017be10*)&h.p);
-            char* obj = sub_1401d93c0(self->data.objectReference);  // src: GUESS (medium) (previous activator's base form handler)
+            char* obj = BGSOpenCloseForm_GetAsOpenCloseForm(self->data.objectReference);  // src: GUESS (medium) (previous activator's base form handler)
             if (obj)
                 ((void (*)(void*, void*, void*))(*(const BGSOpenCloseForm_vtbl**)obj)->HandleOpen)(obj, self, h.p);  // open hook; class: RECORDED (receiver seen in the original game)
             unsigned reset = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) (default linked-ref handle)
@@ -399,7 +399,7 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* 
         if (cur != BSUntypedPointerHandle_16_10_hNull) {
             SP h;  // src: GUESS (low) (smart pointer to previous activator)
             BSPointerHandleManagerInterface_GetSmartPointer(&cur, (Struct_14017be10*)&h.p);
-            char* obj = sub_1401d93c0(self->data.objectReference);  // src: GUESS (medium) (previous activator's base form handler)
+            char* obj = BGSOpenCloseForm_GetAsOpenCloseForm(self->data.objectReference);  // src: GUESS (medium) (previous activator's base form handler)
             if (obj)
                 ((void (*)(void*, void*, void*))(*(const BGSOpenCloseForm_vtbl**)obj)->HandleClose)(obj, self, h.p);  // close hook; class: GUESS (confidence: medium) (read, not recorded)
             unsigned reset = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) (default linked-ref handle)

@@ -30,7 +30,7 @@ void _Init_thread_footer(int*) throw();
 __declspec(thread) extern int _Init_thread_epoch;
 void* MovementPlannerAgentDirectControl_GetAgentType_a78d0();
 void BSTScatterTable_InsertOrAssign_a3560(void* table, void* key, void** creator, void* out) throw(...);
-void sub_141220170(char arg, void* key) throw(...);
+void MovementAgent_RegisterSaveType(char arg, void* key) throw(...);
 void dtor_14179da50();
 void dtor_14179df10();
 extern const char vtbl_141931120[];
@@ -62,7 +62,7 @@ extern "C" void sub_1400a8ff0()
         char out;  // 1-byte result slot (smallest local -> lowest frame slot)
         try { BSTScatterTable_InsertOrAssign_a3560(MovementControllerAI_LoadSet_static_data_4, key, &creator, &out); } catch (...) { throw; }
         DAT_14324fe10 = vtbl_141931160;
-        try { sub_141220170((char)0x85, key); } catch (...) { throw; }
+        try { MovementAgent_RegisterSaveType((char)0x85, key); } catch (...) { throw; }
     }
     atexit(dtor_14179df10);
 }

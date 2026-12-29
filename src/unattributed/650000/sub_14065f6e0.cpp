@@ -45,7 +45,6 @@ extern "C" void* DAT_1420b61a8;
 extern "C" unsigned int DAT_14369a278;
 
 // sub_140cf9770  name: BSInputDeviceManager::GetBackgroundMouse  // src: COMMUNITY (CrashLogger; the code agrees: reads flag +0x70 of device at +0x68, used before MessageBoxA)
-// sub_140cf9770  name: BSInputDeviceManager::GetBackgroundMouse  // src: COMMUNITY (CrashLogger; the code agrees: reads flag +0x70 of device at +0x68, used before MessageBoxA)
 extern "C" int sub_14065f6e0(const char* lpText /* src: GUESS (high) message body */, const char* lpCaption /* src: GUESS (high) message title */, unsigned int uType /* src: GUESS (high) MessageBox style flags */) {
     unsigned char buttonType = uType & 0xF;  // src: GUESS (medium) low nibble of uType selects buttons
     unsigned int result = 6;  // src: GUESS (medium) default return = IDYES

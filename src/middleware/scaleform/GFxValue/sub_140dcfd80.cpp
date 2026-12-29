@@ -1,5 +1,6 @@
 // name: GASStyleSheetObject::~GASStyleSheetObject  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.818, 1 matched callees agree; declared GASStyleSheetObject::~GASStyleSheetObject(void))
 #include "types/GASStyleSheetObject.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dcfd80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -16,8 +17,8 @@ extern "C" void GArray_GFxStaticTextSnapshotData_CharRef_dtor(char* self);  // 1
 
 // sub_140dcfd80: set vptr and +0x20 slot, init sub-object at +0x68, tail-call sub_140d116d0.
 extern "C" void sub_140dcfd80(GASStyleSheetObject* self) {
-    *(void**)self = DAT_141a37d30;
-    self->unk20 = DAT_141a37d78;
+    *(void**)self = GASTextSnapshotObject_vftable;
+    self->unk20 = GASTextSnapshotObject_vftable_GASObjectInterface;
     GArray_GFxStaticTextSnapshotData_CharRef_dtor((char*)((Struct_140dcfd80_self*)self)->unk68);
     GASObject_dtor((char*)self);
 }

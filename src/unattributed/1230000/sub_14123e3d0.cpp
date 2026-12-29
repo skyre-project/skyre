@@ -11,8 +11,8 @@ struct Struct_14123e3d0_rec {
 };
 static_assert(sizeof(Struct_14123e3d0_rec) == 0x8, "Struct_14123e3d0_rec layout");
 }
-extern "C" int sub_14123d240(BSPathSmootherPOVSearch* self, unsigned long long a2, float z, void* pair, void* out);
-extern "C" void sub_14123e2a0(void* self, void* rec);
+extern "C" int AStarSearch_GetOrCreateAStarNode(BSPathSmootherPOVSearch* self, unsigned long long a2, float z, void* pair, void* out);  // 14123d240
+extern "C" void AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(void* self, void* rec);  // 14123e2a0
 
 extern "C" long long sub_14123e3d0(BSPathSmootherPOVSearch* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (low) */, long long pairSecond /* src: GUESS (low) */, float value /* src: GUESS (low) */) {
     long long pair[2];  // src: GUESS (medium) (pair built from self+8 and pairSecond)
@@ -20,11 +20,11 @@ extern "C" long long sub_14123e3d0(BSPathSmootherPOVSearch* self /* src: GUESS (
     long long result = 0;  // src: GUESS (medium) (return value)
     pair[0] = (long long)&self->nodeHeap;
     pair[1] = pairSecond;
-    int status = sub_14123d240(self, key, 0.0f, pair, &rec);  // src: GUESS (medium) (status code from query)
+    int status = AStarSearch_GetOrCreateAStarNode(self, key, 0.0f, pair, &rec);  // src: GUESS (medium) (status code from query)
     if (status == 0) {
         result = (long long)rec;
         rec->unk04 = value;
-        sub_14123e2a0(&self->searchQueueMaxFitness, rec);
+        AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(&self->searchQueueMaxFitness, rec);
     } else if (status == 1) {
         result = (long long)rec;
     }

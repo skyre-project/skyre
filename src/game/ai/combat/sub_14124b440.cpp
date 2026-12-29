@@ -357,10 +357,10 @@ bool sub_140ce0d50(void** arr, unsigned want, unsigned front, unsigned gap, unsi
 void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);
 void sub_1411df610(char* a1);
 void sub_1411e6540(void* a1, void* a2, void* a3, void* a4);
-bool sub_1411f27c0(float* a1, float** a2, float a3, float a4);
+bool IsPointInBox(float* a1, float** a2, float a3, float a4);
 long long sub_14124e170(char* a1);
-bool sub_14124f4e0(void* self, unsigned short* a2, unsigned short* a3);
-char* sub_14124fd30(Pool** a1, long long a2, long long a3, int a4);
+bool BSNavmeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(void* self, unsigned short* a2, unsigned short* a3);
+char* BSNavmeshObstacleCutter_CreateEdge(Pool** a1, long long a2, long long a3, int a4);
 void* BSNavmeshObstacleUndoData_delete(char* a1, char a2);
 
 void BSTScatterTable_Insert_bfd30(void* a1, void* a2, void* a3, void* a4);
@@ -649,7 +649,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
     for (uint32_t j = 0; j < cutBuilder->unk20; ++j) {
         uint16_t* elem = ((uint16_t**)cutBuilder->unk10)[j];
         float* vtx = (float*)&((Struct_14124b440_a0_el*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->unk10))[(*elem)];
-        if (sub_1411f27c0(vtx, (float**)&cutBuilder->unk48, fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding, fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding)) {
+        if (IsPointInBox(vtx, (float**)&cutBuilder->unk48, fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding, fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding)) {
             ((Struct_14124b440_j*)(((uint64_t*)cutBuilder->unk10)[j]))->unk06 = 1;
         }
     }
@@ -665,8 +665,8 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
                 for (uint32_t j = 0; j < total; ++j) {
                     Struct_14124b440_itemB* itemB = (Struct_14124b440_itemB*)((uint8_t**)cutBuilder->unk10)[j];
                     if (!itemB->unk06 && (itemB->unk03 || itemB->unk04)) {
-                        if (sub_14124f4e0(cutBuilder, (unsigned short*)itemA, (unsigned short*)itemB)) {
-                            char* created = sub_14124fd30((Pool**)cutBuilder, (long long)itemA, (long long)itemB, 0);
+                        if (BSNavmeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(cutBuilder, (unsigned short*)itemA, (unsigned short*)itemB)) {
+                            char* created = BSNavmeshObstacleCutter_CreateEdge((Pool**)cutBuilder, (long long)itemA, (long long)itemB, 0);
                             IAllocatorFunctor fn = {vtbl_1417e16e8, (uint64_t*)arr5};
                             unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)arr5 + 4, &fn, arr5->unk08, 8);
                             fn.vtbl = vtbl_1417e1408;

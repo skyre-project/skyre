@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GMatrix3D.h"
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140cf5500_R: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -68,7 +69,7 @@ extern "C" char sub_140cf5500(unsigned long long* self, void* pdata, Struct_140c
         R->unk18 = 0;
         R->unk38 = 0;
         R->unk00 = 0;
-        _mm_storeu_si128((__m128i*)&R->unk08, *(const __m128i*)DAT_14183f3d0);
+        _mm_storeu_si128((__m128i*)&R->unk08, *(const __m128i*)kDefaultScalePercentXY);
         _mm_storeu_si128((__m128i*)&R->unk48, _mm_setzero_si128());
         GFxASCharacter_GetGeomData(v5, R);
         long long unk00 = R->unk00;

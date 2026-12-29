@@ -970,7 +970,7 @@ static_assert(sizeof(Struct_1402daa80_posBlock) == 0xF8, "Struct_1402daa80_posBl
 }
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" char* TESObjectREFR_GetMultiBoundRef(char* a);  // 140301da0
-extern "C" char* sub_1402cb160(TESObjectCELL* self);
+extern "C" char* TESObjectCELL_GetMultiboundRefMap(TESObjectCELL* self);  // 1402cb160
 extern "C" unsigned int DAT_14219e55c;
 namespace {
 struct LoopRef {
@@ -1507,9 +1507,9 @@ bool TESObjectCELL::IsActorTrespassing(TESObjectREFR* apActor /* name src: FO4_P
     return trespassing;
 }
 
-// sub_1402bb860  name: TESObjectCELL::IsFormValidForCellTarget  // src: GUESS (confidence: low) (resolves target via self+0x48 and lightingTemplate/loadedData, then bool-checks form against it and )
+// sub_1402bb860  name: TESObjectCELL::IsActorBaseCellOwner  // src: GUESS (confidence: high) (resolves cell or zone owner, compares actor base or its faction rank; LE map and FO4 PDB name)
 // sub_1402bb860: resolve target from a1+0x48 / a1 chain, then validate a2 against it (returns bool in al).
-unsigned char TESObjectCELL::IsFormValidForCellTarget(TESForm* form /* src: GUESS (medium) */) {
+unsigned char TESObjectCELL::IsActorBaseCellOwner(TESForm* form /* src: GUESS (medium) */) {
     SKD_FN(1402bb860);
     int threshold = ExtraDataList_GetRank(&this->extraList);  // src: GUESS (low) (returned bound, -1 means none)
     if (threshold == -1) threshold = 0;
@@ -2290,7 +2290,7 @@ long long TESObjectCELL::FindParentMultiBoundNode(TESObjectREFR* key /* src: GUE
         *(float*)&queryPos[1] = posBlock->worldBound.center.y;
         *(float*)&queryPos[2] = posBlock->worldBound.center.z;
         queryPos[3] = *(unsigned int*)&posBlock->worldBound.radius;
-        Struct_1402daa80_refTable* refTable = (Struct_1402daa80_refTable*)sub_1402cb160(this);  // src: GUESS (medium) (this reference table)
+        Struct_1402daa80_refTable* refTable = (Struct_1402daa80_refTable*)TESObjectCELL_GetMultiboundRefMap(this);  // src: GUESS (medium) (this reference table)
         unsigned slot = 0;  // src: GUESS (low) (current bucket index)
         unsigned slotCount = refTable->unk08;  // src: GUESS (low) (bucket count)
         Struct_1402daa80_node* node = 0;  // src: GUESS (low) (current table entry)

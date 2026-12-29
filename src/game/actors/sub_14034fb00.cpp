@@ -26,7 +26,7 @@ struct Obj {};
 extern "C" long long DAT_1432303b8;
 extern "C" long long DAT_14219e5e8;
 
-extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" void ModelLoader_QueueReference(void* param_1, TESObjectREFR* param_2, unsigned int param_3, char param_4);  // 140195c90
 struct TES;
 extern "C" unsigned char TES_IsCellLoaded(TES*, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
@@ -67,7 +67,7 @@ extern "C" bool sub_14034fb00(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         }
         Actor_RecalcLeveledActor(actor, 0xFFFFFFFF);
         if (actor->Get3D2())
-            sub_14017fcd0(actor, nullptr, false);
+            TESObjectREFR_TrySet3D(actor, nullptr, false);
         actor->Resurrect(false, false);
     }
 
@@ -80,7 +80,7 @@ extern "C" bool sub_14034fb00(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     TESObjectCELL* cell = targetRef->parentCell;  // src: GUESS (medium) -- ref's parent cell
     if (cell) {
         if (targetRef->Get3D2() && !TES_IsCellLoaded((TES*)g_tes, cell, 0)) {
-            sub_14017fcd0(targetRef, nullptr, true);
+            TESObjectREFR_TrySet3D(targetRef, nullptr, true);
             return true;
         }
         if (!targetRef->Get3D2() && TES_IsCellLoaded((TES*)g_tes, cell, 0)) {

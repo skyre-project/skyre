@@ -1,4 +1,4 @@
-// name: ReadBigEndianU16  // src: GUESS (confidence: low) (two byte reads from a buffered cursor, combined as hi<<8|lo)
+// name: stbi__get16be  // src: GUESS (confidence: high) (stb_image: reads two bytes from the context, refilling the buffer, high byte first)
 #include "types/Struct_140579830.h"
 extern "C" long long sub_14057ae50(void* self);
 

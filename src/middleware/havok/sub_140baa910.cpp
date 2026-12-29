@@ -50,7 +50,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" void sub_140ba6760(char* a1);
+extern "C" void hkpSerializedTrack1nInfo_dtor(char* a1);  // 140ba6760
 extern "C" int hkpSaveContactPointsUtil_serializeEntry(char* p, int zero, void* a2, int* outStep, int* outUnused, char** outPtr, SubRecord* rec);  // 140baa520
 
 struct Opaque_140baa910_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
@@ -93,7 +93,7 @@ extern "C" int sub_140baa910(ArrData* a1, Opaque_140baa910_a2* a2, OutContainer*
 
             if (hkpSaveContactPointsUtil_serializeEntry(cur, 0, a2, &step, &a4_scratch, &matchPtr, rec)) {
                 if (rec) {
-                    sub_140ba6760((char*)rec);
+                    hkpSerializedTrack1nInfo_dtor((char*)rec);
                     void** tlsFree = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     void* heapFree = tlsFree[11];
                     ((hkMemoryAllocator*)heapFree)->blockFree(rec, 0x28);
@@ -109,7 +109,7 @@ extern "C" int sub_140baa910(ArrData* a1, Opaque_140baa910_a2* a2, OutContainer*
                 }
                 *((SubRecord**)a3->records.data + a3->records.size++) = rec;
             } else {
-                sub_140ba6760((char*)rec);
+                hkpSerializedTrack1nInfo_dtor((char*)rec);
                 void** tlsFree = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 void* heapFree = tlsFree[11];
                 ((hkMemoryAllocator*)heapFree)->blockFree(rec, 0x28);

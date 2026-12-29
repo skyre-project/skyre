@@ -48,7 +48,7 @@ extern "C" void hkpRigidBody_setCenterOfMassLocal(Body* self, const __m128* cent
 extern "C" int sub_1410c7860(Body* body, const clib::hkQsTransformf* newFrame) {
     using namespace havok;
     bool isSame;
-    if (*NiTransform_IsApproximatelyEqual(newFrame, &isSame, &DAT_14325a8b0, 0.001f))
+    if (*NiTransform_IsApproximatelyEqual(newFrame, &isSame, &hkQsTransformIdentity, 0.001f))
         return 0;
     clib::hkQsTransformf frame;
     hkQsTransform_SetFromMatrix(&frame, &body->transform);

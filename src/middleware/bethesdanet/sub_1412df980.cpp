@@ -134,11 +134,11 @@ extern "C" char* sub_1412df980(char* a1, unsigned long long a2, char** a3, VObj*
                 Struct_1412df980_mgr* mgr = (Struct_1412df980_mgr*)bnet_GetGlobalContext();
                 bnet_Network_StartRequest(mgr->unk1A70, a1, &th);
             } else {
-                if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 4)) {
-                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 4) {
+                if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 4) {
                         bnet_Log_BDK_Internal((void*)4, "info.contentId cannot be null or empty.");
                     }
-                    if (bnet_Logger_GoesToReport(4, g_bnet_ResultFromCoreError_int)) {
+                    if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkInternal)) {
                         bnet_ReportLog_bdk_internal((void*)4, "info.contentId cannot be null or empty.");
                     }
                 }

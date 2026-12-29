@@ -35,9 +35,9 @@ TESModelDB__TESQueuedHandles* TESModelDB__TESQueuedHandles::Destruct_1401528e0(u
     return this;  // src: GUESS (low)
 }
 
-// sub_1401d1790  name: TESModelDB::TESQueuedHandles::AddRequest  // src: LE_MAP (?AddRequest@TESQueuedHandles@TESModelDB@@QAEXPAVTESModel@@ABUArgsType@DBTraits@BSModelDB@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 7.4 above the next one)
+// sub_1401d1790  name: TESModelDB::TESQueuedHandles::AddRequest  // src: GUESS (confidence: high) (queues texture sets then BSModelDB QueuedHandles AddRequest with the TESModel path; preload callers)
 // sub_1401d1790 -- v = obj->vf[0x20](); sub_1401d1510(obj, this); tail-call sub_140fc98c0(this, v, x).
-void TESModelDB__TESQueuedHandles::AttachToOwner(TESModel* apTESModel /* name src: FO4_PDB */, void* arArgs__p) {
+void TESModelDB__TESQueuedHandles::AddRequest(TESModel* apTESModel /* name src: FO4_PDB */, void* arArgs__p) {
     SKD_FN(1401d1790);
     Opaque_140192ff0_x* arArgs /* name src: FO4_PDB */ = (Opaque_140192ff0_x*)arArgs__p;
     Opaque_1401d1790_vtblResult* vtblResult = (Opaque_1401d1790_vtblResult*)((void*)apTESModel->GetModel());  // src: GUESS (medium)

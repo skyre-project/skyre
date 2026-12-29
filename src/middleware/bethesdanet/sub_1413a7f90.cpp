@@ -2,6 +2,7 @@
 // Makes an operation that works for a session. The session is passed by value and released here.
 #include "bnet_b_async_operation.h"
 #include "bnet_shared_ptr.h"
+#include "global_names.h"
 
 namespace {
 // Struct_1413a7f90_requests: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -57,13 +58,13 @@ extern "C" char DAT_141ae8830[];  // vtable of the pair
 
 static __forceinline void ConstructBases(SessionOperation* self) {
     bnet_TaskList_ctor(self);
-    self->vtbl = DAT_141ae8860;
-    self->secondVtbl = DAT_141ae88b0;
-    self->pairVtbl = DAT_141ae8830;
+    self->vtbl = bnet_Composite_NonThreadSafe_vftable;
+    self->secondVtbl = bnet_Composite_NonThreadSafe_vftable_for_IJobCollection;
+    self->pairVtbl = bnet_ProducerConsumerQueue_Job_NonThreadSafe_vftable;
     self->unk0E8 = 0;
     EHVectorConstructorIterator(self->unk0F0, sizeof(self->unk0F0[0]), 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
-    self->vtbl = DAT_141ae88c0;
-    self->secondVtbl = DAT_141ae8910;
+    self->vtbl = bnet_Sequence_NonThreadSafe_vftable;
+    self->secondVtbl = bnet_Sequence_NonThreadSafe_vftable_for_IJobCollection;
     bnet::Construct(&self->async);
 }
 

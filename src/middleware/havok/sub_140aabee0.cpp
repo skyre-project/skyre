@@ -68,7 +68,7 @@ extern "C" unsigned int sub_140aabee0(const char* path, ArrData* outArr) {
         if (!hkStringBuf_endsWith(&temp, str_1419bb100)) {
             hkStringBuf_add((char*)&temp, str_1419bb100);
         }
-        DAT_1420bcee8(temp.data, &resolved);
+        hkNativeFileSystem_s_havokToPlatformConvert(temp.data, &resolved);
     }
 
     temp.len = 0;

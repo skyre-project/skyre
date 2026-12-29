@@ -1,6 +1,7 @@
 // name: bnet::UploadPartRequest::UploadPartRequest  // src: GUESS (confidence: high) (its address is "/ugcmods/v2/upload/part")
 // Constructs the request that uploads one part of a file. The session is passed by value and released here.
 #include "bnet_b_request.h"
+#include "global_names.h"
 
 struct JsonWriter;
 using String = bnet::FixedString<64>;
@@ -42,7 +43,7 @@ static __forceinline void WriteBody(JsonWriter* json, const String* uploadId, co
 
 extern "C" bnet::Request* sub_14136fff0(bnet::Request* self, msvc::SharedPointer* session, const String* uploadId, const Part* part, bnet::OwnedPointer* callback) {
     bnet::SessionParameter parameter(session);
-    bnet::ConstructJsonRequest(self, DAT_141af9da0, kModsService, "/ugcmods/v2/upload/part", kPost, false, false, callback, bnet_Request_AddAgentHeader_70380);
+    bnet::ConstructJsonRequest(self, bnet_Mods_UploadPartRequest_Base_vftable, kModsService, "/ugcmods/v2/upload/part", kPost, false, false, callback, bnet_Request_AddAgentHeader_70380);
     bnet::SetVtbl(self, DAT_141af9e28);
     bnet_Request_AddStandardHeaders(self);
     bnet::SetSession(self, session);

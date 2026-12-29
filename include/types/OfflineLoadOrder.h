@@ -84,7 +84,7 @@ struct OfflineLoadOrder : public UI_page {
     SKD_METHOD void HandleMessage(int msgId /* src: GUESS (medium) */); // sub_1415e03d0
     SKD_METHOD void SaveIfChanged();                    // sub_1415dfaf0
     SKD_METHOD void FillBottomBars();                   // sub_1415dfc30
-    SKD_METHOD void ResetBlendState();                  // sub_1415df9a0
+    SKD_METHOD void FocusLoadOrderBox();                  // sub_1415df9a0
 };
 
 static_assert(sizeof(OfflineLoadOrder) == 0xB0, "OfflineLoadOrder layout");

@@ -5,7 +5,7 @@ extern "C" __declspec(thread) int boot_tls2a08;
 
 extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
 extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void);  // 140861130
-extern "C" unsigned sub_1408c2230(void);
+extern "C" unsigned CombatPathingGoalPolicyExitWater_GetClassType(void);  // 1408c2230
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
@@ -27,7 +27,7 @@ extern "C" unsigned sub_1408c1dd0(void) {
                     crt_Init_thread_header(&CombatPathT_GetObjectType_c1dd0_guard_2);
                     if (CombatPathT_GetObjectType_c1dd0_guard_2 == -1) {
                         unsigned requestHoverHash = BSCRC32_Hash("CombatPathRequestHover");  // src: GUESS (medium)
-                        unsigned partialKey = sub_1408c2230() ^ requestHoverHash;  // src: GUESS (low)
+                        unsigned partialKey = CombatPathingGoalPolicyExitWater_GetClassType() ^ requestHoverHash;  // src: GUESS (low)
                         CombatPathT_GetObjectType_c1dd0_static_int = partialKey ^ CombatNavmeshSearch_GetSearchPolicy();
                         crt_Init_thread_footer(&CombatPathT_GetObjectType_c1dd0_guard_2);
                     }

@@ -8,7 +8,7 @@
 struct BSImagespaceShader;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" unsigned long long BSImagespaceShader_RestoreGeometry(BSImagespaceShader*, int);  // 141564d90
-extern "C" void* sub_14101cd00(void*, void*);
+extern "C" void* BSGraphics_State_SetCameraViewport(void*, void*);  // 14101cd00
 extern "C" char DAT_141914600[];
 extern "C" char DAT_1433363a0[];
 extern "C" void BSImagespaceShader_SetupGeometry(BSImagespaceShader*, int, int);  // 141564a80
@@ -34,7 +34,7 @@ void* BSImagespaceShaderCopyCustomViewport::Construct_14150b7c0() {
     this->viewportRect = 0;
     defaultVec = _mm_load_ps((float*)kVec4_0_1_1_0);
     this->unk1B0 = 0x3f800000;
-    return sub_14101cd00(g_BSGraphics_ShadowSampleSet, &defaultVec);
+    return BSGraphics_State_SetCameraViewport(g_BSGraphics_ShadowSampleSet, &defaultVec);
 }
 
 // sub_14150ba00  name: BSImagespaceShaderCopyCustomViewport::SetupGeometry  // src: GUESS (confidence: high) (by vtable slot: slot 0x6 of BSShader; 2 of 2 other sourced functions in this slot have the name)
@@ -45,5 +45,5 @@ int* BSImagespaceShaderCopyCustomViewport::ApplyViewport() {
     __m128i v = _mm_loadu_si128((const __m128i*)&this->viewportRect);
     BSImagespaceShader_SetupGeometry(this, 0, 0);
     v = _mm_loadu_si128((const __m128i*)&this->viewportRect);
-    return ((int* (*)(void*, void*))sub_14101cd00)(g_BSGraphics_ShadowSampleSet, &v);
+    return ((int* (*)(void*, void*))BSGraphics_State_SetCameraViewport)(g_BSGraphics_ShadowSampleSet, &v);
 }

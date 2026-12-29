@@ -15,7 +15,7 @@ struct TESFileArray {
     SKD_METHOD long long* Construct_1401e26c0(void* inArray__p, long long appendValue /* src: GUESS (medium) */); // sub_1401e26c0
     static SKD_METHOD void* GetOrCreate(void** key /* src: GUESS (medium) */, unsigned int n /* src: GUESS (medium) */); // sub_1401e29b0
     static SKD_METHOD unsigned char GetIndexOf(long long needle /* src: GUESS (medium) */); // sub_1401e2110
-    SKD_METHOD unsigned IndexInArray(TESFile* key /* src: GUESS (medium) */); // sub_1401e2690
+    SKD_METHOD unsigned IndexInArray_e2690(TESFile* key /* src: GUESS (medium) */); // sub_1401e2690
     SKD_METHOD bool WouldEqualMinusEnd(void* rhs__p);   // sub_1401e2940
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

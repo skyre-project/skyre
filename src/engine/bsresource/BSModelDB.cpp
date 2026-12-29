@@ -49,15 +49,15 @@ struct Struct_140fc8b40_table {
 };
 static_assert(sizeof(Struct_140fc8b40_table) == 0x238, "Struct_140fc8b40_table layout");
 }
-extern "C" void* BSResource_GetLocationRoot(void* out, char v);
-extern "C" long long BSResource_RegisterDBForExtension(int a, void* b);
-extern "C" BSResource__IEntryDB* IEntryDB_ctor(void* self);
-extern "C" void* BSResource_DAP_Allocate(unsigned int size);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
+extern "C" void* BSResource_GetLocationRoot(void* out, char v);  // 140ece4c0
+extern "C" long long BSResource_RegisterDBForExtension(int a, void* b);  // 140ece7f0
+extern "C" BSResource__IEntryDB* IEntryDB_ctor(void* self);  // 140ecd450
+extern "C" void* BSResource_DAP_Allocate(unsigned int size);  // 140ecf950
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void sub_140fca370(void* p);
-extern "C" void BSResource_GlobalTableEntry_DebugFill_0x18(void* p);
-extern "C" void EmptyFunction_caa10(void* p);
-extern "C" void EmptyFunction_caa40(void* p);
+extern "C" void BSResource_GlobalTableEntry_DebugFill_0x18(void* p);  // 140fca390
+extern "C" void EmptyFunction_caa10(void* p);  // 140fcaa10
+extern "C" void EmptyFunction_caa40(void* p);  // 140fcaa40
 extern "C" void* DAT_14219dee8;
 extern "C" char DAT_14331f5b0[];
 extern "C" char DAT_14331f59c[];
@@ -106,9 +106,9 @@ static_assert(sizeof(Struct_140fc8cf0_entryPtr) == 0x10, "Struct_140fc8cf0_entry
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_142077698[];
-extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int, void*);
+extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int, void*);  // 140ece880
 extern "C" char sub_140fcb2f0(void*, char);
-extern "C" void sub_14019d710(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(void* base, void* val, unsigned int param3);  // 14019d710
 // Opaque_140fc8e80_found: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fc8e80_found;
 namespace {
@@ -119,14 +119,14 @@ struct Struct_140fc8e80_manager {
 };
 static_assert(sizeof(Struct_140fc8e80_manager) == 0xD8, "Struct_140fc8e80_manager layout");
 }
-extern "C" char* BSResource_PrepareName(void*, unsigned long long, const char*, const void*);
-extern "C" void* BSResource_ID_ctor(void*, const void*);
+extern "C" char* BSResource_PrepareName(void*, unsigned long long, const char*, const void*);  // 140ecdeb0
+extern "C" void* BSResource_ID_ctor(void*, const void*);  // 140ed3e80
 extern "C" char DAT_14331f588;
 extern "C" int sub_140fcb6b0(void*, void*, void*, void*, char, unsigned, void*);
-extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(void*, void*, void*, char);
-extern "C" int MeshRequestQueue_QueueRequest(void*, void*, void*, void*, int, void*);
+extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(void*, void*, void*, char);  // 14020bd20
+extern "C" int MeshRequestQueue_QueueRequest(void*, void*, void*, void*, int, void*);  // 14020ca20
 extern "C" void (*DAT_142079500)();
-extern "C" void BSModelDB_Prepare(void*, void*);
+extern "C" void BSModelDB_Prepare(void*, void*);  // 140fc9dd0
 extern "C" char str_1417f75e0[];
 namespace {
 // Struct_140fc92c0_HandleGuard_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -144,7 +144,7 @@ struct Struct_140fc92c0_handle {
 };
 static_assert(sizeof(Struct_140fc92c0_handle) == 0x30, "Struct_140fc92c0_handle layout");
 }
-extern "C" int BSModelDB_Demand_c8fe0(const char* param_1, void* param_2, const void* param_3);
+extern "C" int BSModelDB_Demand_c8fe0(const char* param_1, void* param_2, const void* param_3);  // 140fc8fe0
 namespace {
 struct RefObj {
     void** vtbl;
@@ -166,7 +166,7 @@ struct HandleGuard {
                     v = _InterlockedCompareExchange((volatile long*)&obj->refCount, 0x40000000, v);
                     if (v == prev) {
                         char* base = singleton + 0x1f8;
-                        sub_14019d710(base, handle, *(unsigned int*)&((Struct_140fc92c0_HandleGuard_base*)base)->unk30 + 1);
+                        BSResource_EntryDB_QueueReleasedEntry(base, handle, *(unsigned int*)&((Struct_140fc92c0_HandleGuard_base*)base)->unk30 + 1);
                         break;
                     }
                 } else {
@@ -198,10 +198,10 @@ struct Struct_140fc93d0_slot {
 static_assert(sizeof(Struct_140fc93d0_slot) == 0x8, "Struct_140fc93d0_slot layout");
 }
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern "C" long long BSScatterTable_FindKeyOrFreeSlot(void* table, void* key, void* sentinel);
-extern "C" void sub_14020c650(void* old);
+extern "C" long long BSScatterTable_FindKeyOrFreeSlot(void* table, void* key, void* sentinel);  // 14020cde0
+extern "C" void BSModelDB_ReleaseEntry(void* old);  // 14020c650
 extern "C" unsigned int sub_140fcb560(void*, void*, void*, void*, bool);
-extern "C" __int64 BSModelDB_OutputModelInfoFunctor_call(char* self, __int64** args);
+extern "C" __int64 BSModelDB_OutputModelInfoFunctor_call(char* self, __int64** args);  // 140fc9ec0
 namespace {
 // Struct_140fc9dd0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc9dd0_obj {
@@ -288,7 +288,7 @@ struct EntryGuard {
                     if (v == 0x30000001) {
                         char* mgr = base + 0x1F8;  // src: GUESS (medium) (manager sub-object)
                         unsigned int arg3 = *(unsigned int*)&((Struct_140fc9560_EntryGuard_mgr*)mgr)->unk30 + 1;  // src: GUESS (low) (next counter value)
-                        ((void (*)(char* base, char* val, unsigned int param3))sub_14019d710)(mgr, (char*)c, arg3);
+                        ((void (*)(char* base, char* val, unsigned int param3))BSResource_EntryDB_QueueReleasedEntry)(mgr, (char*)c, arg3);
                         break;
                     }
                 } else {
@@ -404,7 +404,7 @@ void BSModelDB::KillSDM() {
                                                                    0x40000000,
                                                                    0x30000001);
                         } while (observed != 0x30000001);
-                        sub_14019d710(&singletonCopy->unk1F8, heldEntry, singletonCopy->unk228 + 1);
+                        BSResource_EntryDB_QueueReleasedEntry(&singletonCopy->unk1F8, heldEntry, singletonCopy->unk228 + 1);
                     }
                 }
             }
@@ -533,7 +533,7 @@ bool BSModelDB::GetCached(const char* apNameText /* name src: FO4_PDB */, void* 
     Struct_140152b50* old = (Struct_140152b50*)arResult->unk00;  // src: GUESS (high) (previous occupant of *slot)
     if (found != old) {
         arResult->unk00 = found;
-        sub_14020c650(old);
+        BSModelDB_ReleaseEntry(old);
     }
     return found != 0;
 }
@@ -673,7 +673,7 @@ bool BSModelDB::Demand_140fc9560(char* source /* src: GUESS (medium) (normalized
 
         if (found) {
             guard.p = found;
-            ((void (*)(char* node))sub_14020c650)(nullptr);
+            ((void (*)(char* node))BSModelDB_ReleaseEntry)(nullptr);
         }
         result = (found != nullptr);
         if (found) {

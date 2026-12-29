@@ -6,7 +6,7 @@
 struct IAllocatorFunctor;
 struct ScrapArray;
 
-extern "C" unsigned int* CapsuleSupportPoint(void* a1, void* a2, void* a3);  // 140569300
+extern "C" unsigned int* CombatUtilities_GetConeSupportPoint(void* a1, void* a2, void* a3);  // 140569300
 extern "C" char GJKDoSimplex(void* a1, void* a2);  // 1405695b0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -81,11 +81,11 @@ extern "C" bool sub_14056d290(float* shapeA /* src: GUESS (medium) */, float* sh
 
     Vec3 sup1, sup2, negDir, dir;  // src: GUESS (medium) support points and search direction
 
-    CapsuleSupportPoint(&sup1, shapeA, &g_BSCubeMapCamera_SetFace_float);
+    CombatUtilities_GetConeSupportPoint(&sup1, shapeA, &g_BSCubeMapCamera_SetFace_float);
     negDir.x = -g_BSCubeMapCamera_SetFace_float;
     negDir.y = -g_BSCubeMapCamera_SetFace_float_2;
     negDir.z = -g_BSCubeMapCamera_SetFace_float_3;
-    CapsuleSupportPoint(&sup2, shapeB, &negDir.x);
+    CombatUtilities_GetConeSupportPoint(&sup2, shapeB, &negDir.x);
 
     float dy = sup1.y - sup2.y;  // src: GUESS (low)
     float dz = sup1.z - sup2.z;  // src: GUESS (low)
@@ -110,11 +110,11 @@ extern "C" bool sub_14056d290(float* shapeA /* src: GUESS (medium) */, float* sh
     unsigned char status = 0xFF;  // src: GUESS (medium) 0xFF = still searching
     unsigned iter = 0;  // src: GUESS (high) loop counter, capped at 20
     while (iter < 0x14) {
-        CapsuleSupportPoint(&sup1, shapeA, &dir.x);
+        CombatUtilities_GetConeSupportPoint(&sup1, shapeA, &dir.x);
         sup2.x = -vx;
         sup2.y = -vy;
         sup2.z = -vz;
-        CapsuleSupportPoint(&negDir, shapeB, &sup2.x);
+        CombatUtilities_GetConeSupportPoint(&negDir, shapeB, &sup2.x);
 
         float wx = sup1.x - negDir.x;  // src: GUESS (low) new support difference x
         float wy = sup1.y - negDir.y;  // src: GUESS (low) new support difference y

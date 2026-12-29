@@ -1,4 +1,4 @@
-// name: bhkCollisionObject::AccumulateWeightedBlend  // src: GUESS (confidence: low) (recursive child walk, weight accumulated into blend, SSE lerp of node vector; callee is bhkCollision)
+// name: BSVisit::TraverseScenegraphAVObjectsPostOrder<CalculateCOMAndMassFunctor>  // src: LE_MAP (matched by reading the code, confidence: high: children first, then sums mass-weighted centres; bhkRigidBody::CalculateTotalCenterOfMass uses it; LE map)
 // Recursive child-tree walk with fallback: finds matching node and blends vector into *(blend)
 #include "types/bhkCollisionObject.h"
 #include "types/bhkRigidBody.h"

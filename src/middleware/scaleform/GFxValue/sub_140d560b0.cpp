@@ -187,9 +187,9 @@ extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
             p.pad0 = 0;
             unsigned id = (int)depthNumber + 0x4000;
             p.id = id;
-            copy16(p.blk28, DAT_1420cd878);
+            copy16(p.blk28, GRenderer_Cxform_Identity_BlueAlpha);
             p.d4c = *(unsigned*)g_MapMenu_GetVisibleRect_float_2;
-            copy16(p.blk18, DAT_1420cd868);
+            copy16(p.blk18, GRenderer_Cxform_Identity);
             copy16(p.blk38, g_MapMenu_GetVisibleRect_vector);
             p.d48 = *(unsigned*)g_MapMenu_GetVisibleRect_float;
             p.d50 = 0;

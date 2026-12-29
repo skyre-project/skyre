@@ -49,7 +49,7 @@ extern "C" __int64* sub_14130b340(__int64* a1, __int64* a2) {
     __int64* r;
     unsigned char flags;
     Struct_14130b340_self* self = (Struct_14130b340_self*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    self->unk00 = DAT_141ae91a8;
+    self->unk00 = bnet_detail_CallbackImpl_1_SessionAuthResult_vftable;
     __int64 v5 = a2[1];
     __int64 v8;
     if (v5) {
@@ -85,7 +85,7 @@ extern "C" __int64* sub_14130b340(__int64* a1, __int64* a2) {
     self->unk4C8 = 0;
     self->unk78 = a2[0xF];
     self->unk4C0 = a2[0x98];
-    self->unk00 = DAT_141ae91c0;
+    self->unk00 = bnet_Callback_SessionAuthResult_vftable;
     *a1 = (__int64)self;
     a1[1] = (__int64)bnet_DeleteObject_0b720;
     return a1;

@@ -14,11 +14,11 @@ struct Struct_141552240_self {
 static_assert(sizeof(Struct_141552240_self) == 0x60, "Struct_141552240_self layout");
 }
 extern "C" void* DAT_1432309e0;
-extern "C" long long sub_141562800(void*, BSIStream*, void*, void*);
-extern "C" unsigned int sub_141562bf0(void*);
+extern "C" long long BSShaderPackageManager_LoadShadersFromStream(void*, BSIStream*, void*, void*);  // 141562800
+extern "C" unsigned int BSShaderPackageManager_FlushPendingShaders(void*);  // 141562bf0
 
 extern "C" char sub_141552240(Struct_141552240_self* self /* src: GUESS (medium) */, BSIStream* context /* src: GUESS (low) */) {
-    sub_141562800(g_BSShaderManager_Free_ptr, context, &self->unk28, &self->unk58);
-    sub_141562bf0(g_BSShaderManager_Free_ptr);
+    BSShaderPackageManager_LoadShadersFromStream(g_BSShaderManager_Free_ptr, context, &self->unk28, &self->unk58);
+    BSShaderPackageManager_FlushPendingShaders(g_BSShaderManager_Free_ptr);
     return 1;
 }

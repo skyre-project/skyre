@@ -1,4 +1,4 @@
-// name: GRectPacker::~GRectPacker_140e2c480  // src: GUESS (confidence: low) (frees the three paged lists and the list of packed rectangles)
+// name: GRasterizer::~GRasterizer  // src: GUESS (confidence: high) (frees gamma table, paged cells, sorted cells, sorted rows; is the Rasterizer member of both glyph classes)
 // Releases owned sub-objects through the global vtable (+0x60), zeroes the list fields, then tail-releases a1[1].
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names

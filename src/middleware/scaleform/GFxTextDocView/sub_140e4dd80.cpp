@@ -20,14 +20,14 @@ struct Struct_140e4dd80_record {
 };
 static_assert(sizeof(Struct_140e4dd80_record) == 0x40, "Struct_140e4dd80_record layout");
 }
-extern "C" long long sub_140e76f30(long long p /* src: GUESS (low) */, int v /* src: GUESS (low) */);
+extern "C" long long Scaleform_Render_Text_Highlighter_GetHighlighterPtr(long long p /* src: GUESS (low) */, int v /* src: GUESS (low) */);  // 140e76f30
 extern "C" GFxTextHighlightDesc* GFxTextHighlighter_CreateHighlighter(long long p /* src: GUESS (low) */, void* rec /* src: GUESS (low) */);  // 140e761c0
 
 extern "C" BSScaleformMovieLoadRecord* sub_140e4dd80(GFxTextDocView* self /* src: GUESS (medium) */) {
     long long child = (long long)((self->pHighlight));  // src: GUESS (low) field at +0x28 (unk28)
     if (!child)
         return nullptr;
-    long long rc = sub_140e76f30(child, 0x7fffffff);  // src: GUESS (low)
+    long long rc = Scaleform_Render_Text_Highlighter_GetHighlighterPtr(child, 0x7fffffff);  // src: GUESS (low)
     if (!rc) {
         long long owner = (long long)((self->pHighlight));  // src: GUESS (low) reloaded before the record is built
         char record[0x39];  // src: GUESS (low) request record passed to sub_140e761c0

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::CustomData::Value::CopyInto_141409f10  // src: GUESS (confidence: medium) (calls this->vfunc[+0x28], builds an object at out from this's +8/+0x10 fields, returns out)
 // sub_141409f10: calls this->vfunc[+0x28], builds an object at out from this's +8/+0x10 fields, returns out
 
@@ -28,9 +29,9 @@ extern "C" char DAT_141b105e8[];
 
 extern "C" void* sub_141409f10(Struct_141409f10_self* self, Struct_141409f10_out* out) {
     (*(void (**)(void*))(*(char**)self + 0x28))(self);
-    out->unk00 = DAT_141b10480;
+    out->unk00 = bnet_CustomData_Value_vftable;
     out->unk08 = self->unk08;
-    out->unk00 = DAT_141b105e8;
+    out->unk00 = bnet_CustomData_Int32Value_vftable;
     out->unk10 = self->unk10;
     return out;
 }

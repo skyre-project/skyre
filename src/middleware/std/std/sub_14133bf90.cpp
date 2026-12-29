@@ -23,13 +23,13 @@ static_assert(offsetof(SharedSearch, search) == 0x10, "layout");
 }
 
 extern "C" void BSFixedString_Release(const char** string);  // 140eb1100: BSFixedString::~BSFixedString
-extern "C" void sub_141336f00(void* parameters);  // ~CatalogSearchParams
+extern "C" void bnet_Mods_SearchBundlesParams_dtor(void* parameters);  // 141336f00: ~CatalogSearchParams
 extern "C" void BSTArray_dtor_85690(void* results);  // 140585690: ~BSTArray
 
 extern "C" void sub_14133bf90(SharedSearch* self) {
     Search* search = &self->search;
     BSTArray_dtor_85690(search->results);
-    sub_141336f00(search->parameters);
+    bnet_Mods_SearchBundlesParams_dtor(search->parameters);
     search->onFinished.Tidy();
     BSFixedString_Release(&search->name);
 }

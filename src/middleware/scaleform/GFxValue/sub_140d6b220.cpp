@@ -25,9 +25,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140d6b220(void* self, unsigned char flags) {
     Struct_140d6b220_p* p = (Struct_140d6b220_p*)self;
-    p->unk00 = DAT_141a2c760;
-    p->unk20 = DAT_141a2c7a8;
-    p->unk98 = DAT_141a2c850;
+    p->unk00 = GASPrototype_GASArrayObject_GASEnvironment_vftable;
+    p->unk20 = GASPrototype_GASArrayObject_GASEnvironment_vftable_20;
+    p->unk98 = GASPrototype_GASArrayObject_GASEnvironment_vftable_98;
     GASPrototypeBase_dtor((Rec*)&p->unk98);
     GASArrayObject_dtor(self);
     if (flags & 1) {

@@ -3,6 +3,7 @@
 #include "types/Struct_140d16ab0.h"
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a346c0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140db92c0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -24,8 +25,8 @@ extern "C" GVClass_141a346c0* sub_140db92c0(void* a1, GASEnvironment* a2) {
     if (!r)
         return r;
     GASObject_ctor_10f50((void**)r, a2);
-    *(void**)r = DAT_141a346c0;
-    r->unk20 = DAT_141a34708;
+    *(void**)r = GASAsBroadcaster_vftable;
+    r->unk20 = GASAsBroadcaster_vftable_GASObjectInterface;
     unsigned long long v = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 0x13);
     (*(void (**)(void*, char*, unsigned long long))((Struct_140db92c0_unk20*)r->unk20)->unk68)(&r->unk20, (char*)&a2->StringContext_pContext, v);
     return r;

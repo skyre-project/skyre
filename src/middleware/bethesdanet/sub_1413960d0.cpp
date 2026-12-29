@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1413960d0_a1) == 0x10, "Struct_1413960d0_a1 layout")
 }
 
 extern "C" long long FixedString_FixedString_Move_86720(long long a1, long long a2);  // 141386720
-extern "C" long long sub_141397730(void* a1, long long a2, void* a3);
+extern "C" long long bnet_NotificationUser_OnConnectFailed(void* a1, long long a2, void* a3);  // 141397730
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
@@ -50,7 +50,7 @@ extern "C" void sub_1413960d0(Struct_1413960d0_a1* self /* src: GUESS (medium) *
         if (local.buf[2] != local.buf[0]) {
             v5 = (void*)local.buf[0];
         }
-        sub_141397730(unk08, local.f10, v5);
+        bnet_NotificationUser_OnConnectFailed(unk08, local.f10, v5);
     } else {
         if (_InterlockedExchange8((volatile char*)&unk08->unk11, 1) == 0) {
             (*(void (**)(void*))(*(uint64_t*)unk08 + 0x20))(unk08);

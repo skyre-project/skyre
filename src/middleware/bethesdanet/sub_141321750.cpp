@@ -1,6 +1,7 @@
 // name: bnet::Session::LoginExternal  // src: GUESS (confidence: medium) (the operation's name)
 // Logs a user in with the account of a platform.
 #include "bnet_session_login.h"
+#include "global_names.h"
 
 using bnet::user_request::Operation;
 using bnet::user_request::Source;
@@ -15,7 +16,7 @@ extern "C" void* DAT_143358f98;  // what the lookup finds for a user without a s
 
 extern "C" Operation* sub_141321750(Operation* result, unsigned long long user, const ExternalAccount* account, const char* token, const Source* source) {
     return bnet::StartLogin(
-        result, user, source, bnet_MakeOperation_AndQueueCallback_1f0b0, DAT_143358f98,
+        result, user, source, bnet_MakeOperation_AndQueueCallback_1f0b0, g_bnet_Account_NoSession,
         [=](void* memory, msvc::SharedPointer* session, bnet::SessionService* service, bnet::TaskList* const* list, bnet::OwnedPointer* callback) {
             return bnet_ExternalLoginOperation_ctor(memory, session, account, token, service, list, callback);
         },

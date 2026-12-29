@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_1407b73d0_refObj) == 0x100, "Struct_1407b73d0_refObj
 }
 #define F_(T, p, o) (*(T*)((char*)(p) + (o)))
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
-extern "C" void* sub_140701340(AIProcess*);
+extern "C" void* AIProcess_GetCrimeReaction(AIProcess*);  // 140701340
 extern "C" void AIProcess_SetCrimeReaction(void*, void*);  // 140701320
 extern "C" void* ExtraDataList_GetPlayerCrimeList(void*);  // 140164df0
 extern "C" void BSSimpleList_RemoveAll_7f600(void*, void*, void*);  // 14017f600
@@ -415,7 +415,7 @@ void Crime::ClearActorKnowList() {
             Struct_1407b73d0_refObj* refObj = (Struct_1407b73d0_refObj*)handleRef.obj;  // src: GUESS (medium) object behind handle
             if (refObj) {
                 AIProcess* ownerLink = (AIProcess*)refObj->unkF8;  // src: GUESS (medium) back-link to owner
-                if (ownerLink && sub_140701340(ownerLink) == (char*)self) AIProcess_SetCrimeReaction(refObj->unkF8, 0);
+                if (ownerLink && AIProcess_GetCrimeReaction(ownerLink) == (char*)self) AIProcess_SetCrimeReaction(refObj->unkF8, 0);
                 Struct_140339670* chainHead = (Struct_140339670*)ExtraDataList_GetPlayerCrimeList(&refObj->unk70);  // src: GUESS (medium) list head
                 if (chainHead) {
                     Struct_140339670* chainNext = chainHead->unk08;  // src: GUESS (medium) second node
@@ -505,7 +505,7 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
             if (!actor || !((TESObjectREFR*)actor)->IsDead(true))
                 ok = false;
             else if (char* proc = actor->unkF8)  // src: GUESS (medium) (actor's current process)
-                if (sub_140701340((AIProcess*)proc) == (char*)record)
+                if (AIProcess_GetCrimeReaction((AIProcess*)proc) == (char*)record)
                     ok = false;
             ReleaseRef((TESObjectREFR*)actor);
             if (++i >= record->actorHandles.size)
@@ -647,9 +647,9 @@ int Crime::CalculateValueofStolenItem() {
     return 0;
 }
 
-// sub_1407b7810  name: Crime::IsCrimeViolent  // src: FO4_PDB (?IsCrimeViolent@Crime@@QEAA_NXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.9, 7.9 above the next one)
+// sub_1407b7810  name: Crime::IsCrimeViolent  // src: GUESS (confidence: high) (true for crime types 3 and 4; passed as the violent flag when crime gold is changed)
 // sub_1407b7810: returns true if *(uint32_t*)(self + 4) is 3 or 4
-bool Crime::IsCrimeViolent() {
+bool Crime::IsCrimeViolent_b7810() {
     SKD_FN(1407b7810);
     const Struct_14074cec0* self = (const Struct_14074cec0*)this;
     return (unsigned int)((const uint32_t)self->unk04 - 3) <= 1;

@@ -57,7 +57,7 @@ extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
 extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);  // 140aa4730
 extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* a2, __m128* a3, float a4);  // 140aa4ee0
 extern "C" void hkbHandle_getWorldFromHandleTransform(char* a1, char* a2, __m128* a3, char* a4, int a5);  // 140b1e440
-extern "C" void sub_140b1e810(Struct_140afbaa0* a1, char* a2, float t);
+extern "C" void hkbHandle_getExtrapolatedWorldFromHandle(Struct_140afbaa0* a1, char* a2, float t);  // 140b1e810
 extern "C" unsigned char hkbHandle_areHandlesSame(char* a, char* b);  // 140b1e980
 
 extern "C" __m128 DAT_1417ed6c0;
@@ -91,7 +91,7 @@ extern "C" void sub_140afbaa0(
 
     Struct_140afbaa0* v7 = (Struct_140afbaa0*)a5->unk30;
     if (v7->unk18 != nullptr && a5->unk48 > 0.0f) {
-        sub_140b1e810(v7, (char*)&localTransform, a5->unk48);
+        hkbHandle_getExtrapolatedWorldFromHandle(v7, (char*)&localTransform, a5->unk48);
     } else {
         int v9;
         char* v10;

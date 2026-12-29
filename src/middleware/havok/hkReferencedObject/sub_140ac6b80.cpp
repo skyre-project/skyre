@@ -31,7 +31,7 @@ extern "C" unsigned DAT_14325a844;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void hkaRagdollInstance_removeFromWorld(hkaRagdollInstance*);  // 140bf4cf0
 extern "C" void hkbRagdollDriver_discardRagdollPoseWS(hkbRagdollDriver*);  // 140aca2d0
-extern "C" void sub_140bf0ed0(void*);
+extern "C" void hkaRagdollRigidBodyController_dtor(void*);  // 140bf0ed0
 extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
 extern "C" void hkBitField_setSizeAndFill(void*, int, int);  // 140bec840
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_clear(void*);  // 140aa6680
@@ -45,7 +45,7 @@ extern "C" void sub_140ac6b80(hkbRagdollDriver* self, hkaRagdollInstance* nw) {
         hkbRagdollDriver_discardRagdollPoseWS(self);
         void* r = (void*)self->ragdollPoweredController;
         if (r) {
-            sub_140bf0ed0(r);
+            hkaRagdollRigidBodyController_dtor(r);
             hkMemoryAllocator* pm = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
             pm->blockFree(r, 0x70);
         }

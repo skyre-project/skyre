@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414322e0: vtable-setting teardown; releases callback at +0x198/+0x1a0, then tail-calls base dtor sub_1414321a0.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1414322e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -25,10 +26,10 @@ extern "C" void bnet_SessionStepsBase_dtor(char* self);  // 1414321a0
 
 extern "C" void sub_1414322e0(Struct_1414322e0_a1* self) {
     try {
-        *(void**)self = DAT_141b15c58;
-        self->unk18 = DAT_141b15ca8;
+        *(void**)self = bnet_SessionSteps_vftable;
+        self->unk18 = bnet_SessionSteps_vftable_for_IJobCollection;
         char* unk120 = (char*)&self->unk120;
-        *(void**)unk120 = DAT_141b15cb8;
+        *(void**)unk120 = bnet_SessionSteps_vftable_for_Observable;
         bnet_Subscription_Detach(unk120);
         void (*function)(void*) = *(void (**)(void*))(&self->unk1A0);
         if (function)

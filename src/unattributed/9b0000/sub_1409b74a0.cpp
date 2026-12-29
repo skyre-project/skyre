@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1409b74a0_dst) == 0x28, "Struct_1409b74a0_dst layout
 }
 
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
-extern "C" long long sub_1409b8f50(void* obj /* src: GUESS (low) */);
+extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(void* obj /* src: GUESS (low) */);  // 1409b8f50
 
 namespace {
 struct RefPtr {
@@ -30,7 +30,7 @@ struct RefPtr {
             _InterlockedIncrement(*src);
     }
     __forceinline ~RefPtr() {
-        sub_1409b8f50((char*)p);
+        BSTSmartPointerIntrusiveRefCount_Release((char*)p);
     }
 };
 
@@ -40,7 +40,7 @@ struct SubObj {
         BSFixedString_ctor_b1040(&p, (void*)src);
     }
     __forceinline ~SubObj() {
-        sub_1409b8f50(p);
+        BSTSmartPointerIntrusiveRefCount_Release(p);
     }
 };
 

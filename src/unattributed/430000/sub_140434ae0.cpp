@@ -45,7 +45,7 @@ struct Struct_140434ae0_entries {
 static_assert(sizeof(Struct_140434ae0_entries) == 0x10, "Struct_140434ae0_entries layout");
 }
 
-extern "C" void sub_14042ee60(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_2ee60(void* base, void* val, unsigned int param3);  // 14042ee60
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
@@ -83,7 +83,7 @@ extern "C" long long sub_140434ae0(Struct_140434ae0_arr* arr /* src: GUESS (medi
                         rc = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000, 0x30000001);
                     } while (rc != 0x30000001);
                     // last reference dropped: hand the object to sub_14042ee60 (BSResource_PushToSpinLockedSlot)
-                    sub_14042ee60(&mgr->unk1F8, obj, mgr->unk228 + 1);
+                    BSResource_EntryQueue_Push_2ee60(&mgr->unk1F8, obj, mgr->unk228 + 1);
                 }
             L13:
                 ++entries;

@@ -7,7 +7,7 @@
 #include "types/NiAllocator.h"
 #include "types/BSTextureDB.h"
 extern "C" char DAT_1431a4fb0[];
-extern "C" void sub_140fd83c0();
+extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases();  // 140fd83c0
 
 // sub_140fd6590  name: BSTextureDB::PurgeUnusedTextures  // src: FO4_PDB (BSTextureDB::PurgeUnusedTextures; confidence: high; stands at the same place in 2 paired functions; size 1.0)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -15,6 +15,6 @@ extern "C" void sub_140fd83c0();
 void BSTextureDB::PurgeUnusedTextures(char* a) {
     SKD_FN(140fd6590);
     char* cacheRoot = *(char**)(DAT_1431a4fb0);
-    ((void (*)(char*, unsigned long long))sub_140fd83c0)(cacheRoot, (unsigned long long)((unsigned int)((unsigned char)(unsigned long long)(a))));
+    ((void (*)(char*, unsigned long long))BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases)(cacheRoot, (unsigned long long)((unsigned int)((unsigned char)(unsigned long long)(a))));
     return;
 }

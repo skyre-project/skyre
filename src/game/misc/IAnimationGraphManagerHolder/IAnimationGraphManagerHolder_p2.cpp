@@ -165,9 +165,9 @@ static_assert(sizeof(Struct_1406b8190_container) == 0xA8, "Struct_1406b8190_cont
 }
 extern "C" int RagdollSystemUtils_InitRagdollFunctor_call(void* arg, void* elem);  // 1405560b0
 
-// sub_1406b7b30  name: Actor::VisitLockedArrayEntries  // src: GUESS (confidence: low) (queries an owner via vtable slot 2, walks an array under a spinlock at +0xa0, calls a per-element ca)
+// sub_1406b7b30  name: IAnimationGraphManagerHolder::ChangeRagdollMotion  // src: GUESS (confidence: medium) (runs RagdollSystemUtils::ChangeMotionOnAttachments over every graph; argument is a motion type and a flag)
 // Vtable query -> TLS-flag-guarded lock section over an array walk, then refcount release.
-__int64 IAnimationGraphManagerHolder::VisitLockedArrayEntries(unsigned int* target /* src: GUESS (low) */) {
+__int64 IAnimationGraphManagerHolder::ChangeRagdollMotion(unsigned int* target /* src: GUESS (low) */) {
     SKD_FN(1406b7b30);
     __int64 queryResult;  // src: GUESS (medium) return of vtable slot 2
     Struct_1406b7b30_ownerRef* ownerRef = 0;  // src: GUESS (medium) object handed back by the query, released at the end
@@ -199,11 +199,11 @@ __int64 IAnimationGraphManagerHolder::VisitLockedArrayEntries(unsigned int* targ
     return queryResult;  // src: GUESS (low)
 }
 
-// sub_1406b7c40  name: Actor::VisitCollisionObjects  // src: GUESS (confidence: low) (iterates a locked, ref-counted element array calling a visitor until it returns 0; physics-related c)
+// sub_1406b7c40  name: IAnimationGraphManagerHolder::HasRagdoll  // src: GUESS (confidence: medium) (runs RagdollSystemUtils::HasRagdollFunctor over every graph; callers test the resulting flag before ragdoll work)
 // sub_1406b7c40 -- fetch a ref-counted container via self->vfn[0x10](&holder); if ok, under alloc-tag 0x3a and a scoped
 // recursive lock (obj+0xa0) call sub_140555f30(arg, &elem[i]) over the container's elements (obj+0x48 inline / ptr if +0x40>=0,
 // count at +0x50) while each call returns 1; then release the holder (xadd -1 -> vfn[0](p,1)).
-void IAnimationGraphManagerHolder::VisitCollisionObjects(void* arg) {
+void IAnimationGraphManagerHolder::HasRagdoll(void* arg) {
     SKD_FN(1406b7c40);
     struct {
         char* p;
@@ -314,11 +314,11 @@ void IAnimationGraphManagerHolder::ForEachContainerElement(Struct_1405561a0* cal
     }
 }
 
-// sub_1406b8190  name: IAnimationGraphManagerHolder::VisitRefCountedContainer  // src: GUESS (confidence: low) (fetches a refcounted container via vfn[0x10], loops elements through a callback until it returns 0, )
+// sub_1406b8190  name: IAnimationGraphManagerHolder::InitRagdoll  // src: GUESS (confidence: medium) (runs RagdollSystemUtils::InitRagdollFunctor over every graph; called on death, knockdown and load)
 // sub_1406b8190 -- fetch a ref-counted container via self->vfn[0x10](&holder); if ok, under alloc-tag 0x3a and a scoped
 // recursive lock (obj+0xa0) call sub_1405560b0(arg, &elem[i]) over the container's elements (obj+0x48 inline / ptr if +0x40>=0,
 // count at +0x50) while each call returns 1; then release the holder (xadd -1 -> vfn[0](p,1)).
-void IAnimationGraphManagerHolder::VisitRefCountedContainer(void* context /* src: GUESS (low) */) {
+void IAnimationGraphManagerHolder::InitRagdoll(void* context /* src: GUESS (low) */) {
     SKD_FN(1406b8190);
     struct {
         char* p;

@@ -58,7 +58,7 @@ extern "C" unsigned long long GFxTextDocView_GetLineOffset(char* doc, unsigned i
 extern "C" unsigned int GFxTextDocView_GetLinesCount(char* doc);  // 140e4da50
 extern "C" long long GFxTextDocView_SetDefaultTextAndParaFormat(char* doc, unsigned long long pos);  // 140e4fc20
 extern "C" char* GFxTextDocView_SetSelection(char* doc, unsigned long long start, unsigned long long end);  // 140e4fe30
-extern "C" bool sub_140e511a0(char* self, unsigned long long pos, float* rect, unsigned int* line, unsigned int* a5,
+extern "C" bool GFxTextEditorKit_CalcCursorRectOnScreen(char* self, unsigned long long pos, float* rect, unsigned int* line, unsigned int* a5,
                               bool a6, unsigned int* a7);
 extern "C" void GFxTextEditorKit_CopyToClipboard(Struct_140e52460* self, unsigned long long start, unsigned long long end, bool a4);  // 140e51400
 extern "C" unsigned long long GFxTextEditorKit_PasteFromClipboard(Struct_140e52460* self, unsigned long long start, unsigned long long end, bool a4);  // 140e53160
@@ -132,7 +132,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
                 pos = selA < selB ? selA : selB;
                 goto move;
             }
-            if (!sub_140e511a0((char*)self, self->unk30, (float*)&buf, &line, 0, true, 0))
+            if (!GFxTextEditorKit_CalcCursorRectOnScreen((char*)self, self->unk30, (float*)&buf, &line, 0, true, 0))
                 goto move;
             if (line == 0) {
                 pos = 0;
@@ -150,7 +150,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
                 pos = selA > selB ? selA : selB;
                 goto move;
             }
-            if (!sub_140e511a0((char*)self, self->unk30, (float*)&buf, &line, 0, true, 0))
+            if (!GFxTextEditorKit_CalcCursorRectOnScreen((char*)self, self->unk30, (float*)&buf, &line, 0, true, 0))
                 goto move;
             ln = line + 1;
             if (ln >= GFxTextDocView_GetLinesCount((char*)self->unk10)) {
@@ -165,7 +165,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
         case 8: {  // page up
             buf.a = 0;
             buf.b = 0;
-            if (!sub_140e511a0((char*)self, self->unk30, (float*)&buf, &line, 0, true, 0))
+            if (!GFxTextEditorKit_CalcCursorRectOnScreen((char*)self, self->unk30, (float*)&buf, &line, 0, true, 0))
                 goto move;
             hx = self->unk68;
             if (0.0f > hx)
@@ -182,7 +182,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
         case 9: {  // page down
             buf.a = 0;
             buf.b = 0;
-            if (!sub_140e511a0((char*)self, self->unk30, (float*)&buf, &line, 0, true, 0))
+            if (!GFxTextEditorKit_CalcCursorRectOnScreen((char*)self, self->unk30, (float*)&buf, &line, 0, true, 0))
                 goto move;
             hx = self->unk68;
             if (0.0f > hx)

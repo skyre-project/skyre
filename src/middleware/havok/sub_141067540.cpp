@@ -128,7 +128,7 @@ extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420ced78;
 extern "C" float DAT_1420ced7c;
 extern "C" float DAT_1420ced80;
-static const float DAT_1419f68f0 = 1.41421354f;  // not in initdata: value read from the exe
+static const float kSqrt2 = 1.41421354f;  // not in initdata: value read from the exe
 extern "C" float DAT_1418e0cd0;
 extern "C" float DAT_1417fde5c;
 extern "C" float DAT_1420c288c;
@@ -218,8 +218,8 @@ extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterContro
         BSBound* ext = (BSBound*)BSBound_Find(shapeSrc);
         if (ext) {
             float s = *(float*)&a2->scale;
-            hz = (s * ext->extents.z) * DAT_1419f68f0;
-            hx = (s * ext->extents.x) * DAT_1419f68f0;
+            hz = (s * ext->extents.z) * kSqrt2;
+            hx = (s * ext->extents.x) * kSqrt2;
             hy = v13 * kFloat_0p7071068;
         }
         alignas(16) __m128 he = _mm_set_ps(0.0f, hz * kFloat_0p0142875, hy * kFloat_0p0142875, hx * kFloat_0p0142875);

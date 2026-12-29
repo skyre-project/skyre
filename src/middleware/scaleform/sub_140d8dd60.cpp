@@ -25,8 +25,8 @@ extern "C" void sub_140d8dd60(GASPrototype_GASTextFieldObject_GASEnvironment* se
     self->unk78 = DAT_141a2f910;
     GASPrototypeBase_dtor((Rec*)&self->unk78);
     Opaque_140d8dd60_v3* v3 = (Opaque_140d8dd60_v3*)(self->unk70);
-    self->unk00 = DAT_141a2f730;
-    self->unk20 = DAT_141a2f778;
+    self->unk00 = GASTextFieldObject_vftable;
+    self->unk20 = GASTextFieldObject_vftable_GASObjectInterface;
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v3);
     int* p = (int*)self->unk68;
     if (p) {

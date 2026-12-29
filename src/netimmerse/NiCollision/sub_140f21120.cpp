@@ -45,7 +45,7 @@ extern "C" long long NiCollisionData_TestOBBCollisions(void* a1, float a2, void*
 extern "C" unsigned int NiCollisionData_GetCollisionTestType(char* a1, NiCollisionTarget* a2);  // 140f241d0
 extern "C" char NiCollisionUtils_BoundingVolumeTestIntersect(float a1, NiAVObject* a2, NiAVObject* a3);  // 140f247c0
 extern "C" long long sub_140f24aa0(float f, void* a2, NiCollisionTarget* a3, void* a4);
-extern "C" char sub_140f24da0(float a1, NiCollisionRecord* a2, void* a3, void* a4);
+extern "C" char NiCollisionUtils_TriToBndVolTestIntersect(float a1, NiCollisionRecord* a2, void* a3, void* a4);  // 140f24da0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Struct_140f20b20* contactA /* src: GUESS (medium) */, Struct_140f20b20* contactB /* src: GUESS (medium) */, Struct_140f20b20* hitFlag /* src: GUESS (medium) */) {
@@ -80,10 +80,10 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
     case 2u: {
         CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->unk40;  // src: GUESS (medium)
         if (!colObjA->worldVertices)
-            return (unsigned char)sub_140f24da0(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
+            return (unsigned char)NiCollisionUtils_TriToBndVolTestIntersect(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
         Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
         if (!colObjB->unk60)
-            return (unsigned char)sub_140f24da0(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
+            return (unsigned char)NiCollisionUtils_TriToBndVolTestIntersect(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
         NiCollisionData_UpdateWorldVertices(colObjA);
         NiCollisionData_UpdateWorldVertices(colObjB);
         ((void (*)(char*, unsigned int))NiCollisionData_CreateOBB)((char*)colObjA, contactA->unk1C);
@@ -126,7 +126,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
     }
     case 5u:
     case 6u:
-        return (unsigned char)sub_140f24da0(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
+        return (unsigned char)NiCollisionUtils_TriToBndVolTestIntersect(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
     case 7u: {
         if (!NiCollisionUtils_BoundingVolumeTestIntersect(distance, (NiAVObject*)nodeA, (NiAVObject*)nodeB))
             return 0;

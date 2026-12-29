@@ -305,7 +305,7 @@ extern "C" float Actor_GetVoiceRecoveryTime(char* a);  // 1406d92b0
 extern "C" void TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(void* disp, Actor* obj, unsigned arg, unsigned char fa, unsigned char fb);  // 140669050
 extern "C" char* DAT_14219e5c0;
 extern "C" void* DAT_143242650;
-extern "C" unsigned int sub_1406d9250(char* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 extern "C" char DAT_1420b485c[];
 extern "C" long long SourceActionMap_DoAction(Actor*, int);  // 1405c2bf0
 namespace {
@@ -843,7 +843,7 @@ bool ActorMagicCaster::IsCastingShout() {
     SKD_FN(1405c0860);
     Actor* actor = this->actor;  // src: GUESS (high)
     if (actor) {
-        if (sub_1406d9250((char*)actor)) {
+        if (Actor_GetCurrentVoiceState((char*)actor)) {
             MagicItem* spell = this->currentSpell;  // src: GUESS (high)
             if (spell) {
                 if (((int (*)(void*))(*(const MagicItem_vtbl**)(spell))->GetSpellType)(spell) == 0xB)

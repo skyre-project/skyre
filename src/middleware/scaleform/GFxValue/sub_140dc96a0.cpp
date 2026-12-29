@@ -116,7 +116,7 @@ extern "C" void GFxTextParagraphFormat_FreeTabStops(char* self);  // 140dfeaf0
 extern "C" void GFxTextFormat_SetEnabled(char* self, unsigned char v);  // 140e00240
 extern "C" char* GFxTextFormat_SetFontList_003e0(char* a1, const char* a2, unsigned long long a3);  // 140e003e0
 extern "C" void GFxTextFormat_SetItalic(char* self, unsigned char v);  // 140e00740
-extern "C" void sub_140e007d0(char* self, unsigned char v);
+extern "C" void GFxTextFormat_SetKerning(char* self, unsigned char v);  // 140e007d0
 extern "C" void sub_140e00950(char* a, char* b, char* c);
 extern "C" void GFxTextFormat_SetUnderline(char* self, unsigned char v);  // 140e00970
 extern "C" int GFxTextFormat_SetUrl_009d0(char* a1, const char* a2, unsigned long long a3);  // 140e009d0
@@ -453,7 +453,7 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
                     GASValue_DropRefs(&v81.type);
                     v81.type = 2;
                     v81.b = b;
-                    sub_140e007d0((char*)&a1->unk48, b);
+                    GFxTextFormat_SetKerning((char*)&a1->unk48, b);
                 } else {
                     a1->unk88 &= 0xF7u;
                     a1->unk8A &= 0xFF7Fu;

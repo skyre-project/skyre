@@ -1,4 +1,4 @@
-// name: BlendController::GetClampedWeight  // src: GUESS (confidence: low) (Crossfades two indexed slots when flag 0x10 is set, otherwise clamps a per-index float to [0,1] with)
+// name: hkbBlenderGeneratorUtils::getGeneratorWeight  // src: GUESS (confidence: high) (parametric interval weight or the child's clamped, optionally smoothed weight of a hkbBlenderGenerator)
 // Weight/blend getter with crossfade and optional smoothstep curve
 #include "types/hkbBlenderGenerator.h"
 #include <stdint.h>

@@ -19,9 +19,9 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" void sub_1406043d0(void* p);
-extern "C" Struct_140352f10* sub_140606890(int a1, long long a2);
-extern "C" unsigned int sub_140648f30(void* a, void* b, void* c);
+extern "C" void GetCreationClubContentIds(void* p);  // 1406043d0
+extern "C" Struct_140352f10* DownloadAll_OnDownloadListReady(int a1, long long a2);  // 140606890
+extern "C" unsigned int StartContentDownload(void* a, void* b, void* c);  // 140648f30
 extern "C" void MessageBoxMenu_CloseMessage(MessageBoxData* p);  // 140963370
 extern "C" void* CreationsMenu_OnDownloadsFinished(bool a, bool b);  // 140607700
 
@@ -37,11 +37,11 @@ extern "C" void sub_140606da0() {
 
     BSTArrayHeapAllocator_ctor(arrData);
     BSTArrayBase_ctor(&arrCount);
-    sub_1406043d0(arrData);
+    GetCreationClubContentIds(arrData);
     callTable[0] = std_BSPlatform_BNetResult_int_vftable_2;
-    callTable[1] = (void*)sub_140606890;
+    callTable[1] = (void*)DownloadAll_OnDownloadListReady;
     callTable[7] = callTable;
-    if (sub_140648f30(g_GlobalSingleton_ctor_ptr, arrData, callTable)) {
+    if (StartContentDownload(g_GlobalSingleton_ctor_ptr, arrData, callTable)) {
         MessageBoxData* held = (MessageBoxData*)g_ShowDownloadWaitingMessageBox_pMessageBoxData;  // src: GUESS (medium) previously held object
         if (held) {
             g_ShowDownloadWaitingMessageBox_pMessageBoxData = 0;

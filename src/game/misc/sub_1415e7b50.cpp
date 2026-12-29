@@ -1,4 +1,4 @@
-// name: CopyVec4ToOffset0C  // src: GUESS (confidence: low) (a 16-byte copy helper; the name is from what the body does, the callers are not identified)
+// name: UI_element::SetRect  // src: GUESS (confidence: high) (copies four floats into left, top, right and bottom)
 // sub_1415e7b50: copies four 32-bit words from the source block into the destination block, starting at offset 0C.
 // The source words are read first, then written in order, all as 4-byte accesses.
 

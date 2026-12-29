@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140221db0_node) == 0x40, "Struct_140221db0_node layo
 }
 
 struct L;
-extern "C" void sub_140222900(L* self);
+extern "C" void BSSimpleList_dtor(L* self);  // 140222900
 extern "C" void BSTSmartPointerArray_dtor_22980(void* self);  // 140222980
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -82,11 +82,11 @@ extern "C" void sub_140221db0(Struct_140221db0_list* list /* src: GUESS (medium)
             list->unk08 = next->unk08;
             list->unk00 = next->unk00;
             next->unk08 = nullptr;
-            sub_140222900((L*)next);
+            BSSimpleList_dtor((L*)next);
             operator_delete_sized(next, 0x10);
         } else {
             list->unk00 = nullptr;
         }
     }
-    sub_140222900((L*)list);
+    BSSimpleList_dtor((L*)list);
 }

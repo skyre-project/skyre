@@ -10,7 +10,7 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" char* bnet_ContentDetails_ctor(char* a1);  // 14134f4e0
+extern "C" char* bnet_Mods_ContentBase_ctor(char* a1);  // 14134f4e0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
 extern "C" long long std_vector_Reallocate_03c00(long long* a1, long long a2);  // 141403c00
@@ -46,7 +46,7 @@ struct Elem5768 {
     uint64_t c;
 
     __forceinline Elem5768() {
-        bnet_ContentDetails_ctor((char*)this);
+        bnet_Mods_ContentBase_ctor((char*)this);
         a = 0;
         b = 0;
         c = 0;
@@ -102,11 +102,11 @@ extern "C" bool sub_1413ec100(
             if (!a6) {
                 FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], a2);
                 *(uint64_t*)a1[2] = 0x1000000010002ULL;
-                if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+                if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                         bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
                     }
-                    if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                    if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                         bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
                     }
                 }
@@ -115,11 +115,11 @@ extern "C" bool sub_1413ec100(
             if (!a5) {
                 FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], a2);
                 *(uint64_t*)a1[2] = 0x1000000010001ULL;
-                if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+                if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                         bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
                     }
-                    if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                    if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                         bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
                     }
                 }

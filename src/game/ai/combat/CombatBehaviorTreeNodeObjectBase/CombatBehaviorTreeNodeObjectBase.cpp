@@ -1742,7 +1742,7 @@ extern "C" void CombatBehaviorThread_Ascend(char* self);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, bool b);  // 1408732d0
 extern "C" void CombatBehaviorFallbackSelector_NextChildSelector_Enter(char* a);  // 14055f210
 extern "C" long long CombatBehaviorParallel_dtor(clib::BSTArray<void>* owner);  // 1408701a0
-extern "C" void sub_140874bc0(void* obj, void* out);
+extern "C" void CombatBehaviorStack_Allocate(void* obj, void* out);  // 140874bc0
 extern "C" __int64 CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorIdle(void* p, BGSLoadGameBuffer* arg);  // 140870740
 namespace {
 struct CountGuard {
@@ -1782,7 +1782,7 @@ struct InitFooter_1408799b0 {
 };
 }
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* self);  // 140855090
-extern "C" void sub_140875cb0(void* self, BGSLoadGameBuffer* stream);
+extern "C" void CombatAcquireItem_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140875cb0
 extern "C" char* CombatBehaviorAcquireResource_ctor_71f20(char* a);  // 140871f20
 extern "C" void* CombatBehaviorAcquireResource_LoadGame(char* p, BGSLoadGameBuffer* a3);  // 140872420
 extern "C" void CombatDisableAimController_Create(void* p, int z);  // 1408bb700
@@ -1928,7 +1928,7 @@ struct DualPtr_140881f30 {
 }
 extern "C" bool CombatUtilities_IsStaggeredOrRecoiling(char* a);  // 14086aa30
 extern "C" void CombatBehaviorThread_Descend(char* a, char* b);  // 140872ff0
-extern "C" bool sub_14087f8f0(char* a);
+extern "C" bool CombatBehaviorContextBlock_CheckStopBlocking(char* a);  // 14087f8f0
 extern "C" float DAT_14324430c;
 namespace {
 
@@ -2248,7 +2248,7 @@ extern "C" void BSFixedString_Release_On_a2690(void);  // 1417a2690
 #pragma comment(linker, "/alternatename:sub_140639f00_full=sub_140639f00")
 extern "C" void* sub_140639f00_full(char* buf, const void* src, unsigned n, unsigned a4, unsigned a5);
 extern "C" char CombatBehaviorContextMagic_CheckAim(CombatBehaviorTreeNode* self, float value);  // 1408b4b00
-extern "C" bool sub_14080ba70(char* a);
+extern "C" bool CombatProjectileAimController_CheckRange(char* a);  // 14080ba70
 extern "C" float DAT_1420a2b30;
 extern "C" float DAT_1420a2a70;
 extern "C" void sub_1408b4520(void* obj /* src: GUESS (low) */);
@@ -2411,7 +2411,7 @@ __forceinline void ReleaseRef(char* ref /* src: GUESS (medium) */) {
 }
 extern "C" char DAT_1432557e8[];
 extern "C" void BSFixedString_Release_On_a2980(void);  // 1417a2980
-extern "C" unsigned int sub_1406d9250(char* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 // CombatBehaviorTreeNodeObjectBase::AbortCast
 namespace {
 struct Hd {
@@ -2613,7 +2613,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorParallel(CombatBeha
 __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorParallel(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* arg /* src: GUESS (medium) */) {
     SKD_FN(140874ff0);
     char scratch[24];  // src: GUESS (low) // 24-byte out buffer for sub_140874bc0
-    sub_140874bc0(self, scratch);
+    CombatBehaviorStack_Allocate(self, scratch);
     return CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorIdle(self->stack.buffer + self->stackPos, arg);
 }
 
@@ -2833,7 +2833,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAcquireItem(Comba
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }
-    sub_140875cb0(&refSlot->unk08, stream);
+    CombatAcquireItem_LoadGame(&refSlot->unk08, stream);
     AITimer_LoadGame(&refSlot->unk28, stream);
     return ((void* (*)(float*, void*))AITimer_LoadGame)(&refSlot->unk20, stream);
 }
@@ -3621,7 +3621,7 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorBlockAttack(CombatBe
         if (now - timer[0] > timer[1] || CombatUtilities_IsStaggeredOrRecoiling(resolvedPtr)) {
             OffsetPtr targetOp = *(OffsetPtr*)((Struct_140882010_tls_6a0*)tls_6a0)->unk128;  // src: GUESS (medium)
             char* target = targetOp.base ? (*targetOp.base + targetOp.offset) : nullptr;  // src: GUESS (medium)
-            if (sub_14087f8f0(target)) {
+            if (CombatBehaviorContextBlock_CheckStopBlocking(target)) {
                 CombatBehaviorThread_Ascend(tls_6a0);
             }
         }
@@ -6863,7 +6863,7 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorCastConcentrationSpe
             behavior = 0;
         if (!((Struct_1408b75e0_behavior*)(*(char**)behavior))->unk30 ||
             ((CombatMagicCaster*)behavior->parent)->CheckStopCast((CombatController*)((Struct_1408b75e0_unk158*)threadState->unk158)->unk20) ||  // class: GUESS (confidence: medium) (read, not recorded)
-            (behavior->children != nullptr && !sub_14080ba70((char*)behavior->children)) ||
+            (behavior->children != nullptr && !CombatProjectileAimController_CheckRange((char*)behavior->children)) ||
             !CombatBehaviorContextMagic_CheckAim(behavior, fCombatMagicConcentrationFiringArcMult * fCombatMagicProjectileFiringArc)) {
             CombatBehaviorContextMagic_StopCast(behavior);
             CombatBehaviorThread_Ascend((char*)tls->unk6A0);
@@ -7899,7 +7899,7 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorCastShout() {
         guardPtr = resolved;
         target = resolved;
     }
-    unsigned int resolveRet = sub_1406d9250(target);  // src: GUESS (low)
+    unsigned int resolveRet = Actor_GetCurrentVoiceState(target);  // src: GUESS (low)
     bool shouldCleanup = (resolveRet == 0);  // src: GUESS (low)
     {
         // releases the reference taken on guardPtr when this scope ends

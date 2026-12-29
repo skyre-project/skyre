@@ -23,7 +23,7 @@ static_assert(offsetof(Struct_1412e2ad0_parameters, platforms) == 0x8, "Struct_1
 
 extern "C" Operation* bnet_MakeOperation_AndQueueCallback_da8c0(Operation* result, long long error, bnet::OwnedPointer* callback);  // 1412da8c0: an operation that has failed already
 extern "C" Struct_1412e2ad0_platforms* bnet_FixedVector_FixedVector_Copy_6be60(Struct_1412e2ad0_platforms* self, const Struct_1412e2ad0_platforms* other);  // 14126be60: copy constructor
-extern "C" long long sub_1412e9ed0(Struct_1412e2ad0_platforms* platforms);  // 0 or an error; destroys the list
+extern "C" long long bnet_Mods_ValidateHardwarePlatforms(Struct_1412e2ad0_platforms* platforms);  // 1412e9ed0: 0 or an error; destroys the list
 extern "C" void* bnet_Mods_GetCuratedListRequest_ctor(void* memory, msvc::SharedPointer* session, const Struct_1412e2ad0_parameters* parameters, bnet::OwnedPointer* callback);  // 1413599a0: constructor
 extern "C" void bnet_DeleteObject_d7280(void* request);  // 1412d7280: deletes it
 
@@ -33,7 +33,7 @@ extern "C" Operation* sub_1412e2ad0(Operation* result /* src: GUESS (high) */, u
         result, user, source, bnet_MakeOperation_AndQueueCallback_da8c0, bnet::user_request::IsEmpty,
         [parameters] {
             Struct_1412e2ad0_platforms copy;  // passed by value
-            return sub_1412e9ed0(bnet_FixedVector_FixedVector_Copy_6be60(&copy, &parameters->platforms));
+            return bnet_Mods_ValidateHardwarePlatforms(bnet_FixedVector_FixedVector_Copy_6be60(&copy, &parameters->platforms));
         },
         [parameters](void* memory, msvc::SharedPointer* session, bnet::OwnedPointer* callback) { return bnet_Mods_GetCuratedListRequest_ctor(memory, session, parameters, callback); },
         bnet_DeleteObject_d7280);

@@ -341,7 +341,7 @@ __forceinline char* WeatherImageSpaceInlined(char* weather /* src: GUESS (medium
 }
 extern "C" float DAT_141b5be28;
 extern "C" void sub_1415308a0(void* p);
-extern "C" void sub_141530a20(void* dst, void* src, float w);
+extern "C" void AccumulateVolumetricLighting(void* dst, void* src, float w);  // 141530a20
 extern "C" void sub_1414ebf80(char* a);
 namespace {
 __forceinline char* srcPtr(char* arr /* src: GUESS (low) */, unsigned idx /* src: GUESS (low) */, char* dflt /* src: GUESS (low) */) {
@@ -584,7 +584,7 @@ struct RC {
     volatile long rc;
 };
 }
-extern "C" void sub_1404195d0(void* p);
+extern "C" void BSSimpleList_SkySound_dtor(void* p);  // 1404195d0
 extern "C" void operator_delete_sized(void* p, unsigned int size);  // 1415a743c
 namespace {
 // Struct_140418f10_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -936,7 +936,7 @@ void Sky::UpdateHDRValues() {
         BGSLensFlare* weatherData = (BGSLensFlare*)(weather->sunGlareLensFlare);  // src: GUESS (low)
         sub_140419fa0(weatherData ? (char*)&weatherData->fadeDistRadiusScale : 0);
     }
-    this->BlendWeatherPose(phase, neighbourPhase, inTransition, blendFactor);
+    this->BlendVolumetricLighting(phase, neighbourPhase, inTransition, blendFactor);
 }
 
 // sub_1404158d0  name: Sky::BlendWeatherImageSpaces  // src: GUESS (confidence: medium) (blends current/last weather image spaces into accumulator)
@@ -971,9 +971,9 @@ void Sky::BlendWeatherImageSpaces(unsigned idx1 /* src: GUESS (medium) (first im
     }
 }
 
-// sub_140415b80  name: Sky::BlendWeatherPose  // src: GUESS (confidence: medium) (blends currentWeather and lastWeather sources by currentWeatherPct into an accumulator, then finaliz)
+// sub_140415b80  name: Sky::BlendVolumetricLighting  // src: GUESS (confidence: medium) (blends the volumetric lighting settings of the current and the last weather)
 // sub_140415b80: blends up to four pose/offset sources into a 6-qword accumulator (weights from a1+0x1b8 and a5), then finalizes it.
-void Sky::BlendWeatherPose(unsigned poseIdxA /* src: GUESS (low) */, unsigned poseIdxB /* src: GUESS (low) */, char blendFlag /* src: GUESS (medium) */, float weight /* src: GUESS (medium) */) {
+void Sky::BlendVolumetricLighting(unsigned poseIdxA /* src: GUESS (low) */, unsigned poseIdxB /* src: GUESS (low) */, char blendFlag /* src: GUESS (medium) */, float weight /* src: GUESS (medium) */) {
     SKD_FN(140415b80);
     unsigned long long accum[6];  // src: GUESS (medium)
     char defaultSrc[80];  // src: GUESS (medium) -- identity/default pose buffer
@@ -987,25 +987,25 @@ void Sky::BlendWeatherPose(unsigned poseIdxA /* src: GUESS (low) */, unsigned po
     accum[4] = 0;
     accum[5] = 0;
     if (!arr) {
-        sub_141530a20(accum, defaultSrc, weight * this->currentWeatherPct);
+        AccumulateVolumetricLighting(accum, defaultSrc, weight * this->currentWeatherPct);
     } else {
-        sub_141530a20(accum, srcPtr((char*)arr, poseIdxA, defaultSrc), weight * this->currentWeatherPct);
+        AccumulateVolumetricLighting(accum, srcPtr((char*)arr, poseIdxA, defaultSrc), weight * this->currentWeatherPct);
     }
     float one = kFloat_1_copy10;  // src: GUESS (medium)
     if (blendFlag) {
         TESWeather* b = this->currentWeather;  // src: GUESS (low)
         Opaque_140415b80_d* d = (Opaque_140415b80_d*)(b ? srcPtr((char*)b, poseIdxB, defaultSrc) : defaultSrc);  // src: GUESS (low)
-        sub_141530a20(accum, d, (one - weight) * this->currentWeatherPct);
+        AccumulateVolumetricLighting(accum, d, (one - weight) * this->currentWeatherPct);
     }
     TESWeather* arr2 = this->lastWeather;  // src: GUESS (medium)
     if (arr2 && this->currentWeatherPct < one) {
         float s = this->currentWeatherPct;  // src: GUESS (low)
-        sub_141530a20(accum, srcPtr((char*)arr2, poseIdxA, defaultSrc), (one - s) * weight);
+        AccumulateVolumetricLighting(accum, srcPtr((char*)arr2, poseIdxA, defaultSrc), (one - s) * weight);
         if (blendFlag) {
             Struct_140415b80_p* p = (Struct_140415b80_p*)((char**)((Struct_140415b80_lastWeather_h*)this->lastWeather)->unk8A8)[(unsigned long long)poseIdxB];  // src: GUESS (low)
             char* e = p ? (char*)&p->unk20 : nullptr;  // src: GUESS (low)
             if (!e) e = defaultSrc;
-            sub_141530a20(accum, e, (one - weight) * (one - s));
+            AccumulateVolumetricLighting(accum, e, (one - weight) * (one - s));
         }
     }
     sub_1414ebf80((char*)accum);
@@ -1864,7 +1864,7 @@ void Sky::ClearSounds(char freeHead /* src: GUESS (medium) */) {
         *nextSlot = 0;
         SkySoundRecordNode* tail = head->next;  // src: GUESS (medium)
         if (tail != 0) {
-            sub_1404195d0(tail);
+            BSSimpleList_SkySound_dtor(tail);
             operator_delete_sized(tail, 0x10);
         }
         head->next = next;
@@ -1876,7 +1876,7 @@ void Sky::ClearSounds(char freeHead /* src: GUESS (medium) */) {
     if (freeHead != 0) {
         long long headNode = (long long)this->skySoundList;  // src: GUESS (medium)
         if (headNode != 0) {
-            sub_1404195d0((void*)headNode);
+            BSSimpleList_SkySound_dtor((void*)headNode);
             operator_delete_sized((void*)headNode, 0x10);
         }
         this->skySoundList = nullptr;

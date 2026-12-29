@@ -10,7 +10,7 @@ struct BSScript__IVirtualMachine;
 struct TESObjectREFR;
 struct SkyrimVM;
 extern "C" char SkyrimScript_CheckRegisterLOSValid(Actor*, TESObjectREFR*, BSScript__IVirtualMachine*, unsigned int);  // 1409d1a40
-extern "C" char sub_1409d9c80(void*, unsigned long long, unsigned int, unsigned int);
+extern "C" char SkyrimVM_RegisterForSingleLOSLost(void*, unsigned long long, unsigned int, unsigned int);  // 1409d9c80
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 // sub_1409fbde0: guarded dispatch via vtable (+0x168 -> +0x20, id 0x8e) then sub_1409d9c80
@@ -23,6 +23,6 @@ extern "C" void sub_1409fbde0(BSScript__Internal__VirtualMachine* self /* src: G
         void* owner = self->GetObjectHandlePolicy1();  // src: GUESS (low)
         unsigned long long ownerKey = (unsigned long long)(*(void* (**)(void*, unsigned int, void*))(*(char**)owner + 0x20))(owner, 0x8e, extraArg);  // src: GUESS (low)
         // both FormIDs (+0x14) are passed to the global manager alongside the owner key
-        sub_1409d9c80(GameVM_pInstance, ownerKey, lhsForm->formID, rhsForm->formID);
+        SkyrimVM_RegisterForSingleLOSLost(GameVM_pInstance, ownerKey, lhsForm->formID, rhsForm->formID);
     }
 }

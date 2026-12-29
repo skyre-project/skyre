@@ -1,4 +1,4 @@
-// name: SetOwnerAndRebuildEntries  // src: GUESS (confidence: low) (swaps refcounted owner at +0x28 under spinlocks, rebuilds 16-byte array via new owner, clears elemen)
+// name: BSAnimationGraphVariableCache::SetAnimationGraph  // src: GUESS (confidence: high) (stores the new graph under lock and looks up each cached variable again; SetActiveGraph calls it on variableCache)
 // sub_140bebe90 -- rebind the owner pointer at +0x28 (refcounted) under two locks; if a new owner
 // replaced an old one, rebuild the 16-byte-element array by re-resolving each entry through the
 // new owner; if the owner was cleared, destruct all array elements.

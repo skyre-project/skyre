@@ -78,7 +78,7 @@ extern "C" char sub_140e54ce0(Struct_140e54ce0_a1* object /* src: GUESS (low) */
         if (loader) {
             loader->unk10 = 0;
             loader->unk00 = GRefCountImplCore_vftable;
-            loader->unk00 = DAT_141a3f960;
+            loader->unk00 = GFxCSSFileLoaderAndParserImpl_vftable;
             loader->unk08 = 1;
             loader->unk18 = 0;
             loader->unk20 = 0;

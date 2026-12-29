@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1403e9050_slot) == 0x18, "Struct_1403e9050_slot layo
 }
 
 extern "C" int sub_1403ea820(void*, void*);
-extern "C" void sub_1403ec3b0(void* a1);
+extern "C" void ReleaseAnimationProjectData(void* a1);  // 1403ec3b0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
 extern "C" void* DAT_1431e09f0;
@@ -44,7 +44,7 @@ namespace {
 struct RefGuard {
     char* p;
     __forceinline RefGuard() : p(nullptr) {}
-    __forceinline ~RefGuard() { sub_1403ec3b0(p); }
+    __forceinline ~RefGuard() { ReleaseAnimationProjectData(p); }
 };
 }  // namespace
 
@@ -72,7 +72,7 @@ extern "C" void sub_1403e9050(Struct_1403e9050_self* self /* src: GUESS (high) (
                     heldRef = (Struct_1403e9050_heldRef*)entryValue;
                     _InterlockedIncrement((volatile long*)entryValue);  // take a reference before releasing the table
                     guard.p = entryValue;
-                    sub_1403ec3b0(nullptr);
+                    ReleaseAnimationProjectData(nullptr);
                 }
                 char dummy;
                 sub_1403ea820(&heldRef->unk10, &dummy);

@@ -16,7 +16,7 @@ struct Struct_140d2bed0_a1 {
 static_assert(sizeof(Struct_140d2bed0_a1) == 0x20, "Struct_140d2bed0_a1 layout");
 }
 
-extern "C" long long sub_140d1ad40(void* a1, const char* a2, long long a3, unsigned long long* a4);
+extern "C" long long G_Format(void* a1, const char* a2, long long a3, unsigned long long* a4);  // 140d1ad40
 
 namespace {
 struct FormatBuffer {
@@ -53,7 +53,7 @@ extern "C" void sub_140d2bed0(Struct_140d2bed0_a1* a1, const char* a2, ...) {
             fb.type = 2;
             sv.len = adjLen;
             fb.size = 0x100;
-            sub_140d1ad40(&fb, "{0} : {1}\n", (long long)&sv, &a1->unk18);
+            G_Format(&fb, "{0} : {1}\n", (long long)&sv, &a1->unk18);
             logger = a1->unk08;
             msg = buf;
         }

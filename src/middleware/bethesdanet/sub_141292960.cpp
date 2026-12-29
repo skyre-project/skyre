@@ -12,7 +12,7 @@ struct Struct_141292960_a3 {
 static_assert(sizeof(Struct_141292960_a3) == 0x40, "Struct_141292960_a3 layout");
 }
 
-extern "C" unsigned char sub_141295990(void* src);
+extern "C" unsigned char BSPlatform_IsSourceVersion2(void* src);  // 141295990
 extern "C" unsigned char BSPlatform_BSBNETFile_IsComplete(void* src);  // 141295800
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* self);  // 141293b10
 extern "C" void ParseDelimitedRecord_95180(void* self, void* src);  // 141295180
@@ -29,7 +29,7 @@ struct Guard {
 
 extern "C" long long sub_141292960(char* Source, long long a2, Struct_141292960_a3* callback /* src: GUESS (medium) */) {
     long long result = -1;
-    if (sub_141295990(Source) && BSPlatform_BSBNETFile_IsComplete(Source)) {
+    if (BSPlatform_IsSourceVersion2(Source) && BSPlatform_BSBNETFile_IsComplete(Source)) {
         Guard g;
         ParseDelimitedRecord_95180(&g, Source);
         alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object v11 (v11,v12), class 25

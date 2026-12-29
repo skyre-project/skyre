@@ -92,7 +92,7 @@ extern "C" void MovementMessageFreezeDirection_dtor(void** a);  // 14121ad70
 extern "C" bool IMovementState_CanStrafe(IMovementState* a1);  // 1411d69f0
 extern "C" void MovementUtils_DampenMovementVector_0fa60(long long a, long long b, float c, float d, float e, float f, long long g);  // 14120fa60
 extern "C" void MovementUtils_ComputeSpeedForDistanceAndTargetSpeed(float a, float b, float c, float d, float e, float* f, float* g);  // 14120f1b0
-extern "C" void sub_141221b60(void* a1, char* a2, unsigned int a3);
+extern "C" void MovementHandlerAgentTranslationController_SendFreezeDirectionMessage(void* a1, char* a2, unsigned int a3);  // 141221b60
 extern "C" float sub_14120ea80(float* a, float b, long long c);
 extern "C" char DAT_143350af0[];
 extern "C" char DAT_143350a40[];
@@ -319,21 +319,21 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
             if (outFast) {
                 if (aligned) {
                     *(unsigned char*)&handler->movementState = 0;
-                    sub_141221b60((char*)handler - 0x18, (char*)postTarget, 1);
+                    MovementHandlerAgentTranslationController_SendFreezeDirectionMessage((char*)handler - 0x18, (char*)postTarget, 1);
                 }
             } else if (!fastTarget) {
                 *(unsigned char*)&handler->movementState = 0;
-                sub_141221b60((char*)handler - 0x18, (char*)postTarget, 1);
-                sub_141221b60((char*)handler - 0x18, (char*)postTarget, 2);
+                MovementHandlerAgentTranslationController_SendFreezeDirectionMessage((char*)handler - 0x18, (char*)postTarget, 1);
+                MovementHandlerAgentTranslationController_SendFreezeDirectionMessage((char*)handler - 0x18, (char*)postTarget, 2);
             }
         } else {
             if (outFast) {
                 if (!fastSelf) {
-                    sub_141221b60((char*)handler - 0x18, (char*)postTarget, 4);
-                    sub_141221b60((char*)handler - 0x18, (char*)postTarget, 1);
+                    MovementHandlerAgentTranslationController_SendFreezeDirectionMessage((char*)handler - 0x18, (char*)postTarget, 4);
+                    MovementHandlerAgentTranslationController_SendFreezeDirectionMessage((char*)handler - 0x18, (char*)postTarget, 1);
                 }
             } else if (!fastTarget && fastSelf) {
-                sub_141221b60((char*)handler - 0x18, (char*)postTarget, 3);
+                MovementHandlerAgentTranslationController_SendFreezeDirectionMessage((char*)handler - 0x18, (char*)postTarget, 3);
             }
         }
     } else if ((unsigned)(mode - 1) <= 1) {
@@ -425,9 +425,9 @@ void* MovementHandlerAgentTranslationController::GetControllerName() {
     }
 }
 
-// sub_141221b60  name: MovementHandlerAgentTranslationController::BSScript_DispatchKeyedCall  // src: GUESS (confidence: low) (builds scratch from key, calls obj vtbl+0x18 with result, then releases scratch)
+// sub_141221b60  name: MovementHandlerAgentTranslationController::SendFreezeDirectionMessage  // src: GUESS (confidence: high) (Builds a MovementMessageFreezeDirection of the given type and sends it on the message interface)
 // Builds a scratch value from key, dispatches obj->vtbl[+0x18] with it, then releases the scratch.
-void MovementHandlerAgentTranslationController::BSScript_DispatchKeyedCall(IMovementMessageInterface* obj /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */) {
+void MovementHandlerAgentTranslationController::SendFreezeDirectionMessage(IMovementMessageInterface* obj /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */) {
     SKD_FN(141221b60);
     Scratch scratch;  // src: GUESS (medium)
     Opaque_141221b60_result* result = (Opaque_141221b60_result*)((MovementMessageFreezeDirection * (*)(void* a, void* b)) MovementMessageFreezeDirection_ctor)(&scratch, (char*)(uintptr_t)key);  // src: GUESS (medium)

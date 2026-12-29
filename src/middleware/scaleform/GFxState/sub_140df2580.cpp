@@ -19,13 +19,13 @@ extern "C" char DAT_141a3bce0[];
 extern "C" char DAT_141a2a6e0[];
 
 extern "C" void* sub_140df2580(GFxLoader* a1) {
-    (*(void**)a1) = DAT_141a3bce0;
+    (*(void**)a1) = GFxLoader_vftable;
     GFxLoaderImpl* impl = a1->pImpl;
     if (impl)
         RefCountImpl_Release(impl);
     GFxResourceLib* lib = a1->pStrongResourceLib;
     if (lib)
         RefCountImpl_Release(lib);
-    (*(void**)a1) = GFxLoader_vftable;
-    return GFxLoader_vftable;
+    (*(void**)a1) = GFxStateBag_vftable;
+    return GFxStateBag_vftable;
 }

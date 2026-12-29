@@ -64,7 +64,7 @@ extern "C" void GFxDisplayContext_Init(void* self, __int64 a2, __int64 a3, __int
 extern "C" void* sub_140def7d0(GFxDisplayContext* self, __int64 pstate, __int64 plib, __int64 pbinding, float pixelScale, void* viewportMatrix, void* pstat, unsigned char isprepass) {
     GFxDisplayContext* p = self;
     *(void**)&p->pParentMatrix = g_MapMenu_GetVisibleRect_vector;
-    *(void**)&p->pParentCxform = DAT_1420cd868;
+    *(void**)&p->pParentCxform = GRenderer_Cxform_Identity;
     p->pParentMatrix3D = 0;
     p->Is3D = 0;
     p->pViewMatrix3D = 0;

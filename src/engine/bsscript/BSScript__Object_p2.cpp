@@ -13,9 +13,9 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
 extern "C" void* DAT_1433d3750;
 
-// sub_14148f060  name: BSScript::Object::Object  // src: FO4_PDB (??0Object@BSScript@@AEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@AEAUIObjectHandlePolicy@1@I@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.4, 5.2 above the next one)
+// sub_14148f060  name: BSScript::Object::Object  // src: GUESS (confidence: high) (stores type and flags, empty state name, empty handle from the policy; called on freshly allocated object memory)
 // sub_14148f060: init object at a1 (flags word, refcounted ptr copy, sub-object init, vfunc result), stores a3 in DAT_1433d3750.
-ScriptObjectHandleEntry* BSScript__Object::Object(volatile long** refPtr /* src: GUESS (medium) */, SkyrimScript__HandlePolicy* policy /* src: GUESS (medium) */, int kind /* src: GUESS (low) */) {
+ScriptObjectHandleEntry* BSScript__Object::ctor(volatile long** refPtr /* src: GUESS (medium) */, SkyrimScript__HandlePolicy* policy /* src: GUESS (medium) */, int kind /* src: GUESS (low) */) {
     SKD_FN(14148f060);
     ScriptObjectHandleEntry* self /* src: GUESS (high) */ = (ScriptObjectHandleEntry*)this;
     try {

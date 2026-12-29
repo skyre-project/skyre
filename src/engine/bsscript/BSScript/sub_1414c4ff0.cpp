@@ -1,4 +1,4 @@
-// name: BSScript_ClearEntryTable  // src: GUESS (confidence: low) (Walks 0x18-byte entries, invokes callback on live slots, optionally frees the backing block via Memo)
+// name: BSTScatterTableBase::KillTable  // src: GUESS (confidence: medium) (calls the functor per live slot, releases the script object, optionally frees entries; clears objectsAwaitingReset)
 // sub_1414c4ff0: walk 0x18-byte entry array at a1->[0x20], callback+release each live slot, optionally free block under lock.
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names

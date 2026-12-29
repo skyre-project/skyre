@@ -1,4 +1,4 @@
-// name: NiRefObject::IncRefCount  // src: GUESS (confidence: medium) (atomically increments the 32-bit counter at offset 8 of its object, the NiRefObject layout; ignores )
+// name: BSGraphics::Renderer::IncRef  // src: GUESS (confidence: medium) (the partner of DecRef at 14100d890: adds one to the counter of a buffer)
 // sub_14100d880: increments reference count at [rdx + 8]
 #include <intrin.h>
 

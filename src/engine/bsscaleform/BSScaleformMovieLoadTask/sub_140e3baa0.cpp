@@ -30,7 +30,7 @@ struct Struct_140e3baa0_list {
 };
 static_assert(sizeof(Struct_140e3baa0_list) == 0x10, "Struct_140e3baa0_list layout");
 }
-// name: AdvanceToNextEntry  // src: GUESS (confidence: medium) (increments index at self+8 over list at self, releases old ref-counted holder at +0x10, rebinds to n)
+// sub_140e3baa0  name: AdvanceToNextEntry  // src: GUESS (confidence: medium) (increments index at self+8 over list at self, releases old ref-counted holder at +0x10, rebinds to n)
 // Advances an indexed entry at a1+0x10 slot: releases old ref-counted holder, rebinds to next item.
 
 namespace {

@@ -21,7 +21,7 @@ extern "C" void* DAT_143356370;
 extern "C" void std_vector_Xlen_bd5f0();  // 1412bd5f0
 extern "C" void std_Uninitialized_backout_al_dtor(void* a, void* b, void* c);  // 1412bd5d0
 extern "C" void sub_1412bd610(char* a, char* b);
-extern "C" void sub_1412bbc60(void* a, void* b, void* c);
+extern "C" void std_allocator_construct(void* a, void* b, void* c);  // 1412bbc60
 extern "C" void std_Destroy_range_0x88_bbbd0(void* a, void* b, void* c, void* d);  // 1412bbbd0
 extern "C" void std_Destroy_range_bb990(void* a, void* b, void* c);  // 1412bb990
 
@@ -46,7 +46,7 @@ extern "C" __int64 sub_1412bba10(__int64* object /* src: GUESS (low) */, __int64
     Struct_1412bba10_v13* v13 = (Struct_1412bba10_v13*)(v12 + insertOffset);
     char* copy;
     try {
-        sub_1412bbc60(object, v13, (void*)a3);
+        std_allocator_construct(object, v13, (void*)a3);
         copy = (char*)v13;
         __int64 oldEnd = object[1];
         __int64 oldBegin = object[0];

@@ -1,4 +1,4 @@
-// name: DestroyBuf24Ptr  // src: GUESS (confidence: low) (deletes *pp if non-null; destructor frees out-of-line buffer when count exceeds one; no class names )
+// name: BGSTerrainVisibilityData::~BGSTerrainVisibilityData  // src: GUESS (confidence: medium) (Deletes the bit array behind the only pointer; callers then free 8 bytes, one is exterior cell's lodVisData)
 // sub_14051cf40 -- destroy the heap object (0x18 bytes) behind *pp: when its element count (+0x10) exceeds one, free the
 // out-of-line buffer through the MemoryManager and clear +8; then sized-delete the object.
 #include "mem_alloc_free_tag_sized_delete.h"

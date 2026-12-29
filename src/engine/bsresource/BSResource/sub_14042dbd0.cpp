@@ -59,7 +59,7 @@ struct Opaque_14042dbd0_resolved;
 extern "C" char DAT_1420b06a0[];
 extern "C" char* BSResource_FindEntrySlot(char* self, void* key, void* sentinel);  // 140430500
 extern "C" void* BSResource_EntryDB_GetOrCreateEntry_2b810(void* self, void* key);  // 14042b810
-extern "C" char* sub_140ec7ef0(void* self);
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void* self);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void*);
 extern "C" bool BSResource_BPlusTree_Cursor_RefreshEntry(BPlusTreeCursorState* self, void* key, void* out);  // 140ec8700
 extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState* a1, void* entry, void* out, void* status);  // 140ec87d0
@@ -69,7 +69,7 @@ namespace {
 // callees below get (retail guard+8)
 struct Guard {
     alignas(8) char d[0xc0];
-    Guard() { sub_140ec7ef0(d); }
+    Guard() { BSResource_ScopedGlobalRef_ctor(d); }
     ~Guard() { sub_140ec7f60(d); }  // retail passes the guard in rcx
 };
 }

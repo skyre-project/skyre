@@ -4,10 +4,10 @@
 
 // Opaque_14073e5d0_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14073e5d0_obj;
-extern "C" BSTEventSource* sub_14076f510(void* a1);
+extern "C" BSTEventSource* WordLearned_GetEventSource(void* a1);  // 14076f510
 extern "C" void* BSTEventSource_RemoveListener_746a0(void* a1, Opaque_14073e5d0_obj* a2);  // 1407746a0
 
 extern "C" void* sub_14073e5d0(Opaque_14073e5d0_obj* obj /* src: GUESS (low) */) {
-    BSTEventSource* lookupResult = sub_14076f510(obj);  // src: GUESS (low)
+    BSTEventSource* lookupResult = WordLearned_GetEventSource(obj);  // src: GUESS (low)
     return BSTEventSource_RemoveListener_746a0(lookupResult, obj);
 }

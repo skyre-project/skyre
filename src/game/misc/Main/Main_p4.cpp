@@ -247,7 +247,7 @@ void Main_LoadIniFile(char* path);
 void DumpUserName(const char* className);
 void* GarbageCollector_ctor_4d900(void*);
 void* sub_140648cf0(void*);
-void* sub_140605670(void*);
+void* DownloadAll_ctor(void*);
 void* ScriptEventSource_ctor(void*);
 void* sub_140a67f20(void*);
 void* sub_14060fc00(void*);
@@ -335,10 +335,10 @@ void MessageBoxA_5f6e0();
 void EmptyFunction_6f670();
 void EmptyFunction_6f660();
 void AppResourceCaching_Enable(unsigned char);
-void sub_14063bef0(void*);
+void AppResourceCaching_RegisterNameList(void*);
 void* BSTaskletManager_QInstance();
 void BSTaskletManager_SignalInstanceAvailable(void*);
-void*** sub_14159de50();
+void*** BSStreamSystemUtility_QInstance();
 void TESDataHandler_BuildFileList_5de40();
 void sub_1403fd7f0();
 void sub_140cedf10();
@@ -347,9 +347,9 @@ void* ControlMap_ctor(void*);
 void BSGraphics_RenderTargetManager_CreateRenderTargets();
 LRESULT CALLBACK WinProc(HWND, UINT, WPARAM, LPARAM);  // main window procedure
 void BSGraphics_Renderer_Init_07b70(void* renderer, void* windowDesc, void* settings, void* outWindow);
-void* sub_140662e10();
-void sub_1406629f0(void*, void*);
-void*** sub_14159a840();
+void* BSTSingletonImplicit_StageEventSource_QInstance();
+void BSTEventSource_MainStatus_StageEvent_Notify(void*, void*);
+void*** BSWin32AwardsSystemUtility_QInstance();
 void BSGraphics_Renderer_Lock(void*);
 void BSGraphics_Renderer_Unlock(void*);
 extern "C" float ShaderTimer(int a1, char a2);  // 14065f530
@@ -361,7 +361,7 @@ void* UIBlurManager_ctor(void*);
 void* UISaveLoadManager_ctor(void*);
 void* Inventory3DManager_ctor(void*);
 void UI3DSceneManager_CreateUICamera(void*);
-void sub_14117a210(void*, float, float, float, float);
+void MenuCursor_SetCursorBounds(void*, float, float, float, float);
 void* sub_140ec19d0(void*, int);
 void MainLoop_SetupJobs();
 void sub_14152bc50();
@@ -697,7 +697,7 @@ bool Main::Init_140652ab0() {
     EmptyFunction_b0d30();
     if (!g_pGarbageCollector) g_pGarbageCollector = GarbageCollector_ctor_4d900(g_GarbageCollector);
     if (!g_GlobalSingleton_ctor_ptr) g_GlobalSingleton_ctor_ptr = sub_140648cf0(g_GlobalSingleton);
-    if (!g_InitSingletonObject_ptr) g_InitSingletonObject_ptr = sub_140605670(g_Main_Init_data_17);
+    if (!g_pDownloadAll) g_pDownloadAll = DownloadAll_ctor(g_Main_Init_data_17);
     if (!g_pInstalledContent) g_pInstalledContent = ScriptEventSource_ctor(g_InstalledContent);
     if (!g_Main_Init_ptr) g_Main_Init_ptr = sub_140a67f20(g_SingletonManager);
     if (!g_Main_ptr) g_Main_ptr = sub_14060fc00(g_Main_Init_data_16);
@@ -878,13 +878,13 @@ bool Main::Init_140652ab0() {
         EmptyFunction_6f670();
         if (!bEnableFileCaching_General) EmptyFunction_6f660();
         AppResourceCaching_Enable(bEnableFileCaching_General);
-        sub_14063bef0(sEssentialFileCacheList_General);
-        sub_14063bef0(sUnessentialFileCacheList_General);
+        AppResourceCaching_RegisterNameList(sEssentialFileCacheList_General);
+        AppResourceCaching_RegisterNameList(sUnessentialFileCacheList_General);
         core1_tlsAllocTag = saved;
     }
     BSTaskletManager_SignalInstanceAvailable(BSTaskletManager_QInstance());
     {
-        void*** o = sub_14159de50();  // src: GUESS (low) object with vtable
+        void*** o = BSStreamSystemUtility_QInstance();  // src: GUESS (low) object with vtable
         ((VFn)(*(const PlatformService_vtbl**)o)->Slot_00)(o);  // class: GUESS (confidence: low) (placeholder: class not known)
     }
     {
@@ -935,15 +935,15 @@ bool Main::Init_140652ab0() {
     Main* m = (Main*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x270, 0, 0);  // src: GUESS (medium) Main object (0x270)
     appMain = m ? (char*)m->Construct((long long)hwnd, (long long)g_WinMain_51300_ptr) : 0;
     unsigned zero = 0;  // src: GUESS (low) out-param
-    sub_1406629f0(sub_140662e10(), &zero);
+    BSTEventSource_MainStatus_StageEvent_Notify(BSTSingletonImplicit_StageEventSource_QInstance(), &zero);
     unsigned windowFlags = ((Struct_140652ab0_DAT_143230530*)appMain)->unk28;  // src: GUESS (low) value copied from Main
     ((Struct_140652ab0_a0*)(BSWin32SystemUtility_func()))->unk110 = windowFlags;
     {
-        void*** r = sub_14159a840();  // src: GUESS (low) object with vtable
+        void*** r = BSWin32AwardsSystemUtility_QInstance();  // src: GUESS (low) object with vtable
         ((BSAwardsSystemUtility*)r)->DoDestroy();
         ((BSAwardsSystemUtility*)r)->DoInitialize();
         BSWin32SystemUtility_func();
-        void*** awardsSystemB = sub_14159a840();  // src: GUESS (low) object with vtable
+        void*** awardsSystemB = BSWin32AwardsSystemUtility_QInstance();  // src: GUESS (low) object with vtable
         ((BSAwardsSystemUtility*)awardsSystemB)->DoRegister();
     }
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
@@ -985,7 +985,7 @@ bool Main::Init_140652ab0() {
             g_Main_Init_int_6 = 0;
             g_pConsoleLog = g_Main_Init_data_5;
         }
-        sub_14117a210(g_UIManager_ctor_pMenuCursorState, 0.0f, 0.0f, (float)(unsigned long long)g_BSGraphics_Renderer_Init_07b70_int_35,
+        MenuCursor_SetCursorBounds(g_UIManager_ctor_pMenuCursorState, 0.0f, 0.0f, (float)(unsigned long long)g_BSGraphics_Renderer_Init_07b70_int_35,
                       (float)(unsigned long long)g_BSGraphics_Renderer_Init_07b70_int_36);
         core1_tlsAllocTag = 0x59;
         if (!BSTSingletonSDMBase_QInstancePtr_pinstanceS_2) BSTSingletonSDMBase_QInstancePtr_pinstanceS_2 = sub_140ec19d0(g_Main_Init_data_18, 2);

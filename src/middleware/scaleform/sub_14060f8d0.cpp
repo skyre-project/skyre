@@ -1,6 +1,7 @@
-// name: NotifyWaiters_14060f8d0  // src: GUESS (confidence: low) (calls every std::function of a list with the result and empties the list)
+// name: BNetLogin_NotifyWaiters  // src: GUESS (confidence: medium) (calls every waiting login callback with the result, then empties the list)
 // Tells the result to all functions that wait for it, and forgets them.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 struct Callback {  // the implementation inside a std::function
@@ -37,11 +38,11 @@ extern "C" void std_Xbad_function_call();  // 1415a6bb3: std::_Xbad_function_cal
 extern "C" void BSTArrayHeapAllocator_Deallocate(WaiterArray* array);  // 140ce0ed0: frees the items
 
 extern "C" void sub_14060f8d0(int result) {
-    ScopedLock guard(&DAT_143220b20);
-    WaiterArray& waiters = DAT_143220b48;
-    DAT_1420b5240 = -1;
+    ScopedLock guard(&g_BNetLogin_Lock);
+    WaiterArray& waiters = g_BNetLogin_Waiters;
+    g_BNetLogin_PendingRequestId = -1;
     if (result == 0)
-        DAT_143220b1c = true;
+        g_BNetLogin_bDone = true;
 
     for (unsigned i = 0; i < waiters.size; ++i) {
         Waiter& waiter = waiters.items[i];
@@ -62,5 +63,5 @@ extern "C" void sub_14060f8d0(int result) {
         BSTArrayHeapAllocator_Deallocate(&waiters);
         waiters.size = 0;
     }
-    DAT_143220b1d = false;
+    g_BNetLogin_bRunning = false;
 }

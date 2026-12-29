@@ -136,8 +136,8 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
         ((Struct_140d95b70_v14*)v14)->unk20 = 0x4059000000000000ULL;
         ((Struct_140d95b70_v14*)v14)->unk18 = 0;
         v13 = 0;
-        ((Struct_140d95b70_v12*)v12)->unk00 = *(unsigned long long*)DAT_14183f3d0;
-        ((Struct_140d95b70_v12*)v12)->unk08 = ((Struct_140d95b70_DAT_14183f3d0*)DAT_14183f3d0)->unk08;
+        ((Struct_140d95b70_v12*)v12)->unk00 = *(unsigned long long*)kDefaultScalePercentXY;
+        ((Struct_140d95b70_v12*)v12)->unk08 = ((Struct_140d95b70_DAT_14183f3d0*)kDefaultScalePercentXY)->unk08;
         v11 = 0;
         *(unsigned long long*)v15 = 0;
         ((Struct_140d95b70_DAT_14183f3d0*)v15)->unk08 = 0;

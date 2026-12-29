@@ -1,4 +1,4 @@
-// name: BSTaskPool::EnqueueRequest  // src: GUESS (confidence: low) (locks self+8, AddRefs the pair's object, pushes the copy into self via sub_1405fce10, then releases)
+// name: BNETRequester::QueueResponse  // src: GUESS (confidence: medium) (under a lock appends the shared response to the queue at +48; every request callback ends here)
 // sub_1405f7ea0: lock a1+8, copy (ptr,refobj) pair with AddRef, call sub_1405fce10, leave, release refobj.
 #include "types/NiRefObject.h"
 #include <windows.h>

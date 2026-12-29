@@ -2,6 +2,7 @@
 // Looks in a list of triangles for the edge from `start` to `end`; an edge is a triangle and the number of its first corner.
 #include <stddef.h>
 #include "crt_static_once.h"
+#include "global_names.h"
 
 namespace {
 struct Triangle {
@@ -33,10 +34,10 @@ extern "C" Edge* sub_141147420(const Triangles* self, Edge* result, const void* 
             }
         }
     }
-    InitStaticOnce(&DAT_14333ae40, [] {
-        DAT_14333ae30.triangle = nullptr;
-        DAT_14333ae30.start = 0;
+    InitStaticOnce(&hkgpMeshBase_Edge_null_guard, [] {
+        hkgpMeshBase_Edge_null_e.triangle = nullptr;
+        hkgpMeshBase_Edge_null_e.start = 0;
     });
-    *result = DAT_14333ae30;
+    *result = hkgpMeshBase_Edge_null_e;
     return result;
 }

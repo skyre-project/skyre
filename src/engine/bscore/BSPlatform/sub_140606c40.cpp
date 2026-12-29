@@ -3,8 +3,8 @@
 #include "types/Struct_140352f10.h"
 #include "global_names.h"  // global names
 extern "C" void* CreationsMenu_OnDownloadsFinished(bool a, bool b);  // 140607700
-extern "C" long long sub_140648f30(void* a, void* b, void* c);
-extern "C" Struct_140352f10* sub_140606890(int a1, long long a2);
+extern "C" long long StartContentDownload(void* a, void* b, void* c);  // 140648f30
+extern "C" Struct_140352f10* DownloadAll_OnDownloadListReady(int a1, long long a2);  // 140606890
 extern "C" char DAT_1419051b8[];
 extern "C" char DAT_1432207e8[];
 extern "C" void* DAT_143220820;
@@ -14,9 +14,9 @@ extern "C" void sub_140606c40(int reset /* src: GUESS (low) */) {
     if (!reset) {
         void* funcObj[8];  // src: GUESS (medium) - function object record on the stack
         funcObj[0] = std_BSPlatform_BNetResult_int_vftable_2;
-        funcObj[1] = reinterpret_cast<void*>(sub_140606890);
+        funcObj[1] = reinterpret_cast<void*>(DownloadAll_OnDownloadListReady);
         funcObj[7] = funcObj;  // self-reference used by the registration call
-        sub_140648f30(g_GlobalSingleton_ctor_ptr, g_CreationClubUpdate_Shutdown_BSTArrayHeapAllocator, funcObj);
+        StartContentDownload(g_GlobalSingleton_ctor_ptr, g_CreationClubUpdate_Shutdown_BSTArrayHeapAllocator, funcObj);
         return;
     }
     CreationsMenu_OnDownloadsFinished(0, 0);

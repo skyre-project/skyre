@@ -1,4 +1,4 @@
-// name: ShadowSceneNode::InitLightArray  // src: GUESS (confidence: low) (called from the ShadowSceneNode ctor; initializes a BSTArray at +0x10 with capacity and heap allocat)
+// name: BSTArray<NiPointer<BSLight>>::BSTArray  // src: GUESS (confidence: high) (array constructor with initial capacity, 8-byte items; ShadowSceneNode builds its three light queues with it)
 // sub_141513fc0: init BSTArray at a1+0x10 with BSTArrayHeapAllocator functor (owner a1), returns a1
 #include "types/_nested.h"
 #include <windows.h>

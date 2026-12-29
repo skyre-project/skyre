@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140be9e90_Handle_mgr) == 0x22C, "Struct_140be9e90_Ha
 extern "C" {
 int BShkbHkxDB_Request_c5230(void*, void*, void*, int, void*);
 unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);  // BSTArrayBase::prepare_push
-void sub_140bc8620(void*, void*, int);
+void BSResource_EntryQueue_Push_c8620(void*, void*, int);
 extern char* DAT_1432045f0;  // resource manager
 extern char DAT_14326fbb8[];
 extern char DAT_1420c5ce0[];
@@ -44,7 +44,7 @@ struct Handle {
                     cur = _InterlockedCompareExchange(&p->rc, 0x40000000, cur);
                     if (cur == prev) {
                         Struct_140be9e90_Handle_mgr* mgr = (Struct_140be9e90_Handle_mgr*)BSResource_EntryDB_BShkbHkxDB_pInstance;
-                        sub_140bc8620(mgr->unk1F8, p, mgr->unk228 + 1);
+                        BSResource_EntryQueue_Push_c8620(mgr->unk1F8, p, mgr->unk228 + 1);
                         break;
                     }
                 } else {

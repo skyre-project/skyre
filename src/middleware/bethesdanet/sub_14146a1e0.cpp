@@ -122,14 +122,14 @@ using AcceptKey = bnet::FixedString<0x200>;  // room: src: GUESS (confidence: lo
 
 }  // namespace
 
-extern "C" void sub_14146a160(WebSocketJob* self, unsigned long long error, const Message* message);  // Operation::Fail
+extern "C" void bnet_WebSocketJob_Fail(WebSocketJob* self, unsigned long long error, const Message* message);  // 14146a160: Operation::Fail
 extern "C" Message* FixedString_ctor_90280(Message* self, const char* text);  // 141390280: FixedString::FixedString
 extern "C" void std_vector_dtor_1d820(Message* self);  // 14141d820: FixedString::~FixedString
 extern "C" size_t bnet_StringLength(const char* text);  // 14128eb90: strlen
 extern "C" void FixedString_512_Append(Message* self, const char* text, size_t length);  // 1413049c0: FixedString::Append
 extern "C" void* FixedString_FixedString_Format_8d960(bnet::FixedString<0x80>* self, const char* format, ...);  // 14128d960: FixedString::Format
 extern "C" void FixedVector_resize_6e500(Bytes* self, size_t size);  // 14146e500: FixedVector::resize
-extern "C" const char* sub_141467870(Span text);  // src: GUESS (confidence: medium) (the end of the HTTP head, or null while it is not all there)
+extern "C" const char* bnet_FindHttpMessageEnd(Span text);  // 141467870: src: GUESS (confidence: medium) (the end of the HTTP head, or null while it is not all there)
 extern "C" Span* sub_141467a70(ReceiveBuffer* buffer, Span* room, size_t size);  // src: GUESS (confidence: low) (room for the next read)
 extern "C" void* sub_14145eda0(Socket** socket, Span* room, unsigned long long* flags, WebSocketJob** job, WebSocketJob** job2);  // src: GUESS (confidence: low) (sets up the next read)
 extern "C" void* bnet_DeleteObject_5d0c0(void* read);  // 14145d0c0: src: GUESS (confidence: low) (runs that read)
@@ -196,7 +196,7 @@ __forceinline void MakeMessage(Message* message, const char* text) {
 
 __forceinline void Fail(WebSocketJob* self, const ReadResult* result, unsigned long long error, const Message* message) {
     self->status->operationId = result->operationId;
-    sub_14146a160(self, error, message);
+    bnet_WebSocketJob_Fail(self, error, message);
 }
 
 // Ends the job with one of the fixed messages above.
@@ -272,7 +272,7 @@ __forceinline void DropHead(WebSocketJob* self) {
     const Span text = {DataOf(*bytes), bytes->size};
     char* const begin = bytes->IsInline() ? bytes->inlineItems : bytes->first;
     const char* const data = text.size ? text.data : bytes->inlineItems;
-    char* const headEnd = begin + (sub_141467870(text) - data);
+    char* const headEnd = begin + (bnet_FindHttpMessageEnd(text) - data);
 
     bytes = &self->buffer->data;
     const long long headSize = headEnd - DataOf(*bytes);
@@ -363,7 +363,7 @@ extern "C" void sub_14146a1e0(WebSocketJob* self /* src: GUESS (high) */, const 
     self->received += result->bytes;
     FixedVector_resize_6e500(&self->buffer->data, self->received);
     const Span text = {DataOf(self->buffer->data), self->buffer->data.size};
-    if (!sub_141467870(text)) {
+    if (!bnet_FindHttpMessageEnd(text)) {
         if (self->finished)
             FailWith(self, result, "InitJob was aborted in OnHandshakeReceived(): !HandshakeCompleted");
         else

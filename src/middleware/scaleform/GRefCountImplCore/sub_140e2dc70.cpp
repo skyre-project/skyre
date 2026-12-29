@@ -24,7 +24,7 @@ struct Owner {
 static_assert(offsetof(Settings, isSplitByKey) == 0x28 && offsetof(Owner, settings) == 0x10, "layout");
 }  // namespace
 
-extern "C" int sub_140e2dd20(Owner* self, RecordArray* records, unsigned first, unsigned end, int previousResult);
+extern "C" int GFxFontGlyphPacker_packGlyphRects(Owner* self, RecordArray* records, unsigned first, unsigned end, int previousResult);  // 140e2dd20
 
 extern "C" int sub_140e2dc70(Owner* self, RecordArray* records) {
     int result = 0;
@@ -33,9 +33,9 @@ extern "C" int sub_140e2dc70(Owner* self, RecordArray* records) {
         for (unsigned i = 1; i < records->size; ++i) {
             if (records->items[i - 1].key == records->items[i].key)
                 continue;
-            result = sub_140e2dd20(self, records, first, i, result);
+            result = GFxFontGlyphPacker_packGlyphRects(self, records, first, i, result);
             first = i;
         }
     }
-    return sub_140e2dd20(self, records, first, (unsigned)records->size, result);
+    return GFxFontGlyphPacker_packGlyphRects(self, records, first, (unsigned)records->size, result);
 }

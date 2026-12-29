@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140603d10_srcPair) == 0x30, "Struct_140603d10_srcPai
 }
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void sub_140647570(void* a, void* b, const char* c, void* d);
+extern "C" void BuildManifestPath(void* a, void* b, const char* c, void* d);  // 140647570
 extern "C" void* DAT_1420b4ce8;
 
 extern "C" void* sub_140603d10(Struct_140603d10_srcPair* srcPair /* src: GUESS (low) */, BSStr* outStr /* src: GUESS (medium) */) {
@@ -31,7 +31,7 @@ extern "C" void* sub_140603d10(Struct_140603d10_srcPair* srcPair /* src: GUESS (
         void* volatile guard = recSecond;  // src: GUESS (low)
         void* copySecond = Rec_ctor_e7ac0(recSecond, &srcPair->unk28);  // src: GUESS (low)
         Opaque_140603d10_copyFirst* copyFirst = (Opaque_140603d10_copyFirst*)BSPlatform_ContentId_ContentId_Copy(recFirst, srcPair);  // src: GUESS (low)
-        sub_140647570(copyFirst, copySecond, (const char*)g_pszCreations, &pairText);  // src: GUESS (low)
+        BuildManifestPath(copyFirst, copySecond, (const char*)g_pszCreations, &pairText);  // src: GUESS (low)
         BSString_Set_0d710(outStr, (const char*)pairText, 0u);
         return ((void* (*)(void*))BSFixedString_Release)(&pairText);
     } catch (...) {

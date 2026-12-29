@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_140575240_srcArr) == 0x18, "Struct_140575240_srcArr 
 }
 extern "C" void* sub_14125c530(void* dst, const void* src);  // element copy-construct (into live slot)
 extern "C" void* BSPlatform_LegalDocument_ctor(void* e);  // 14125c280: element default-construct
-extern "C" void* sub_14125c3c0(void* dst, const void* src);  // element copy-construct (new slot)
+extern "C" void* BSPlatform_BSLegalDocument_ctor(void* dst, const void* src);  // 14125c3c0: element copy-construct (new slot)
 extern "C" void FreeBlockAndNull(void* member);  // 14010d6a0: member destructor
 extern "C" void sub_140575f40(void* arr, unsigned int from, unsigned int count);  // destroy range
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int elemSz);  // 140ce0a20
@@ -173,7 +173,7 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
                         unsigned idx = BSTArrayBase_AddUninitialized(dstCount, &f, dstArr->unk08, 0x40);
                         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (idx != 0xFFFFFFFFu)
-                            sub_14125c3c0((char*)dstArr->unk00 + ((unsigned long long)idx << 6), src);
+                            BSPlatform_BSLegalDocument_ctor((char*)dstArr->unk00 + ((unsigned long long)idx << 6), src);
                     } else {
                         sub_14125c530((char*)dstArr->unk00 + ((unsigned long long)i++ << 6), src);
                     }

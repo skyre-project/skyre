@@ -1,4 +1,4 @@
-// name: Operation::SetMessage  // src: GUESS (confidence: low) (only before the operation has an error: makes the callback ready and moves the text into its message)
+// name: ConnectOperation::Fail  // src: GUESS (confidence: medium) (stores the failed step's text once; callers pass WinSock errors, 'Socket init', 'Wait for Connect')
 // Puts a message into the waiting callback, unless the operation already has an error.
 #include "bnet_b_fixed_string.h"
 

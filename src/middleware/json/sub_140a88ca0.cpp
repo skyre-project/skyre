@@ -124,7 +124,7 @@ extern "C" bool sub_140a88ca0(Struct_140a88ca0_self* self, const char* beginDoc,
 
     long long rootPtr = (long long)root;
     std_deque_Json_Value_push_back(self, &rootPtr);
-    DAT_14325a800 = 0;
+    Json_stackDepth_g = 0;
     bool successful = Json_Reader_readValue(self);
 
     Token token;

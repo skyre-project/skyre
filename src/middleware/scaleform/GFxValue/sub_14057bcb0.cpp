@@ -48,10 +48,10 @@ extern "C" char DAT_1417e1408[];  // BSTArrayBase::IAllocatorFunctor::vftable
 extern "C" const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(unsigned code);  // 1412580f0
 extern "C" void BSString_Set_0d710(void* str, const char* src, unsigned reserve);  // 14010d710
 extern "C" unsigned GetShownMenuErrorCode(unsigned a);  // 140992350
-extern "C" bool sub_140992430(unsigned code);
+extern "C" bool IsLoginError(unsigned code);  // 140992430
 extern "C" void GFxValue_ObjectInterface_Invoke(void* a, void* b, long long, const char* name, void* args, int nargs, bool flag);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(long long obj, void* val, const char* ctx);  // 140cf6890
-extern "C" void sub_14060f790();
+extern "C" void BNetLogin_LogOut();  // 14060f790
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, int align, int aligned);  // 140cde250
 extern "C" void BSTArrayHeapAllocator_ctor(void* p);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void* p);  // 140ce0970
@@ -108,7 +108,7 @@ extern "C" void sub_14057bcb0(unsigned a1) {
     BSString_Set_0d710(&s, BSPlatform_BSBethesdaPlatform_GetBNetResultString(a1), 0);
     unsigned code = GetShownMenuErrorCode(a1);
     BSString_Set_0d710(&s, BSPlatform_BSBethesdaPlatform_GetBNetResultString(code), 0);
-    if (sub_140992430(code)) {
+    if (IsLoginError(code)) {
         const char* msg = str_Empty_19;
         if (s.p)
             msg = s.p;
@@ -118,7 +118,7 @@ extern "C" void sub_14057bcb0(unsigned a1) {
             GFxValue_ObjectInterface_ObjectRelease(v.data, &v, v.str);
     } else {
         GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, str_ShowLoginScreenAfterFailure, 0, 0, (g_LoginMenu_ResetGlobals_int & 0x8F) == 8);
-        sub_14060f790();
+        BNetLogin_LogOut();
         MessageBoxData* box = (MessageBoxData*)MMAlloc(0x50);
         if (box) {
             box->unk08 = 0;

@@ -48,13 +48,13 @@ static_assert(sizeof(Struct_14039b240_self) == 0x20, "Struct_14039b240_self layo
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void sub_1403e2a50(void* self);
+extern "C" void TESQuestTarget_dtor(void* self);  // 1403e2a50
 extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept;  // 1415a743c
 // 1415a743c
 namespace {
 struct Elem {
     char pad[0x60];
-    ~Elem() { sub_1403e2a50(this); }
+    ~Elem() { TESQuestTarget_dtor(this); }
     static void operator delete(void* p, size_t sz) noexcept { operator_delete_sized(p, sz); }
 };
 
@@ -410,7 +410,7 @@ void BGSQuestObjective::ClearTargetList() {
             entries = (void**)self->targets;
             Opaque_14039b440_entry* entry = (Opaque_14039b440_entry*)entries[index];  // src: GUESS (medium) current element
             if (entry) {
-                sub_1403e2a50(entry);
+                TESQuestTarget_dtor(entry);
                 // Sized free of the 0x60-byte entry object.
                 ((void (*)(void* block, unsigned long long size))operator_delete_sized)(entry, 0x60);
                 entries = (void**)self->targets;

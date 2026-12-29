@@ -561,7 +561,7 @@ long long BGSTerrainChunk::UpdateMultiBoundVisibility(NiCamera* self, BSCullingP
     return sub_140512120(BSResource_EntryDB_BGSBtrDB_DB_pInstance + 0x110, (void***)&framePtr);
 }
 
-// sub_140511630  name: BGSTerrainChunk::SetMapMode  // src: LE_MAP (?SetMapMode@BGSTerrainChunk@@SAX_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.8, 3.0 above the next one)
+// sub_140511630  name: BGSTerrainChunk::SetMapMode  // src: LE_MAP (matched by reading the code, confidence: high: static switch of the terrain map mode; LE map has the static bool function)
 // The argument is spilled so its address can be passed to sub_140511fd0.
 // sub_140511630: spill arg to stack, call sub_140513f00(g,1), then sub_140511fd0(g+0x110,&ptr).
 // static

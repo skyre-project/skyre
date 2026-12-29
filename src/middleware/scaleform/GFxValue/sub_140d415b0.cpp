@@ -27,16 +27,16 @@ extern "C" void GLock_dtor();  // 140d6eb90
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GVClass_141a2aa70* sub_140d415b0(GVClass_141a2aa70* self, char flags) {
-    *(void**)self = DAT_141a2aa70;
-    self->unk10 = DAT_141a2aa78;
-    self->unk20 = DAT_141a2aaa0;
+    *(void**)self = GFxStateBagImpl_vftable;
+    self->unk10 = GFxStateBagImpl_vftable_GFxStateBag;
+    self->unk20 = GFxStateBagImpl_vftable_GFxLogBase;
     ((void (*)(void*))GLock_dtor)(((Struct_140d415b0_a1*)self)->unk38);
     GHashSetBase_GPtr_GFxVideoProvider_Clear(((Struct_140d415b0_a1*)self)->unk30);
     void* unk28 = self->unk28;
     if (unk28)
         RefCountImpl_Release(unk28);
     self->unk20 = DAT_141a2aa60;
-    self->unk10 = GFxLoader_vftable;
+    self->unk10 = GFxStateBag_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
     if (flags & 1) {
         if (!(flags & 4)) {

@@ -1,4 +1,4 @@
-// name: Main::FlushPendingQueues  // src: GUESS (confidence: low) (calls one setup routine, then loops 13 table entries through a per-entry handler; called from Main::)
+// name: JobListManager::WaitForAllJobLists  // src: GUESS (confidence: medium) (Calls the per-list function that callers use after Submit on all 13 job lists, before game reset too)
 // sub_14060ebd0: call sub_1406e4c10, then sub_140ebb260 on each of the 13 qwords at DAT_143220a10.
 #include "global_names.h"  // global names
 extern "C" void sub_1406e4c10();

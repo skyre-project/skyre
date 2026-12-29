@@ -1,4 +1,4 @@
-// name: BSPlatform::DispatchFileByName  // src: GUESS (confidence: low) (splits path, matches base name against 74-entry table, dispatches to matched entry or fallback handl)
+// name: GetCreationClubContentId  // src: GUESS (confidence: medium) (matches the file name of a path with the 74-entry Creation Club table and returns that entry's ContentId, else an empty one)
 #include <string.h>
 // Splits path, appends ext to fname, matches against 74-entry name table; dispatches to sub_140605370 or sub_14125ac80; returns a1.
 #include <windows.h>
@@ -35,7 +35,7 @@ struct Opaque_1406041b0_self;
 extern "C" __declspec(dllimport) int __cdecl _splitpath_s(const char*, char*, size_t, char*, size_t, char*, size_t, char*, size_t);
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char*, const char*, size_t);
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
-extern "C" void sub_140605370(void* entry, void* self);
+extern "C" void GetCreationClubEntryContentId(void* entry, void* self);  // 140605370
 extern "C" char DAT_143211c28[];
 extern "C" char DAT_143211bb0[];
 extern "C" char DAT_141b58020[];
@@ -82,7 +82,7 @@ extern "C" void* sub_1406041b0(Opaque_1406041b0_self* self /* src: GUESS (medium
             if (index >= 0x4a)
                 goto LABEL_15;
         }
-        sub_140605370((char*)&((Struct_1406041b0_a0_el*)g_BSPlatform_ContentId_4)[(long long)index], self);
+        GetCreationClubEntryContentId((char*)&((Struct_1406041b0_a0_el*)g_BSPlatform_ContentId_4)[(long long)index], self);
     } else {
     LABEL_15:
         BSPlatform_ContentId_ctor_5ac80(self);

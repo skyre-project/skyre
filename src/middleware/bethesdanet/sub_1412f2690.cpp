@@ -1,4 +1,4 @@
-// name: GetSetting  // src: GUESS (confidence: low) (looks for a name in a list of names and values)
+// name: BSPlatform::CatalogItem::GetLocalizedText  // src: GUESS (confidence: medium) (looks up longname, shortname or description in the item's name and value list, else takes the default)
 // Stores the value that belongs to a name in `result`, or the default one if the name is missing or the value is empty.
 #include <string.h>
 #include "bnet_support.h"

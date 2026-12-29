@@ -59,7 +59,7 @@ extern "C" unsigned int DAT_14369adc0;
 extern "C" char* DAT_14369adb0;
 extern "C" void (*DAT_1417c8ed8)();
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" UIImageTextureSlot* sub_1415e3c30(unsigned long long key);
+extern "C" UIImageTextureSlot* RecordCache_GetTexture(unsigned long long key);  // 1415e3c30
 extern "C" void MarketplaceCategory_Clear(void* p);  // 1415d0f60
 extern "C" void MarketplaceCategory_AddItems(void* a, const void* b, bool c, bool d);  // 1415d0a20
 extern "C" void* std_vector_ctor_1cc90(void* out, const void* in);  // 14011cc90
@@ -106,6 +106,6 @@ extern "C" void sub_1415cf290(Opaque_1415cf290_unused* unused /* src: GUESS (hig
         Struct_1415cf290_keyOwner* keyOwner = (Struct_1415cf290_keyOwner*)((char**)keys.b)[k];  // src: GUESS (medium)
         unsigned long long key = keyOwner->unk108;  // src: GUESS (medium)
         if (key == (unsigned long long)-1) key = keyOwner->unk100;
-        sub_1415e3c30(key);
+        RecordCache_GetTexture(key);
     }
 }

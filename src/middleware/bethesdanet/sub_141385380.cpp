@@ -1,6 +1,7 @@
 // name: bnet::Endpoint::Set  // src: GUESS (confidence: medium) (takes the host out of an address; "https://" and "wss://" or port 443 mean a secure connection)
 // Fills an endpoint from an address, a port and the kind of connection.
 #include <stddef.h>
+#include "global_names.h"
 
 struct TextSpan {
     const char* text;                   // 00
@@ -26,9 +27,9 @@ extern "C" void FixedStringW_Assign_84e20(Endpoint* self, const char* host, size
 
 static __forceinline bool IsSecure(const char* address, unsigned short port, ConnectionKind kind) {
     if (kind == ConnectionKind::kHttp)
-        return bnet_MemCompare(address, DAT_1420d6020, 8) == 0 || port == kHttpsPort;
+        return bnet_MemCompare(address, g_pszHttpsScheme, 8) == 0 || port == kHttpsPort;
     if (kind == ConnectionKind::kWebSocket)
-        return bnet_MemCompare(address, DAT_1420d6030, 6) == 0 || port == kHttpsPort;
+        return bnet_MemCompare(address, g_pszWebSocketSecureScheme, 6) == 0 || port == kHttpsPort;
     return false;
 }
 

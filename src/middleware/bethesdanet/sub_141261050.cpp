@@ -1,4 +1,4 @@
-// name: ContentRequest::AddTag  // src: GUESS (confidence: low) (adds a text to the array at +48 unless it is there already)
+// name: BSPlatform::ContentQueryParams::AddCategory  // src: GUESS (confidence: medium) (adds a text once to the list at 48; the category search copies its valid category names with it)
 // Adds a text to the list; one that is there already, in whatever case, is not added again.
 #include <string.h>
 #include "bs_game_types.h"

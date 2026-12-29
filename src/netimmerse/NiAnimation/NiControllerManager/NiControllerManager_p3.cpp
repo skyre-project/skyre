@@ -142,7 +142,7 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 extern "C" void NiPointer_Release_20e30(void* p);  // 140220e30
 extern "C" char DAT_14331d820[];
 extern "C" bool NiControllerSequence_CreateAllSequencesFromFile_55880(void* self, void* arr);  // 140f55880
-extern "C" void sub_140f53d80(void* self, unsigned int n);
+extern "C" void NiTArray_SetSize_53d80(void* self, unsigned int n);  // 140f53d80
 extern "C" bool BSFixedString_IsEmpty(char* a);  // 140eb1270
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 namespace {
@@ -490,12 +490,12 @@ struct Struct_140f52940_child {
 };
 static_assert(sizeof(Struct_140f52940_child) == 0x6C, "Struct_140f52940_child layout");
 }
-extern "C" long long NiTimeController_CopyMembers(void*, void*, void*);
+extern "C" long long NiTimeController_CopyMembers(void*, void*, void*);  // 140ef7cf0
 // Opaque_140f4feb0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f4feb0_result;
-extern "C" void NiControllerSequence_CreateSequenceFromFile_55640(const char* a, unsigned int b, void* out);
+extern "C" void NiControllerSequence_CreateSequenceFromFile_55640(const char* a, unsigned int b, void* out);  // 140f55640
 struct NiStream;
-extern "C" long long NiControllerSequence_CreateSequenceFromFile_55750(const NiStream* a, unsigned int b, void* out);
+extern "C" long long NiControllerSequence_CreateSequenceFromFile_55750(const NiStream* a, unsigned int b, void* out);  // 140f55750
 // 140eb11e0
 namespace {
 struct RcHold {
@@ -699,7 +699,7 @@ bool NiControllerManager::AddAllSequencesFromFile(char* ctx /* src: GUESS (low) 
         NArr arr;  // src: GUESS (medium)
         if (NiControllerSequence_CreateAllSequencesFromFile_55880(ctx, &arr)) {
             result = true;
-            sub_140f53d80(&this->sequenceArray,
+            NiTArray_SetSize_53d80(&this->sequenceArray,
                           (unsigned int)this->sequenceArray.freeIdx +
                               (unsigned int)*(unsigned short*)((char*)&arr.w38 + 2));
             for (unsigned int i = 0; i < (unsigned int)*(unsigned short*)((char*)&arr.w38 + 2); ++i) {  // src: GUESS (high)

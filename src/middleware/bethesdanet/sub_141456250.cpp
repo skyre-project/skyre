@@ -4,8 +4,8 @@
 
 using Item = bnet::Item<0x900>;
 
-extern "C" void sub_1412a2660(Item* item, int flags);  // deleting destructor; flags 0 = do not free
+extern "C" void bnet_Catalog_BundlePreviewBundleItem_dtor(Item* item, int flags);  // 1412a2660: deleting destructor; flags 0 = do not free
 
 extern "C" void sub_141456250(bnet::Vector<Item>* self) {
-    bnet::DestroyVector(self, [](Item* item) { sub_1412a2660(item, 0); });
+    bnet::DestroyVector(self, [](Item* item) { bnet_Catalog_BundlePreviewBundleItem_dtor(item, 0); });
 }

@@ -60,8 +60,8 @@ extern "C" void* CombatPathDestinationLocation_SaveGame(CombatPathT* self, BGSSa
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPathDestinationLocation_LoadGame(CombatPathT* self, BGSLoadGameBuffer* loadBuffer);  // 1408db940
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
-extern "C" void sub_1408f0eb0(void* self, BGSSaveGameBuffer* w);
-extern "C" void sub_1408f0c90(void* self, BGSLoadGameBuffer* r);
+extern "C" void CombatPathRequest_CombatPathingRequestStandard_SaveGame(void* self, BGSSaveGameBuffer* w);  // 1408f0eb0
+extern "C" void CombatPathRequest_CombatPathingRequestStandard_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408f0c90
 extern "C" void* DAT_143254a80;
 extern "C" bool CombatPathManager_QueueRequest(void* g, char* self, void** out);  // 1408dc9d0
 namespace {
@@ -91,7 +91,7 @@ struct RefRelease {
 void* CombatPathT_Standard_Location::SaveGame_1408ea680(BGSSaveGameBuffer* writer /* src: GUESS (medium) */) {
     SKD_FN(1408ea680);
     ((CombatPath*)this)->CombatPath::SaveGame(writer);
-    sub_1408f0eb0(&this->request, writer);
+    CombatPathRequest_CombatPathingRequestStandard_SaveGame(&this->request, writer);
     return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408ea680_this*)this)->unk48, writer);
 }
 // sub_1408ea6c0  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
@@ -99,7 +99,7 @@ void* CombatPathT_Standard_Location::SaveGame_1408ea680(BGSSaveGameBuffer* write
 void* CombatPathT_Standard_Location::LoadGame_1408ea6c0(BGSLoadGameBuffer* r /* src: GUESS (medium) */) {
     SKD_FN(1408ea6c0);
     ((CombatPath*)this)->CombatPath::LoadGame(r);  // base CombatPath::LoadGame runs first
-    sub_1408f0c90(&this->request, r);
+    CombatPathRequest_CombatPathingRequestStandard_LoadGame(&this->request, r);
     void* sub48Result = ((void* (*)(void* self, BGSLoadGameBuffer* r))CombatPathDestinationLocation_LoadGame)(((Struct_1408ea680_this*)this)->unk48, r);  // src: GUESS (medium)
     // state 6 (raw int at +0x14) needs the post-load fixup, done as a tail call
     if ((int)this->state == 6)

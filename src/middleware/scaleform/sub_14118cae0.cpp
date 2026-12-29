@@ -54,7 +54,7 @@ enum ChangeEvent { kDataChange = 0 };  // GTexture::ChangeHandler::EventType
 extern "C" Image* GImage_ctor(Image* self, ImageFormat format, unsigned width, unsigned height);  // 140e696f0: GImage::GImage
 extern "C" Image* GImage_CreateImage(ImageFormat format, unsigned width, unsigned height, GMemoryHeap* heap);  // 140e6a2d0: GImage::CreateImage
 extern "C" const void* GImageBase_GetMipMapLevelData(const ImageBase* self, unsigned level, unsigned* width, unsigned* height, int* pitch);  // 140e6a4f0: GetMipMapLevelData
-extern "C" void sub_1411a45a0(Texture* self, ChangeEvent event);  // tells all users of the texture
+extern "C" void GTexture_CallHandlers_a45a0(Texture* self, ChangeEvent event);  // 1411a45a0: tells all users of the texture
 
 static __forceinline bool GetTextureFormat(ImageFormat format, DXGI_FORMAT* result) {
     switch (format) {
@@ -140,7 +140,7 @@ static __forceinline bool CreateView(Texture* self) {
         self->texture = nullptr;
         return false;
     }
-    sub_1411a45a0(self, kDataChange);
+    GTexture_CallHandlers_a45a0(self, kDataChange);
     return true;
 }
 
@@ -156,7 +156,7 @@ extern "C" bool sub_14118cae0(Texture* self, const ImageBase* image, unsigned us
         self->texture = nullptr;
     }
     if (!image || !image->data) {
-        sub_1411a45a0(self, kDataChange);
+        GTexture_CallHandlers_a45a0(self, kDataChange);
         return true;
     }
     if (!GetTextureFormat(image->format, &self->desc.Format))

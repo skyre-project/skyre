@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140aca320_v10) == 0x18, "Struct_140aca320_v10 layout
 extern "C" void hkbRagdollDriver_initRagdollPoseAndVelocity(hkbRagdollDriver* a1, long long a2, long long a3, float a4);  // 140ac96d0
 extern "C" void sub_140acb120();
 extern "C" long long hkbContext_getWorld(long long a);  // 140acae70
-extern "C" void sub_140bf0ed0(long long* s);
+extern "C" void hkaRagdollRigidBodyController_dtor(long long* s);  // 140bf0ed0
 extern "C" unsigned long long sub_140bf1230(char* a);
 extern "C" long long hkaRagdollRigidBodyController_ctor(long long a, long long b);  // 140bf0bb0
 extern "C" void hkaRagdollInstance_InitRagdollInstance(long long a, long long b, bool c);  // 140bf4c20
@@ -31,7 +31,7 @@ extern "C" void sub_140aca320(hkbRagdollDriver* self, long long a2, long long a3
             sub_140bf1230((char*)self->ragdollPoweredController) != (unsigned long long)self->ragdoll) {
             long long v6 = self->ragdollPoweredController;
             if (v6) {
-                sub_140bf0ed0((long long*)v6);
+                hkaRagdollRigidBodyController_dtor((long long*)v6);
                 hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 hkMemoryAllocator* o = tls->heap;
                 o->blockFree((void*)v6, 0x70);

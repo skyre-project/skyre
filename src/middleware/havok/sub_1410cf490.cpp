@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1410cf490_wrapper) == 0x10, "Struct_1410cf490_wrappe
 }
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void* hkConstraintCinfo_CreateOfType(int a1);  // 1410cf960
+extern "C" void* bhkConstraintManager_GetInfo(int a1);  // 1410cf960
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 
 namespace {
@@ -33,7 +33,7 @@ struct TagScope {
 extern "C" char* sub_1410cf490(int a1) {
     TagScope scope(0x32);
     char* result = nullptr;
-    Struct_1410cf490_wrapper* wrapper = (Struct_1410cf490_wrapper*)hkConstraintCinfo_CreateOfType(a1);
+    Struct_1410cf490_wrapper* wrapper = (Struct_1410cf490_wrapper*)bhkConstraintManager_GetInfo(a1);
     if (wrapper) {
         (*(void (**)(void*))(*(char**)wrapper + 0x20))(wrapper);
         result = wrapper->unk08;

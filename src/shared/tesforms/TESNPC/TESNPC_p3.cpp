@@ -426,7 +426,7 @@ extern "C" NiNode* BSUtilities_GetObjectByName(NiAVObject* self, void* key, bool
 extern "C" void* TESObjectREFR_GetInventoryChanges(void*);  // 14022b2c0
 extern "C" void BSDismemberSkinInstance_EnableAllParts(void*, void*);  // 140ef6820
 extern "C" char* sub_1403e6620(TESForm*, unsigned, int);
-extern "C" void sub_1403cc770(NiAVObject*, TESRace*, bool);
+extern "C" void HideHeadPartGeometry_cc770(NiAVObject*, TESRace*, bool);  // 1403cc770
 extern "C" void sub_1403ca230(void*, void*);
 extern "C" char str_14185f378[];
 namespace {
@@ -534,7 +534,7 @@ static_assert(sizeof(Struct_1403c3ec0_node) == 0x18, "Struct_1403c3ec0_node layo
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" bool ExtraDataList_IsWorn(char* self, char a, char b);  // 140164630
 extern "C" unsigned char ExtraDataList_GetCanNotWear(char* s);  // 1401647c0
-extern "C" void sub_14021ad20(BipedAnim* self, TESAmmo* form);
+extern "C" void BipedAnim_SetBipedAmmo(BipedAnim* self, TESAmmo* form);  // 14021ad20
 extern "C" char* InventoryEntryData_DeepCopy(char* a1, char* a2);  // 140227f70
 extern "C" void BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void BGSEquipSlot_GetRightHandSlot();  // 14038fa40
@@ -722,7 +722,7 @@ struct StrTmp {
 // Opaque_140187db0_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140187db0_self;
 extern "C" long long ExtraAliasInstanceArray_FindGuardWarnOverrideInteruptPackage(char* self, Actor* arg);  // 140187db0
-extern "C" void sub_1403c9eb0(void* obj, void* out);
+extern "C" void BGSRelationship_FindBestAndWorst(void* obj, void* out);  // 1403c9eb0
 namespace {
 struct Out {
     unsigned long long lo;
@@ -786,7 +786,7 @@ struct SmartPtr {
     }
 };
 }
-extern "C" BSFaceGenMorphDataHead* sub_14043b2e0(BSDynamicTriShape*);
+extern "C" BSFaceGenMorphDataHead* BSFaceGenUtils_GetFaceGenMorphDataHead(BSDynamicTriShape*);  // 14043b2e0
 extern "C" void BSFaceGenMorphDataHead_ApplyMorph_38370(BSFaceGenMorphDataHead* self, int kind, unsigned idx, BSDynamicTriShape* p, float f);  // 140438370
 namespace {
 struct Struct_1403c5590_form;
@@ -1396,9 +1396,9 @@ void TESNPC::ApplyAllCustomizationMorphs(BGSHeadPart* presetTarget /* src: GUESS
     }
 }
 
-// sub_1403c14a0  name: TESNPC::ApplyCachedFaceGenEntry  // src: GUESS (confidence: low) (hashes key, looks up ref-counted entry in registry, addrefs and passes it to sub_140eec430; callers )
+// sub_1403c14a0  name: TESNPC::ClearHead  // src: GUESS (confidence: medium) (removes this NPC's face node from the global head map before InitHead; LE map name)
 // sub_1403c14a0 -- look up a ref-counted object by key in a registry; if found, hand it to sub_140eec430
-void TESNPC::ApplyCachedFaceGenEntry() {
+void TESNPC::ClearHead() {
     SKD_FN(1403c14a0);
     RefB found;  // src: GUESS (medium) -- ref-counted result slot, released on scope exit
     TESNPC* keyCopy = this;  // src: GUESS (medium) -- by-address copy of key passed to the registry lookup
@@ -1464,7 +1464,7 @@ void TESNPC::FixDisplayedHeadParts(TESObjectREFR* obj, char* own) {
                 if (lim1 < 0x20) hairBit = 1u << (lim1 & 0x1f);
                 bool bit = (mask & hairBit) != 0;  // src: GUESS (medium) limb bit state
                 NiNode* o = BSUtilities_GetObjectByName((NiAVObject*)own, &slot->formEditorID, true);  // src: GUESS (low) record target
-                sub_1403cc770(o, limb, bit);
+                HideHeadPartGeometry_cc770(o, limb, bit);
                 DismRec rec;  // src: GUESS (high) {owner, limb, bit} record
                 rec.owner = own;
                 rec.limb = limb;
@@ -1541,9 +1541,9 @@ char TESNPC::PrepareHeadPart(void** holder /* src: GUESS (low) */, int* actor /*
     return result;
 }
 
-// sub_1403c39c0  name: TESNPC::GatherActiveRaceParts  // src: GUESS (confidence: low) (walks race sex-indexed node table, dedupes by id bitmask, recurses into node+0x70 children)
+// sub_1403c39c0  name: TESNPC::GenerateFlattenedHeadPartArray  // src: GUESS (confidence: high) (collects own and race default head parts with extra parts into an array; LE map and FO4 PDB name)
 // sub_1403c39c0 -- gather reachable child nodes into BSScrapArray a2 with bitmask/linear dedupe
-void TESNPC::GatherActiveRaceParts(Opaque_1403c39c0_scrapArray__p* scrapArray__p) {
+void TESNPC::GenerateFlattenedHeadPartArray(Opaque_1403c39c0_scrapArray__p* scrapArray__p) {
     SKD_FN(1403c39c0);
     ScrapArray* scrapArray /* src: GUESS (medium) */ = (ScrapArray*)scrapArray__p;
     unsigned visitedMask = 0;  // bit set per visited node id  // src: GUESS (medium)
@@ -1641,7 +1641,7 @@ void TESNPC::AttachHead(Actor* ref, void** slot) {
     this->FixDisplayedHeadParts(ref, 0);
 }
 
-// sub_1403c3ec0  name: AssignRefFromGlobalHashTable  // src: GUESS (confidence: low) (releases the old ref in *refOut, hashes key, chain-walks a global table, then AddRefs the found valu)
+// sub_1403c3ec0  name: TESNPC::GetCachedHead  // src: GUESS (confidence: high) (looks this NPC up in the head map AttachHead fills; returns node given to HideHeadTri)
 // sub_1403c3ec0 -- release *pout, then look `key` up in a global chained hash table and assign (AddRef) the found ref-counted value
 void TESNPC::sub_1403c3ec0(void** refOut /* src: GUESS (medium) */) {
     SKD_FN(1403c3ec0);
@@ -1769,7 +1769,7 @@ bool TESNPC::InitWornObject(Actor* refCandidateIn /* src: GUESS (low) */, void**
     }
 
     case 0x2A:
-        sub_14021ad20((BipedAnim*)*mgrOut, (TESAmmo*)form);
+        BipedAnim_SetBipedAmmo((BipedAnim*)*mgrOut, (TESAmmo*)form);
         return true;
     }
 
@@ -1792,7 +1792,7 @@ char TESNPC::InitWornObject(Actor* actor /* src: GUESS (low) */, void** mgrSlot 
         ((BipedAnim*)*mgrSlot)->SetBipedWeapon((TESObjectWEAP*)form, 0);
         return 1;
     case 0x2A:
-        sub_14021ad20((BipedAnim*)*mgrSlot, (TESAmmo*)form);
+        BipedAnim_SetBipedAmmo((BipedAnim*)*mgrSlot, (TESAmmo*)form);
         return 1;
     default:
         return 0;
@@ -1853,7 +1853,7 @@ void TESNPC::LoadObjectArray(TESObjectREFR* obj /* src: GUESS (medium) */, void*
             ((BipedAnim*)*mgrSlot)->SetBipedWeapon((TESObjectWEAP*)item, false);
             break;
         case 0x2A:
-            sub_14021ad20((BipedAnim*)*mgrSlot, (TESAmmo*)item);
+            BipedAnim_SetBipedAmmo((BipedAnim*)*mgrSlot, (TESAmmo*)item);
             break;
         }
     }
@@ -2326,7 +2326,7 @@ __int64 TESNPC::GetBestRelationship() {
     o.count = 0x7FFFFFFF;
     o.lo = 0;
     o.hi = 0;
-    sub_1403c9eb0(relationships, &o);
+    BGSRelationship_FindBestAndWorst(relationships, &o);
     return o.lo;
 }
 
@@ -2342,7 +2342,7 @@ unsigned long long TESNPC::GetWorstRelationship() {
     o.hi = 0;
     o.a = 0x80000000;
     o.b = 0x7FFFFFFF;
-    sub_1403c9eb0(relList, &o);
+    BGSRelationship_FindBestAndWorst(relList, &o);
     return o.hi;
 }
 
@@ -2463,7 +2463,7 @@ BSFaceGenMorphDataHead* TESNPC::ApplyWeightFaceMorph(BSDynamicTriShape* ref /* s
     BSDynamicTriShape* p = ref;
     float weight = this->weight;
     // FaceGen_GetTypedObject lookup; null means nothing to scale
-    BSFaceGenMorphDataHead* obj = sub_14043b2e0(ref);  // src: GUESS (low)
+    BSFaceGenMorphDataHead* obj = BSFaceGenUtils_GetFaceGenMorphDataHead(ref);  // src: GUESS (low)
     if (obj) {
         // scale = 1 - weight * 0.01
         BSFaceGenMorphDataHead_ApplyMorph_38370(obj, 3, 0, p, 1.0f - weight * 0.01f);  // src: GUESS (low)

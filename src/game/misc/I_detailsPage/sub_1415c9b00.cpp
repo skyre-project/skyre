@@ -63,18 +63,18 @@ extern "C" char DAT_141b5c690[];
 extern "C" void* DAT_14369acd8;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" bool sub_1401189f0(const void* self, void* s);
+extern "C" bool MarketplaceItem_HasID(const void* self, void* s);  // 1401189f0
 struct UI_Button3;
 extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void sub_1415f2070(UI_Button3* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* self, char flag);  // 1415f2070
 extern "C" void LoadOrder_RefreshList(LoadOrder* self);  // 1415f8a10
 extern "C" unsigned long long* sub_1415c5d40(void* self);
-extern "C" void sub_1415f88c0(LoadOrder* self);
+extern "C" void LoadOrder_ApplyIfChanged(LoadOrder* self);  // 1415f88c0
 extern "C" void UI_detailsPage_SetItem(void* self, void* a);  // 1415cad60
 extern "C" void sub_1415f8750(LoadOrder* self, void* a, char b);
 extern "C" void IDetailsPage_UpdateActionButtons(DetailsPageState* self);  // 1415ca000
 extern "C" void UI_Button3_SetState_f2190(void* self, int v);  // 1415f2190
-extern "C" void* sub_1415e2cc0(BSStr* self);
+extern "C" void* FindMarketplaceItem_e2cc0(BSStr* self);  // 1415e2cc0
 extern "C" UI_DialogMessage* UIMessageManager_CreateDialogMessage(void* b, void* r);  // 1415f90c0
 
 extern "C" void* sub_1415c9b00(Struct_1415c5d40* self /* src: GUESS (high) */,
@@ -104,12 +104,12 @@ extern "C" void* sub_1415c9b00(Struct_1415c5d40* self /* src: GUESS (high) */,
     if (argName)
         lookupText = argName;
     BSString_Set_0d710(&nameStr, lookupText, 0);
-    if (sub_1401189f0(self->unk68, &nameStr)) {
+    if (MarketplaceItem_HasID(self->unk68, &nameStr)) {
         // First match on a new item: refresh the list and dialog state.
         if (!self->unk20B) {
             LoadOrder_RefreshList((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->unk40);
             sub_1415c5d40(self);
-            sub_1415f88c0((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->unk40);
+            LoadOrder_ApplyIfChanged((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->unk40);
         }
         UI_detailsPage_SetItem(self, self->unk68);
         sub_1415f8750((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->unk40, self->unk68, true);
@@ -125,7 +125,7 @@ extern "C" void* sub_1415c9b00(Struct_1415c5d40* self /* src: GUESS (high) */,
             }
             UI_Button3_SetState_f2190(pageObj->unk08, 0x89ffffff);
         }
-        return ((void* (*)(char*, char))sub_1415f2070)((char*)((Struct_1415c9b00_pageObj*)self->unk70)->unk08, 1);
+        return ((void* (*)(char*, char))UI_Button3_SetHighlighted)((char*)((Struct_1415c9b00_pageObj*)self->unk70)->unk08, 1);
     }
 label14:
     argName2 = (char*)argStrPtr->unk00;
@@ -135,7 +135,7 @@ label14:
     if (argName2)
         lookupText = argName2;
     BSString_Set_0d710(&nameStr, lookupText, 0);
-    result = sub_1415e2cc0(&nameStr);
+    result = FindMarketplaceItem_e2cc0(&nameStr);
     if (result && !self->unk20B)
         ((char*)result)[0xe1] = 1;
     return result;

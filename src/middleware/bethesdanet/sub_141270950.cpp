@@ -20,11 +20,11 @@ extern "C" void sub_141270950(long long a1, long long a2) {
         FixedString_Append_70a00((long long*)a1, a2, stringLength);
         return;
     }
-    bool r = bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3);
+    bool r = bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3);
     if (!r) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
-        r = bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index);
+        r = bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory);
         if (r)
             return bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
     }

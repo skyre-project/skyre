@@ -10,10 +10,10 @@ extern "C" void (*DAT_143356370)(void*);
 
 extern "C" void** sub_1413e3720(void** a1, char a2) {
     try {
-        *a1 = DAT_141b0d0c8;
+        *a1 = bnet_FreeLessHeap_vftable;
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(a1[1]);
-        *a1 = DAT_141af1a50;
+        *a1 = bnet_impl_IPool_vftable;
         if (a2 & 1)
             ((void (*)(void*, int))operator_delete_sized)(a1, 0x20);
     } catch (...) {

@@ -31,7 +31,7 @@ struct ElementRect {  // src: SHAPE (left, top, right, bottom)
 extern "C" UI_Text* UI_Text_ctor_f4e80(void* room, void* parent, msvc::String* text, void* unused, const ElementRect* rect);  // 1415f4e80: UI_Text's constructor; frees the text
 extern "C" char* std_vector_void_Emplace_reallocate_3c130(void* list, void* where, void* element);  // 14013c130: std::vector::_Emplace_reallocate
 extern "C" void UI_Text_SetColor(UI_Text* text, int color);  // 1415f51f0: SetColor
-extern "C" void sub_1415f53a0(UI_Text* text, int size);  // SetFontSize
+extern "C" void UI_Text_SetFontSize(UI_Text* text, int size);  // 1415f53a0: SetFontSize
 extern "C" void sub_1415f5170(UI_Text* text, char converted);  // ShowPlain
 extern "C" char* std_string_erase_2e950(void* text, unsigned long long at, unsigned long long count);  // 14012e950: std::string::erase
 extern "C" const ElementRect DAT_141b5c180;  // the rectangle of a new element
@@ -114,7 +114,7 @@ extern "C" bool sub_14160cc00(Struct_14160cc00_markdown* markdown /* src: GUESS 
                         ++markdown->unk28.last;
                     }
                     UI_Text_SetColor(LastElement(markdown), kNumberColor);
-                    sub_1415f53a0(LastElement(markdown), markdown->unk50);
+                    UI_Text_SetFontSize(LastElement(markdown), markdown->unk50);
                     sub_1415f5170(LastElement(markdown), false);
                     std_string_erase_2e950(text, 0, dotAt + 1);
                     isItem = true;

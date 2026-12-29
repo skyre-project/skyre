@@ -257,7 +257,7 @@ extern "C" char* DAT_14219d200;
 extern "C" BSMusicManager* DAT_1431a57a0;
 extern "C" void* DAT_143204b30;
 extern "C" char DAT_141b58020[];
-extern "C" void sub_14173c080(void);
+extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
@@ -319,7 +319,7 @@ IMenu* LevelUpMenu::Construct_14094af20() {
             crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
             if (Papyrus_ObjectReference_Say_guard == -1) {
                 BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(sub_14173c080);
+                crt_atexit(DestroyDefaultObjectManagerAtExit);
                 crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
             }
         }

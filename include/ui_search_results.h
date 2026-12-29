@@ -4,7 +4,7 @@
 #include "ui_tween.h"
 
 extern "C" float DAT_1420db8b8;                // the height of the list, in screens
-extern "C" void sub_141615970(SearchResultsPage* page, const char* title, const void* items);  // shows the entries of a std::vector<MarketplaceItem*>
+extern "C" void SearchResultsPage_SetItems(SearchResultsPage* page, const char* title, const void* items);  // 141615970: shows the entries of a std::vector<MarketplaceItem*>
 
 namespace ui {
 

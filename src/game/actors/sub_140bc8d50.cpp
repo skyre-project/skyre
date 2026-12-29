@@ -1,4 +1,4 @@
-// name: BSTaskPool::QueueRequest  // src: GUESS (confidence: low) (pops payload slots from a lock-free stack, steals round-robin priority queues, appends the request t)
+// name: BSResource::EntryDB<BShkbHkxDB::DBTraits>::RequestEntry  // src: GUESS (confidence: high) (Name, entry, handle, priority, args; decides the request action, then queues the load in the behaviour file database)
 // sub_140bc8d50 -- queue a (texture/model) streaming request. After the pre-check (sub_140bc90b0; a changed
 // "last request" is flushed through sub_140bc8780) and only when it reports status 1: repeatedly try to pop a free
 // payload slot from the lock-free slot stack (count +0x8168, slots +0x6168) and fill it with the 16-byte data

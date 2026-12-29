@@ -32,13 +32,13 @@ extern "C" CRITICAL_SECTION DAT_1433516f8;  // its lock
 extern "C" void EmptyFunction_b1ed0(unsigned long long operation, long long error, const char* text);  // 1412b1ed0: logs the error
 
 struct RequestLock {
-    __forceinline RequestLock() { EnterCriticalSection(&DAT_1433516f8); }
-    __forceinline ~RequestLock() { LeaveCriticalSection(&DAT_1433516f8); }
+    __forceinline RequestLock() { EnterCriticalSection(&g_BSAsyncRequestMap_Lock); }
+    __forceinline ~RequestLock() { LeaveCriticalSection(&g_BSAsyncRequestMap_Lock); }
 };
 
 // std::map::find; returns the head if there is no such operation
 static __forceinline Node* Find(unsigned long long operation) {
-    Node* head = DAT_1433516e8;
+    Node* head = g_BSAsyncRequestMap;
     Node* found = head;
     for (Node* node = head->parent; !node->isNil;) {
         if (node->operation < operation) {
@@ -57,6 +57,6 @@ extern "C" void sub_1412b2e30(unsigned long long operation) {
     EmptyFunction_b1ed0(operation, kUserCancelled, "User Cancelled");
     RequestLock lock;
     Node* node = Find(operation);
-    if (node != DAT_1433516e8 && node->request)
+    if (node != g_BSAsyncRequestMap && node->request)
         node->request->vtbl->Cancel(node->request);
 }

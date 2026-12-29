@@ -1,4 +1,4 @@
-// name: GRendererD3D1x_FillTexture::Apply  // src: GUESS (confidence: low) (binds the texture to a stage with wrap and filter mode and copies its matrix into the constants)
+// name: GRendererD3D1xImpl::ApplyFillTexture  // src: GUESS (confidence: medium) (renderer comes first; binds the fill's texture to a stage and writes its texture matrix shader constants)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141188450: if a2->obj, call obj->vt[0x80](a3,a2[8],a2[9],flag) then copy a2[2..7] into a1 table at 0x200 (index a3*8).
 

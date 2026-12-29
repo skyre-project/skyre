@@ -261,14 +261,14 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
         GFxASCharacter_EnsureGeomDataCreated(character);
         Struct_140cf7330_d8* d8 = (Struct_140cf7330_d8*)character->unkD8;
         if (unk40 != d8->unk48) {
-            double sum = fmod(unk40, DAT_141a23800);
-            if (sum > DAT_141987510) {
-                sum += DAT_141a23818;
+            double sum = fmod(unk40, kDouble_360);
+            if (sum > kDouble_180) {
+                sum += kDouble_Neg360;
                 dirty3D = true;
                 d8->unk48 = sum;
             } else {
-                if (DAT_141a23810 > sum)
-                    sum += DAT_141a23800;
+                if (kDouble_Neg180 > sum)
+                    sum += kDouble_360;
                 d8->unk48 = sum;
                 dirty3D = true;
             }
@@ -280,13 +280,13 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
         GFxASCharacter_EnsureGeomDataCreated(character);
         Struct_140cf7330_d8* d8 = (Struct_140cf7330_d8*)character->unkD8;
         if (unk48 != d8->unk50) {
-            double sum = fmod(unk48, DAT_141a23800);
-            if (sum > DAT_141987510) {
-                sum += DAT_141a23818;
+            double sum = fmod(unk48, kDouble_360);
+            if (sum > kDouble_180) {
+                sum += kDouble_Neg360;
                 d8->unk50 = sum;
             } else {
-                if (DAT_141a23810 > sum)
-                    sum += DAT_141a23800;
+                if (kDouble_Neg180 > sum)
+                    sum += kDouble_360;
                 d8->unk50 = sum;
             }
             goto LABEL_41;
@@ -315,11 +315,11 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
         m75.m[9] = axisY * axisScale;
         m75.m[10] = axisZ * axisScale;
 
-        float rotX = unkD8->unk48 * DAT_141a237f8 / DAT_141987510;
+        float rotX = unkD8->unk48 * kDouble_Pi / kDouble_180;
         GMatrix3D_RotateX((char*)&m79, rotX);
 
         Struct_140cf7330_d8_2* d8_2 = (Struct_140cf7330_d8_2*)character->unkD8;
-        float rotY = d8_2->unk50 * DAT_141a237f8 / DAT_141987510;
+        float rotY = d8_2->unk50 * kDouble_Pi / kDouble_180;
         GMatrix3D_RotateY(&m80, rotY);
 
         Mat44 m67 = m75;
@@ -343,7 +343,7 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
     if ((info->unkE0 & 0x800) != 0) {
         double unk58 = info->unk58;
         if (unk58 != (double)GFxCharacter_GetPerspectiveFOV((char*)character, false)) {
-            double m = fmod(unk58, DAT_141987510);
+            double m = fmod(unk58, kDouble_180);
             GFxCharacter_SetPerspectiveFOV(character, m);
         }
     }
@@ -420,21 +420,21 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
             double curSY = GMatrix2D_GetYScale(&m67_2d);
 
             Struct_140cf7330_v43* geometryData = (Struct_140cf7330_v43*)character->unkD8;
-            double v50_rad = geometryData->unk18 * DAT_141a237f8 / DAT_141987510;
+            double v50_rad = geometryData->unk18 * kDouble_Pi / kDouble_180;
             double currentScaleX = geometryData->unk08 / kDouble_100;
             double currentScaleY = geometryData->unk10 / kDouble_100;
 
             double newRotation = ((*(uint8_t*)&info->unkE0 & 4) != 0) ? info->unk10 : GASNumberUtil_NaN();
             if (!is_nan_bits(newRotation)) {
-                double wrappedRotation = fmod(newRotation, DAT_141a23800);
+                double wrappedRotation = fmod(newRotation, kDouble_360);
                 double unk18 = wrappedRotation;
-                if (wrappedRotation > DAT_141987510) {
-                    unk18 = wrappedRotation + DAT_141a23818;
-                } else if (DAT_141a23810 > unk18) {
-                    unk18 = unk18 + DAT_141a23800;
+                if (wrappedRotation > kDouble_180) {
+                    unk18 = wrappedRotation + kDouble_Neg360;
+                } else if (kDouble_Neg180 > unk18) {
+                    unk18 = unk18 + kDouble_360;
                 }
                 ((Struct_140cf7330_unkD8*)character->unkD8)->unk18 = unk18;
-                v50_rad = unk18 * DAT_141a237f8 / DAT_141987510;
+                v50_rad = unk18 * kDouble_Pi / kDouble_180;
             }
 
             double newScaleX = ((*(uint8_t*)&info->unkE0 & 8) != 0) ? (info->unk18 / kDouble_100) : GASNumberUtil_NaN();

@@ -3,6 +3,7 @@
 #include "bnet_b_async_operation.h"
 #include "bnet_shared_operation.h"
 #include "bnet_shared_ptr.h"
+#include "global_names.h"
 
 struct NotificationProxy {  // bnet::AsyncOperationProxy
     const void* vtbl;                   // 00
@@ -36,9 +37,9 @@ extern "C" char DAT_141b13bd8[];  // vtables of the class
 extern "C" char DAT_141b13c10[];
 
 static __forceinline void CopyConstruct(SharedSession* self, const SharedSession* other) {
-    self->vtbl = DAT_141ae7a98;
-    _InterlockedExchangeAdd64(&DAT_1433513f0, 1);
-    self->vtbl = DAT_141ae7aa0;
+    self->vtbl = bnet_Operation_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
+    self->vtbl = bnet_Operation_vftable;
     bnet::CopyShared(&self->unk08, &other->unk08);
     bnet::CopyShared(&self->session, &other->session);
 }
@@ -46,8 +47,8 @@ static __forceinline void CopyConstruct(SharedSession* self, const SharedSession
 extern "C" ListenOperation* sub_141425410(ListenOperation* self, const SharedSession* shared, void* unk068, const unsigned long long* topic, void* callback) {
     bnet::ConstructBase(&self->base);
     bnet::Construct(&self->base.async);
-    self->base.vtbl = DAT_141b13bd8;
-    self->base.async.vtbl = DAT_141b13c10;
+    self->base.vtbl = bnet_ListenOperation_vftable;
+    self->base.async.vtbl = bnet_ListenOperation_vftable_for_Observable;
     CopyConstruct(&self->shared, shared);
     self->unk068 = unk068;
     self->topic = *topic;

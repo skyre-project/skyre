@@ -55,7 +55,7 @@ struct BipedAnim {
     SKD_METHOD void SetBipedWeapon(TESObjectWEAP* form /* src: GUESS (high) */, bool useLookup /* src: GUESS (medium) */);   // sub_14021a350
     SKD_METHOD void AttachBipedWeapon(TESObjectWEAP* weapon /* src: GUESS (high) */, unsigned char useActorSlot /* src: GUESS (medium) */); // sub_14021a4b0
     SKD_METHOD void RemoveBipedWeapon(int slotIndex /* src: GUESS (medium) */); // sub_14021a960
-    SKD_METHOD void SetBipedAmmo(TESAmmo* form /* src: GUESS (low) */);   // sub_14021ad20
+    SKD_METHOD void SetBipedAmmo_1ad20(TESAmmo* form /* src: GUESS (low) */);   // sub_14021ad20
     SKD_METHOD void AttachBipedAmmo(TESForm* form /* src: GUESS (high) */); // sub_14021ad80
     SKD_METHOD void SetBipedTorch(TESObjectARMO* item /* src: GUESS (medium) */, char flag /* src: GUESS (low) */);  // sub_14021b020
     SKD_METHOD void AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */, bool aEquipIndex /* name src: FO4_PDB */); // sub_14021b110
@@ -87,7 +87,7 @@ struct BipedAnim {
     SKD_METHOD void RemoveClothingAndArmor();           // sub_140217dd0
     SKD_METHOD void RemoveBipedTorch(bool useLookup /* src: GUESS (medium) */); // sub_14021b5a0
     SKD_METHOD uint8_t fk04_CountNonNullSlots();        // sub_14021ac70
-    SKD_METHOD void LoadEntryModel(int idx, NiRefObject* ctx /* src: GUESS (low) */); // sub_14021bab0
+    SKD_METHOD void LoadPartFaceGenModel(int idx, NiRefObject* ctx /* src: GUESS (low) */); // sub_14021bab0
     SKD_METHOD bool IsFaceBonesObject(int idx);         // sub_14021cb30
     SKD_METHOD bool ArrayEntryFormMatchesType161(int idx /* src: GUESS (high) */); // sub_14021cb60
     SKD_METHOD unsigned int ScanChildrenForMatchFlag(); // sub_14021cc90

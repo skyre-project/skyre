@@ -1,4 +1,4 @@
-// name: GetBethesdaPlatformState  // src: GUESS (confidence: low) (turns the platform's status and the two versions into one of four numbers)
+// name: GetBethesdaPlatformState  // src: GUESS (confidence: medium) (maps the platform's status and two versions to nothing, wait, error, other version for the main menu)
 // What the menu shows about the Bethesda.net services: 0 nothing, 1 not available or busy, 2 error, 3 another version is there.
 #include "global_names.h"  // global names
 namespace {
@@ -27,7 +27,7 @@ extern "C" int sub_1406003c0() {
         return kMenuWait;
     switch (BSPlatform_BSBethesdaPlatform_GetStatus(platform)) {
     case kStatusReady:
-        return DAT_1420b4c48 == kUnknownVersion || DAT_1420b4c48 == DAT_1420b4c58 ? kMenuNothing : kMenuOtherVersion;
+        return g_uiMarketplaceCurrentHash == kUnknownVersion || g_uiMarketplaceCurrentHash == uiMarketplaceUpdatedHash_General ? kMenuNothing : kMenuOtherVersion;
     case kStatusBusy:
         return kMenuWait;
     case kStatusError:

@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_1405f7d50_block) == 0x48, "Struct_1405f7d50_block la
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void sub_1405f7ea0(void* self, void* pair);
+extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7ea0
 extern "C" char DAT_141b58020[];
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -89,7 +89,7 @@ extern "C" long long sub_1405f7d50(void* owner /* src: GUESS (low) */, Struct_14
         _InterlockedIncrement((volatile long*)&block->unk08);
     pair.a = &block->unk10;
     pair.b = block;
-    sub_1405f7ea0(owner, &pair);
+    BNETRequester_QueueResponse(owner, &pair);
     long long ret;  // src: GUESS (medium)
     if (block) {
         ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&block->unk08, -1);

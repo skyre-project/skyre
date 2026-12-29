@@ -238,7 +238,7 @@ void TESForm_SetInitialized(void* self, int v);
 }
 extern "C" {
 void AnimationSystemUtils_TESModelAndAnimationHandles_ctor(void* q, int a, int b);  // QueuedMagicItem base ctor
-void sub_1401d1790(void* q, void* src, void* flags);  // queue the model source
+void TESModelDB_TESQueuedHandles_AddRequest(void* q, void* src, void* flags);  // queue the model source
 void QueuedFile_QueueMe(void* obj);  // wait for / flush queued handles
 extern char DAT_1417e3498[];  // PreloadCountVisitor vftable
 extern char DAT_1417e33b8[];  // QueuedMagicItem vftable (primary)
@@ -280,7 +280,7 @@ struct QueuedMagicItem : Heap {
         ((Struct_QueuedMagicItem_this*)this)->unkA0 = model;
         if (model) {
             unsigned flags[3] = {0, 3, 0x1010001};  // src: GUESS (medium)
-            sub_1401d1790(this, model, flags);
+            TESModelDB_TESQueuedHandles_AddRequest(this, model, flags);
         }
     }
 };
@@ -1377,9 +1377,9 @@ long long MagicItem::CheckItemCost(Effect* apItem /* name src: FO4_PDB */, int a
     return ret;  // src: GUESS (low)
 }
 
-// sub_140151480  name: MagicItem::HasEntryWithFlagMask  // src: GUESS (confidence: low) (loops over entry array, tests inner flags against mask, rejects bit 24, returns bool; caller is Acto)
+// sub_140151480  name: MagicItem::HasEffect  // src: LE_MAP (matched by reading the code, confidence: high: tests the base effect flags of every effect against a flag; LE map's EffectFlag overload, also in FO4 PDB)
 // sub_140151480: scan array of entries for a matching flag mask with bit 24 clear
-bool MagicItem::HasEntryWithFlagMask(uint32_t mask) {
+bool MagicItem::HasEffect_51480(uint32_t mask) {
     SKD_FN(140151480);
     Container* self = (Container*)this;
     uint32_t count = self->size;

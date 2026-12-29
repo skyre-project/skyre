@@ -97,7 +97,7 @@ extern "C" void* PackageLocation_GetLocReference(void*);  // 1404a3550
 extern "C" char Actor_SetPathfindingGoal_a57e0(Actor*, void*, void*, TESWorldSpace*, float, void*);  // 1406a57e0
 extern "C" char Actor_SetPathfindingGoalAndAngle_a5960(Actor*, float*, TESObjectCELL*, void*, float, float, float, void*);  // 1406a5960
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" int sub_140779d70(int);
+extern "C" int TESPackage_GetProcedureCountForType(int);  // 140779d70
 extern "C" char Actor_IsPathing(Actor*);  // 1406a6980
 extern "C" void* AIProcess_GetActorPackage(AIProcess*);  // 1407220d0
 extern "C" void ActorState_DoSetMoveMode(ActorState*, unsigned);  // 1406e1490
@@ -460,7 +460,7 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
                             if (this->high) HighProcessData_ClearHeadtrackTarget(this->high, 1, true);
                             if (this->acquireObject) {
                                 if (this->numberItemsActivate < 1) {
-                                    this->SetProcedureIndexRunning(sub_140779d70((pkg->procedureType)) - 1);
+                                    this->SetProcedureIndexRunning(TESPackage_GetProcedureCountForType((pkg->procedureType)) - 1);
                                 } else {
                                     AIProcess_ClearTarget(this);
                                     FreeActivity((char*)this);
@@ -486,7 +486,7 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
                     }
                     if (this->acquireObject) {
                         if (this->numberItemsActivate < 1) {
-                            this->SetProcedureIndexRunning(sub_140779d70((pkg->procedureType)) - 1);
+                            this->SetProcedureIndexRunning(TESPackage_GetProcedureCountForType((pkg->procedureType)) - 1);
                         } else {
                             AIProcess_ClearTarget(this);
                             FreeActivity((char*)this);

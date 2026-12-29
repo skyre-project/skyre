@@ -146,9 +146,9 @@ extern "C" void sub_140b91270(Struct_140b91060* a1, StateBlock* a2, const uint8_
     StateBlock* state = a2;
     Struct_140b91060* ctx = a1;
 
-    if (!DAT_1432654f0) {
-        hkpProcessFlyingColors(&DAT_1432654f0);
-        if (!DAT_1432654f0)
+    if (!HK_flyingcolors_mopp_longRay) {
+        hkpProcessFlyingColors(&HK_flyingcolors_mopp_longRay);
+        if (!HK_flyingcolors_mopp_longRay)
             return;
         state = a2;
         ctx = a1;

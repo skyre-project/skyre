@@ -23,13 +23,13 @@ struct Struct_1411f3000_instance {
 };
 static_assert(sizeof(Struct_1411f3000_instance) == 0x10D0, "Struct_1411f3000_instance layout");
 }
-extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);
-extern "C" unsigned char BSTaskletManager_CloseTaskGroup(BSTaskletManager* a, void* b);
-extern "C" void operator_delete_sized(void* block, unsigned long long size);
-extern "C" __int64 BSTaskletManager_DestroyTaskGroup(BSWin32TaskletManager* a, char* b, unsigned c);
-extern "C" void ReleaseRefCountedArrayEntries_f7590(void* p);
-extern "C" void ClearRefEntryArray(void* p);
-extern "C" void sub_1411f7630(void* p);
+extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
+extern "C" unsigned char BSTaskletManager_CloseTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a80
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" __int64 BSTaskletManager_DestroyTaskGroup(BSWin32TaskletManager* a, char* b, unsigned c);  // 140ec3aa0
+extern "C" void ReleaseRefCountedArrayEntries_f7590(void* p);  // 1411f7590
+extern "C" void ClearRefEntryArray(void* p);  // 1411f7740
+extern "C" void BSTArray_dtor_f7630(void* p);  // 1411f7630
 extern "C" char DAT_141ac1130[];
 namespace {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
@@ -61,7 +61,7 @@ __int64 BSPathManager::Release() {
         ClearRefEntryArray(&instance->unk10A0);
         instance->unk870 = BSTMessageQueue_NiPointer_NiAVObject_vftable;
         instance->unk50 = BSTMessageQueue_NiPointer_NiAVObject_vftable;
-        sub_1411f7630(&instance->unk10);
+        BSTArray_dtor_f7630(&instance->unk10);
         operator_delete_sized(instance, 0x10E0);
     }
     objHandle->impl = 0;  // clears the caller's handle once the object is set up

@@ -12,7 +12,7 @@ struct Struct_140e21fd0_a2 {
 static_assert(sizeof(Struct_140e21fd0_a2) == 0x69, "Struct_140e21fd0_a2 layout");
 }
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
-extern "C" void sub_140e636a0(char* a, float b);
+extern "C" void GCompoundShape_SetCurveTolerance(char* a, float b);  // 140e636a0
 extern "C" long long GFxSwfPathData_PathsIterator_ctor(char* a, GFxShapeBase* b);  // 140e24b00
 extern "C" long long GFxSwfPathData_PathsIterator_AddForTessellation(char* a, char* b);  // 140e25f90
 
@@ -20,7 +20,7 @@ extern "C" long long sub_140e21fd0(GFxShapeBase* self, Struct_140e21fd0_a2* out 
     char buffer[0xa0];  // retail: rsp+0x20 .. frame end (0xa0); sub_140e24b00 / sub_140e25f90 touch up to +0x85
     long long result;
     GCompoundShape_ctor((char*)out);
-    sub_140e636a0((char*)out, tolerance);
+    GCompoundShape_SetCurveTolerance((char*)out, tolerance);
     out->unk68 = (self->unk38 >> 3) & 1;
     result = GFxSwfPathData_PathsIterator_ctor(buffer, self);
     while (buffer[52] != 1) {

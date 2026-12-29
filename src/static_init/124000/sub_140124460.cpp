@@ -1,4 +1,4 @@
-// name: StringTree_LowerBound  // src: GUESS (confidence: low) (MSVC-style red-black tree walk with string keys SSO at +0x20/+0x30/+0x38, lower_bound-style result w)
+// name: std::_Tree::lower_bound  // src: GUESS (confidence: high) (walks from the root comparing string keys and returns the first node not less than the key)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/Struct_140123fa0.h"
 #include "global_names.h"  // global names

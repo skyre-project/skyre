@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140e08880_base) == 0x18, "Struct_140e08880_base layo
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
-extern "C" long long sub_140e0a280(ScaleformByteBuffer* a, void* b, __int64);
+extern "C" long long GArrayDataBase_Reserve_0a280(ScaleformByteBuffer* a, void* b, __int64);  // 140e0a280
 
 extern "C" long long sub_140e08880(ScaleformByteBuffer* self) {
     ScaleformByteBuffer* base = self;  // src: GUESS (medium) alias of self, layout: [0]=array, [8]=count, [0x10]=tail
@@ -55,7 +55,7 @@ extern "C" long long sub_140e08880(ScaleformByteBuffer* self) {
     result = base->size;
     if (!count) {
         if (!result)
-            result = sub_140e0a280(base, base, 0);
+            result = GArrayDataBase_Reserve_0a280(base, base, 0);
         base->capacity = 0;
         return result;
     }

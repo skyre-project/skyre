@@ -46,8 +46,8 @@ static_assert(sizeof(Struct_140215350_sceneAlloc) == 0x50, "Struct_140215350_sce
 }
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void sub_140213f10(void* self);
-extern "C" int sub_1402143a0(void* self, void* a, void* b, char c, long long d);
+extern "C" void BGSSceneInfo_CollectAddonNodeData(void* self);  // 140213f10
+extern "C" int BGSSceneInfo_CollectObjectData(void* self, void* a, void* b, char c, long long d);  // 1402143a0
 extern "C" void* sub_1402165f0();
 extern "C" void NiTMap_RemoveAll_168f0(void* self);  // 1402168f0
 extern "C" TESForm* TESForm_ctor(TESForm* self);  // 1401e3020
@@ -106,7 +106,7 @@ extern "C" long long sub_140215350(char* sceneSource /* src: GUESS (low) */, int
         sceneInfo = 0;
     }
     if (g_TESForm_InitDataBlockAndDispatch_flag_2 && !g_Static_Shutdown_BSTArrayBase)
-        sub_140213f10(sceneInfo);
+        BGSSceneInfo_CollectAddonNodeData(sceneInfo);
     sceneInfo->unk08 = 0;
     sceneInfo->unk10 = 0;
     sceneInfo->unk18 = 0;
@@ -115,7 +115,7 @@ extern "C" long long sub_140215350(char* sceneSource /* src: GUESS (low) */, int
     sceneInfo->unk30 = 0;
     sceneInfo->unk38 = 0;
     sceneInfo->unk40 = 0;
-    sub_1402143a0(sceneInfo, sceneSource, &sceneInfo->unk08, true, (long long)(nullptr));
+    BGSSceneInfo_CollectObjectData(sceneInfo, sceneSource, &sceneInfo->unk08, true, (long long)(nullptr));
     if (g_TESForm_InitDataBlockAndDispatch_flag) {
         void* settings = sub_1402165f0();  // src: GUESS (low)
         NiTMap_RemoveAll_168f0(settings);

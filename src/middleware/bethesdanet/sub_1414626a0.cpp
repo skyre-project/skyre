@@ -1,6 +1,7 @@
 // name: bnet::SocketTask::~SocketTask  // src: GUESS (confidence: medium) (sets the vtables 141b1ccc8, 141b1cd18 and 141b1cd28 and destroys the task's members)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1414626a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,9 +33,9 @@ extern "C" char DAT_141ae63e8[];
 
 extern "C" void sub_1414626a0(Struct_1414626a0_a1* socketTask) {
     try {
-        socketTask->unk00 = DAT_141b1ccc8;
-        socketTask->unk18 = DAT_141b1cd18;
-        socketTask->unk178 = DAT_141b1cd28;
+        socketTask->unk00 = bnet_SocketTask_vftable;
+        socketTask->unk18 = bnet_SocketTask_vftable_for_IJobCollection;
+        socketTask->unk178 = bnet_SocketTask_vftable_for_AsyncOperationHost;
         sub_141465ce0(&socketTask->unk178);
         volatile long* unk1A0 = (volatile long*)socketTask->unk1A0;
         if (unk1A0) {
@@ -47,11 +48,11 @@ extern "C" void sub_1414626a0(Struct_1414626a0_a1* socketTask) {
                 }
             }
         }
-        socketTask->unk178 = DAT_141b1cc50;
+        socketTask->unk178 = bnet_AsyncOperationHost_vftable;
         sub_141465ce0(&socketTask->unk178);
-        socketTask->unk178 = DAT_141b1cc40;
+        socketTask->unk178 = bnet_AsyncOperationHost_Base_vftable;
         CRT_EHVectorDestructorIterator(&socketTask->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-        socketTask->unkE8 = DAT_141ae63e8;
+        socketTask->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
         bnet_TaskList_dtor((void**)socketTask);
     } catch (...) {
         throw;

@@ -64,7 +64,7 @@ extern "C" __m128 DAT_1419ba670;  // zero
 extern "C" __m128 DAT_1419ba680;  // stand-in divisor for zero directions
 extern "C" __m128 DAT_1419ba4a0;  // newton constant (3)
 extern "C" __m128 DAT_1419ba490;  // newton constant (0.5)
-extern "C" __m128 DAT_141a10040;  // 1/65535 quantization scale
+extern "C" __m128 DAT_141a10040;  // 1/65532 quantization scale
 extern "C" __m128 DAT_141829440;  // initial hit fraction
 extern "C" __m128 DAT_141a1b180;  // split plane tolerance
 extern "C" __m128 DAT_14325b900;  // all-true mask
@@ -88,7 +88,7 @@ static __forceinline __m128 Splat(__m128 v, int i) {
 static __forceinline void CastLeaves(const Struct_1411655d0_leaf* leaf, int count, const __m128* from, const __m128* invDir,
                                      __m128 aabbMin, __m128 extent, __m128 tNear, __m128 maxT, __m128 active,
                                      Struct_1411655d0_collector* collector, __m128* hitFraction) {
-    const __m128 leafScale = _mm_mul_ps(extent, DAT_141a10040);
+    const __m128 leafScale = _mm_mul_ps(extent, kVec4_Inv65532);
     const __m128 zero = _mm_setzero_ps();
     for (int i = 0; i < count; ++i, ++leaf) {
         const unsigned long long key = leaf->keyLow | ((unsigned long long)leaf->keyHigh << 32);
@@ -175,7 +175,7 @@ extern "C" char* sub_1411655d0(char* result /* src: GUESS (high) */, Struct_1411
         const __m128 e = _mm_rcp_ps(divisor);
         const __m128 recip = _mm_sub_ps(_mm_add_ps(e, e), _mm_mul_ps(_mm_mul_ps(e, divisor), e));
         invDir[axis] = Select(isZero, kVec4_Zero_copy2, recip);
-        splitScale[axis] = _mm_mul_ps(_mm_mul_ps(Splat(extent, axis), invDir[axis]), DAT_141a10040);
+        splitScale[axis] = _mm_mul_ps(_mm_mul_ps(Splat(extent, axis), invDir[axis]), kVec4_Inv65532);
         splitOffset[axis] = _mm_mul_ps(_mm_sub_ps(Splat(aabbMin, axis), from[axis]), invDir[axis]);
     }
 
@@ -183,7 +183,7 @@ extern "C" char* sub_1411655d0(char* result /* src: GUESS (high) */, Struct_1411
     __m128 tNear = _mm_setzero_ps();
     __m128 tFar = length;
     __m128 maxT = _mm_min_ps(_mm_mul_ps(hitFraction, length), length);
-    const float quantScale = DAT_141a995ec;
+    const float quantScale = kKdTreePlaneDequantScale;
 
     for (;;) {
         bool atLeaf = true;

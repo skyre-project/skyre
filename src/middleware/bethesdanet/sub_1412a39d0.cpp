@@ -124,7 +124,7 @@ static __forceinline unsigned long long Start(AccountManager* self, const char* 
     AuthenticateCallback callback;
     Construct(&callback, self);
     bnet::AsyncOperationProxy proxy;
-    sub_141321020(&proxy, DAT_1433516e0, userName, password, &callback);
+    sub_141321020(&proxy, g_BSPlatform_BNetUser, userName, password, &callback);
     callback.answer.Reset();
     callback.callable.Reset();
     unsigned long long operation = proxy.operation;

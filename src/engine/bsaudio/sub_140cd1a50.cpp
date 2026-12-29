@@ -1,4 +1,4 @@
-// name: BSAudioEntryTable_Clear  // src: GUESS (confidence: low) (walks a 0x18-stride array, releases refcounted entries at +8, then optionally frees the array via Me)
+// name: BSTHashMap::Clear  // src: GUESS (confidence: medium) (destroys each used entry, frees the array on request and resets the counts; used on the manager's movingSounds)
 // sub_140cd1a50: release refcounted entries (0x18-byte stride) in a1's array; optionally free the array under a lock.
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"

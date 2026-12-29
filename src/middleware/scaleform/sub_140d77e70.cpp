@@ -3,6 +3,7 @@
 #include "types/GFxParseControl.h"
 #include "types/GVClass_141a2dab0.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d77e70_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -31,7 +32,7 @@ extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 // Object init: sets vtable, initializes sub-object at +0x30, copies stack args into fields, returns this.
 extern "C" void* sub_140d77e70(GFxStream* self, void* pbuffer, int bufSize, void* pheap, void* plog, GFxParseControl* pparseControl) {
     GVClass_141a2dab0* p = (GVClass_141a2dab0*)self;
-    *(void**)p = DAT_141a2dab0;
+    *(void**)p = GFxStream_vftable;
     p->unk20 = 0;
     GFxValue_ctor_fcc30(&p->unk30, pheap);
     p->unk60 = pbuffer;

@@ -107,7 +107,6 @@ struct CallbackObj {
 }  // namespace
 
 // sub_14125bfe0  name: BSPlatform::BSBNetAccountInfo::ValidForQuickCreate  // src: COMMUNITY (CrashLogger; the code agrees: check gating the bnet Account QuickCreate request)
-// sub_14125bfe0  name: BSPlatform::BSBNetAccountInfo::ValidForQuickCreate  // src: COMMUNITY (CrashLogger; the code agrees: check gating the bnet Account QuickCreate request)
 extern "C" unsigned long long sub_1412a48c0(unsigned long long a1, char** a2, Struct_1412a48c0_a3* a3) {
     Guard ehGuard;
     unsigned long long result = 0xFFFFFFFFFFFFFFFFULL;
@@ -147,7 +146,7 @@ extern "C" unsigned long long sub_1412a48c0(unsigned long long a1, char** a2, St
         cb.vtbl = vtbl_141ad7d80;
 
         ResultObj res;
-        sub_1413238b0(&res, DAT_1433516e0, &req, &cb);
+        sub_1413238b0(&res, g_BSPlatform_BNetUser, &req, &cb);
 
         if (cb.fn88) {
             cb.fn88(cb.fn80);

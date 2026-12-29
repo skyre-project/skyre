@@ -490,7 +490,7 @@ extern "C" char DAT_1417e2c48[];
 extern "C" char DAT_1417e2ce8[];
 extern "C" char DAT_1417e2dc8[];
 extern "C" char DAT_1417e2e68[];
-extern "C" void sub_1401d1790(void* self, void* obj, void* x);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
 extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self);  // 140fc8380
 namespace {
 struct Arg {
@@ -1187,7 +1187,7 @@ void TESObjectWEAP::CopyHelper(TESObjectWEAP* srcForm /* src: GUESS (medium) */)
     this->soundLevel = srcForm->soundLevel;
 }
 
-// sub_14028c260  name: TESObjectWEAP::GetEquipType  // src: GUESS (confidence: low) (reads a signed weapon-type byte and returns 1 or 2 by range check)
+// sub_14028c260  name: TESObjectWEAP::GetCombatWeaponType  // src: LE_MAP (matched by reading the code, confidence: high: maps weapon type byte to the class GetBestWeapon filters by; LE map and FO4 PDB have this name)
 unsigned TESObjectWEAP::GetEquipType() {
     SKD_FN(14028c260);
     int stepped = *(signed char*)&((unsigned char*)&this->weaponData)[0x35];  // src: GUESS (low)
@@ -1269,7 +1269,7 @@ void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* s
                     ((PolymorphicObject*)oldResource)->DeletingDtor(1);
             }
         }
-        sub_1401d1790(payload->data, self->unkC8, &arg);
+        TESModelDB_TESQueuedHandles_AddRequest(payload->data, self->unkC8, &arg);
     }
     Struct_14028d7f0_dispatchObj* dispatchObj = (Struct_14028d7f0_dispatchObj*)self->unk108;  // src: GUESS (medium)
     if (dispatchObj) {

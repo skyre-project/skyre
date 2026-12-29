@@ -28,9 +28,9 @@ extern "C" char DAT_141b59cc8[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 
-// sub_1415f1c60  name: UI_Button3::SetAttachedObject  // src: GUESS (confidence: low) (swaps object at self+0x68, calls detach/attach virtual slots, then refreshes via sub_1415f1f60)
+// sub_1415f1c60  name: UI_Button3::SetTextElement  // src: GUESS (confidence: medium) (replaces the owned UI_Text3 child, deleting the old one, then reapplies the button state)
 // Swaps the object held at self+0x68 (releasing the old one) and re-attaches the new one, then refreshes via sub_1415f1f60.
-void UI_Button3::SetAttachedObject(UI_Text3* newObj /* src: GUESS (medium) */) {
+void UI_Button3::SetTextElement(UI_Text3* newObj /* src: GUESS (medium) */) {
     SKD_FN(1415f1c60);
     UI_Button3* selfBytes = this;  // src: GUESS (medium) raw byte view for the +0x68 and +0x64 slots
     if (this->unk68 != newObj) {

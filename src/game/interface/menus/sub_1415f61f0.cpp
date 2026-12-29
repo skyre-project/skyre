@@ -82,7 +82,7 @@ extern "C" void* std_vector_EmplaceReallocate_2f9c0(Vec3* v, char* where, void**
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void sub_1415c1cc0(unsigned code, void* a2);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2);  // 1415c1cc0
 extern "C" void UI_DialogYesNo_InitChildWidgets(char* a1, long long a2, long long a3, char* a4, char* a5);  // 1415e8080
 extern "C" void* UI_DialogYesNo_ctor(void* a1);  // 1415e85a0
 
@@ -229,5 +229,5 @@ extern "C" void sub_1415f61f0(u64* menu /* src: GUESS (medium) */) {
         *(u64*)&vec->unk08 += 8;
     }
 
-    sub_1415c1cc0(3, "UIMenuOK");
+    SendMarketplaceEvent_c1cc0(3, "UIMenuOK");
 }

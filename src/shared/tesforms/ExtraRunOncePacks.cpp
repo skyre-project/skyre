@@ -14,7 +14,7 @@ struct Opaque_14018f910_context;
 struct Opaque_14018f910_unused3;
 extern "C" char DAT_1417ed430[];
 extern "C" char DAT_1417e5f20[];
-extern "C" void* sub_14017bf40(void* node, unsigned int flags);
+extern "C" void* BSSimpleList_RunOncePackage_dtor(void* node, unsigned int flags);  // 14017bf40
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* ClearLinkedListNodes_7f4a0(void** owner /* src: GUESS (medium) entry to clear */, void* (*callback)(void*, void*)/* src: GUESS (low) cleanup hook */, void* arg /* src: GUESS (low) hook argument */);  // 14017f4a0
 namespace {
@@ -59,7 +59,7 @@ void** ExtraRunOncePacks::Destruct_1401826a0() {
             *itemLink = 0;
             RunOncePackListNode* itemData = list->next;  // src: GUESS (medium) payload to release
             if (itemData)
-                sub_14017bf40(itemData, 1);
+                BSSimpleList_RunOncePackage_dtor(itemData, 1);
             *(void**)&list->next = item;
         }
         list->data = 0;
@@ -106,7 +106,7 @@ BSExtraData* ExtraRunOncePacks::Destruct_14018f910(unsigned long long deleteFlag
             next2 = *nextLink2;
             *nextLink2 = 0;
             if (list[1] != 0)
-                sub_14017bf40(list[1], 1);
+                BSSimpleList_RunOncePackage_dtor(list[1], 1);
             list[1] = (void*)next2;
         }
         list[0] = 0;

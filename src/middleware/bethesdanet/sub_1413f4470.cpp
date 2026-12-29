@@ -17,7 +17,7 @@ extern "C" void std_vector_dtor_73fb0(void* self);  // 141273fb0
 extern "C" void bnet_FixedVector_clear_74700(void* self);  // 141274700
 extern "C" void std_vector_dtor_73e60(void* self);  // 141273e60
 extern "C" void bnet_AccountRecord_dtor(void* self);  // 14126ee30
-extern "C" void sub_14126eab0(void* self);
+extern "C" void bnet_Mods_ContentBase_dtor(void* self);  // 14126eab0
 
 #define C(x) try { x; } catch (...) { throw; }
 extern "C" void sub_1413f4470(Struct_1413f4470_first* first, char* last) {
@@ -33,7 +33,7 @@ extern "C" void sub_1413f4470(Struct_1413f4470_first* first, char* last) {
                 C(bnet_FixedVector_clear_74700(v - 0x4400))
                 C(std_vector_dtor_73e60(v - 0x4400))
                 bnet_AccountRecord_dtor(v - 0x49a8);
-                sub_14126eab0(v - 0xa0f8);
+                bnet_Mods_ContentBase_dtor(v - 0xa0f8);
             }
             v += 0xab58;
         } while (v - 0xa0f8 != last);

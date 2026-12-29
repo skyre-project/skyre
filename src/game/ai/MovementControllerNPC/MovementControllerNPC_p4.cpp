@@ -17,7 +17,7 @@ extern "C" int Actor_GetProcessLevel_af250(void*);  // 1406af250
 extern "C" void* MovementMessageWarpToLocation_ctor_17c00(void*, void*, void*);  // 141217c00
 extern "C" void MovementMessageWarpToLocation_dtor(void*);  // 141217c60
 extern "C" int MovementControllerNPC_ProcessMessageAndCheckProcessLevel(MovementControllerNPC*, void*, int);  // 140799090
-extern "C" int sub_1406a98a0(void*, MovementMessageMovementTypeChange*);
+extern "C" int Actor_HandleMovementMessage(void*, MovementMessageMovementTypeChange*);  // 1406a98a0
 extern "C" int Actor_GetDesiredProcessLevel(void*);  // 140688e40
 namespace {
 struct Obj {
@@ -172,7 +172,7 @@ void MovementControllerNPC::ProcessMessages() {
             {
                 SP p(objs.data[i]);
                 if (p.p) {
-                    r = sub_1406a98a0((void*)this->actorPtr, (MovementMessageMovementTypeChange*)(p.p));
+                    r = Actor_HandleMovementMessage((void*)this->actorPtr, (MovementMessageMovementTypeChange*)(p.p));
                     this->MessageDelivered((MovementMessageMovementTypeChange*)p.p);
                     if (Actor_GetDesiredProcessLevel((void*)this->actorPtr) != stamp || (((Actor*)this->actorPtr)->formFlags & 0x820))
                         r = 0;
@@ -185,7 +185,7 @@ void MovementControllerNPC::ProcessMessages() {
                 LocEntry* e = &locs.data[j];  // src: GUESS (medium) (current location entry)
                 LocTmp t;
                 MovementMessageMovementTypeChange* x = (MovementMessageMovementTypeChange*)MovementMessageWarpToLocation_ctor_17c00(&t, e, e->tail);  // src: GUESS (medium) (location temp converted for replay)
-                r = sub_1406a98a0((void*)this->actorPtr, x);
+                r = Actor_HandleMovementMessage((void*)this->actorPtr, x);
                 this->MessageDelivered(x);
                 if (Actor_GetDesiredProcessLevel((void*)this->actorPtr) != stamp || (((Actor*)this->actorPtr)->formFlags & 0x820))
                     r = 0;

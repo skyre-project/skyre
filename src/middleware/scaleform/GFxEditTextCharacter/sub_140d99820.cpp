@@ -63,7 +63,7 @@ void GFxTextParagraphFormat_FreeTabStops(U* u);
 void GFxStyledText_SetDefaultTextFormat_45180(long long obj, T* t);
 void GFxStyledText_SetDefaultParagraphFormat_450a0(long long obj, U* u);
 void GFxEditTextCharacter_GetInitialFormats(char* a1, T* t, U* u);
-void sub_140d4fb80(long long p);
+void GFxFontHandle_Release(long long p);
 void GRefCountNTSImpl_Release(long long p);
 extern void* DAT_143275ae0;
 }
@@ -81,7 +81,7 @@ static __forceinline void ReleaseStr(long long s) {
 
 static __forceinline void DestroyT(T* t) {
     if (t->p2)
-        sub_140d4fb80(t->p2);
+        GFxFontHandle_Release(t->p2);
     if (t->p1)
         GRefCountNTSImpl_Release(t->p1);
     ReleaseStr(t->s2[0]);

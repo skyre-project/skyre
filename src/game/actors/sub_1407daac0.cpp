@@ -1,4 +1,4 @@
-// name: Actor::QueryAnimationGraphData  // src: GUESS (confidence: low) (guards two global services, builds a scrap array, runs a query and dispatch, returns the result; cal)
+// name: BGSAnimationSystemUtils::DemandAnimationSet  // src: GUESS (confidence: high) (Event, graph manager, id and callback functor; loads the set at once and runs the callback, returns bool)
 // sub_1407daac0: guarded two-service call sequence with scrap-array setup/teardown; returns bl from sub_140be77e0.
 #include "types/ProcessCallbackAdapter.h"
 #include "types/BSAnimationGraphManager.h"
@@ -6,7 +6,7 @@
 struct BSAnimationGraphManager;
 struct ProcessCallbackAdapter;
 struct ScrapArray;
-extern "C" unsigned char sub_140543cd0(void* self /* src: GUESS (medium) */, BSAnimationGraphManager* p2 /* src: GUESS (low) */, void* p3 /* src: GUESS (low) */, void* p4 /* src: GUESS (low) */);
+extern "C" unsigned char AnimationSetDataSingleton_GetAnimationSet(void* self /* src: GUESS (medium) */, BSAnimationGraphManager* p2 /* src: GUESS (low) */, void* p3 /* src: GUESS (low) */, void* p4 /* src: GUESS (low) */);  // 140543cd0
 extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (medium) */);  // 140ce11f0
@@ -32,7 +32,7 @@ extern "C" char sub_1407daac0(char* ctx /* src: GUESS (low) */, BSAnimationGraph
     arrHeap[1] = 0;
     arrCap = 0;
     BSTArrayBase_ctor(arrN);
-    sub_140543cd0(g_AnimationSetDataSingleton_ctor_ptr, query, ctx, &arrHeap);
+    AnimationSetDataSingleton_GetAnimationSet(g_AnimationSetDataSingleton_ctor_ptr, query, ctx, &arrHeap);
     result = sub_140be77e0(g_pAnimationFileManagerSingleton, flags, &arrHeap, out);
     if (arrHeap[1]) {
         BSScrapArrayAllocator_Deallocate(&arrHeap);

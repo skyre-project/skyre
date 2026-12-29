@@ -16,14 +16,14 @@ struct RequestResult {
 static_assert(offsetof(RequestResult, error) == 0x58, "RequestResult layout");
 static_assert(offsetof(RequestResult, userData) == 0x280, "RequestResult layout");
 
-extern "C" void sub_141480c10(Answer* self, const Answer* other);  // copy constructors
+extern "C" void bnet_SecureSocket_SecurityBuffers_ctor(Answer* self, const Answer* other);  // 141480c10: copy constructors
 extern "C" void FixedString_FixedString_Move_60320(bnet::FixedString<512>* self, const bnet::FixedString<512>* other);  // 141460320
 extern "C" void bnet_SecureSocket_ReceiveOperation_OnDecrypted(void* target, RequestResult* result);  // 141486230
 
 struct Argument : RequestResult {
     __forceinline explicit Argument(const RequestResult* other) {
         operationId = other->operationId;
-        sub_141480c10(&answer, &other->answer);
+        bnet_SecureSocket_SecurityBuffers_ctor(&answer, &other->answer);
         error = other->error;
         FixedString_FixedString_Move_60320(&message, &other->message);
         userData = other->userData;

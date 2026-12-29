@@ -11,7 +11,7 @@ struct Struct_1414104e0_p {
 static_assert(sizeof(Struct_1414104e0_p) == 0x18, "Struct_1414104e0_p layout");
 }
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" __int64 sub_141410540(void*);
+extern "C" __int64 bnet_Messages_MessagePart_ctor(void*);  // 141410540
 extern "C" __int64 bnet_FixedVector_T970_1_EmplaceReallocate(void*, void*);  // 14140fb10
 
 extern "C" __int64 sub_1414104e0(void* object /* src: GUESS (low) */) {
@@ -20,7 +20,7 @@ extern "C" __int64 sub_1414104e0(void* object /* src: GUESS (low) */) {
     if (p->unk10 == unk08)
         return bnet_FixedVector_T970_1_EmplaceReallocate(object, unk08);
     crt_memset(unk08, 0, 0x970u);
-    __int64 result = sub_141410540(unk08);
+    __int64 result = bnet_Messages_MessagePart_ctor(unk08);
     *(long long*)&p->unk08 += 0x970LL;
     return result;
 }

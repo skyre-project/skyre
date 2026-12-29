@@ -38,7 +38,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5bdd0;
-extern "C" void sub_140259190(void* a1);
+extern "C" void NiPoint2_ctor(void* a1);  // 140259190
 extern "C" void* TESDataHandler_GetCellFromWorldCoord(void* mgr, float x, float y, TESWorldSpace* zone, char flag);  // 1401bb480
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);  // 1402bee00
 extern "C" float TESRegionObject_ConvertNormalToAngle(void* a1);  // 140258540
@@ -67,7 +67,7 @@ struct Struct_1402544b0_self {
 };
 static_assert(sizeof(Struct_1402544b0_self) == 0x40, "Struct_1402544b0_self layout");
 }
-extern "C" long long BSFixedString_length(void* self);
+extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 
 // sub_140253f80  name: TESRegionGrassObject::TESRegionGrassObject  // src: LE_MAP (??0TESRegionGrassObject@@QAE@PAUREGION_GRASS_OBJECT_FILE_DATA@0@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140253f80: TESRegionGrassObject ctor - sets vtable, resolves two form keys into a1[1]/a1[2].
@@ -147,7 +147,7 @@ TESRegionGrassObject* TESRegionGrassObject::Copy(TESRegionGrassObject* existing 
 float TESRegionGrassObject::GetGenerateChance(float* pos /* src: GUESS (medium) */, TESWorldSpace* zone /* src: GUESS (medium) */, bool applyExtra /* src: GUESS (low) */) {
     SKD_FN(1402541c0);
     Vec2 pos2d;  // src: GUESS (low)
-    sub_140259190(&pos2d);
+    NiPoint2_ctor(&pos2d);
 
     void* obj = *((void**)this + 1);  // src: GUESS (low)
     if (!obj)

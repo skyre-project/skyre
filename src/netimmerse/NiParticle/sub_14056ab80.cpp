@@ -11,11 +11,11 @@ struct Struct_14056ab80_self {
 };
 static_assert(sizeof(Struct_14056ab80_self) == 0x10, "Struct_14056ab80_self layout");
 }
-extern "C" void CapsuleSupportPoint(void* a1, float* a2, float* a3);  // 140569300: CapsuleSupportPoint (known name, comment only)
+extern "C" void CombatUtilities_GetConeSupportPoint(void* a1, float* a2, float* a3);  // 140569300: CapsuleSupportPoint (known name, comment only)
 
 // Offsets the position at self by xform's row 11..13 when dir points the same way as xform's row (dot > 0).
 extern "C" long long sub_14056ab80(Struct_14056ab80_self* self /* src: GUESS (medium) */, float* xform /* src: GUESS (low) */, float* dir /* src: GUESS (low) */) {
-    CapsuleSupportPoint(self, xform + 1, dir);
+    CombatUtilities_GetConeSupportPoint(self, xform + 1, dir);
     s64 selfAddr = (long long)self;  // src: GUESS (medium)
     float yTerm = xform[12] * dir[1];  // src: GUESS (low)
     float xTerm = xform[11] * dir[0];  // src: GUESS (low)

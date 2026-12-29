@@ -52,7 +52,7 @@ extern "C" int sub_140ea32d0(int user /* src: GUESS (high) */) {
             report->colour[0] = red;
             report->colour[1] = green;
             report->colour[2] = blue;
-            status = scePad_QueueOutputReport(target->handle, report, sizeof(*report), sub_140ea3a10);
+            status = scePad_QueueOutputReport(target->handle, report, sizeof(*report), scePad_FinishOutputReport);
         } else {
             report->changes |= pad::kChangesColour;
             report->id = pad::kOutputReportId;

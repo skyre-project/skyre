@@ -44,7 +44,7 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" void sub_14125b1b0(char* a, char* b);
 extern "C" unsigned long long std_vector_Emplace_reallocate_80b30(unsigned long long* a1, unsigned long long a2, unsigned long long* a3);  // 141280b30
-extern "C" void sub_141281300(void* a1);
+extern "C" void bnet_Mods_SearchParams_ctor(void* a1);  // 141281300
 extern "C" void bnet_SearchParams_dtor(void* a1);  // 141282420
 extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
@@ -58,10 +58,10 @@ struct BSPlatform__BSAsyncRequestBase;
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void sub_1412b71c0();
-extern "C" long long sub_1412e6950(long long a1, long long a2, long long a3, char** a4);
+extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long a2, long long a3, char** a4);  // 1412e6950
 extern "C" void std_vector_unsigned_long_long_assign_37440(void* a1, void* a2);  // 141337440
 extern "C" void DestroyObject_3b830(void*** a);  // 14133b830
-extern "C" long long sub_14133d920(char* a1);
+extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* a1);  // 14133d920
 
 extern "C" char vtbl_141ad1848[];
 extern "C" char vtbl_141ad18c8[];
@@ -151,8 +151,8 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
     long long result = -1;
     if (query->unk10 != 0) {
         ReqBuffer req_buf;  // src: GUESS (medium)
-        sub_141281300(&req_buf);
-        sub_14133d920((char*)&req_buf);
+        bnet_Mods_SearchParams_ctor(&req_buf);
+        bnet_Mods_SearchParams_SetDefaults((char*)&req_buf);
 
         if (req_buf.f359) {
             *(unsigned char*)bnet_Optional_value_841e0((char*)&req_buf.f358) = 1;
@@ -210,14 +210,14 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
                         content_vec.inline_buf[new_size - 1] = s;
                         content_vec.size++;
                     } else {
-                        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+                        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                                 bnet_Logger_Log_bnet_BdkMemoryLogT(
                                     (void*)3,
                                     "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
                                     "FixedVector size exceeded original capacity, memory will be allocated");
                             }
-                            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                                 bnet_ReportLog_bdk_memory(
                                     (void*)3,
                                     "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
@@ -298,7 +298,7 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
 
         s64* bnet_ctx = ((long long* (*)())sub_1412b71c0)();
         AsyncResult async_res;
-        sub_1412e6950((long long)&async_res, *bnet_ctx, (long long)&req_buf, (char**)&callback.vtbl);
+        bnet_Mods_SearchPlayerContent((long long)&async_res, *bnet_ctx, (long long)&req_buf, (char**)&callback.vtbl);
 
         if (callback.f88)
             callback.f88(callback.f80);

@@ -141,11 +141,11 @@ extern "C" void* sub_1412e1dd0(Opaque_1412e1dd0_a1* operation /* src: GUESS (low
                 requestHolder.ptr = nullptr;
                 requestHolder.del = nullptr;
             } else {
-                if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 4)) {
-                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 4) {
+                if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkInternal) <= 4) {
                         bnet_Log_BDK_Internal((void*)4, "info.contentId cannot be null or empty.");
                     }
-                    if (bnet_Logger_GoesToReport(4, g_bnet_ResultFromCoreError_int)) {
+                    if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkInternal)) {
                         bnet_ReportLog_bdk_internal((void*)4, "info.contentId cannot be null or empty.");
                     }
                 }

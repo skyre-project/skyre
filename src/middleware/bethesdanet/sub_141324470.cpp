@@ -87,7 +87,7 @@ extern "C" void* sub_141324470(void* a1, unsigned long long a2, int a3, const __
         ((Struct_141324470_ptr*)p.ptr)->unk4C0 = a2;
         Out out;
         bnet_UserRegistry_Find(&out, a2);
-        if (DAT_143358f98 == out.ptr) {
+        if (g_bnet_Account_NoSession == out.ptr) {
             bnet_MakeOperation_AndQueueCallback_1f000(a1, (Pending*)0x3000000000000ULL, (__int64)&p);
         } else {
             const char* name = bnet_User_GetText_Locked_05590(out.ptr);

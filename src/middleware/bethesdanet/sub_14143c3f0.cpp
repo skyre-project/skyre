@@ -74,7 +74,7 @@ extern "C" Result* sub_14143c3f0(Result* a1) {
             a1->b1 = r1;
             if (r1) {
                 Struct_14143c3f0_p4* p4 = (Struct_14143c3f0_p4*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
-                double base = DAT_141a27d28;
+                double base = kDouble_4294967296;
                 double min_val = p4->unkB670;
                 double max_val = p4->unkB678;
 

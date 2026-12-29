@@ -106,7 +106,7 @@ extern "C" int sub_140dc0d70(int* a1, GASEnvironment* a2, unsigned int a3, int a
             sub = (Struct_140dc0d70_sub*)GFxASCharacter_CreateCharacterHandle(a5);
         }
         Obj* obj = (Obj*)sub->unk18;
-        ev.vtbl = DAT_141a35ea0;
+        ev.vtbl = GASMouseCtorFunction_LocalInvokeCallback_vftable;
         Obj* held = obj;
         ev.objPtr = &held;
         ++obj->refCount;
@@ -129,7 +129,7 @@ extern "C" int sub_140dc0d70(int* a1, GASEnvironment* a2, unsigned int a3, int a
         long long target = (long long)(*(int64_t*)&a2->StringContext_pContext) + 0x348;
         char* base = (char*)a1 - 0x70;
         ev.idx = idx;
-        ev.vtbl = DAT_141a35ea0;
+        ev.vtbl = GASMouseCtorFunction_LocalInvokeCallback_vftable;
         long long* arg2 = base ? (long long*)(base + 0x20) : nullptr;
         ev.eventId = 0x67;
         ev.objPtr = nullptr;

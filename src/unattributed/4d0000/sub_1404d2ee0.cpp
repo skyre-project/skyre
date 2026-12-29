@@ -12,12 +12,12 @@ static_assert(sizeof(Struct_1404d2ee0_self) == 0x10, "Struct_1404d2ee0_self layo
 
 // Opaque_1404d2ee0_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404d2ee0_self;
-extern "C" void sub_1404d1b00(void* self, void* fn, bool flag);
+extern "C" void BSTScatterTableBase_KillTable_d1b00(void* self, void* fn, bool flag);  // 1404d1b00
 extern "C" void EmptyFunction_d45a0();  // a code address (was DAT_1404d45a0, a zero data stub)
 
 extern "C" void sub_1404d2ee0(Opaque_1404d2ee0_self* self /* src: GUESS (low) */) {
     try {
-        sub_1404d1b00(((Struct_1404d2ee0_self*)self)->unk08, ((char*)&EmptyFunction_d45a0), true);
+        BSTScatterTableBase_KillTable_d1b00(((Struct_1404d2ee0_self*)self)->unk08, ((char*)&EmptyFunction_d45a0), true);
     } catch (...) {
         throw;
     }

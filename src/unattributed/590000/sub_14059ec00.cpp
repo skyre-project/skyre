@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_14059ec00_table) == 0x10, "Struct_14059ec00_table la
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned size);  // 1415a743c
-extern "C" unsigned int sub_14059ee10(void* p);
+extern "C" unsigned int SynchronizedQueue_ReclaimRetiredNodes(void* p);  // 14059ee10
 extern "C" void* SynchronizedQueue_AllocateTable(void* p, unsigned count);  // 14059d9a0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -87,7 +87,7 @@ extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (me
                 Struct_14059e680* entry = (Struct_14059e680*)(table->unk08)[(unsigned long long)i].unk08;  // src: GUESS (medium)
                 if (entry) {
                     while (entry->unk18)
-                        sub_14059ee10(entry);
+                        SynchronizedQueue_ReclaimRetiredNodes(entry);
                     operator_delete_sized(entry, 0x28);
                 }
                 ++i;

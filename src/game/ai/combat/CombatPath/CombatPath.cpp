@@ -622,7 +622,7 @@ struct Opaque_1408d8da0_holder;
 extern "C" CombatPathingRequest* sub_1408ede90(void*);
 extern "C" char BSPathingLocation_HasNavMeshData(void*);  // 1411b7080
 extern "C" char StaticAvoidNodeManager_IsLocationInAvoidNode(void*, void*);  // 1407b5f50
-extern "C" void sub_1408da4d0(void*);
+extern "C" void CombatPath_UpdateRequest(void*);  // 1408da4d0
 extern "C" int CombatPathManager_UpdatePath(void*, void*);  // 1408dcf80
 extern "C" void* DAT_143230a10;
 extern "C" float DAT_14324430c;
@@ -802,7 +802,7 @@ extern "C" int DAT_143255904;
 extern "C" char DAT_141969080[];
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" unsigned char sub_14120eb60(void* a);
+extern "C" unsigned char MovementUtils_CanStrafe(void* a);  // 14120eb60
 extern "C" float InterpolateTwoSegmentClamped(float, float, float, float, float, float, float);  // 1408f1c10
 extern "C" int DAT_1420b9f80[];
 extern "C" char* DAT_1420b9f58[];
@@ -1225,9 +1225,9 @@ void CombatPath::LoadGame(BGSLoadGameBuffer* buf) {
     }
 }
 
-// sub_1408da4d0  name: CombatController::UpdateTargetFromHandle  // src: GUESS (confidence: low) (resolves a handle via GetSmartPointer, refcounts a cached entry, updates its fields, then releases r)
+// sub_1408da4d0  name: CombatPath::UpdateRequest  // src: GUESS (confidence: high) (resolves the actor, refreshes its current pathing request, state 5 when CombatController::SetupPathingRequest refuses)
 // Lookup a handle, cache a ref-counted entry, update fields and conditionally release refs (sub_1408da4d0).
-char CombatPath::UpdateTargetFromHandle() {
+char CombatPath::UpdateRequest() {
     SKD_FN(1408da4d0);
     CombatPath* self /* src: GUESS (medium) */ = this;
     char result;  // src: GUESS (medium) return value
@@ -1343,7 +1343,7 @@ void CombatPath::Update() {
                         this->state = 3;
                     }
                 } else if (AITimer_fTimer - this->waitTimer.startTime > this->waitTimer.targetTime) {
-                    sub_1408da4d0(this);
+                    CombatPath_UpdateRequest(this);
                     this->Start();
                 }
             }
@@ -1601,7 +1601,7 @@ float CombatPath::CalculateSpeed(Actor* self /* src: GUESS (medium) */, int inde
     ActorState* obj = (ActorState*)&(((Struct_VATS_target*)self)->unkC0);  // src: GUESS (medium)
     if (!((unsigned char (*)(void*, int*))(*(ActorState_vtbl**)obj)->DoGetCurrentMaxSpeeds)(obj, pathTable))
         return kFloat_100;
-    if ((unsigned)(mode - 2) <= 1 && !sub_14120eb60(pathTable))
+    if ((unsigned)(mode - 2) <= 1 && !MovementUtils_CanStrafe(pathTable))
         mode = 0;
     int pairIndex = g_CombatPath_CalculateSpeed_d9bb0_data[mode];  // src: GUESS (low)
     float baseValue = *((float*)g_pSettingT_8[index] + 2);  // src: GUESS (low)

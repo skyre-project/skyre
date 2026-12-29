@@ -12,8 +12,8 @@ extern "C" void GImageInfoBaseImpl_dtor(void* p);  // 140e6c390
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140e6c4d0(GImageInfo* self /* src: EXE (the objects of vtable 141a3fcb0 this stores; freed size 0x40 = its sizeof) */, char flags) {
-    self->__vftable = DAT_141a3fcb0;
-    self->__vftable_GTexture_ChangeHandler = DAT_141a3fce8;
+    self->__vftable = GImageInfo_vftable;
+    self->__vftable_GTexture_ChangeHandler = GImageInfo_vftable_GTexture_ChangeHandler;
     void* image = self->pImage;
     if (image)
         GRefCountNTSImpl_Release(image);

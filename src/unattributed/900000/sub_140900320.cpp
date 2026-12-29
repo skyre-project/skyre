@@ -6,10 +6,10 @@ struct Opaque_140900320_arg;
 
 // Opaque_140900320_step1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140900320_step1;
-extern "C" void* InventoryMenuEventSource_GetSingleton(void*);  // 140905840
+extern "C" void* TimesBartered_QEventSource(void*);  // 140905840
 extern "C" void* BSTEventSource_UnregisterSink_05d30(void*, Opaque_140900320_arg*);  // 140905d30
 
 extern "C" void* sub_140900320(Opaque_140900320_arg* arg /* src: GUESS (low) */) {
-    Opaque_140900320_step1* step1 = (Opaque_140900320_step1*)InventoryMenuEventSource_GetSingleton(arg);  // src: GUESS (low) intermediate result of first call
+    Opaque_140900320_step1* step1 = (Opaque_140900320_step1*)TimesBartered_QEventSource(arg);  // src: GUESS (low) intermediate result of first call
     return BSTEventSource_UnregisterSink_05d30(step1, arg);
 }

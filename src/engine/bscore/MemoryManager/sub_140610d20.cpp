@@ -1,4 +1,4 @@
-// name: BSString::Reset  // src: GUESS (confidence: low) (rebuilds a string buffer at +0x20 from a global, releases owned object at +0x68, resets +0x70 to -1.)
+// name: ClearPendingEntitlement  // src: GUESS (confidence: medium) (empties the awaited name, drops its callback and stops the timer whose expiry lists the platform's entitlements)
 // sub_140610d20: lazily allocates/copies a small string buffer at this+0x20 (len at +0x2a, cap at +0x28), then releases the owned object at +0x68 and sets +0x70 to -1.0f.
 #include "public_slots.h"
 #include "types/Struct_140610230.h"

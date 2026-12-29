@@ -56,7 +56,7 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
 extern "C" long long BNETRequester_StartRequest_f4ee0(void* a1, unsigned a2, void* a3, bool a4);  // 1405f4ee0
 extern "C" void BNETRequester_SetRequestText(char* a1, long long a2, const char* a3);  // 1405f5fe0
-extern "C" unsigned sub_140a694a0(char* a1, char* a2);
+extern "C" unsigned GetInstalledContentList(char* a1, char* a2);  // 140a694a0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -139,7 +139,7 @@ extern "C" void sub_1405b4d40() {
     ArrayHolder arr;
     BSTArrayHeapAllocator_ctor((char*)&arr.data);
     BSTArrayBase_ctor((char*)&arr.size);
-    sub_140a694a0(g_Main_Init_ptr, (char*)&arr.data);
+    GetInstalledContentList(g_Main_Init_ptr, (char*)&arr.data);
 
     unsigned int i = 0;
     if (arr.size > 0) {

@@ -26,7 +26,7 @@ extern "C" GVClass_141a3ebc8* sub_140e2c190(GVClass_141a3ebc8* self /* src: GUES
     self->unk10 = a2;
     *(void**)self = GRefCountImplCore_vftable;
     _ReadWriteBarrier();
-    *(void**)self = DAT_141a3ebc8;
+    *(void**)self = GFxFontGlyphPacker_vftable;
     self->unk08 = 1;
     self->unk18 = 0x30;
     self->unk1C = 3;

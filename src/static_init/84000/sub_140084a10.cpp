@@ -11,7 +11,7 @@ extern bool DAT_1420b1d10;
 extern void* DAT_1420b1d18;
 extern const char str_1418ca7a8[];
 extern void* DAT_1420b1d20;
-extern void* sub_14045ee70();
+extern void* BGSPackageDataTypeCheck_GetInstance();  // 14045ee70
 extern void* DAT_1420b1d30;
 extern const char str_1418ca7c0[];
 extern bool DAT_1420b1d28;
@@ -37,9 +37,9 @@ extern "C" void sub_140084a10()
     DAT_1420b1d08 = GetTypeCheck<IPackageDataAIWorldLocationHandle, BGSPackageDataLocation>();
     DAT_1420b1d10 = true;
     DAT_1420b1d18 = (void*)str_RideHorseIfPossible;
-    DAT_1420b1d20 = sub_14045ee70();
+    DAT_1420b1d20 = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b1d30 = (void*)str_PreferPreferredPath;
     DAT_1420b1d28 = false;
-    DAT_1420b1d38 = sub_14045ee70();
+    DAT_1420b1d38 = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b1d40 = false;
 }

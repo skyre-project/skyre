@@ -70,7 +70,7 @@ static_assert(sizeof(bnet::Callback<EventResponse>) == 0x6D8, "Callback<EventRes
 }  // namespace
 
 extern "C" msvc::SharedPointer* std_shared_ptr_shared_ptr_FromAt18(void* session, msvc::SharedPointer* result);  // 141305a30: a copy of the session object's shared pointer (+18)
-extern "C" msvc::SharedPointer* sub_1413056d0(void* session, msvc::SharedPointer* result);  // a copy of the shared pointer at +08
+extern "C" msvc::SharedPointer* std_shared_ptr_shared_ptr_FromAt8(void* session, msvc::SharedPointer* result);  // 1413056d0: a copy of the shared pointer at +08
 extern "C" unsigned bnet_Session_GetNumber7F0_Locked(void* sessionObject);  // 141308b50: the user's state
 extern "C" void* bnet_Session_GetNotifications(void* sessionObject);  // 141308a40: its +B8
 extern "C" bool bnet_Session_HasText18_Locked(void* sessionObject);  // 141308e30: src: GUESS (confidence: low) (an account is logged in)
@@ -86,7 +86,7 @@ extern "C" void bnet_DeleteObject_a6b50(void* callback);  // 1413a6b50: deletes 
 extern "C" void bnet_DeleteObject_a6e10(void* request);  // 1413a6e10: deletes the request
 extern "C" void bnet_DeleteObject_8be50(void* operation);  // 14138be50: deletes the listen operation
 extern "C" void* bnet_Account_AccountInfoRequest_ctor(void* self, msvc::SharedPointer* session, bnet::OwnedPointer* callback);  // 1413addd0: the request's constructor; the session is passed by value
-extern "C" bnet::OwnedPointer* sub_1413e55a0(bnet::OwnedPointer* result, bnet::OwnedPointer* operation, void* unk);  // the task that runs an operation
+extern "C" bnet::OwnedPointer* bnet_MakeHttpTask(bnet::OwnedPointer* result, bnet::OwnedPointer* operation, void* unk);  // 1413e55a0: the task that runs an operation
 extern "C" bnet::OwnedPointer* sub_1413951a0(void* unk, bnet::OwnedPointer* result, bnet::Callback<bnet::OwnedPointer>* callback);  // the notification connect operation
 extern "C" void* ListenOperation_ctor(void* self, void* session, void* unk068, unsigned long long* topic, bnet::MessageCallback* callback);  // 141425410: ListenOperation::ListenOperation
 extern "C" bnet::AsyncOperationProxy* sub_1412f7310(bnet::AsyncOperationProxy* result, void* session, bnet::Callback<EventResponse>* callback);  // sends a telemetry event
@@ -126,7 +126,7 @@ __forceinline void BuildCallback(bnet::Callback<bnet::OwnedPointer>* callback, c
 
 __forceinline void PostTask(User* user, bnet::OwnedPointer* operation) {
     bnet::OwnedPointer made;
-    bnet::OwnedPointer* source = sub_1413e55a0(&made, operation, nullptr);
+    bnet::OwnedPointer* source = bnet_MakeHttpTask(&made, operation, nullptr);
     alignas(16) bnet::OwnedPointer task = *source;  // 16-aligned, as retail passes it
     source->object = nullptr;
     source->deleter = nullptr;
@@ -141,7 +141,7 @@ __forceinline void StartRequest(User* user) {
     owner.object = callback;
     owner.deleter = bnet_DeleteObject_a6b50;
     msvc::SharedPointer sessionTemp;
-    msvc::SharedPointer* session = sub_1413056d0(user->session, &sessionTemp);
+    msvc::SharedPointer* session = std_shared_ptr_shared_ptr_FromAt8(user->session, &sessionTemp);
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
     msvc::SharedPointer moved = *session;
     session->object = nullptr;
@@ -156,7 +156,7 @@ __forceinline void StartRequest(User* user) {
 
 __forceinline void ConnectNotifications(User* user) {
     bnet::Callback<bnet::OwnedPointer> callback;
-    BuildCallback(&callback, DAT_141b03548, user, DestroyObject_abed0, DAT_141b00498);
+    BuildCallback(&callback, DAT_141b03548, user, DestroyObject_abed0, bnet_Callback_NotificationListSystemResult_vftable);
     msvc::SharedPointer session;
     void* unk = bnet_Session_GetNotifications(std_shared_ptr_shared_ptr_FromAt18(user->session, &session)->object);
     bnet::OwnedPointer operation;
@@ -183,7 +183,7 @@ __forceinline void Listen(User* user) {
     bnet::SetEmpty(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
-    callback.vtbl = DAT_141ae7b00;
+    callback.vtbl = bnet_Callback_void_t_Message_vftable;
     void* operation = ListenOperation_ctor(memory, user->session, unk180, &topic, &callback);
     if (callback.params.message.first) {
         bnet::Free(callback.params.message.first);
@@ -202,7 +202,7 @@ __forceinline void Listen(User* user) {
 __forceinline void SendTelemetryEvent(User* user) {
     bnet::Callback<EventResponse> callback;
     EmptyFunctor* functor = (EmptyFunctor*)callback.callableBuffer;
-    functor->vtbl = DAT_141b03588;
+    functor->vtbl = bnet_std_Functional_LogUserEvent_OnLoginSent_vftable;
     callback.callable.object = functor;
     callback.callable.deleter = bnet_std_detail_FunctionImpl_DestroyInBuffer_abe90;
     callback.params.operationId = ~0ull;

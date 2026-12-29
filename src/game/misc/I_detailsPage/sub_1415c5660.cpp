@@ -15,10 +15,10 @@ struct Struct_1415c5660_self {
 };
 static_assert(sizeof(Struct_1415c5660_self) == 0x210, "Struct_1415c5660_self layout");
 }
-extern "C" void* sub_1415c1930(unsigned int, void*);
+extern "C" void* SendMarketplaceItemEvent(unsigned int, void*);  // 1415c1930
 
 extern "C" void* sub_1415c5660(Struct_1415c5660_self* self /* src: GUESS (medium) */) {
-    Opaque_1415c5660_callResult* callResult = (Opaque_1415c5660_callResult*)sub_1415c1930(0xFu, self->unk68);  // src: GUESS (medium)
+    Opaque_1415c5660_callResult* callResult = (Opaque_1415c5660_callResult*)SendMarketplaceItemEvent(0xFu, self->unk68);  // src: GUESS (medium)
     self->unk20A = 1;  // flag byte set after the call
     return callResult;  // src: GUESS (low)
 }

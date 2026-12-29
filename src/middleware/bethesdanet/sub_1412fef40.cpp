@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "bnet_callback.h"
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct Task {
     struct Vtbl {
@@ -54,7 +55,7 @@ extern "C" void bnet_UserRegistry_NotifyAll(bnet::OwnedPointer* functional);  //
 extern "C" bnet::OwnedPointer* bnet_OwnedPointer_assign_59a00(bnet::OwnedPointer* self, bnet::OwnedPointer* other);  // 141259a00: move assignment
 
 static __forceinline void LogEngine(int level, const char* text) {
-    bnet::Log(DAT_143351354, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, level, text);
+    bnet::Log(g_bnet_LogCategory_BdkEngineState, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, level, text);
 }
 
 // Move assignment. A callable in the buffer of `other` has to move into the own buffer.

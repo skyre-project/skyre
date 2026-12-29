@@ -164,7 +164,7 @@ struct Struct_140526950_owner {
 static_assert(sizeof(Struct_140526950_owner) == 0x24, "Struct_140526950_owner layout");
 }
 extern "C" void BGSWaterCollisionManager_PlaySplashEffects_24c10(void* node, float t);  // 140524c10
-extern "C" void sub_141048380(void* node, bool b);
+extern "C" void bhkWorldObject_SetUnderwater(void* node, bool b);  // 141048380
 extern "C" bool IsDynamicMotionType(int* p);  // 14105a590
 extern "C" int hkpEntity_getNumConstraints(void* self);  // 140b4b270
 extern "C" float bhkRigidBody_GetInverseMass(void* sub);  // 140b4f4b0
@@ -427,7 +427,7 @@ unsigned hkpEntity::ProcessFloatingSettle(float dt, float tm) {
             BGSWaterCollisionManager_PlaySplashEffects_24c10(node, tm * 69.99125f);
             res = 1;
         }
-        sub_141048380(node, false);
+        bhkWorldObject_SetUnderwater(node, false);
         *(unsigned*)&((Struct_140526950_a0*)node)->unk24 = g_BGSWaterCollisionManager_Update_count;
         return res;
     }
@@ -559,7 +559,7 @@ unsigned hkpEntity::ProcessFloatingSettle(float dt, float tm) {
         BGSWaterCollisionManager_PlaySplashEffects_24c10(node, tm * 69.99125f);
         res = 2;
     }
-    sub_141048380(node, true);
+    bhkWorldObject_SetUnderwater(node, true);
     *(unsigned*)&((Struct_140526950_a0*)node)->unk24 = g_BGSWaterCollisionManager_Update_count;
     return res;
 }

@@ -29,11 +29,11 @@ extern "C" void IOManager_Pause(IOManager* self);  // 140fc7090
 extern "C" void IOManager_Resume(IOManager* self);  // 140fc70d0
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void sub_141599460(char* a, unsigned char b);
-extern "C" BSWin32AwardsSystemUtility* sub_14159a840(void);
+extern "C" BSWin32AwardsSystemUtility* BSWin32AwardsSystemUtility_QInstance(void);  // 14159a840
 extern "C" void AppResourceCaching_Exit();  // 14063bfa0
 extern "C" void BGSMoviePlayer_Destroy();  // 140644660
 extern "C" void JobListManager_Kill();  // 14060e7f0
-extern "C" void sub_14060f790();
+extern "C" void BNetLogin_LogOut();  // 14060f790
 extern "C" void BNetLogin_StartIfNotDone();  // 14060f860
 extern "C" void sub_140ec1a80(void*);
 extern "C" void sub_140196be0(void*);
@@ -60,7 +60,7 @@ extern "C" void sub_14065f070(int code /* src: GUESS (medium) */) {
                 int idx3 = idx2 - 1;  // src: GUESS (high)
                 if (idx3) {
                     if (idx3 == 1)
-                        sub_14060f790();
+                        BNetLogin_LogOut();
                 } else {
                     BNetLogin_StartIfNotDone();
                 }
@@ -75,7 +75,7 @@ extern "C" void sub_14065f070(int code /* src: GUESS (medium) */) {
                 }
                 BSAudioManager* audioId = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (low)
                 audioId->Shutdown();
-                BSWin32AwardsSystemUtility* mgr = sub_14159a840();  // src: GUESS (low)
+                BSWin32AwardsSystemUtility* mgr = BSWin32AwardsSystemUtility_QInstance();  // src: GUESS (low)
                 mgr->DoDestroy();
                 BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
                 saveUtil->Unk_04();

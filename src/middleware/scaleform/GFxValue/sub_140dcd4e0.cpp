@@ -4,6 +4,7 @@
 #include "types/GASSharedObject.h"
 #include "types/Struct_140d16ab0.h"
 #include "types/GASEnvironment.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dcd4e0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -48,7 +49,7 @@ extern "C" long long sub_140dcd4e0(GASSharedObject* self, GASEnvironment* enviro
     char* o = (char*)&dataObject->unk20;
     (*(void (**)(void*, void*, void*, long long, long long))(*(char**)o + 0x40))(o, &environment->StringContext_pContext, s, 0, 0);
     long long result = (long long)s[2];
-    s[0] = DAT_141a23598;
+    s[0] = GASObjectInterface_MemberVisitor_vftable;
     GASValue_dtor(buffer);
     return result;
 }

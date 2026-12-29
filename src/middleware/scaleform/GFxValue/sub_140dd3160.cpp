@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dd3160_o: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -158,11 +159,11 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* a1, Struct_140dd3160_a2
         GASAsBroadcaster_InitializeInstance_b95c0((long long*)&ctx, (long long*)&v6->objectInterfaceVtable);
         GASNameFunction_AddConstMembers(&v6->objectInterfaceVtable, (long long*)&ctx, (long long*)DAT_141a382e0, 7);
 
-        const char* str = DAT_141a38350[0].name;
+        const char* str = GASImeCtorFunction_GASNumberConstTable[0].name;
         if (str) {
             size_t idx = 0;
             do {
-                *(int*)&vp.p1 = DAT_141a38350[idx].val;
+                *(int*)&vp.p1 = GASImeCtorFunction_GASNumberConstTable[idx].val;
                 *(unsigned char*)&v28 = 7;
                 *(unsigned char*)&vp.p0 = 4;
 
@@ -180,7 +181,7 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* a1, Struct_140dd3160_a2
 
                 GASValue_dtor((char*)&vp);
                 ++idx;
-                str = DAT_141a38350[idx].name;
+                str = GASImeCtorFunction_GASNumberConstTable[idx].name;
             } while (str);
         }
     } else {

@@ -15,17 +15,17 @@ struct Struct_1410eb920_base {
 };
 static_assert(sizeof(Struct_1410eb920_base) == 0x20, "Struct_1410eb920_base layout");
 }
-extern "C" void sub_1410ebd60(void*, int);  // ReleaseObjectWithDeleteFlags
+extern "C" void hkpCompressedMeshShapeBuilder_MappingTree_DeletingDtor(void*, int);  // 1410ebd60: ReleaseObjectWithDeleteFlags
 extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_1410eb920(Struct_1410eb920_base* self /* src: GUESS (high) */) {
     Struct_1410eb920_base* base = self;  // src: GUESS (medium)
     Opaque_1410eb920_subObj* subObj = (Opaque_1410eb920_subObj*)(base->unk10);  // src: GUESS (medium)
     if (subObj)
-        sub_1410ebd60(subObj, 1);
+        hkpCompressedMeshShapeBuilder_MappingTree_DeletingDtor(subObj, 1);
     subObj = (Opaque_1410eb920_subObj*)(base->unk18);
     if (subObj)
-        sub_1410ebd60(subObj, 1);
+        hkpCompressedMeshShapeBuilder_MappingTree_DeletingDtor(subObj, 1);
     unsigned countAndFlags = base->unk0C;  // src: GUESS (medium)
     base->unk08 = 0;
     // High bit set means no buffer is owned; otherwise low 30 bits give the element count.

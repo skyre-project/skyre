@@ -52,7 +52,7 @@ struct MarketplaceDataProducer_140590de0 {
     }
 };
 }
-extern "C" void sub_140596750(MarketplaceDataProducer*);
+extern "C" void ModManager_ShutdownDownloads(MarketplaceDataProducer*);  // 140596750
 extern "C" void sub_1405a7780();
 extern "C" void BSTreeClear_Thunk();  // 140586990
 extern "C" void MarketplaceDataProducer_Shutdown();  // 14059b760
@@ -86,7 +86,7 @@ void* MarketplaceDataProducer::Construct(__int64 dataSource /* src: GUESS (low) 
 void MarketplaceDataProducer::Destruct_140590ea0() {
     SKD_FN(140590ea0);
     (*(void**)this) = MarketplaceDataProducer_vftable;
-    sub_140596750(this);
+    ModManager_ShutdownDownloads(this);
     sub_1405a7780();
     BSTreeClear_Thunk();
     MarketplaceDataProducer_Shutdown();
@@ -111,7 +111,7 @@ void MarketplaceDataProducer::Destruct_140590ea0() {
 MarketplaceDataProducer* MarketplaceDataProducer::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1405965a0);
     (*(void**)this) = MarketplaceDataProducer_vftable;
-    sub_140596750(this);  // src: GUESS (low)
+    ModManager_ShutdownDownloads(this);  // src: GUESS (low)
     sub_1405a7780();
     BSTreeClear_Thunk();
     MarketplaceDataProducer_Shutdown();

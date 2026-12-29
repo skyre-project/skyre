@@ -130,7 +130,7 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GFxResourceLib_ResourceSlot_Resolve(char* self, char* res);  // 140d08160
 extern "C" GFxResource* GFxResourceLib_BindHandle_WaitForResolve(int* rec);  // 140d084d0
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
-extern "C" void sub_140df2c40(unsigned long long* self, unsigned long long* a2);
+extern "C" void GFxURLBuilder_DefaultBuildURL(unsigned long long* self, unsigned long long* a2);  // 140df2c40
 extern "C" void* sub_140e73cd0(void* a1, void* a2, void* a3, void* a4, void* a5);
 
 namespace {
@@ -177,7 +177,7 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
     if (urlBuilder) {
         (*(void (**)(void*, void*, void*))(*(char**)urlBuilder + 0x8))(urlBuilder, &v9->unk20, &urlInfo);
     } else {
-        sub_140df2c40((unsigned long long*)&v9->unk20, (unsigned long long*)&urlInfo);
+        GFxURLBuilder_DefaultBuildURL((unsigned long long*)&v9->unk20, (unsigned long long*)&urlInfo);
     }
 
     state10 = a4->pBindStates;

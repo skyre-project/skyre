@@ -119,13 +119,13 @@ extern "C" void** sub_14134cec0(Struct_14134cec0_a1* a1, void** a2, Struct_14134
         if (FindJsonMemberDefault(root, "platform", reinterpret_cast<char*>(&jsonNode))) {
             (*reinterpret_cast<void (**)(char*, const char*)>(*reinterpret_cast<char**>(a1) + 0x30))(
                 (char*)a1, "\"platform\" not found in Json");
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_ResultFromCoreError_int)))) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {
                     bnet_Log_BDK_Internal(
                         reinterpret_cast<void*>(1),
                         "JSON response error in MediaUploadStatusRequest: \"platform\" not found");
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal(
                         reinterpret_cast<void*>(1),
                         "JSON response error in MediaUploadStatusRequest: \"platform\" not found");

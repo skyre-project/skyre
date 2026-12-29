@@ -3,6 +3,7 @@
 #include <intrin.h>
 // Destructor: releases refcounted/callback members at +0x2228..+0x2288, destroys sub-objects, tail-calls base dtor.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141462410_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -68,9 +69,9 @@ extern "C" void sub_141462410(Struct_141462410_a* a) {
     bnet_Buffer_Close_61830(&a->unk1200);
     bnet_Buffer_Close_61830(&a->unk1D8);
     ((void (*)(void*))bnet_CriticalSection_dtor)(&a->unk1A0);
-    a->unk178 = DAT_141b1c8d8;
+    a->unk178 = bnet_WebSocketJob_Interface_vftable;
     bnet_Subscription_Cancel(&a->unk178);
     CRT_EHVectorDestructorIterator(&a->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    a->unkE8 = DAT_141ae63e8;
+    a->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
     return bnet_TaskList_dtor((void**)a);
 }

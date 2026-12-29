@@ -1,4 +1,4 @@
-// name: IsInventoryItemFormType  // src: GUESS (confidence: low) (reads formType byte at +0x1A and returns true for a fixed set of item form types, called from Invent)
+// name: InventoryListUtils::CanFavorite  // src: GUESS (confidence: high) (true for item types that can be favorites; inventory and container menus ask before toggling the favorite)
 // Tells whether a form is of a kind that the inventory lists.
 #include "types/TESBoundObject.h"
 #include "types/_enums.h"

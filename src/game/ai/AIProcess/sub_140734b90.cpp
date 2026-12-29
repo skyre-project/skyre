@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140734b90_collection) == 0xA8, "Struct_140734b90_col
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void BSRecursiveLock_Lock(void*, int);  // 1401b4d80
-extern "C" int sub_140555fd0(void*, void*);
+extern "C" int RagdollSystemUtils_AddRagdollToWorldFunctor_operator(void*, void*);  // 140555fd0
 
 namespace {
 struct RefG {
@@ -58,7 +58,7 @@ extern "C" void sub_140734b90(IAnimationGraphManagerHolder* self /* src: GUESS (
                 if (rc != 1) break;
                 long long* storage = &collection->unk48;  // src: GUESS (low)
                 if (-1 < collection->unk40) storage = (long long*)collection->unk48;  // heap storage when capacity sign set
-                rc = sub_140555fd0(visitContext, storage + itemIndex);
+                rc = RagdollSystemUtils_AddRagdollToWorldFunctor_operator(visitContext, storage + itemIndex);
                 unsigned nextIndex = (unsigned)itemIndex + 1;  // src: GUESS (low)
                 itemIndex = nextIndex;
             } while ((unsigned)itemIndex < (unsigned int)collection->unk50);

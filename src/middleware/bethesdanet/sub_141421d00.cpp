@@ -73,15 +73,15 @@ extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self
 
 extern "C" void* sub_141421d00(void* a1, void** a2, void** a3, void* a4) {
     Struct_141421d00_self* self = (Struct_141421d00_self*)a1;
-    self->unk00 = DAT_141afd3e0;
+    self->unk00 = bnet_Job_vftable;
     self->unk08 = 0;
     self->unk10 = 0;
     bnet_AsyncOperation_ctor(&self->unk18);
-    self->unk18 = DAT_141ae8920;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     self->unk28 = 0;
     Struct_141421d00_v10* unk30 = (Struct_141421d00_v10*)g_bnet_ModDetails_dtor_pItem(0x38);
     unk30->unk08 = 1;
-    unk30->unk00 = DAT_141ae87c8;
+    unk30->unk00 = bnet_impl_SharedMutex_vftable;
     bnet_CriticalSection_ctor(&unk30->unk10);
     self->unk30 = (char*)unk30;
     self->unk38 = 0;

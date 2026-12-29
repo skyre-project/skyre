@@ -1,4 +1,4 @@
-// name: MenuObject::SetChildDirtyFlag  // src: GUESS (confidence: low) (resolves a child via sizer owner's child array, then ORs 0x800 into its flags)
+// name: UI_bottomBar::HideButton  // src: GUESS (confidence: medium) (sets sizer item bit 0x800 of the n-th button; load order pages do so without a selected mod)
 // sub_1415e5bb0 -- mark a UI child as flagged: resolve (index a, slot b) via sub_1415e56b0(self, arg, &a, &b)
 // (false -> return false); the owner of the slot is self->children[b] (array at +0x78).  The element is the
 // owner's a-th child; when the owner's vtable is Sizing::mpBoxSizer's the virtual GetChild is inlined

@@ -26,7 +26,7 @@ struct LFHandle;
 struct RefObj;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void* sub_14019cd20(SynchronizedQueue* self);
+extern "C" void* SynchronizedQueue_GetThreadInterface(SynchronizedQueue* self);  // 14019cd20
 extern "C" bool LockFreeQueue_Pop(void* h, void* out);  // 14019cf80
 
 namespace {
@@ -51,7 +51,7 @@ extern "C" char sub_140196750(Struct_140196750_self* self /* src: GUESS (medium)
     try {
         SynchronizedQueue* owner = (SynchronizedQueue*)self->unkA8;  // src: GUESS (medium) object at self+0xa8
         BSAutoLock_BSSpinLock_ctor(&guard_a, &owner->queueLock);
-        LFHandle* handle = (LFHandle*)(sub_14019cd20(owner));  // src: GUESS (low) handle from owner
+        LFHandle* handle = (LFHandle*)(SynchronizedQueue_GetThreadInterface(owner));  // src: GUESS (low) handle from owner
         LockFreeQueue_Pop(handle, &held_ref);
         if (guard_a) {
             release_guard((char*)guard_a);
@@ -61,7 +61,7 @@ extern "C" char sub_140196750(Struct_140196750_self* self /* src: GUESS (medium)
             (*(void (**)(volatile signed __int32*))(*(char**)held_ref + 0x30))(held_ref);
             SynchronizedQueue* owner2 = (SynchronizedQueue*)self->unkA8;  // src: GUESS (medium) same owner, reloaded
             BSAutoLock_BSSpinLock_ctor(&guard_b, &owner2->queueLock);
-            LFHandle* handle2 = (LFHandle*)sub_14019cd20(owner2);  // src: GUESS (low) handle from owner2 [retyped handle2 -> LFHandle: GUESS (confidence: medium), read off the code]
+            LFHandle* handle2 = (LFHandle*)SynchronizedQueue_GetThreadInterface(owner2);  // src: GUESS (low) handle from owner2 [retyped handle2 -> LFHandle: GUESS (confidence: medium), read off the code]
             LockFreeQueue_Pop(handle2, &held_ref);
             if (guard_b) {
                 release_guard((char*)guard_b);

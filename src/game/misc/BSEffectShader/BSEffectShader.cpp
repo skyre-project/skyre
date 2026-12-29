@@ -323,7 +323,7 @@ extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97
 extern "C" void BSUtilities_GetInverseWorldMatrix(const void* src, long long mode, void* dst);  // 140fdeec0
 extern "C" void NiTransform_ToCameraRelativeMatrix(void* dst, const void* src);  // 1415170c0
 extern "C" void** BSRenderPass_QLights(void* a);  // 14154d070
-extern "C" void sub_141578ad0(BSShader* a1, NiAlphaProperty* a2, void* a3, bool a4);
+extern "C" void BSShader_ApplyAlphaPropertyState(BSShader* a1, NiAlphaProperty* a2, void* a3, bool a4);  // 141578ad0
 extern "C" void* D3DXMatrixTranspose_a9c78(void* dst, const void* src);  // 1415a9c78
 extern "C" void* D3DXVec3TransformCoord_a9ca2(void* out, const void* v, const void* m);  // 1415a9ca2
 extern "C" unsigned int DAT_1420cfc98;
@@ -838,7 +838,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         }
         Struct_14154c600* passOwner = passData->owner;
         NiAlphaProperty* alphaProp = (NiAlphaProperty*)BSRenderPass_GetAlphaProperty((char*)passData);
-        sub_141578ad0(this, alphaProp, passOwner, true);
+        BSShader_ApplyAlphaPropertyState(this, alphaProp, passOwner, true);
     }
 
     if (vsCB->data) {

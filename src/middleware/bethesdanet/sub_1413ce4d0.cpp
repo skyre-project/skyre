@@ -5,13 +5,13 @@
 using Item = bnet::Item<0x760>;
 using FixedVector = bnet::SmallVector<Item, 1>;  // how many items fit into it does not matter here
 
-extern "C" void sub_1413cf970(Item* item);  // the item's destructor
+extern "C" void bnet_Entitlements_CombinedItem_dtor(Item* item);  // 1413cf970: the item's destructor
 extern "C" void std_vector_dtor_cf8e0(bnet::Vector<Item>* self);  // 1413cf8e0: the destructor of the heap part
 
 extern "C" void sub_1413ce4d0(FixedVector* self) {
     if (!self)
         return;
-    bnet::Clear(self, sub_1413cf970);
+    bnet::Clear(self, bnet_Entitlements_CombinedItem_dtor);
     std_vector_dtor_cf8e0(self);
     bnet::Free(self);
 }

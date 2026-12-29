@@ -3,6 +3,7 @@
 // sub_141435b00: destructor body; resets vtables, runs base dtor, releases refcounted member at +0x48.
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141435b00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,8 +38,8 @@ extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 
 extern "C" void* sub_141435b00(Struct_141435b00_a1* self) {
-    *(void**)self = DAT_141b164c8;
-    self->unk18 = DAT_141b16500;
+    *(void**)self = bnet_TerminateNotificationsOperation_vftable;
+    self->unk18 = bnet_TerminateNotificationsOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
     void (*f)(void*) = *(void (**)(void*))(&self->unk60);
     if (f)
@@ -52,8 +53,8 @@ extern "C" void* sub_141435b00(Struct_141435b00_a1* self) {
                 (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
         }
     }
-    self->unk18 = DAT_141ae8920;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    *(void**)self = DAT_141afd3e0;
-    return DAT_141afd3e0;
+    *(void**)self = bnet_Job_vftable;
+    return bnet_Job_vftable;
 }

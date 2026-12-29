@@ -1,4 +1,4 @@
-// name: BSResourceRequest::ResolvePendingEntries  // src: GUESS (confidence: low) (walks pending 12-byte ids, looks each up in the resource manager map, moves loaded entries to a held)
+// name: BSAnimationSetRequest::IsCompleted  // src: LE_MAP (matched by reading the code, confidence: high: true when every id has an entry and all are loaded; LE map lists it right after the constructors)
 // sub_140be9b10 -- BSResource request: try to resolve the still-pending resource ids into loaded entries.
 // Under alloc-tag scope 0x3a.  For every pending 12-byte id (array +8, count +0x18) look it up in the
 // global resource manager's entry map (DAT_1432045f0 +0x110, shared read lock at +0x1c, sentinel
@@ -79,7 +79,7 @@ struct Opaque_140be9b10_e;
 struct Opaque_140be9b10_old;
 
 extern "C" char** HashTable_FindSlot(void*, void*, void*);  // 140bc93d0
-extern "C" void sub_140bc8620(void*, void*, unsigned int);
+extern "C" void BSResource_EntryQueue_Push_c8620(void*, void*, unsigned int);  // 140bc8620
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 extern "C" char* DAT_1432045f0;
@@ -99,7 +99,7 @@ static __forceinline void Release(BSResourceEntry* e) {
             v = _InterlockedCompareExchange((volatile long*)&e->refCount, 0x40000000, seen);
             if (v == seen) {
                 char* q = BSResource_EntryDB_BShkbHkxDB_pInstance + 0x1f8;  // src: GUESS (medium) release-queue owner
-                sub_140bc8620(q, e, ((Struct_140be9b10_Release_q*)q)->unk30 + 1);
+                BSResource_EntryQueue_Push_c8620(q, e, ((Struct_140be9b10_Release_q*)q)->unk30 + 1);
                 return;
             }
         } else {

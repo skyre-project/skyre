@@ -3,7 +3,7 @@
 #include "types/Struct_140648d70.h"
 #include <stdint.h>
 
-extern "C" void sub_140607640(char* a1, char* a2);
+extern "C" void std_Func_class_Reset_move_07640(char* a1, char* a2);  // 140607640
 extern "C" unsigned int sub_14064a270(void* self, unsigned long long a2);
 extern "C" void sub_14064b050(void* a1, void* a2);
 
@@ -75,8 +75,8 @@ struct Func {
             right.impl = t;
         } else {
             Func temp(static_cast<Func&&>(*this));
-            sub_140607640((char*)this, (char*)&right);
-            sub_140607640((char*)&right, (char*)&temp);
+            std_Func_class_Reset_move_07640((char*)this, (char*)&right);
+            std_Func_class_Reset_move_07640((char*)&right, (char*)&temp);
         }
     }
 

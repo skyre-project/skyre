@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1415de790_decodedHeader) == 0x10, "Struct_1415de790_
 }
 struct Png;
 extern "C" int stbi_parse_png_file(void* z, int scan, int req_comp);  // 1415d6020
-extern "C" int sub_1415d8370(void* s);
+extern "C" int stbi_check_png_header_d8370(void* s);  // 1415d8370
 extern "C" int sub_1415d9950(void* self);
 extern "C" long long sub_1415d99d0(void*, void*, void*, void*);
 extern "C" int DAT_14369ac98;
@@ -35,7 +35,7 @@ extern "C" long long sub_1415de790(Struct_1415d5db0* self /* src: GUESS (low) */
     if (sub_1415d9950(self)) {
         return sub_1415d99d0(self, outWidth, outHeight, outChannels);
     }
-    signatureMatched = sub_1415d8370(self);
+    signatureMatched = stbi_check_png_header_d8370(self);
     self->unkB8 = self->unkC8;
     if (!signatureMatched)
         return 0;

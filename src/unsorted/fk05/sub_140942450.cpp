@@ -1,4 +1,4 @@
-// name: GetUserEventIndex  // src: GUESS (confidence: low) (maps a 64-bit interned handle to 0-20 via a 21-entry table; the four menu ProcessMessage callers sug)
+// name: GetItemCategoryIndex  // src: GUESS (confidence: medium) (maps a category name to its list index or -1; item menus pass it to select that category)
 // sub_140942450: maps an interned symbol/handle to a double index in [0.0, 20.0], or -1.0 if not found.
 #include <stdint.h>
 #include "skd_ints.h"

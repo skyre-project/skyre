@@ -13,12 +13,12 @@ struct Struct_140127d40_a1 {
 };
 static_assert(sizeof(Struct_140127d40_a1) == 0x28, "Struct_140127d40_a1 layout");
 }
-extern "C" void sub_1415d4d00(void** slot);
+extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
 extern "C" void sub_140127d40(Struct_140127d40_a1* a1) {
     if (!*(char*)&a1->unk0C) {
         a1->unk18 = 0;
-        sub_1415d4d00((void**)&a1->unk10);
+        ReleaseMenuTexture((void**)&a1->unk10);
         a1->unk20 = 0;
     }
 }

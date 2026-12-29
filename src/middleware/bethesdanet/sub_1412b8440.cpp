@@ -1,4 +1,4 @@
-// name: BSPlatform::CuratedContentWatcher::GetEntryName  // src: GUESS (confidence: low) (Looks up a 0x28-stride entry (id + case-insensitive name) of the array at a1+0x18 by the key built from a2)
+// name: BSPlatform::BSBlacklist::AddContentId  // src: GUESS (confidence: medium) (appends a content id unless listed; fed by the SearchDefaultContent request that names itself BSBlacklist)
 // Looks up a 0x28-stride entry (id + case-insensitive name) of the array at a1+0x18 by the key built from a2;
 // appends it via sub_14058f0e0 when absent. The key is a 0x20-byte object released by sub_14125ad10.
 #include <string.h>
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1412b8440_a1) == 0x30, "Struct_1412b8440_a1 layout")
 
 extern "C" char DAT_141b58020[];
 extern "C" void* BSPlatform_ContentId_ctor_5b430(void* k, const char* s);  // 14125b430
-extern "C" void sub_14058f0e0(char* self, void* k);
+extern "C" void BSTArray_BSPlatform_ContentId_push_back(char* self, void* k);  // 14058f0e0
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
 namespace {
@@ -71,5 +71,5 @@ extern "C" void sub_1412b8440(Struct_1412b8440_a1* a1, char* a2) {
         if (found != 0xFFFFFFFF)
             return;
     }
-    sub_14058f0e0((char*)&a1->unk18, &k);
+    BSTArray_BSPlatform_ContentId_push_back((char*)&a1->unk18, &k);
 }

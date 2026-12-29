@@ -28,12 +28,12 @@ struct Opaque_1409b3530_out;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" char sub_1409b7520(void* self, void* key, void* out);
+extern "C" char BSTHashMapBase_GetAt_b7520(void* self, void* key, void* out);  // 1409b7520
 
 extern "C" unsigned char sub_1409b3530(Struct_1409b3530_self* self /* src: GUESS (high) */, int key /* src: GUESS (medium) */, Opaque_1409b3530_out* out /* src: GUESS (medium) */) {
     Struct_1409b3530_lockBase* lockBase = (Struct_1409b3530_lockBase*)&self->unk68;  // src: GUESS (medium)  // lock word pair at self+0x68
@@ -51,13 +51,13 @@ extern "C" unsigned char sub_1409b3530(Struct_1409b3530_self* self /* src: GUESS
     void*(&nameB)[1] = rec.nameB;  // src: GUESS (medium)
     BSFixedString_ctor_b1040(nameA, InputEvent_QUserEvent_7eed0());
     BSFixedString_ctor_b1040(nameB, InputEvent_QUserEvent_7eed0());
-    if (sub_1409b7520(&self->unk38, &key, &rec) && nameB[0] != *(void**)GetEmptyUserEvent()) {
+    if (BSTHashMapBase_GetAt_b7520(&self->unk38, &key, &rec) && nameB[0] != *(void**)GetEmptyUserEvent()) {
         BSFixedString_assign_b11e0(out, nameB);
         result = 1;
     }
     BSFixedString_Release(nameB);
     BSFixedString_Release(nameA);
-    sub_140630200(ref);
+    BSScript_BoundScript_DecRef(ref);
     if (lockBase) {
         _mm_lfence();
         if (*(volatile long*)lockBase == (long)GetCurrentThreadId()) {

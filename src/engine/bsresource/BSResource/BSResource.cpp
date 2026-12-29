@@ -34,8 +34,8 @@ struct Struct_14042eb70_poolBase {
     unsigned char unk2000[0x8];  // 2000
 };
 }
-extern "C" long long BSResource_EntryDB_GetSingleton();
-extern "C" long long BSResource_SkipPrefix_cf9f0(long long, long long, long long);
+extern "C" long long BSResource_EntryDB_GetSingleton();  // 140ed2f00
+extern "C" long long BSResource_SkipPrefix_cf9f0(long long, long long, long long);  // 140ecf9f0
 struct BSTaskletManager;
 struct BSWin32TaskletManager;
 namespace {
@@ -54,23 +54,23 @@ extern "C" void* DAT_14331b548;
 extern "C" void* DAT_14331b550;
 extern "C" void* DAT_14331b540;
 extern "C" void* DAT_14331b558;
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);
-extern "C" BSWin32TaskletManager* BSTaskletManager_DestroyTaskGroup(BSTaskletManager*, void*, unsigned char);
-extern "C" void BSResource_ReadBuffer_KillSDM(void);
-extern "C" void BSResource_Private_UnregisterDefaultLocations(void);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
+extern "C" BSWin32TaskletManager* BSTaskletManager_DestroyTaskGroup(BSTaskletManager*, void*, unsigned char);  // 140ec3aa0
+extern "C" void BSResource_ReadBuffer_KillSDM(void);  // 140edb870
+extern "C" void BSResource_Private_UnregisterDefaultLocations(void);  // 140ed7a40
 extern "C" void sub_140ed0670(void*);
-extern "C" void BSResource_ArchiveIndexShutdown();
+extern "C" void BSResource_ArchiveIndexShutdown();  // 140ec8040
 struct BSResource__LooseFileLocation;
 struct BSResource___A0xac99f91c__GlobalLocations;
-extern "C" void ResortPendingEntries(BSResource___A0xac99f91c__GlobalLocations*);
-extern "C" void BSResource_GlobalLocations_Insert(BSResource___A0xac99f91c__GlobalLocations*, BSResource__LooseFileLocation*, unsigned int);
+extern "C" void ResortPendingEntries(BSResource___A0xac99f91c__GlobalLocations*);  // 140ed2030
+extern "C" void BSResource_GlobalLocations_Insert(BSResource___A0xac99f91c__GlobalLocations*, BSResource__LooseFileLocation*, unsigned int);  // 140ed2390
 extern "C" int DAT_14331b530;
 extern "C" void* DAT_1420cecc8;
 extern "C" void* DAT_1420cecd0;
 extern "C" char DAT_1420cecb8[];
 extern "C" int DAT_14369a278;
-extern "C" void InitBSResourceLocationGlobal(void);
+extern "C" void InitBSResourceLocationGlobal(void);  // 1417b1be0
 // module TLS +0x768
 namespace {
 struct TagScope_140ece650 {
@@ -82,7 +82,7 @@ struct TagScope_140ece650 {
     ~TagScope_140ece650() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" long long BSResource_RegisterPathHash(void* pool /* src: GUESS (low) */, long long key /* src: GUESS (low) */) throw(...);
+extern "C" long long BSResource_RegisterPathHash(void* pool /* src: GUESS (low) */, long long key /* src: GUESS (low) */) throw(...);  // 140ed0f10
 namespace {
 // Struct_140ece7f0_globalState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ece7f0_globalState {
@@ -92,10 +92,10 @@ struct Struct_140ece7f0_globalState {
 };
 static_assert(sizeof(Struct_140ece7f0_globalState) == 0x20, "Struct_140ece7f0_globalState layout");
 }
-extern "C" void BSReadWriteLock_LockForWrite(void* lock);
-extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
-extern "C" __int64 BSTScatterTable_Insert_cfb80(char* self, int* a, __int64* b, char* out);
-extern "C" char* sub_140ec7ef0(void* self);
+extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
+extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
+extern "C" __int64 BSTScatterTable_Insert_cfb80(char* self, int* a, __int64* b, char* out);  // 140ecfb80
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void* self);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void* ctxHead /* src: GUESS (low) */);
 extern "C" bool sub_140ec8a60(void* self, void* a, void* b /* src: GUESS (low) */, void* c /* src: GUESS (low) */);
 namespace {
@@ -103,7 +103,7 @@ struct ContextScope {
     char head[8];  // src: GUESS (low) context header storage
     char body[184];  // src: GUESS (low) context body passed to the lookup
     __forceinline ContextScope() {
-        sub_140ec7ef0(head);
+        BSResource_ScopedGlobalRef_ctor(head);
     }
     __forceinline ~ContextScope() {
         sub_140ec7f60(head);
@@ -113,9 +113,9 @@ struct ContextScope {
 struct BSResource___A0xac99f91c__LocationTree;
 // Opaque_140ecec80_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ecec80_ctx;
-extern "C" void* BSResource_ID_ctor(void* idOut, const void* path);
-extern "C" bool BSResource_FindRecordAndBuildStream(void* buf, void* id, void* out);
-extern "C" int BSResource_LocationTree_DoCreateStream(BSResource___A0xac99f91c__LocationTree* self, const void* path, void* out, void* idOut, bool noArchive);
+extern "C" void* BSResource_ID_ctor(void* idOut, const void* path);  // 140ed3e80
+extern "C" bool BSResource_FindRecordAndBuildStream(void* buf, void* id, void* out);  // 140ec89c0
+extern "C" int BSResource_LocationTree_DoCreateStream(BSResource___A0xac99f91c__LocationTree* self, const void* path, void* out, void* idOut, bool noArchive);  // 140ed16b0
 extern "C" char vtbl_141a44c70[];
 extern "C" char vtbl_1417ff5b8[];
 namespace {
@@ -123,7 +123,7 @@ namespace {
 // passed to sub_140ec8700 / sub_140ec87d0 / sub_140ec89c0 / sub_140ec8d00 (retail guard+8)
 struct Holder {
     alignas(8) char raw[0xc0];
-    Holder() { sub_140ec7ef0(raw); }
+    Holder() { BSResource_ScopedGlobalRef_ctor(raw); }
     ~Holder() { ((void (*)(void* h))sub_140ec7f60)(raw); }
 };
 struct LocTree {
@@ -133,11 +133,11 @@ struct LocTree {
     void* root;
 };
 }
-extern "C" char sub_140ec8eb0(void*, void*);
+extern "C" char BSResource_ArchiveIndex_FindEntry(void*, void*);  // 140ec8eb0
 namespace {
 struct Cache {
     char b[0xc0];
-    Cache() { sub_140ec7ef0(this); }
+    Cache() { BSResource_ScopedGlobalRef_ctor(this); }
     ~Cache() { ((void (*)(void*))sub_140ec7f60)(this); }
 };
 struct Tmp3 {
@@ -170,15 +170,15 @@ static_assert(sizeof(Struct_140ecf090_lookupKey) == 0x8, "Struct_140ecf090_looku
 }
 // Opaque_140ecf090_cacheObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ecf090_cacheObj;
-extern "C" char* sub_140ec7e70(void* self);
+extern "C" char* BSResource_ScopedTableAccess_ctor(void* self);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void* self);
-extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3);
-extern "C" unsigned int BSResource_RegisterLocation_cd6d0(void* a1, void* a2, void* a3);
-extern "C" bool BSResource_ExtensionToDB_GetDB(void* self, unsigned int key, void* out);
+extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3);  // 140ec83d0
+extern "C" unsigned int BSResource_RegisterLocation_cd6d0(void* a1, void* a2, void* a3);  // 140ecd6d0
+extern "C" bool BSResource_ExtensionToDB_GetDB(void* self, unsigned int key, void* out);  // 140ed2250
 namespace {
 struct Guard11 {
     char* p;  // src: GUESS (medium) same buffer as the constructor argument
-    Guard11(char* s /* src: GUESS (medium) buffer to guard */) : p(s) { sub_140ec7e70(s); }
+    Guard11(char* s /* src: GUESS (medium) buffer to guard */) : p(s) { BSResource_ScopedTableAccess_ctor(s); }
     ~Guard11() { sub_140ec7ee0(p); }
 };
 }
@@ -187,10 +187,10 @@ extern "C" BSResourceRecord* sub_140ec5cf0(void* mem, const char* path, void* tr
 extern "C" unsigned char sub_140ec6630(void* arc);
 extern "C" unsigned int sub_140ec6670(void* arc);
 extern "C" bool sub_140ec6600(void* arc, void* name, void* size, unsigned int idx);
-extern "C" char* ArchivePathKey_ctor(void* tmp, const char* name, const char* size);
+extern "C" char* ArchivePathKey_ctor(void* tmp, const char* name, const char* size);  // 140ed3eb0
 extern "C" void sub_140ec6360(void* arc);
-extern "C" int BSResourceRegistry_Dispatch(void* registry, void* pair);
-extern "C" void BSArchiveReader_dtor(void* arc);
+extern "C" int BSResourceRegistry_Dispatch(void* registry, void* pair);  // 140ed2640
+extern "C" void BSArchiveReader_dtor(void* arc);  // 140ec6230
 // BSResource::Location vftable
 namespace {
 struct TagScope_140ecf2e0 {
@@ -272,7 +272,7 @@ struct LocTree_140ecfa70 {
     }
 };
 }
-extern "C" unsigned short SplitPathAtLastSeparator(void* src, void* p2, void* p3);
+extern "C" unsigned short SplitPathAtLastSeparator(void* src, void* p2, void* p3);  // 140ec0f70
 extern "C" uint32_t _tls_index;
 namespace {
 struct PathSplitBuf {
@@ -296,8 +296,8 @@ struct Struct_14042eb70_mgr {
 static_assert(sizeof(Struct_14042eb70_mgr) == 0x3170, "Struct_14042eb70_mgr layout");
 }
 extern "C" unsigned int sub_14042e7c0(void* owner /* src: GUESS (medium) */, void* entry /* src: GUESS (medium) */, void* node /* src: GUESS (low) */, void* nodeData /* src: GUESS (low) */, int flags /* src: GUESS (low) */);
-extern "C" void sub_14042c8e0(void* pool /* src: GUESS (medium) */, unsigned long long node /* src: GUESS (medium) */);
-extern "C" void sub_14042ee60(void* waitList /* src: GUESS (medium) */, void* entry /* src: GUESS (medium) */, unsigned int count /* src: GUESS (low) */);
+extern "C" void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest(void* pool /* src: GUESS (medium) */, unsigned long long node /* src: GUESS (medium) */);  // 14042c8e0
+extern "C" void BSResource_EntryQueue_Push_2ee60(void* waitList /* src: GUESS (medium) */, void* entry /* src: GUESS (medium) */, unsigned int count /* src: GUESS (low) */);  // 14042ee60
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 struct BSResourceLoaderContext;
 namespace {
@@ -316,9 +316,9 @@ struct Struct_140508860_workBlock {
 };
 static_assert(sizeof(Struct_140508860_workBlock) == 0x10, "Struct_140508860_workBlock layout");
 }
-extern "C" unsigned int BSResource_AcquireEntryReference(BSResourceLoaderContext* self, void* job, void* wb, void* x, void* out);
-extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* dst, void* src, void* out);
-extern "C" void sub_140fd5c30(void* res, long long a, void* wb, void* c);
+extern "C" unsigned int BSResource_AcquireEntryReference(BSResourceLoaderContext* self, void* job, void* wb, void* x, void* out);  // 140509070
+extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* dst, void* src, void* out);  // 140151e20
+extern "C" void BSTextureDB_DBTraits_Create(void* res, long long a, void* wb, void* c);  // 140fd5c30
 namespace {
 struct LObj {
     void* vt;
@@ -600,13 +600,14 @@ fallback: {
 // sub_140ecefb0  name: BSResource::Exists  // src: FO4_PDB (?Exists@BSResource@@YA_NPEBDPEAVLocation@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.1, gap 3.6)
 // sub_140ecefb0 -- check whether path `a1` resolves: first via cached lookup object, else by traversing the location tree (vtbl slot 7 of LocationTree); true if found/handled.
 // static
+// sub_140ec8eb0  name: BSResource::ArchiveIndex::FindEntry  // src: GUESS (confidence: medium) (tree search of the global archive index by resource ID with a cursor; Exists uses its result)
 bool BSResource::Exists(void* path /* src: GUESS (medium) */, void* treeRoot /* src: GUESS (low) */) {
     SKD_FN(140ecefb0);
     Cache cache;  // src: GUESS (medium) cached lookup object
     bool r;
     Tmp3 key;  // src: GUESS (low) scratch key buffer
     Struct_140ec9c20* resolved = (Struct_140ec9c20*)BSResource_ID_ctor(&key, path);  // src: GUESS (medium)
-    if (sub_140ec8eb0(cache.b + 8, resolved)) {
+    if (BSResource_ArchiveIndex_FindEntry(cache.b + 8, resolved)) {
         r = true;
     } else {
         key.a = 0;
@@ -795,7 +796,7 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
                 state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newState, state);
                 if (state == prevState) {
                     if (!refCount)
-                        sub_14042ee60(&mgr->unk128, entry, mgr->unk158 + 1);
+                        BSResource_EntryQueue_Push_2ee60(&mgr->unk128, entry, mgr->unk158 + 1);
                     return;
                 }
             }
@@ -840,7 +841,7 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
     Struct_140428120* node = (Struct_140428120*)entry->unk10;  // src: GUESS (medium) (node detached for release)
     entry->unk10 = 0;
     int needsRelease = sub_14042e7c0(mgr, entry, node->unk08, node, flags);  // src: GUESS (medium) (nonzero means deferred release)
-    sub_14042c8e0(&mgr->unk168, (unsigned long long)node);
+    BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest(&mgr->unk168, (unsigned long long)node);
     if (needsRelease) {
         long curState = entry->unk0C;  // src: GUESS (low)
         long expected;  // src: GUESS (low)
@@ -856,7 +857,7 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
                 if ((lockedState & 0x7FFFFFF) != 0) break;
                 lockedState = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x40000000, lockedState);
                 if (lockedState == expected) {
-                    sub_14042ee60(&mgr->unk128, entry, mgr->unk158 + 1);
+                    BSResource_EntryQueue_Push_2ee60(&mgr->unk128, entry, mgr->unk158 + 1);
                     return;
                 }
             }
@@ -917,7 +918,7 @@ unsigned BSResource::FinishJob(void* self__p, Struct_140508860* job /* src: GUES
     if (resultObj) {
         long long outObj = 0;  // src: GUESS (medium)
         if (!workTag && (*(char (**)(long long, long long*))(*(char**)resultObj + 0x50))(resultObj, &outObj)) workTag = outObj;
-        sub_140fd5c30(&resultObj, workTag, workBlock, &job->unk28);
+        BSTextureDB_DBTraits_Create(&resultObj, workTag, workBlock, &job->unk28);
         phaseOk = 0;
         BSFixedString_Release(&outObj);
     }

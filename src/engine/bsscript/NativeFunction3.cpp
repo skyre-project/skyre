@@ -80,7 +80,7 @@ struct VGuard {
 };
 }
 extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
-extern "C" unsigned long long sub_1409fdfd0(void* self, unsigned int idx, unsigned int tag, void* a3);
+extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(void* self, unsigned int idx, unsigned int tag, void* a3);  // 1409fdfd0
 extern "C" void BSScript_Variable_Cleanup(Variant* variant);  // 141491a00
 struct BSScript__Stack;
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
@@ -278,7 +278,7 @@ unsigned int NativeFunction3::MarshallAndDispatch(void* ctx /* src: GUESS (low) 
     SKD_FN(140a1cf60);
     Variant* outValue /* src: GUESS (medium) */ = (Variant*)outValue__p;
     unsigned int tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)query->parent, (unsigned long long)(query));  // src: GUESS (medium)
-    unsigned long long keyA = sub_1409fdfd0(query, 0, tag, vm);  // src: GUESS (low)
+    unsigned long long keyA = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(query, 0, tag, vm);  // src: GUESS (low)
     float floatVal = 0.0f;  // src: GUESS (medium)
     if (query->size > 1u) {
         Struct_140a1cf60_entry* entry = (Struct_140a1cf60_entry*)((BSScript__Stack*)query->parent)->GetStackFrameVariable(query, (void*)1, tag);  // src: GUESS (low)
@@ -292,7 +292,7 @@ unsigned int NativeFunction3::MarshallAndDispatch(void* ctx /* src: GUESS (low) 
         if (entryType == 4)
             floatVal = entry->unk08;
     }
-    unsigned long long keyB = sub_1409fdfd0(query, 2u, tag, vm);  // src: GUESS (low)
+    unsigned long long keyB = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(query, 2u, tag, vm);  // src: GUESS (low)
     void (*hook)(void*, unsigned int, void*, unsigned long long, float, unsigned long long) =  // src: GUESS (medium)
         *(void (**)(void*, unsigned int, void*, unsigned long long, float, unsigned long long))(&this->stub);
     unsigned char success = 1;  // src: GUESS (medium)
@@ -399,7 +399,7 @@ bool NativeFunction3::MarshallAndDispatch(void* unusedArg /* src: GUESS (low) */
     SKD_FN(140a2d100);
     (void)unusedArg;
     unsigned int base = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
-    unsigned long long objectRef = ((unsigned long long (*)(unsigned long long* self, unsigned int idx, unsigned int tag))sub_1409fdfd0)((unsigned long long*)frame, 0, base);  // src: GUESS (medium)
+    unsigned long long objectRef = ((unsigned long long (*)(unsigned long long* self, unsigned int idx, unsigned int tag))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)((unsigned long long*)frame, 0, base);  // src: GUESS (medium)
     unsigned int count = frame->size;
 
     float firstFloat;  // src: GUESS (medium)
@@ -456,7 +456,7 @@ char NativeFunction3::MarshallAndDispatch_SpellItem(int* args /* src: GUESS (low
     BSScript__StackFrame* var = (BSScript__StackFrame*)var__p;
     SKD_FN(140a33d40);
     unsigned tableId = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)var->parent, (unsigned long long)(var));  // src: GUESS (medium)
-    unsigned long long baseVal = sub_1409fdfd0(var, 0, tableId, ctx);  // src: GUESS (low)
+    unsigned long long baseVal = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(var, 0, tableId, ctx);  // src: GUESS (low)
     unsigned long long fnArg1 = 0;  // src: GUESS (low)
     unsigned long long fnArg2 = 0;  // src: GUESS (low)
     if (var->size > 1u) {
@@ -488,7 +488,7 @@ char NativeFunction3::MarshallAndDispatch_SpellItem(int* args /* src: GUESS (low
             }
         }
     }
-    unsigned long long tailVal = sub_1409fdfd0(var, 2, tableId, ctx);  // src: GUESS (low)
+    unsigned long long tailVal = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(var, 2, tableId, ctx);  // src: GUESS (low)
     void* fn = (void*)this->stub;  // src: GUESS (low)
     SpellItem* target = (SpellItem*)BSScript_TypeTraits_SpellItem_ExtractFromVariable(args, ctx);  // src: GUESS (medium)
     if (target) {

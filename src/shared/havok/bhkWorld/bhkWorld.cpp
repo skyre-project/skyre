@@ -470,7 +470,7 @@ extern "C" void* DAT_143336510;
 extern "C" void hkpWorld_addConstraintListener(char* self, void* v);  // 140b58d80
 extern "C" void hkpWorld_setCollisionFilter(ahkpWorld* s, char* o, char f, unsigned a, unsigned b);  // 140b59800
 extern "C" void hkpWorld_ctor_531c0(void* o, char* d, unsigned t);  // 140b531c0
-extern "C" void sub_140c2e590(void* s);
+extern "C" void hkpAgentRegisterUtil_registerAllAgents_2e590(void* s);  // 140c2e590
 extern "C" void hkpBvAgent_registerAgent(void* reg);  // 140c7b460
 extern "C" char* sub_141082450(bhkWorld* p);
 extern "C" void* hkpSuspendInactiveAgentsUtil_ctor(void** t, void* a, int b, int c);  // 1410a57b0
@@ -1101,7 +1101,7 @@ __int64 bhkWorld::Init(char* arg__p /* src: GUESS (low) */) {
     this->PostInit((char*)arg);
     hkpWorld* physWorld = this->GetWorld1();  // src: GUESS (medium)
     if (physWorld) {
-        sub_140c2e590(physWorld->collisionDispatcher);
+        hkpAgentRegisterUtil_registerAllAgents_2e590(physWorld->collisionDispatcher);
         hkpBvAgent_registerAgent(physWorld->collisionDispatcher);
     }
 
@@ -1863,7 +1863,7 @@ void bhkWorld::RegisterAllAgents() {
     SKD_FN(14104ab30);
     hkpWorld* world = this->GetWorld1();  // src: GUESS (medium) slot 0x138 = GetWorld1
     if (world) {
-        ((void (*)(hkpCollisionDispatcher* s))sub_140c2e590)(world->collisionDispatcher);
+        ((void (*)(hkpCollisionDispatcher* s))hkpAgentRegisterUtil_registerAllAgents_2e590)(world->collisionDispatcher);
         ((void (*)(hkpCollisionDispatcher* reg))hkpBvAgent_registerAgent)(world->collisionDispatcher);
     }
 }

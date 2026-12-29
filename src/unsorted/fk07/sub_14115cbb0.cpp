@@ -1,4 +1,4 @@
-// name: FKSolver::Init  // src: GUESS (confidence: low) (sets default 1.0 scale, copies a2 fields, conditionally links a3+0x20 into a1+0x78)
+// name: hkCpuWorldRayCastCollector::init  // src: GUESS (confidence: medium) (sets fraction 1, no hit, command and filter; its addLeaf slot at +0x18 is called next)
 // sub_14115cbb0: initializes member pointers/fields from a2 and conditionally links a3+0x20 into a1+0x78
 #include <stdint.h>
 #include <intrin.h>

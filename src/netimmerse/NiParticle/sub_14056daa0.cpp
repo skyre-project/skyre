@@ -9,8 +9,8 @@ extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned int cap, unsigned int elemSize);  // 140ce0a20
 extern "C" void BSScrapArrayAllocator_Deallocate(void* alloc);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* sub);  // 140ce0ca0
-extern "C" unsigned int* CapsuleSupportPoint(void* out, void* shape, void* dir);  // 140569300
-extern "C" float* CombatUtilities_CalculateMovementAngle(void* out, void* shape, void* dir);  // 1405691d0
+extern "C" unsigned int* CombatUtilities_GetConeSupportPoint(void* out, void* shape, void* dir);  // 140569300
+extern "C" float* CombatUtilities_GetCapsuleSupportPoint(void* out, void* shape, void* dir);  // 1405691d0
 extern "C" char GJKDoSimplex(void* simplex, void* dir);  // 1405695b0
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
@@ -44,11 +44,11 @@ extern "C" bool sub_14056daa0(float* shapeA /* src: GUESS (medium) */, float* sh
         simplex.data = 0;
         simplex.cap = 0;
         BSTArrayBase_ctor(simplex.sub);
-        CapsuleSupportPoint(supportA, shapeA, g_BSCubeMapCamera_SetFace_float);
+        CombatUtilities_GetConeSupportPoint(supportA, shapeA, g_BSCubeMapCamera_SetFace_float);
         dir[0] = -g_BSCubeMapCamera_SetFace_float[0];
         dir[1] = -g_BSCubeMapCamera_SetFace_float[1];
         dir[2] = -g_BSCubeMapCamera_SetFace_float[2];
-        CombatUtilities_CalculateMovementAngle(supportB, shapeB, dir);
+        CombatUtilities_GetCapsuleSupportPoint(supportB, shapeB, dir);
         float diffZ = supportA[2] - supportB[2];  // src: GUESS (medium)
         float diffY = supportA[1] - supportB[1];  // src: GUESS (medium)
         {
@@ -70,9 +70,9 @@ extern "C" bool sub_14056daa0(float* shapeA /* src: GUESS (medium) */, float* sh
         char state = 0xFF;  // src: GUESS (medium)
         unsigned iter = 0;  // src: GUESS (medium)
         while (iter < 0x14) {
-            CapsuleSupportPoint(supportA, shapeA, d);
+            CombatUtilities_GetConeSupportPoint(supportA, shapeA, d);
             float negDir[3] = {-negX, -negY, -negZ};  // src: GUESS (medium)
-            CombatUtilities_CalculateMovementAngle(supportB, shapeB, negDir);
+            CombatUtilities_GetCapsuleSupportPoint(supportB, shapeB, negDir);
             float newZ = supportA[2] - supportB[2];  // src: GUESS (medium)
             float newY = supportA[1] - supportB[1];  // src: GUESS (medium)
             float newX = supportA[0] - supportB[0];  // src: GUESS (medium)

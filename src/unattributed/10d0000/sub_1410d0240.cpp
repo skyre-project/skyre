@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_1410d0240_self) == 0x30, "Struct_1410d0240_self layo
 
 // Opaque_1410cfe30_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410cfe30_self;
-extern "C" int sub_1411040e0(HavokSerializeContext* ctx /* src: GUESS (medium) */, void* self /* src: GUESS (medium) */);
+extern "C" int bhkLimitedForceConstraintMotor_SaveBinary(HavokSerializeContext* ctx /* src: GUESS (medium) */, void* self /* src: GUESS (medium) */);  // 1411040e0
 
 extern "C" int sub_1410d0240(Opaque_1410cfe30_self* self /* src: GUESS (medium) */, HavokSerializeContext* ctx /* src: GUESS (medium) */) {
-    sub_1411040e0(ctx, self);
+    bhkLimitedForceConstraintMotor_SaveBinary(ctx, self);
     Struct_1410cfe30* stream = ctx->stream;  // src: GUESS (medium) stream object at ctx+0x2a0
     int count = 4;  // src: GUESS (low) element count passed by pointer
     int written = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, ((Struct_1410d0240_self*)self)->unk20, 4, &count, 1);  // src: GUESS (medium)

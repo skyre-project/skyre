@@ -1,6 +1,7 @@
 // name: GASFunctionCtorFunction::GASFunctionCtorFunction  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.933, 2 matched callees agree; declared GASFunctionCtorFunction::GASFunctionCtorFunction(GASStringContext *))
 // sub_140d16170: object init (base init, vtable/slot stores, helper call with *src), returns self
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d16170_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -27,8 +28,8 @@ extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  //
 
 extern "C" void** sub_140d16170(Struct_140d16170_a1* self, void** stringContext) {
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = DAT_141a28558;
-    self->unk20 = DAT_141a285e0;
+    self->unk00 = GASCFunctionObject_vftable;
+    self->unk20 = GASCFunctionObject_vftable_GASObjectInterface;
     self->unk68 = (void*)GASFunctionProto_GlobalCtor;
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)*stringContext, 7);
     GASObject_Set_proto(&self->unk20, (long long*)stringContext, (char*)protoObj);

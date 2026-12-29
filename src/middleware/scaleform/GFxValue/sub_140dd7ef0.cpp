@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140dd7ef0_v13) == 0x14, "Struct_140dd7ef0_v13 layout
 extern "C" char DAT_141a38d00[];
 extern "C" char DAT_141a38d48[];
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void* sub_140d27aa0(void* p);
+extern "C" void* GASGlobalContext_GetGC(void* p);  // 140d27aa0
 extern "C" void GASObject_ctor_10ed0(void* obj, void* arg);  // 140d10ed0
 extern "C" void* GRefCountWeakSupportImpl_CreateWeakProxy(char* self);  // 140cf31f0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -43,7 +43,7 @@ extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
     GVClass_141a38d00* object = (GVClass_141a38d00*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x70, &v17);
     if (object) {
         void* collector = ((void* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetGC)((char*)self);
-        void* v5 = sub_140d27aa0(collector);
+        void* v5 = GASGlobalContext_GetGC(collector);
         GASObject_ctor_10ed0(object, v5);
         *(char**)object = DAT_141a38d00;
         object->unk20 = DAT_141a38d48;

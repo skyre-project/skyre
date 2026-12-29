@@ -1,6 +1,7 @@
 // name: bnet::TelemetryEventsRequest::TelemetryEventsRequest  // src: GUESS (confidence: medium) (its body is {"events": [...]} with the events of 1412f5890)
 // Constructs the request that tells the server that the game was started or stopped, that somebody has signed in or out, or that the game still runs.
 #include "bnet_b_request.h"
+#include "global_names.h"
 
 struct JsonWriter;
 using ValueText = bnet::FixedString<0x710>;
@@ -30,7 +31,7 @@ extern "C" char DAT_141aed4d8[];  // vtable of the base class
 extern "C" char DAT_141afd108[];  // vtable
 extern "C" const char* DAT_1420d6008;  // the path of the address
 extern "C" void bnet_Request_AddAgentHeader_81ab0(bnet::Request* self);  // 141381ab0: adds the header X-BNET-Agent
-extern "C" void sub_1413d4330(bnet::Request* self, const char* name);  // a field of the body that the request has to know
+extern "C" void bnet_Request_AddMaskedField_d4330(bnet::Request* self, const char* name);  // 1413d4330: a field of the body that the request has to know
 extern "C" void bnet_Request_AddHeader_d4890(bnet::Request* self, const char* token);  // 1413d4890: adds the session's token
 extern "C" void JsonWriter_BeginObject(JsonWriter* self);  // 141301070: begins an object
 extern "C" void JsonWriter_BeginObject_AsMember(JsonWriter* self);  // 141301190: begins an object in an array
@@ -46,7 +47,7 @@ extern "C" void JsonWriter_WriteKey(JsonWriter* self, const char* name);  // 141
 extern "C" void FixedString_Append_8b8d0(JsonWriter* self, const char* text);  // 14128b8d0: Append
 extern "C" ValueText* JsonText_FromNull(ValueText* self);  // 1412fff00: the text "null"
 extern "C" void bnet_Telemetry_WriteMetadata_ForEvent(JsonWriter* self, TelemetryEvent event, const char* unk2, const void* unk3);  // 1412f5890: the name and the time of an event
-extern "C" int sub_1412f6200();  // GetTelemetryStore
+extern "C" int bnet_Telemetry_GetPlatformId();  // 1412f6200: GetTelemetryStore
 extern "C" Engine* bnet_GetGlobalContext();  // 1412fc5f0
 
 static __forceinline void WriteNull(JsonWriter* json, const char* name) {
@@ -80,7 +81,7 @@ static __forceinline void WriteBody(JsonWriter* json, TelemetryEvent event, cons
     bnet_Telemetry_WriteMetadata_ForEvent(json, event, nullptr, unk2);
     JsonWriter_BeginObject_Named(json, "data");
     JsonWriter_WriteTextMember(json, "persistent_uuid", persistentUuid);
-    bnet_Telemetry_WideToJsonText(json, "platform_id", sub_1412f6200());
+    bnet_Telemetry_WideToJsonText(json, "platform_id", bnet_Telemetry_GetPlatformId());
     JsonWriter_WriteTextMember(json, "session_id", bnet_GetGlobalContext()->service->sessionId.Get());
     if (buid && buid[0])
         JsonWriter_WriteTextMember(json, "buid", buid);
@@ -95,10 +96,10 @@ static __forceinline void WriteBody(JsonWriter* json, TelemetryEvent event, cons
 
 extern "C" bnet::Request* sub_1413816e0(bnet::Request* self, TelemetryEvent event, const void* unk2, const char* persistentUuid, const char* buid,
                                         const char* token, const EventValues* values, bnet::OwnedPointer* callback) {
-    bnet::ConstructJsonRequest(self, DAT_141aed4d8, kTelemetryService, DAT_1420d6008, kPost, false, true, callback, bnet_Request_AddAgentHeader_81ab0);
+    bnet::ConstructJsonRequest(self, bnet_HttpRequest_Callback_Telemetry_EventResponse_vftable, kTelemetryService, g_pszTelemetryEventsPath, kPost, false, true, callback, bnet_Request_AddAgentHeader_81ab0);
     bnet::SetVtbl(self, DAT_141afd108);
-    sub_1413d4330(self, "persistent_uuid");
-    sub_1413d4330(self, "buid");
+    bnet_Request_AddMaskedField_d4330(self, "persistent_uuid");
+    bnet_Request_AddMaskedField_d4330(self, "buid");
     bnet_Request_AddStandardHeaders(self);
     bnet_Request_AddHeader_d4050(self, "application/json");
     if (token && token[0])

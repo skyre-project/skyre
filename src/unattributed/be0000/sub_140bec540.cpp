@@ -31,7 +31,7 @@ extern "C" char DAT_1420c5d30;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" char BShkbAnimationGraph_GetGraphVariableBool(BShkbAnimationGraph* a1, void* a2, void* a3, long long a4);  // 140bd3350: known name: BShkbAnimationGraph::GetGraphVariableBool
 extern "C" void* BShkbAnimationGraph_TryFindLazyVariableValue(unsigned long long* a1, long long obj, unsigned int idx);  // 140bec7e0
-extern "C" unsigned int sub_140bec1d0(char* a3, unsigned long long* a1, void* v14);
+extern "C" unsigned int BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Add(char* a3, unsigned long long* a1, void* v14);  // 140bec1d0
 
 namespace {
 struct LockRel {
@@ -88,7 +88,7 @@ extern "C" char sub_140bec540(Struct_140bca010* key /* src: GUESS (medium) */,
         if (!entry && count < cache->capacity) {
             // Key not found and there is room: create a new entry.
             void* newEntry = BShkbAnimationGraph_TryFindLazyVariableValue((unsigned long long*)key, *objRef, idx);  // src: GUESS (medium)
-            entry = &((Struct_140bec540_entry*)cache->data)[sub_140bec1d0((char*)cache, (unsigned long long*)key, newEntry)];
+            entry = &((Struct_140bec540_entry*)cache->data)[BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Add((char*)cache, (unsigned long long*)key, newEntry)];
         }
         useFallback = entry == 0;
         if (entry) {

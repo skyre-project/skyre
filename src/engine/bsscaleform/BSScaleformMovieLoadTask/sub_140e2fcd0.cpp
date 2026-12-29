@@ -392,10 +392,10 @@ extern "C" float sub_140e2cd50(char* font);
 extern "C" char GFxFontCacheManagerImpl_IsGlyphTooTall(char* cache, void* bounds, unsigned fontSize, float hr, void* param, float maxRaster);  // 140e6fba0
 extern "C" bool GHighlighterPosIterator_IsFinished(void* hi);  // 140e77690
 extern "C" void GHighlighterPosIterator_add(void* hi, unsigned long long delta);  // 140e76010
-extern "C" void sub_140d4fb80(void* p);
+extern "C" void GFxFontHandle_Release(void* p);  // 140d4fb80
 extern "C" char* GFxFontCacheManagerImpl_CreateBatchPackage(char* cache, char* heap, char* pkg, void* linesIt, Struct_140e323a0* ctx, float* offset, char* geom, void* param, unsigned numGlyphs);  // 140e6ed20
 extern "C" void GFxFontCacheManagerImpl_DisplayBatchPackage(char* cache, char* pkg, Struct_140e323a0* ctx, float* matrix, const char* cxform);  // 140e6f050
-extern "C" unsigned char sub_140e323a0(Struct_140e323a0* ctx, float* matrix, float* rect, unsigned mode);
+extern "C" unsigned char GFxTextLineBuffer_DrawMask(Struct_140e323a0* ctx, float* matrix, float* rect, unsigned mode);
 extern "C" char* GFxTextHighlighter_GetPosIterator(char* hl, void* out, unsigned long long pos, unsigned long long len);  // 140e76fe0
 extern "C" void GFxTextLineBuffer_Line_Begin(char* line, void* it);  // 140e087c0
 extern "C" char* GFxFontCacheManagerImpl_GetGlyphShape(char* cache, char* font, unsigned index, unsigned a4, unsigned char fauxBold,
@@ -414,7 +414,7 @@ extern "C" void GMatrix2D_Append(float* m, const float* other);  // 140d034f0
 extern "C" void GMatrix2D_SetInverse(float* dst, const float* src);  // 140d03ac0
 extern "C" void sub_140e325f0(char* self, float offx, float offy, float height, float width, float* rect,
                               int length, unsigned style, unsigned color, float* dir, float* inv);
-extern "C" char sub_140e06f20(char* drawing, char* ctx, float* matrix, const char* cxform, unsigned blend,
+extern "C" char GFxDrawingContext_Display(char* drawing, char* ctx, float* matrix, const char* cxform, unsigned blend,
                               unsigned char b);
 
 extern "C" char DAT_143275ae0[];  // global heap pointer
@@ -550,7 +550,7 @@ __forceinline void glyphItDtor(GlyphIt& it) {
     if (it.image)
         GRefCountNTSImpl_Release(it.image);
     if (it.fontHandle)
-        sub_140d4fb80(it.fontHandle);
+        GFxFontHandle_Release(it.fontHandle);
 }
 
 __forceinline bool paramEqual(const TFParam& p, const char* q) {
@@ -904,7 +904,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                 float lim = (self->unk38 - self->unk30) + 20.0f;
                 float top = (float)((Struct_140e2fcd0_line*)line)->unk10 + yOffset;
                 if (lim >= top && (float)(int)lineHeight(line) + top > lim)
-                    maskApplied = sub_140e323a0(ctx, matrix, &self->unk2C, (u32)ctx->unkF0 != 0);
+                    maskApplied = GFxTextLineBuffer_DrawMask(ctx, matrix, &self->unk2C, (u32)ctx->unkF0 != 0);
             }
         }
 
@@ -1025,7 +1025,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                             }
                             if (apply)
                                 maskApplied =
-                                    sub_140e323a0(ctx, matrix, &self->unk2C, (u32)ctx->unkF0 != 0);
+                                    GFxTextLineBuffer_DrawMask(ctx, matrix, &self->unk2C, (u32)ctx->unkF0 != 0);
                         }
 
                         float m[6];
@@ -1211,11 +1211,11 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
 
     char* ud = self->unk100;
     if (ud)
-        sub_140e06f20(ud, (char*)ctx, mat, cxform, 0, 0);
+        GFxDrawingContext_Display(ud, (char*)ctx, mat, cxform, 0, 0);
 
     if (maskApplied) {
         if (ctx->unkF0) {
-            sub_140e323a0(ctx, matrix, &self->unk2C, 2);
+            GFxTextLineBuffer_DrawMask(ctx, matrix, &self->unk2C, 2);
         } else {
             char* r = *(char**)&((Struct_140e2fcd0_unk68*)ctx->unk68)->unk18;
             ((void (*)(char*))vtbl(r)[SlotOf(GRenderer, DisableMask) / 8])(r);  // class: GUESS (confidence: medium) (read, not recorded)

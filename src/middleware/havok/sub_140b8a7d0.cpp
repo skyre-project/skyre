@@ -5,7 +5,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
-extern "C" int sub_140b893d0(void* a1, int a2, int a3, void* ctx);
+extern "C" int hkpConstraintSolverSetup_calcBufferOffsetsForSolve(void* a1, int a2, int a3, void* ctx);  // 140b893d0
 extern "C" char DAT_1420bce08[];
 
 namespace {
@@ -44,7 +44,7 @@ extern "C" unsigned sub_140b8a7d0(Opaque_140b8a7d0_a1* object /* src: GUESS (low
     c.v14 = 0;
     c.v15 = 0;
     c.v16 = 0;
-    unsigned bufferSize = sub_140b893d0(object, 0, 0, &c);
+    unsigned bufferSize = hkpConstraintSolverSetup_calcBufferOffsetsForSolve(object, 0, 0, &c);
     if (c.v10 >= 0) {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(c.v8, (unsigned)((c.v10 & 0x3fffffff) << 3));
         return bufferSize;

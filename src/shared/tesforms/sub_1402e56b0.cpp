@@ -1,4 +1,4 @@
-// name: TESForm::HasBoundParentInTree  // src: GUESS (confidence: low) (recursive walk over vt+0x18 children, checks vt+0x38 owner's +0x120/+0x128 slots for a bound parent)
+// name: TESObjectREFR::HasTimeControllers  // src: FO4_PDB (matched by reading the code, confidence: high: true if node, its shader or alpha property or any child has controllers; FO4 PDB static of this name)
 // sub_1402e56b0: recursive predicate over a node tree. Checks the node's own
 // virtual lookup (vt+0x38) for a bound parent-slot, then walks children via
 // vt+0x18 and recurses. Returns true on first match.

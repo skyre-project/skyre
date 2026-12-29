@@ -50,7 +50,7 @@ struct Struct_1409666f0_node {
 };
 static_assert(sizeof(Struct_1409666f0_node) == 0x6C, "Struct_1409666f0_node layout");
 }
-extern "C" void sub_14020c650(char* node);
+extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void SimpleAnimationGraphManagerHolder_dtor_56240(void** a1);  // 140556240
 extern "C" void SimpleAnimationGraphManagerHolder_WaitForLoadingTask(void* a1);  // 140556560
@@ -93,7 +93,7 @@ struct SmartRef {
 struct NiPtr {
     char* p;
     __forceinline ~NiPtr() {
-        sub_14020c650(p);
+        BSModelDB_ReleaseEntry(p);
     }
 };
 
@@ -154,7 +154,7 @@ struct MistMenu_140964980 : Base0, Base30, Base48 {
             char* n = b8.p;  // src: GUESS (low) handle node taken from b8
             if (n) {
                 b8.p = nullptr;
-                sub_14020c650(n);
+                BSModelDB_ReleaseEntry(n);
             }
             f134 = 0;
         }
@@ -167,7 +167,7 @@ struct MistMenu_140964980 : Base0, Base30, Base48 {
             char* n2 = c0.p;  // src: GUESS (low) node released below
             if (n2) {
                 c0.p = nullptr;
-                sub_14020c650(n2);
+                BSModelDB_ReleaseEntry(n2);
             }
             f135 = 0;
         }

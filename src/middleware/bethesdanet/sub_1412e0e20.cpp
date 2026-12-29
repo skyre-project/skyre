@@ -25,7 +25,7 @@ struct Operation;
 constexpr long long kNotRunning = 0x1000000000006;
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70: the library is running
 extern "C" Operation* bnet_MakeOperation_AndQueueCallback_db1b0(Operation* self, long long error, bnet::OwnedPointer* callback);  // 1412db1b0: a failed operation
-extern "C" Operation* sub_1412ef760(Operation* self, const Params* params, const Callback* callback);
+extern "C" Operation* bnet_StartStreamDownload(Operation* self, const Params* params, const Callback* callback);  // 1412ef760
 extern "C" void bnet_FixedVector_dtor_93bc0(void* headers);  // 141293bc0: ~FixedVector
 
 extern "C" Operation* sub_1412e0e20(Operation* self, Argument* unk1, Argument* unk2, Argument* unk3, Argument* unk4, const Callback* callback) {
@@ -40,7 +40,7 @@ extern "C" Operation* sub_1412e0e20(Operation* self, Argument* unk1, Argument* u
     params.unk08 = unk2;
     params.unk10 = unk3;
     params.unk18 = unk4;
-    sub_1412ef760(self, &params, callback);
+    bnet_StartStreamDownload(self, &params, callback);
     bnet_FixedVector_dtor_93bc0(params.headers);
     return self;
 }

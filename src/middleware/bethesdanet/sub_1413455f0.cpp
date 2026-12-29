@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::JobQueueSet::JobQueueSet  // src: GUESS (confidence: medium) (Constructor: vtable, counter, 2-element array at +0x10 (ctor/dtor pair), critical section at +0x98, zeroed slots at +0x90/+0xC0; returns this)
 // Constructor: vtable, counter, 2-element array at +0x10 (ctor/dtor pair), critical section at +0x98, zeroed slots at +0x90/+0xC0; returns this.
 
@@ -22,7 +23,7 @@ extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
 
 extern "C" void* sub_1413455f0(Struct_1413455f0_self* self) {
     try {
-        self->unk00 = DAT_141ae6478;
+        self->unk00 = bnet_ProducerConsumerQueue_Job_ThreadSafe_vftable;
         self->unk08 = 0;
         EHVectorConstructorIterator(&self->unk10, 0x40, 2, (void(__cdecl*)(void*))bnet_JobShard_ctor_f9660, (void(__cdecl*)(void*))bnet_JobShard_dtor_f9f20);
         self->unk90 = 0;

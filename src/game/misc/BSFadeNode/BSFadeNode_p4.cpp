@@ -18,7 +18,7 @@ struct BSMultiIndexTriShape;
 struct Opaque_1415343e0_skinData;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* CreateIndexBuffer(void* self, int a2, void* a3);  // 14100d7e0
-extern "C" long long sub_14100d890(void* a1, void* a2);
+extern "C" long long BSGraphics_Renderer_DecRef(void* a1, void* a2);  // 14100d890
 extern "C" BSMultiIndexTriShape* BSMultiIndexTriShape_ctor_75020(BSMultiIndexTriShape* self, void* src);  // 141575020
 extern "C" void BSMultiIndexTriShape_AddAdditionalTriList(void* self, int a2, void* a3);  // 141575270
 extern "C" char DAT_14331c6a8[];
@@ -64,7 +64,7 @@ struct MemGuard {
     volatile signed __int32* p;
     __forceinline MemGuard(volatile signed __int32* ptr) : p(ptr) {}
     __forceinline ~MemGuard() {
-        sub_14100d890(BSGraphics_gRenderer, (void*)p);
+        BSGraphics_Renderer_DecRef(BSGraphics_gRenderer, (void*)p);
     }
 };
 

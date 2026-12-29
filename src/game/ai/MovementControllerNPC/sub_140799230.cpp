@@ -5,14 +5,14 @@
 #include "types/FixedStrings.h"
 #include "global_names.h"  // global names
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
-extern "C" bool sub_1405481b0(MovementWeightedPoseTrack* s, void* p2, float* out);
+extern "C" bool AnimationSystemUtils_GetEventTimeFromClipData(MovementWeightedPoseTrack* s, void* p2, float* out);  // 1405481b0
 extern "C" float DAT_1420d4748;
 
 extern "C" bool sub_140799230(MovementWeightedPoseTrack* key /* src: GUESS (low) */, float limit /* src: GUESS (low) */, float* outMin /* src: GUESS (medium) */, float* outMax /* src: GUESS (medium) */) {
-    bool found = sub_1405481b0(key, &FixedStrings_GetSingleton()->pathTweenerStart, outMin);  // src: GUESS (medium)
+    bool found = AnimationSystemUtils_GetEventTimeFromClipData(key, &FixedStrings_GetSingleton()->pathTweenerStart, outMin);  // src: GUESS (medium)
     if (!found)
         *outMin = 0.0f;
-    found = sub_1405481b0(key, &FixedStrings_GetSingleton()->pathTweenerEnd, outMax);  // src: GUESS (low)
+    found = AnimationSystemUtils_GetEventTimeFromClipData(key, &FixedStrings_GetSingleton()->pathTweenerEnd, outMax);  // src: GUESS (low)
     float value;  // src: GUESS (medium)
     if (found) {
         value = *outMax;

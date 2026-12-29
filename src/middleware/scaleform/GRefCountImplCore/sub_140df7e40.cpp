@@ -65,7 +65,7 @@ extern "C" GFxLoadProcess* sub_140df7e40(GFxLoadProcess* self, char flags) {
     GFxMovieBindProcess* reloadedBindProcess = self->pBindProcess;
     if (reloadedBindProcess)
         RefCountImpl_Release(reloadedBindProcess);
-    self->unk20 = DAT_141a3c300;
+    self->unk20 = GFxLogBase_GFxLoadProcess_vftable;
     GFxLoaderTask_dtor(self);
     if (flags & 1) {
         if (flags & 4)

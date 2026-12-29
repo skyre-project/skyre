@@ -1,6 +1,7 @@
 // name: GFxFontResource::GFxFontResource  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.787, 1 matched callees agree; declared GFxFontResource::GFxFontResource(GFxFont *,GFxResourceKey const &))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GFxFontResource.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140e17ec0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -21,9 +22,9 @@ extern "C" void RefCountImpl_Release(char* a);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(char* a);  // 140cf3270
 
 extern "C" char* sub_140e17ec0(GFxFontResource* self, char* pfont, void** a3) {
-    (*(void**)self) = DAT_141a2b938;
+    (*(void**)self) = GFxResource_vftable;
     self->RefCount = 1;
-    (*(void**)self) = DAT_141a3e110;
+    (*(void**)self) = GFxFontResource_vftable;
     self->pLib = 0;
     self->pFont = 0;
     self->pTGData = 0;

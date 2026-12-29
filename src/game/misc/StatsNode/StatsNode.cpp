@@ -66,7 +66,7 @@ extern "C" char DAT_141980310[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1420bb928;
-extern "C" int sub_140983ba0(StatsNode* self, unsigned int v);
+extern "C" int StatsNode_GetPerkNodeStatus(StatsNode* self, unsigned int v);  // 140983ba0
 extern "C" char DAT_1432589c0[];
 extern "C" char DAT_1432589d8[];
 extern "C" unsigned char sub_1401f5040(char* a);
@@ -78,12 +78,12 @@ extern "C" unsigned long QueueNiRefObjectForDeferredRelease(long long* p);  // 1
 extern "C" void sub_140981b10(void* p);
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned int a1);  // 1404432f0
-extern "C" char* sub_1404469c0(char* a1);
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(char* a1);  // 1404469c0
 extern "C" long long ActorValueInfo_FreeEntryArray(char* a1);  // 140446b20
 extern "C" bool TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
 extern "C" unsigned short Actor_GetLevel(char* a);  // 1406797a0
 extern "C" bool Actor_HasPerk(char* a, char* b);  // 14069f920
-extern "C" int sub_1409812b0(void* a1, void* a2);
+extern "C" int BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(void* a1, void* a2);  // 1409812b0
 extern "C" char* DAT_143230778;
 namespace {
 struct SubMember {
@@ -171,7 +171,7 @@ StatsNode* StatsNode::Construct(int unk44 /* src: GUESS (low) */, int flags40 /*
 // Dispatch on sub_140983ba0 result: 2 -> vcall slot+8 with DAT_1432589c0, 1 -> with DAT_1432589d8, else return result.
 void StatsNode::Unk_0C() {
     SKD_FN(140980950);
-    int state = sub_140983ba0(this, 0xFFFFFFFFu);  // src: GUESS (low) (status code returned by sub_140983ba0)
+    int state = StatsNode_GetPerkNodeStatus(this, 0xFFFFFFFFu);  // src: GUESS (low) (status code returned by sub_140983ba0)
     // Slot 1 (NotifyAnimationGraph) is called with a different string per state.
     if (state == 2)
         return (void)((int)this->NotifyAnimationGraph(g_strOwnedWild));
@@ -241,9 +241,9 @@ StatsNode* StatsNode::DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */
     return this;  // src: GUESS (low)
 }
 
-// sub_140983ba0  name: StatsNode::GetPerkNodeStatus  // src: GUESS (confidence: low) (looks up skill perk tree by actor value id, checks owned perk, level and conditions, returns 0/1/2 s)
+// sub_140983ba0  name: StatsNode::GetPerkNodeStatus  // src: GUESS (confidence: high) (finds the perk node by index and tests ownership, level and conditions; results pick OwnedWild or Unlocked animations)
 // Queries perk node status using a stack-allocated lookup visitor
-unsigned int StatsNode::GetPerkNodeStatus(unsigned int childIndex /* src: GUESS (medium) */) {
+unsigned int StatsNode::GetPerkNodeStatus_83ba0(unsigned int childIndex /* src: GUESS (medium) */) {
     SKD_FN(140983ba0);
     unsigned int status = 0;  // 0 = none, 1 = available, 2 = already owned (src: GUESS (low))
     ActorValueInfo* actorValue = ActorValueList_GetActorValueInfo(this->actorValue);  // ActorValueList::GetActorValueInfo  // src: GUESS (low)
@@ -251,10 +251,10 @@ unsigned int StatsNode::GetPerkNodeStatus(unsigned int childIndex /* src: GUESS 
     if (perkTree) {
         int targetId = this->perkNodeIndex;  // src: GUESS (medium)
         LookupVisitor visitor;  // src: GUESS (medium)
-        sub_1404469c0((char*)&visitor);  // BSTScatterTable::Init
+        BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((char*)&visitor);  // BSTScatterTable::Init
         visitor.foundNode = nullptr;
         visitor.targetId = targetId;
-        sub_1409812b0(perkTree, &visitor);  // SetNode::LookupOrInsert
+        BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(perkTree, &visitor);  // SetNode::LookupOrInsert
         Struct_140983ba0_node* node = (Struct_140983ba0_node*)visitor.foundNode;  // src: GUESS (medium)
         if (node) {
             Struct_140983ba0_perk* perk = (Struct_140983ba0_perk*)node->unk40;  // src: GUESS (low)

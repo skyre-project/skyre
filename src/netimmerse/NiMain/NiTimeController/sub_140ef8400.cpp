@@ -1,4 +1,4 @@
-// name: NiAVObject::UpdateControllersRecursive  // src: GUESS (confidence: low) (recurses over child list and child array at +0x118 calling +0x128 with a float time)
+// name: NiTimeController::StartAnimations  // src: LE_MAP (matched by reading the code, confidence: high: starts every controller of the object, its properties and children at a time; LE map overload NiObjectNET, float)
 // Recursive tree walk: propagates float param to child-node vfunc +0x128 and recurses over child lists/array.
 #include <windows.h>
 

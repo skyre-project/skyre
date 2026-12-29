@@ -2,6 +2,7 @@
 // sub_140a8f900: Json::Reader validation and error-set check
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140a8f900_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -163,7 +164,7 @@ extern "C" bool sub_140a8f900(Struct_140a8f900_a1* a1, void** a2) {
                 const char* s1_end = (cur->cap >= 0x10 ? cur->ptr : cur->buf) + cur->size;
                 const char* s1_beg = (cur->cap >= 0x10 ? cur->ptr : cur->buf);
                 long long* found = Json_Value_find(memberPtr, s1_beg, s1_end);
-                unsigned long long* srcVal = found ? reinterpret_cast<unsigned long long*>(found) : DAT_14325a7f0;
+                unsigned long long* srcVal = found ? reinterpret_cast<unsigned long long*>(found) : Json_Value_nullRef;
                 unsigned long long* copiedVal = Json_Value_ctor_7bad0(tempVal, srcVal);
 
                 const char* s2_end = (cur->cap >= 0x10 ? cur->ptr : cur->buf) + cur->size;

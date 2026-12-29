@@ -183,7 +183,7 @@ extern "C" void sub_140c86da0(Struct_140c86da0_a1* a1, Struct_140c86da0_a2* a2, 
         float len = sum * inv.m128_f32[0];
         v26 = len - rsum;
         if (v26 > a3->unk10) goto done;
-        __m128 v27 = _mm_xor_ps(_mm_xor_ps(_mm_and_ps(v43, *(const __m128*)DAT_1419e6b60), _mm_mul_ps(inv, v14)),
+        __m128 v27 = _mm_xor_ps(_mm_xor_ps(_mm_and_ps(v43, *(const __m128*)kMask_AllS_copy4), _mm_mul_ps(inv, v14)),
                                 *(const __m128*)kMask_AllS);
         __m128* m = (__m128*)mat;
         v28 = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v27, v27, 0x55), m[1]),

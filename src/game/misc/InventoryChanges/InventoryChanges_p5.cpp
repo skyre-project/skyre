@@ -232,7 +232,7 @@ extern "C" char ExtraDataList_HasLeveledItem(void*);  // 140164840
 extern "C" char ExtraDataList_CompareListForContainer(void*, void*, int);  // 14015ad80
 extern "C" void ExtraDataList_dtor_c6f30(void*, int);  // 1401c6f30
 extern "C" char UI_GetMenuOpen_69530(void*, void*);  // 141169530
-extern "C" TESContainer* TESObjectREFR_GetCalcLevel_e8660(TESObjectREFR*);  // 1402e8660
+extern "C" TESContainer* TESObjectREFR_GetContainer(TESObjectREFR*);  // 1402e8660
 extern "C" int TESContainer_GetObjectCount(void*, void*);  // 1401e0b10
 extern "C" char ExtraDataList_IsWorn(BaseExtraList*, int, int);  // 140164630
 extern "C" void* Inventory_GetEventSource();  // 140241aa0
@@ -540,7 +540,7 @@ extern "C" void ExtraDataList_CompareList(void*, void*);  // 140159ec0
 extern "C" char ExtraDataList_GetHotkey(void*);  // 140163940
 extern "C" void BaseExtraList_RemoveExtraByType_0x49(void*);  // 140163990
 extern "C" void BSSimpleList_Clear_c9150(void*, void*, Opaque_1401c9150_arg*);
-extern "C" void sub_1402409f0(void*, void*, void*, Opaque_1402409f0_arg*);
+extern "C" void BSSimpleList_AddHead(void*, void*, void*, Opaque_1402409f0_arg*);
 extern "C" InventoryEntryData* AIProcess_GetEquippedSlotIfType0x1f(void*, int);  // 1407206c0
 extern "C" bool AIProcess_SetCurrentWeapon(void*, void*, int, void*);  // 140720740
 extern "C" char AIProcess_SetCurrentTorch(void*, void*, int);  // 140720ba0
@@ -708,7 +708,7 @@ static_assert(sizeof(Struct_1402383b0_form) == 0x1A0, "Struct_1402383b0_form lay
 }
 // Opaque_1402383b0_lev: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402383b0_lev;
-extern "C" unsigned int sub_1401e8420(void* p);
+extern "C" unsigned int TESForm_GetFullNameLength(void* p);  // 1401e8420
 extern "C" bool ExtraDataList_HasOnlyBenignExtrasWithType21(char* list);  // 14015f220
 extern "C" unsigned char TESContainer_HasItem(InventoryChanges* self, long long key);  // 1401e0a10
 namespace {
@@ -795,7 +795,7 @@ extern "C" int TESValueForm_GetFormValue(const TESForm* form);  // 1401f3560
 extern "C" TESForm* ExtraDataList_GetLevCreaOriginalBase(ExtraDataList* self);  // 140169670
 extern "C" void sub_14023a2e0(InventoryChanges* self, ExtraDataList** extraList, ExtraListList** position, int* left, bool* isLast,
                               InventoryEntryData* entry, TESBoundObject* object, TESObjectREFR* from, TESObjectREFR* to, bool isStealing, bool keepOwnership, bool clearExtraData);
-static __forceinline TESContainer* ContainerOf(TESObjectREFR* ref) { return ref ? ref->GetCalcLevel() : nullptr; }
+static __forceinline TESContainer* ContainerOf(TESObjectREFR* ref) { return ref ? ref->GetContainer() : nullptr; }
 static __forceinline InventoryEntryData* FindEntry(EntryList* list, const TESBoundObject* object) {
     for (EntryList* node = list; node; node = node->next) {
         if (node->item && node->item->object == object)
@@ -1005,7 +1005,7 @@ struct Struct_14023c830_cur {
 static_assert(sizeof(Struct_14023c830_cur) == 0x10, "Struct_14023c830_cur layout");
 }
 extern "C" void BaseExtraList_GetExtraByType_0x2e(char* a);  // 140164830
-extern "C" void sub_14016eca0(char* list);
+extern "C" void ExtraDataList_RemoveLevelItemExtra(char* list);  // 14016eca0
 namespace {
 
 struct ListNode_14023cb30 {
@@ -1409,7 +1409,7 @@ L144:
 L160: {
     int baseCount = 0;
     TESContainer* ctx;
-    if (this->owner && (ctx = this->owner->GetCalcLevel()) != 0)
+    if (this->owner && (ctx = this->owner->GetContainer()) != 0)
         baseCount = TESContainer_GetObjectCount(ctx, baseForm);
     int combinedCount;
     if (entry->unk10 >= 0 || baseCount > 0) {
@@ -1986,7 +1986,7 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
     }
 
     TESObjectREFR* owner = this->owner;
-    TESContainer* ownerHandle = owner ? owner->GetCalcLevel() : 0;  // src: GUESS (low)
+    TESContainer* ownerHandle = owner ? owner->GetContainer() : 0;  // src: GUESS (low)
     int ownerCount = TESContainer_GetObjectCount(ownerHandle, baseForm);  // src: GUESS (medium)
     int remaining = ownerCount;  // src: GUESS (medium)
     if (entry) remaining = ownerCount + entry->countDelta;
@@ -2095,12 +2095,12 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
             InventoryEntryData* ammoSlot = AIProcess_GetCurrentWeapon(actor->currentProcess, equipIndex);  // src: GUESS (medium)
             if (ammoSlot) {
                 clearList((void**)ammoSlot->extraLists);
-                sub_1402409f0(ammoSlot->extraLists, entry->extraLists, 0, 0);
+                BSSimpleList_AddHead(ammoSlot->extraLists, entry->extraLists, 0, 0);
                 ammoSlot->object = baseForm;
             } else {
                 InventoryEntryData* m = (InventoryEntryData*)MemoryManager_Allocate_0b9f0(0x18);
                 if (m) newRec = InventoryEntryData_ctor(m, baseForm, count);
-                sub_1402409f0(newRec->extraLists, entry->extraLists, 0, 0);
+                BSSimpleList_AddHead(newRec->extraLists, entry->extraLists, 0, 0);
                 void* proc = actor->currentProcess;  // src: GUESS (medium)
                 NiAVObject* actor3D = actor->Get3D2();  // src: GUESS (medium)
                 if (!AIProcess_SetCurrentWeapon(proc, newRec, equipIndex, actor3D)) {
@@ -2513,7 +2513,7 @@ __forceinline void DeleteRest(ExtraLists* list) {
 
 // Returns if the entry was deleted, because the owner has just what they had from the start.
 __forceinline bool CleanUp(InventoryChanges* inventory, InventoryEntryData* entry, TESBoundObject* object, char* isEntryGone) {
-    void* const container = inventory->owner ? (void*)inventory->owner->GetCalcLevel() : nullptr;
+    void* const container = inventory->owner ? (void*)inventory->owner->GetContainer() : nullptr;
     const int count = TESContainer_GetObjectCount(container, object);
     ExtraLists* const lists = entry->extraLists;
     if (lists && !lists->next && !lists->item && !entry->countDelta) {
@@ -2578,7 +2578,7 @@ unsigned long long InventoryChanges::GetLeveledCalculatedBaseObject(TESObjectMIS
     }
     TESContainer* container = nullptr;  // src: GUESS (medium)
     if (((void**)this)[1] != nullptr) {
-        container = ((TESContainer * (*)(void* p)) TESObjectREFR_GetCalcLevel_e8660)(((void**)this)[1]);
+        container = ((TESContainer * (*)(void* p)) TESObjectREFR_GetContainer)(((void**)this)[1]);
     }
     unsigned int entryCount = container->numContainerObjects;  // src: GUESS (high)
     int matchIndex = 0;  // src: GUESS (medium)
@@ -2950,20 +2950,20 @@ unsigned int InventoryChanges::GetCount(unsigned char includeAll /* src: GUESS (
     Node_1402383b0** headp = (Node_1402383b0**)this;
 
     TESObjectREFR* owner = (TESObjectREFR*)*(char**)&this->owner;
-    if (owner && owner->GetCalcLevel()) {
-        TESContainer* cont = this->owner ? ((TESObjectREFR*)*(char**)&this->owner)->GetCalcLevel() : nullptr;
+    if (owner && owner->GetContainer()) {
+        TESContainer* cont = this->owner ? ((TESObjectREFR*)*(char**)&this->owner)->GetContainer() : nullptr;
         char** ents = (char**)cont->containerObjects;
         unsigned long long remaining = cont->numContainerObjects;
         if ((unsigned)remaining) {
             do {
                 ContainerObject* ent = (ContainerObject*)*ents;
                 Opaque_1402383b0_lev* lev = (Opaque_1402383b0_lev*)RTDynamicCast_a97da(ent->object, 0, desc_1420dba80, desc_1420e0118, 0);
-                char* containerPtr = this->owner ? (char*)((TESObjectREFR*)*(char**)&this->owner)->GetCalcLevel() : nullptr;
+                char* containerPtr = this->owner ? (char*)((TESObjectREFR*)*(char**)&this->owner)->GetContainer() : nullptr;
                 int cnt = ((unsigned int (*)(const void* self, const void* key))TESContainer_GetObjectCount)(containerPtr, ent->object);
                 bool proceed = false;
                 if (includeAll) {
                     proceed = true;
-                } else if (sub_1401e8420(ent->object)) {
+                } else if (TESForm_GetFullNameLength(ent->object)) {
                     Struct_1402383b0_form* form = (Struct_1402383b0_form*)ent->object;
                     unsigned char type = form->unk1A;
                     if (type == 0x1f) {
@@ -3048,14 +3048,14 @@ unsigned int InventoryChanges::GetCount(unsigned char includeAll /* src: GUESS (
         if (!ex || !ex->data || !((unsigned char (*)(char* s))ExtraDataList_HasLeveledItem)(ex->data)) {
             TESObjectREFR* ow = (TESObjectREFR*)*(char**)&this->owner;
             if (ow) {
-                if (ow->GetCalcLevel()) {
-                    InventoryChanges* c = (InventoryChanges*)(this->owner ? ((TESObjectREFR*)*(char**)&this->owner)->GetCalcLevel() : nullptr);
+                if (ow->GetContainer()) {
+                    InventoryChanges* c = (InventoryChanges*)(this->owner ? ((TESObjectREFR*)*(char**)&this->owner)->GetContainer() : nullptr);
                     countable = TESContainer_HasItem(c, *(long long*)e) == 0;
                 }
             }
         }
         if (!includeAllLocal) {
-            if (sub_1401e8420(*(void**)e)) {
+            if (TESForm_GetFullNameLength(*(void**)e)) {
                 Struct_1402383b0_form* form = (Struct_1402383b0_form*)*(char**)e;
                 switch (form->unk1A) {
                 case 0x1f:
@@ -3159,9 +3159,9 @@ unsigned int InventoryChanges::GetCount(unsigned char includeAll /* src: GUESS (
     return total;  // src: GUESS (low)
 }
 
-// sub_1402394c0  name: InventoryChanges::CollectMatchingEntries  // src: GUESS (confidence: low) (walks list via GetInventoryItemAt, appends key-matching nodes to a BSTArray, frees non-matching node)
+// sub_1402394c0  name: InventoryChanges::GetEntriesForObject  // src: GUESS (confidence: medium) (goes through GetInventoryItemAt and appends all entries whose object is the given form to the array)
 // sub_1402394c0: walk the owner's list via sub_140238940, match node == a2, record its index into a3's array, and release non-matching nodes.
-void InventoryChanges::CollectMatchingEntries(long long targetKey /* src: GUESS (medium) */, clib::BSTArray<void>* matches /* src: GUESS (medium) */) {
+void InventoryChanges::GetEntriesForObject(long long targetKey /* src: GUESS (medium) */, clib::BSTArray<void>* matches /* src: GUESS (medium) */) {
     SKD_FN(1402394c0);
     if (!targetKey) return;
     ll* node = this->GetInventoryItemAt(0);  // src: GUESS (medium)
@@ -3206,7 +3206,7 @@ unsigned int InventoryChanges::CountItemsByFormType(int typeFilter /* src: GUESS
     TESObjectREFR* owner = this->owner;  // owner taken from this->owner field
     TESContainer* container;  // src: GUESS (medium) (table returned by sub_1402e8660)
     if (owner)
-        container = owner->GetCalcLevel();
+        container = owner->GetContainer();
     else
         container = 0;
     unsigned int count = container->numContainerObjects;  // src: GUESS (medium) (entry count)
@@ -3250,7 +3250,7 @@ unsigned int InventoryChanges::CountItemsByFormType(int typeFilter /* src: GUESS
             TESObjectREFR* ownerRef = this->owner;  // src: GUESS (medium) (owner reference)
             char* ownerContainer;  // src: GUESS (medium) (owner's table)
             if (ownerRef)
-                ownerContainer = (char*)ownerRef->GetCalcLevel();
+                ownerContainer = (char*)ownerRef->GetContainer();
             else
                 ownerContainer = 0;
             if (!((unsigned char (*)(char* self, TESBoundObject* key))TESContainer_HasItem)(ownerContainer, entryForm)) {
@@ -3328,10 +3328,10 @@ int InventoryChanges::GetGoldAmount() {
     int total = 0;  // src: GUESS (medium)
     char* ownerBase;  // src: GUESS (low)
     if (this->owner) {
-        ownerBase = (char*)this->owner->GetCalcLevel();
+        ownerBase = (char*)this->owner->GetContainer();
         if (ownerBase) {
             TESObjectREFR* owner = this->owner;  // src: GUESS (high)
-            TESContainer* ownerData = (TESContainer*)(owner ? (char*)owner->GetCalcLevel() : 0);  // src: GUESS (low)
+            TESContainer* ownerData = (TESContainer*)(owner ? (char*)owner->GetContainer() : 0);  // src: GUESS (low)
             unsigned int count = ownerData->numContainerObjects;  // src: GUESS (medium)
             char** cursor = (char**)ownerData->containerObjects;  // src: GUESS (medium)
             if (count) {
@@ -3390,7 +3390,7 @@ long long** InventoryChanges::RemoveGold(Actor* target /* src: GUESS (low) compa
     TESContainer* container;  // src: GUESS (medium) resolved from owner
     TESObjectREFR* owner = this->owner;
     if (owner)
-        container = owner->GetCalcLevel();
+        container = owner->GetContainer();
     else
         container = 0;
     unsigned int entryCount = container->numContainerObjects;  // src: GUESS (medium) count at +0x10
@@ -3591,9 +3591,9 @@ uint64_t* InventoryChanges::TransferAllItems_14023a5a0(s64 unusedArg2 /* src: GU
 
             if (!hasFlag) {
                 long long inv = ((_QWORD*)this)[1];
-                if (inv && ((char* (*)(long long self))TESObjectREFR_GetCalcLevel_e8660)(inv)) {
+                if (inv && ((char* (*)(long long self))TESObjectREFR_GetContainer)(inv)) {
                     long long inv2 = ((_QWORD*)this)[1];
-                    InventoryChanges* invMgr = (InventoryChanges*)(inv2 ? ((char* (*)(long long self))TESObjectREFR_GetCalcLevel_e8660)(inv2) : nullptr);  // src: GUESS (medium)
+                    InventoryChanges* invMgr = (InventoryChanges*)(inv2 ? ((char* (*)(long long self))TESObjectREFR_GetContainer)(inv2) : nullptr);  // src: GUESS (medium)
                     if (((unsigned char (*)(InventoryChanges* self, TESBoundObject* key))TESContainer_HasItem)(invMgr, entryData->object)) {
                         entryNode = (_QWORD*)*nextLink;
                         continue;
@@ -3619,9 +3619,9 @@ uint64_t* InventoryChanges::TransferAllItems_14023a5a0(s64 unusedArg2 /* src: GU
             bool stopFlag = false;
             int baseCount = 0;
             long long inv = ((_QWORD*)this)[1];
-            if (inv && ((char* (*)(long long self))TESObjectREFR_GetCalcLevel_e8660)(inv)) {
+            if (inv && ((char* (*)(long long self))TESObjectREFR_GetContainer)(inv)) {
                 long long inv2 = ((_QWORD*)this)[1];
-                char* invMgr = inv2 ? ((char* (*)(long long self))TESObjectREFR_GetCalcLevel_e8660)(inv2) : nullptr;  // src: GUESS (medium)
+                char* invMgr = inv2 ? ((char* (*)(long long self))TESObjectREFR_GetContainer)(inv2) : nullptr;  // src: GUESS (medium)
                 baseCount = TESContainer_GetObjectCount(invMgr, entryData->object);
             }
 
@@ -3953,8 +3953,8 @@ void InventoryChanges::AddOwnershipToAllItems(TESForm* arg /* src: GUESS (low) *
             char matched = 0;  // src: GUESS (low)
             while (true) {
                 if (innerNode == nullptr || innerNode->item == nullptr) {
-                    if (this->owner != nullptr && this->owner->GetCalcLevel() != nullptr) {
-                        InventoryChanges* ownerObj = (InventoryChanges*)((this->owner == nullptr) ? nullptr : this->owner->GetCalcLevel());  // src: GUESS (medium)
+                    if (this->owner != nullptr && this->owner->GetContainer() != nullptr) {
+                        InventoryChanges* ownerObj = (InventoryChanges*)((this->owner == nullptr) ? nullptr : this->owner->GetContainer());  // src: GUESS (medium)
                         matched = ((char (*)(InventoryChanges* a, void* b))TESContainer_HasItem)(ownerObj, element->object);
                         if (matched != 0) {
                             goto LAB_adv;
@@ -4027,7 +4027,7 @@ unsigned int InventoryChanges::CalculateTotalWeight(char flag2 /* src: GUESS (lo
 
     owner = this->owner;
     if (owner)
-        container = owner->GetCalcLevel();
+        container = owner->GetContainer();
     else
         container = 0;
     entryCount = container->numContainerObjects;
@@ -4105,11 +4105,11 @@ unsigned int InventoryChanges::CalculateTotalWeight(char flag2 /* src: GUESS (lo
                 needsRecount = false;
                 if (!ownerRefr) {
                     needsRecount = true;
-                } else if (!ownerRefr->GetCalcLevel()) {
+                } else if (!ownerRefr->GetContainer()) {
                     needsRecount = true;
                 } else {
                     ownerRefr2 = this->owner;
-                    ownerContainer = ownerRefr2 ? (char*)ownerRefr2->GetCalcLevel() : 0;
+                    ownerContainer = ownerRefr2 ? (char*)ownerRefr2->GetContainer() : 0;
                     if (!((unsigned char (*)(char* self, long long key))TESContainer_HasItem)(ownerContainer, (long long)pairObj))
                         needsRecount = true;
                 }
@@ -4289,7 +4289,7 @@ long long* InventoryChanges::RemoveDefaultLeveledItems() {
                 break;
             // predicate decides whether this item is pruned
             if (((unsigned long long (*)(char*))BaseExtraList_GetExtraByType_0x2e)((char*)item)) {
-                sub_14016eca0((char*)item);
+                ExtraDataList_RemoveLevelItemExtra((char*)item);
                 weight = bucket->unk10;
                 bucket->unk10 = weight - (int)(short)((unsigned int (*)(void* self))ExtraDataList_GetCount_648f0)(item);
                 curNext = (Struct_14023c830_cur*)cur->unk08;
@@ -4412,7 +4412,7 @@ void* InventoryChanges::GetInventoryItem(TESBoundObject* form /* src: GUESS (med
     Entry* entry = nullptr;  // src: GUESS (medium)
     TESObjectREFR* owner = this->owner;  // src: GUESS (high)
     if (record) {
-        void* ctx = owner ? owner->GetCalcLevel() : nullptr;
+        void* ctx = owner ? owner->GetContainer() : nullptr;
         int extra = TESContainer_GetObjectCount(ctx, form);
         entry = new Entry((void*)form, record->count + extra);
         ListNode_14023cb30* probe = record->list;  // src: GUESS (medium)
@@ -4461,7 +4461,7 @@ void* InventoryChanges::GetInventoryItem(TESBoundObject* form /* src: GUESS (med
             entry->list = nullptr;
         }
     } else {
-        OwnerCtx* ctx = (OwnerCtx*)(owner ? owner->GetCalcLevel() : nullptr);  // src: GUESS (medium)
+        OwnerCtx* ctx = (OwnerCtx*)(owner ? owner->GetContainer() : nullptr);  // src: GUESS (medium)
         unsigned int size = ctx->size;  // src: GUESS (medium)
         ArrayElem** data = ctx->data;
         unsigned int idx = 0;  // src: GUESS (medium)
@@ -4479,16 +4479,16 @@ void* InventoryChanges::GetInventoryItem(TESBoundObject* form /* src: GUESS (med
     return entry;  // src: GUESS (low)
 }
 
-// sub_14023e820  name: InventoryChanges::GetNextMatchingItem  // src: GUESS (confidence: low) (iterator cursor over entry list and pending candidate list, filter flag, returns found item and stat)
+// sub_14023e820  name: InventoryChanges::GetNextItem  // src: GUESS (confidence: medium) (iterator step over container objects, then the entry list; callers loop on it until it returns false)
 // sub_14023e820: walks a candidate list in a2 (cursor state), resolves a match into a3/a2, returns found flag.
-char InventoryChanges::GetNextMatchingItem(void* cursor__p, void* outResult__p, char flags /* src: GUESS (low) */) {
+char InventoryChanges::GetNextItem(void* cursor__p, void* outResult__p, char flags /* src: GUESS (low) */) {
     SKD_FN(14023e820);
     Struct_14023e820_cursor* cursor /* src: GUESS (medium) */ = (Struct_14023e820_cursor*)cursor__p;
     Struct_14023e820_outResult* outResult /* src: GUESS (medium) */ = (Struct_14023e820_outResult*)outResult__p;
     if (!cursor->unk30) {
         if (!cursor->unk18 && !cursor->unk28) {
             TESObjectREFR* ownerRef = this->owner;  // src: GUESS (medium)
-            TESContainer* ownerData = (TESContainer*)(ownerRef ? (char*)ownerRef->GetCalcLevel() : 0);  // src: GUESS (medium)
+            TESContainer* ownerData = (TESContainer*)(ownerRef ? (char*)ownerRef->GetContainer() : 0);  // src: GUESS (medium)
             int count = ownerData->numContainerObjects;  // src: GUESS (medium)
             cursor->unk20 = count;
             cursor->unk18 = ownerData->containerObjects;
@@ -4555,7 +4555,7 @@ char InventoryChanges::GetNextMatchingItem(void* cursor__p, void* outResult__p, 
                      (candidateForm->formType != 0x29 || (candidateForm->weaponData.flags & 0x20) == 0))) {
                     int baseScore = candidate->countDelta;  // src: GUESS (medium)
                     TESObjectREFR* ownerArg = this->owner;  // src: GUESS (medium)
-                    TESContainer* ownerInfo = ownerArg ? ownerArg->GetCalcLevel() : 0;  // src: GUESS (medium)
+                    TESContainer* ownerInfo = ownerArg ? ownerArg->GetContainer() : 0;  // src: GUESS (medium)
                     int score = TESContainer_GetObjectCount(ownerInfo, candidateForm) + baseScore;  // src: GUESS (medium)
                     if (score > 0) {
                         outResult->unk00 = candidate;

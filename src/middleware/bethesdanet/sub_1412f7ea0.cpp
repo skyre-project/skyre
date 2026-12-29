@@ -32,7 +32,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void bnet_FixedVector_dtor_f99b0(void* p);  // 1412f99b0
-extern "C" void* sub_141346800(void* p);
+extern "C" void* bnet_Network_dtor(void* p);  // 141346800
 
 extern "C" void* sub_1412f7ea0(Struct_1412f7ea0_self* self) {
     void* result = nullptr;
@@ -47,14 +47,14 @@ extern "C" void* sub_1412f7ea0(Struct_1412f7ea0_self* self) {
         }
         Thread_dtor(&self->unkD9A0);
         CRT_EHVectorDestructorIterator(&self->unkD920, 0x40, 2, bnet_JobShard_dtor_f9f20);
-        self->unkD910 = DAT_141ae63e8;
+        self->unkD910 = bnet_IProducerConsumerQueue_Job_vftable;
         bnet_TaskList_dtor((void**)&self->unkD828);
         bnet_FixedVector_dtor_f99b0(&self->unkCD08);
         Thread_dtor(&self->unkB938);
         CRT_EHVectorDestructorIterator(&self->unkB8B8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-        self->unkB8A8 = DAT_141ae63e8;
+        self->unkB8A8 = bnet_IProducerConsumerQueue_Job_vftable;
         bnet_TaskList_dtor((void**)&self->unkB7C0);
-        result = sub_141346800(self);
+        result = bnet_Network_dtor(self);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (g_bnet_ModDetails_dtor_ptr)

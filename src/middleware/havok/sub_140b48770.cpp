@@ -4,6 +4,7 @@
 #include "types/hkpCompressedSampledHeightFieldShape.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140b48770_input: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -33,7 +34,7 @@ extern "C" void sub_140b48770(hkpCompressedSampledHeightFieldShape* self, Struct
         __m128 s = *sphere;
         __m128 p = _mm_mul_ps(s, (*(const __m128*)&self->floatToIntScale.x));
         __m128 q = _mm_mul_ps(_mm_add_ps(s, (*(const __m128*)&self->floatToIntOffsetFloorCorrected.x)), (*(const __m128*)&self->floatToIntScale.x));
-        q = _mm_add_ps(q, *(const __m128*)DAT_1420c2f10);
+        q = _mm_add_ps(q, *(const __m128*)hkVector4Util_convertToUint16_magicQuad);
         __m128i qi = _mm_castps_si128(q);
         unsigned bx = _mm_cvtsi128_si32(qi);
         unsigned bz = _mm_cvtsi128_si32(_mm_srli_si128(qi, 8));

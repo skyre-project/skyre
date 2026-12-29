@@ -279,9 +279,9 @@ unsigned int bhkUnaryAction::MoveToWorld_141090df0(bhkWorld* world /* src: GUESS
     return (unsigned int)(unsigned char)(moved);
 }
 
-// sub_141090d30  name: bhkUnaryAction::RemapCloneReference  // src: GUESS (confidence: low) (hash-bucket lookup on a key, then writes the mapped value into slot+8 before tail-calling; looks lik)
+// sub_141090d30  name: bhkUnaryAction::CopyMembers  // src: LE_MAP (matched by reading the code, confidence: high: sets the clone's entity through the clone map, then bhkSerializable::CopyMembers; LE map)
 // Vtable lookup, hash-bucket probe on key from sub_140ce25f0, then tail-call sub_141082860.
-long long bhkUnaryAction::RemapCloneReference(bhkSerializable* copyArg /* src: GUESS (low) */, clib::BSTScatterTable* table /* src: GUESS (low) */) {
+long long bhkUnaryAction::CopyMembers_90d30(bhkSerializable* copyArg /* src: GUESS (low) */, clib::BSTScatterTable* table /* src: GUESS (low) */) {
     SKD_FN(141090d30);
     bhkSerializable* self = (bhkSerializable*)this;
     unsigned hash;  // src: GUESS (medium) output of sub_140ce25f0 on the key

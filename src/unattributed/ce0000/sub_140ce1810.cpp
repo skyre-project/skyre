@@ -3,9 +3,9 @@
 
 // Opaque_140ce1810_vaCursor: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce1810_vaCursor;
-extern "C" void* sub_140ce1760(void);
+extern "C" void* BSCoreMessage_QInstance(void);  // 140ce1760
 extern "C" __int64 sub_140ce1810(__int64 firstArg /* src: GUESS (low) */, ...) {
     Opaque_140ce1810_vaCursor* vaCursor = (Opaque_140ce1810_vaCursor*)&firstArg;  // src: GUESS (medium) address of the variadic area
-    void*** obj = (void***)sub_140ce1760();  // src: GUESS (low) object whose vtable is called
+    void*** obj = (void***)BSCoreMessage_QInstance();  // src: GUESS (low) object whose vtable is called
     return ((__int64 (*)(void*, __int64, char**))(*obj)[1])(obj, firstArg, (char**)&vaCursor);
 }

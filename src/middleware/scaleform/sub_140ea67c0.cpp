@@ -41,15 +41,15 @@ extern "C" long long sub_140ea67c0(int a1, const void* a2, unsigned short report
     if (!p)
         return 0x80010004LL;
     crt_memcpy(p, a2, size);
-    EnterCriticalSection(DAT_143280858);
-    PendingNode* pendingNode = (PendingNode*)DAT_143280d88;
+    EnterCriticalSection(g_PadWriteQueueLock);
+    PendingNode* pendingNode = (PendingNode*)g_pPadWriteQueueFreeNodes;
     PendingNode* next = 0;
     if (pendingNode) {
         next = pendingNode;
-        DAT_143280d88 = pendingNode->next;
+        g_pPadWriteQueueFreeNodes = pendingNode->next;
         pendingNode->next = 0;
     }
-    LeaveCriticalSection(DAT_143280858);
+    LeaveCriticalSection(g_PadWriteQueueLock);
     if (!next) {
         if (g_scePad_Shutdown_data) {
             g_scePad_Shutdown_data(data);
@@ -63,9 +63,9 @@ extern "C" long long sub_140ea67c0(int a1, const void* a2, unsigned short report
     next->size = reportSize;
     next->next = 0;
     next->ctx = a4;
-    EnterCriticalSection(DAT_143280858);
+    EnterCriticalSection(g_PadWriteQueueLock);
     next->next = 0;
-    PendingNode* t = (PendingNode*)DAT_143280d80;
+    PendingNode* t = (PendingNode*)g_pPadWriteQueueHead;
     if (t) {
         PendingNode** pn = &t->next;
         if (t->next) {
@@ -76,9 +76,9 @@ extern "C" long long sub_140ea67c0(int a1, const void* a2, unsigned short report
         }
         t->next = next;
     } else {
-        DAT_143280d80 = next;
+        g_pPadWriteQueueHead = next;
     }
-    LeaveCriticalSection(DAT_143280858);
-    ReleaseSemaphore(DAT_143280850, 1, nullptr);
+    LeaveCriticalSection(g_PadWriteQueueLock);
+    ReleaseSemaphore(g_hPadWriteSemaphore, 1, nullptr);
     return 0;
 }

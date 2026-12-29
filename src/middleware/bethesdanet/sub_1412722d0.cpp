@@ -10,12 +10,12 @@ extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14
 extern "C" unsigned int DAT_1420d5024;
 
 extern "C" void sub_1412722d0(void* a1, bool a2, const char* a3) {
-    if (!a2 && !bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+    if (!a2 && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3,
                                                "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                                a3);
-        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory((void*)3,
                                       "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                       a3);

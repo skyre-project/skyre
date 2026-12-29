@@ -82,7 +82,7 @@ extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab55
 extern "C" void hkLocalNamedMap_dtor(long long* a);  // 140adb640
 extern "C" void* BShkbHkxDB_NameContext_ctor(char* self, void* name);  // 140bc4f00
 extern "C" int BShkbHkxDB_Request_c5230(long long* id, long long* out, unsigned char flag, unsigned arg4, long long arg5);  // 140bc5230
-extern "C" void sub_140bc8620(char* base, long long p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
 extern "C" bool sub_140be5130(long long* p1, void* a1, Struct_140bde7b0* a2, hkbCharacter* a4, void* a5, void* a6, long long* p7);
 extern "C" void* hkbSymbolLinker_link(void* a, unsigned long long* src, int n);  // 140c01090
 extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, char* p3);  // 140ec0e50
@@ -141,7 +141,7 @@ struct HandleGuard {
                     cur = _InterlockedCompareExchange((volatile long*)&((Struct_HandleGuard_v*)v)->unk0C, 0x40000000, 0x30000001);
                     if (cur == 0x30000001) {
                         char* mgr = base + 0x1F8;
-                        sub_140bc8620(mgr, v, ((Struct_HandleGuard_mgr*)mgr)->unk30 + 1);
+                        BSResource_EntryQueue_Push_c8620(mgr, v, ((Struct_HandleGuard_mgr*)mgr)->unk30 + 1);
                         break;
                     }
                 } else {

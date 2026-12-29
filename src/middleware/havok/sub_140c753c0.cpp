@@ -17,9 +17,9 @@ extern "C" void* sub_140c753c0(hkBinaryPackfileWriter* a1, Opaque_140c753c0_a2* 
     hkPackfileWriter_ctor(a1, options);
     *(void**)a1 = hkBinaryPackfileWriter_vftable;
     ((void (*)(void*, void*))&hkPackfileWriter_addSection)(a1, DAT_1420c8bd8);
-    a1->hkPackfileWriter::setSectionForClass(hkClassClass, (char*)DAT_1420c8ad8);
-    a1->hkPackfileWriter::setSectionForClass(DAT_14325b2a0, (char*)DAT_1420c8ad8);
-    a1->hkPackfileWriter::setSectionForClass(DAT_14325b250, (char*)DAT_1420c8ad8);
-    a1->hkPackfileWriter::setSectionForClass(DAT_14325b200, (char*)DAT_1420c8ad8);
+    a1->hkPackfileWriter::setSectionForClass(hkClassClass, (char*)g_pszPackfileDataSection);
+    a1->hkPackfileWriter::setSectionForClass(hkClassMemberClass, (char*)g_pszPackfileDataSection);
+    a1->hkPackfileWriter::setSectionForClass(hkClassEnumClass, (char*)g_pszPackfileDataSection);
+    a1->hkPackfileWriter::setSectionForClass(hkClassEnumItemClass, (char*)g_pszPackfileDataSection);
     return a1;
 }

@@ -199,7 +199,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-extern "C" void sub_141059170(char* self, long long value);
+extern "C" void bhkRigidBody_RemoveActCon(char* self, long long value);  // 141059170
 extern "C" void bhkRigidBody_AddLinkedObject(char* self, char* obj);  // 141059220
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void bhkCapsuleShape_CreateHavokShape(char* a1, void* a2, void* a3, float a4);  // 141088c00
@@ -207,10 +207,10 @@ extern "C" void ScaleConstraintPivots(float f, void* p);  // 14108f800
 extern "C" void sub_141090200(float f, void* p);
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 extern "C" void bhkConstraint_Init(void** self, char* p);  // 141092200
-extern "C" void sub_14109fe20(float f, void* p);
-extern "C" void sub_1410b5ab0(float f, void* p);
-extern "C" void sub_1410b9670(float f, void* p);
-extern "C" long long sub_1410cf530(char* a1, char* a2);
+extern "C" void hkHingeConstraintCinfo_ApplyScale(float f, void* p);  // 14109fe20
+extern "C" void hkBallAndSocketConstraintCinfo_ApplyScale(float f, void* p);  // 1410b5ab0
+extern "C" void hkRagdollConstraintCinfo_ApplyScale(float f, void* p);  // 1410b9670
+extern "C" long long bhkConstraintManager_Clone(char* a1, char* a2);  // 1410cf530
 
 namespace {
 struct TagScope {
@@ -413,7 +413,7 @@ done_rtti:
             float one = kFloat_1_copy10;
 
             if (constraintType == 0) {
-                sub_1410b5ab0(scale, constraintInfo);
+                hkBallAndSocketConstraintCinfo_ApplyScale(scale, constraintInfo);
                 void** p = (void**)MMAlloc(0x20);
                 constraint = (Struct_14109cec0_v32*)p;
                 if (p) {
@@ -428,15 +428,15 @@ done_rtti:
                     constraint = nullptr;
                 }
                 if (absA3 > thresh) {
-                    RefObj* motorRef = (RefObj*)sub_1410cf530((char*)constraintInfo, tmp.pad00);
+                    RefObj* motorRef = (RefObj*)bhkConstraintManager_Clone((char*)constraintInfo, tmp.pad00);
                     if (motorRef) {
                         hkConstraintCinfo_SetData((char*)cinfoRecord, (char*)motorRef);
                         hkReferencedObject_RemoveReference(motorRef);
                     }
                 }
-                sub_1410b5ab0(one / scale, constraintInfo);
+                hkBallAndSocketConstraintCinfo_ApplyScale(one / scale, constraintInfo);
             } else if (constraintType == 1) {
-                sub_14109fe20(scale, constraintInfo);
+                hkHingeConstraintCinfo_ApplyScale(scale, constraintInfo);
                 void** p = (void**)MMAlloc(0x20);
                 constraint = (Struct_14109cec0_v32*)p;
                 if (p) {
@@ -451,13 +451,13 @@ done_rtti:
                     constraint = nullptr;
                 }
                 if (absA3 > thresh) {
-                    RefObj* hingeRef = (RefObj*)sub_1410cf530((char*)constraintInfo, tmp.pad00);
+                    RefObj* hingeRef = (RefObj*)bhkConstraintManager_Clone((char*)constraintInfo, tmp.pad00);
                     if (hingeRef) {
                         hkConstraintCinfo_SetData((char*)cinfoRecord, (char*)hingeRef);
                         hkReferencedObject_RemoveReference(hingeRef);
                     }
                 }
-                sub_14109fe20(one / scale, constraintInfo);
+                hkHingeConstraintCinfo_ApplyScale(one / scale, constraintInfo);
             } else if (constraintType == 2) {
                 ScaleConstraintPivots(scale, constraintInfo);
                 void** p = (void**)MMAlloc(0x20);
@@ -474,7 +474,7 @@ done_rtti:
                     constraint = nullptr;
                 }
                 if (absA3 > thresh) {
-                    RefObj* ballRef = (RefObj*)sub_1410cf530((char*)constraintInfo, tmp.pad00);
+                    RefObj* ballRef = (RefObj*)bhkConstraintManager_Clone((char*)constraintInfo, tmp.pad00);
                     if (ballRef) {
                         hkConstraintCinfo_SetData((char*)cinfoRecord, (char*)ballRef);
                         hkReferencedObject_RemoveReference(ballRef);
@@ -482,7 +482,7 @@ done_rtti:
                 }
                 ScaleConstraintPivots(one / scale, constraintInfo);
             } else if (constraintType == 7) {
-                sub_1410b9670(scale, constraintInfo);
+                hkRagdollConstraintCinfo_ApplyScale(scale, constraintInfo);
                 void** p = (void**)MMAlloc(0x20);
                 constraint = (Struct_14109cec0_v32*)p;
                 if (p) {
@@ -497,13 +497,13 @@ done_rtti:
                     constraint = nullptr;
                 }
                 if (absA3 > thresh) {
-                    RefObj* ragdollRef = (RefObj*)sub_1410cf530((char*)constraintInfo, tmp.pad00);
+                    RefObj* ragdollRef = (RefObj*)bhkConstraintManager_Clone((char*)constraintInfo, tmp.pad00);
                     if (ragdollRef) {
                         hkConstraintCinfo_SetData((char*)cinfoRecord, (char*)ragdollRef);
                         hkReferencedObject_RemoveReference(ragdollRef);
                     }
                 }
-                sub_1410b9670(one / scale, constraintInfo);
+                hkRagdollConstraintCinfo_ApplyScale(one / scale, constraintInfo);
             } else if (constraintType == 13) {
                 sub_141090200(scale, constraintInfo);
                 void** p = (void**)MMAlloc(0x20);
@@ -520,7 +520,7 @@ done_rtti:
                     constraint = nullptr;
                 }
                 if (absA3 > thresh) {
-                    RefObj* malleableRef = (RefObj*)sub_1410cf530((char*)constraintInfo, tmp.pad00);
+                    RefObj* malleableRef = (RefObj*)bhkConstraintManager_Clone((char*)constraintInfo, tmp.pad00);
                     if (malleableRef) {
                         hkConstraintCinfo_SetData((char*)cinfoRecord, (char*)malleableRef);
                         hkReferencedObject_RemoveReference(malleableRef);
@@ -565,7 +565,7 @@ done_rtti:
     }
 
     for (uint32_t j = 0; j < arr79.size; ++j) {
-        sub_141059170((char*)shape, (long long)arr79.data[j]);
+        bhkRigidBody_RemoveActCon((char*)shape, (long long)arr79.data[j]);
     }
 
     hkpWorld* world = ((bhkRigidBody*)shape)->GetWorld1();

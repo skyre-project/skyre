@@ -130,6 +130,6 @@ extern "C" void sub_141397090(Struct_141397090_a1* a1, unsigned short a2, unsign
         const char* msg = *reinterpret_cast<const char**>(res);
         if (*reinterpret_cast<const char**>((char*)((Struct_141397090_res_2*)res)->unk10) == msg)
             msg = (char*)&res->unk20;
-        bnet_NotificationUser_NotifyError((char*)a1, DAT_141b134a0, 0xFFFF, 0x2000000000012ULL, msg);
+        bnet_NotificationUser_NotifyError((char*)a1, kInternalNotificationSystem, 0xFFFF, 0x2000000000012ULL, msg);
     }
 }

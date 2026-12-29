@@ -227,7 +227,7 @@ extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_14173c080(void);
+extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" long long TESValueForm_SaveGame(long long a1, long long a2);  // 1401f3660
 extern "C" unsigned int TESValueForm_LoadGame(char* a, char* b);  // 1401f36a0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -605,7 +605,7 @@ void* TESObjectARMO::GetDefaultKeyword_14027ed60() {
         if (Papyrus_ObjectReference_Say_guard == -1) {
             try {
                 BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-                crt_atexit(sub_14173c080);
+                crt_atexit(DestroyDefaultObjectManagerAtExit);
                 crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
             } catch (...) {
                 throw;

@@ -86,7 +86,7 @@ extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* self) no
 extern "C" void BSTArrayBase_ClearAndDeallocate(void* self);  // 14020aea0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_Clone_dc920(NiObject* self, NiCloningProcess* x);  // 140edc920
-extern "C" char* sub_140222890(void* self, unsigned int n);
+extern "C" char* BSTArray_ctor_22890(void* self, unsigned int n);  // 140222890
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -162,8 +162,8 @@ extern "C" void sub_1402220e0(ClonedObjectCacheNode* head /* src: GUESS (medium)
     create:
         Struct_1402220e0_node* node = (Struct_1402220e0_node*)MMAlloc(0x48);  // src: GUESS (medium)
         if (node) {
-            sub_140222890(node, count);
-            sub_140222890(&node->unk18, count);
+            BSTArray_ctor_22890(node, count);
+            BSTArray_ctor_22890(&node->unk18, count);
             node->unk38 = (char*)key;
             node->unk40 = count;
             CloneProc cloneProc;  // src: GUESS (medium)

@@ -1,4 +1,4 @@
-// name: GFxLogBase::LogParseAction_140d2b8f0  // src: GUESS (confidence: low) (takes a format and arguments and does nothing in this build; the action buffer readers call it)
+// name: GFxLogBase::LogParseAction  // src: GUESS (confidence: high) (empty variadic log function; only action buffer readers call it, with offsets)
 // sub_140d2b8f0: cloned from sub_140d2b810 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140d2b8f0 -- Scaleform GFx variadic log/trace stub (a1, fmt, ...): the body does nothing (release build drops the
 // message) but retail still spills the register-passed varargs (r8/r9).

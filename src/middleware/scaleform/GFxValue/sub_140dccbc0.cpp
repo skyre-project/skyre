@@ -30,9 +30,9 @@ extern "C" void* sub_140dccbc0(GVClass_141a23598* self) {
         } while (remaining);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk08);
         self->unk08 = 0;
-        ((void**)self)[0] = DAT_141a23598;
-        return DAT_141a23598;
+        ((void**)self)[0] = GASObjectInterface_MemberVisitor_vftable;
+        return GASObjectInterface_MemberVisitor_vftable;
     }
-    ((void**)self)[0] = DAT_141a23598;
-    return DAT_141a23598;
+    ((void**)self)[0] = GASObjectInterface_MemberVisitor_vftable;
+    return GASObjectInterface_MemberVisitor_vftable;
 }

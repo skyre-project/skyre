@@ -5,7 +5,7 @@
 #include "types/GFxMovieRoot.h"
 #include "types/GFxSprite.h"
 
-extern "C" bool sub_140d62d50(GFxSprite* self, const gfx::EventId* event);  // does the sprite have a script for the event
+extern "C" bool GFxSprite_HasEventHandler(GFxSprite* self, const gfx::EventId* event);  // 140d62d50: does the sprite have a script for the event
 
 namespace {
 constexpr int kAdd = 1;
@@ -18,7 +18,7 @@ constexpr unsigned char kNoAdvanceFlag = 0x40;  // src: GUESS (confidence: mediu
 static __forceinline bool HandlesEnterFrame(GFxSprite* self) {
     gfx::EventId event;
     gfx::InitEvent(&event, gfx::kEventEnterFrame);
-    return sub_140d62d50(self, &event);
+    return GFxSprite_HasEventHandler(self, &event);
 }
 
 extern "C" int sub_140d5d550(GFxSprite* self, bool isInList) {

@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* bnet_ServerAddress_assign_83fd0(void* a1, void* a2);  // 141383fd0
-extern "C" void* sub_1413d2c80(void* a1, void* a2);
+extern "C" void* bnet_HttpConnection_ctor(void* a1, void* a2);  // 1413d2c80
 extern "C" void* std_uninitialized_copy_e3a50(const void* a1, const void* a2, void* a3);  // 1413e3a50
 extern "C" long long std_vector_Change_array_e4f00(void* a1, void* a2, long long a3, long long a4);  // 1413e4f00
 extern "C" __declspec(noreturn) void std_vector_Xlen_e50b0();
@@ -20,7 +20,7 @@ struct SubA {
 };
 struct SubB {
     char pad[0x238];
-    __forceinline SubB(char* src) { sub_1413d2c80(this, src); }
+    __forceinline SubB(char* src) { bnet_HttpConnection_ctor(this, src); }
     ~SubB() {}
 };
 struct Elem {

@@ -62,7 +62,7 @@ struct RefRelease_1408ec000 {
 };
 }
 extern "C" char DAT_141969fb8[];
-extern "C" void sub_1404f6700(void* p);
+extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* p);  // 1404f6700
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
@@ -154,7 +154,7 @@ void* CombatPathT_Hover_None::Destruct_1408ec1e0(char flags /* src: GUESS (high)
     // reset vptr to this class's vtable before running base/member teardown
     *(void**)this = CombatPathT_CombatPathRequestHover_CombatPathDestinationNone_vftable;
     ((CombatPath*)this)->Stop();
-    sub_1404f6700(&this->unk40);
+    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(&this->unk40);
     CombatPathingRequestAdapter* refCounted = (CombatPathingRequestAdapter*)this->request;  // src: GUESS (medium) object at +0x38 with refcount at +8 [retyped refCounted -> CombatPathingRequestAdapter: GUESS (confidence: medium), read off the code]
     // drop the reference; the last owner runs the object's deleting dtor
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)

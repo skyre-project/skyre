@@ -96,9 +96,9 @@ struct Struct_140e33810_array {
 };
 static_assert(sizeof(Struct_140e33810_array) == 0x10, "Struct_140e33810_array layout");
 }
-extern "C" void GArrayData_Resize_33ae0(void* self, unsigned long long n);
-extern "C" void sub_140e336e0(void* payload, unsigned int n, void* q);
-extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);
+extern "C" void GArrayData_Resize_33ae0(void* self, unsigned long long n);  // 140e33ae0
+extern "C" void GFxTextLineBuffer_ReleasePartOfLine(void* payload, unsigned int n, void* q);  // 140e336e0
+extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2
 extern "C" void* DAT_143275ae0;
 namespace {
 }
@@ -121,11 +121,11 @@ struct Struct_140e33b60_node {
 };
 static_assert(sizeof(Struct_140e33b60_node) == 0x30, "Struct_140e33b60_node layout");
 }
-extern "C" void GRefCountNTSImpl_Release(void* p);
-extern "C" void sub_140d4fb80(void* self);
-extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void* s);
-extern "C" char* GHighlighterPosIterator_add(void* a, void* b);
-extern "C" bool GHighlighterPosIterator_IsFinished(void* a);
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
+extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void* s);  // 140e33f40
+extern "C" char* GHighlighterPosIterator_add(void* a, void* b);  // 140e76010
+extern "C" bool GHighlighterPosIterator_IsFinished(void* a);  // 140e77690
 // 140e77690
 namespace {
 struct IterState {
@@ -380,7 +380,7 @@ void Scaleform__Render__Text__LineBuffer::RemoveLines(unsigned int start /* src:
                         payloadSizeCopy = entry[1];
                     }
                     s64 tailOffset = ((int)entryFlags < 0) ? 0x25 : 0x31;  // src: GUESS (low)
-                    sub_140e336e0((unsigned char*)entry + payloadOffset, payloadSize,
+                    GFxTextLineBuffer_ReleasePartOfLine((unsigned char*)entry + payloadOffset, payloadSize,
                                   (void*)((unsigned long long)((char*)&((unsigned long long*)entry)[(unsigned long long)payloadSizeCopy] + tailOffset) & ~7ULL));
                     if ((int)*entry < 0)
                         *((unsigned char*)(entry + 7)) = 0;
@@ -556,16 +556,16 @@ bool Scaleform__Render__Text__LineBuffer::Scale(float scaleFactor /* name src: F
         if (st.ptrB)
             GRefCountNTSImpl_Release(st.ptrB);
         if (st.ptrA)
-            sub_140d4fb80(st.ptrA);
+            GFxFontHandle_Release(st.ptrA);
 
         if ((uint64_t)nodeIdx < listObj->linesSize)
             ++nodeIdx;
     }
 }
 
-// sub_140e33360  name: Scaleform::Render::Text::LineBuffer::InsertNewLine  // src: FO4_PDB (?InsertNewLine@LineBuffer@Text@Render@Scaleform@@QEAAPEAVLine@1234@IIIW4LineType@1234@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.9, 4.9 above the next one)
+// sub_140e33360  name: Scaleform::Render::Text::LineBuffer::InsertNewLine  // src: GUESS (confidence: high) (allocates an 8 or 32 bit line block for glyph and format counts, inserts it at the index)
 // sub_140e33360 -- allocate a variable-size block via allocator vfunc[0x70], init header, insert pointer at index `idx` of the array `arr`
-unsigned* Scaleform__Render__Text__LineBuffer::InsertNewLine(unsigned idx /* src: GUESS (medium) */, unsigned countA /* src: GUESS (low) */, unsigned countB /* src: GUESS (low) */, int kind /* src: GUESS (medium) */) {
+unsigned* Scaleform__Render__Text__LineBuffer::InsertNewLine_33360(unsigned idx /* src: GUESS (medium) */, unsigned countA /* src: GUESS (low) */, unsigned countB /* src: GUESS (low) */, int kind /* src: GUESS (medium) */) {
     SKD_FN(140e33360);
     Struct_140e339a0* arr /* src: GUESS (medium) */ = (Struct_140e339a0*)this;
     u64 insertIdx = idx;  // src: GUESS (medium)

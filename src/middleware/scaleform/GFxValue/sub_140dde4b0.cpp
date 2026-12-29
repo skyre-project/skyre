@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASDropShadowFilterProto::GASDropShadowFilterProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASDropShadowFilterProto)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dde4b0: constructs an object at a1 (vtables, fields, optional vfunc init, refcounted swap at +0x30, sub-object inits); returns a1.
@@ -96,8 +97,8 @@ extern "C" char* sub_140dde4b0(Struct_140dde4b0_a1* self, char* stringContext /*
     int unk10;
 
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = DAT_141a399a8;
-    self->unk20 = DAT_141a399f0;
+    self->unk00 = GASBitmapFilterObject_vftable;
+    self->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;
     self->unk70 = 0;
     self->unk74 = 0x40A00000;
     self->unk78 = 0x40A00000;
@@ -132,9 +133,9 @@ extern "C" char* sub_140dde4b0(Struct_140dde4b0_a1* self, char* stringContext /*
     self->unk128 = 0;
     self->unk130 = 0;
     self->unk140 = 0;
-    self->unk00 = DAT_141a39ec8;
-    self->unk20 = DAT_141a39f10;
-    self->unk108 = DAT_141a39fb8;
+    self->unk00 = GASPrototype_GASDropShadowFilterObject_vftable;
+    self->unk20 = GASPrototype_GASDropShadowFilterObject_vftable_20;
+    self->unk108 = GASPrototype_GASDropShadowFilterObject_vftable_108;
     GASObject_SetConstMemberRaw((char*)&self->unk108, (char*)self, (long long**)stringContext, constructor);
     flags = 0;
     self->unk00 = DAT_141a39fc0;

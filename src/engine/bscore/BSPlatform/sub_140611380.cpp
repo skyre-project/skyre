@@ -9,15 +9,15 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
-extern "C" void* sub_140ce7930(void* self, int id, void* a3, void* a4);
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
-extern "C" bool sub_140ce8260(void* a, void* b);
+extern "C" bool IsVersionNewer(void* a, void* b);  // 140ce8260
 extern "C" void BSFixedString_Release(void* a);  // 140eb1100
 extern "C" unsigned int BSResource_DeleteFile(const void* path);  // 140ec0250
 extern "C" char BSPlatform_FindTableRecord(void* g, void* a, void* b);  // 140610670
-extern "C" void sub_140603ce0(void* a);
-extern "C" void sub_140647570(void* a, void* b, const char* c, void* d);
+extern "C" void DestroyContentIdWithVersion(void* a);  // 140603ce0
+extern "C" void BuildManifestPath(void* a, void* b, const char* c, void* d);  // 140647570
 extern "C" void* DAT_143220e70;
 extern "C" void* DAT_1420b4ce8;
 
@@ -64,25 +64,25 @@ extern "C" unsigned int sub_140611380() {
             rec = records[0] + ((unsigned __int64)index << 6);
             BSPlatform_ContentId_ContentId_Copy(elemRec, (const Rec*)rec);
             Rec_ctor_e7ac0(elemPath, (const Rec*)(rec + 0x28));
-            sub_140ce7930(tableRec, 0, 0, 0);
+            BSPlatform_ContentVersion_ctor(tableRec, 0, 0, 0);
             BSPlatform_ContentId_ContentId_Copy(keyRec, elemRec);
             if (BSPlatform_FindTableRecord(g_InitGlobalManager_ptr, keyRec, tableRec)) {
                 Rec_ctor_e7ac0(pathCopy, elemPath);
-                matched = sub_140ce8260(tableRec, pathCopy);
+                matched = IsVersionNewer(tableRec, pathCopy);
                 FreeBlockAndNull_Member08(pathCopy);
                 if (matched) {
                     pathHandle = 0;
                     pathStr = pathCopy;
                     Rec_ctor_e7ac0(pathCopy, elemPath);
                     BSPlatform_ContentId_ContentId_Copy(keyRec, elemRec);
-                    sub_140647570(keyRec, pathCopy, (const char*)g_pszCreations, &pathHandle);
+                    BuildManifestPath(keyRec, pathCopy, (const char*)g_pszCreations, &pathHandle);
                     BSResource_DeleteFile((const char*)pathHandle);
                     result = 0;
                     BSFixedString_Release(&pathHandle);
                 }
             }
             FreeBlockAndNull_Member08(tableRec);
-            sub_140603ce0(&el);
+            DestroyContentIdWithVersion(&el);
             ++index;
         }
     }
@@ -91,7 +91,7 @@ extern "C" unsigned int sub_140611380() {
         if (savedCount) {
             remaining = savedCount;
             do {
-                sub_140603ce0((char*)cursor);
+                DestroyContentIdWithVersion((char*)cursor);
                 cursor += 0x40;
                 --remaining;
             } while (remaining);

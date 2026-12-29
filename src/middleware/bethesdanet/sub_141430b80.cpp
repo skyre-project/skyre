@@ -30,8 +30,8 @@ using Result = bnet::CallbackParams<bnet::OwnedPointer>;
 extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0: AcquireSRWLockExclusive
 extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250: ReleaseSRWLockExclusive
 extern "C" msvc::SharedPointer* std_shared_ptr_shared_ptr_FromAt18(void* weak, msvc::SharedPointer* result);  // 141305a30: std::weak_ptr::lock
-extern "C" void sub_141309140(void* target, bnet::OwnedPointer* answer);
-extern "C" void sub_1414250e0(void* reporter, int what, long long error, bnet::HttpResponseInfo* response);
+extern "C" void bnet_Session_SetAccountInfo_Locked(void* target, bnet::OwnedPointer* answer);  // 141309140
+extern "C" void bnet_SetStepResult(void* reporter, int what, long long error, bnet::HttpResponseInfo* response);  // 1414250e0
 
 namespace {
 // std::lock_guard on a reader-writer lock
@@ -62,10 +62,10 @@ extern "C" void sub_141430b80(Struct_141430b80_lambda* self /* src: GUESS (high)
     {
         Struct_141430b80_guard guard(&operation->lock);  // src: GUESS (high)
         { Struct_141430b80_shared unused(operation->target); }  // retail locks the weak pointer once without using it
-        sub_1414250e0(operation->reporter, 3, result->error, &result->response);
+        bnet_SetStepResult(operation->reporter, 3, result->error, &result->response);
         if (result->error == 0) {
             Struct_141430b80_shared target(operation->target);  // src: GUESS (high)
-            sub_141309140(target.object, &result->answer);
+            bnet_Session_SetAccountInfo_Locked(target.object, &result->answer);
         }
         operation->progress += operation->step;
     }

@@ -1,4 +1,4 @@
-// name: GetTelemetryStore  // src: GUESS (confidence: low) (the events' "platform" value: from the first setting, else from the second)
+// name: bnet::Telemetry::GetPlatformId  // src: GUESS (confidence: high) (turns the library settings into a number that is written as platform_id and logging_platform_id)
 // Translates the settings of the running game to the number that the telemetry uses for the place it comes from.
 struct Settings;
 extern "C" Settings* bnet_GetLibrarySettings();  // 1412fc810

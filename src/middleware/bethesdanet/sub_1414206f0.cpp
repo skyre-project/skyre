@@ -19,7 +19,7 @@ struct Span {
 
 extern "C" unsigned short sub_14146e810(unsigned short value);  // turns the bytes around
 extern "C" unsigned long long ByteSwap64_6e780(unsigned long long value);  // 14146e780
-extern "C" void* sub_1414189c0(void* self, void* result, Span* header, const void* payload, size_t payloadSize);  // sends both parts
+extern "C" void* bnet_WebSocket_Send(void* self, void* result, Span* header, const void* payload, size_t payloadSize);  // 1414189c0: sends both parts
 
 extern "C" void* sub_1414206f0(void* self, void* result, unsigned short system, unsigned short message, unsigned long long contextId, const void* payload,
                                size_t payloadSize) {
@@ -31,6 +31,6 @@ extern "C" void* sub_1414206f0(void* self, void* result, unsigned short system, 
     header.contextId = ByteSwap64_6e780(contextId);
     bnet::LogHttp(1, "Notification WebSocket - Sending notification to system %u message %u context id %u", system, message, (unsigned int)contextId);
     Span span = {&header, sizeof(header)};
-    sub_1414189c0(self, result, &span, payload, payloadSize);
+    bnet_WebSocket_Send(self, result, &span, payload, payloadSize);
     return result;
 }

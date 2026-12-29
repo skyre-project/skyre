@@ -17,8 +17,8 @@ struct Struct_1415f4760_strField {
 };
 static_assert(sizeof(Struct_1415f4760_strField) == 0x20, "Struct_1415f4760_strField layout");
 }
-extern "C" long long sub_1415d3220();
-extern "C" unsigned long long sub_1415d3280(void* request /* src: GUESS (medium) */);
+extern "C" long long PopMenuViewport();  // 1415d3220
+extern "C" unsigned long long PushMenuViewport(void* request /* src: GUESS (medium) */);  // 1415d3280
 extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
 extern "C" void* DAT_14369ade0;
 extern "C" DebugText* CreateTextField_815b0(void*, void*, void*, void*);  // 1411815b0
@@ -35,8 +35,8 @@ struct Struct_1415f51f0_self {
 };
 static_assert(sizeof(Struct_1415f51f0_self) == 0xE0, "Struct_1415f51f0_self layout");
 }
-extern "C" int crt_memcmp(const void* a, const void* b, unsigned long long n);
-extern "C" void BSStringUtil_ToUpperUTF8(void* str, void* arg);
+extern "C" int crt_memcmp(const void* a, const void* b, unsigned long long n);  // 1415a9804
+extern "C" void BSStringUtil_ToUpperUTF8(void* str, void* arg);  // 1415c09f0
 // 1415c09f0
 namespace {
 struct Str {
@@ -115,8 +115,8 @@ struct Struct_1415f44e0_src {
 static_assert(sizeof(Struct_1415f44e0_src) == 0xE8, "Struct_1415f44e0_src layout");
 }
 extern "C" void sub_1415f4cd0(void*);
-extern "C" unsigned int* UI_TextFormat_ctor(void* dst, void* src);
-extern "C" void* std_vector_void_Reallocate_insert_2cb60(void* vec, void* pos, void* elem);
+extern "C" unsigned int* UI_TextFormat_ctor(void* dst, void* src);  // 140132e40
+extern "C" void* std_vector_void_Reallocate_insert_2cb60(void* vec, void* pos, void* elem);  // 14012cb60
 extern "C" char str_141b58020[];
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
 namespace {
@@ -139,11 +139,11 @@ long long UI_Text::sub_1415f46f0() {
     if (this->debugText != nullptr) {
         if (this->visible != 0) {
             // queue deferred request (MemoryManager::QueueDeferredRequest), then display-state reset
-            sub_1415d3280((void*)this->unk20);
+            PushMenuViewport((void*)this->unk20);
             GFxDrawTextManager_SetDisplayState();
             (*(void (**)(void*))(*(char**)this->debugText + 0x110))(this->debugText);
             // finalize via MemoryManager::ProcessPendingOperations
-            return sub_1415d3220();
+            return PopMenuViewport();
         }
     }
     return vfuncResult;  // src: GUESS (low)

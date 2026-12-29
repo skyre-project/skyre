@@ -10,7 +10,6 @@ struct Opaque_140e37760_oldData;
 
 // Opaque_140e37760_reserved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e37760_reserved;
-// name: BSTArrayBase::Resize  // src: GUESS (confidence: medium) (rounds capacity to multiple of 4, realloc/free via MemoryManager vtable, updates data and cap fields)
 // Resize a pointer+capacity array via the MemoryManager vtable (alloc/realloc/free by count).
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -24,6 +23,7 @@ struct ArrHdr {
 };
 }
 
+// sub_140e37760  name: GArrayDataBase::Reserve  // src: GUESS (confidence: medium) (rounds capacity up to four, then reallocates, allocates or frees the 8 byte element buffer)
 extern "C" void sub_140e37760(Opaque_140e37760_arr* arr /* src: GUESS (medium) */, Opaque_140e37760_reserved* reserved /* src: GUESS (low) */, u64 newCount /* src: GUESS (medium) */) {
     ArrHdr* hdr = (ArrHdr*)arr;  // src: GUESS (medium)
     Opaque_140e37760_oldData* oldData = (Opaque_140e37760_oldData*)hdr->data;  // src: GUESS (medium)

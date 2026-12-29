@@ -30,7 +30,7 @@ extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, u32 want);  /
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" long long hkRootLevelContainer_findObjectByType(long long* self, void* x, long long key);  // 140b2ef70
 extern "C" unsigned int BShkbHkxDB_Demand(char* Source, char** a2, unsigned char a3, void* a4);  // 140bc52e0
-extern "C" void sub_140bc8620(char* base, long long p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
 extern "C" void BSResource_DecRefAndRelease(long long p1);  // 140bc8780
 extern "C" bool BSResourceAssetLoader_ReplicateLastLoadedHandle(_A0x3d37f7d5__BSResourceAssetLoader* a1, void** a2);  // 140be6f10
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -86,7 +86,7 @@ void Release(Entry* entry) {
         const bool isLast = state == kLoadedAndHeldOnce;
         const long before = _InterlockedCompareExchange(&entry->state, isLast ? kUnused : state - 1, state);
         if (before == state) {
-            if (isLast) sub_140bc8620((char*)database->unk1F8, (long long)entry, *(const int*)&database->unk228 + 1);
+            if (isLast) BSResource_EntryQueue_Push_c8620((char*)database->unk1F8, (long long)entry, *(const int*)&database->unk228 + 1);
             return;
         }
         state = before;

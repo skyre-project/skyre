@@ -96,13 +96,13 @@ extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* a1, unsigned int
 extern "C" unsigned int PackageTarget_GetTargType(char* a);  // 1404a5b10
 extern "C" char* PackageTarget_GetTargObject(char* a);  // 1404a5b20
 extern "C" unsigned int PackageTarget_GetTargObjectType(char* a);  // 1404a5b40
-extern "C" unsigned int sub_1404a5b60(char* a);
+extern "C" unsigned int PackageTarget_GetTargRefAlias(char* a);  // 1404a5b60
 extern "C" unsigned* PackageTarget_GetTargReference(char* a, unsigned* out);  // 1404a6610
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" char* TESObjectREFR_GetLinkedRef(char* a, void* b);  // 140302050
 extern "C" int TESPackage_GetObjectTypeFromForm(char* a);  // 14049e030
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" char* BSTScatterTable_Lookup_5d070(void* self, void* key);  // 14045d070
 extern "C" long long BGSProcedureTravelExecState_Init(void* a1, void* a2);  // 1404884f0
 extern "C" void BGSProcedureTravelExecState_Process(char* a1, char* a2, unsigned char a3);  // 140488530
@@ -111,7 +111,7 @@ extern "C" char* BGSEquipSlot_GetLeftHandSlot(void);  // 14038fa30
 extern "C" char* BGSEquipSlot_GetEitherHandSlot(void);  // 14038fa50
 extern "C" char* InventoryChanges_GetObjectbyPackObjType(char* self, unsigned key, int* outCount);  // 140234e50
 extern "C" void Actor_FindASpellToUse(Actor* a1, int a2, bool a3, unsigned* a4);  // 1406d4650
-extern "C" char* sub_14071fe20(char* self);
+extern "C" char* AIProcess_GetCurrentPackageSpell(char* self);  // 14071fe20
 extern "C" char* Actor_GetMagicCaster_91230(char* a1, char* a2);  // 140491230
 extern "C" void ActorEquipManager_EquipObject_dc310(void* p1, Actor* p2, long long p3, long long p4, unsigned p5, long long p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406dc310
 extern "C" void ActorEquipManager_EquipSpell(void*, TESObjectREFR*, void*, void*);  // 1406dc4f0
@@ -302,7 +302,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                 if (!ownerRef)
                     break;
                 unsigned tmp;
-                unsigned k = sub_1404a5b60(src);
+                unsigned k = PackageTarget_GetTargRefAlias(src);
                 spell = HandleTargetForm(ownerRef->GetAliasedRef(&tmp, k));  // src: GUESS (low)
                 goto found;
             }
@@ -362,7 +362,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
             BGSProcedureTravelExecState* aimer = (BGSProcedureTravelExecState*)data->travelState;
             if (!aimer) {
                 BGSProcedureTravelExecState* obj = nullptr;
-                Opaque_14048f1d0_fac* fac = (Opaque_14048f1d0_fac*)BSTScatterTable_Lookup_5d070(sub_14045adc0(), BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);
+                Opaque_14048f1d0_fac* fac = (Opaque_14048f1d0_fac*)BSTScatterTable_Lookup_5d070(BGSProcedureTreeExecStateFactory_QInstance(), BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);
                 if (fac)
                     obj = (BGSProcedureTravelExecState*)((char* (*)(char*))vt((char*)fac)[8 / 8])((char*)fac);
                 data->travelState = obj;
@@ -400,7 +400,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     } else {
                         unsigned err = 0;
                         Actor_FindASpellToUse(actor, kind, dual, &err);
-                        spell = sub_14071fe20((char*)proc);
+                        spell = AIProcess_GetCurrentPackageSpell((char*)proc);
                         data->spell = spell;
                         if (!spell || err)
                             data->findSpellError = err;
@@ -759,7 +759,7 @@ u64 BGSProcedureUseMagic::ProcessLow(u64* arContext /* name src: FO4_PDB */) {
                 if (cached)
                     return ((u64(*)(void* a, void* b, int c))BGSProcedureTravelExecState_Process)((void*)cached, arContext, 0);
                 u64 created = 0;  // src: GUESS (medium)
-                Opaque_140490310_mgr* mgr = (Opaque_140490310_mgr*)sub_14045adc0();  // src: GUESS (low)
+                Opaque_140490310_mgr* mgr = (Opaque_140490310_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
                 u64 obj = ((u64(*)(char* self, u64* keyPtr))BSTScatterTable_Lookup_5d070)((char*)mgr, (u64*)BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low)
                 if (obj)
                     created = (*(u64(**)(void*))(*(char**)obj + 8))((void*)obj);

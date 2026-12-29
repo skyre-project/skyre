@@ -21,7 +21,7 @@ struct Struct_14014ddb0_a2 {
 };
 static_assert(sizeof(Struct_14014ddb0_a2) == 0xC4, "Struct_14014ddb0_a2 layout");
 }
-extern "C" unsigned char sub_140151480(void*, unsigned int);
+extern "C" unsigned char MagicItem_HasEffect(void*, unsigned int);  // 140151480
 extern "C" char DAT_142076030[];
 
 extern "C" bool sub_14014ddb0(Struct_14014ddb0_a1* target /* src: GUESS (medium) */, Struct_14014ddb0_a2* a2) {
@@ -32,5 +32,5 @@ extern "C" bool sub_14014ddb0(Struct_14014ddb0_a1* target /* src: GUESS (medium)
         return true;
     if (((a2->unk68 >> 18) & 1) == 0)
         return true;
-    return sub_140151480(target, 0x40000) == 0;
+    return MagicItem_HasEffect(target, 0x40000) == 0;
 }

@@ -91,7 +91,7 @@ static_assert(sizeof(Struct_140fc9ec0_table) == 0x20, "Struct_140fc9ec0_table la
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" unsigned int NiBinaryStream_PutS(void* a1, const void* a2);  // 140eae250
-extern "C" void sub_14019d710(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(void* base, void* val, unsigned int param3);  // 14019d710
 
 extern "C" char* DAT_14219dee8;
 extern "C" long long DAT_142077698;
@@ -128,7 +128,7 @@ struct EntryPtr {
                     if (v == 0x30000001) {
                         char* mgr = base + 0x1F8;  // src: GUESS (medium)
                         unsigned int arg3 = *(unsigned int*)&((Struct_140fc9ec0_EntryPtr_mgr*)mgr)->unk30 + 1;  // src: GUESS (medium)
-                        sub_14019d710(mgr, c, arg3);
+                        BSResource_EntryDB_QueueReleasedEntry(mgr, c, arg3);
                         break;
                     }
                 } else {

@@ -47,7 +47,7 @@ struct IAllocatorFunctor {
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
-extern "C" void sub_14057ebe0(void* a1);
+extern "C" void MarketplaceMenu_StartForMissingContent(void* a1);  // 14057ebe0
 extern "C" char BSTArray_BSFixedString_assign(BSTArr* a1, BSTArr* a2);  // 140581c10
 extern "C" void BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(void* a1, void* a2);  // 14062a670
 extern "C" void* LoadGameMissingContentCallBack_dtor_2e0a0(void* a1, char a2);  // 14062e0a0
@@ -272,7 +272,7 @@ void LoadGameUnrecognizedContentCallBack::Run(bool confirmed /* src: GUESS (medi
             *(uint8_t*)&appMain->resetGame = 1;
         } else {
             ((Struct_14062d810_DAT_143223e60*)pSaveLoadManager)->unk2B1 = 1;
-            sub_14057ebe0(&this->unrecognizedContent);
+            MarketplaceMenu_StartForMissingContent(&this->unrecognizedContent);
         }
     } else {
         BSStringGuardNoZero contentText;  // src: GUESS (low)

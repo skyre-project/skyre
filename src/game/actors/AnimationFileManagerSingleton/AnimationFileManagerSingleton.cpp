@@ -83,13 +83,13 @@ struct Loader;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1420c5cf8;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
-extern "C" long long sub_140be94d0(AnimationFileManagerSingleton* self);
-extern "C" bool sub_140be9b10(char* self);
+extern "C" long long AnimationFileManagerSingleton_ProcessQueuedAnimations(AnimationFileManagerSingleton* self);  // 140be94d0
+extern "C" bool BSAnimationSetRequest_IsCompleted(char* self);  // 140be9b10
 extern "C" bool AnimationFileManagerSingleton_ProcessPendingLoadRequests(Loader* self, int arg);  // 140be9e90
 extern "C" void BSTArray_AppendRefcounted(long long* arr, long long* src);  // 140beb3b0
-extern "C" void sub_140bebc80(char* p);
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(char* p);  // 140bebc80
 extern "C" void AnimationFileManagerSingleton_RemoveReleasedEntries(char* self, void* src);  // 140bea760
-extern "C" bool sub_140beba00(char* self, void* out);
+extern "C" bool BSTPriorityQueue_Pop(char* self, void* out);  // 140beba00
 namespace {
 
 struct TagScope {
@@ -170,7 +170,7 @@ struct Entry12 {
 extern "C" char* DAT_1432045f0;
 extern "C" uint32_t* BShkbAnimationGraph_GetProjectDBEntry(BShkbAnimationGraph* a1, unsigned short a2);  // 140bd0660
 extern "C" void sub_140be90e0(AnimationFileManagerSingleton* a1, void* a2);
-extern "C" void sub_140bc8620(char* base, long long p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
 namespace {
 struct TagScope_140be8940 {
     unsigned old;
@@ -218,7 +218,7 @@ struct RefItemGuard {
                     cur = _InterlockedCompareExchange(rc, 0x40000000, 0x30000001);
                     if (cur == 0x30000001) {
                         char* base = g + 0x1F8;
-                        sub_140bc8620(base, v, *(unsigned int*)&((Struct_140be8460_RefItemGuard_140be8b30_base*)base)->unk30 + 1);
+                        BSResource_EntryQueue_Push_c8620(base, v, *(unsigned int*)&((Struct_140be8460_RefItemGuard_140be8b30_base*)base)->unk30 + 1);
                         break;
                     }
                 } else {
@@ -258,7 +258,7 @@ struct RefItemGuard_140be8b30 {
                     cur = _InterlockedCompareExchange(rc, 0x40000000, 0x30000001);
                     if (cur == 0x30000001) {
                         char* base = g + 0x1F8;
-                        sub_140bc8620(base, v, *(unsigned int*)&((Struct_140be8460_RefItemGuard_140be8b30_base*)base)->unk30 + 1);
+                        BSResource_EntryQueue_Push_c8620(base, v, *(unsigned int*)&((Struct_140be8460_RefItemGuard_140be8b30_base*)base)->unk30 + 1);
                         break;
                     }
                 } else {
@@ -294,7 +294,7 @@ unsigned AnimationFileManagerSingleton::Shutdown() {
 
     char* lockA = (char*)&this->lockB;  // src: GUESS (medium) first spin lock at +0x14
     BSRecursiveLock_Lock((unsigned*)lockA, 0);
-    sub_140be94d0(this);
+    AnimationFileManagerSingleton_ProcessQueuedAnimations(this);
     ReleaseSpin(lockA);
 
     if (bShouldProcessRequests_Animation) {
@@ -302,12 +302,12 @@ unsigned AnimationFileManagerSingleton::Shutdown() {
         BSRecursiveLock_Lock((unsigned*)lockB, 0);
         long long* slot = (long long*)&this->activeRequest;  // src: GUESS (medium) shared slot at +0x80
         if (*slot) {
-            if (sub_140be9b10((char*)*slot)) {
+            if (BSAnimationSetRequest_IsCompleted((char*)*slot)) {
                 BSTArray_AppendRefcounted((long long*)&this->completedRequests, slot);
                 long long loaded = *slot;  // src: GUESS (medium) value taken out of the slot
                 if (loaded) {
                     *slot = 0;
-                    sub_140bebc80((char*)loaded);
+                    BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((char*)loaded);
                 }
             }
         }
@@ -317,7 +317,7 @@ unsigned AnimationFileManagerSingleton::Shutdown() {
         out.p = nullptr;
         volatile long* outRef = nullptr;  // src: GUESS (medium) reference to release at the end
         if (!*slot) {
-            bool ok = sub_140beba00((char*)&this->requestQueue, &out);  // src: GUESS (medium) success flag from lookup
+            bool ok = BSTPriorityQueue_Pop((char*)&this->requestQueue, &out);  // src: GUESS (medium) success flag from lookup
             outRef = out.p;
             if (ok) {
                 volatile long* oldRef = (volatile long*)*slot;  // src: GUESS (medium) previous slot value
@@ -327,12 +327,12 @@ unsigned AnimationFileManagerSingleton::Shutdown() {
                         outRef = out.p;
                     }
                     *slot = (long long)outRef;
-                    sub_140bebc80((char*)oldRef);
+                    BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((char*)oldRef);
                 }
                 AnimationFileManagerSingleton_ProcessPendingLoadRequests((Loader*)*slot, out.idx);
             }
         }
-        sub_140bebc80((char*)outRef);
+        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((char*)outRef);
         ReleaseSpin(lockB);
     }
 
@@ -406,7 +406,7 @@ unsigned int AnimationFileManagerSingleton::Load(Opaque_140be87d0_hkbContext* hk
     SpinLockGuard lockGuard((unsigned*)&this->lockB);  // src: GUESS (medium) (RAII guard around lockB)
     TagScope_140be87d0 tagGuard(0x3A);  // src: GUESS (medium) (RAII TLS tag scope)
 
-    sub_140be94d0(this);
+    AnimationFileManagerSingleton_ProcessQueuedAnimations(this);
     bool res = false;  // src: GUESS (high) (returned as the result)
     Entry12 entry = {0, 0};  // src: GUESS (medium) (64+32 bit key passed to sub_140be8cc0/sub_140be9260)
     int outVal = 4;  // src: GUESS (medium) (out param of sub_140be8cc0, stored to userData)
@@ -416,7 +416,7 @@ unsigned int AnimationFileManagerSingleton::Load(Opaque_140be87d0_hkbContext* hk
         if (*(uint64_t*)&this->currentAnimation != 0 &&
             entry.hi == ((Struct_140be87d0_this*)this)->unk30 &&
             entry.lo == ((Struct_140be87d0_this*)this)->unk28) {
-            sub_140be94d0(this);
+            AnimationFileManagerSingleton_ProcessQueuedAnimations(this);
         }
         this->ReleaseAnimation((int*)&entry);
     }
@@ -477,7 +477,7 @@ AnimationFileManagerSingleton* AnimationFileManagerSingleton::DeletingDtor(unsig
     SKD_FN(140beb220);
     (*(void**)this) = AnimationFileManagerSingleton_vftable;
     sub_140beafd0((char*)&this->completedRequests);
-    sub_140bebc80((char*)this->activeRequest);
+    BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((char*)this->activeRequest);
     sub_140beae10((char*)&this->requestQueue);
     AnimationFileManagerSingleton_ReleaseAllEntries((char*)&this->loadedAnimations);
     if (this->queuedAnimations.data) {
@@ -500,7 +500,7 @@ AnimationFileManagerSingleton* AnimationFileManagerSingleton::DeletingDtor(unsig
             }
             refCount = _InterlockedCompareExchange((volatile long*)&anim->unk0C, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
-        sub_140bc8620((char*)&manager->unk1F8, (long long)anim, manager->unk228 + 1);
+        BSResource_EntryQueue_Push_c8620((char*)&manager->unk1F8, (long long)anim, manager->unk228 + 1);
     }
 done:
     g_pAnimationFileManagerSingleton = 0;

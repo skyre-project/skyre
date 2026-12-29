@@ -2,7 +2,7 @@
 // sub_140dd5140: checks GFx _global.gfx_ime_candidate_list_state via vtbl+0x88 and sub_140d48630; returns true if result is 2.0
 #include "types/GFxIMEManager.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-extern "C" void* sub_140d48630(void*, int);
+extern "C" void* GFxMovieRoot_GetLevelMovie(void*, int);  // 140d48630
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 
 extern "C" bool sub_140dd5140(GFxIMEManager* a1) {
@@ -25,7 +25,7 @@ extern "C" bool sub_140dd5140(GFxIMEManager* a1) {
         g.d = 0.0;
     }
     bool r = false;
-    if (sub_140d48630(*(void**)a1->pImpl, 0x270f)) {
+    if (GFxMovieRoot_GetLevelMovie(*(void**)a1->pImpl, 0x270f)) {
         if (g.d == 2.0)
             r = true;
     }

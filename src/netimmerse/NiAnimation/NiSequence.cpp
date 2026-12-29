@@ -27,7 +27,7 @@ extern "C" void NiObject_LinkObject();  // 140edc7a0
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
-extern "C" long long sub_140f87fc0(clib::NiTArray<void>* self, unsigned int newCount);
+extern "C" long long NiTArray_SetSize_87fc0(clib::NiTArray<void>* self, unsigned int newCount);  // 140f87fc0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -55,7 +55,7 @@ struct NiPtr {
 };
 }
 extern "C" void crt_NiFree(char* a);  // 140eaca30
-extern "C" long long sub_140f72890(volatile long** p);
+extern "C" long long NiPointer_NiTransformController_dtor(volatile long** p);  // 140f72890
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(__int64 aw1);  // 1415a7f50
 extern "C" char vtbl_1417fffb8[];
@@ -87,10 +87,10 @@ extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct NiStream_140f87430;
-extern "C" NiStream_140f87430* NiStream_ctor(void* p);
-extern "C" void NiStream_dtor_e3be0(void* param_1);
-extern "C" unsigned char NiStream_Load_e4030(char* self, const char* path);
-extern "C" void NiSequence_CreateFromKFFile_874e0(NiStream_140f87430* self, unsigned int a2, void* a3, const char* a4);
+extern "C" NiStream_140f87430* NiStream_ctor(void* p);  // 140ee3980
+extern "C" void NiStream_dtor_e3be0(void* param_1);  // 140ee3be0
+extern "C" unsigned char NiStream_Load_e4030(char* self, const char* path);  // 140ee4030
+extern "C" void NiSequence_CreateFromKFFile_874e0(NiStream_140f87430* self, unsigned int a2, void* a3, const char* a4);  // 140f874e0
 // 140f874e0
 namespace {
 struct Scope {
@@ -146,7 +146,7 @@ struct NiPtrGuard {
 }
 struct MemoryManager;
 struct NiObject;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4f908[];
@@ -179,7 +179,7 @@ struct Obj {
         F(unsigned long long, 0x10) = 0;
         ((long long (*)(void* a1, unsigned int a2))NiTArray_char_ptr64_NiTMallocInterface_char_ptr64_SetSize)(d + 0x18, 0xc);
         F(unsigned short, 0x2e) = 0xc;
-        ((long long (*)(void* self, unsigned int n))sub_140f87fc0)(d + 0x30, 0xc);
+        ((long long (*)(void* self, unsigned int n))NiTArray_SetSize_87fc0)(d + 0x30, 0xc);
         F(unsigned short, 0x46) = 0xc;
         RefObj_140f878d0* r = F(RefObj_140f878d0*, 0x48);
         if (r) {
@@ -259,7 +259,7 @@ void NiSequence::LinkObject(NiStream* s) {
     }
 
     unsigned int count = this->objectName.freeIdx;  // src: GUESS (medium) (controller count)
-    sub_140f87fc0(&this->ctrl, count);
+    NiTArray_SetSize_87fc0(&this->ctrl, count);
 
     unsigned int i = 0;  // src: GUESS (high) (loop index over controllers)
     if (count) {
@@ -381,7 +381,7 @@ void NiSequence::Destruct() {
     char* ctrlData = (char*)(this->ctrl.data);  // src: GUESS (medium) controller data array
     if (ctrlData) {
         uint64_t* header = (uint64_t*)(ctrlData - 8);  // src: GUESS (high) allocation header holds element count
-        CRT_EHVectorDestructorIterator(ctrlData, 8, *header, (void (*)(void*))sub_140f72890);
+        CRT_EHVectorDestructorIterator(ctrlData, 8, *header, (void (*)(void*))NiPointer_NiTransformController_dtor);
         operator_delete_array_sized((__int64)header);
     }
 
@@ -422,7 +422,7 @@ void* NiSequence::Construct(const char* name /* src: GUESS (medium) */, unsigned
     }
     NiTArray_char_ptr64_NiTMallocInterface_char_ptr64_SetSize((char*)&self->objectName, value);
     self->objectName.growthSize = shortValue;
-    sub_140f87fc0(&self->ctrl, value);
+    NiTArray_SetSize_87fc0(&self->ctrl, value);
     self->ctrl.growthSize = shortValue;
     NiRefObject* refObj = (NiRefObject*)self->textKeys;  // src: GUESS (medium) refcounted object, count at +8
     if (refObj) {

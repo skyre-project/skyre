@@ -1,4 +1,4 @@
-// name: BSTArray<BSPathingGoal,BSTArrayHeapAllocator>::~BSTArray<BSPathingGoal,BSTArrayHeapAllocator>  // src: FO4_PDB (??1?$BSTArray@VBSPathingGoal@@VBSTArrayHeapAllocator@@@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 19.2, 16.0 above the next one)
+// name: BSTArray<BSPathingGoal,BSTArrayHeapAllocator>::~BSTArray  // src: GUESS (confidence: high) (destroys each BSPathingGoal, frees the heap block, then both array bases)
 // Tears down elemArray's element array (stride 0x50) and count, then calls sub_140ce0f30 on exit.
 #include "types/_nested.h"
 #include <stdint.h>

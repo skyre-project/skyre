@@ -2,7 +2,7 @@
 // Normalize dir, get the origin offset along -dir via sub_1405691d0, then combine with xform into out.
 #include <intrin.h>
 
-extern "C" void CombatUtilities_CalculateMovementAngle(float* out /* src: GUESS (medium) */, float* a /* src: GUESS (low) */, float* v /* src: GUESS (medium) */);  // 1405691d0
+extern "C" void CombatUtilities_GetCapsuleSupportPoint(float* out /* src: GUESS (medium) */, float* a /* src: GUESS (low) */, float* v /* src: GUESS (medium) */);  // 1405691d0
 
 extern "C" float* sub_14056b320(float* out /* src: GUESS (medium) */, float* xform /* src: GUESS (low) */,
                                 float* origin /* src: GUESS (low) */, float* dir /* src: GUESS (medium) */) {
@@ -27,7 +27,7 @@ extern "C" float* sub_14056b320(float* out /* src: GUESS (medium) */, float* xfo
     negDir[0] = -dirX;
     negDir[1] = -dirY;
     negDir[2] = -dirZ;
-    CombatUtilities_CalculateMovementAngle(rel, origin, negDir);
+    CombatUtilities_GetCapsuleSupportPoint(rel, origin, negDir);
     float resY = (normY * xform[4] + xform[2]) - rel[1];  // src: GUESS (low)
     float resZ = (normZ * xform[4] + xform[3]) - rel[2];  // src: GUESS (low)
     out[0] = (normX * xform[4] + xform[1]) - rel[0];

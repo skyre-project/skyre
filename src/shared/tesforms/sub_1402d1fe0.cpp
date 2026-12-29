@@ -1,4 +1,4 @@
-// name: TESObjectCELL::ProcessCellReferenceHandle  // src: GUESS (confidence: low) (type-checks form, dispatches on mode, queues model, then calls RebuildReferenceScene on a cell and r)
+// name: TESObjectCELL::AttachReferenceModelInPass  // src: GUESS (confidence: medium) (AttachModels visitor: pass 0 takes room, bound and portal markers, pass 1 the rest; queues and attaches 3D)
 #include "types/NiRefObject.h"
 #include "types/Struct_14017bca0.h"
 #include "types/TESObjectREFR.h"
@@ -33,7 +33,7 @@ extern "C" long long DAT_1431df250;
 extern "C" long long DAT_1431df240;
 extern "C" long long DAT_1431df258;
 extern "C" long long DAT_14219e5e8;
-extern "C" long long sub_14017bca0(void* param_1);
+extern "C" long long NiPointer_TESObjectREFR_dtor(void* param_1);  // 14017bca0
 extern "C" void TESObjectCELL_AttachReference3D(long long param_1, long long* param_2);  // 1402d77d0
 extern "C" void ModelLoader_QueueReference(void* param_1, TESObjectREFR* param_2, unsigned int param_3, char param_4);  // 140195c90
 extern "C" bool TESObjectREFR_IsProceduralWater(TESObjectREFR* self);  // 1402e3f50
@@ -46,7 +46,7 @@ extern "C" long long sub_1402d1fe0(int** dispatch /* src: GUESS (low) */, Struct
         int mode = **dispatch;  // src: GUESS (low)
         if (mode) {
             if (mode == 1 && isMatchingType) {
-                sub_14017bca0(formSlot);
+                NiPointer_TESObjectREFR_dtor(formSlot);
                 return 1;
             }
         } else if (!isMatchingType) {

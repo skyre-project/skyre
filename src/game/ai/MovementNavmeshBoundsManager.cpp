@@ -14,8 +14,8 @@ struct Struct_141212790_item {
 static_assert(sizeof(Struct_141212790_item) == 0x8, "Struct_141212790_item layout");
 }
 struct IAllocatorFunctor;
-extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
+extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 namespace {
 struct FunctorObj {
@@ -69,9 +69,9 @@ static_assert(sizeof(Struct_141212860_obj) == 0x2C8, "Struct_141212860_obj layou
 }
 // Opaque_141212860_lockGuard: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141212860_lockGuard;
-extern "C" void operator_delete_sized(void* block, unsigned long long size);
-extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
-extern "C" void sub_141212bf0(void* p);
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
+extern "C" void BSTArray_dtor_12bf0(void* p);  // 141212bf0
 
 // sub_141212790  name: MovementNavmeshBoundsManager::AddOperation  // src: FO4_PDB (?AddOperation@MovementNavmeshBoundsManager@@QEAA_NAEAV?$BSTSmartPointer@VNavmeshBoundsBuildObstacleOperation@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.6, gap 14.3)
 // Lock-guarded BSTArray insert of *a2 (AddRef'd), guard released via RAII; returns 1.
@@ -121,7 +121,7 @@ unsigned MovementNavmeshBoundsManager::RemoveAllPendingOperations() {
                             BSPathingLocation_dtor_b6ab0((char*)&obj->unk2C0);
                         } catch (...) { throw; }
                         try {
-                            sub_141212bf0((char*)&obj->unk08);
+                            BSTArray_dtor_12bf0((char*)&obj->unk08);
                         } catch (...) { throw; }
                         operator_delete_sized((void*)obj, 0x2f8);
                     }

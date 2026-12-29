@@ -2,6 +2,7 @@
 // sub_140e090f0: text-character record setup; allocates 0x68-byte object, traces, dispatches.
 #include "types/Struct_140d271d0.h"
 #include "types/Struct_140e090f0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140e090f0_ownerHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -67,7 +68,7 @@ extern "C" void sub_140e090f0(void* ownerRaw /* src: GUESS (low) */, unsigned in
     Struct_140e090f0_task* task = (Struct_140e090f0_task*)alloc;  // src: GUESS (medium)
     if (alloc) {
         task->unk10 = 0;
-        (task->unk00) = DAT_141a2b938;
+        (task->unk00) = GFxResource_vftable;
         (task->unk08) = 1;
         task->unk18 = 0x40000;  // raw store, unk18 is not a 4-byte field
         (task->unk00) = DAT_141a3c950;

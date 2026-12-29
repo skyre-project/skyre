@@ -2,6 +2,7 @@
 // Destructor-style cleanup: sets vptr, releases held object, runs member dtors, optionally frees (size 0x23040).
 #include "types/Struct_141328320.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141af2bd8[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
@@ -10,7 +11,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_141365550(void* self, char a2) {
     Struct_141328320* p = (Struct_141328320*)self;
-    p->unk00 = DAT_141af2bd8;
+    p->unk00 = bnet_Mods_CollectionRequest_Base_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&p->unk23030);
     if (fn)
         fn(p->unk23028);

@@ -73,14 +73,14 @@ struct Struct_1415c5000_selectedEntry {
 };
 static_assert(sizeof(Struct_1415c5000_selectedEntry) == 0x88, "Struct_1415c5000_selectedEntry layout");
 }
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 
 extern "C" long long sub_1415c5000(DetailsPageEntry* menuObj /* src: GUESS (low) */, bool focused /* src: GUESS (medium) */) {
     Struct_1415c5000* const self_ = (Struct_1415c5000*)menuObj;
     Struct_1415c5000_self* self = (Struct_1415c5000_self*)menuObj;
     Struct_1415c5000_result* result;
     if (focused && !*(char*)&self->unk9C)
-        sub_1415c1cc0(3u, "UIMenuFocus", nullptr, 0);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuFocus", nullptr, 0);
     Struct_1415c5000_focusTween* focusTween = (Struct_1415c5000_focusTween*)*(char**)&self_->unkB0;  // src: GUESS (medium) (tween block for the first focus target)
     *(char*)&self->unk9C = focused;
     float targetAlpha = focused ? 1.0f : 0.25f;  // src: GUESS (medium) (focused -> full, unfocused -> dimmed)

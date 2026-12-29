@@ -3,6 +3,7 @@
 #include "havok_bit_flags.h"
 #include "havok_gp_job_queue.h"
 #include "havok_thread_heap.h"
+#include "global_names.h"
 
 struct HardwareInfo {  // hkHardwareInfo
     int numThreads;
@@ -54,7 +55,7 @@ extern "C" havok::GpJobQueue* sub_141162380(havok::GpJobQueue* self, int numThre
     if (numThreads > 1) {
         for (int i = 0; i < numThreads; ++i) {
             self->threads.items[i] = NewThread();
-            hkThread_startThread(self->threads.items[i], hkgpJobQueue_threadStart, self, DAT_1419bfc31, 0);
+            hkThread_startThread(self->threads.items[i], hkgpJobQueue_threadStart, self, str_Empty_21, 0);
         }
     }
     return self;

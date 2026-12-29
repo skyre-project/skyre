@@ -2,6 +2,7 @@
 // Adds the session's token to a request. Without a token the request fails, unless it does not need one. The session's share
 // ends here.
 #include "bnet_request.h"
+#include "global_names.h"
 
 struct HttpRequest {
     struct Vtbl {
@@ -23,7 +24,7 @@ extern "C" void sub_1413d49e0(HttpRequest* request, msvc::SharedPointer* session
     constexpr long long kNoSessionToken = 0x3000000000001;
     if (bnet_Session_HasText18_Locked(session->object)) {
         const char* token = bnet_Session_GetText_Locked_08c10(session->object);
-        bnet_Request_AddHeader_Text(request, &DAT_1420d61c8, &token);
+        bnet_Request_AddHeader_Text(request, &g_pwszHeaderSessionToken, &token);
     } else if (!isOptional) {
         request->vtbl->SetError(request, kNoSessionToken);
         request->vtbl->SetMessage(request, "Session token required. This API requires a logged-in player.");

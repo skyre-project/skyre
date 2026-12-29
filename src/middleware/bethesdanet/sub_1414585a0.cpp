@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::CustomData::ObjectValue::ObjectValue_Copy  // src: GUESS (confidence: medium) (ctor -- sets vtables, copies dword +8, inits sub-object at +0x10 via two retail routines, returns this)
 // sub_1414585a0: ctor -- sets vtables, copies dword +8, inits sub-object at +0x10 via two retail routines, returns this.
 
@@ -30,7 +31,7 @@ extern "C" void bnet_FixedVector_unsigned_char_assign(void* dst, void* src);  //
 
 extern "C" long long sub_1414585a0(Struct_1414585a0_a1* a1, Struct_1414585a0_a2* a2) {
     try {
-        a1->unk00 = DAT_141b10480;
+        a1->unk00 = bnet_CustomData_Value_vftable;
         a1->unk08 = a2->unk08;
         a1->unk00 = DAT_141b1a888;
         std_vector_ctor_58310(&a1->unk10, &a2->unk10);

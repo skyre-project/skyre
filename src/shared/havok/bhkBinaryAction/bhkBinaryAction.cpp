@@ -191,7 +191,7 @@ struct TagScope {
 };
 }
 extern "C" bool bhkAction_RemoveFromCurrentWorld(bhkAction* a1);  // 1410932b0
-extern "C" __int64 sub_14104b6d0(bhkSerializable* a1);
+extern "C" __int64 bhkWorld_GetFixedhkpRigidBody(bhkSerializable* a1);  // 14104b6d0
 extern "C" void hkpBinaryAction_setEntityB(char* self, char* a2);  // 140c2e480
 namespace {
 struct TagScope_1410edd40 {
@@ -422,7 +422,7 @@ unsigned int bhkBinaryAction::RemoveFromWorld() {
         if (refObj) {
             refField38 = ((Struct_1410edd40_refObj*)refObj)->unk38;
         }
-        if (refField38 == sub_14104b6d0(worldData)) {
+        if (refField38 == bhkWorld_GetFixedhkpRigidBody(worldData)) {
             hkReferencedObject* refObjAgain = this->referencedObject;  // src: GUESS (low)
             if (refObjAgain) {
                 hkpBinaryAction_setEntityB((char*)refObjAgain, nullptr);

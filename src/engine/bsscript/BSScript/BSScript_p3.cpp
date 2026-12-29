@@ -81,7 +81,7 @@ struct BSStringPool__Entry;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void BSTArray_dtor_c6d50(void* p);  // 1414c6d50
-extern "C" bool sub_1414ca1a0(void* self, void* key, void* out);
+extern "C" bool BSTHashMap_GetAt(void* self, void* key, void* out);  // 1414ca1a0
 extern "C" void* sub_1414c6710(void* self, void* p);
 extern "C" char BSTScatterTable_InsertOrUpdate_c5a40(void* a, void* b, void* out, char scratch);  // 1414c5a40
 extern "C" long long BSScript_LookupOrInsertRefCounted(Struct_1414c91e0_owner* owner /* src: GUESS (medium) */,
@@ -174,7 +174,7 @@ long long BSScript::LookupOrInsertRefCounted(void* owner__p, s64* value /* src: 
         _InterlockedIncrement(&entry->unk00);
         held_ref = (Struct_1414c91e0_held_ref*)entry;
         found = 0;
-        unsigned char ok = sub_1414ca1a0(owner->unk00, (char*)&entry->unk08, &found);  // src: GUESS (low)
+        unsigned char ok = BSTHashMap_GetAt(owner->unk00, (char*)&entry->unk08, &found);  // src: GUESS (low)
         if (!ok || found == nullptr) {
             if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);

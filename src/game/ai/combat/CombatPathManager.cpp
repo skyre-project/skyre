@@ -27,11 +27,11 @@ namespace {
 }
 extern "C" void* DAT_143254a80;
 extern "C" char DAT_1420b9fb8[];
-extern "C" unsigned int* BSReadWriteLock_ctor(void* p);
+extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 // sub_1408dc9a0: calls sub_1408dd5f0(a1+0x18), zeroes qword DAT_143254a80, returns callee result.
 namespace {
 }
-extern "C" long long CombatPathManager_QueuedPathData_dtor(void* p);
+extern "C" long long CombatPathManager_QueuedPathData_dtor(void* p);  // 1408dd5f0
 struct MemoryManager;
 struct MovementControllerAI;
 namespace {
@@ -60,19 +60,19 @@ struct Struct_1408dc9d0_keyObj {
 };
 static_assert(sizeof(Struct_1408dc9d0_keyObj) == 0xC, "Struct_1408dc9d0_keyObj layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" char* BSTArrayBase_ctor(void* p);
-extern "C" void BSReadWriteLock_LockForWrite(void* lock);
-extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void operator_delete_sized(void* p, unsigned long long size);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
+extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
+extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" char* sub_1411f2d90(void* tbl);
-extern "C" bool BSPathManager_BuildPath(void* tbl, void* key, void* out, bool flag);
-extern "C" void BSTScatterTable_Insert_dd390(void* self, void* a, void* b, void* c);
-extern "C" void BSPathingSolution_dtor(MovementControllerAI* p);
-extern "C" void ReleaseRefCountedArrayElements(void* p);
+extern "C" bool BSPathManager_BuildPath(void* tbl, void* key, void* out, bool flag);  // 1411f30e0
+extern "C" void BSTScatterTable_Insert_dd390(void* self, void* a, void* b, void* c);  // 1408dd390
+extern "C" void BSPathingSolution_dtor(MovementControllerAI* p);  // 1411d7300
+extern "C" void ReleaseRefCountedArrayElements(void* p);  // 14071c030
 extern "C" void dtor_14178dcb0(void);
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -95,7 +95,7 @@ struct Held {
 struct Opaque_1408dcd70_context;
 // Opaque_1408dcd70_flagArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408dcd70_flagArg;
-extern "C" bool CombatPathManager_GetPath_dcdd0(void* a, void* b, void* out, void* c);
+extern "C" bool CombatPathManager_GetPath_dcdd0(void* a, void* b, void* out, void* c);  // 1408dcdd0
 // 1408dcdd0
 namespace {
 // Local strong ref: releases the held object (refcount at +8) on scope exit.
@@ -111,9 +111,9 @@ struct RefSlot {
 }
 namespace {
 }
-extern "C" unsigned char sub_1408dda00(void* a1, void* a2, void* a3);
-extern "C" void BSReadWriteLock_LockForRead(void* lock);
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);
+extern "C" unsigned char BSTHashMapBase_GetAt_dda00(void* a1, void* a2, void* a3);  // 1408dda00
+extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 // 1415a743c
 namespace {
 
@@ -186,8 +186,8 @@ struct Struct_1408dcf80_loCur {
 };
 static_assert(sizeof(Struct_1408dcf80_loCur) == 0xC, "Struct_1408dcf80_loCur layout");
 }
-extern "C" char* MovementAvoidBoxResult_Init(void* a);
-extern "C" bool BSActorPathingMessageQueue_TryPop(void* self, void* arg);
+extern "C" char* MovementAvoidBoxResult_Init(void* a);  // 1411f29d0
+extern "C" bool BSActorPathingMessageQueue_TryPop(void* self, void* arg);  // 1411f2cc0
 // 1415a743c
 namespace {
 struct PairGuard {
@@ -396,7 +396,7 @@ bool CombatPathManager::GetPath_1408dcdd0(CombatPath* key /* src: GUESS (low) */
     SmartTuple tup;  // src: GUESS (medium)
     {
         LockGuard lg((unsigned*)&self->lock);  // src: GUESS (medium)
-        unsigned char ok = sub_1408dda00(&self->pathMap.pad08, &key, &tup);  // src: GUESS (medium)
+        unsigned char ok = BSTHashMapBase_GetAt_dda00(&self->pathMap.pad08, &key, &tup);  // src: GUESS (medium)
         lg.~LockGuard();  // early unlock; the guard must not unlock again at scope end
         lg.lock = nullptr;
         if (ok) {
@@ -455,7 +455,7 @@ __int64 CombatPathManager::UpdatePath(CombatPath* key /* src: GUESS (low) */) {
     PairGuard guard = {0, 0, 0};  // src: GUESS (low)
 
     BSReadWriteLock_LockForRead(lockA);
-    ok = sub_1408dda00(pairObj, &keyIn, &guard);  // src: GUESS (low)
+    ok = BSTHashMapBase_GetAt_dda00(pairObj, &keyIn, &guard);  // src: GUESS (low)
     if (lockA)
         BSReadWriteLock_UnlockForRead(lockA);
     if (ok) {
@@ -509,7 +509,7 @@ unsigned char CombatPathManager::GetPathData(s64 inValue /* src: GUESS (low) */,
     try {
         s64 argCopy = inValue;  // src: GUESS (low) passed by address to callee
         BSReadWriteLock_LockForRead(rwLock);  // BSReadWriteLock::LockForRead
-        result = sub_1408dda00(&self->pathMap.pad08, &argCopy, ctx);
+        result = BSTHashMapBase_GetAt_dda00(&self->pathMap.pad08, &argCopy, ctx);
     } catch (...) {
         throw;
     }

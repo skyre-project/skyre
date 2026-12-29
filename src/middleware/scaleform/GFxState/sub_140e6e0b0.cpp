@@ -3,6 +3,7 @@
 #include "types/GFxFontCacheManagerImpl.h"
 #include "gfx_hash.h"
 #include "gfx_object.h"
+#include "global_names.h"
 
 // Storage that grows by pages; the link comes after the entries of a page.
 template <size_t kLinkOffset>
@@ -37,8 +38,8 @@ extern "C" GFxFontCacheManagerImpl* sub_140e6e0b0(GFxFontCacheManagerImpl* self,
     gfx::FreeHashTable<0x18>(&self->KnownFonts);
     GFxGlyphRasterCache_dtor(member(0x90));
     FreePages<0xFE0>(self->BatchPackageStorage);
-    self->FrameHandler = DAT_141a3bc78;
-    self->FontDisposer = DAT_141a3fd60;
+    self->FrameHandler = GRendererEventHandler_vftable;
+    self->FontDisposer = GFxFontResource_DisposeHandler_vftable;
     gfx::FinishDelete(self, flags, 0xED8);
     return self;
 }

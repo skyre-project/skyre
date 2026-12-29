@@ -1,4 +1,4 @@
-// name: MovementSelectIdleUtils::BuildIdleSelectionRecord  // src: GUESS (confidence: low) (packs three vectors and a 0x15-dword block into out, sets out[0]=1, called from SelectClosestIdleToP)
+// name: MovementCorrection::SetupCorrectionTargetPosVelAndIdle  // src: LE_MAP (matched by reading the code, confidence: high: stores the correction kind, an idle result and four vectors; only this overload takes four)
 // sub_141218a40: packs a record from six sources (a3,a4,a5 3-dword; a2 0x15-dword block; a6 3-dword); sets tag = 1.
 // Returns the last dword read (a2[0x12]) in eax.
 namespace {

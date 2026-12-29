@@ -1,4 +1,4 @@
-// name: BSTSmartPointer_Release  // src: GUESS (confidence: low) (atomic decrement of refcount at +8, vtbl[1] destroy call on last ref)
+// name: NiPointer<BSShaderAccumulator>::~NiPointer  // src: GUESS (confidence: medium) (drops one reference; destroys the array of 0x180-byte accumulators BSShaderManager creates; LE map lists that array deleter)
 // Release a refcounted pointer held at *a1: atomic decrement at +8; on last ref call vtbl[1].
 #include "types/NiRefObject.h"
 #include <intrin.h>

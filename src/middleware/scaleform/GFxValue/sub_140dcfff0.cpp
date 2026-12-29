@@ -20,8 +20,8 @@ extern "C" void crt_global_delete();  // 141177a80
 
 // Vtable-setting ctor/dtor tail: resets vptrs, runs member+base teardown, optional free/notify.
 extern "C" GASStyleSheetObject* sub_140dcfff0(GASStyleSheetObject* self, char flags) {
-    *(void**)self = DAT_141a37d30;
-    self->unk20 = DAT_141a37d78;
+    *(void**)self = GASTextSnapshotObject_vftable;
+    self->unk20 = GASTextSnapshotObject_vftable_GASObjectInterface;
     GArray_GFxStaticTextSnapshotData_CharRef_dtor((char*)((Struct_140dcfff0_self*)self)->unk68);
     GASObject_dtor((char*)self);
     if (flags & 1) {

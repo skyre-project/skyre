@@ -83,7 +83,7 @@ extern "C" long long hkbWorld_allocateWorkingData(Struct_140ad9980* a1, float a2
 extern "C" __int64 hkbWorld_deallocateWorkingData(Struct_140ad9980* a1);  // 140adac20
 extern "C" Struct_140ada580* hkbWorld_updateAllCharacters(Struct_140ad9980* self, float f);  // 140adade0
 extern "C" void hkbWorld_applySceneModifiers(char* a1, __int64* a2, __int64* a3, float a4, int a5);  // 140adafb0
-extern "C" void sub_140adb1f0(char* a1, __int64* a2, __int64* a3, float a4, int a5);
+extern "C" void hkbWorld_copyPoseToCharacters(char* a1, __int64* a2, __int64* a3, float a4, int a5);  // 140adb1f0
 extern "C" void hkbWorld_transferSharedEvents(void* self);  // 140adb4d0
 
 namespace {
@@ -139,7 +139,7 @@ extern "C" void sub_140ad9980(Struct_140ad9980* a1, float a2) {
         hkbWorld_applySceneModifiers((char*)a1, b1->arr0, b1->arr8, b1->val24, b1->count);
 
         StepInfoBlock* b2 = (StepInfoBlock*)a1->unk140;
-        sub_140adb1f0((char*)a1, b2->arr0, b2->arr8, a2, b2->count);
+        hkbWorld_copyPoseToCharacters((char*)a1, b2->arr0, b2->arr8, a2, b2->count);
 
         hkbWorld_transferSharedEvents(a1);
         hkbWorld_deallocateWorkingData(a1);

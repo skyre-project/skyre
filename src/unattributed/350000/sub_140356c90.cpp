@@ -11,7 +11,7 @@ struct Opaque_140356c90_p;
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" int sub_14024a230(void* a1, int a2);
+extern "C" int MiscStatManager_ModVal(void* a1, int a2);  // 14024a230
 
 namespace {
 struct Guard {
@@ -28,7 +28,7 @@ extern "C" char sub_140356c90(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     bool ok = Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, scriptBuf, &count);
     if (ok) {
         Opaque_140356c90_p* p = (Opaque_140356c90_p*)BSFixedString_ctor_b0f90(guard.buf, scriptBuf);  // src: GUESS (low)
-        sub_14024a230(p, count);
+        MiscStatManager_ModVal(p, count);
         BSFixedString_Release(guard.buf);
         return 1;
     }

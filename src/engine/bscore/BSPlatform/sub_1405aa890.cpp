@@ -20,18 +20,18 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" void SetFlag_At49(void* a);  // 14057f9f0
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
-extern "C" void sub_140588950(void* self, void* out);
-extern "C" void* sub_1405890b0(void* obj, unsigned char a2, unsigned char a3);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
+extern "C" void GetContentIdPath(void* self, void* out);  // 140588950
+extern "C" void* SetMarketplaceContentInstalled(void* obj, unsigned char a2, unsigned char a3);  // 1405890b0
 extern "C" bool BSScrapArray_CopyFromArray(void* a1, void* a2);  // 1405ac3b0
-extern "C" unsigned int sub_1405ad990(void* a1, void* a2);
+extern "C" unsigned int BSScrapArray_BSPlatform_ContentId_Add(void* a1, void* a2);  // 1405ad990
 extern "C" unsigned int InstalledContent_ProcessModChange(void* a1, void* a2, bool a3);  // 1406092d0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" char DAT_141b58020[];
@@ -131,11 +131,11 @@ extern "C" void sub_1405aa890(Struct_1405869a0* ref /* src: GUESS (low) */) {
     unsigned int status = 0;  // src: GUESS (medium) result code, 0 = ok
     {
         ScrapArray arr;  // src: GUESS (medium) collected records
-        MarketplaceContent* obj = sub_1405869a0(ref);  // src: GUESS (medium) object owning the record list
+        MarketplaceContent* obj = FindMarketplaceContent(ref);  // src: GUESS (medium) object owning the record list
         if (obj && obj->vf5()) {
             BSScrapArray_CopyFromArray(&obj->unkE0, &arr);
         } else {
-            sub_1405ad990(&arr, ref);
+            BSScrapArray_BSPlatform_ContentId_Add(&arr, ref);
         }
 
         unsigned int count = arr.size;  // src: GUESS (high)
@@ -149,7 +149,7 @@ extern "C" void sub_1405aa890(Struct_1405869a0* ref /* src: GUESS (low) */) {
                     unsigned int res = InstalledContent_ProcessModChange(g_pInstalledContent, &copy, false);  // src: GUESS (medium) callback result
                     if (res == 0 || res == 7) {
                         status = 0;
-                        sub_1405890b0(&item, 0, 0);
+                        SetMarketplaceContentInstalled(&item, 0, 0);
                         if (g_SetGlobal_a7770_ptr) {
                             SetFlag_At49(g_SetGlobal_a7770_ptr);
                         }
@@ -166,12 +166,12 @@ extern "C" void sub_1405aa890(Struct_1405869a0* ref /* src: GUESS (low) */) {
 
     alignas(8) char tmpBuf[0x28];  // src: GUESS (medium) inline storage for a temp Rec
     Rec* tmp = (Rec*)BSPlatform_ContentId_ContentId_Copy(tmpBuf, ref);  // src: GUESS (medium)
-    sub_140588950(tmp, &str);
+    GetContentIdPath(tmp, &str);
 
     unsigned long long val = (unsigned long long)&str;  // src: GUESS (medium) pointer passed by address
     {
         PtrVec vec;  // src: GUESS (medium) vector passed to the log call
         vector_void_ptr_Emplace_reallocate(&vec, nullptr, &val);
-        sub_1415bb460(6, &vec, status);  // BSPlatform::DispatchListenerEvent
+        BSPlatform_DispatchListenerEvent(6, &vec, status);  // BSPlatform::DispatchListenerEvent
     }
 }

@@ -1,4 +1,4 @@
-// name: ContentInfo::ContentInfo  // src: GUESS (confidence: low) (copy constructor of a record with two numbers and four texts)
+// name: BSPlatform::BSLegalDocument::BSLegalDocument  // src: GUESS (confidence: medium) (copy constructor of a 0x40 record with two numbers and four texts; fills the LegalDocumentListRequestResponse array)
 // Copy constructor. The last text has a block of its own.
 #include <string.h>
 #include "bs_game_free.h"

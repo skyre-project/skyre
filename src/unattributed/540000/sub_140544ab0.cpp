@@ -1,4 +1,4 @@
-// name: ResolveKeyedRecordAndAppendScrapList  // src: GUESS (confidence: low) (hash-map lookup by BSFixedString key, then conditional append of 12-byte records and flag update at )
+// name: AnimationSetDataSingleton::AppendGraphAnimations  // src: GUESS (confidence: medium) (Finds the graph's project in the set table, matches a set and appends its 12-byte animation records)
 // sub_140544ab0: keyed hash-map lookup, conditional scrap-array fill of 12-byte records, updates flag at +0x20, returns 1.
 #include "types/Struct_140544ab0.h"
 #include <windows.h>

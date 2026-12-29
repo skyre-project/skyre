@@ -1,4 +1,4 @@
-// name: bnet::Telemetry::SendEvent_1412f6be0  // src: GUESS (confidence: low) (builds a 0x38-byte scope object, calls bnet::StartSessionRequest_1412f5e40 with Xtime ticks, then invokes the optional release hook and returns a1)
+// name: bnet::Telemetry::SendGameStop  // src: GUESS (confidence: high) (sends event 1 with reason 1 now; WriteMetadata_ForEvent names event 1 game_stop, User::Destroy calls it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412f6be0: builds a 0x38-byte scope object, calls sub_1412f5e40 with Xtime ticks, then invokes the optional release hook and returns a1.
 #include <windows.h>

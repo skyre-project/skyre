@@ -231,11 +231,11 @@ struct FixedStrTemp {
 }
 extern "C" char DAT_141990f30[];
 extern "C" char DAT_141990d88[];
-extern "C" void sub_1409bb380(void*);
-extern "C" void sub_1409ecb00(void*);
+extern "C" void BSTHashMap_unsigned_int64_bool_dtor(void*);  // 1409bb380
+extern "C" void BSTHashMap_unsigned_int64_unsigned_int_dtor(void*);  // 1409ecb00
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void EmptyFunction_bb600(void*, void*);
-extern "C" void EmptyFunction_bb610(void*, void*);
+extern "C" void EmptyFunction_bb600(void*, void*);  // 1409bb600
+extern "C" void EmptyFunction_bb610(void*, void*);  // 1409bb610
 // 1409bb610
 namespace {
 
@@ -469,7 +469,7 @@ unsigned __int64 SkyrimScript__HandlePolicy::GetBaseObjectHandle(unsigned __int6
         TESObjectREFR* ref = form->AsReference2();  // src: GUESS (medium) (reference view of form)
         if (!ref)
             return defHandle;
-        if (!ref->GetCalcLevel())
+        if (!ref->GetContainer())
             return defHandle;
         InventoryChanges* inv = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)ref);  // src: GUESS (medium) (inventory of ref)
         if (!inv)
@@ -839,8 +839,8 @@ void SkyrimScript__HandlePolicy::HandleToDebugString(unsigned long long handle /
 void** SkyrimScript__HandlePolicy::HandlePolicy() {
     SKD_FN(1409ed220);
     ((void**)this)[0] = SkyrimScript_HandlePolicy_vftable;
-    sub_1409bb380((char*)this + 0x48);
-    sub_1409ecb00((char*)this + 0x18);
+    BSTHashMap_unsigned_int64_bool_dtor((char*)this + 0x48);
+    BSTHashMap_unsigned_int64_unsigned_int_dtor((char*)this + 0x18);
     ((void**)this)[0] = BSScript_IObjectHandlePolicy_vftable;
     return (void**)BSScript_IObjectHandlePolicy_vftable;
 }
@@ -850,8 +850,8 @@ void** SkyrimScript__HandlePolicy::HandlePolicy() {
 SkyrimScript__HandlePolicy* SkyrimScript__HandlePolicy::Destruct_1409f0760(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0760);
     *(char**)this = SkyrimScript_HandlePolicy_vftable;
-    sub_1409bb380((char*)SCATTER_BODY(&this->pendingPersistChanges));  // ClearCountedArray on pendingPersistChanges (src: GUESS (low))
-    sub_1409ecb00((char*)SCATTER_BODY(&this->handleRefCounts));  // HandlePolicy::ReleaseRecords on the 0x10 table (src: GUESS (low))
+    BSTHashMap_unsigned_int64_bool_dtor((char*)SCATTER_BODY(&this->pendingPersistChanges));  // ClearCountedArray on pendingPersistChanges (src: GUESS (low))
+    BSTHashMap_unsigned_int64_unsigned_int_dtor((char*)SCATTER_BODY(&this->handleRefCounts));  // HandlePolicy::ReleaseRecords on the 0x10 table (src: GUESS (low))
     *(char**)this = BSScript_IObjectHandlePolicy_vftable;  // reset vtable to the base policy before the memory is freed
     if (flags & 1)
         operator_delete_sized(this, 0x70);  // deleting dtor: free sizeof(HandlePolicy)

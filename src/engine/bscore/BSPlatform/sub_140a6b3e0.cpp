@@ -1,4 +1,4 @@
-// name: FindEntryByName  // src: GUESS (confidence: low) (searches two tables at container+0x10 and +0x28 for a key, then releases the key)
+// name: FindInstalledContent  // src: GUESS (confidence: medium) (looks a ContentId up in both entry lists, following an entry to its main one; callers disable or remove it)
 // sub_140a6b3e0: lookup in a1 at +0x10 then +0x28 via sub_140584b00 temp, then release a2.
 #include "types/BSPlatformNamedEntry.h"
 #include "types/Struct_140a68fd0.h"

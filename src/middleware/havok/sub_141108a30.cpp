@@ -183,7 +183,7 @@ extern "C" int hkpConstraintSolverSetup_solve(const hkStepInfo* stepInfo, const 
 extern "C" int hkRigidMotionUtilStep_838a0(const hkpSolverInfo* solverInfo, const hkStepInfo* stepInfo, const clib::hkVector4f* accelerationPerStep,
                                            void** entities, int numEntities, int entityStride);  // integrates bodies without constraints
 extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(hkpProcessCollisionInput* input, void** entities, int numEntities);  // 140b67210: hkpEntityAabbUtil::entityBatchRecalcAabb
-extern "C" void sub_140b893d0(Island* island, void* buffer, int bufferSize, BuildJacobianTaskHeader* header);  // lays out the solver buffer
+extern "C" void hkpConstraintSolverSetup_calcBufferOffsetsForSolve(Island* island, void* buffer, int bufferSize, BuildJacobianTaskHeader* header);  // 140b893d0: lays out the solver buffer
 extern "C" void hkCpuSplitSimulationIslandJobImpl(Island* island, clib::hkArrayOf<Island*>* newIslands);  // 14110b970: hkCpuSplitSimulationIslandJobImpl
 extern "C" void hkpConstraintSolverSetup_buildJacobianTasks(Island* island, uint8_t coherentOrdering, BuildJacobianTaskHeader* header, BuildJacobianTaskCollection* tasks,
                                                             SolveJacobiansTaskCollection* solveTasks);  // createBuildJacobianAndSolveJacobianTaskCollection (LE_MAP)
@@ -204,11 +204,11 @@ extern "C" int sub_141108a30(MtThreadStructure* tl /* src: GUESS (confidence: me
         buffer = Router()->solver->bufAlloc(&size);
         bufferCapacity = size;
         while (!buffer) {
-            const int waiting = (int)(intptr_t)TlsGetValue(DAT_14326fbc8);
-            TlsSetValue(DAT_14326fbc8, (void*)1);
+            const int waiting = (int)(intptr_t)TlsGetValue(hkThreadNumber);
+            TlsSetValue(hkThreadNumber, (void*)1);
             QueueEntry other;
             const int status = hkJobQueue_getNextJob(jobQueue, &other, kDoNotWait);
-            TlsSetValue(DAT_14326fbc8, (void*)(intptr_t)waiting);
+            TlsSetValue(hkThreadNumber, (void*)(intptr_t)waiting);
             if (status == kJobGot) {
                 // this job waits in the queue; the caller does the other one
                 hkJobQueue_addJob_f9700(jobQueue, jobInOut, kLowPriority);
@@ -335,7 +335,7 @@ extern "C" int sub_141108a30(MtThreadStructure* tl /* src: GUESS (confidence: me
         if ((unsigned)size >= tl->simulation->minSizeForMultithreadedSolve) {
             // big enough to be solved by several threads: the jobs of the solver
             havok::MarkNextPart("StSetupJobs");
-            sub_140b893d0(island, buffer, solverBufferSize, header);
+            hkpConstraintSolverSetup_calcBufferOffsetsForSolve(island, buffer, solverBufferSize, header);
             header->numSolverResults = island->numSolverResults;
             header->numSolverElemTemps = island->numSolverElemTemps;
             header->splitCheckRequested = split;

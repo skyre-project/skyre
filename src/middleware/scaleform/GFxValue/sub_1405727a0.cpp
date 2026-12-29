@@ -81,11 +81,11 @@ extern "C" {
 const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(unsigned code);
 bool BSString_Set_0d710(void* str, const char* src, unsigned reserve);
 unsigned GetShownMenuErrorCode(unsigned code);
-bool sub_140992430(unsigned code);
+bool IsLoginError(unsigned code);
 void sub_1405f3ce0(long long singleton);
 extern "C" void GFxValue_ObjectInterface_Invoke(long long movie, long long clip, long long, const char* method, void* args, int nargs, bool flag);  // 140cf6160
 void GFxValue_ObjectInterface_ObjectRelease(long long a, void* b, const char* c);
-void sub_14060f790();
+void BNetLogin_LogOut();
 void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);
 void MemoryManager_Deallocate_de6a0(char* mm, void* p, bool aligned);
 void MemoryManager_OneTimeInit(char* mm, volatile int* once);
@@ -150,7 +150,7 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
     BSString_Set_0d710(&text, BSPlatform_BSBethesdaPlatform_GetBNetResultString(shownMenuErrorCode), 0);
     object->unkFD = 0;
     sub_1405f3ce0(g_pRequester);
-    if (sub_140992430(shownMenuErrorCode)) {
+    if (IsLoginError(shownMenuErrorCode)) {
         const char* s = text.p ? text.p : "";
         struct {
             long long v38;
@@ -167,7 +167,7 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
     }
     GFxValue_ObjectInterface_Invoke(object->unk68, object->unk78, 0, "HideSpinner", 0, 0,
                                     (object->unk70 & 0x8F) == 8);
-    sub_14060f790();
+    BNetLogin_LogOut();
 
     // new MessageBoxData
     MessageBoxData* messageBoxData = (MessageBoxData*)poolAlloc(0x50);

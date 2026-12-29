@@ -21,7 +21,7 @@ struct Struct_1411c9b60_next {
 static_assert(sizeof(Struct_1411c9b60_next) == 0x30, "Struct_1411c9b60_next layout");
 }
 
-extern "C" bool sub_1411c9c90(BSNavmeshInfoSearch* self);
+extern "C" bool AStarSearch_BuildPathStep(BSNavmeshInfoSearch* self);  // 1411c9c90
 
 // name: Queue::PopSlotAndWait  // src: GUESS (confidence: low) (scans 20 slots at +0x78, then polls until callee returns true)
 extern "C" long long sub_1411c9b60(BSNavmeshInfoSearch* self /* src: GUESS (medium) */) {
@@ -53,7 +53,7 @@ LABEL_9:
     self->bestNodeSoFar = (long long)entry;
     bool done;  // src: GUESS (medium) (callee's completion flag)
     do {
-        done = sub_1411c9c90(self);
+        done = AStarSearch_BuildPathStep(self);
         if (self->isOnTaskletThread) {
             if (++pollCount == 0x32) {
                 pollCount = 0;

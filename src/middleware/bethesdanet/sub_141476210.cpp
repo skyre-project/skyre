@@ -57,14 +57,14 @@ extern "C" void HttpRequest_Log(HttpRequest* self);  // 1413d6bf0: logs the whol
 
 static __forceinline void WriteError(bnet::LogFunction* log, const char* format, const RequestTask* self, HttpRequest* request) {
     const long long error = self->error;
-    const wchar_t* method = DAT_1420d61a0[request->method];
+    const wchar_t* method = g_HttpMethodNames[request->method];
     const char* message = request->vtbl->GetMessage(request, 0, 0);
     const wchar_t* path = request->vtbl->GetPath(request);
     log(kLogAlways, format, BNetErrorCodeToString(error), method, path, message);
 }
 
 static __forceinline void WriteCancelled(bnet::LogFunction* log, HttpRequest* request) {
-    const wchar_t* method = DAT_1420d61a0[request->method];
+    const wchar_t* method = g_HttpMethodNames[request->method];
     log(kLogAlways, "Request was aborted prior to start in request [%ls %ls]", method, request->vtbl->GetPath(request));
 }
 

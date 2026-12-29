@@ -1,4 +1,4 @@
-// name: IsEqual  // src: GUESS (confidence: low) (field-by-field equality of two records, flags, names, sub-record, returns bool)
+// name: GFxTextFormat::operator==  // src: GUESS (confidence: high) (compares every format field, font name, url and image; GFxTextAllocator's format table uses it as key equality)
 // sub_140dfd7a0 - structural equality of two records (flag word at +0x42,
 // optional case-insensitive name at +8, optional sub-record at +0x30 with
 // inline strcmp'd string, optional second name at +0x18 and an auxiliary

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Task::~Task_1412fa020  // src: GUESS (confidence: medium) (destroys two 0x40-byte lists and the task list base)
 // sub_1412fa020: init 2-element array at this+0xf8 with dtor sub_1412f9f20, set vtable at +0xe8, tail-call sub_1413825b0.
 
@@ -22,6 +23,6 @@ extern "C" void sub_1412fa020(Struct_1412fa020_self* self) {
     } catch (...) {
         throw;
     }
-    self->unkE8 = DAT_141ae63e8;
+    self->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
 }

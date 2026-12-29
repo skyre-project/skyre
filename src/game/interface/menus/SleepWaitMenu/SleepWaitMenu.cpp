@@ -99,10 +99,10 @@ static_assert(sizeof(Struct_140974e00_data) == 0x21, "Struct_140974e00_data layo
 struct Source;
 struct IMenu;
 extern "C" void sub_140665f80();
-extern "C" long long sub_140741580(PlayerCharacter* a1);
+extern "C" long long PlayerCharacter_InterruptSleep(PlayerCharacter* a1);  // 140741580
 extern "C" HUDData* UIMessageQueue_CreateAndQueueMessage_354b0(void);  // 1409354b0
 extern "C" void BSTEventSource_Event_SendEvent_75900(void* src, void* evt);  // 140975900
-extern "C" char* sub_140975b40();
+extern "C" char* HoursPassed_QEventSource();  // 140975b40
 extern "C" long long ShowFaderMenu(char a1, char a2, float a3, char a4, float a5);  // 14098dd00
 extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
@@ -278,7 +278,7 @@ __int64 SleepWaitMenu::ProcessMessage(UIMessage* msg) {
         if (typeOffset != 0) {
             if (typeOffset == 2) {
                 if (((char*)this)[0x51] != 0) {
-                    sub_140741580(g_pPlayer);
+                    PlayerCharacter_InterruptSleep(g_pPlayer);
                     UIUtils_PlayMenuSound_920a0(g_pInterfaceStrings->uiMenuCancel.data);
                 }
                 if (((char*)this)[0x50] != 0 &&
@@ -335,7 +335,7 @@ __int64 SleepWaitMenu::ProcessMessage(UIMessage* msg) {
                     ((char*)this)[0x51] = 0;
                     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->sleepWaitMenu, 3, nullptr);
                     char evt = ((char*)this)[0x50];
-                    Source* src = (Source*)sub_140975b40();
+                    Source* src = (Source*)HoursPassed_QEventSource();
                     BSTEventSource_Event_SendEvent_75900(src, &evt);
                 } else if ((int)res.dval > (int)hours) {
                     *(unsigned int*)&this->timer = 0;
@@ -350,7 +350,7 @@ __int64 SleepWaitMenu::ProcessMessage(UIMessage* msg) {
                         ((*(unsigned char*)&this->root.type) & 0x8F) == 8);
                     this->UpdateCurrentTime();
                     char evt = ((char*)this)[0x50];
-                    Source* src = (Source*)sub_140975b40();
+                    Source* src = (Source*)HoursPassed_QEventSource();
                     BSTEventSource_Event_SendEvent_75900(src, &evt);
                 }
             }

@@ -1,4 +1,4 @@
-// name: CharClassTable_Test  // src: GUESS (confidence: low) (two-level table lookup on a 16-bit char; high byte selects a page, low nibble tests a bit mask; firs)
+// name: CSSTokenizer<wchar_t>::IsDigit  // src: GUESS (confidence: high) (Unicode table test the style sheet tokenizer uses for number tokens, digits then a point and more digits)
 // sub_140e36720: character property table lookup in DAT_141a24fa0
 #include <stdint.h>
 #include <stddef.h>

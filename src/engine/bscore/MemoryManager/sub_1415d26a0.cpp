@@ -35,7 +35,7 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" unsigned long long sub_1415e2cc0(void* s);
+extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* s);  // 1415e2cc0
 extern "C" void LoadOrder_RenameMod(void* mgr, void* p);  // 1415eeeb0
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_14369acb8;
@@ -52,7 +52,7 @@ extern "C" void sub_1415d26a0(int mode /* src: GUESS (low) */, char**** ctx /* s
             char* primary = (char*)names->unk00;  // src: GUESS (medium)
             Opaque_1415d26a0_primary* resolved = (Opaque_1415d26a0_primary*)(primary ? primary : str_Empty_19);  // src: GUESS (medium)
             BSString_Set_0d710(&nameBuf, (char*)resolved, 0);  // src: GUESS (low)
-            names = (Struct_1415d26a0_names*)sub_1415e2cc0(&nameBuf);  // src: GUESS (low)
+            names = (Struct_1415d26a0_names*)FindMarketplaceItem_e2cc0(&nameBuf);  // src: GUESS (low)
         }
         if (flags) {
             // Nonzero flags: forward them to the object's virtual handler at slot 0x90.
@@ -70,7 +70,7 @@ extern "C" void sub_1415d26a0(int mode /* src: GUESS (low) */, char**** ctx /* s
             else
                 src2 = str_Empty_19;
             BSString_Set_0d710(&nameBuf, src2, 0);  // src: GUESS (low)
-            Struct_1415f8750* result = (Struct_1415f8750*)sub_1415e2cc0(&nameBuf);  // src: GUESS (medium)
+            Struct_1415f8750* result = (Struct_1415f8750*)FindMarketplaceItem_e2cc0(&nameBuf);  // src: GUESS (medium)
             if (result)
                 LoadOrder_RenameMod(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr, result);
             if (deferredName) {

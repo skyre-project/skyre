@@ -146,10 +146,10 @@ extern "C" void* sub_1412e0380(void* out /* src: GUESS (high) */, void* account 
         return out;
     }
 
-    if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 4)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 4)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 4)
             bnet_Log_BDK_Internal(4, str_collectionIdCannotBeNullOrEmpty);
-        if (bnet_Logger_GoesToReport(4, g_bnet_ResultFromCoreError_int))
+        if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkInternal))
             bnet_ReportLog_bdk_internal(4, str_collectionIdCannotBeNullOrEmpty);
     }
     bnet_MakeErrorResult_AndQueueCallback_da290(out, 0x1000000000001LL, &callback);

@@ -36,9 +36,9 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void* sub_1415cfa00(const char* Src);
+extern "C" void* FindMarketplaceCategory(const char* Src);  // 1415cfa00
 extern "C" MemoryManager* sub_1415cfca0(void* a1, bool a2);
-extern "C" void* sub_1415cffd0(int a1, void* a2, int a3, unsigned int a4);
+extern "C" void* RequestMarketplaceCategoryItems(int a1, void* a2, int a3, unsigned int a4);  // 1415cffd0
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" char vtbl_1417e1408[];
@@ -123,7 +123,7 @@ extern "C" void sub_1415cf3c0(Opaque_1415cf3c0_ctx* ctx /* src: GUESS (low) */, 
                     const Struct_1415cf3c0_s* s = (Struct_1415cf3c0_s*)(byteOff + begin);
                     if ((u64)s->unk18 >= 0x10)
                         s = s->unk00;
-                    if (!sub_1415cfa00((const char*)s)) {
+                    if (!FindMarketplaceCategory((const char*)s)) {
                         Entry* e = (Entry*)sub_1415cfca0((void*)s, true);
                         unsigned count = 0xA;
                         if (!e->field_60) {
@@ -141,7 +141,7 @@ extern "C" void sub_1415cf3c0(Opaque_1415cf3c0_ctx* ctx /* src: GUESS (low) */, 
                             const char* es = e->str_buf;
                             if (e->str_cap >= 0x10)
                                 es = *(const char**)es;
-                            sub_1415cffd0(e->field_50, (void*)es, count, e->field_64);
+                            RequestMarketplaceCategoryItems(e->field_50, (void*)es, count, e->field_64);
                         }
                     }
                 next_iter:
@@ -185,7 +185,7 @@ extern "C" void sub_1415cf3c0(Opaque_1415cf3c0_ctx* ctx /* src: GUESS (low) */, 
             const char* es = (const char*)e;
             if (e->str_cap >= 0x10)
                 es = *(const char**)es;
-            sub_1415cffd0(e->field_50, (void*)es, count, e->field_64);
+            RequestMarketplaceCategoryItems(e->field_50, (void*)es, count, e->field_64);
         }
     }
 

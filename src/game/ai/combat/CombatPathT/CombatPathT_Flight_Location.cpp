@@ -30,7 +30,7 @@ struct Struct_1408ea4e0_this {
 };
 static_assert(sizeof(Struct_1408ea4e0_this) == 0x50, "Struct_1408ea4e0_this layout");
 }
-extern "C" void sub_1408ddef0(void* p, BGSSaveGameBuffer* w);
+extern "C" void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(void* p, BGSSaveGameBuffer* w);  // 1408ddef0
 extern "C" void* CombatPathDestinationLocation_SaveGame(CombatPathT* p, BGSSaveGameBuffer* w);  // 1408db8f0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPath_dtor_d8c20(void* self) throw(...);  // 1408d8c20, the base destructor step: one argument
@@ -45,7 +45,7 @@ void* CombatPathT_Flight_Location::SaveGame_1408ea4e0(BGSSaveGameBuffer* buf /* 
     SKD_FN(1408ea4e0);
     // Base class save first, then the two sub-objects at +0x38 and +0x48.
     ((CombatPath*)this)->CombatPath::SaveGame(buf);
-    sub_1408ddef0(&this->request, buf);
+    CombatPathRequest_CombatPathingRequestAdapter_SaveGame(&this->request, buf);
     return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408ea4e0_this*)this)->unk48, buf);
 }
 // sub_1408ea520  name: CombatPathT<CombatPathRequestFlight,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)

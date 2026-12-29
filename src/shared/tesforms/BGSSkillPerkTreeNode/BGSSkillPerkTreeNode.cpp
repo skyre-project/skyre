@@ -65,7 +65,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long lo
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSScatterTable_Insert_46780(void* a, unsigned long long* b, unsigned* c, char* d);  // 140446780
 extern "C" char vtbl_1417e16e8[];
-extern "C" unsigned sub_140446550(BGSSkillPerkTreeNode*, char* walker /* src: GUESS (high) */);
+extern "C" unsigned BGSSkillPerkTreeNode_ForEachNode_CollectPerkTreeNodesFunctor(BGSSkillPerkTreeNode*, char* walker /* src: GUESS (high) */);  // 140446550
 extern "C" long long BGSSkillPerkTreeNode_InitItem(char* a1, char* a2);  // 140645aa0
 extern "C" unsigned int BGSSkillPerkTreeNode_TraverseTree(char* node /* src: GUESS (high) */, char* set /* src: GUESS (low) */);  // 1404466b0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -84,7 +84,7 @@ extern "C" void* RTDynamicCast_a97da(void* obj, long offset, void* from, void* t
 extern "C" long long DebugPrint_Stripped_1fe70(const char* fmt, unsigned id, const char* name, int fid);  // 14021fe70
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dc168[];
-extern "C" int sub_1409812b0(void* node /* src: GUESS (medium) */, void* set /* src: GUESS (medium) */);
+extern "C" int BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(void* node /* src: GUESS (medium) */, void* set /* src: GUESS (medium) */);  // 1409812b0
 namespace {
 struct BSTArr {
     void** data;
@@ -99,11 +99,11 @@ struct AllocFunctor {
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 
-// sub_140446550  name: ActorValueInfo::WalkDependencyGraph  // src: GUESS (confidence: low) (recursive child walk with hash-set visited check and ordered list append; callers are ActorValueInfo)
+// sub_140446550  name: BGSSkillPerkTreeNode::ForEachNode<CollectPerkTreeNodesFunctor>  // src: LE_MAP (matched by reading the code, confidence: high: walks children with visited set, collecting nodes for ActorValueInfo's destructor to delete; LE map instance)
 // sub_140446550 -- recursive visited-set walk (a1 = node: children array +0x10 / count +0x20; a2 = walker state with a
 // chained scatter table at +0x08 and an ordered pointer list at +0x30): probe the table, append the node to the
 // list if absent, record it (sub_140446780) and recurse over the children until one returns non-1.
-unsigned BGSSkillPerkTreeNode::WalkDependencyGraph(Struct_140446550* walker /* src: GUESS (high) */) {
+unsigned BGSSkillPerkTreeNode::ForEachNode(Struct_140446550* walker /* src: GUESS (high) */) {
     SKD_FN(140446550);
     unsigned result = 1;  // src: GUESS (medium)
     unsigned hashOut;  // src: GUESS (medium)  hash output of sub_140ce25f0; reused as a byte flag below
@@ -159,7 +159,7 @@ LABEL_5:
     nodeKey = this;
     BSScatterTable_Insert_46780(&walker->unk08, (unsigned long long*)&nodeKey, &hashOut, &notifyFlag);
     while (childIndex < this->children.size) {
-        unsigned childResult = sub_140446550((BGSSkillPerkTreeNode*)(((void**)this->children.data)[childIndex]), (char*)walker);  // src: GUESS (medium)
+        unsigned childResult = BGSSkillPerkTreeNode_ForEachNode_CollectPerkTreeNodesFunctor((BGSSkillPerkTreeNode*)(((void**)this->children.data)[childIndex]), (char*)walker);  // src: GUESS (medium)
         result = childResult;
         childIndex++;
         if (childResult != 1)
@@ -342,9 +342,9 @@ BGSPerk* BGSSkillPerkTreeNode::InitItem(TESForm* form /* src: GUESS (high) */) {
     return (BGSPerk*)(result);
 }
 
-// sub_1409812b0  name: SetNode::LookupOrInsert  // src: GUESS (confidence: low) (recursive hashed set insert over child nodes)
+// sub_1409812b0  name: BGSSkillPerkTreeNode::ForEachNode<GetPerkNode>  // src: LE_MAP (matched by reading the code, confidence: high: same walk, stops at the node whose index matches; StatsMenu and StatsNode callers; LE map instance)
 // Recursive set lookup-or-insert over a hashed node graph; recurses into children of node.
-int BGSSkillPerkTreeNode::LookupOrInsert(Struct_1409812b0* set /* src: GUESS (medium) */) {
+int BGSSkillPerkTreeNode::ForEachNode_812b0(Struct_1409812b0* set /* src: GUESS (medium) */) {
     SKD_FN(1409812b0);
     BGSSkillPerkTreeNode* const self = this;  // src: GUESS (high)
     unsigned hash;  // src: GUESS (medium)
@@ -375,7 +375,7 @@ L5: {
     ((void (*)(void* self, void* key, void* val, void* out))BSScatterTable_Insert_46780)(&set->unk08, &keyRef, &hash, &tmp);
     if (nodeFlag != setFlag) {
         while (childIdx < self->children.size) {
-            int r = sub_1409812b0(self->children.items[childIdx], set);  // src: GUESS (medium)
+            int r = BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(self->children.items[childIdx], set);  // src: GUESS (medium)
             childIdx = childIdx + 1;
             result = r;
             if (r != 1)

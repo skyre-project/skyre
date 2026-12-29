@@ -9,7 +9,7 @@ extern "C" const char* DAT_141b134a0;  // "Internal"
 extern "C" void bnet_NotificationUser_NotifyError(Notifier* self, const char* system, unsigned short messageId, long long error, const char* message);  // 1413972d0: NotifyError
 
 extern "C" void sub_141397680(Notifier* self, long long error, const char* message) {
-    bnet_NotificationUser_NotifyError(self, DAT_141b134a0, kNoMessageId, error, message);
+    bnet_NotificationUser_NotifyError(self, kInternalNotificationSystem, kNoMessageId, error, message);
     if (error == bnet::kMemberNotFound)
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "JSON response error in UserData: %s", message);
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "JSON response error in UserData: %s", message);
 }

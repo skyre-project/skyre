@@ -11,10 +11,10 @@ struct Struct_1412a2d30_a1 {
 static_assert(sizeof(Struct_1412a2d30_a1) == 0x10, "Struct_1412a2d30_a1 layout");
 }
 extern "C" void* bnet_CallbackParams_ctor_a1070(void* buf, void* a2);  // 1412a1070
-extern "C" long long sub_14129fdb0(void* self, void* p);
+extern "C" long long BSPlatform_OnBundlePreview(void* self, void* p);  // 14129fdb0
 
 extern "C" long long sub_1412a2d30(Struct_1412a2d30_a1* self /* src: GUESS (medium) */, void* a2) {
     char paramsStorage[0x450];
     void* callbackParams = bnet_CallbackParams_ctor_a1070(paramsStorage, a2);
-    return sub_14129fdb0(&self->unk08, callbackParams);
+    return BSPlatform_OnBundlePreview(&self->unk08, callbackParams);
 }

@@ -129,10 +129,10 @@ constexpr int kMaxFourVectorsPerPiece = 8;
 // What the shapes of convex pieces share. The first three addresses are callbacks; +18 is the function that gives a piece its
 // planes, and from +28 on every thread has a buffer for the vertices of one piece.
 using PieceVertices = hkpConvexVerticesShape__FourVectors[kMaxFourVectorsPerPiece];
-__forceinline void* PieceGetFaceNormals() { return ((Struct_PieceGetFaceNormals_DAT_143339a88*)DAT_143339a88)->unk18; }
+__forceinline void* PieceGetFaceNormals() { return ((Struct_PieceGetFaceNormals_DAT_143339a88*)hkbBehaviorJobQueueUtils_processFuncs)->unk18; }
 __forceinline PieceVertices& VertexBufferOfThread() {
-    const int thread = (int)(intptr_t)TlsGetValue(*(const DWORD*)DAT_14326fbc8);
-    return ((PieceVertices*)&((Struct_PieceGetFaceNormals_DAT_143339a88*)DAT_143339a88)->unk28[0])[thread];
+    const int thread = (int)(intptr_t)TlsGetValue(*(const DWORD*)hkThreadNumber);
+    return ((PieceVertices*)&((Struct_PieceGetFaceNormals_DAT_143339a88*)hkbBehaviorJobQueueUtils_processFuncs)->unk28[0])[thread];
 }
 
 // A vertex is stored as three 16 bit numbers.
@@ -145,7 +145,7 @@ __forceinline void Transform(const clib::hkQsTransformf& transform, __m128& poin
 
 // The shape of a convex piece keeps its vertices in the buffer of the thread, so there can be only one at a time.
 __forceinline hkpConvexVerticesShape* BuildConvexPiece(const hkpCompressedMeshShape& mesh, int index, void* buffer) {
-    clib::hkQsTransformf transform = *(const clib::hkQsTransformf*)DAT_14325a8b0;
+    clib::hkQsTransformf transform = *(const clib::hkQsTransformf*)hkQsTransformIdentity;
     auto* shape = (hkpConvexVerticesShape*)hkpConvexVerticesShape_ctor_3a9a0(buffer, mesh.radius);
 
     const hkpCompressedMeshShape__ConvexPiece* pieces = mesh.convexPieces.items;

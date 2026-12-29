@@ -1,7 +1,7 @@
 // name: ReleaseOldestPendingEntry  // src: GUESS (confidence: low) (walks a std::map for the entry in state 2 with the earliest time, releases its slot and counts it out)
 // Finds the entry that has waited longest and gives its slot free, unless the entry is locked.
 #include "global_names.h"  // global names
-extern "C" void sub_1415d4d00(void** slot);          // releases what the slot holds
+extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00: releases what the slot holds
 extern "C" unsigned long long DAT_14369acd0;         // the current time
 
 namespace {
@@ -65,7 +65,7 @@ extern "C" void sub_140127c50(EntryMap* map) {
         return;
     if (!oldest->locked) {
         oldest->state = kFree;
-        sub_1415d4d00(&oldest->slot);
+        ReleaseMenuTexture(&oldest->slot);
         oldest->time = 0;
     }
     --map->waitingCount;

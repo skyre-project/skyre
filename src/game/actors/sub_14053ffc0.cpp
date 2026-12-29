@@ -1,4 +1,4 @@
-// name: Actor_LookupKeyedEntryOrDefault  // src: GUESS (confidence: low) (small-vector count check at self+0x10, tail-calls keyed lookup with float key, else writes default 1)
+// name: BoundAnimationData::GetRotationAtTime  // src: GUESS (confidence: high) (evaluates the rotation keys at 10 at a time into a quaternion, identity without keys)
 // sub_14053ffc0: keyed-table lookup wrapper. self+0x10 is a small-vector header {ptr|inline-flag, ?, count};
 // if it holds more than (header-flag-is-clear) entries, tail-calls sub_140540360(vec, key(xmm1), out, scratch)
 // (r9 = a stack scratch pointer the callee never reads), else writes the default 16-byte value (DAT_1420cf010) to *out.

@@ -3,8 +3,8 @@
 // first and what must be executed before it after that. Returns how many bytes were added.
 #include "havok_mopp_assembler.h"
 
-extern "C" void sub_14112d510(havok::MoppAssembler* self, havok::MoppTreeNode* node);
-extern "C" int sub_14112df90(havok::MoppAssembler* self, const float* direction);  // the number of one of the 13 directions of a split
+extern "C" void hkpMoppDefaultAssembler_fixScale(havok::MoppAssembler* self, havok::MoppTreeNode* node);  // 14112d510
+extern "C" int hkpMoppDefaultAssembler_getSplitCode(havok::MoppAssembler* self, const float* direction);  // 14112df90: the number of one of the 13 directions of a split
 extern "C" void sub_14112ce60(havok::MoppAssembler* self, havok::MoppTreeNode* node, havok::MoppNodeInfo* info, int* rightMin, int* leftMax);  // the two limits of a split
 extern "C" void hkpMoppDefaultAssembler_addSplit(havok::MoppAssembler* self, int leftMax, int rightMin, int direction, int leftAddress, int rightAddress);  // 14112e050: addSplit
 extern "C" void hkpMoppDefaultAssembler_addReoffset(havok::MoppAssembler* self, int reoffset);  // 14112dea0
@@ -14,9 +14,9 @@ extern "C" void hkpMoppDefaultAssembler_addRescale(havok::MoppAssembler* self, c
 
 // `rescale` starts with a flag that says whether the command is needed.
 extern "C" int sub_14112c360(havok::MoppAssembler* self, havok::MoppTreeNode* node, const havok::MoppNodeInfo* parentInfo, havok::MoppNodeInfo* info, const bool* rescale) {
-    sub_14112d510(self, node);
+    hkpMoppDefaultAssembler_fixScale(self, node);
     const int oldSize = self->codeGenerator->size;
-    const int direction = sub_14112df90(self, node->splitPlane);
+    const int direction = hkpMoppDefaultAssembler_getSplitCode(self, node->splitPlane);
     int rightMin, leftMax;
     sub_14112ce60(self, node, info, &rightMin, &leftMax);
     hkpMoppDefaultAssembler_addSplit(self, leftMax, rightMin, direction, node->leftChild->address, node->rightChild->address);

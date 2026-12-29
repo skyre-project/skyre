@@ -17,11 +17,11 @@ struct Watcher {
     Listener* listener;                 // 80
 };
 static_assert(sizeof(Watcher) == 0x88, "Watcher layout");
-extern "C" void sub_1412b8440(Watcher* self, const char* text);  // adds a result
+extern "C" void BSPlatform_BSBlacklist_AddContentId(Watcher* self, const char* text);  // 1412b8440: adds a result
 
 extern "C" void sub_1412b88c0(Watcher* self) {
     if (self->resultCount == 0)
-        sub_1412b8440(self, "-1");
+        BSPlatform_BSBlacklist_AddContentId(self, "-1");
     if (self->listener)
         self->listener->vtbl->OnResult(self->listener, self->result);
     self->operation = ~0ull;

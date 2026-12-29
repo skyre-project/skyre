@@ -21,7 +21,7 @@ extern "C" char DAT_141b16038[];
 extern "C" char DAT_141b15ff8[];
 extern "C" char DAT_141b08158[];
 extern "C" char DAT_141a398c0[];
-extern "C" unsigned long long sub_141305380(unsigned long long);
+extern "C" unsigned long long bnet_UserRegistry_FindKey(unsigned long long);  // 141305380
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
@@ -32,7 +32,7 @@ extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" void* sub_141434fd0(Struct_141434fd0_a1* self, long long* a2, long long a3, long long a4) {
     SessionTokenRequest_ctor(self, str_loginAnonymous, 0, (void**)a4, 0x10);
     self->unk00 = DAT_141b16038;
-    unsigned long long key = sub_141305380(a2[0]);
+    unsigned long long key = bnet_UserRegistry_FindKey(a2[0]);
     sub_1413d70e0((char*)self, key);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_accountId, (void*)a3);

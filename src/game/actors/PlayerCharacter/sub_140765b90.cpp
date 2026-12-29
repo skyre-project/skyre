@@ -1,4 +1,4 @@
-// name: GetLockedSnapshotEntryAddress  // src: GUESS (confidence: low) (locks table+0xA0, collects entry+0x10 addresses into scrap array, returns indexed element)
+// name: AnimationSystemUtils::GetEventSourcePointerFromGraph  // src: LE_MAP (matched by reading the code, confidence: high: gives the transform delta event source at graph offset 10 by index; PlayerCharacter registers its sink; in LE map)
 // sub_140765b90 - fetch the pointer at index a2 out of a locked snapshot of an object's table.
 // Under a recursive lock (+0xa0) with the allocation-tag scope set to 0x3a, copies the +0x10
 // address of every non-null slot of the owner's small-array (+0x48/+0x50, inline when the +0x40

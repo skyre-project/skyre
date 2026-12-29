@@ -1,6 +1,7 @@
-// name: bnet::StreamRequest::StreamRequest  // src: GUESS (confidence: low) (constructor: the base class, four vtables and empty members)
+// name: bnet::StreamRequest::StreamRequest  // src: GUESS (confidence: medium) (calls the StreamTask constructor, sets its own four vtables, empties its buffers; object of 0x11F0 bytes)
 // Constructor: the base class, then the vtables and the members of this class.
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct StreamRequest {
     const void* vtbl000;                // 000
@@ -28,10 +29,10 @@ extern "C" void* bnet_StreamTask_ctor(StreamRequest* self, Argument* unk1, Argum
 
 extern "C" StreamRequest* sub_141374ea0(StreamRequest* self, Argument* unk1, Argument* unk2, Argument* unk3, Argument* unk4, Argument* unk5) {
     bnet_StreamTask_ctor(self, unk1, unk2, unk3, unk4, unk5);
-    self->vtbl000 = DAT_141afad30;
-    self->vtbl018 = DAT_141afada8;
-    self->vtbl120 = DAT_141afadb8;
-    self->vtbl148 = DAT_141afade0;
+    self->vtbl000 = bnet_StreamRequest_vftable;
+    self->vtbl018 = bnet_StreamRequest_vftable_for_IJobCollection;
+    self->vtbl120 = bnet_StreamRequest_vftable_for_Observable;
+    self->vtbl148 = bnet_StreamRequest_vftable_for_ChunkWriter;
     self->unk210 = 1;
     bnet::SetEmpty(&self->unk218);
     bnet::SetEmpty(&self->unk230);

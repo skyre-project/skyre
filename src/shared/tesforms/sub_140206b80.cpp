@@ -33,7 +33,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" long long DAT_1421a05f8;
 
-extern "C" void sub_14020c650(void* node);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -57,7 +57,7 @@ extern "C" long long sub_140206b80(Struct_140206b80* self /* src: GUESS (high) *
                 if (*entry) {
                     Struct_140206b80_node* node = (Struct_140206b80_node*)RECORD_OF(HashTableSlot, next, entry)->value;  // src: GUESS (medium) owned node
                     if (node) {
-                        sub_14020c650(node->unk08);
+                        BSModelDB_ReleaseEntry(node->unk08);
                         operator_delete_sized(node, 0x10);
                     }
                     *entry = 0;

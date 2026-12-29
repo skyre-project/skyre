@@ -2,7 +2,7 @@
 #include "skd_ints.h"
 // sub_1405ac260: calls sub_1405abe20(1,a1), allocates via sub_1415bb460(0x14,&buf,0), validates the block, then calls sub_1415a743c.
 extern "C" void sub_1405abe20(unsigned char, unsigned char);
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
@@ -13,7 +13,7 @@ extern "C" void sub_1405ac260(char flag /* src: GUESS (low) */) {
         block[0] = 0;
         block[1] = 0;
         block[2] = 0;
-        sub_1415bb460(0x14, &block[0], 0);
+        BSPlatform_DispatchListenerEvent(0x14, &block[0], 0);
         unsigned long long ptr = block[0];  // src: GUESS (medium)
         if (ptr) {
             unsigned long long size = (block[2] - ptr) & ~7ULL;  // src: GUESS (medium)

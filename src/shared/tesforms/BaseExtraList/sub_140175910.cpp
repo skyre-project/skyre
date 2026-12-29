@@ -89,7 +89,7 @@ void ReadTESObjectREFRFromLoadBuffer_7a8e0(void* buf, void* dst);
 void BGSLoadGameBuffer_LoadFormID_TESFaction(void* buf, void* dst);
 void ExtraDataList_SetWorn(void* list, long long v, ...);
 void ExtraCannotWear_ctor(void* list, long long v);
-extern "C" void sub_14017fcd0(TESObjectREFR* ref, void*, int b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* ref, void*, int b);  // 14017fcd0
 void BGSDestructibleObjectForm_SetSelfDamage(void* ref, int a);
 int BGSDestructibleObjectForm_GetSelfDamage(void* ref, float v);  // float arg in xmm1 (retail: movss xmm1,[x+0x10])
 void* BGSDestructibleObjectForm_GetModelSwap(void* a, unsigned v);
@@ -754,7 +754,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                 if ((((ow != 0 && owner->Get3D2() != nullptr) && oldB != 0) &&
                      FLD<long long>(pb, 0) != oldB) ||
                     ((FLD<unsigned>(pSaveLoadGame, 0x340) >> 1 & 1) == 0))
-                    sub_14017fcd0(owner, 0, 0);
+                    TESObjectREFR_TrySet3D(owner, 0, 0);
                 Struct_140175910_made* made = 0;
                 char selfAlloc = 0;
                 bool cleared = false;
@@ -814,7 +814,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                     ((PolymorphicObject*)made)->DeletingDtor(1);
                 if (ow != 0 && owner->Get3D2() != nullptr &&
                     prevMark != 0 && prevMark != FLD<long long>(ow, 0x1f8))
-                    sub_14017fcd0(owner, 0, 0);
+                    TESObjectREFR_TrySet3D(owner, 0, 0);
                 break;
             }
             case 0x31: {
@@ -1083,7 +1083,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                     FLD<void*>(x, 0x10) = BGSDestructibleObjectForm_GetModelSwap(FLD<void*>(x, 0x18), sw);
                     if (FLD<long long>(x, 0x18) != 0 && FLD<long long>(x, 0x10) != 0) {
                         if (ref != 0) {
-                            sub_14017fcd0(ref, 0, 1);
+                            TESObjectREFR_TrySet3D(ref, 0, 1);
                             BaseExtraList_RemoveExtraByType(list, 0x3c);
                         }
                         break;

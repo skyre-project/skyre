@@ -89,7 +89,7 @@ __forceinline Struct_14146bdc0_bytes BytesAfter(Struct_14146bdc0_buffer* buffer,
 
 extern "C" void sub_14146bdc0(Struct_14146bdc0_socket* self /* src: GUESS (high) */) {
     bnet::PointerCallable temporary;  // src: GUESS (high)
-    temporary.vtbl = DAT_141b1d878;
+    temporary.vtbl = bnet_std_Functional_IsFrameHeaderComplete_vftable;
     temporary.target = self;
     alignas(16) bnet::TemporaryPointer job;  // src: GUESS (high)
     bnet::PointerCallable* callable = (bnet::PointerCallable*)g_bnet_ModDetails_dtor_pItem(sizeof(bnet::PointerCallable));  // src: GUESS (high)
@@ -101,7 +101,7 @@ extern "C" void sub_14146bdc0(Struct_14146bdc0_socket* self /* src: GUESS (high)
     alignas(16) Callback callback;  // src: GUESS (high)
     Struct_14146bdc0_lambda* lambda = (Struct_14146bdc0_lambda*)callback.callableBuffer;  // src: GUESS (high)
     lambda->socket = self;
-    lambda->vtbl = DAT_141b1d9e0;
+    lambda->vtbl = bnet_std_Functional_WebSocket_OnReceive_vftable;
     callback.callable.object = lambda;
     callback.callable.deleter = DestroyObject_6b6c0;
     callback.params.operationId = ~0ull;

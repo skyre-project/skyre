@@ -47,7 +47,7 @@ extern "C" char vtbl_141a6b148[];
 extern "C" char vtbl_141a6b1e8[];
 extern "C" char DAT_141a6b148[];
 extern "C" char DAT_141a6b1e8[];
-extern "C" void sub_140fd6f30(void* p);
+extern "C" void BSQueuedResourceCollection_DestroyEntryArray(void* p);  // 140fd6f30
 extern "C" void BSResource_IEntryDB_PostFlushNotify_dtor(void* a);  // 140ecd3f0
 extern "C" void* QueuedFile_dtor_c79a0(QueuedFile* self);  // 140fc79a0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -56,12 +56,12 @@ struct NiRefObject;
 extern "C" char* DAT_1431a4fb0;
 extern "C" void (*DAT_142079500)();
 extern "C" void sub_14020c310();
-extern "C" void ReleasePooledNodeRef(NiRefObject* node);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" bool BSResource_ConcurrentCache_FindOrCreateEntry(void* self, void* key, void* out, bool locked);
-extern "C" void sub_140fd7a40(BSQueuedResourceCollectionBase* self, void* pp, bool flag, void* a4);
-extern "C" void* sub_140fd8670(void);
-extern "C" unsigned int sub_140fd53b0(BSResourceLoaderContext* self, const char*, void* r8, void* r9, int s5, void* s6);
+extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" bool BSResource_ConcurrentCache_FindOrCreateEntry(void* self, void* key, void* out, bool locked);  // 140fd4b60
+extern "C" void BSTextureDB_QueuedHandles_AddEntry(BSQueuedResourceCollectionBase* self, void* pp, bool flag, void* a4);  // 140fd7a40
+extern "C" void* BSTextureDB_GetExtensionIDs(void);  // 140fd8670
+extern "C" unsigned int BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry(BSResourceLoaderContext* self, const char*, void* r8, void* r9, int s5, void* s6);  // 140fd53b0
 namespace {
 struct Guard {
     void* p;
@@ -69,8 +69,8 @@ struct Guard {
     ~Guard() {}
 };
 }
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int BSTextureDB_Request(const char* name, void* out, bool p3, char p4, unsigned int p5, unsigned int p6, unsigned char p7);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" int BSTextureDB_Request(const char* name, void* out, bool p3, char p4, unsigned int p5, unsigned int p6, unsigned char p7);  // 140fd3840
 namespace {
 struct Scratch {
     long long d[3];
@@ -96,18 +96,18 @@ struct Struct_140fd6a60_table {
 };
 static_assert(sizeof(Struct_140fd6a60_table) == 0x118, "Struct_140fd6a60_table layout");
 }
-extern "C" char* sub_140ec7ef0(void* self);
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void* self);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void*);
-extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState* resolverState /* src: GUESS (low) */, void* entry /* src: GUESS (low) */, void* out /* src: GUESS (low) */, void* status /* src: GUESS (low) */);
+extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState* resolverState /* src: GUESS (low) */, void* entry /* src: GUESS (low) */, void* out /* src: GUESS (low) */, void* status /* src: GUESS (low) */);  // 140ec87d0
 extern "C" char* sub_140ec8ed0(void* key /* src: GUESS (low) */);
-extern "C" long long BSResource_EntryDB_FindEntryAddRef(void* self /* src: GUESS (low) */, void* ent /* src: GUESS (low) */);
-extern "C" unsigned int* BSResource_ConcurrentCache_GetOrCreate(void* self /* src: GUESS (low) */, void* ent /* src: GUESS (low) */);
+extern "C" long long BSResource_EntryDB_FindEntryAddRef(void* self /* src: GUESS (low) */, void* ent /* src: GUESS (low) */);  // 140fd7950
+extern "C" unsigned int* BSResource_ConcurrentCache_GetOrCreate(void* self /* src: GUESS (low) */, void* ent /* src: GUESS (low) */);  // 140fd4430
 namespace {
 // retail object 0xc0: ctor sub_140ec7ef0 memsets +0x8..0xb8 and writes +0xb8; its +0x8 part is the resolver state
 // passed to sub_140ec87d0 (retail guard+8 = rsp0-0xe0)
 struct Guard21 {
     alignas(8) char buf[0xc0];
-    __forceinline Guard21() { sub_140ec7ef0(buf); }
+    __forceinline Guard21() { BSResource_ScopedGlobalRef_ctor(buf); }
     __forceinline ~Guard21() { sub_140ec7f60(buf); }
 };
 }
@@ -116,7 +116,7 @@ namespace {
 extern "C" volatile long DAT_14331f578;
 extern "C" volatile long DAT_14331f57c;
 struct BSTextureDB__QueuedHandles;
-extern "C" BSTextureDB__QueuedHandles* BSTextureDB_QueuedHandles_delete_d78e0(void* self, char flags);
+extern "C" BSTextureDB__QueuedHandles* BSTextureDB_QueuedHandles_delete_d78e0(void* self, char flags);  // 140fd78e0
 namespace {
 // Struct_140fd7a40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd7a40_entry {
@@ -136,8 +136,8 @@ struct Struct_140fd7a40_smallArr {
 };
 static_assert(sizeof(Struct_140fd7a40_smallArr) == 0x30, "Struct_140fd7a40_smallArr layout");
 }
-extern "C" void* BSFixedString_ctor_b1040(void*, void*);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);
+extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 extern "C" char vtbl_1417ff7a0[];
 extern "C" char vtbl_1417e1408[];
 namespace {
@@ -180,7 +180,7 @@ void** BSTextureDB__QueuedHandles::QueuedHandles_140fd6800() {
     SKD_FN(140fd6800);
     (*(const BSTextureDB__QueuedHandles_vtbl**)this) = (const BSTextureDB__QueuedHandles_vtbl*)BSTextureDB_QueuedHandles_vftable;
     this->BSQueuedResourceCollection::__vftable_BSResource__IEntryDB__PostFlushNotify_ = BSTextureDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
-    sub_140fd6f30((void**)this + 0xB);
+    BSQueuedResourceCollection_DestroyEntryArray((void**)this + 0xB);
     BSResource_IEntryDB_PostFlushNotify_dtor((void**)this + 7);
     return (void**)QueuedFile_dtor_c79a0((QueuedFile*)this);
 }
@@ -192,7 +192,7 @@ BSTextureDB__QueuedHandles* BSTextureDB__QueuedHandles::Destruct_140fd78e0(unsig
     // vptr and the +0x38 slot are reset to the class's own tables before teardown
     (*(void**)this) = BSTextureDB_QueuedHandles_vftable;
     this->BSQueuedResourceCollection::__vftable_BSResource__IEntryDB__PostFlushNotify_ = BSTextureDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
-    sub_140fd6f30(&this->entryCapacity);
+    BSQueuedResourceCollection_DestroyEntryArray(&this->entryCapacity);
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->BSQueuedResourceCollection::__vftable_BSResource__IEntryDB__PostFlushNotify_);
     QueuedFile_dtor_c79a0((QueuedFile*)this);
     // flags bit 0 means the object was heap-allocated and must be freed (0x88 bytes)
@@ -210,7 +210,7 @@ void BSTextureDB__QueuedHandles::AddRequest(unsigned int* key /* src: GUESS (med
     g.p = 0;
     long long resultNode = 0;  // src: GUESS (medium) (passed to sub_14024dc20 as node)
     unsigned int entryKey = key[1];  // src: GUESS (medium) (compared against expected key)
-    int expectedKey = ((Struct_140fd5e10_ret*)(sub_140fd8670()))->unk10;  // src: GUESS (low)
+    int expectedKey = ((Struct_140fd5e10_ret*)(BSTextureDB_GetExtensionIDs()))->unk10;  // src: GUESS (low)
     long long packedArgs = 0;  // src: GUESS (medium) (argument block for sub_140fd53b0)
     *(int*)&packedArgs = keyHigh;
     ((Struct_140fd6850_packedArgs*)(&packedArgs))->unk04 = flagA;
@@ -220,16 +220,16 @@ void BSTextureDB__QueuedHandles::AddRequest(unsigned int* key /* src: GUESS (med
     BSResourceLoaderContext* self = (BSResourceLoaderContext*)(g_BSTSingletonSDMBase_QInstancePtr_pinstanceS + 0xd0);
     g.p = 0;
     if (BSResource_ConcurrentCache_FindOrCreateEntry(self, key, &g.p, locked)) {
-        int dispatch = sub_140fd53b0(self, 0, g.p, &resultNode, (int)(unsigned char)shiftedHigh, &packedArgs);  // src: GUESS (medium)
+        int dispatch = BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry(self, 0, g.p, &resultNode, (int)(unsigned char)shiftedHigh, &packedArgs);  // src: GUESS (medium)
         if (dispatch == 6) {
             BSResource_IEntryDB_QRequestQueuedCB_instance();
             packedArgs = 0;
-            sub_140fd7a40((BSQueuedResourceCollectionBase*)owner, &resultNode, true, &packedArgs);
+            BSTextureDB_QueuedHandles_AddEntry((BSQueuedResourceCollectionBase*)owner, &resultNode, true, &packedArgs);
         } else {
             if (dispatch)
                 goto done;
             packedArgs = 0;
-            sub_140fd7a40((BSQueuedResourceCollectionBase*)owner, &resultNode, false, &packedArgs);
+            BSTextureDB_QueuedHandles_AddEntry((BSQueuedResourceCollectionBase*)owner, &resultNode, false, &packedArgs);
         }
         BSFixedString_Release(&packedArgs);
     }
@@ -249,11 +249,11 @@ void BSTextureDB__QueuedHandles::AddRequest_140fd6990(const char* name /* src: G
     if (result == 0) {
         Scratch scratch;  // src: GUESS (low) temp buffer for name ref
         char** nameRef = (char**)BSFixedString_ctor_b0f90(&scratch, name);  // src: GUESS (medium)
-        sub_140fd7a40((BSQueuedResourceCollectionBase*)self, &handle, false, nameRef);
+        BSTextureDB_QueuedHandles_AddEntry((BSQueuedResourceCollectionBase*)self, &handle, false, nameRef);
     } else if (result == 6) {
         Scratch scratch;  // src: GUESS (low) temp buffer for name ref
         char** nameRef = (char**)BSFixedString_ctor_b0f90(&scratch, name);  // src: GUESS (medium)
-        sub_140fd7a40((BSQueuedResourceCollectionBase*)self, &handle, true, nameRef);
+        BSTextureDB_QueuedHandles_AddEntry((BSQueuedResourceCollectionBase*)self, &handle, true, nameRef);
     }
     ReleasePooledNodeRef((NiRefObject*)handle);
 }
@@ -277,7 +277,7 @@ void BSTextureDB__QueuedHandles::AddRequest_140fd6a60(s64* keyPtr /* src: GUESS 
     handle = 0;  // swapfixA: retail zeroes the handle first; every exit releases it via sub_14024dc20
 
     int nodeKey = ((Struct_140ec9c20*)(sub_140ec8ed0((char*)(*keyPtr))))->unk04;  // src: GUESS (medium)
-    int tableKey = ((Struct_140fd5e10_ret*)(sub_140fd8670()))->unk10;  // src: GUESS (medium)
+    int tableKey = ((Struct_140fd5e10_ret*)(BSTextureDB_GetExtensionIDs()))->unk10;  // src: GUESS (medium)
     vout.s.v = status;
     vout.s.f1 = flagA;
     vout.s.f2 = flagB;
@@ -298,18 +298,18 @@ void BSTextureDB__QueuedHandles::AddRequest_140fd6a60(s64* keyPtr /* src: GUESS 
                 BSResource_CreateEntryStream((BPlusTreeCursorState*)(g.buf + 8), (char*)(*keyPtr), &entry->unk20, &flagB);
             }
         }
-        int dispatchResult = ((unsigned int (*)(BSResourceLoaderContext* self /* src: GUESS (low) */, const char* name /* src: GUESS (low) */, void* ent /* src: GUESS (low) */, void* out /* src: GUESS (low) */, int flag /* src: GUESS (low) */, void* arg /* src: GUESS (low) */))sub_140fd53b0)((BSResourceLoaderContext*)&table->unkD0, 0, entry, &handle, (unsigned int)(unsigned char)shifted, &vout);  // src: GUESS (medium) dispatch result code
+        int dispatchResult = ((unsigned int (*)(BSResourceLoaderContext* self /* src: GUESS (low) */, const char* name /* src: GUESS (low) */, void* ent /* src: GUESS (low) */, void* out /* src: GUESS (low) */, int flag /* src: GUESS (low) */, void* arg /* src: GUESS (low) */))BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry)((BSResourceLoaderContext*)&table->unkD0, 0, entry, &handle, (unsigned int)(unsigned char)shifted, &vout);  // src: GUESS (medium) dispatch result code
         if (dispatchResult == 6) {
             BSResource_IEntryDB_QRequestQueuedCB_instance();
             vout.q = 0;
-            ((void (*)(BSQueuedResourceCollectionBase* self /* src: GUESS (low) */, void* handleOut /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, void* outBlock /* src: GUESS (low) */))sub_140fd7a40)((BSQueuedResourceCollectionBase*)self, &handle, true, &vout);
+            ((void (*)(BSQueuedResourceCollectionBase* self /* src: GUESS (low) */, void* handleOut /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, void* outBlock /* src: GUESS (low) */))BSTextureDB_QueuedHandles_AddEntry)((BSQueuedResourceCollectionBase*)self, &handle, true, &vout);
         } else {
             if (dispatchResult) {
                 ReleasePooledNodeRef((NiRefObject*)handle);
                 return;
             }
             vout.q = 0;
-            ((void (*)(BSQueuedResourceCollectionBase* self /* src: GUESS (low) */, void* handleOut /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, void* outBlock /* src: GUESS (low) */))sub_140fd7a40)((BSQueuedResourceCollectionBase*)self, &handle, false, &vout);
+            ((void (*)(BSQueuedResourceCollectionBase* self /* src: GUESS (low) */, void* handleOut /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, void* outBlock /* src: GUESS (low) */))BSTextureDB_QueuedHandles_AddEntry)((BSQueuedResourceCollectionBase*)self, &handle, false, &vout);
         }
         BSFixedString_Release(&vout);
     }
@@ -336,12 +336,12 @@ BSTextureDB__QueuedHandles* BSTextureDB__QueuedHandles::sub_140fd75ec(char flags
     return BSTextureDB_QueuedHandles_delete_d78e0((char*)self - 0x38, flags);
 }
 
-// sub_140fd7a40  name: BSTextureDB::QueuedHandles::MoveInsertEntry  // src: GUESS (confidence: low) (moves a non-null pointer into a 16-byte-entry array at self+0x58 via ReserveSlot; owner class is a g)
+// sub_140fd7a40  name: BSTextureDB::QueuedHandles::AddEntry  // src: GUESS (confidence: medium) (every AddRequest hands it the resource and name; appended to the entry array, busyCount raised when queued)
 // sub_140fd7a40 -- move-insert: if *pp != null: take it (mp), copy handle a4 -> h (sub_140eb1040), find a free slot in the small array at
 // self+0x58 (sub_140ce0a20 with allocator functor, 16-byte entries, size = count & 0x7fffffff, inline-vs-heap by sign bit), store
 // {mp, h} there (move: mp cleared; h copied via sub_140eb1040, destroyed via sub_140eb1100), run sub_14024dc20 on the moved-from value
 // and bump self->+0x50 when flag set.
-void BSTextureDB__QueuedHandles::MoveInsertEntry(u64* slot /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */, void* handleSrc /* src: GUESS (medium) */) {
+void BSTextureDB__QueuedHandles::AddEntry(u64* slot /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */, void* handleSrc /* src: GUESS (medium) */) {
     SKD_FN(140fd7a40);
     BSQueuedResourceCollectionBase* self = (BSQueuedResourceCollectionBase*)this;
     if ((long long)(*slot) != 0) {

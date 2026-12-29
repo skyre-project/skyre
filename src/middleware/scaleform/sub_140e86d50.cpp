@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GFxVertexArray::GetVertexOps  // src: GUESS (confidence: low) (the object for a vertex kind and index from the table, or a function static one)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e86d50: indexed slot getter over a growable array; on failure returns a lazily initialised static fallback slot
@@ -45,11 +46,11 @@ extern "C" unsigned long long* sub_140e86d50(Struct_140e86d50_a1* self /* src: G
         GFxVertexArray_Reserve(self, vertexCount + 0x10, 0);
         vertexCount = ((unsigned int*)self)[0];
         if (((unsigned int*)self)[1] <= ((unsigned int*)self)[0]) {
-            if (DAT_14327690c > boot_tls2a08) {
-                crt_Init_thread_header(&DAT_14327690c);
-                if (DAT_14327690c == -1) {
+            if (GFxVertexArray_GetVertexOps_guard > boot_tls2a08) {
+                crt_Init_thread_header(&GFxVertexArray_GetVertexOps_guard);
+                if (GFxVertexArray_GetVertexOps_guard == -1) {
                     crt_atexit(sub_1417b18b0);
-                    crt_Init_thread_footer(&DAT_14327690c);
+                    crt_Init_thread_footer(&GFxVertexArray_GetVertexOps_guard);
                 }
             }
             opsOut->unk00 = 0;

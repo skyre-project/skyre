@@ -37,7 +37,7 @@ extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
 extern "C" char DAT_1418e5e88[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
-extern "C" unsigned int sub_1403070b0(TESWaterForm* self, int idx);
+extern "C" unsigned int TESWaterForm_GetNoiseTextureNameLength(TESWaterForm* self, int idx);  // 1403070b0
 extern "C" int BSTextureDB_Request(const char* name, long long* out, bool p3, char p4, unsigned p5, unsigned p6, unsigned char p7);  // 140fd3840
 extern "C" bool TESWaterForm_TestFlags_07010(char* a);  // 140307010
 extern "C" bool TESWaterForm_TestFlags_07060(char* a);  // 140307060
@@ -125,22 +125,22 @@ void TESWaterNormals::Update() {
         return;
 
     if (*(unsigned char*)&form->pad23C) {
-        if (sub_1403070b0(form, 0)) {
+        if (TESWaterForm_GetNoiseTextureNameLength(form, 0)) {
             const char* texName0 = (const char*)form->GetNoiseTexture(0);  // src: GUESS (medium)
             BSTextureDB_Request(texName0, (long long*)this + 6, 0, 0, 3, 0, 0);
         }
         if (!TESWaterForm_TestFlags_07010((char*)form) || TESWaterForm_TestFlags_07060((char*)form)) {
-            if (sub_1403070b0(form, 1)) {
+            if (TESWaterForm_GetNoiseTextureNameLength(form, 1)) {
                 const char* texName1 = (const char*)form->GetNoiseTexture(1);  // src: GUESS (medium)
                 BSTextureDB_Request(texName1, (long long*)this + 7, 0, 0, 3, 0, 0);
             }
-            if (sub_1403070b0(form, 2)) {
+            if (TESWaterForm_GetNoiseTextureNameLength(form, 2)) {
                 const char* texName2 = (const char*)form->GetNoiseTexture(2);  // src: GUESS (medium)
                 BSTextureDB_Request(texName2, (long long*)this + 8, 0, 0, 3, 0, 0);
             }
         }
         char dirtyFlag = 0;  // src: GUESS (medium) (set when the default texture was used)
-        if (TESWaterForm_TestFlags_07010((char*)form) && sub_1403070b0(form, 3)) {
+        if (TESWaterForm_TestFlags_07010((char*)form) && TESWaterForm_GetNoiseTextureNameLength(form, 3)) {
             const char* texName3 = (const char*)form->GetNoiseTexture(3);  // src: GUESS (medium)
             BSTextureDB_Request(texName3, (long long*)this + 9, 0, 0, 3, 0, 0);
         }

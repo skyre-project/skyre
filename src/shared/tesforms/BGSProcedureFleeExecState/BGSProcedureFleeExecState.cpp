@@ -125,7 +125,7 @@ typedef unsigned long long u64;
 extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 #include "skd_ints.h"
 #include "types/BGSProcessContext.h"
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -636,7 +636,7 @@ void BGSProcedureFleeExecState::RecycleChildren() {
     char* ownedB = (char*)this->travelExecState;  // src: GUESS (medium)
     if (ownedB) {
         Opaque_14046a870_keyB* keyB = (Opaque_14046a870_keyB*)(*(void* (**)(void*))(*(char**)ownedB + 0x28))(ownedB);  // src: GUESS (low)
-        Opaque_14046a870_mgrB* mgrB = (Opaque_14046a870_mgrB*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_14046a870_mgrB* mgrB = (Opaque_14046a870_mgrB*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         char* regB = (char*)BSTScatterTable_Lookup_5d070((char*)mgrB, (u64*)keyB);  // src: GUESS (low)
         if (regB)
             (*(void (**)(void*, void*))(*(char**)regB + 0x10))(regB, ownedB);
@@ -704,7 +704,7 @@ void BGSProcedureFleeExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
     BGSLoadGameBuffer_LoadDataEndian(stream, &hasSecond, 1, 1);
     if (hasSecond) {
         void* created2 = nullptr;  // src: GUESS (high)
-        Opaque_14046acf0_mgr* mgr = (Opaque_14046acf0_mgr*)sub_14045adc0();  // src: GUESS (medium)
+        Opaque_14046acf0_mgr* mgr = (Opaque_14046acf0_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium)
         u64 fac2 = BSTScatterTable_Lookup_5d070((char*)mgr, &BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium)
         if (fac2) {
             created2 = (*(void*(__fastcall**)(u64))(*(u64*)fac2 + 0x8))(fac2);
@@ -790,7 +790,7 @@ BGSProcedureFleeExecState* BGSProcedureFleeExecState::DeletingDtor(unsigned int 
     char* secondaryProc = (char*)this->travelExecState;  // src: GUESS (low)
     if (secondaryProc) {
         char* secondaryKey = (char*)(*(void* (**)(void*))(*(char**)secondaryProc + 0x28))(secondaryProc);  // src: GUESS (low)
-        Opaque_14046d190_secondaryMgr* secondaryMgr = (Opaque_14046d190_secondaryMgr*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_14046d190_secondaryMgr* secondaryMgr = (Opaque_14046d190_secondaryMgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         unsigned long long secondaryEntry = BSTScatterTable_Lookup_5d070((char*)secondaryMgr, (unsigned long long*)secondaryKey);  // src: GUESS (low)
         if (secondaryEntry)
             (*(void (**)(void*, void*))(*(char**)secondaryEntry + 0x10))((void*)secondaryEntry, secondaryProc);

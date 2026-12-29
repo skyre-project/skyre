@@ -22,7 +22,7 @@ struct Rec {
     __forceinline ~Rec();
 };
 
-extern "C" Struct_140650a90* sub_1404d45c0(void);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
@@ -104,7 +104,7 @@ void MovementPathManagerArbiter::ProcessAgentResult(int action /* src: GUESS (me
                         ++i;
                     } while (i < this->agentsA.size);
                 }
-                void** pathMgr = (void**)sub_1404d45c0();  // src: GUESS (low)
+                void** pathMgr = (void**)BSPathManager_GetSingleton();  // src: GUESS (low)
                 if (BSPathManager_BuildPath(pathMgr, &this->request, &this->messageQueue, true)) {
                     this->state = 1;
                 } else {

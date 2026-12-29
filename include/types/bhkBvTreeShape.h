@@ -126,7 +126,7 @@ struct bhkBvTreeShape : public bhkShape {
     SKD_METHOD __int64 CopyMembers(bhkMoppBvTreeShape* moppShape /* src: GUESS (low) */, __int64 context /* src: GUESS (low) */);          // sub_14108a0e0
     SKD_METHOD char QueryChildShape(float* query /* src: GUESS (low) */); // sub_14108a170
     SKD_METHOD void AddOrReleaseReference(char addRef /* src: GUESS (medium) */); // sub_14108a390
-    SKD_METHOD long long GetContainer(Struct_14108a330* outData /* src: GUESS (low) */); // sub_14108a330
+    SKD_METHOD long long CopyCinfo(Struct_14108a330* outData /* src: GUESS (low) */); // sub_14108a330
 };
 
 static_assert(sizeof(bhkBvTreeShape) == 0x28, "bhkBvTreeShape layout");

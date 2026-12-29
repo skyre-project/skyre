@@ -4,13 +4,13 @@
 #include "global_names.h"  // global names
 
 extern "C" msvc::Tree DAT_14369ae40;
-extern "C" void sub_140124040(void* map);  // std::map::clear
+extern "C" void std_Tree_clear(void* map);  // 140124040: std::map::clear
 extern "C" msvc::TreeNode* std_Tree_Erase_24aa0(msvc::Tree* tree, msvc::TreeNode* node);  // 140124aa0: unlinks and rebalances
 
 extern "C" msvc::TreeNode** sub_1401246f0(void* map, msvc::TreeNode** next, msvc::TreeNode* first, msvc::TreeNode* last) {
     msvc::Tree& tree = g_pMapNode;
     if (first == tree.head->left && last == tree.head) {
-        sub_140124040(map);
+        std_Tree_clear(map);
         *next = tree.head->left;
         return next;
     }

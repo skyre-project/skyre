@@ -12,8 +12,8 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void NiRefObject_IncRefCount_0d880(void* cs, void* p);  // 14100d880
-extern "C" long long sub_14100d890(void* context, void* refObj);
+extern "C" void BSGraphics_Renderer_IncRef(void* cs, void* p);  // 14100d880
+extern "C" long long BSGraphics_Renderer_DecRef(void* context, void* refObj);  // 14100d890
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
@@ -61,10 +61,10 @@ BSMultiIndexTriShape* BSMultiIndexTriShape::CreateClone(void* cloning /* src: GU
     this->BSTriShape::CopyMembers(clone, (NiCloningProcess*)cloning);  // src: GUESS (low)
     void* oldIndexBuffer = clone->altIndexBuffer;  // src: GUESS (medium)
     if (oldIndexBuffer)
-        sub_14100d890(BSGraphics_gRenderer, oldIndexBuffer);
+        BSGraphics_Renderer_DecRef(BSGraphics_gRenderer, oldIndexBuffer);
     char* indexBuffer = (char*)this->altIndexBuffer;  // src: GUESS (medium)
     if (indexBuffer) {
-        NiRefObject_IncRefCount_0d880(BSGraphics_gRenderer, indexBuffer);
+        BSGraphics_Renderer_IncRef(BSGraphics_gRenderer, indexBuffer);
         indexBuffer = (char*)this->altIndexBuffer;
     }
     clone->altIndexBuffer = indexBuffer;
@@ -96,7 +96,7 @@ void* BSMultiIndexTriShape::Destruct() {
     (*(void**)this) = BSMultiIndexTriShape_vftable;
     volatile long* altIndexBuffer = (volatile long*)this->altIndexBuffer;  // src: GUESS (medium)
     if (altIndexBuffer) {
-        sub_14100d890(BSGraphics_gRenderer, (void*)altIndexBuffer);
+        BSGraphics_Renderer_DecRef(BSGraphics_gRenderer, (void*)altIndexBuffer);
         this->altIndexBuffer = 0;
     }
     BSShaderProperty* additionalShader = this->additionalShaderProperty;  // src: GUESS (medium)
@@ -111,7 +111,7 @@ BSMultiIndexTriShape* BSMultiIndexTriShape::DeletingDtor(unsigned int flags /* s
     (*(const BSMultiIndexTriShape_vtbl**)this) = (const BSMultiIndexTriShape_vtbl*)BSMultiIndexTriShape_vftable;
     void* altIndexBuffer = this->altIndexBuffer;
     if (altIndexBuffer) {
-        sub_14100d890(BSGraphics_gRenderer, altIndexBuffer);
+        BSGraphics_Renderer_DecRef(BSGraphics_gRenderer, altIndexBuffer);
         this->altIndexBuffer = nullptr;
     }
     BSShaderProperty* additionalShaderProperty = this->additionalShaderProperty;

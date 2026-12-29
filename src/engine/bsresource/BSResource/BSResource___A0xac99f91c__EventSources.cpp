@@ -12,8 +12,8 @@ extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void sub_140ed0370(void*);
 extern "C" void BSResource_RecordA_dtor_d02b0(void*);  // 140ed02b0
 extern "C" void BSResourceRecord_dtor(void*);  // 140ed0310
-extern "C" void sub_140ed05b0(void*);
-extern "C" void sub_140ed0430(void*);
+extern "C" void BSTEventSource_dtor_d05b0(void*);  // 140ed05b0
+extern "C" void BSTEventSource_BSResource_NameFoundEvent_dtor(void*);  // 140ed0430
 extern "C" void sub_140ed0710(void*);
 namespace {
 template <void (*DA)(void*)>
@@ -52,28 +52,28 @@ struct Base8 {
 struct Reg {
     void* vt;
     Base8 base;
-    Group<sub_140ed0370, sub_140ed05b0> g1;
-    Group<BSResource_RecordA_dtor_d02b0, sub_140ed0430> g2;
+    Group<sub_140ed0370, BSTEventSource_dtor_d05b0> g1;
+    Group<BSResource_RecordA_dtor_d02b0, BSTEventSource_BSResource_NameFoundEvent_dtor> g2;
     char g3[0x58];
 };
 }
 extern "C" void sub_140ed04f0(BSTEventSource*);
 extern "C" void operator_delete_sized(void* p /* src: GUESS (low) */, unsigned long long bytes /* src: GUESS (medium) */);  // 1415a743c
 
-// sub_140ed0130  name: BSResource::ArchiveRegistry::ArchiveRegistry  // src: GUESS (confidence: medium) (constructor: sets vtable, builds three record groups, stores global `this)
+// sub_140ed0130  name: BSResource::EventSources::EventSources  // src: GUESS (confidence: medium) (constructor of the class with the three event sources, anonymous in the executable's type information)
 // sub_140ed0130 -- BSResource archive registry constructor (global DAT_14331b538 = this, storage DAT_14331b560): vtable,
 // then three identical 0x58-byte groups at +0x10, +0x68, +0xc0. Each group = three {A(sub_140ce0cb0) at +0, B(sub_140ce0970)
 // at +0x10} records at +0/+0x18/+0x30, a null pointer at +0x48 and a zero byte at +0x50. The A/B/group dtors differ per
 // group (EH unwind map: A dtors ed0370/ed02b0/ed0310, B dtor ce0f30, group dtors ed05b0/ed0430, base-at-+8 dtor ed0710).
-BSResource___A0xac99f91c__EventSources* BSResource___A0xac99f91c__EventSources::ArchiveRegistry() {
+BSResource___A0xac99f91c__EventSources* BSResource___A0xac99f91c__EventSources::ctor() {
     SKD_FN(140ed0130);
     unsigned long long pb = (unsigned long long)(&this->unk08);  // src: GUESS (low) (intermediate address value, kept as-is)
     g_BSResource_pPolymorphicObject = pb ? (void*)(pb - 8) : 0;
     Reg* r = (Reg*)this;  // src: GUESS (low) (registry view of this)
     r->vt = vtbl_141a44e10;
-    new (&r->g1) Group<sub_140ed0370, sub_140ed05b0>();
-    new (&r->g2) Group<BSResource_RecordA_dtor_d02b0, sub_140ed0430>();
-    new (r->g3) Group<BSResourceRecord_dtor, sub_140ed05b0>();
+    new (&r->g1) Group<sub_140ed0370, BSTEventSource_dtor_d05b0>();
+    new (&r->g2) Group<BSResource_RecordA_dtor_d02b0, BSTEventSource_BSResource_NameFoundEvent_dtor>();
+    new (r->g3) Group<BSResourceRecord_dtor, BSTEventSource_dtor_d05b0>();
     return this;
 }
 
@@ -85,8 +85,8 @@ BSResource___A0xac99f91c__EventSources* BSResource___A0xac99f91c__EventSources::
     SKD_FN(140ed0b00);
     *(void**)this = vtbl_141a44e10;
     sub_140ed04f0((BSTEventSource*)&this->unkC0);
-    sub_140ed0430(&this->unk68[0]);
-    sub_140ed05b0(&this->unk10);
+    BSTEventSource_BSResource_NameFoundEvent_dtor(&this->unk68[0]);
+    BSTEventSource_dtor_d05b0(&this->unk10);
     g_BSResource_pPolymorphicObject = 0;
     if (flags & 1) operator_delete_sized(this, 0x118);
     return this;

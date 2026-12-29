@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140cf7f70_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -73,13 +74,13 @@ extern "C" char sub_140cf7f70(void** self, void* pdata, float* mat) {
     b.v11 = 0;
     b.v17[0] = 0;
     b.v17[1] = 0;
-    _mm_storeu_si128((__m128i*)b.v12, _mm_loadu_si128((const __m128i*)DAT_14183f3d0));
+    _mm_storeu_si128((__m128i*)b.v12, _mm_loadu_si128((const __m128i*)kDefaultScalePercentXY));
     GFxASCharacter_GetGeomData(character, &b.v11);
     ((int*)&b.v11)[0] = sub_140d03900((char*)mat);
     ((int*)&b.v11)[1] = sub_140d03930((char*)mat);
     b.v12[0] = GMatrix2D_GetXScale((char*)mat) * 100.0;
     b.v12[1] = GMatrix2D_GetYScale((char*)mat) * 100.0;
-    b.v13 = GMatrix2D_GetRotation((char*)mat) * DAT_141987510 / DAT_141a237f8;
+    b.v13 = GMatrix2D_GetRotation((char*)mat) * kDouble_180 / kDouble_Pi;
     GFxASCharacter_SetGeomData(character, &b.v11);
     return 1;
 }

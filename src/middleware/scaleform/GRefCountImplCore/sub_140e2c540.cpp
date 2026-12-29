@@ -1,4 +1,4 @@
-// name: GTessellator::~GTessellator_140e2c540  // src: GUESS (confidence: low) (frees the pages of five paged arrays; the object around it makes meshes from shapes)
+// name: GRectPacker::~GRectPacker  // src: GUESS (confidence: medium) (frees the five paged arrays of the rectangle packer)
 // Frees the memory of an object that makes triangles out of shapes: five arrays that consist of pages.
 #include "gfx_paged_array.h"
 

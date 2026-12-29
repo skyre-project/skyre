@@ -26,7 +26,7 @@ extern "C" Library* bnet_GetGlobalContext();  // 1412fc5f0: the client library's
 extern "C" void FixedString_FixedString_Move_8b220(bnet::FixedString<500>* self, bnet::FixedString<500>* other);  // 14128b220: move constructor
 extern "C" const char* BNetErrorCodeToString(long long error);  // 141326980: the error's name
 extern "C" bnet::InlineString<256>* FixedString_ctor_03900(bnet::InlineString<256>* self, const char* format, ...);  // 141303900
-extern "C" void sub_1412fd760(int level, long long error, const char* message);  // logs
+extern "C" void bnet_Library_AddEvent(int level, long long error, const char* message);  // 1412fd760: logs
 
 struct Argument : Result {
     __forceinline explicit Argument(Result* other) {
@@ -55,5 +55,5 @@ extern "C" void sub_141433a00(void* /*self*/, Result* result) {
     bnet::InlineString<256> message;
     const bnet::InlineString<256>* text = FixedString_ctor_03900(&message, "LogUserEvent: Login send error %s: %s", BNetErrorCodeToString(argument.error),
                                                                  argument.response.additionalInformation.text);
-    sub_1412fd760(kError, argument.error, text->text);
+    bnet_Library_AddEvent(kError, argument.error, text->text);
 }

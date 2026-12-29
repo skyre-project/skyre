@@ -1,4 +1,4 @@
-// name: NiSmartPointer_Release  // src: GUESS (confidence: low) (decrements refcount at obj+8 via atomic add, calls vtbl[1] on last ref, called from NiSequence destr)
+// name: NiPointer<NiTransformController>::~NiPointer  // src: GUESS (confidence: high) (element destructor of NiSequence's controller array; drops one reference and deletes at zero)
 #include "types/NiRefObject.h"
 #include <intrin.h>
 // Refcount release: if *p non-null, InterlockedExchangeAdd(rc,-1); on last ref call vtbl[1](obj).

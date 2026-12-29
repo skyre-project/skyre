@@ -75,7 +75,7 @@ struct Opaque_140ecb460_leafNode;
 struct Opaque_140ecb460_newNode;
 extern "C" char BTree_AllocateNodeBlock(void*, void*, void*);  // 140ed76d0
 extern "C" void BTree_SplitNode_cbc60(void*, void*, void*, unsigned int, void*);  // 140ecbc60
-extern "C" void sub_140ecca80(void*, unsigned int, int);
+extern "C" void BSResource_BPlusTree_ShiftEntriesUp(void*, unsigned int, int);  // 140ecca80
 extern "C" bool BTree_SplitNodeAndInsert(void*, void*, void*, void*, unsigned int, void*, unsigned int);  // 140ecce20
 extern "C" bool BTree_RedistributeToLeftSibling(void*, void*, void*, void*, unsigned int, void*, unsigned int);  // 140eccb30
 extern "C" void BTree_SplitNode_cbdb0(void*, void*, void*, void*, unsigned int);  // 140ecbdb0
@@ -104,7 +104,7 @@ extern "C" bool sub_140ecb460(BTreeBlockNode* self, char* pathEntries /* src: GU
         unsigned nextLevelIdx = level;  // src: GUESS (low)
         if (count < 0x32) {
             // node has room: shift and insert directly
-            sub_140ecca80(node, slot, count);
+            BSResource_BPlusTree_ShiftEntriesUp(node, slot, count);
             ((Struct_140ecb460_node_el*)node)[(unsigned long long)slot].unk00 = sepKey.a;
             *(unsigned*)&((Struct_140ecb460_unk04_el*)(((Struct_140ecb460_node_2*)node)->unk04))[(unsigned long long)slot].unk00 = sepKey.a >> 32;
             *(unsigned*)&((Struct_140ecb460_unk08_el*)(((Struct_140ecb460_node_2*)node)->unk08))[(unsigned long long)slot].unk00 = sepKey.b;

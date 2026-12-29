@@ -35,7 +35,7 @@ struct Struct_140d7f5e0_v8 {
 static_assert(sizeof(Struct_140d7f5e0_v8) == 0x58, "Struct_140d7f5e0_v8 layout");
 }
 
-extern "C" void sub_140df8b30(Struct_140d7f5e0* self);
+extern "C" void GFxLoadProcess_CommitFrameTags(Struct_140d7f5e0* self);  // 140df8b30
 extern "C" void* GFxLoadProcess_CreateFrameBindData(char* self);  // 140df8be0
 extern "C" void GMutex_Lock(char* self);  // 140e14600
 extern "C" void GWaitConditionImpl_NotifyAll(char** self);  // 140e14720
@@ -47,7 +47,7 @@ extern "C" unsigned char sub_140d7f5e0(GFxMovieDataDef__LoadTaskData* self, Stru
     Struct_140d7f5e0_v8* unk3E8;
     GFxLoadUpdateSync* unkE8;
 
-    sub_140df8b30(plp);
+    GFxLoadProcess_CommitFrameTags(plp);
     result = 1;
     frameBindData = (int*)GFxLoadProcess_CreateFrameBindData((char*)plp);
     if (frameBindData) {

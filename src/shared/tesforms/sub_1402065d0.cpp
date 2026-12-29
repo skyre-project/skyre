@@ -49,7 +49,7 @@ struct IAllocatorFunctor;
 
 extern "C" void sub_1401d1510(TESModel* obj, void* src);
 extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(void* param_1, void* param_2, void* param_3, char param_4);  // 14020bd20
-extern "C" void sub_14020c650(void* node);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" int MeshRequestQueue_QueueRequest(void* self, void* src, void* entry, void* owner, int bucket, void* desc);  // 14020ca20
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
@@ -87,7 +87,7 @@ struct NodePtr {
 
     __forceinline NodePtr() : p(nullptr) {}
     __forceinline ~NodePtr() {
-        sub_14020c650(p);
+        BSModelDB_ReleaseEntry(p);
     }
 };
 

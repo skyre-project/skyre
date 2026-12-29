@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1401124e0_v7) == 0x40, "Struct_1401124e0_v7 layout")
 
 extern "C" char DAT_14369ad10[];
 extern "C" void std_map_lower_bound(void* map, void** out, Struct_1401105e0* key);  // 140110ae0
-extern "C" void* sub_140112970(void*, void*, void** key);
+extern "C" void* std_Tree_Buynode_12970(void*, void*, void** key);  // 140112970
 extern "C" void std_Tree_Insert_hint_129d0(void*, void** out, void* where, void* key, void* node);  // 1401129d0
 
 extern "C" char* sub_1401124e0(char* object /* src: GUESS (low) */, Struct_1401124e0_a2* out /* src: GUESS (medium) */, Struct_1401105e0* a3) {
@@ -68,7 +68,7 @@ extern "C" char* sub_1401124e0(char* object /* src: GUESS (low) */, Struct_14011
         }
     }
     object = (char*)a3;
-    Struct_1401124e0_v13* entry = (Struct_1401124e0_v13*)sub_140112970(0, 0, (void**)&object);
+    Struct_1401124e0_v13* entry = (Struct_1401124e0_v13*)std_Tree_Buynode_12970(0, 0, (void**)&object);
     std_Tree_Insert_hint_129d0(0, (void**)&object, v7, (char*)&entry->unk20, entry);
     out->unk00 = object;
     out->unk08 = 1;

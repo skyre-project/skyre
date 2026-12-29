@@ -147,7 +147,7 @@ extern "C" char TESObjectREFR_GetRefPersists(void*);  // 1402e4ac0
 extern "C" char* TESObjectREFR_GetWorldSpace(void*);  // 1402f3e00
 extern "C" void TESObjectCELL_RemoveReference_bfe20(void*, void*);  // 1402bfe20
 extern "C" char BGSLargeRefData_IsLargeRef(void*);  // 140290e50
-extern "C" void sub_1402bb150(TESObjectCELL*, bool);
+extern "C" void TESObjectCELL_SetPersistentCell(TESObjectCELL*, bool);  // 1402bb150
 extern "C" void BSTEventSource_SendEvent_fabd0(void*, void*);  // 1402fabd0
 namespace {
 struct RefPtr {
@@ -182,7 +182,7 @@ extern "C" void* TESForm_dtor_e3350(void** self);  // 1401e3350
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
 extern "C" void* TESTexture_dtor_f2a20(void** self);  // 1401f2a20
 extern "C" void sub_14028ff50(char* a1);
-extern "C" void sub_1402d0fb0(long long* self);
+extern "C" void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(long long* self);  // 1402d0fb0
 extern "C" void* sub_14030f470(void* self);
 extern "C" void TESWorldSpace_ClearPortalGraph(char* cell);  // 14030fa00
 extern "C" unsigned int TESWorldSpace_ClearPersistentRefData(char* a1);  // 140310230
@@ -257,7 +257,7 @@ struct MemB0 {
 };
 struct MemD8 {
     char pad[0x30];
-    __forceinline ~MemD8() { sub_1402d0fb0((long long*)this); }
+    __forceinline ~MemD8() { BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor((long long*)this); }
 };
 struct Mem108 {
     char pad[0x28];
@@ -606,7 +606,7 @@ void TESWorldSpace::AddToSky(void** ref /* src: GUESS (medium) */) {
                 TESObjectCELL* cell = 0;  // src: GUESS (medium)
                 Struct_1402b7ce0* mem = (Struct_1402b7ce0*)MMAlloc(0x148);  // src: GUESS (medium)
                 if (mem) cell = (TESObjectCELL*)TESObjectCELL_ctor((TESObjectCELL*)mem);
-                sub_1402bb150(cell, true);
+                TESObjectCELL_SetPersistentCell(cell, true);
                 cell->CreateCellData();
                 this->AddCell(cell);
             }

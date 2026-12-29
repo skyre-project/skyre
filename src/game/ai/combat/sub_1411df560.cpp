@@ -12,9 +12,9 @@ struct Struct_1411df560_self {
 };
 static_assert(sizeof(Struct_1411df560_self) == 0x30, "Struct_1411df560_self layout");
 }
-extern "C" long long sub_1411fe0d0(void* p, unsigned short a3, unsigned short a4, unsigned char a5, unsigned char a6);
+extern "C" long long BSNavmeshTriangle_SetEdgeCover(void* p, unsigned short a3, unsigned short a4, unsigned char a5, unsigned char a6);  // 1411fe0d0
 
 extern "C" long long sub_1411df560(Struct_1411df560_self* self /* src: GUESS (low) */, unsigned short index /* src: GUESS (medium) */, unsigned short keyLow /* src: GUESS (low) */, unsigned short keyHigh /* src: GUESS (low) */, unsigned char enableFlag /* src: GUESS (low) */, unsigned char forceFlag /* src: GUESS (low) */) {
     Opaque_1411df560_record* record = (Opaque_1411df560_record*)((char*)self->unk28 + ((unsigned long long)index << 4));  // src: GUESS (medium) record base indexed by index
-    return sub_1411fe0d0(record, keyLow, keyHigh, enableFlag, forceFlag);
+    return BSNavmeshTriangle_SetEdgeCover(record, keyLow, keyHigh, enableFlag, forceFlag);
 }

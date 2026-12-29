@@ -1,4 +1,4 @@
-// name: InitObjectFields  // src: GUESS (confidence: low) (zeroes fields at +0x10/+0x20/+0x28/+0x30, sets +0x0 to 1, returns self; no class clue)
+// name: hkpCollidable::BoundingVolumeData::BoundingVolumeData  // src: GUESS (confidence: high) (sets min 1 and max 0 as invalid and clears the child AABB counts and pointers; called on boundingVolumeData)
 // sub_140b3b520: initializes object fields (+0x20, +0x28, +0x30, +0x10 to 0, +0x0 to 1) and returns self
 #include <stdint.h>
 

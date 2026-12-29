@@ -24,7 +24,7 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, uns
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void sub_140feaf60(void* unused, SkinPartitionIndexBuffer* p2, void* p3);
-extern "C" void* sub_14100d6f0(void* self, unsigned int size, void* src, unsigned int stride, unsigned long long vertexDesc, bool dynamic);
+extern "C" void* BSGraphics_Renderer_CreateVertexBuffer(void* self, unsigned int size, void* src, unsigned int stride, unsigned long long vertexDesc, bool dynamic);  // 14100d6f0
 extern "C" void DestroySkinPartitionNode(void* a1, void* node);  // 14100d8d0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
@@ -96,7 +96,7 @@ extern "C" bool sub_140fea340(NiObject* streamA /* src: GUESS (low) */, BSTriSha
             } while (i < geomA->vertexCount);
         }
 
-        Struct_14100bac0* node = (Struct_14100bac0*)sub_14100d6f0(BSGraphics_gRenderer, totalSize, (void*)buf.ptr, stride, vertexDesc, true);
+        Struct_14100bac0* node = (Struct_14100bac0*)BSGraphics_Renderer_CreateVertexBuffer(BSGraphics_gRenderer, totalSize, (void*)buf.ptr, stride, vertexDesc, true);
         sub_140feaf60(BSGraphics_gRenderer, (SkinPartitionIndexBuffer*)vertsA, node);
         DestroySkinPartitionNode(BSGraphics_gRenderer, node);
         operator_delete_sized(tmpA, 0x10);

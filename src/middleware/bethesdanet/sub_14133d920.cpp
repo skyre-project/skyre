@@ -1,4 +1,4 @@
-// name: bnet::Mods::SearchParams::GetLanguage  // src: GUESS (confidence: low) (conditional string/record init on this+0x40 and this+0x20/0x30 flags, returns sign-extended DAT_141acdecc or the slot pointer)
+// name: bnet::Mods::SearchParams::SetDefaults  // src: GUESS (confidence: medium) (sets default language, platform 2, page 1 and size 100 right after construction of the search parameters)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14133d920: conditional string/record init on this+0x40 and this+0x20/0x30 flags, returns sign-extended DAT_141acdecc or the slot pointer.
 #include "global_names.h"  // global names

@@ -16,16 +16,16 @@ struct Struct_140296340_self {
 };
 static_assert(sizeof(Struct_140296340_self) == 0x208, "Struct_140296340_self layout");
 }
-extern "C" void sub_140295ce0(void* p);
+extern "C" void LoadedReferenceMap_dtor(void* p);  // 140295ce0
 
 extern "C" void sub_140296340(Struct_140296340_self* self /* src: GUESS (medium) */) {
-    sub_140295ce0(&self->unk200);
-    sub_140295ce0(&self->unk1C0);
-    sub_140295ce0(&self->unk180);
-    sub_140295ce0(&self->unk140);
-    sub_140295ce0(&self->unk100);
-    sub_140295ce0(&self->unkC0);
-    sub_140295ce0(&self->unk80);
-    sub_140295ce0(&self->unk40);
-    return sub_140295ce0(self);
+    LoadedReferenceMap_dtor(&self->unk200);
+    LoadedReferenceMap_dtor(&self->unk1C0);
+    LoadedReferenceMap_dtor(&self->unk180);
+    LoadedReferenceMap_dtor(&self->unk140);
+    LoadedReferenceMap_dtor(&self->unk100);
+    LoadedReferenceMap_dtor(&self->unkC0);
+    LoadedReferenceMap_dtor(&self->unk80);
+    LoadedReferenceMap_dtor(&self->unk40);
+    return LoadedReferenceMap_dtor(self);
 }

@@ -4,7 +4,7 @@
 // sub_140beb0f0: forwards *(p+8) to sub_140bebc80 inside an EH-state scope (thunk).
 namespace {
 }
-extern "C" void sub_140bebc80(void* p);
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(void* p);  // 140bebc80
 
 // sub_140beb0f0  name: LoadedAnimationEntry::~LoadedAnimationEntry  // src: GUESS (confidence: medium) (releases the LoadedAnimation at +8)
 // sub_140beb0f0: forwards *(p+8) to sub_140bebc80 inside an EH-state scope (thunk).
@@ -12,7 +12,7 @@ void LoadedAnimationEntry::Destruct_140beb0f0() {
     SKD_FN(140beb0f0);
     LoadedAnimationEntry* p = this;
     try {
-        sub_140bebc80(p->unk08);
+        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(p->unk08);
     } catch (...) {
         throw;
     }

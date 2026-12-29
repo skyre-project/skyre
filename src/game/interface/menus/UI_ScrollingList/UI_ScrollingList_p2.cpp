@@ -26,7 +26,7 @@ extern "C" int DAT_14369ac98;
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" void sub_1415e7770(char* a, unsigned char b);
+extern "C" void UI_element_SetVisible(char* a, unsigned char b);  // 1415e7770
 extern "C" void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);  // 1415e7a50
 extern "C" void UIFrame_InitLayout(char* self, uint32_t mode);  // 1415ec240
 extern "C" void UIComponent_SetLabelText(char* self, const char* s);  // 1415f54c0
@@ -53,7 +53,7 @@ struct BaseWidget {
         UI_element_ctor_e7a50(this, parent, arg3, rect);
     }
     __forceinline ~BaseWidget() {
-        sub_1415e7770((char*)this, 0);
+        UI_element_SetVisible((char*)this, 0);
     }
 };
 

@@ -1,11 +1,11 @@
-// name: ScopedStatusFixup_ProcessOwner  // src: GUESS (confidence: low) (RAII guard built from owner, masks status bits, calls fixup sub_140ec0710 on the nonzero-status path)
+// name: EnsureDirectoryExists  // src: GUESS (confidence: medium) (Opens the path and asks its size; on error calls BSSystemDir::MakeDir; callers pass the content folders)
 // sub_14060d660: init a 0x20-byte object via sub_140ebfd70, optional fixup, dtor, then conditional sub_140ec0d80(a1).
 #include "types/Struct_14060a920.h"
 #include "skd_ints.h"
 extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void*);  // 140ebfdc0
 extern "C" int BSSystemFile_DoGetSize(void* self, void* out);  // 140ec0710
-extern "C" unsigned int sub_140ec0d80(const void* a);
+extern "C" unsigned int BSSystemDir_MakeDir(const void* a);  // 140ec0d80
 
 namespace {
 struct Obj {
@@ -29,5 +29,5 @@ extern "C" void sub_14060d660(Struct_14060a920* owner /* src: GUESS (low) */) {
         }
     }
     if (status)
-        sub_140ec0d80(owner);
+        BSSystemDir_MakeDir(owner);
 }

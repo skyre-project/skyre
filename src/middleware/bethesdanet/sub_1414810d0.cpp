@@ -1,8 +1,9 @@
-// name: bnet::SecureSocket::SendTask::SendTask  // src: GUESS (confidence: medium) (constructor-style init (3 vtables, arg stores, 16-byte copy, two vcalls); returns this)
+// name: bnet::SecureSocket::ReceiveTask::ReceiveTask  // src: GUESS (confidence: medium) (its start copies decrypted bytes from the read buffer to the caller)
 // sub_1414810d0: constructor-style init (3 vtables, arg stores, 16-byte copy, two vcalls); returns this
 #include <windows.h>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1414810d0_unk190: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -40,7 +41,7 @@ extern "C" char DAT_141b20ca8[];
 extern "C" char DAT_141b20cf8[];
 extern "C" char DAT_141b20d08[];
 extern "C" void* bnet_StepsOperation_ctor(void* a1);  // 1413a4710
-extern "C" void** sub_141390450(void** self);
+extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 
 namespace {
 struct EhGuard {
@@ -54,10 +55,10 @@ extern "C" void* sub_1414810d0(Struct_1414810d0_self* self, void* a2, void* a3, 
                                __m128i* bufferPtr /* src: GUESS (medium) */, void** a8, void* onDone /* src: GUESS (medium) */, void** a10) {
     EhGuard g(((char*)self));
     bnet_StepsOperation_ctor(self);
-    sub_141390450(&self->unk120);
-    self->unk00 = DAT_141b20ca8;
-    self->unk18 = DAT_141b20cf8;
-    self->unk120 = DAT_141b20d08;
+    bnet_Subscription_ctor(&self->unk120);
+    self->unk00 = bnet_SecureSocket_ReceiveOp_vftable;
+    self->unk18 = bnet_SecureSocket_ReceiveOp_vftable_for_IJobCollection;
+    self->unk120 = bnet_SecureSocket_ReceiveOp_vftable_for_Observable;
     self->unk148 = a2;
     self->unk150 = a3;
     self->unk158 = a4;

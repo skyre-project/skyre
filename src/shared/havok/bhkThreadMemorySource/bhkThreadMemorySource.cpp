@@ -269,7 +269,6 @@ void bhkThreadMemorySource::blockAllocBatch(void** ptrsOut /* src: GUESS (high) 
     int largeBucket = ((unsigned long long)(alignedSize64 - 1)) >> 10;  // src: GUESS (low) large-list index
 
 // sub_1410e49f0  name: `anonymous_namespace'::IsLargeRowBlockSize  // src: COMMUNITY (CrashLogger; the code agrees: tests large block size to choose the row allocator)
-// sub_1410e49f0  name: `anonymous_namespace'::IsLargeRowBlockSize  // src: COMMUNITY (CrashLogger; the code agrees: tests large block size to choose the row allocator)
 top:
     retryStateSaved = retryState;
     EnterCriticalSection(lockCS);

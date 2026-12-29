@@ -6,7 +6,7 @@
 struct BGSPackageDataBool;
 extern "C" {
 extern void* DAT_1420b17d8;
-extern void* sub_1404732d0();
+extern void* BGSPackageDataTypeCheck_GetInstance_732d0();  // 1404732d0
 extern void* DAT_1420b17e8;
 extern const char str_1418cd8d0[];
 extern bool DAT_1420b17e0;
@@ -29,7 +29,7 @@ template <class A, class B> __forceinline BGSPackageDataTypeCheck<A, B>* GetType
 
 extern "C" void sub_140083b80()
 {
-    DAT_1420b17d8 = sub_1404732d0();
+    DAT_1420b17d8 = BGSPackageDataTypeCheck_GetInstance_732d0();
     DAT_1420b17e8 = (void*)str_WarnBeforeLocking;
     DAT_1420b17e0 = true;
     DAT_1420b17f0 = GetTypeCheck<BGSPackageDataBool, BGSPackageDataBool>();

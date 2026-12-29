@@ -222,10 +222,10 @@ struct ScrapArray {
     char tail[12];
 };
 }
-extern "C" bool CombatRayCastPath_GetResult(void* self /* src: GUESS (medium) */, void* request /* src: GUESS (low) */);
-extern "C" unsigned char CombatPathBuilder_FindCloseEdges(void* self /* src: GUESS (medium) */, void* request /* src: GUESS (low) */, float timeStep /* src: GUESS (low) */, void* scrap /* src: GUESS (medium) */);
-extern "C" unsigned char BSPathingLocation_HasNavMeshData(void* a);
-extern "C" bool sub_1408de410(void* self /* src: GUESS (medium) */, const void* request /* src: GUESS (low) */, void* scrap /* src: GUESS (medium) */);
+extern "C" bool CombatRayCastPath_GetResult(void* self /* src: GUESS (medium) */, void* request /* src: GUESS (low) */);  // 1408de880
+extern "C" unsigned char CombatPathBuilder_FindCloseEdges(void* self /* src: GUESS (medium) */, void* request /* src: GUESS (low) */, float timeStep /* src: GUESS (low) */, void* scrap /* src: GUESS (medium) */);  // 1408def00
+extern "C" unsigned char BSPathingLocation_HasNavMeshData(void* a);  // 1411b7080
+extern "C" bool CombatRayCastPath_BuildPath_de410(void* self /* src: GUESS (medium) */, const void* request /* src: GUESS (low) */, void* scrap /* src: GUESS (medium) */);  // 1408de410
 extern "C" float DAT_1420a3e20;
 namespace {
 struct ScrapBase {
@@ -295,7 +295,7 @@ bool CombatPathBuilderOpen::ValidateStart() {
 
     LocalScrapArray arr;  // src: GUESS (medium)
     if (CombatPathBuilder_FindCloseEdges(self, &self->startLocation[0], fCombatPathingStartRayCastPathDistance, &arr)) {
-        self->state = 2 - (uint32_t)sub_1408de410(((Struct_1408e17c0_self*)self)->unk50, &self->startLocation[0], &arr);
+        self->state = 2 - (uint32_t)CombatRayCastPath_BuildPath_de410(((Struct_1408e17c0_self*)self)->unk50, &self->startLocation[0], &arr);
     } else {
         self->state = 4;
     }

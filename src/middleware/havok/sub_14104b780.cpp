@@ -123,7 +123,7 @@ typedef void (*TickFn)(void*);
 
 extern "C" void sub_14104b780() {
     TagScope tag(0x30);
-    if (!DAT_14325ba68) {
+    if (!hkBaseSystemIsInitialized) {
         Cfg cfg;
         sub_140abfa70(&cfg, DAT_1420d1774);
         g_pbhkMemorySystem = new (DAT_1433366a0) MemSystem;

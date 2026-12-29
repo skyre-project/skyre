@@ -7,9 +7,9 @@
 struct UIScrollingListEntry;
 
 extern "C" char AddUniqueStringToVector(void* content, const char* tag);  // 1415bd630: adds a tag if it is not there yet
-extern "C" MarketplaceItem* sub_1415e2970(const BSStringRaw* id);  // the menu's entry with this id
+extern "C" MarketplaceItem* FindMarketplaceItem(const BSStringRaw* id);  // 1415e2970: the menu's entry with this id
 extern "C" void* MarketplaceItems_GetOrCreate(void* id);  // 1415e25d0: the same, and makes one if there is none; frees the string
-extern "C" char sub_1415d0480(void* category, void* item);  // is it listed already?
+extern "C" char MarketplaceCategory_Contains(void* category, void* item);  // 1415d0480: is it listed already?
 extern "C" void* VectorPtr_EmplaceReallocate(void* items, void* place, void* item);  // 140117b60: std::vector::_Emplace_reallocate
 extern "C" void UIManager_DispatchMessageToTarget(void* unused, void* item, UIScrollingListEntry* category);  // 1415eefe0: the pages that show the category show the entry
 extern "C" void* DAT_14369acb8;  // the Creations menu
@@ -20,14 +20,14 @@ namespace {
 __forceinline MarketplaceItem* FindItem(const BSStringRaw& id) {
     BSStringRaw copy;  // src: GUESS (high)
     copy.Construct(id.data);
-    MarketplaceItem* item = sub_1415e2970(&copy);  // src: GUESS (high)
+    MarketplaceItem* item = FindMarketplaceItem(&copy);  // src: GUESS (high)
     copy.Free();
     return item;
 }
 
 __forceinline MarketplaceItem* FindOrAddItem(const MarketplaceContent* content) {
     const BSStringRaw& id = ((const MarketplaceItem*)content)->id;
-    MarketplaceItem* item = sub_1415e2970(&id);  // src: GUESS (high)
+    MarketplaceItem* item = FindMarketplaceItem(&id);  // src: GUESS (high)
     if (!item) {
         BSStringRaw copy;  // src: GUESS (high)
         copy.Construct(id.data);
@@ -61,7 +61,7 @@ extern "C" void sub_1415d0a20(MarketplaceCategory* category /* src: GUESS (high)
         MarketplaceItem* item = FindItem(id);  // src: GUESS (high)
         if (!item)
             item = FindOrAddItem(&contents->first[i]);
-        if (item && !sub_1415d0480(category, item) && (!item->unkE7 || item->unkDC)) {
+        if (item && !MarketplaceCategory_Contains(category, item) && (!item->unkE7 || item->unkDC)) {
             Append(category, item);
             added = true;
         }

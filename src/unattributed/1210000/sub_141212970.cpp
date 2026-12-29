@@ -53,7 +53,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int s
 extern "C" void sub_1412486f0();
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
-extern "C" void sub_141212bf0(void* p);
+extern "C" void BSTArray_dtor_12bf0(void* p);  // 141212bf0
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned int DAT_1420d4320;
 
@@ -89,7 +89,7 @@ extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medi
                     volatile Struct_141212970_lastRef* lastRef = (Struct_141212970_lastRef*)*childSlots;  // src: GUESS (medium)
                     if (lastRef && _InterlockedExchangeAdd((volatile long*)lastRef, -1) == 1) {
                         BSPathingLocation_dtor_b6ab0((void*)lastRef->unk2C0);  // retail +0xf3 lea rcx,[rdi+0x2c0] (was +0xB0)
-                        sub_141212bf0((void*)((volatile long*)lastRef + 2));
+                        BSTArray_dtor_12bf0((void*)((volatile long*)lastRef + 2));
                         operator_delete_sized((void*)lastRef, 0x2f8);  // retail frees (p, size); this was sub_1415a743c() with no arguments
                     }
                     self->unk20 = 0;
@@ -98,7 +98,7 @@ extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medi
                 volatile Struct_141212970_lastChild* lastChild = (Struct_141212970_lastChild*)**(volatile long***)&self->unk10;  // src: GUESS (medium)
                 if (lastChild && _InterlockedExchangeAdd(&lastChild->unk00, -1) == 1) {
                     BSPathingLocation_dtor_b6ab0((void*)&lastChild->unk2C0);
-                    sub_141212bf0((void*)&lastChild->unk08);
+                    BSTArray_dtor_12bf0((void*)&lastChild->unk08);
                     operator_delete_sized((void*)lastChild, 0x2f8);  // retail frees (p, size); this was sub_1415a743c() with no arguments
                 }
                 BSTArrayBase_MoveItems(&self->unk20, (char*)self->unk10, 0, 1, self->unk20 - 1, 8);
@@ -107,7 +107,7 @@ extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medi
             result = _InterlockedExchangeAdd((volatile long*)child, -1);
             if (result == 1) {
                 BSPathingLocation_dtor_b6ab0(&child->unk2C0);
-                sub_141212bf0(&child->unk08);
+                BSTArray_dtor_12bf0(&child->unk08);
                 operator_delete_sized(child, 0x2f8);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             }
         } while (self->unk20 != 0);

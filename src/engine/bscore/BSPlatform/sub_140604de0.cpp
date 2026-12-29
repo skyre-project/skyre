@@ -1,4 +1,4 @@
-// name: BSPlatformEntry::Initialize  // src: GUESS (confidence: low) (Fills 0x78-byte record from three int,int,string,string sources, two name strings, returns self)
+// name: InitCreationClubEntry  // src: GUESS (confidence: high) (static setup calls it with plugin file name, title and per-platform ids such as CSV1CC_5668; fills one table row)
 // Initializes a 0x78-byte record: three sub-objects, two string slots, and three (int,int,string) pairs; returns this.
 #include <windows.h>
 #include <stdint.h>

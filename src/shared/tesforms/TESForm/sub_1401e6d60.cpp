@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_1401e6d60_sysB) == 0x10, "Struct_1401e6d60_sysB layo
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
-extern "C" void sub_1401e7540(void* p);
-extern "C" void sub_1401e7600(void* p);
+extern "C" void BSTHashMap_unsigned_int_TESForm_dtor(void* p);  // 1401e7540
+extern "C" void BSTHashMap_BSFixedString_TESForm_dtor(void* p);  // 1401e7600
 extern "C" void BSTScatterTableKernel_NoOpFunctor_e7cd0(void*, void*);  // 1401e7cd0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
@@ -63,7 +63,7 @@ extern "C" void sub_1401e6d60() {
 
     char* sysA = (char*)TESForm_pAllForms;  // src: GUESS (low)
     if (sysA) {
-        sub_1401e7540(sysA + 8);
+        BSTHashMap_unsigned_int_TESForm_dtor(sysA + 8);
         ((void (*)(void*, unsigned))operator_delete_sized)(sysA, 0x30);
         TESForm_pAllForms = nullptr;
     }
@@ -92,7 +92,7 @@ extern "C" void sub_1401e6d60() {
         }
         sysB->unk0C = 0;
         sysB->unk10 = nullptr;
-        sub_1401e7600(((Struct_1401e6d60_sysB*)sysB)->unk08);
+        BSTHashMap_BSFixedString_TESForm_dtor(((Struct_1401e6d60_sysB*)sysB)->unk08);
         ((void (*)(void*, unsigned))operator_delete_sized)(sysB, 0x30);
         TESForm_pAllFormsByEditorID = nullptr;
     }

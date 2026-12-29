@@ -171,9 +171,9 @@ struct Struct_1406b2330_slot {
 static_assert(sizeof(Struct_1406b2330_slot) == 0xF8, "Struct_1406b2330_slot layout");
 }
 struct Obj;
-extern "C" char* sub_1402887e0(int idx);
+extern "C" char* WeaponUtils_GetWeaponBoneName(int idx);  // 1402887e0
 struct GarbageCollector;
-extern "C" long long sub_140288950(int kind, char flag);
+extern "C" long long WeaponUtils_GetWeaponHandBoneName(int kind, char flag);  // 140288950
 extern "C" bool BSFixedString_NotEqual(const char** self, const char* other);  // 140eb12c0
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 extern "C" void ScenegraphUtils_ReparentChildrenByName(Obj* obj, void* a, void* b, int c);  // 140665980
@@ -240,8 +240,8 @@ extern "C" char* DAT_1431df300;
 extern "C" char* DAT_143230778;
 extern "C" char DAT_14331ec38[];
 extern "C" char DAT_14331ec48[];
-extern "C" void sub_1406ae5c0(char* a, void* b);
-extern "C" bool sub_140701250(AIProcess* self, Struct_14071cc20* outParam);
+extern "C" void Actor_ComputeCurrentMovementType(char* a, void* b);  // 1406ae5c0
+extern "C" bool AIProcess_GetCachedMovementType(AIProcess* self, Struct_14071cc20* outParam);  // 140701250
 namespace {
 // Struct_1406b5240_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b5240_oldObj {
@@ -491,7 +491,7 @@ extern "C" BSTEventSource* ActorKill_GetEventSource(void* a1, void* a2);  // 140
 extern "C" long long BSTEventSource_Event_SendEvent_bf030(void* a1, void* a2);  // 1406bf030
 // sub_1406b7230: forwards sub_1406c0f90() result and a local byte's address to sub_1406bf930.
 struct Opaque_1406b7230_source;
-extern "C" void* sub_1406c0f90(void);
+extern "C" void* GrandTheftHorse_GetEventSource(void);  // 1406c0f90
 extern "C" __int64 BSTEventSource_Event_SendEvent_bf930(void*, char*);  // 1406bf930
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
@@ -528,7 +528,7 @@ struct Struct_1406b72c0_extData {
 static_assert(sizeof(Struct_1406b72c0_extData) == 0x60, "Struct_1406b72c0_extData layout");
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
 extern "C" ExtraResourcesPreload* ExtraResourcesPreload_ctor(void* self);  // 140184d70
 extern "C" unsigned char TESContainer_HasItem(InventoryChanges* self, long long key);  // 1401e0a10
@@ -537,7 +537,7 @@ extern "C" unsigned long long InventoryChanges_GetOwnerContainer(char* a);  // 1
 extern "C" long long* IntrusivePtr_Assign(long long* self, long long* p);  // 1402b60c0
 extern "C" int TESActorBase_GetSex(void* a1);  // 1403afeb0
 extern "C" void sub_1406b7260(char* a1);
-extern "C" long long sub_1406b78f0(char* a1, char* a2);
+extern "C" long long QueueArmorAddonModels(char* a1, char* a2);  // 1406b78f0
 extern "C" QueuedFile* QueuedFile_ctor(char* self, unsigned char prio, void* arg);  // 140fc7900
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
 extern "C" char vtbl_1417f41d0[];
@@ -597,9 +597,9 @@ struct Arr {
 }
 struct ScrapArray_1406ba3b0;
 extern "C" unsigned DAT_14369a278;
-extern "C" void sub_1406ba500(void* p);
-extern "C" void sub_1406ba450(void* p);
-extern "C" long long sub_1406ba3b0(TESForm* p);
+extern "C" void BSScrapArray_dtor_ba500(void* p);  // 1406ba500
+extern "C" void BSScrapArray_dtor_ba450(void* p);  // 1406ba450
+extern "C" long long BSScrapArray_dtor_ba3b0(TESForm* p);  // 1406ba3b0
 extern "C" void BSReadWriteLock_LockForRead(void*);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void*);  // 140ce3510
 extern "C" unsigned char BaseExtraList_HasExtra(void*, int);  // 1401573e0
@@ -822,7 +822,7 @@ struct TagScope_1406cb8b0 {
     ~TagScope_1406cb8b0() { core1_tlsAllocTag = saved; }
 };
 }
-extern "C" unsigned int sub_1406d9250(char* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 namespace {
 // Struct_140672750_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140672750_child {
@@ -953,7 +953,7 @@ void Actor::ReparentWeaponHelper(TESObjectWEAP* state /* src: GUESS (low) */, ch
                 }
             }
         }
-        char* kindEntry = sub_1402887e0((int)(signed char)state->weaponData.animationType);  // src: GUESS (medium)
+        char* kindEntry = WeaponUtils_GetWeaponBoneName((int)(signed char)state->weaponData.animationType);  // src: GUESS (medium)
         if (BSFixedString_NotEqual((const char**)kindEntry, 0)) {
             if (useAltPath) {
                 FixedStrings* shieldStrings = FixedStrings_GetSingleton();  // src: GUESS (medium)
@@ -996,7 +996,7 @@ void Actor::ReparentWeaponHelper(TESObjectWEAP* state /* src: GUESS (low) */, ch
                         }
                     }
                 } else {
-                    long long kindRes = sub_140288950((int)(signed char)kind2, 0);  // src: GUESS (medium)
+                    long long kindRes = WeaponUtils_GetWeaponHandBoneName((int)(signed char)kind2, 0);  // src: GUESS (medium)
                     long long lhs;  // src: GUESS (low)
                     long long rhs;  // src: GUESS (low)
                     if (clearFlag) {
@@ -1234,9 +1234,9 @@ bool Actor::ShouldRotateToTrack() {
     return PackageLeavesTime(this, target.object);
 }
 
-// sub_1406b5240  name: Actor::UpdateMovementController  // src: GUESS (confidence: low) (Reads currentProcess state, compares two snapshots, then rebuilds a movementController handler with )
+// sub_1406b5240  name: Actor::UpdateMovementType  // src: GUESS (confidence: medium) (compares the process's stored movement type with the current one and sends a movement type change message)
 // sub_1406b5240: conditional refcounted-object setup on a1->+0xF8 / a1->+0x150 with RAII cleanup of two local blocks.
-void Actor::UpdateMovementController_1406b5240() {
+void Actor::UpdateMovementType() {
     SKD_FN(1406b5240);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
     if (process && !process->processLevel) {
@@ -1253,7 +1253,7 @@ void Actor::UpdateMovementController_1406b5240() {
             } while (--remaining);
         }
         *(__m128i*)&stateA.d[6] = _mm_load_si128((__m128i*)kVec4_0_Max_Max_Max);
-        sub_140701250(process, (Struct_14071cc20*)&stateA.d[0]);
+        AIProcess_GetCachedMovementType(process, (Struct_14071cc20*)&stateA.d[0]);
         stateB.d[0] = 0;
         {
             unsigned long long* slot = &stateB.d[1];  // src: GUESS (low)
@@ -1264,7 +1264,7 @@ void Actor::UpdateMovementController_1406b5240() {
             } while (--remaining);
         }
         *(__m128i*)&stateB.d[6] = _mm_load_si128((__m128i*)kVec4_0_Max_Max_Max);
-        sub_1406ae5c0((char*)this, &stateB.d[0]);
+        Actor_ComputeCurrentMovementType((char*)this, &stateB.d[0]);
         if (stateA.d[0] != stateB.d[0]) {
             ((void (*)(char*, void*))sub_140702560)((char*)this->currentProcess, &stateB.d[0]);
             MovementControllerNPC* controllerObj = this->movementController;  // src: GUESS (medium)
@@ -1658,13 +1658,13 @@ long long Actor::GetKillEventSinkResult(void* key__p) {
     return BSTEventSource_Event_SendEvent_bf030(eventSource, spill);  // src: GUESS (low) (second callee receives the pair by address)
 }
 
-// sub_1406b7230  name: Actor::GetOutByteValue  // src: GUESS (confidence: low) (thin wrapper; fetches a source pointer, passes a local byte out-param to sub_1406bf930)
+// sub_1406b7230  name: GrandTheftHorse::NotifyOfHorseTheft  // src: LE_MAP (matched by reading the code, confidence: high: sends the horse theft event to its source; order of the event classes)
 // sub_1406b7230: forwards sub_1406c0f90() result and a local byte's address to sub_1406bf930.
 // static
-__int64 Actor::GetOutByteValue() {
+__int64 Actor::NotifyOfHorseTheft() {
     SKD_FN(1406b7230);
     char outByte;  // src: GUESS (low)
-    Opaque_1406b7230_source* source = (Opaque_1406b7230_source*)(sub_1406c0f90());  // src: GUESS (low)
+    Opaque_1406b7230_source* source = (Opaque_1406b7230_source*)(GrandTheftHorse_GetEventSource());  // src: GUESS (low)
     return BSTEventSource_Event_SendEvent_bf930(source, &outByte);
 }
 
@@ -1720,10 +1720,10 @@ void Actor::QueueWornItemModels() {
     char* ext58 = *(char**)(*(char**)((char*)actor->data.objectReference + 0x1E8) + 0x58);  // src: GUESS (low)
     char* modelRoot = ext58 ? (ext58 + 0x208) : nullptr;  // src: GUESS (low)
     if (modelRoot)
-        sub_1406b78f0(modelRoot, (char*)&ctx);
+        QueueArmorAddonModels(modelRoot, (char*)&ctx);
 
-    if (actor->GetCalcLevel()) {
-        InventoryChanges* invList = (InventoryChanges*)ExtraDataList_GetSeedIndex(&actor->extraList);  // src: GUESS (low) [retyped invList -> InventoryChanges: GUESS (confidence: medium), read off the code]
+    if (actor->GetContainer()) {
+        InventoryChanges* invList = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&actor->extraList);  // src: GUESS (low) [retyped invList -> InventoryChanges: GUESS (confidence: medium), read off the code]
         if (invList) {
             Arr* arr = (Arr*)InventoryChanges_GetOwnerContainer((char*)invList);  // src: GUESS (low)
             unsigned int count = arr->size;  // src: GUESS (medium)
@@ -1738,7 +1738,7 @@ void Actor::QueueWornItemModels() {
                         if (!found || (int)(InventoryEntryData_GetCountDelta((char*)found) + *(unsigned int*)(*cursor)) != 0) {
                             char* entry = (char*)&((TESObjectARMO*)itemBase)->armorAddons;  // src: GUESS (low)
                             if (entry)
-                                sub_1406b78f0(entry, (char*)&ctx);
+                                QueueArmorAddonModels(entry, (char*)&ctx);
                         }
                     }
                     ++cursor;
@@ -1760,7 +1760,7 @@ void Actor::QueueWornItemModels() {
                             if (!TESContainer_HasItem(invHelper, (long long)itemBase2) && (int)InventoryEntryData_GetCountDelta((char*)pair) > 0) {
                                 char* entry2 = (char*)&((TESObjectARMO*)itemBase2)->armorAddons;  // src: GUESS (low)
                                 if (entry2)
-                                    sub_1406b78f0(entry2, (char*)&ctx);
+                                    QueueArmorAddonModels(entry2, (char*)&ctx);
                             }
                         }
                     }
@@ -1775,8 +1775,8 @@ void Actor::QueueWornItemModels() {
     ExtraDataList_Add((char*)&actor->extraList, dropper);
 }
 
-// sub_1406ba3b0  name: Actor::ResetRefCountedEntries  // src: GUESS (confidence: low) (releases refcounted pointers at 16-byte stride, frees array via sub_140ce11f0, zeroes count, called )
-void* Actor::ResetRefCountedEntries() {
+// sub_1406ba3b0  name: BSScrapArray::~BSScrapArray  // src: GUESS (confidence: medium) (releases the counted pointer of each 16 byte entry, frees the scrap block, destroys the array base)
+void* Actor::dtor() {
     SKD_FN(1406ba3b0);
     TESForm* self /* src: GUESS (low) */ = this;
     unsigned int* entryCountPtr = (unsigned int*)&self->inGameFormFlags;  // src: GUESS (medium)
@@ -1813,14 +1813,14 @@ long long Actor::ReleaseThreadState() {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     *(long long*)(*(char**)(tlsBase + (uint64_t)tlsIndex * 8) + 0x690) = 0;
     // +0x40 is Actor::data (OBJ_REFR), +0x20 is the BSHandleRefObject vftable slot.
-    sub_1406ba500(&this->data);
-    sub_1406ba450(&(*(void**)((char*)(this) + 0x20)));
-    return sub_1406ba3b0(this);
+    BSScrapArray_dtor_ba500(&this->data);
+    BSScrapArray_dtor_ba450(&(*(void**)((char*)(this) + 0x20)));
+    return BSScrapArray_dtor_ba3b0(this);
 }
 
-// sub_1406bdf20  name: Actor::GetFlagUnderReadLock  // src: GUESS (confidence: low) (takes read lock at self+0x88, queries sub-object at self+0x70 with constant 0xa9, unlocks, returns t)
+// sub_1406bdf20  name: Actor::HasInteraction  // src: GUESS (confidence: high) (tests extra data 0xA9 under the read lock; callers go on with GetInteraction)
 // sub_1406bdf20 -- take the lock at self+0x88 (sub_140ce3250 / sub_140ce3510), r = sub_1401573e0(self+0x70, 0xa9), unlock, return r.
-unsigned char Actor::GetFlagUnderReadLock() {
+unsigned char Actor::HasInteraction() {
     SKD_FN(1406bdf20);
     Lk lk((char*)(&this->extraList._lock));  // src: GUESS (medium) -- scoped read lock, released on return
     return BaseExtraList_HasExtra(&this->extraList, 0xa9);
@@ -2199,7 +2199,7 @@ char Actor::CanUseFurniture() {
     // actorState2 bit 13
     if ((this->actorState2.weaponState >> 13) & 1)
         return 1;
-    if (sub_1406d9250((char*)this))
+    if (Actor_GetCurrentVoiceState((char*)this))
         return 1;
     // string key inside the FixedStrings singleton
     clib::BSFixedString* animKey = &FixedStrings_GetSingleton()->isBusy;  // src: COMMONLIB (FixedStrings::isBusy)

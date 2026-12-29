@@ -381,7 +381,7 @@ struct Struct_140e405e0_self {
 static_assert(sizeof(Struct_140e405e0_self) == 0x28, "Struct_140e405e0_self layout");
 }
 typedef long long ll;
-extern "C" unsigned long long* sub_140e40730(IntervalRangeArray*, void*, void*);
+extern "C" unsigned long long* GRangeDataArray_GetIteratorByNearestIndex(IntervalRangeArray*, void*, void*);  // 140e40730
 struct StyledTextContextRecord;
 namespace {
 // Struct_140e426f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -754,10 +754,10 @@ void GFxStyledText::SetText(void* ctxA__p, void* ctxB__p) {
     GFxStyledText_AppendString(this, (const char*)ctxA, (long long)ctxB, 1, this->pDefaultTextFormat, this->pDefaultParagraphFormat);
 }
 
-// sub_140e405e0  name: GFxStyledText::InsertCopyOfParagraph  // src: LE_MAP (?InsertCopyOfParagraph@GFxStyledText@@IAEPAVGFxTextParagraph@@AAVIterator@?$GArrayBase@U?$GArrayData@VParagraphPtrWrapper@GFxStyledText@@U?$GAllocatorLH@VParagraphPtrWrapper@GFxStyledText@@$01@@UGArrayDefaultPolicy@@@@@@ABV2@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.8, 2.4 above the next one)
+// sub_140e405e0  name: GFxTextParagraph::GetIteratorAt  // src: GUESS (confidence: medium) (returns a format-run iterator set to the run at a character index; callers hold paragraphs, nothing is inserted)
 // sub_140e405e0 -- range-table iterator init: clear, bind to container+0x20, position at the range
 // containing 'target' (or the following one) and set the current value.
-long long* GFxStyledText::InsertCopyOfParagraph(long long* iter /* src: GUESS (medium) */, long long target /* src: GUESS (medium) */) {
+long long* GFxStyledText::GetIteratorAt(long long* iter /* src: GUESS (medium) */, long long target /* src: GUESS (medium) */) {
     SKD_FN(140e405e0);
     Struct_140e405e0_self* self /* src: GUESS (medium) */ = (Struct_140e405e0_self*)this;
     iter[0] = 0;
@@ -765,7 +765,7 @@ long long* GFxStyledText::InsertCopyOfParagraph(long long* iter /* src: GUESS (m
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk10[0] = 0;
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk18[0] = 0;
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk20[0] = (ll)&self->unk20;
-    sub_140e40730((IntervalRangeArray*)&self->unk20, iter + 5, (void*)target);  // src: GUESS (low)
+    GRangeDataArray_GetIteratorByNearestIndex((IntervalRangeArray*)&self->unk20, iter + 5, (void*)target);  // src: GUESS (low)
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk38[0] = (ll)self;
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk40[0] = 0;
     unsigned long long rangeIdx = *(ll*)&((Struct_140e405e0_a1*)iter)->unk30[0];  // src: GUESS (medium) current range index

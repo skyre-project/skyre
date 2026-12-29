@@ -1,4 +1,4 @@
-// name: BSImagespaceShader::DispatchGridCompute  // src: GUESS (confidence: medium) (reads GRIDSIZE_Y macro, computes group counts, calls DispatchComputeShader on self)
+// name: BSImagespaceShader::DispatchVerticalGridCompute  // src: GUESS (confidence: medium) (the vertical twin of 141540540: groups along the macro GRIDSIZE_Y)
 // Reconstructed sub_141540780: parses GRIDSIZE_Y via vtable+0x68, lays out a grid in flt_143331F40, and emits vtable+0x60 segments.
 #include "types/Struct_141540300.h"
 #include "skd_ints.h"

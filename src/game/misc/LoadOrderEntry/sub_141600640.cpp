@@ -1,4 +1,4 @@
-// name: LoadOrderEntry::SetPriority  // src: GUESS (confidence: low) (int argument stored as float at +0xa8, cached object invalidated on change, related fields reset)
+// name: LoadOrderEntry::SetupText  // src: GUESS (confidence: medium) (sets a text child's font to StartMenuFont, its font size and two layout values; run on the row's four texts)
 // sub_141600640 -- set float at +0xa8 from int; invalidate cached object when values change
 #include "types/Struct_1415cbf60.h"
 
@@ -8,7 +8,7 @@ struct Opaque_141600640_a;
 // Opaque_141600640_b: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141600640_b;
 
-extern "C" void sub_1415f5330(void*);
+extern "C" void UI_Text_SetStartMenuFont(void*);  // 1415f5330
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 
 static __forceinline void Invalidate(char* o) {
@@ -17,7 +17,7 @@ static __forceinline void Invalidate(char* o) {
 }
 
 extern "C" void sub_141600640(Opaque_141600640_a* a, Struct_1415cbf60* o, Opaque_141600640_b* b, int v) {
-    sub_1415f5330(o);
+    UI_Text_SetStartMenuFont(o);
     float f = v;
     if (f != o->unkA8) {
         Invalidate((char*)o);

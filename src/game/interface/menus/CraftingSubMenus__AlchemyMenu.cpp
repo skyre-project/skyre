@@ -212,7 +212,7 @@ extern "C" unsigned* AIProcess_GetOccupiedFurniture(char* self, unsigned* out); 
 extern "C" long long CraftingSubMenus_AlchemyMenu_ModEffectivenessFunctor_call(long long a1, void** a2);  // 14091cf10
 extern "C" void CraftingSubMenus_AlchemyMenu_RebuildList(char* a1, bool a2);  // 1409222d0
 extern "C" void CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetCreationEffects(void* a1, void* a2, unsigned a3, unsigned char a4);  // 140922b60
-extern "C" int sub_1409242d0(char* a1, void* a2);
+extern "C" int BSTEventSource_ItemCrafted_Event_Notify(char* a1, void* a2);  // 1409242d0
 extern "C" long long* ItemCrafted_GetEventSource();  // 140924920
 extern "C" unsigned CraftingSubMenus_AlchemyMenu_SetPreviewItem(char* a1, void* a2);  // 1409265a0
 extern "C" void HUDMenu_ShowPlayerItemMessage(void* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
@@ -403,7 +403,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         sed.unk08 = 1;
         sed.unk0A = 0;
         BSTEventSource* stMgr = (BSTEventSource*)ItemCrafted_GetEventSource();
-        sub_1409242d0((char*)stMgr, &sed);
+        BSTEventSource_ItemCrafted_Event_Notify((char*)stMgr, &sed);
 
         if (createCount) {
             u64 rem = createCount;

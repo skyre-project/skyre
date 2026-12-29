@@ -148,7 +148,7 @@ extern "C" void sub_1412b71c0();
 extern "C" void sub_1412e3b10(void* out, void* ctx, void* req, void* cb);
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_34960(void** self, void* a2, char* src);  // 141334960
 extern "C" void DestroyObject_3b770(void*** a);  // 14133b770
-extern "C" long long sub_14133d920(char* a1);
+extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* a1);  // 14133d920
 extern "C" char vtbl_141ad18c8[];
 extern "C" char vtbl_141aefc90[];
 extern "C" MemoryManager DAT_14369a810;
@@ -219,7 +219,7 @@ struct FullReq {
     ReqOpt opt;
     ReqSub sub;
     __forceinline FullReq() {
-        sub_14133d920(base.raw);
+        bnet_Mods_SearchParams_SetDefaults(base.raw);
         if (*((uint8_t*)&opt.val + 1)) {
             *(uint8_t*)bnet_Optional_value_841e0((char*)&opt.val) = 1;
         } else {
@@ -401,9 +401,9 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" void BSTArray_CopyTo_AtOffset_0x48(char* a, void* outArr);  // 1412610e0
 extern "C" void sub_141261200(char* a, unsigned char b, void* req);
-extern "C" void sub_141281300(void* req);
+extern "C" void bnet_Mods_SearchParams_ctor(void* req);  // 141281300
 extern "C" void bnet_SearchParams_dtor(void* a1);  // 141282420
-extern "C" long long sub_1412e6950(long long a1, long long a2, long long a3, char** a4);
+extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long a2, long long a3, char** a4);  // 1412e6950
 extern "C" void BSPlatform_pagedPlayerContentSearch_ctor(void* self, void* funcBuf, void* req, unsigned int doubleCount, unsigned int count, const char* str);  // 141335e10
 extern "C" void DestroyObject_3b7d0(void*** a);  // 14133b7d0
 extern "C" void sub_14133bde0(void*** a);
@@ -464,9 +464,9 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void** BSAsyncRequestBase_ctor(void** self);  // 1412b1fc0
-extern "C" void* sub_1412e6530(void* ret, void* mgr, void* req, void* cb);
-extern "C" void* sub_1413356d0(char* a1);
-extern "C" void sub_141336f00(char* a1);
+extern "C" void* bnet_Mods_SearchPlayerBundles(void* ret, void* mgr, void* req, void* cb);  // 1412e6530
+extern "C" void* bnet_Mods_SearchBundlesParams_ctor(char* a1);  // 1413356d0
+extern "C" void bnet_Mods_SearchBundlesParams_dtor(char* a1);  // 141336f00
 extern "C" void DestroyObject_3b860(void*** a);  // 14133b860
 extern "C" char vtbl_141ad1848[];
 extern "C" char vtbl_141aef698[];
@@ -539,9 +539,9 @@ struct Buf {
 };
 }
 extern "C" const char* sub_1412b4f30();
-extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* a2, void* a3);
-extern "C" void FixedString_Assign_OrWarn_f5c70(void* self, const char* s);
-extern "C" void DestroyObject_3b7e0(void*** a);
+extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* a2, void* a3);  // 1412e5dd0
+extern "C" void FixedString_Assign_OrWarn_f5c70(void* self, const char* s);  // 1412f5c70
+extern "C" void DestroyObject_3b7e0(void*** a);  // 14133b7e0
 extern "C" char vtbl_141af0190[];
 namespace {
 
@@ -564,7 +564,7 @@ struct ReqObj {
 
     __forceinline ReqObj() {
         static_assert(__builtin_offsetof(ReqObj, f490) == 0x490 && sizeof(ReqObj) == 0x680, "ReqObj layout (retail)");
-        ((void* (*)(void* a1))sub_141281300)(this);
+        ((void* (*)(void* a1))bnet_Mods_SearchParams_ctor)(this);
     }
     __forceinline ~ReqObj() {
         bnet_SearchParams_dtor(this);
@@ -688,7 +688,7 @@ struct Struct_14132e070_mgr {
 };
 static_assert(sizeof(Struct_14132e070_mgr) == 0x8, "Struct_14132e070_mgr layout");
 }
-extern "C" void DestroyObject_3b810(void*** a);
+extern "C" void DestroyObject_3b810(void*** a);  // 14133b810
 extern "C" void* sub_1412e3170(void* out, void* mgr, void* req, void* cb);
 extern "C" void* vtbl_141aef8c0[];
 extern "C" void* vtbl_141aef940[];
@@ -812,7 +812,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->bethesdaPlatform)) {
         uint8_t searchReq[1712];  // src: GUESS (medium) request block passed to the search helpers
-        sub_141281300(searchReq);
+        bnet_Mods_SearchParams_ctor(searchReq);
         sub_141261200(query, ((Struct_14132be60_unk08*)this->bethesdaPlatform)->unk0B, searchReq);
 
         BSStr searchStr;
@@ -933,7 +933,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
 
             s64* svc = ((long long* (*)())sub_1412b71c0)();
             SearchHolder holder;
-            sub_1412e6950((long long)&holder, *svc, (long long)searchReq, (char**)&cb.vftable);
+            bnet_Mods_SearchPlayerContent((long long)&holder, *svc, (long long)searchReq, (char**)&cb.vftable);
 
             if (cb.fa0)
                 cb.fa0(cb.f98);
@@ -1163,8 +1163,8 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->bethesdaPlatform)) {
         RequestLocal req;
-        sub_1413356d0((char*)&req);
-        sub_14133d920((char*)&req);
+        bnet_Mods_SearchBundlesParams_ctor((char*)&req);
+        bnet_Mods_SearchParams_SetDefaults((char*)&req);
 
         char* cur = 0;
         if (bundleList->size != 0) {
@@ -1189,14 +1189,14 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
                     cur += 0x28;
                 } else {
                     // Fixed-capacity overflow: warn once, then grow to heap storage
-                    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+                    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkMemory) <= 3) {
                             bnet_Logger_Log_bnet_BdkMemoryLogT(
                                 (void*)3,
                                 "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
                                 "FixedVector size exceeded original capacity, memory will be allocated");
                         }
-                        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                             bnet_ReportLog_bdk_memory(
                                 (void*)3,
                                 "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
@@ -1276,7 +1276,7 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
         Struct_14132b310_ctxHolder* mgrPtr = (Struct_14132b310_ctxHolder*)getMgr();
 
         SearchResult res;
-        sub_1412e6530(&res, mgrPtr->unk00, &req, &cb);
+        bnet_Mods_SearchPlayerBundles(&res, mgrPtr->unk00, &req, &cb);
 
         if (cb.f618) {
             cb.f618(cb.f610);
@@ -1322,7 +1322,7 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
         }
 
         std_shared_ptr_dtor_84e80(res.cleanup);
-        sub_141336f00((char*)&req);
+        bnet_Mods_SearchBundlesParams_dtor((char*)&req);
     }
 
     void* impl = ((Struct_14132be60_owner*)owner)->unk38;
@@ -1354,7 +1354,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132d250(in
     int64_t result = -1;
     if (((bool (*)(void* self))BSPlatform_BSBethesdaPlatform_IsAvailable)(agent->bethesdaPlatform)) {
         ReqObj req;
-        ((long long (*)(void* agent))sub_14133d920)(&req);
+        ((long long (*)(void* agent))bnet_Mods_SearchParams_SetDefaults)(&req);
         if (*((uint8_t*)&req.f358 + 1)) {
             *(char*)((void* (*)(void* agent))bnet_Optional_value_841e0)(&req.f358) = 1;
         } else {

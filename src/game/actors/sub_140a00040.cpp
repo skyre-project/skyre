@@ -31,7 +31,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
 extern "C" void ExtraCannotWear_ctor(void* list, bool set);  // 1401604f0
 extern "C" bool ExtraDataList_IsWorn(void* self, char a, char b);  // 140164630
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" const char* TESForm_GetFullName(TESForm* form);  // 1401e8460
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" unsigned int InventoryEntryData_GetCountDelta(void* a);  // 140228e80
@@ -65,7 +65,7 @@ extern "C" void sub_140a00040(BSScript__Internal__VirtualMachine* self /* src: G
         SkyrimScript_LogFormError((const TESForm*)item, "has no 3d and cannot be equipped", self, msgFlags, 2);
         return;
     }
-    equipList = (InventoryChanges*)ExtraDataList_GetSeedIndex((void*)((long long)actor + 0x70));
+    equipList = (InventoryChanges*)ExtraDataList_GetInventoryChanges((void*)((long long)actor + 0x70));
     slotFree = 1;
     equipFlags = 1;
     if (equipList) {

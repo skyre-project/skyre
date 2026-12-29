@@ -77,7 +77,7 @@ static __forceinline msvc::SharedPointer* FindOrAdd(Players* players, const unsi
 
 extern "C" msvc::SharedPointer* sub_1413045f0(msvc::SharedPointer* result, const char* persistentUuid, int unk14c, int platform) {
     if (!persistentUuid || !persistentUuid[0]) {
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Player::Add: persistentUUID string cannot be empty");
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Player::Add: persistentUUID string cannot be empty");
         result->object = nullptr;
         result->count = nullptr;
         return result;

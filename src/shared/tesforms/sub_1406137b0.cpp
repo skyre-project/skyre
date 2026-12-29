@@ -1,4 +1,4 @@
-// name: FormTable::RemoveByKey  // src: GUESS (confidence: low) (takes write lock at self+0x30, passes &key into self+8 container op, unlocks)
+// name: BGSSaveLoadChangesMap::SetChanges  // src: FO4_PDB (matched by reading the code, confidence: high: stores a change record by form ID under the write lock; signature fits the FO4 PDB name)
 // sub_1406137b0 -- under TLS tag 0x5b and the lock at self+0x30: sub_140613a40(self+8, &key, a3, &scratch).
 #include "mem_tag_high_counted_ref_rwlock.h"
 

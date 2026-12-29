@@ -21,9 +21,9 @@ static_assert(sizeof(Struct_1415fd450_target) == 0x38, "Struct_1415fd450_target 
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c1cc0_extraArg;
 
-extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
-extern "C" unsigned long long sub_1415ee420(const void* a1, int a2, long long a3, char a4);
-extern "C" void sub_1415f12d0(void* a1, unsigned int a2, void* p1, void* p2);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
+extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void* a1, int a2, long long a3, char a4);  // 1415ee420
+extern "C" void UIPageManager_OpenSearchResults(void* a1, unsigned int a2, void* p1, void* p2);  // 1415f12d0
 extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* a1);  // 1415f1da0
 
 extern "C" void* vtbl_141b5b570[];
@@ -126,14 +126,14 @@ extern "C" void sub_1415fd450(UI_homePage* self, UIEvent* uiEvent /* src: GUESS 
         if (list) {
             long long data = CallGetSelectedData(list);
             if (data) {
-                sub_1415ee420(self->unk60, 1, data, 0);
+                UIPageManager_NavigateToPage_ee420(self->unk60, 1, data, 0);
             } else {
                 void* label = CallGetSelectedLabel(list);
                 uintptr_t arg4 = 0;
                 *(volatile char*)&arg4 = 0;
-                sub_1415f12d0(self->unk60, 0, label, (void*)arg4);
+                UIPageManager_OpenSearchResults(self->unk60, 0, label, (void*)arg4);
             }
-            sub_1415c1cc0(3, "UIMenuOK", 0, 0);
+            SendMarketplaceEvent_c1cc0(3, "UIMenuOK", 0, 0);
         }
     } else {
         int type = uiEvent->type;

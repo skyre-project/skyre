@@ -110,7 +110,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, u
 extern "C" unsigned Actor_ClampMovementModeForMount(void* self, unsigned mode);  // 14075e1b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void QueuedFile_QueueMe(void* self);  // 140fc7a60
-extern "C" void sub_1407d9000(void* a1, unsigned int a2, unsigned int a3);
+extern "C" void AnimationObjects_DestroyEntries(void* a1, unsigned int a2, unsigned int a3);  // 1407d9000
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
 namespace {
@@ -383,8 +383,8 @@ struct Struct_1407d7d40_self {
 };
 static_assert(sizeof(Struct_1407d7d40_self) == 0x1C, "Struct_1407d7d40_self layout");
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void* DAT_14219e5c8;
 namespace {
 // Struct_1407d84f0_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -535,7 +535,7 @@ void AnimationObjects::DrawAnimationObject(unsigned int* handleKey /* src: GUESS
 
             unsigned int rem = objectList->size - idx - 1;
             unsigned int moveCount = rem < 1 ? rem : 1;
-            sub_1407d9000(&objectList->data, idx, 1);
+            AnimationObjects_DestroyEntries(&objectList->data, idx, 1);
             BSTArrayBase_MoveItems(&objectList->size, objectList->data, idx, objectList->size - moveCount, moveCount, 0x28);
             --objectList->size;
         } else {
@@ -592,7 +592,7 @@ void AnimationObjects::CheckEvent(unsigned int* wantId /* src: GUESS (medium) */
                     }
                     unsigned int remaining = *count - idx - 1;  // src: GUESS (low)
                     unsigned int moveCount = remaining < 1 ? remaining : 1;  // src: GUESS (low)
-                    sub_1407d9000(&table->unk08, idx, 1);
+                    AnimationObjects_DestroyEntries(&table->unk08, idx, 1);
                     BSTArrayBase_MoveItems(&table->unk18, *entries, idx, *count - moveCount, moveCount, 0x28);
                     --(*count);
                     --idx;
@@ -648,7 +648,7 @@ void AnimationObjects::ReleaseAnimationObjects() {
     SpinLockGuard_1407d8420 guard((volatile long*)&self->unk20);  // src: GUESS (medium)
 
     if ((void*)self->unk08 != nullptr) {
-        sub_1407d9000(&self->unk08, 0, self->unk18);
+        AnimationObjects_DestroyEntries(&self->unk08, 0, self->unk18);
         BSTArrayHeapAllocator_Deallocate(&self->unk08);
         self->unk18 = 0;
     }
@@ -725,7 +725,7 @@ void AnimationObjects::Destruct_1407d7d40() {
     try {
         char* holder = (char*)&self->unk08;  // src: GUESS (medium) (holder at self+8, per the description comment)
         if (*(void**)holder) {
-            sub_1407d9000(holder, 0, self->unk18);
+            AnimationObjects_DestroyEntries(holder, 0, self->unk18);
             BSTArrayHeapAllocator_Deallocate(holder);
             self->unk18 = 0;
         }

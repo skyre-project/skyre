@@ -129,7 +129,7 @@ extern "C" void ReleaseEntryArray_b7200(void* a1);  // 1409b7200
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" bool BSTScrapHashMap_Erase(void* a1, void* a2);  // 1409b91a0
 extern "C" void ReleaseRefCountedObject_b90e0(void* a1);  // 1409b90e0
-extern "C" void sub_1409b9000(void* self);
+extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* self);  // 1409b9000
 extern "C" void ClearSharedEntryArray(void* a1);  // 1409b7100
 
 namespace {
@@ -151,7 +151,7 @@ inline void ReleaseRc7100(volatile long* v /* src: GUESS (high) */) {
     }
 }
 inline void Rel90e0(char* n /* src: GUESS (medium) */) { ReleaseRefCountedObject_b90e0(*(char**)&((Struct_1409b5670_Rel90e0_n*)n)->unk08); }
-inline void Rel9000(char* n /* src: GUESS (medium) */) { sub_1409b9000((void*)(volatile long*)((Struct_1409b5670_Rel7100_n*)n)->unk08); }
+inline void Rel9000(char* n /* src: GUESS (medium) */) { BSTSmartPointerIntrusiveRefCount_Release_b9000((void*)(volatile long*)((Struct_1409b5670_Rel7100_n*)n)->unk08); }
 inline void Rel7200(char* n /* src: GUESS (medium) */) { ReleaseRc7200((volatile long*)((Struct_1409b5670_Rel7100_n*)n)->unk08); }
 inline void Rel7100(char* n /* src: GUESS (medium) */) { ReleaseRc7100((volatile long*)((Struct_1409b5670_Rel7100_n*)n)->unk08); }
 

@@ -71,7 +71,7 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpTriangleUtil_isDegenerate(void* out, void* a, void* b, void* c, float t);  // 140b3e920
 extern "C" void* hkpSimpleMeshShape_CreateFromGeometry(void* self);  // 14110d1b0
-extern "C" void sub_1410ec5f0(void* buf);
+extern "C" void hkpMoppCompilerInput_ctor(void* buf);  // 1410ec5f0
 extern "C" hkpMoppCode* hkpMoppUtility_buildCode(void* self, void* buf, void*);  // 1410ec6c0
 extern "C" hkpMoppBvTreeShape* hkpMoppBvTreeShape_ctor_41320(hkpMoppBvTreeShape* node, void* a, void* b);  // 140b41320
 extern "C" void hkTjunctionDetector_detect(void* a1, void* v15, long long a2, long long a3, float a4, float a5);  // 14110cd80
@@ -98,7 +98,7 @@ extern "C" void sub_14110c830(Struct_14110c830_a1_2* geometry /* src: GUESS (med
         }
         v11 = (Struct_14110c830_v11*)hkpSimpleMeshShape_CreateFromGeometry(geometry);
         unsigned char req[0x30];
-        sub_1410ec5f0(req);
+        hkpMoppCompilerInput_ctor(req);
         req[0x1E] = 1;
         if (v11) shapeContainer = (char*)&v11->unk20;
         hkpMoppCode* moppCode = hkpMoppUtility_buildCode(shapeContainer, req, 0);

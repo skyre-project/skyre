@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_141383eb0_p) == 0x930, "Struct_141383eb0_p layout");
 
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void bnet_ServerAddress_ctor(char* a1);  // 141384130
-extern "C" void sub_1412f9f40(char* a1);
+extern "C" void bnet_ServerAddress_dtor(char* a1);  // 1412f9f40
 extern "C" unsigned long long bnet_StringLength(void* a1);  // 14128eb90
 extern "C" void FixedStringW_Assign_84e20(void* a1, void* a2, unsigned long long a3);  // 141384e20
 extern "C" char bnet_Endpoint_Set(const void* a1, short a2, int a3, char* a4);  // 141385380
@@ -51,7 +51,7 @@ extern "C" char bnet_ServerAddress_Set(void* Buf1, unsigned short a2, char* a3);
 
 extern "C" void* sub_141383eb0(char* a1, Struct_141383eb0_a2* a2) {
     try {
-        EHVectorConstructorIterator(a1, 0x448, 0x14, (void(__cdecl*)(void*))bnet_ServerAddress_ctor, (void(__cdecl*)(void*))sub_1412f9f40);
+        EHVectorConstructorIterator(a1, 0x448, 0x14, (void(__cdecl*)(void*))bnet_ServerAddress_ctor, (void(__cdecl*)(void*))bnet_ServerAddress_dtor);
         Struct_141383eb0_p* p = (Struct_141383eb0_p*)&a2->unk820;
         unsigned long long i = 0;
         do {

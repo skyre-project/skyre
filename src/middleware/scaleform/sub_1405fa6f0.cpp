@@ -1,4 +1,4 @@
-// name: TakeRecordAndSend  // src: GUESS (confidence: low) (removes the record of a key from the table of DAT_1432049c0 and passes it on)
+// name: BNETRequester::OnRequestDone  // src: GUESS (confidence: medium) (callback of all requests: removes the pending request by its key and queues the answer)
 // Takes the record that is stored under the key and hands it, with the caller's two values, to the service's next function.
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -31,14 +31,14 @@ static_assert(offsetof(Record, first) == 0x08 && offsetof(Record, second) == 0x2
 
 extern "C" Service* DAT_1432049c0;
 extern "C" void BSStringRecord_InitEmpty(Record* record);  // 1405fbe40: an empty record
-extern "C" bool sub_1405f7950(void* table, void* key, Record* out);  // finds and removes
+extern "C" bool BNETRequestList_Take(void* table, void* key, Record* out);  // 1405f7950: finds and removes
 extern "C" void sub_1405f9440(Service* service, int id, Record* record, void* context);
 extern "C" void FreeBlockAndNull(OwnedText* text);  // 14010d6a0: frees the text
 
 extern "C" void sub_1405fa6f0(int id, void* key, void* context) {
     Record record;
     BSStringRecord_InitEmpty(&record);
-    if (sub_1405f7950(((Struct_1405fa6f0_DAT_1432049c0*)g_pRequester)->unk08, key, &record))
+    if (BNETRequestList_Take(((Struct_1405fa6f0_DAT_1432049c0*)g_pRequester)->unk08, key, &record))
         sub_1405f9440(g_pRequester, id, &record, context);
     FreeBlockAndNull(&record.second);
     FreeBlockAndNull(&record.first);

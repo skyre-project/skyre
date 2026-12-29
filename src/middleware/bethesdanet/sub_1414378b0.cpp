@@ -23,9 +23,9 @@ extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14
 extern "C" void bnet_GetLanguageTag_Thunk();  // 14128f360
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
-extern "C" unsigned long long sub_141305380(long long x);
+extern "C" unsigned long long bnet_UserRegistry_FindKey(long long x);  // 141305380
 extern "C" unsigned int bnet_User_GetBaseLanguage_Locked(long long x);  // 141305850
 
 namespace {
@@ -47,9 +47,9 @@ extern "C" void* sub_1414378b0(void* object /* src: GUESS (low) */, long long* a
     Struct_1414378b0_self* self = (Struct_1414378b0_self*)object;
     SessionTokenRequest_ctor(object, "/game-account/login", 0, a5, 0x10);
     self->unk00 = DAT_141b16c30;
-    sub_1413d4330((long long)self, "username");
-    sub_1413d4330((long long)self, "password");
-    unsigned long long key = sub_141305380(*a2);
+    bnet_Request_AddMaskedField_d4330((long long)self, "username");
+    bnet_Request_AddMaskedField_d4330((long long)self, "password");
+    unsigned long long key = bnet_UserRegistry_FindKey(*a2);
     sub_1413d70e0((char*)self, key);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     JsonWriter_WriteTextMember(&self->unk21FB8, "username", a3);

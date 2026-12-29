@@ -69,7 +69,7 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" char AnimationClipDataSingleton_IsImportantEvent(void* a1);  // 14053fc50
 extern "C" char BSTScatterTable_InsertOrAssign_408b0(char* tbl, void* key, void* val, void* unk);  // 1405408b0
 extern "C" char BSScatterTable_Insert_40c20(char* tbl, long long* key, int* val);  // 140540c20
-extern "C" void sub_140541200(char* self);
+extern "C" void BSTScrapHashMap_BSFixedString_BSTTuple_float_bool_dtor(char* self);  // 140541200
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -125,14 +125,14 @@ struct ScatterTable {
     ScatterEntry* table;
 
     __forceinline ~ScatterTable() {
-        sub_140541200((char*)this);
+        BSTScrapHashMap_BSFixedString_BSTTuple_float_bool_dtor((char*)this);
     }
 };
 
 }
 extern "C" char vtbl_141a4acd0[];
 extern "C" long long BSResourceNiBinaryStream_Read_01910(BSResourceNiBinaryStream* a1, void* a2, unsigned int a3);  // 140f01910
-extern "C" long long sub_140f01980(BSResourceNiBinaryStream* a1, long long a2, unsigned int a3);
+extern "C" long long BSResourceNiBinaryStream_Write(BSResourceNiBinaryStream* a1, long long a2, unsigned int a3);  // 140f01980
 extern "C" void NiBinaryStream_ctor(void* self);  // 140eae130
 extern "C" void NiBinaryStream_dtor_ae160(void* self);  // 140eae160
 extern "C" void ReleaseSmartPointer_270b0(void* handle);  // 1401270b0
@@ -161,7 +161,7 @@ struct Strm : Base {
         buf = 0;
         pos = 0;
         rd = (void*)&BSResourceNiBinaryStream_Read_01910;
-        wr = (void*)&sub_140f01980;
+        wr = (void*)&BSResourceNiBinaryStream_Write;
         int getResult = BSResource_OpenFileAtLocation(resourcePath, &h.p, flag, extra);  // src: GUESS (medium) 0 = success
         volatile long* streamObj = (volatile long*)h.p;  // src: GUESS (medium)
         if (getResult == 0) {
@@ -515,7 +515,7 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
     }
 LAB_1475:
     *(long long*)&this->_readFn = (long long)BSResourceNiBinaryStream_Read_01910;
-    *(long long*)&this->_writeFn = (long long)sub_140f01980;
+    *(long long*)&this->_writeFn = (long long)BSResourceNiBinaryStream_Write;
     *tlsFlags = savedTlsFlags;
     return ((long long*)this);
 }
@@ -595,7 +595,7 @@ unsigned int BSResourceNiBinaryStream::tell() {
     return this->streamPos;
 }
 
-// sub_140f01980  name: BSResourceNiBinaryStream::ReadBytes  // src: GUESS (confidence: low) (dispatches to memory buffer or wrapped stream vtable, advances +0x30 position by bytes produced; dir)
+// sub_140f01980  name: BSResourceNiBinaryStream::Write  // src: GUESS (confidence: high) (calls the buffered stream's write or the stream's write slot and moves the position; installed as write function)
 // sub_140f01980: dispatch to sub_140f02100 or vtable+0x38 on a1+0x20, accumulate result into a1+0x30
 long long BSResourceNiBinaryStream::ReadBytes(ptrdiff_t size /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140f01980);

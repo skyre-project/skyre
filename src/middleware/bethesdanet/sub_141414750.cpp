@@ -161,10 +161,10 @@ extern "C" Struct_141414750_result* sub_141414750(Struct_141414750_self* self /*
             request->errorBuffer[0] = 0;
             FixedString_Append_8baf0(request->unk2E8, str_platformResponseNotFoundInJson, bnet_StringLength(str_platformResponseNotFoundInJson));
         }
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal(1, str_JSONResponseErrorIn_6);
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorIn_6);
         }
         self->request->resultCode = kResultMissingResponse;

@@ -1,4 +1,4 @@
-// name: bhkRagdollController::GetRefrRootRigidBodyState  // src: GUESS (confidence: low) (walks refr to collision object to body chain, then calls a virtual slot on the hkBody with an output)
+// name: bhkRagdollController::GetCapsuleBoneShapeInfo  // src: LE_MAP (matched by reading the code, confidence: high: bone node to collision body to shape, returns its cinfo; InitFootIK reads the radius; LE map)
 #include "types/NiCollisionObject.h"
 #include "types/bhkRefObject.h"
 #include "types/NiNode.h"

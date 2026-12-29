@@ -389,7 +389,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, unsigned dst, uns
 extern "C" void TESWaterSystem_SetUnderwaterVariables(void* obj, int a, float b);  // 14052d3a0
 extern "C" void TaskQueueInterface_QueueUpdateActorInWater(void* mgr, void* a, int b);  // 140669590
 extern "C" void ReleaseRefObjArray(void* rec);  // 1405278b0
-extern "C" void sub_141048380(bhkWorldObject* a, int b, void* c);
+extern "C" void bhkWorldObject_SetUnderwater(bhkWorldObject* a, int b, void* c);  // 141048380
 extern "C" void* qword_1421a05e8;
 extern "C" char* qword_143230778;
 extern "C" void* DAT_143242650;
@@ -1003,7 +1003,7 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
             if (tail) {
                 bhkWorldObject* tailObj = (bhkWorldObject*)tail->userData;  // src: GUESS (low)
                 if (tailObj)
-                    sub_141048380(tailObj, 0, this);
+                    bhkWorldObject_SetUnderwater(tailObj, 0, this);
             }
         }
         return (unsigned char)(result);

@@ -25,7 +25,7 @@ struct Struct_140e53520_state {
 static_assert(sizeof(Struct_140e53520_state) == 0x1C8, "Struct_140e53520_state layout");
 }
 
-extern "C" char sub_140e511a0(BSTask* a, unsigned long long b, float* c, unsigned* d, void* e, char f, int* g);
+extern "C" char GFxTextEditorKit_CalcCursorRectOnScreen(BSTask* a, unsigned long long b, float* c, unsigned* d, void* e, char f, int* g);  // 140e511a0
 extern "C" unsigned GFxTextDocView_GetBottomVScroll(char* p);  // 140e4c7b0
 extern "C" bool Scaleform_Render_Text_DocView_GetExactCharBoundaries(Struct_140e4b740* p, float* out, unsigned long long n);  // 140e4d140
 extern "C" bool GFxTextDocView_SetHScrollOffset(Struct_140e4b740* t, unsigned n);  // 140e4fd80
@@ -50,7 +50,7 @@ extern "C" char sub_140e53520(ScaleformTextEditState* self /* src: GUESS (high) 
     float bounds[6];  // src: GUESS (low)
     result = 0;
     _mm_storeu_ps(bounds, _mm_setzero_ps());
-    if (!sub_140e511a0((BSTask*)self, count, bounds, &outCount, nullptr, useFlag, &hasFlag))
+    if (!GFxTextEditorKit_CalcCursorRectOnScreen((BSTask*)self, count, bounds, &outCount, nullptr, useFlag, &hasFlag))
         return result;
     state = (Struct_140e4b740*)self->lineBuffer;
     baseX = bounds[0];

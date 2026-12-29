@@ -26,7 +26,7 @@ extern "C" int DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void* sub_1410a0d10(void* a, void* b, unsigned int c, bool d, int e);
+extern "C" void* HavokThread_ctor(void* a, void* b, unsigned int c, bool d, int e);  // 1410a0d10
 extern "C" void hkThreadMemory_InitThreadState(void* p);  // 1410a1030
 namespace {
 struct LockGuard {
@@ -62,7 +62,7 @@ void bhkOnStartupCallback::operator()() {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_1410a1030* block = (Struct_1410a1030*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x258, 0, 0);  // src: GUESS (medium)
         if (block) {
-            block = (Struct_1410a1030*)sub_1410a0d10(block, HavokThreadNameSC, 0x5000, true, 3);
+            block = (Struct_1410a1030*)HavokThread_ctor(block, HavokThreadNameSC, 0x5000, true, 3);
         }
         slot->unk08 = block;
         hkThreadMemory_InitThreadState(block);

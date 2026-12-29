@@ -1,4 +1,4 @@
-// name: GetStaticTableInstance  // src: GUESS (confidence: low) (init-once guard around three ctor pairs, atexit registration, returns the static table address)
+// name: GetActorBleedoutEventSource  // src: GUESS (confidence: medium) (Guarded static event source; Actor::CheckBleedout sends the actor to it when bleedout starts)
 // sub_1406d1570: lazy thread-safe local-static accessor (Init-once guard DAT_143243cf8) for the table at DAT_143243ca0:
 // three (A,B) member-ctor pairs, a qword + byte cleared, atexit(sub_141799900); returns &DAT_143243ca0.
 #include "global_names.h"  // global names

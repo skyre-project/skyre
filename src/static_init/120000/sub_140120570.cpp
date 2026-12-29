@@ -35,8 +35,8 @@ static inline void msvc_free_block(char* p, size_t n) {
     operator_delete_sized(q, n);
 }
 
-extern "C" void sub_14011e4b0(void* p, const char*);
+extern "C" void MarketplaceContent_ctor(void* p, const char*);  // 14011e4b0
 extern "C" void sub_140120570(Struct_140120570_self* self, const char* a2) {
-    sub_14011e4b0(self->unk08, a2);
+    MarketplaceContent_ctor(self->unk08, a2);
     *(char**)&self->unk08 += 0x170;
 }

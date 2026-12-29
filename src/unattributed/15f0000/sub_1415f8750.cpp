@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_1415f8750_entry2) == 0xA8, "Struct_1415f8750_entry2 
 
 extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" char* sub_141600750(char* a, char* b);
-extern "C" unsigned long long sub_1415e5c60(void* self, long long v, const char* r);
+extern "C" unsigned long long UI_bottomBar_SetButtonText(void* self, long long v, const char* r);  // 1415e5c60
 extern "C" char DAT_141b58020[];
 extern "C" char str_141b5a070[];
 extern "C" char str_141b5a094[];
@@ -117,7 +117,7 @@ extern "C" void sub_1415f8750(LoadOrder* self /* src: GUESS (medium) */, Struct_
             else
                 noteName = str_Unlike;
             Opaque_1415f8750_internedNote* internedNote /* src: GUESS (medium) */ = (Opaque_1415f8750_internedNote*)StringInternMap_GetOrInsert(noteName);
-            sub_1415e5c60(self->unk58, 1, (const char*)internedNote);
+            UI_bottomBar_SetButtonText(self->unk58, 1, (const char*)internedNote);
             void* owner /* src: GUESS (medium) */ = ((Struct_1415f8750_unk58*)self->unk58)->unk70;
             (*(void (**)(void*))(*(char**)owner + 0xB0))(owner);
         }

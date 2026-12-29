@@ -121,7 +121,7 @@ extern "C" void sub_1417b5d40(void);
 extern "C" void* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1411b6600
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
-extern "C" char* sub_1411b66b0(char* out, char* src);
+extern "C" char* BSPathingLocation_ctor(char* out, char* src);  // 1411b66b0
 extern "C" char* BSPathingLocation_ctor_b68b0(char* self, unsigned* a2, char* a3);  // 1411b68b0
 extern "C" void sub_14120a720(short a1, void* a2, char* a3, unsigned int a4, void* a5, unsigned int a6, void* a7,
                               char* a8);
@@ -232,7 +232,7 @@ extern "C" unsigned BSPathing_FindClosestEdges(__int64 a1, char* a2, int a3, __i
 extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* p1);  // 141203bc0
 extern "C" unsigned int BSPathBuilder_BuildPathToValidNavMeshTriangle(BSPathBuilder* a1, char* a2, char* a3, __int64 a4, __int64 a5);  // 141207b30
 extern "C" bool BSPathBuilder_FindExitPoint(BSPathBuilder* a1, char* a2, char* a3, void* a4);  // 141208bf0
-extern "C" unsigned sub_14120a020(char* self, void* a2);
+extern "C" unsigned BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add(char* self, void* a2);  // 14120a020
 namespace {
 struct Rec_141207840 {
     char data[0x38];
@@ -250,8 +250,8 @@ struct NavItem {
     float z;
 };
 }
-extern "C" unsigned int BSPathingLocation_ClearTriangleData(void* a);
-extern "C" void BSVirtualPathingNode_UpdateNode(char* a);
+extern "C" unsigned int BSPathingLocation_ClearTriangleData(void* a);  // 1411b7d80
+extern "C" void BSVirtualPathingNode_UpdateNode(char* a);  // 141203b90
 
 // sub_141206750  name: BSPathBuilder::AddNodesFromNavMesh  // src: LE_MAP (?AddNodesFromNavMesh@BSPathBuilder@@AAE?AW4ADD_NODES_FROM_NAVMESH_RESULT@1@AAVBSPathingLocation@@0IIABV?$BSTScrapHashMap@IV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@@@@Z, matched by unique string "Last triangle center is NOT within goal radius, ...")
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -352,7 +352,7 @@ int BSPathBuilder::AddNodesFromNavMesh(float* start, float* goal, unsigned int a
             unsigned char giveUp;  // src: GUESS (medium) (stop searching)
             if (C.size) {
                 Loc last;  // src: GUESS (medium) (last triangle center)
-                sub_1411b66b0(last.raw, C.data + (unsigned long long)(C.size - 1) * 0x20);
+                BSPathingLocation_ctor(last.raw, C.data + (unsigned long long)(C.size - 1) * 0x20);
                 if (ok) {
                     giveUp = done;
                 } else {
@@ -528,7 +528,7 @@ unsigned int BSPathBuilder::BuildPathFromNavMeshSearchGoal(unsigned int goalInde
                 Rec_141207840 tmp;
                 if (BSPathBuilder_FindExitPoint(this, (char*)goal, (char*)nextRec, &tmp)) {
                     BSPathingLocation_assign(goal, &tmp);
-                    sub_14120a020(outResult, &tmp);
+                    BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add(outResult, &tmp);
                     return 1;
                 }
             }
@@ -537,7 +537,7 @@ unsigned int BSPathBuilder::BuildPathFromNavMeshSearchGoal(unsigned int goalInde
                 Rec_141207840 tmp;
                 if (BSPathBuilder_FindExitPoint(this, (char*)goal, (char*)nextRec, &tmp)) {
                     BSPathingLocation_assign(goal, &tmp);
-                    sub_14120a020(outResult, &tmp);
+                    BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add(outResult, &tmp);
                     return 1;
                 }
             }
@@ -575,7 +575,7 @@ unsigned int BSPathBuilder::BuildPathFromNavMeshSearchGoal(unsigned int goalInde
                     float dx = bx - cur->x;
                     if ((dx * dx + dy * dy) < (r * r) && dz > -64.0f && dz < 180.0f) {
                         Rec_141207840 tmp(&cur->x, navItems[idx].f0, navItems[idx].f8);
-                        sub_14120a020(outResult, &tmp);
+                        BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add(outResult, &tmp);
                         return 1;
                     }
                     ++idx;
@@ -585,7 +585,7 @@ unsigned int BSPathBuilder::BuildPathFromNavMeshSearchGoal(unsigned int goalInde
         }
     }
 
-    sub_14120a020(outResult, goal);
+    BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add(outResult, goal);
     return 1;
 }
 

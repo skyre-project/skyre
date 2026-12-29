@@ -22,7 +22,7 @@ extern "C" char DAT_141a27a08[];
 extern "C" GFxResourceLib__ResourceSlot* sub_140d06b90(GFxResourceLib__ResourceSlot* self, void* plib, GFxResourceKey* key) {
     *(void**)self = GRefCountImplCore_vftable;
     self->RefCount = 1;
-    *(void**)self = DAT_141a27a08;
+    *(void**)self = GFxResourceLib_ResourceSlot_vftable;
     self->pLib = 0;
     self->Key_pKeyInterface = 0;
     self->Key_hKeyData = 0;

@@ -1,4 +1,4 @@
-// name: FindListEntryByKey  // src: GUESS (confidence: low) (walks linked list at self+8, returns first item whose byte at +0x15 matches key)
+// name: TESQuestStage::GetStageItem  // src: GUESS (confidence: high) (walks the stage's item list for the item with the given index byte; the log entry code uses the result)
 // sub_1403e1610: find list entry at this+8 whose item->byte_15 matches key
 #include "types/BGSQuestObjective.h"
 #include <stdint.h>

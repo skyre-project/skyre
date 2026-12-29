@@ -9,7 +9,7 @@
 
 extern "C" unsigned short FloatToHalf(float f);  // 141015320
 extern "C" void __vectorcall DirectX_PackedVector_XMStoreFloat3PK(void* pDestination, __m128 V);  // 141030970
-extern "C" float sub_141031490(float x);
+extern "C" float DirectX_Internal_round_to_nearest(float x);  // 141031490
 
 extern "C" const float DAT_1417e2820;
 extern "C" const float DAT_141814ea8;
@@ -945,13 +945,13 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             } scale;
             scale.u = 0x83000000u - (expBits << 23);
 
-            float rx = sub_141031490(scale.f * cx);
+            float rx = DirectX_Internal_round_to_nearest(scale.f * cx);
             *p = (*p & 0xFFFFFE00u) | ((uint32_t)(int64_t)rx & 0x1FFu);
 
-            float ry = sub_141031490(scale.f * cy);
+            float ry = DirectX_Internal_round_to_nearest(scale.f * cy);
             *p = (*p & 0xFFFC01FFu) | (((uint32_t)(int64_t)ry & 0x1FFu) << 9);
 
-            float rz = sub_141031490(scale.f * cz);
+            float rz = DirectX_Internal_round_to_nearest(scale.f * cz);
             *p = (*p & 0xF803FFFFu) | (((uint32_t)(int64_t)rz & 0x1FFu) << 18);
 
             ++src;

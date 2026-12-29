@@ -4,6 +4,7 @@
 #include "types/Struct_141328320.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" char DAT_141b16708[];
 
@@ -12,7 +13,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_141436540(Struct_141328320* self, char flags) {
-    self->unk00 = DAT_141b16708;
+    self->unk00 = bnet_Account_RetrieveExternalAccountRequest_Base_vftable;
     void (*function)(void*) = *(void (**)(void*))(&self->unk23030);
     if (function)
         function(self->unk23028);

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Account::AccountInfoRequest::Base::`scalar deleting destructor'  // src: GUESS (confidence: medium) (slot 0 of the vtable 141b03ee8: destroys the object and by the flag frees it; class named after the one behind it, AccountInfoRequest)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413ae1a0: base-object teardown (vtable store, optional callback, member cleanups, conditional free)
@@ -18,7 +19,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void** sub_1413ae1a0(Struct_1413ae1a0_a1* self, char flags) {
-    void* vt = DAT_141b03ee8;
+    void* vt = bnet_Account_AccountInfoRequest_Base_vftable;
     *(void**)self = vt;
     void (*function)(void*) = *(void (**)(void*))self->unk23030;
     if (function)

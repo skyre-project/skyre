@@ -285,7 +285,7 @@ extern "C" char DAT_141a899d8[];
 extern "C" unsigned int DAT_1433399a8;
 extern "C" void bhkCharacterController_ctor(bhkCharRigidBodyController* a1, bhkCharacterControllerCinfo* a2);  // 141063880
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
-extern "C" bhkCharacterPointCollector* sub_1410dd3d0(char* a1, char* a2);
+extern "C" bhkCharacterPointCollector* bhkCharacterPointCollector_ctor(char* a1, char* a2);  // 1410dd3d0
 extern "C" char DAT_141820b98[];
 extern "C" void* (*DAT_141a89c68)(void*);
 extern "C" void* bhkCharRigidBodyController_GetWorldImpl(void* self);  // 14109aad0
@@ -295,7 +295,7 @@ extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" void bhkCharacterPointCollector_dtor_dd460(char* a);  // 1410dd460
 extern "C" void** bhkCharacterRigidBody_dtor_df090(void** a1);  // 1410df090
 extern "C" void** bhkCharacterController_dtor_63c10(char* a);  // 141063c10
-extern "C" void sub_1406c0470(char* self, char* v);
+extern "C" void BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(char* self, char* v);  // 1406c0470
 extern "C" unsigned __int64 hkpCharacterRigidBodyListener_CharacterCallback(char* a1, hkpWorld* a2, hkpCharacterRigidBody* a3);  // 1410df6d0
 extern "C" __int64 bhkCharRigidBodyController_CheckStickyCollisions(char* self);  // 14109bec0
 extern "C" unsigned char* QuantizeFloatToByte(unsigned char* out, const int* in);  // 140aa4190
@@ -319,7 +319,7 @@ extern "C" float DAT_141b5be14;
 extern "C" __m128 DAT_1419ba4b0;
 extern "C" bool bhkCharacterController_IsShapeConsideredPenetrating(void* a1, bool a2, bool a3, unsigned int a4);  // 141068740
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
-extern "C" void* sub_141051d10(void* a);
+extern "C" void* bhkUtilFunctions_GetTriCollectionFromShape(void* a);  // 141051d10
 extern "C" char DAT_1420bce08[];
 extern "C" float DAT_141b5bdd0;
 // 0.5
@@ -335,7 +335,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
-extern "C" char sub_141064b30(bhkCharacterController* a1, unsigned a2, long long a3);
+extern "C" char bhkCharacterController_SetBSReference(bhkCharacterController* a1, unsigned a2, long long a3);  // 141064b30
 extern "C" void bhkCharacterController_Init(char* a1, char* a2);  // 141067390
 extern "C" long long bhkSerializable_SetReferencedObject(void* self, long long v);  // 1410829c0
 extern "C" void* vtbl_141827120[];
@@ -684,7 +684,7 @@ bhkCharRigidBodyController* bhkCharRigidBodyController::Construct(bhkCharRigidBo
     ++bhkCharacterRigidBody_uiCountS;
     self->rigidBody = 0;
     // embedded member constructor
-    sub_1410dd3d0((char*)&self->unk370, 0);
+    bhkCharacterPointCollector_ctor((char*)&self->unk370, 0);
     self->Initialize((char*)arInfo);
     return self;
 }
@@ -756,7 +756,7 @@ __int64 bhkCharRigidBodyController::CharacterCallback(hkpWorld* world, hkpCharac
         comps[0] = posX;
         comps[1] = posY;
         comps[2] = posZ;
-        sub_1406c0470(((char*)this) - 0x320, (char*)&pos);
+        BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(((char*)this) - 0x320, (char*)&pos);
         flags = ((Struct_141099c20_this*)this)[-1].unk00;
     }
     // clear flag 0x400 in the controller flags
@@ -971,7 +971,7 @@ char bhkCharRigidBodyController::ConsiderCollisionEntryForSlope(hkpWorld* world 
                     }
                     unsigned* maskPtr = (unsigned*)(filterInfo + off);  // src: GUESS (low)
                     unsigned filter = (flag && maskPtr) ? *maskPtr : 0xffffffffu;  // src: GUESS (low)
-                    Opaque_14109a270_physWorld* physWorld = (Opaque_14109a270_physWorld*)sub_141051d10(*(void**)owner);  // src: GUESS (low)
+                    Opaque_14109a270_physWorld* physWorld = (Opaque_14109a270_physWorld*)bhkUtilFunctions_GetTriCollectionFromShape(*(void**)owner);  // src: GUESS (low)
                     blocked = !bhkCharacterController_IsShapeConsideredPenetrating(physWorld, true, true, filter);
                 }
                 ret = blocked;
@@ -1088,7 +1088,7 @@ char bhkCharRigidBodyController::Initialize(char* initData /* src: GUESS (medium
         this->SetWorldImpl(worldObj);
     }
 
-    return sub_141064b30(this, 0x3EAu, (long long)this);
+    return bhkCharacterController_SetBSReference(this, 0x3EAu, (long long)this);
 }
 
 // sub_14109aa20  name: bhkCharRigidBodyController::SetWorldImpl  // src: LE_MAP (by vtable slot, confidence: high: slot 0xe of bhkCharacterController; the LE vtable of the class has the same number of slots and this function there)

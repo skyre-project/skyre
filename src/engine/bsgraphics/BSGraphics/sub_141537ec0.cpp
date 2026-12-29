@@ -21,7 +21,7 @@ struct Struct_141537ec0_subsystem {
 };
 static_assert(sizeof(Struct_141537ec0_subsystem) == 0x89, "Struct_141537ec0_subsystem layout");
 }
-// name: BSGraphics::Renderer::AcquireContext  // src: GUESS (confidence: low) (clears a flag on a child object, calls a sync routine with fixed codes, re-sets the flag, returns th)
+// sub_141537ec0  name: BSGraphics::Renderer::AcquireContext  // src: GUESS (confidence: low) (clears a flag on a child object, calls a sync routine with fixed codes, re-sets the flag, returns th)
 // sub_141537ec0: set flags, clear byte at [[[g+0x28]+0x110]+0x88], call sub_1414ee060, set byte to 1, return that object.
 extern "C" unsigned DAT_1420cfcb0;
 extern "C" unsigned DAT_1420cfc00;

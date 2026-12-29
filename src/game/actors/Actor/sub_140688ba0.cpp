@@ -22,7 +22,7 @@ struct MemoryManager;
 struct TESObjectREFR;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* out, TESObjectREFR* obj);  // 14017e4b0
-extern "C" void sub_14017fcd0(TESObjectREFR* obj, void*, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* obj, void*, bool b);  // 14017fcd0
 extern "C" void* AIProcess_ctor(void* p);  // 1406e66a0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
@@ -90,7 +90,7 @@ extern "C" bool sub_140688ba0(Actor* self, int processLevel /* src: GUESS (mediu
             else
                 handle = BSUntypedPointerHandle_16_10_hNull;
             ProcessLists_pInstance->RemoveReference(&handle, level);
-            sub_14017fcd0(self, 0, 0);
+            TESObjectREFR_TrySet3D(self, 0, 0);
             AIProcess* curProcess = self->currentProcess;  // src: GUESS (medium) (re-read before teardown)
             if (curProcess) {
                 AIProcess_dtor(curProcess);

@@ -89,9 +89,9 @@ extern "C" void GString_assign_fd1f0(gfx::String* self, const gfx::String* other
 extern "C" void GASValue_SetAsObject(gfx::Value* value, void* object);  // 140d0d6d0: GASValue::SetAsObject
 extern "C" void GFxMovieRoot_AddMovieLoadQueueEntry(GFxMovieRoot* root, LoadQueueEntry* entry);  // 140d42820: AddMovieLoadQueueEntry
 extern "C" bool GFxMovieRoot_GetLevel0Path(GFxMovieRoot* root, gfx::String* path);  // 140d485e0: GetLevel0Path
-extern "C" void* sub_140d48630(GFxMovieRoot* root, int level);  // GetLevelMovie
+extern "C" void* GFxMovieRoot_GetLevelMovie(GFxMovieRoot* root, int level);  // 140d48630: GetLevelMovie
 extern "C" void* GASMovieClipLoader_ctor(void* memory, void* environment);  // 140d85270: GASMovieClipLoader's constructor
-extern "C" void sub_140df2c40(gfx::String* url, const Location* location);  // GFxURLBuilder::DefaultBuildURL
+extern "C" void GFxURLBuilder_DefaultBuildURL(gfx::String* url, const Location* location);  // 140df2c40: GFxURLBuilder::DefaultBuildURL
 extern "C" char vtbl_141a38b00[];
 extern "C" char vtbl_141a38b70[];
 
@@ -162,7 +162,7 @@ static __forceinline bool IsCandidateMovieThere(const Manager* self) {
     if (builder.object)
         builder.object->BuildUrl(&url, &location);
     else
-        sub_140df2c40(&url, &location);
+        GFxURLBuilder_DefaultBuildURL(&url, &location);
     return opener.object->GetFileModifyTime(url.Data()->text) != -1;
 }
 
@@ -195,7 +195,7 @@ static __forceinline CandidateListLoader* NewLoader(Manager* self) {
     auto* loader = (CandidateListLoader*)gfx::AllocateIn(GMemory_pGlobalHeap, sizeof(CandidateListLoader));
     if (!loader)
         return nullptr;
-    void* environment = EnvironmentOf(sub_140d48630(self->impl->root, 0));
+    void* environment = EnvironmentOf(GFxMovieRoot_GetLevelMovie(self->impl->root, 0));
     ManagerImpl* impl = self->impl;
     GASMovieClipLoader_ctor(loader, environment);
     loader->manager = self;
@@ -206,14 +206,14 @@ static __forceinline CandidateListLoader* NewLoader(Manager* self) {
 }
 
 extern "C" bool sub_140dd3870(Manager* self) {
-    if (!self->impl->root || !sub_140d48630(self->impl->root, 0))
+    if (!self->impl->root || !GFxMovieRoot_GetLevelMovie(self->impl->root, 0))
         return false;
     LocalPlayerValue state;
     if (!GetVariable(self->impl->root, &state, kStateVariable))
         state.SetNumber(kNotLoaded);
     else if (state.number < 0.0)
         return false;
-    if (sub_140d48630(self->impl->root, kCandidateListLevel) || state.number == kIsLoading)
+    if (GFxMovieRoot_GetLevelMovie(self->impl->root, kCandidateListLevel) || state.number == kIsLoading)
         return true;
 
     LocalPlayerValue newState;

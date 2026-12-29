@@ -221,9 +221,9 @@ extern "C" void sub_140e05a40(GFxFillStyle* a1, Struct_140e05a40* a2, int a3, vo
                 void* gradObj = (char*)a1->RawColor;
                 // swapfixA: 0x1420ce050 is the gradient-image-creator OBJECT (vptr 0x141a3c818 at +0): retail
                 // RAX=[0x1420ce050] (vptr), call [RAX+8](&obj, grad). Was one dereference too deep.
-                (*(void (**)(void*, void*))((char*)DAT_1420ce050[0] + 8))(DAT_1420ce050, gradObj);
+                (*(void (**)(void*, void*))((char*)g_GFxGradientImageResourceCreator[0] + 8))(g_GFxGradientImageResourceCreator, gradObj);
                 void* holder[2];
-                holder[0] = DAT_1420ce050;
+                holder[0] = g_GFxGradientImageResourceCreator;
                 holder[1] = gradObj;
                 key = id;
                 ResHandle h;

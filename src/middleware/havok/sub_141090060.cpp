@@ -8,7 +8,7 @@ extern "C" void hkpBridgeConstraintAtom_init(hkpBridgeAtoms* self, hkpConstraint
 extern "C" void sub_141090060(havok::ConstraintCinfo<hkpMalleableConstraintData>* self, NiStream* stream) {
     hkConstraintCinfo_LoadBinary(self, stream);
     hkpMalleableConstraintData* data = self->data;
-    hkReferencedObject* wrapped = NiStream_ReadHavokObject(stream);
+    hkReferencedObject* wrapped = bhkConstraintManager_LoadBinary(stream);
     ahkpMalleableConstraintData_SetChild(data, wrapped);
     hkpBridgeConstraintAtom_init(&data->atoms, data);
     hkReferencedObject_RemoveReference(wrapped);

@@ -524,7 +524,7 @@ extern "C" int DAT_14219e558;
 extern "C" char DAT_14219e550[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14209c9d0[];
-extern "C" void* sub_14020d060(void* out, const char* name);
+extern "C" void* BGSLocalizedString_ctor_0d060(void* out, const char* name);  // 14020d060
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "types/Struct_TESNPC_headParts_el.h"
@@ -537,8 +537,8 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_3dc30(void);  // 14173dc30
-extern "C" long long sub_1403aee80(long long a1);
-extern "C" void sub_1403c14a0(TESNPC* key);
+extern "C" long long CreatureSounds_dtor(long long a1);  // 1403aee80
+extern "C" void TESNPC_ClearHead(TESNPC* key);  // 1403c14a0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
@@ -590,15 +590,15 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void BGSAttackDataForm_SetAttackDataMap(char* self, void* next);  // 1401d1d50
 extern "C" int TESActorBase_GetSex(void* a1);  // 1403afeb0
 extern "C" void TESNPC_CalculateBodyTintColor(TESNPC* self, float* out, char* effect, bool recompute, bool arg5);  // 1403bfe40
-extern "C" void sub_1403c39c0(long long param_1, void** param_2, void* param_3, void* param_4);
+extern "C" void TESNPC_GenerateFlattenedHeadPartArray(long long param_1, void** param_2, void* param_3, void* param_4);  // 1403c39c0
 extern "C" void TESNPC_CopyHeadPartsFrom(void* param_1, long long param_2, unsigned long long param_3, long long* param_4, unsigned* param_5);  // 1403c5960
 extern "C" int VisitNodeTreeRecursive_cb8b0(long long* ctx, char* node);  // 1403cb8b0
 extern "C" float RaceTintingTemplateEntry_GetDefaultTintingValue(char* t);  // 1403cc660
 extern "C" bool TESRace_GetIsVampire(char* t);  // 1403e89d0
 extern "C" void BSFaceGenUtils_DuplicateFaceTintData(Struct_1403be3c0* src, char* dest);  // 14043cc90
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
-extern "C" void sub_14073f430(long long a1, long long a2);
-extern "C" char* sub_14073f650(char* a1);
+extern "C" void SetAlternateTintingTextureArray(long long a1, long long a2);  // 14073f430
+extern "C" char* GetActiveTintingTextureArray(char* a1);  // 14073f650
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* self);  // 140ce0cb0
@@ -785,10 +785,10 @@ extern "C" void Actor_StopAttack(void** self);  // 1406c8830
 extern "C" char* AIProcess_GetTarget(char* a, char* b);  // 1406e9700
 extern "C" void AIProcess_SetTargetActivated(Actor* a, bool b);  // 1406ea920
 extern "C" float AIProcess_GetAwarePlayerTimer(void* a);  // 1406f35b0
-extern "C" char* sub_1406f4030(void* a);
+extern "C" char* AIProcess_GetSubtitleItem(void* a);  // 1406f4030
 extern "C" void AIProcess_SetHigh_TalkingToPC(char* a, bool b);  // 1406f51a0
 extern "C" unsigned long long AIProcess_EnterCombat(long long p1, long long p2, long long p3, long long p4);  // 1406f5520
-extern "C" int* sub_1406f6de0(void* a, void* b);
+extern "C" int* AIProcess_GetLastExtDoorActivated(void* a, void* b);  // 1406f6de0
 extern "C" void sub_140702600(char* a, char* b, char* c);
 extern "C" unsigned char AIProcess_GetPickpocketed(char* a);  // 140720400
 extern "C" void VATS_QuitVATSPlayback(char* a1, bool a2, bool a3, bool a4);  // 140806b40
@@ -899,7 +899,7 @@ extern "C" void sub_140237be0(char* owner);
 extern "C" bool AIProcess_SetCurrentAmmo(AIProcess* self, InventoryEntryData* rec);  // 140720cd0
 extern "C" u32 AIProcess_SetCurrentWeapon(char* param_1, long long* param_2, bool param_3, void* param_4);  // 140720740
 extern "C" bool BGSSaveLoadGame_GetChange(void* a, char* b, int c);  // 140616dc0
-extern "C" char* ExtraDataList_GetSeedIndex(char* self);  // 140164c20
+extern "C" char* ExtraDataList_GetInventoryChanges(char* self);  // 140164c20
 extern "C" u16 TESActorBaseData_func(const void* a1);  // 1401dd3b0
 extern "C" char Actor_IsHorse(Actor* self);  // 1406ab8e0
 extern "C" char* TESForm_GetBipedModel(char* a1);  // 1401d21c0
@@ -937,7 +937,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, u64 size, u64 count, v
 extern "C" void sub_1403cb1d0(void* a);
 extern "C" void NiPointer_Release_9adc0(void* a);  // 14019adc0
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
-extern "C" void sub_14020c650(void* node);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" u8 AIProcess_Test3DUpdateFlags(char* a, int b);  // 140724660
 extern "C" u8 TESNPC_QueueHead(char* a1, char** a2, char** a3);  // 1403c2ec0
 extern "C" u32 QueueNiRefObjectForDeferredRelease(char** a1);  // 140eec430
@@ -1120,7 +1120,7 @@ void TESNPC::InitializeData() {
         crt_Init_thread_header(&TESNPC_InitializeData_guard);
         if (TESNPC_InitializeData_guard == -1) {
             try {
-                sub_14020d060(g_BGSLocalizedString, str_Empty_19);
+                BGSLocalizedString_ctor_0d060(g_BGSLocalizedString, str_Empty_19);
                 crt_atexit(BSFixedString_Release_On_3dc30);
             } catch (...) {
                 throw;
@@ -1153,7 +1153,7 @@ void TESNPC::ClearData() {
     if ((this->actorData.actorBaseFlags >> 8) & 1) {
         void* soundData = *(void**)&this->sounds;  // src: GUESS (low) object at sounds block
         if (soundData) {
-            sub_1403aee80((long long)soundData);
+            CreatureSounds_dtor((long long)soundData);
             operator_delete_sized(soundData, 0x40);
         }
         *(void**)&this->sounds = 0;
@@ -1169,7 +1169,7 @@ void TESNPC::ClearData() {
         operator_delete_sized(relHolder, 0x18);
         this->relationships = 0;
     }
-    sub_1403c14a0(this);  // ApplyCachedFaceGenEntry
+    TESNPC_ClearHead(this);  // ApplyCachedFaceGenEntry
     clib::BSTArray<void*>* layers = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium) tint layer array, entries of size 0xc
     if (layers) {
         unsigned int count = layers->size;  // src: GUESS (medium) element count
@@ -1217,7 +1217,7 @@ void TESNPC::Copy(TESForm* apCopy /* name src: FO4_PDB */) {
     if (HasBit8(this)) {
         void* soundData = *(void**)&this->sounds;  // src: GUESS (medium)
         if (soundData) {
-            sub_1403aee80((long long)soundData);
+            CreatureSounds_dtor((long long)soundData);
             operator_delete_sized(soundData, 0x40);
         }
     }
@@ -1269,7 +1269,7 @@ void TESNPC::Copy(TESForm* apCopy /* name src: FO4_PDB */) {
                 goto done;
             void* old = *(void**)&this->sounds;  // src: GUESS (low)
             if (old) {
-                sub_1403aee80((long long)old);
+                CreatureSounds_dtor((long long)old);
                 operator_delete_sized(old, 0x40);
             }
             ((TESActorBaseData*)&(*(void**)&static_cast<TESActorBaseData&>(*this)))->SetFlagBit(0x100, 0, 1);
@@ -1303,10 +1303,10 @@ char TESNPC::SwitchRace(char* newRace /* src: GUESS (medium) */) {
     float dummy_out[4];
 
     if (g_pPlayer && npcId == 7) {
-        sub_14073f430((long long)(&g_pPlayer->tintMasks), 0);
-        Struct_1403be3c0* p = (Struct_1403be3c0*)sub_14073f650((char*)&g_pPlayer->tintMasks);
+        SetAlternateTintingTextureArray((long long)(&g_pPlayer->tintMasks), 0);
+        Struct_1403be3c0* p = (Struct_1403be3c0*)GetActiveTintingTextureArray((char*)&g_pPlayer->tintMasks);
         if (p->unk10 > 0) {
-            char*** tintEntries = (char***)sub_14073f650((char*)&g_pPlayer->tintMasks);
+            char*** tintEntries = (char***)GetActiveTintingTextureArray((char*)&g_pPlayer->tintMasks);
             TESNPC_CalculateBodyTintColor(this, dummy_out, **tintEntries, true, false);
         }
     }
@@ -1320,7 +1320,7 @@ char TESNPC::SwitchRace(char* newRace /* src: GUESS (medium) */) {
         this->AddChange(0x2000000);
         if (npcId != 7 || resolvedRace != ((char*)g_pPlayer->charGenRace)) {
             ScrapArrayScope scope;
-            sub_1403c39c0((long long)this, (void**)&scope.arr, nullptr, nullptr);
+            TESNPC_GenerateFlattenedHeadPartArray((long long)this, (void**)&scope.arr, nullptr, nullptr);
             Opaque_1403be3c0_v7* headPartList = nullptr;
             long long out_vals = 0;
             unsigned headPartCount = 0;
@@ -1383,9 +1383,9 @@ char TESNPC::SwitchRace(char* newRace /* src: GUESS (medium) */) {
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             MemoryManager_Instance_cbuffer.Deallocate(newHeadParts, false);
         }
-        if (g_pPlayer && npcId == 7 && TESRace_GetIsVampire(resolvedRace) && *(uint32_t*)(sub_14073f650((char*)&g_pPlayer->tintMasks) + 0x10) != 0) {
+        if (g_pPlayer && npcId == 7 && TESRace_GetIsVampire(resolvedRace) && *(uint32_t*)(GetActiveTintingTextureArray((char*)&g_pPlayer->tintMasks) + 0x10) != 0) {
             EffectHolderScope holder;
-            Struct_1403be3c0* playerTintEntry = (Struct_1403be3c0*)sub_14073f650((char*)&g_pPlayer->tintMasks);
+            Struct_1403be3c0* playerTintEntry = (Struct_1403be3c0*)GetActiveTintingTextureArray((char*)&g_pPlayer->tintMasks);
             BSFaceGenUtils_DuplicateFaceTintData(playerTintEntry, (char*)&holder.base);
             Struct_1403be3c0_v19* faceTintData = (Struct_1403be3c0_v19*)*(char**)holder.base.ptr;
             int sexIndex = ::TESActorBase_GetSex(this);
@@ -1419,7 +1419,7 @@ char TESNPC::SwitchRace(char* newRace /* src: GUESS (medium) */) {
                 TESNPC* actorBase = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);
                 TESNPC_CalculateBodyTintColor(actorBase, dummy_out, (char*)faceTintData, true, false);
             }
-            sub_14073f430((long long)(&g_pPlayer->tintMasks), (long long)&holder.base);
+            SetAlternateTintingTextureArray((long long)(&g_pPlayer->tintMasks), (long long)&holder.base);
         }
         char* fallbackRace = (char*)this->originalRace;
         if (!fallbackRace) {
@@ -1493,7 +1493,7 @@ void TESNPC::CalculateBodyTintColor(float* rgbOut /* src: GUESS (high) */, char*
         LocalArr effectList;  // src: GUESS (medium)
         Struct_1403bfe40_activeEffect* activeEffect = (Struct_1403bfe40_activeEffect*)effectSource;  // src: GUESS (medium)
         if (!activeEffect) {
-            if (g_pPlayer && formId == 7) BSTArray_CopyFrom(((void* (*)(void*))sub_14073f650)(&g_pPlayer->tintMasks), &effectList);
+            if (g_pPlayer && formId == 7) BSTArray_CopyFrom(((void* (*)(void*))GetActiveTintingTextureArray)(&g_pPlayer->tintMasks), &effectList);
             for (u32 i = 0; i < effectList.size; ++i) {  // src: GUESS (high) (loop index over effect list)
                 Struct_1403bfe40_listEntry* listEntry = (Struct_1403bfe40_listEntry*)effectList.data[i];  // src: GUESS (medium)
                 if (listEntry && listEntry->unk10 == 6) {
@@ -1822,13 +1822,13 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
 
         unsigned int lastSpeakerHandle = MenuTopicManager_pInstance->lastSpeaker;  // src: GUESS (medium)
         if (lastSpeakerHandle == *target->GetHandle(&ownerHandle)) {
-            if (*sub_1406f6de0(*(void**)&target->currentProcess, &((long long)targetPkg)) == BSUntypedPointerHandle_16_10_hNull) {
+            if (*AIProcess_GetLastExtDoorActivated(*(void**)&target->currentProcess, &((long long)targetPkg)) == BSUntypedPointerHandle_16_10_hNull) {
                 sub_140702600((char*)target->currentProcess, nullptr, nullptr);
                 Actor_ClearPath((char*)target);
                 *(unsigned char*)&MenuTopicManager_pInstance->menuOpen = 1;
                 long long hudMsgCtx = target->GetDisplayFullName();  // src: GUESS (low)
                 QueueUIStringMessage(hudMsgCtx);
-                DialogueSoundQueueNode* hudText = (DialogueSoundQueueNode*)sub_1406f4030(target->currentProcess);  // src: GUESS (low)
+                DialogueSoundQueueNode* hudText = (DialogueSoundQueueNode*)AIProcess_GetSubtitleItem(target->currentProcess);  // src: GUESS (low)
                 DialogueMenuUtils_ShowDialogueText(hudText);
             }
         } else if ((char*)MenuTopicManager_GetActorIsInDialogue(MenuTopicManager_pInstance) != (char*)target) {
@@ -2028,7 +2028,7 @@ void TESNPC::InitItemImpl() {
 
     ScrapArr scrap = {nullptr, nullptr, 0, 0, 0};  // src: GUESS (low) (temporary array of head parts)
     BSTArrayBase_ctor((char*)&scrap.size);
-    ((void (*)(TESNPC* a1, void* a2))sub_1403c39c0)(this, &scrap);
+    ((void (*)(TESNPC* a1, void* a2))TESNPC_GenerateFlattenedHeadPartArray)(this, &scrap);
     this->ClearHeadParts();
     if (scrap.size) {
         unsigned headPartCountOut = *(unsigned char*)&this->numHeadParts;  // src: GUESS (low)
@@ -2155,7 +2155,7 @@ void* TESNPC::Clone3D(TESObjectREFR* ref /* src: GUESS (medium) */) {
 void TESNPC::UnClone3D(TESObjectREFR* ref) {
     SKD_FN(1403c28b0);
     this->TESObject::UnClone3D(ref);
-    sub_1403c14a0(this);
+    TESNPC_ClearHead(this);
 }
 
 // sub_1403c4440  name: TESNPC::InitDefaultWorn  // src: LE_MAP (?InitDefaultWorn@TESNPC@@QAEXPAVTESObjectREFR@@_N111@Z, matched within its source file (tools: small pool), confidence: medium: score 13.9, gap 11.6)
@@ -2210,7 +2210,7 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
             char slotWorn = 0;  // src: GUESS (medium)
             if (!ref->HasOutfitItems(outfit) && refActor &&
                 (!refActor->IsDead(false) || !BGSSaveLoadGame_GetChange(pSaveLoadGame, (char*)ref, 0x20))) {
-                InventoryChanges* o = (InventoryChanges*)ExtraDataList_GetSeedIndex((char*)&ref->extraList);
+                InventoryChanges* o = (InventoryChanges*)ExtraDataList_GetInventoryChanges((char*)&ref->extraList);
                 if (o) {
                     u16 tag = TESActorBaseData_func(&(*(void**)&static_cast<TESActorBaseData&>(*this)));
                     o->InitOutfitItems(outfit, tag);
@@ -2477,7 +2477,7 @@ __forceinline void GetHead(TESNPC* self, BSFaceGenNiNode** head, char** model) {
             QueueNiRefObjectForDeferredRelease((char**)&old);
             if (old) refs::Release(old);
             refs::Assign<NiRefObject>(*(NiRefObject**)head, nullptr);
-            sub_1403c14a0(self);
+            TESNPC_ClearHead(self);
         }
     }
     TESRace_CreateHead(self->race, (char**)head, source, true, false);
@@ -2511,7 +2511,7 @@ __forceinline void AddHead(TESNPC* self, Actor* reference, Actor* actor) {
         if (head) AttachHead(self, reference, head);
     }
     if (actor) Actor_CallCurrentProcess_96ba0((char*)actor, &model);
-    sub_14020c650(model);
+    BSModelDB_ReleaseEntry(model);
     if (head) refs::Release(head);
 }
 
@@ -2677,7 +2677,7 @@ long long TESNPC::SetOverrideData(void* ptr /* src: GUESS (medium) */) {
             // +0x200 is raw slot access; the header's sounds[] at this offset is not a pointer field
             void* old = *(void**)&this->sounds;  // src: GUESS (medium)
             if (old) {
-                sub_1403aee80((long long)old);
+                CreatureSounds_dtor((long long)old);
                 operator_delete_sized(old, 0x40);
             }
             // SetFlagBit on the TESActorBaseData subobject at +0x30, bit 0x100
@@ -2946,7 +2946,7 @@ long long TESNPC::Revert(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium) */) {
         resetMask = 0x3b;
     }
     if (resetMask & 8)
-        sub_1403c14a0(this);  // face-related cache entry, cleared when the 0x08 bit is set
+        TESNPC_ClearHead(this);  // face-related cache entry, cleared when the 0x08 bit is set
     if (resetMask)
         return TESActorBase_Reset3DForLoadedActors(this, resetMask);  // known as TESNPC::RefreshPlayerProcessForRef
     return retVal;  // src: GUESS (low)

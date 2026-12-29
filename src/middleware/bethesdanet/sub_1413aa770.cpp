@@ -56,7 +56,7 @@ extern "C" __int64 bnet_TokenUpgradeTask_HasUser(void* p);  // 1413aa5e0
 extern "C" void bnet_unknown_GetShared(void* lock, void* out);  // 141305a60
 extern "C" void bnet_Session_SetTokenAndNumber_Locked(void* p, __int64 v, int n);  // 141309300
 extern "C" __int64 sub_1413a96a0(void* p);
-extern "C" __int64 sub_1414250e0(void* p, int z, __int64 cnt, void* arr);
+extern "C" __int64 bnet_SetStepResult(void* p, int z, __int64 cnt, void* arr);  // 1414250e0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -94,7 +94,7 @@ extern "C" __int64 sub_1413aa770(Struct_1413aa770_a1* self /* src: GUESS (medium
         result = (*(__int64 (**)(void*))(*(char**)unk198 + 0x10))(unk198);
         if (!result) {
             ((Struct_1413aa770_unk198*)unk08->unk198)->unk90 = upgradeAnswer->unk7F8;
-            result = sub_1414250e0(unk08->unk198 + 0x98, 0, upgradeAnswer->unk7F8, &upgradeAnswer->unk800);
+            result = bnet_SetStepResult(unk08->unk198 + 0x98, 0, upgradeAnswer->unk7F8, &upgradeAnswer->unk800);
         }
     }
     void* v9 = (void*)upgradeAnswer->unk08;

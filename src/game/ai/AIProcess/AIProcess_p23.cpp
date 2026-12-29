@@ -278,7 +278,7 @@ extern "C" float DAT_14331c460;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* a1, TESObjectREFR* a2);  // 14017e4b0
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -305,7 +305,7 @@ extern "C" bool BSTArray_BSTTuple_BSTArrayHeapAllocator_SetSize(void** self, uns
 extern "C" unsigned int AIProcess_SetCurrentWeapon(long long param_1, long long* param_2, bool param_3, Obj* param_4);  // 140720740
 extern "C" bool AIProcess_SetCurrentAmmo(char* self, void* rec);  // 140720cd0
 extern "C" void sub_14072bae0(char* a, char* b, char* c);
-extern "C" void sub_1407338f0(char* a1);
+extern "C" void MiddleHighUtil_ClearAnimationSets(char* a1);  // 1407338f0
 extern "C" void MiddleHighUtil_LoadQueuedItems(void** a1, int a2, BGSLoadGameBuffer* a3);  // 1407340e0
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" void AITimeStamp_LoadGame(float* a1, BGSLoadGameBuffer* a2);  // 140736ff0
@@ -596,7 +596,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
     *((char*)&this->middleHigh->update3DModel) |= 1;
 
     if ((buf->unk40 & 0x8000020) != 0) {
-        Opaque_1406f9370_mgr* mgr = (Opaque_1406f9370_mgr*)ExtraDataList_GetSeedIndex(&unkCtx1->extraList);
+        Opaque_1406f9370_mgr* mgr = (Opaque_1406f9370_mgr*)ExtraDataList_GetInventoryChanges(&unkCtx1->extraList);
         if (mgr) {
             long long* item1 = InventoryChanges_GetWornItem((long long*)mgr, 0x20, 0, 0, 0);
             NiAVObject* actorRoot = unkCtx1->Get3D2();
@@ -1162,7 +1162,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
         char flag43 = 1;
         loadBuffer->LoadDataEndian(&flag43, 1u);
         if (flag43) {
-            sub_1407338f0((char*)this->middleHigh);
+            MiddleHighUtil_ClearAnimationSets((char*)this->middleHigh);
             Struct_1406f9370_lockGuard* lockGuard = nullptr;
             BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&this->middleHigh->lock);
 

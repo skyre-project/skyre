@@ -44,8 +44,8 @@ struct Struct_14025ad80_node {
 struct Opaque_1402599f0_ownedBlock;
 // Opaque_1402599f0_pendingData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402599f0_pendingData;
-extern "C" void operator_delete_sized(void* block, unsigned long long size);
-extern "C" void* BSSimpleList_Clear_5b410(TESRegionDataNode*);
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void* BSSimpleList_Clear_5b410(TESRegionDataNode*);  // 14025b410
 namespace {
 // Struct_140259ae0_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140259ae0_records {
@@ -81,7 +81,7 @@ struct Struct_140259ae0_list {
 };
 static_assert(sizeof(Struct_140259ae0_list) == 0x38, "Struct_140259ae0_list layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" double* sub_1402591c0(void* obj, const void* rec);
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -95,14 +95,14 @@ static_assert(sizeof(Struct_140259d60_newNode) == 0x10, "Struct_140259d60_newNod
 }
 namespace {
 }
-extern "C" float TESRegionPoint_GetDistanceSquared(const void* p, const void* q);
-extern "C" char TESRegionPoint_LineSegmentsIntersect(void* a, void* b, void* c, void* d);
-extern "C" void* sub_14025b490(Struct_140259d60* a1, long long (*a2)(void*, long long), long long a3);
+extern "C" float TESRegionPoint_GetDistanceSquared(const void* p, const void* q);  // 1402595a0
+extern "C" char TESRegionPoint_LineSegmentsIntersect(void* a, void* b, void* c, void* d);  // 140259680
+extern "C" void* BSSimpleList_TESRegionPoint_RemoveAll(Struct_140259d60* a1, long long (*a2)(void*, long long), long long a3);  // 14025b490
 // Opaque_140259f70_nodeData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140259f70_nodeData;
-extern "C" float* TESRegionPointList_Find(void* a1, void* a2, float a3);
-extern "C" bool TESRegionPoint_PointLiesOnLine(const void* a, const void* b, const void* c, float d);
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
+extern "C" float* TESRegionPointList_Find(void* a1, void* a2, float a3);  // 14025a430
+extern "C" bool TESRegionPoint_PointLiesOnLine(const void* a, const void* b, const void* c, float d);  // 140259830
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 struct Opaque_14025a0e0_found;
 // Opaque_14025a0e0_node: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14025a0e0_node;
@@ -154,18 +154,18 @@ struct Struct_14025aa30_node {
 };
 static_assert(sizeof(Struct_14025aa30_node) == 0x30, "Struct_14025aa30_node layout");
 }
-extern "C" void* TESRegionPoint_Copy(void* p, void*);
-extern "C" char TESRegionPointList_Add(void* self, void* p, float z);
+extern "C" void* TESRegionPoint_Copy(void* p, void*);  // 1402594e0
+extern "C" char TESRegionPointList_Add(void* self, void* p, float z);  // 140259d60
 // Opaque_14025ac10_query: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14025ac10_query;
 // sub_14025ad80 -- point-in-polygon test on a circular linked list of float2 pointers with cached bounding box (lazy min/max)
 namespace {
 }
-extern "C" float TESRegionPoint_XIntercept(void* a, void* b, float y);
-extern "C" void* sub_140259190(void* self);
-extern "C" bool NiPoint2_IsNearlyEqual(const void* a1, const void* a2);
-extern "C" float TESRegionPoint_GetDistance(const void* a1, const void* a2);
-extern "C" bool TESRegionPointList_IsInsideRegion(void* self, void* pt);
+extern "C" float TESRegionPoint_XIntercept(void* a, void* b, float y);  // 140259640
+extern "C" void* NiPoint2_ctor(void* self);  // 140259190
+extern "C" bool NiPoint2_IsNearlyEqual(const void* a1, const void* a2);  // 1402592a0
+extern "C" float TESRegionPoint_GetDistance(const void* a1, const void* a2);  // 140259560
+extern "C" bool TESRegionPointList_IsInsideRegion(void* self, void* pt);  // 14025ad80
 namespace {
 
 struct CacheEntry {
@@ -174,7 +174,7 @@ struct CacheEntry {
     float value;
 
     CacheEntry() {
-        sub_140259190(this);
+        NiPoint2_ctor(this);
     }
 
     static void* operator new(size_t size) {
@@ -491,7 +491,7 @@ LABEL_11:
                 list->next = removed->unk08;
                 list->item = removed->unk00;
                 removed->unk08 = 0;
-                sub_14025b490(removed, 0, 0);
+                BSSimpleList_TESRegionPoint_RemoveAll(removed, 0, 0);
                 operator_delete_sized(removed, 0x10);
                 return 0;
             }
@@ -627,7 +627,7 @@ char TESRegionPointList::RemoveRPL(void* node__p, float bound /* src: GUESS (low
             if ((void**)cur != (void**)list) {
                 prev->unk08 = cur->unk08;
                 cur->unk08 = 0;
-                sub_14025b490(cur, 0, 0);
+                BSSimpleList_TESRegionPoint_RemoveAll(cur, 0, 0);
                 freed = cur;
                 goto L19;
             }
@@ -635,7 +635,7 @@ char TESRegionPointList::RemoveRPL(void* node__p, float bound /* src: GUESS (low
                 list->unk08 = link->unk08;
                 list->unk00 = link->unk00;
                 link->unk08 = 0;
-                sub_14025b490(link, 0, 0);
+                BSSimpleList_TESRegionPoint_RemoveAll(link, 0, 0);
                 freed = link;
             L19:
                 operator_delete_sized(freed, 0x10);
@@ -674,7 +674,7 @@ void TESRegionPointList::Clear() {
                 self->unk08 = node->unk08;
                 self->unk00 = node->unk00;
                 node->unk08 = 0;
-                sub_14025b490(node, 0, 0);
+                BSSimpleList_TESRegionPoint_RemoveAll(node, 0, 0);
                 operator_delete_sized(node, 0x10);
             } else {
                 self->unk00 = 0;

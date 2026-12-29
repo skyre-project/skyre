@@ -101,7 +101,7 @@ struct Opaque_14148a0c0_t9;
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 struct BSStringPool__Entry;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
-extern "C" void sub_140630200(int* self) throw(...);
+extern "C" void BSScript_BoundScript_DecRef(int* self) throw(...);  // 140630200
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void SkyrimScript_ObjectBindPolicy_InitScriptsImpl(SkyrimScript__ObjectBindPolicy*, void*, void*);  // 1409bd960
 namespace {
@@ -160,7 +160,7 @@ struct TempVal {
     __forceinline ~TempVal() {
         ReleaseRefCountedArray_8d2d0(this);
         if ((unsigned int)d0 == 1) {
-            sub_140630200(d1);
+            BSScript_BoundScript_DecRef(d1);
         }
     }
 };
@@ -190,7 +190,7 @@ struct MemoryManager;
 extern "C" void BSScript_ObjectBindPolicy_ReadString(BSMemStorage* in, void* outStr);  // 14148aba0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSScript_BoundScript_Create_98000(void* dst, void* name, unsigned v, void* tmp);  // 141498000
-extern "C" void sub_1409bff00(void* p);
+extern "C" void BSTScatterTableBase_dtor_bff00(void* p);  // 1409bff00
 extern "C" void BSScript_SimpleValue_dtor(void* elem);  // 141497120
 extern "C" void BSScript_BoundScript_SimpleValue_FromArray(void* prop, void* arr);  // 141497440
 extern "C" void BSScript_ObjectBindPolicy_ReadSingleValue(void* self, int type, SkyrimScript__DataFileHandleReaderWriter* who, unsigned short ver, void* in, void* dst);  // 14148b450
@@ -235,7 +235,7 @@ static __forceinline void InitProps(Prop* p, unsigned n) {
 }
 typedef uint64_t u64;
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
-extern "C" unsigned char BSTScrapHashMap_Find_8d460(void* a1, void* a2, void* a3);
+extern "C" unsigned char BSTScrapHashMap_Find_8d460(void* a1, void* a2, void* a3);  // 14148d460
 // 14148d460
 namespace {
 
@@ -268,12 +268,12 @@ struct SmartPtr {
         }
     }
     __forceinline ~SmartPtr() {
-        ((void (*)(void* self))sub_140630200)(p);
+        ((void (*)(void* self))BSScript_BoundScript_DecRef)(p);
     }
     __forceinline void reset_null() {
         Item* old = p;
         p = nullptr;
-        ((void (*)(void* self))sub_140630200)(old);
+        ((void (*)(void* self))BSScript_BoundScript_DecRef)(old);
     }
 };
 
@@ -311,7 +311,7 @@ struct LookupEntry {
     __forceinline LookupEntry() : count(0) {}
     __forceinline ~LookupEntry() {
         if ((unsigned int)count == 1) {
-            ((void (*)(void* self))sub_140630200)(items);
+            ((void (*)(void* self))BSScript_BoundScript_DecRef)(items);
         }
     }
     __forceinline Item** data() {
@@ -380,12 +380,12 @@ struct IAllocatorFunctor {
     void* alloc;
 };
 }
-extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);
-extern "C" void* MemoryManager_Allocate_21170(unsigned long long size);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" void BSTScatterTable_InsertOrAssign_8cd00(char* a1, unsigned long long* a2, void* a3, char* a4);
-extern "C" void BSScript_BoundScript_Copy(int** out, void* src);
-extern "C" void BSScript_BoundScript_MakeDiff(int** out, void* src);
+extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
+extern "C" void* MemoryManager_Allocate_21170(unsigned long long size);  // 140121170
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSTScatterTable_InsertOrAssign_8cd00(char* a1, unsigned long long* a2, void* a3, char* a4);  // 14148cd00
+extern "C" void BSScript_BoundScript_Copy(int** out, void* src);  // 1414981d0
+extern "C" void BSScript_BoundScript_MakeDiff(int** out, void* src);  // 1414983b0
 // 1414983b0
 namespace {
 struct TagScope_141488da0 {
@@ -459,7 +459,7 @@ struct SmallArr {
     __forceinline SmallArr() : countAndFlags(0) {}
     __forceinline ~SmallArr() {
         if ((uint32_t)countAndFlags == 1) {
-            ((void (*)(void* self))sub_140630200)(heapPtr);
+            ((void (*)(void* self))BSScript_BoundScript_DecRef)(heapPtr);
         }
     }
     __forceinline Entry** data_14148a8d0() {
@@ -484,7 +484,7 @@ struct TempRef {
 };
 
 }
-extern "C" int Stream_WriteU16(void* a1, unsigned short len);
+extern "C" int Stream_WriteU16(void* a1, unsigned short len);  // 1409bb300
 struct BSScript__ObjectBindPolicy;
 struct TESActorBaseData;
 struct TESForm;
@@ -497,8 +497,8 @@ struct Struct_1409bc600_found {
 static_assert(sizeof(Struct_1409bc600_found) == 0x38, "Struct_1409bc600_found layout");
 }
 struct ScrapArray_1409bc600;
-extern "C" TESForm* TESActorBaseData_QBaseTemplateForm(TESActorBaseData* a);
-extern "C" bool TESActorBaseData_GetTemplateUseFlag(TESActorBaseData* a, int b);
+extern "C" TESForm* TESActorBaseData_QBaseTemplateForm(TESActorBaseData* a);  // 1401dcb20
+extern "C" bool TESActorBaseData_GetTemplateUseFlag(TESActorBaseData* a, int b);  // 1401dcaf0
 extern "C" unsigned int sub_141488420(BSScript__ObjectBindPolicy* a1, void* a2, void* a3);
 // 141488da0
 namespace {
@@ -697,8 +697,8 @@ void BSScript__ObjectBindPolicy::sub_1409bbfc0(void* dst /* src: GUESS (low) */,
         u64 remaining = arr.count;  // src: GUESS (medium)
         if (remaining) {
             do {
-                sub_140630200(pair->b);
-                sub_140630200(pair->a);
+                BSScript_BoundScript_DecRef(pair->b);
+                BSScript_BoundScript_DecRef(pair->a);
                 ++pair;
             } while (--remaining);
         }
@@ -765,7 +765,7 @@ inline void ClearBindTable(clib::BSTScatterTable* table) {
 // a counted half of the bound info, released when it goes out of scope
 struct BoundHalf {
     int* data;
-    ~BoundHalf() { sub_140630200(data); }
+    ~BoundHalf() { BSScript_BoundScript_DecRef(data); }
 };
 struct BoundInfo {
     BoundHalf first;
@@ -844,12 +844,12 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
                         }
                         node->unk18 = 0;
                         if (node->unk08 == 1) {
-                            sub_140630200((int*)node->unk10);
+                            BSScript_BoundScript_DecRef((int*)node->unk10);
                         }
                     } else {
                         node->unk18 = 0;
                         if (node->unk08 == 1) {
-                            sub_140630200((int*)node->unk10);
+                            BSScript_BoundScript_DecRef((int*)node->unk10);
                         }
                         if (next) {
                             _mm_storeu_ps((float*)node, _mm_loadu_ps((const float*)next));
@@ -1148,7 +1148,7 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
                 } while (left);
             }
             BSScript_BoundScript_Create_98000((char*)arr62.data + off, &scriptName, propFlag, &m);
-            sub_1409bff00(mapObject);
+            BSTScatterTableBase_dtor_bff00(mapObject);
             BSScript_SimpleValue_dtor(&prop);
             BSFixedString_Release((clib::BSFixedString*)&propName);
             off += 8;
@@ -1169,7 +1169,7 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
             if (arr62.size) {
                 unsigned long long c = arr62.size;
                 do {
-                    sub_140630200((int*)(*p++));
+                    BSScript_BoundScript_DecRef((int*)(*p++));
                     --c;
                 } while (c);
             }
@@ -1247,7 +1247,7 @@ void* BSScript__ObjectBindPolicy::GetSingleBoundInfo(void* out__p, unsigned long
                             _InterlockedIncrement(&cand->refCount);
                             Item* old = primaryMatch.p;
                             primaryMatch.p = cand;
-                            ((void (*)(void* self))sub_140630200)(old);
+                            ((void (*)(void* self))BSScript_BoundScript_DecRef)(old);
                         }
                     }
                 }
@@ -1276,7 +1276,7 @@ void* BSScript__ObjectBindPolicy::GetSingleBoundInfo(void* out__p, unsigned long
                                 _InterlockedIncrement(&cand->refCount);
                                 Item* old = parentMatch.p;
                                 parentMatch.p = cand;
-                                ((void (*)(void* self))sub_140630200)(old);
+                                ((void (*)(void* self))BSScript_BoundScript_DecRef)(old);
                             }
                         }
                     }
@@ -1313,7 +1313,7 @@ bool BSScript__ObjectBindPolicy::HasBoundInfo(void* key__p) {
     query[0] = 0;
     bool result = BSTScrapHashMap_Find_8d460(&self->attachedScripts, &keyCopy, query) && (int)query[0];  // src: GUESS (medium)
     if ((int)query[0] == 1)
-        ((void (*)(void* self))sub_140630200)((int*)query[1]);
+        ((void (*)(void* self))BSScript_BoundScript_DecRef)((int*)query[1]);
     return result;
 }
 
@@ -1418,7 +1418,7 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
                                     if (sItem)
                                         _InterlockedIncrement((volatile long*)sItem);
                                     dstList[j] = &sItem->unk00;
-                                    sub_140630200(oldItem);
+                                    BSScript_BoundScript_DecRef(oldItem);
                                     curPtr = entry.ptr;
                                     curCount = entry.count;
                                 }
@@ -1510,7 +1510,7 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
                         if (s)
                             _InterlockedIncrement((volatile long*)s);
                         dst[i] = s;
-                        sub_140630200(old);
+                        BSScript_BoundScript_DecRef(old);
                         curCount = entry.count;
                     }
                 }
@@ -1520,7 +1520,7 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
         char dummy;
         BSTScatterTable_InsertOrAssign_8cd00((char*)SCATTER_BODY(&this->attachedScripts), &key, &entry, &dummy);
         if (entry.count == 1)
-            sub_140630200((int*)entry.ptr);
+            BSScript_BoundScript_DecRef((int*)entry.ptr);
 
         if (lockPtr) {
             _mm_lfence();
@@ -1538,13 +1538,13 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
     }
 
     ((void (*)(void*, unsigned long long))(*(BSScript__ObjectBindPolicy_vtbl**)(this))->AddBoundInfoImpl)(this, key);
-    sub_140630200(item);
+    BSScript_BoundScript_DecRef(item);
 
     if (scrap.data) {
         if (arrSize) {
             int** p = scrap.data;
             for (unsigned int i = arrSize; i; --i, ++p)
-                sub_140630200(*p);
+                BSScript_BoundScript_DecRef(*p);
         }
         ((void (*)(ScrapArray* arr))BSScrapArrayAllocator_Deallocate)(&scrap);
         arrSize = 0;
@@ -1707,7 +1707,7 @@ char BSScript__ObjectBindPolicy::ClearBindingsForNode(char* node /* src: GUESS (
                 if (guard.v[0]) {
                     unsigned remaining = guard.v[0];  // src: GUESS (medium)
                     do {
-                        ((void (*)(void* self))sub_140630200)(*dataPtr++);
+                        ((void (*)(void* self))BSScript_BoundScript_DecRef)(*dataPtr++);
                         --remaining;
                     } while (remaining);
                 }
@@ -1825,7 +1825,7 @@ void BSScript__ObjectBindPolicy::Reset() {
                     }
                     entries->val = nullptr;
                     if (entries->type == 1) {
-                        ((void (*)(void* self /* src: GUESS (low) */))sub_140630200)(entries->refObj);
+                        ((void (*)(void* self /* src: GUESS (low) */))BSScript_BoundScript_DecRef)(entries->refObj);
                     }
                 }
                 ++entries;

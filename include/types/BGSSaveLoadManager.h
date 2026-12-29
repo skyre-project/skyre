@@ -177,7 +177,7 @@ struct BGSSaveLoadManager : public BSTEventSinkT<BSSaveDataEvent>, public BSTEve
     SKD_METHOD int GetPlayerLocationName(char* dst /* src: GUESS (high) */);  // sub_140624c00
     SKD_METHOD int GetPlayTimeString(char* buffer /* src: GUESS (high) */, char includeHundreds /* src: GUESS (medium) */);    // sub_140624c40
     SKD_METHOD unsigned int sub_140624d30();            // sub_140624d30
-    SKD_METHOD bool LoadSaveFile(char* src /* src: GUESS (medium) */, int value /* src: GUESS (medium) */); // sub_140624d70
+    SKD_METHOD bool SetMostRecentSaveGame(char* src /* src: GUESS (medium) */, int value /* src: GUESS (medium) */); // sub_140624d70
     SKD_METHOD void CopySaveGames();                    // sub_140624ff0
     SKD_METHOD __int64 QueueSaveLoadTask(unsigned int cacheKey /* src: GUESS (medium) (lookup key; 0xD0002000 is the refresh path) */);  // sub_140625850
     SKD_METHOD void PostLoadEntryRequest(BGSSaveLoadFileEntry* entry /* src: GUESS (medium) */); // sub_140625a10
@@ -205,7 +205,7 @@ struct BGSSaveLoadManager : public BSTEventSinkT<BSSaveDataEvent>, public BSTEve
     SKD_METHOD void RemoveEntry(unsigned long long* key /* src: GUESS (medium) */); // sub_140624650
     SKD_METHOD bool TestSize();                         // sub_140624780
     SKD_METHOD char FinalizePendingSave();              // sub_140624ec0
-    SKD_METHOD void DispatchByFlagSign(void* a2__p);    // sub_1406259e0
+    SKD_METHOD void QueueRequest(void* a2__p);    // sub_1406259e0
     SKD_METHOD void ProcessPendingStateTransition();    // sub_140626e00
 };
 

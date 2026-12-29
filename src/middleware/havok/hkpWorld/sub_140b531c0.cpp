@@ -658,7 +658,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
     __m128 s2 = _mm_add_ss(_mm_shuffle_ps(v36, v36, 0xaa), s1);
     float v38 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_shuffle_ps(s2, s2, 0)));
     if (v38 == 0.0f) {
-        v38 = DAT_141824808;
+        v38 = kFallbackGravity;
     }
 
     a1->unk330 = 0x7d7fffee;
@@ -917,7 +917,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
     __m128 gs2 = _mm_add_ss(_mm_shuffle_ps(g2, g2, 0xaa), gs1);
     float v121 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_shuffle_ps(gs2, gs2, 0)));
     if (v121 == 0.0f) {
-        v121 = DAT_141824808;
+        v121 = kFallbackGravity;
     }
 
     struct RegConfig {

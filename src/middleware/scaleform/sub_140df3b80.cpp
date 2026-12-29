@@ -67,6 +67,6 @@ LABEL_6:
     void* unk18 = self->unk18;
     if (unk18)
         RefCountImpl_Release(unk18);
-    ((void**)self)[0] = DAT_141a2aa40;
+    ((void**)self)[0] = GFxTask_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
 }

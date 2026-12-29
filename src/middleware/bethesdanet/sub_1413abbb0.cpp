@@ -47,14 +47,14 @@ struct Struct_1413abbb0_a2 {
 static_assert(sizeof(Struct_1413abbb0_a2) == 0x28, "Struct_1413abbb0_a2 layout");
 }
 
-extern "C" void sub_1414250e0(void* a, int b, void* c, void* d);
+extern "C" void bnet_SetStepResult(void* a, int b, void* c, void* d);  // 1414250e0
 
 extern "C" void sub_1413abbb0(Struct_1413abbb0_a1* self /* src: GUESS (medium) */, Struct_1413abbb0_a2* object /* src: GUESS (low) */) {
     if (object->unk18 != 0) {
         void* v = self->unk198;
         if (v && !(*(long long (**)(void*))(*(char**)v + 0x10))(v)) {
             self->unk198->unk90 = object->unk18;
-            sub_1414250e0(&self->unk198->unk98, 1,
+            bnet_SetStepResult(&self->unk198->unk98, 1,
                           (void*)object->unk18, &object->unk20);
         }
     } else if (!object->unk08->unk18) {

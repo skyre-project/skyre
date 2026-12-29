@@ -72,9 +72,9 @@ extern "C" void sub_14137a730(BaseFileDownloader* self) {
     if (self->connection.count)
         msvc::ReleaseWeak(self->connection.count);
     self->vtbl148 = DAT_141afbfa8;
-    self->link.vtbl = DAT_141ae8920;
+    self->link.vtbl = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach(&self->link);
     CRT_EHVectorDestructorIterator(self->unk0f0, sizeof(self->unk0f0[0]), 2, std_vector_dtor_0a340);
-    self->vtbl0e0 = DAT_141ae63e8;
+    self->vtbl0e0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor(self);
 }

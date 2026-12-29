@@ -38,8 +38,8 @@ template <class T> __forceinline void WriteField(NiStream* stream, const T* fiel
 
 extern "C" void hkConstraintCinfo_LoadBinary(void* cinfo, NiStream* stream);  // 141091110: hkConstraintCinfo::LoadBinary
 extern "C" void hkConstraintCinfo_SaveBinary(void* cinfo, NiStream* stream);  // 141091180: hkConstraintCinfo::SaveBinary
-extern "C" hkReferencedObject* NiStream_ReadHavokObject(NiStream* stream);  // 1410cf600: reads an object; the caller holds a reference
-extern "C" void hkConstraintCinfo_SaveWrappedData(NiStream* stream, const hkReferencedObject* object);  // 1410cf6d0: writes an object
+extern "C" hkReferencedObject* bhkConstraintManager_LoadBinary(NiStream* stream);  // 1410cf600: reads an object; the caller holds a reference
+extern "C" void bhkConstraintManager_SaveBinary(NiStream* stream, const hkReferencedObject* object);  // 1410cf6d0: writes an object
 extern "C" hkpConstraintMotor* hkConstraintCinfo_LoadMotor(void* cinfo, NiStream* stream);  // 1410912f0: reads a motor; the caller holds a reference
 extern "C" void hkConstraintCinfo_SaveMotor(void* cinfo, const hkpConstraintMotor* motor, NiStream* stream);  // 141091460: writes a motor, or that there is none
 extern "C" void hkReferencedObject_RemoveReference(void* object);  // 140aa2770: hkReferencedObject::RemoveReference

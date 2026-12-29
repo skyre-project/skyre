@@ -25,11 +25,11 @@ extern "C" char DAT_141985138[];
 extern "C" UISaveLoadManager* DAT_1431e0140;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" char* sub_14116f410(void* a);
-extern "C" void sub_14062f900(void* rcx, void* rdx);
+extern "C" void BSTEventSource_BSSaveDataEvent_RegisterSink(void* rcx, void* rdx);  // 14062f900
 struct BGSSaveLoadManager;
 extern "C" BGSSaveLoadManager* DAT_143223e60;
-extern "C" long long BGSSaveLoadManager_QueueSaveLoadTask(BGSSaveLoadManager* self, unsigned int cacheKey);
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);
+extern "C" long long BGSSaveLoadManager_QueueSaveLoadTask(BGSSaveLoadManager* self, unsigned int cacheKey);  // 140625850
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 namespace {
 // Struct_140990340_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140990340_args {
@@ -50,14 +50,14 @@ struct Struct_140990340_a2 {
 static_assert(sizeof(Struct_140990340_a2) == 0x38, "Struct_140990340_a2 layout");
 }
 struct MemoryManager;
-extern "C" int FormatString_27190(void* a, const char* fmt, ...);
+extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" void sub_1406146d0(BGSSaveLoadFileEntry* a1, void* a2);
-extern "C" char sub_140614900(BGSSaveLoadFileEntry* a1);
-extern "C" char* BGSSaveLoadManager_GetSaveFileList(char* a);
-extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);
-extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);
-extern "C" unsigned char GFxMovieView_CreateString(GFxMovieView* a1, void* a2, char* a3);
-extern "C" long long BSScaleformExternalTexture_SetTexture(volatile long** a1, volatile long* a2);
+extern "C" char BGSSaveLoadFileEntry_IsCorrupt(BGSSaveLoadFileEntry* a1);  // 140614900
+extern "C" char* BGSSaveLoadManager_GetSaveFileList(char* a);  // 1406239f0
+extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
+extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
+extern "C" unsigned char GFxMovieView_CreateString(GFxMovieView* a1, void* a2, char* a3);  // 14116f100
+extern "C" long long BSScaleformExternalTexture_SetTexture(volatile long** a1, volatile long* a2);  // 14116f4f0
 extern "C" int DAT_141908e30;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -160,7 +160,7 @@ struct BSString {
 
 }
 
-// sub_14098ee80  name: UISaveLoadManager::UISaveLoadManager  // src: COMMUNITY (CrashLogger; the code agrees: sets vtables, initializes members, registers sink: a constructor)
+// sub_14098ee80  name: UISaveLoadManager::UISaveLoadManager  // src: GUESS (confidence: medium) (sets the vtables and empties the members; Shutdown is 14098f390)
 // sub_14098ee80: object constructor; sets vtables, zeroes fields, calls sub-inits, returns this.
 UISaveLoadManager* UISaveLoadManager::Shutdown() {
     SKD_FN(14098ee80);
@@ -180,7 +180,7 @@ UISaveLoadManager* UISaveLoadManager::Shutdown() {
     this->lastBatchUpdateTime = 0;
     *(unsigned short*)&self->batchSize = 0;
     BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
-    sub_14062f900(&utility->sinks, self);
+    BSTEventSource_BSSaveDataEvent_RegisterSink(&utility->sinks, self);
     return self;
 }
 
@@ -236,7 +236,7 @@ char UISaveLoadManager::PrepSaveGameScreenshot(FxDelegateArgs* delegateArgs /* s
     GFxVal target(srcArgs[1]);
     GFxVal prop;
 
-    bool isCorrupt = sub_140614900(elem) != 0;
+    bool isCorrupt = BGSSaveLoadFileEntry_IsCorrupt(elem) != 0;
     prop.SetBool(isCorrupt);
     target.SetMember("corrupt", &prop);
 

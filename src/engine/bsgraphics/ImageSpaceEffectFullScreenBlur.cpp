@@ -85,7 +85,7 @@ extern "C" float DAT_1420ced80;
 extern "C" float DAT_143699100;
 extern "C" float DAT_143699104;
 extern "C" float DAT_143699108;
-extern "C" void sub_14043df10(void* p);
+extern "C" void ImageSpaceTexture_ctor(void* p);  // 14043df10
 extern "C" void ReleaseRefCountedSlot_54ed0(void* p);  // 141554ed0
 extern "C" void NiTArray_SetSize(PtrArr16* a, unsigned newCap);  // 14150b8f0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -139,7 +139,7 @@ struct ImageSpaceEffectFullScreenBlur_141583ea0 : BasePart {
     }
 };
 }
-extern "C" void sub_141553df0(ImageSpaceEffect* self, unsigned n);
+extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, unsigned n);  // 141553df0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* ImageSpaceShaderParam_ctor(void* self);  // 14152ae10
 extern "C" void ImageSpaceShaderParam_SetBlurClearMode(void* self);  // 14152b1e0
@@ -213,7 +213,7 @@ ImageSpaceEffectFullScreenBlur* ImageSpaceEffectFullScreenBlur::Construct() {
     SKD_FN(141583e00);
     this->ImageSpaceEffect::Construct();
     (*(void**)(this)) = ImageSpaceEffectFullScreenBlur_vftable;
-    EHVectorConstructorIterator(&this->buffers[0], 0x20, 3, sub_14043df10, ReleaseRefCountedSlot_54ed0);
+    EHVectorConstructorIterator(&this->buffers[0], 0x20, 3, ImageSpaceTexture_ctor, ReleaseRefCountedSlot_54ed0);
     NiTArray_SetSize((PtrArr16*)&this->effectTextures, 4u);
     g_Main_RenderWorld_float = g_Explosion_TestExplosionUnderWater_float;
     g_ImageSpaceEffectFullScreenBlur_float = g_Explosion_TestExplosionUnderWater_float_2;
@@ -236,7 +236,7 @@ void ImageSpaceEffectFullScreenBlur::Setup(ImageSpaceManager* src__p /* src: GUE
     SKD_FN(141583fa0);
     ImageSpaceManager* src = src__p;
     try {
-        sub_141553df0(this, 0xB);
+        ImageSpaceEffect_SetEffectCount(this, 0xB);
         char* recTarget /* src: GUESS (medium) */;
         ImageSpaceShaderParam* record /* src: GUESS (medium) */ = (ImageSpaceShaderParam*)MakeRecord((char*)src, recTarget);
         this->SetEffect(0, (__int64)Targ(recTarget), record, 2);

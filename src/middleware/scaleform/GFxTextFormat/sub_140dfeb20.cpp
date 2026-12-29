@@ -1,7 +1,7 @@
-// name: GFxTextFormat::GetImageDesc  // src: SCALEFORM_SDK (called from a matched function 0.706; declared GFxTextHTMLImageTagDesc * GFxTextFormat::GetImageDesc(void)const)
+// name: GFxTextFormat::GetFontHandle  // src: GUESS (confidence: medium) (returns the field at +0x30 under present bit 11, the font handle; GetImageDesc is 140dfef80)
 #include "types/GFxTextFormatRecord.h"
 
-extern "C" void sub_140d4fb80(int* self);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 
 // GetLoadedMovie: if (flags16 + 0x42) >> 11 & 1, inc-ref *(self+0x30) if non-null, release it via sub_140d4fb80, return it; else null.
 extern "C" int* sub_140dfeb20(GFxTextFormatRecord* self /* src: GUESS (medium) */) {
@@ -36,9 +36,9 @@ extern "C" int* sub_140dfeb20(GFxTextFormatRecord* self /* src: GUESS (medium) *
     if (flags & 2) {
         flags &= ~2u;
         if (releasedValue)
-            sub_140d4fb80((int*)releasedValue);
+            GFxFontHandle_Release((int*)releasedValue);
     }
     if ((flags & 1) && held)
-        sub_140d4fb80(held);
+        GFxFontHandle_Release(held);
     return result;
 }

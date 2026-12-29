@@ -10,8 +10,8 @@ struct Range {
 }
 
 extern "C" void std_Med3_unchecked_f32e0(ModPrice* first, ModPrice* middle, ModPrice* last);  // 1412f32e0: _Med3: puts the middle one of three into the middle
-extern "C" ModPrice* sub_1412f4160(ModPrice* self, const ModPrice* other);  // copy constructor
-extern "C" ModPrice* sub_1412f42f0(ModPrice* self, const ModPrice* other);  // copy assignment
+extern "C" ModPrice* BSPlatform_CatalogFulfillment_ctor(ModPrice* self, const ModPrice* other);  // 1412f4160: copy constructor
+extern "C" ModPrice* BSPlatform_CatalogFulfillment_assign(ModPrice* self, const ModPrice* other);  // 1412f42f0: copy assignment
 
 namespace {
 // Without a price an item comes last.
@@ -19,9 +19,9 @@ __forceinline unsigned long long KeyOf(const ModPrice* item) { return item->pric
 __forceinline bool IsLess(const ModPrice* a, const ModPrice* b) { return KeyOf(a) < KeyOf(b); }
 __forceinline void Swap(ModPrice* a, ModPrice* b) {
     ModPrice copy;
-    sub_1412f4160(&copy, a);
-    sub_1412f42f0(a, b);
-    sub_1412f42f0(b, &copy);
+    BSPlatform_CatalogFulfillment_ctor(&copy, a);
+    BSPlatform_CatalogFulfillment_assign(a, b);
+    BSPlatform_CatalogFulfillment_assign(b, &copy);
 }
 
 __forceinline void GuessMedian(ModPrice* first, ModPrice* middle, ModPrice* last) {

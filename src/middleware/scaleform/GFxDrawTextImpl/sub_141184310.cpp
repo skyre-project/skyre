@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141184310_unk10) == 0x28, "Struct_141184310_unk10 la
 }
 extern "C" void GFxDrawTextManager_CheckFontStatesChange(char* self);  // 141180f60
 extern "C" void GFxDrawText_ProcessImageTags(void* a, void* b, void* c);  // 141182f20
-extern "C" unsigned long long sub_140d8de50(void* p);
+extern "C" unsigned long long GArray_GFxStyledText_HTMLImageTagInfo_dtor(void* p);  // 140d8de50
 extern "C" void GFxTextDocView_ParseHtml_4f680(char* a, void* b, unsigned long long c, int d, void* e, long long f, long long g, long long h);  // 140e4f680
 
 // sub_141184310: cloned from sub_1411843b0 (same instruction shape; address references re-pointed by shapeclone.py)
@@ -31,5 +31,5 @@ extern "C" long long sub_141184310(GFxDrawTextImpl* self, unsigned short* text /
         // GFxDrawText::ProcessImageTags
         GFxDrawText_ProcessImageTags(self->unk18, self->unk10, &args[0]);
     // ReleaseRecordArray on the layout args
-    return ((long long (*)(long long* a1))sub_140d8de50)(&args[0]);
+    return ((long long (*)(long long* a1))GArray_GFxStyledText_HTMLImageTagInfo_dtor)(&args[0]);
 }

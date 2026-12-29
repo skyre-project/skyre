@@ -44,7 +44,7 @@ void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_dtor(void* self);
 void BShkbHkxDB_DBData_dtor_c4550(void*);
-void sub_14071bff0(void*);
+void BSTArray_dtor_1bff0(void*);
 void ReleaseRefCountedArray_c5e90(void*);
 void ProjectDBData_FreeHeapBuffer(void*);
 void BShkbHkxDB_ProjectDBData_ClearEntryTable_AtOffset_0x8(void*);
@@ -79,7 +79,7 @@ struct B {
 };
 #define PAIR(N, DT) \
     struct N : A { B b; __forceinline N() {} __forceinline ~N() { DT(this); } };
-PAIR(P28, sub_14071bff0)
+PAIR(P28, BSTArray_dtor_1bff0)
 PAIR(P40, ReleaseRefCountedArray_c5e90)
 PAIR(PD0, BSTArray_Destroy_83810)
 PAIR(PE8, BSTArray_BSFixedString_dtor)
@@ -187,7 +187,7 @@ __int64 BShkbHkxDB__ProjectDBData::Destruct_140bc4b50() {
     BShkbHkxDB_ProjectDBData_ClearEntryTable(&self->variableIndexMap);
     ProjectDBData_FreeHeapBuffer(&self->annotatedSlotFlags);
     ReleaseRefCountedArray_c5e90(&self->animationSlots);
-    sub_14071bff0(&self->handles);
+    BSTArray_dtor_1bff0(&self->handles);
     // Final vtable assignment: base class dtor tail-call follows.
     *(void**)self = BShkbHkxDB_DBData_vftable;
     return hkLoader_dtor_3c300(self);

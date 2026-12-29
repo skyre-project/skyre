@@ -1,6 +1,7 @@
 // name: bnet::Callback::MoveToHeap  // src: GUESS (confidence: medium) (allocates a callback with the same functional, operation and user data)
 // Makes the callback that stays with a request, from the one the caller gave. The request answers with a text.
 #include "bnet_b_callback_copy.h"
+#include "global_names.h"
 
 using Result = bnet::CallbackParams<bnet::FixedString<2000>>;
 using Callback = bnet::CallbackOf<Result>;
@@ -17,7 +18,7 @@ extern "C" bnet::OwnedPointer* sub_1413a6050(bnet::OwnedPointer* result, const C
         result->error = 0;
         bnet::ClearResponse(&result->response);
     };
-    result->object = bnet::CopyCallback(callback, DAT_141b03460, DAT_141b03478, clear);
+    result->object = bnet::CopyCallback(callback, bnet_detail_CallbackImpl_1_SessionUpgradeResult_vftable, bnet_Callback_SessionUpgradeResult_vftable, clear);
     result->deleter = bnet_DeleteObject_a6b10;
     return result;
 }

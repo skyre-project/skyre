@@ -11,7 +11,7 @@
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void TESHarvestEvent_RegisterSink(void* p);  // 1401ee3e0
 extern "C" void sub_140227e00(void* obj);
-extern "C" int sub_14024a230(long long* a1, int a2);
+extern "C" int MiscStatManager_ModVal(long long* a1, int a2);  // 14024a230
 extern "C" void ScriptEventSourceHolder_DispatchNamedEvent(void* a1);  // 14024a380
 extern "C" void TESTrackedEvents_InstallStats();  // 14024dec0
 extern "C" void BooksRead_RegisterEventSink(void* p);  // 14027f4c0
@@ -121,11 +121,11 @@ extern "C" void sub_14066ecb0() {
     SkillIncrease_UnregisterEventSink(g_SkillIncreaseToMiscStatHandler);
     sub_140227e00(g_InventoryToMiscStatHandler);
 
-    int tableEntryCount = sub_14024a230(&TESTrackedEvents_strMostGoldCarried, 0);
+    int tableEntryCount = MiscStatManager_ModVal(&TESTrackedEvents_strMostGoldCarried, 0);
     TESBoundObject* defaultObject = (TESBoundObject*)BGSDefaultObjectManager_GetDefaultObject(3);
     int itemCount = (int)(intptr_t)g_pPlayer->GetItemCount(defaultObject);  // src: GUESS (confidence: medium)
     if (itemCount > tableEntryCount) {
-        sub_14024a230(&TESTrackedEvents_strMostGoldCarried, itemCount - tableEntryCount);
+        MiscStatManager_ModVal(&TESTrackedEvents_strMostGoldCarried, itemCount - tableEntryCount);
         ScriptEventSourceHolder_DispatchNamedEvent(&TESTrackedEvents_strMostGoldCarried);
     }
 

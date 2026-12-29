@@ -78,7 +78,7 @@ extern "C" char DAT_1418272c0[];
 extern "C" char DAT_141827460[];
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141047be0(bhkSerializable* a, bhkSerializable* b, void* c);
+extern "C" void bhkWorldObject_CopyMembers(bhkSerializable* a, bhkSerializable* b, void* c);  // 141047be0
 namespace {
 struct TagGuard {
     int* p;
@@ -188,7 +188,7 @@ void* bhkAabbPhantom::Create(void* extra /* src: GUESS (low) */) {
     }
 
     SpinLock_Acquire();
-    sub_141047be0(this, obj, extra);  // src: GUESS (low)
+    bhkWorldObject_CopyMembers(this, obj, extra);  // src: GUESS (low)
     SpinLock_Release();
     return obj;  // src: GUESS (low)
 }

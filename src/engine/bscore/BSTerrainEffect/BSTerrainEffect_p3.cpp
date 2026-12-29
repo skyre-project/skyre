@@ -31,9 +31,9 @@ extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(void* self);  // 14020aea0
-extern "C" unsigned int sub_14020b970(void* self, void* a2, void* obj, void* out, BSResourceOpenContext* a5);
+extern "C" unsigned int BSModelDB_DemandEntry(void* self, void* a2, void* obj, void* out, BSResourceOpenContext* a5);  // 14020b970
 extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(void* param_1, void* param_2, void* param_3, char param_4);  // 14020bd20
-extern "C" void sub_14020c650(void* node);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" unsigned int BSTerrainEffect_AddBones(NiAVObject* self, void* pair);  // 1404b8120
 extern "C" NiObject* NiObject_Clone_dc920(NiObject* self, NiCloningProcess* x);  // 140edc920
 extern "C" int BSModelDB_Demand_c8fe0(const char* param_1, void* param_2, const void* param_3);  // 140fc8fe0
@@ -58,7 +58,7 @@ struct NodeGuard {
     char* p;
     __forceinline NodeGuard() : p(nullptr) {}
     __forceinline ~NodeGuard() {
-        sub_14020c650(p);
+        BSModelDB_ReleaseEntry(p);
     }
 };
 
@@ -162,7 +162,7 @@ bool BSTerrainEffect::InitializeModel(char* request /* src: GUESS (medium) */) {
         status = 1;
         Struct_140152b50* found = nullptr;  // src: GUESS (medium)
         if (BSResource_EntryDB_GetOrCreateEntry_0bd20(&mgr->unkD0, &this->modelID, &found, 0)) {
-            status = sub_14020b970(&mgr->unkD0, nullptr, found, &nodeGuard.p, (BSResourceOpenContext*)params2);
+            status = BSModelDB_DemandEntry(&mgr->unkD0, nullptr, found, &nodeGuard.p, (BSResourceOpenContext*)params2);
         }
     }
 

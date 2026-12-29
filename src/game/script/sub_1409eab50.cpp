@@ -1,4 +1,4 @@
-// name: ScriptVariableMap::AdvanceFiltered  // src: GUESS (confidence: low) (walks 16-byte slots skipping null value pointers, applies a key filter, returns running flag)
+// name: SkyrimVM::InventoryFilter::SaveFormIDs  // src: GUESS (confidence: high) (writes every form id of a set to the save; callers run it on both sets of an inventory filter)
 // sub_1409eab50: advance table iterator over occupied slots, filtering via sub_1409cf9b0; returns running flag
 #include <stdint.h>
 struct BSStorage;

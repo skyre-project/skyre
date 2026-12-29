@@ -4,6 +4,7 @@
 #include <intrin.h>
 
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct Object;
 struct ObjectVtbl {
@@ -52,17 +53,17 @@ extern "C" void DestroyObject_fd0a0(void* functional);  // 1412fd0a0: its destru
 extern "C" void bnet_UserRegistry_NotifyAll(bnet::OwnedPointer* functional);  // 141304e40: calls it for each listener
 extern "C" void bnet_Engine_SendRunningEvent(Service* self);  // 1412fea40: starts the service
 extern "C" void bnet_Network_Update(Service* self);  // 141348180: lets it work
-extern "C" void sub_141348890(Service* self);  // asks the connections to end
+extern "C" void bnet_Network_SignalStop(Service* self);  // 141348890: asks the connections to end
 extern "C" bool HasPendingWorkItems(void* workQueues);  // 141383070: HasPendingWorkItems
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede: the time now
 
 static __forceinline void LogEngine(const char* text) {
-    bnet::Log(DAT_143351354, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 0, text);
+    bnet::Log(g_bnet_LogCategory_BdkEngineState, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 0, text);
 }
 
 static __forceinline void TellListeners() {
     const void* callable[2];
-    callable[0] = DAT_141ae6c68;
+    callable[0] = bnet_std_Functional_UpdateUser_vftable;
     bnet::OwnedPointer functional = {callable, DestroyObject_fd0a0};
     bnet_UserRegistry_NotifyAll(&functional);
     functional.Reset();
@@ -104,7 +105,7 @@ extern "C" void sub_1412fd140(Service* self) {
         bnet_Network_Update(self);
         if (self->jobs.vtbl->IsDone(&self->jobs)) {
             self->state = ServiceState::kEndingNetwork;
-            sub_141348890(self);
+            bnet_Network_SignalStop(self);
         }
         break;
     case ServiceState::kEndingNetwork:

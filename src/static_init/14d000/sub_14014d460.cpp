@@ -1,4 +1,4 @@
-// name: CleanupGlobalRegistrations  // src: GUESS (confidence: low) (releases each registered entry via vtable slot 0, then unlinks and frees list nodes and clears the h)
+// name: EffectSettingCollection::DestroyEffectSettings  // src: GUESS (confidence: medium) (deletes every item of the global effect setting list and empties it; called at game shutdown)
 // Tears down the global registration list (vtable-0 release pass, then node unlink/free loop).
 #include "polymorphic_object.h"
 #include <stddef.h>

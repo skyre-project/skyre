@@ -50,7 +50,7 @@ constexpr long long kAborted = 0x2000000000012;
 }  // namespace
 
 extern "C" Message* FixedString_ctor_90280(Message* self, const char* text);  // 141390280: constructor
-extern "C" void sub_14146a160(InitJob* self, long long error, const Message* message);  // ends the operation with an error
+extern "C" void bnet_WebSocketJob_Fail(InitJob* self, long long error, const Message* message);  // 14146a160: ends the operation with an error
 extern "C" size_t bnet_StringLength(const char* text);  // 14128eb90: strlen
 extern "C" void FixedString_512_Append(Message* self, const char* text, size_t length);  // 1413049c0: Append
 extern "C" void FixedString_127_Assign_Wide(bnet::FixedString<0x80>* self, const wchar_t* text, size_t length);  // 14146c680: assigns a wide text as UTF-8
@@ -64,7 +64,7 @@ extern "C" void sub_14146b140(InitJob* self, const Result* result) {
         FixedString_ctor_90280(&message, result->message.Get());
         const long long error = result->error;
         self->callback->params.operationId = result->operationId;
-        sub_14146a160(self, error, &message);
+        bnet_WebSocketJob_Fail(self, error, &message);
         bnet::FreeText(&message);
         return;
     }
@@ -73,7 +73,7 @@ extern "C" void sub_14146b140(InitJob* self, const Result* result) {
     if (self->isAborted) {
         bnet::LocalFixedString<512> message;
         FixedString_512_Append(&message, "InitJob was aborted in OnSocketInit()", bnet_StringLength("InitJob was aborted in OnSocketInit()"));
-        sub_14146a160(self, kAborted, &message);
+        bnet_WebSocketJob_Fail(self, kAborted, &message);
         return;
     }
 

@@ -23,7 +23,7 @@ extern "C" char* DAT_143220820;
 extern "C" char vtbl_141905110[];
 extern "C" char vtbl_141905148[];
 
-extern "C" long long sub_140605bc0(void* dst, void* slotA, void* slotB);  // src: GUESS (low) dst/slotA/slotB
+extern "C" long long DownloadAll_SetCallbacks(void* dst, void* slotA, void* slotB);  // 140605bc0: src: GUESS (low) dst/slotA/slotB
 extern "C" void ShowDownloadAllConfirmDialog(char* self);  // 140605e10: src: GUESS (medium) self
 extern "C" void sub_140606170(char* ctx, char* arg);  // src: GUESS (low) ctx/arg
 extern "C" long long sub_1406061a0(int mode, long long arg);  // src: GUESS (low) mode/arg
@@ -66,7 +66,7 @@ extern "C" uint32_t sub_140605880(Struct_140605880_self* self /* src: GUESS (med
         resultA.impl = (*(void* (**)(void*, void*))(*(char**)cbA->impl + 0x00))(cbA->impl, &resultA);
     }
 
-    sub_140605bc0(self, &resultA, &resultB);
+    DownloadAll_SetCallbacks(self, &resultA, &resultB);
     self->unk94 = sub_140649020(g_GlobalSingleton_ctor_ptr);
 
     uint32_t result = 4;  // src: GUESS (medium) return code
@@ -81,7 +81,7 @@ extern "C" uint32_t sub_140605880(Struct_140605880_self* self /* src: GUESS (med
     if (sub_140649030(g_GlobalSingleton_ctor_ptr, resultB, resultA)) {
         resultB.impl = nullptr;
         resultA.impl = nullptr;
-        sub_140605bc0(self, &resultA, &resultB);
+        DownloadAll_SetCallbacks(self, &resultA, &resultB);
     } else {
         ShowDownloadAllConfirmDialog((char*)self);
         result = 0;

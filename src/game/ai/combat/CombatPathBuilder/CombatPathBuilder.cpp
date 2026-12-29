@@ -182,7 +182,7 @@ extern "C" float DAT_1420a0e98;
 extern "C" float DAT_1418121c8;
 struct ScrapArray;
 extern "C" bool Pathing_FindConnectedNavmeshes(void* a1, void* a2, long long a3);  // 1404daaa0
-extern "C" void sub_1408e2670(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4);
+extern "C" void ArrayQuickSortRecursive_e2670(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4);  // 1408e2670
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -270,7 +270,7 @@ extern "C" unsigned char CombatPathBuilderUtilities_SmoothPath(CombatPathBuilder
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSPathingLocation_ctor_b6600(char* out, char* src);  // 1411b6600
-extern "C" char* sub_1411b66b0(char* out, char* src);
+extern "C" char* BSPathingLocation_ctor(char* out, char* src);  // 1411b66b0
 extern "C" void* BSPathBuilder_ctor_03cd0(void* a1, void* a2, unsigned int* a3);  // 141203cd0
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
@@ -709,10 +709,10 @@ unsigned char CombatPathBuilder::FindCloseEdges(void* query /* src: GUESS (low) 
                 sortData[0] = sortData[hi];
                 sortData[hi] = first;
                 if (hi != 0) {
-                    sub_1408e2670((__int64)&sortedExcl, (__int64)&cmpDummy, 0, hi - 1);
+                    ArrayQuickSortRecursive_e2670((__int64)&sortedExcl, (__int64)&cmpDummy, 0, hi - 1);
                 }
                 if (hi < sortedExcl.base.size - 1) {
-                    sub_1408e2670((__int64)&sortedExcl, (__int64)&cmpDummy, hi + 1, last);
+                    ArrayQuickSortRecursive_e2670((__int64)&sortedExcl, (__int64)&cmpDummy, hi + 1, last);
                 }
             }
         }
@@ -924,7 +924,7 @@ __forceinline bool SmoothPart(CombatPathBuilder* builder, FoundPath* path, unsig
 struct PathingLocation {  // BSPathingLocation
     alignas(8) char data[0x30];
     char* made;
-    __forceinline explicit PathingLocation(const PathPoint* point) : made(data) { sub_1411b66b0(data, (char*)point); }
+    __forceinline explicit PathingLocation(const PathPoint* point) : made(data) { BSPathingLocation_ctor(data, (char*)point); }
     __forceinline explicit PathingLocation(char* other) : made(BSPathingLocation_ctor_b6600(data, other)) {}
     __forceinline ~PathingLocation() { BSPathingLocation_dtor_b6ab0(made); }
 };

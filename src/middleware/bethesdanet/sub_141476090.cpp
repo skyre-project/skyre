@@ -38,7 +38,7 @@ extern "C" const wchar_t* DAT_1420d61a0[];  // the names of the HTTP methods
 static __forceinline void WriteFailure(const ConnectOperation* self, bnet::LogFunction* log) {
     HttpRequest* request = self->request;
     const long long error = self->error;
-    const wchar_t* method = DAT_1420d61a0[request->method];
+    const wchar_t* method = g_HttpMethodNames[request->method];
     const char* body = request->vtbl->GetBody(request, nullptr, false);
     const wchar_t* url = request->vtbl->GetUrl(request);
     log(0, "Connection error %s in request [%ls %ls]: %s", BNetErrorCodeToString(error), method, url, body);

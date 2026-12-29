@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_1414ccf20_table) == 0x30, "Struct_1414ccf20_table la
 
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-extern "C" int* sub_1414c7d60(void* a1, void* a2);
+extern "C" int* BSTSmallSharedArray_assign(void* a1, void* a2);  // 1414c7d60
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
@@ -86,7 +86,7 @@ extern "C" unsigned char sub_1414ccf20(Struct_1414ccf20_table* self, u64* key_pt
         if ((char*)node == (char*)table->unk18)
             return found;  // src: GUESS (low)
     }
-    sub_1414c7d60(out_value, &node->unk08);
+    BSTSmallSharedArray_assign(out_value, &node->unk08);
     char* sentinel = (char*)table->unk18;  // src: GUESS (medium) chain end marker
     found = 1;
     Struct_1414ccf20_next* next = (Struct_1414ccf20_next*)node->unk18;  // src: GUESS (medium) successor of node

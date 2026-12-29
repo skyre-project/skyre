@@ -63,15 +63,15 @@ struct BSLightingShader : public BSShader {
     SKD_METHOD long long SetupGeometry(char* pass__p /* src: COMMONLIB (a_currentPass) */, unsigned int flags /* src: COMMONLIB (a_flags) */);           // sub_141549550
     SKD_METHOD BSLightingShader* DeletingDtor(unsigned int freeOnDelete /* src: GUESS (medium) */);       // sub_14154cf20
     SKD_METHOD void IncrementKeyRefCount(int key /* src: GUESS (medium) */); // sub_14154aa10
-    SKD_METHOD void InitializeTechniques();             // sub_14154b5c0
+    SKD_METHOD void ReleaseFixedTechniques();             // sub_14154b5c0
     SKD_METHOD void FlushShaderLoads();                 // sub_14154afb0
     SKD_METHOD uint64_t LoadBasePixelShaders();         // sub_141547690
     static SKD_METHOD void GetTechniqueName_14154b270(unsigned int id /* src: GUESS (high) */, char* dst /* src: GUESS (high) */, unsigned int cap /* src: GUESS (high) */); // sub_14154b270
     SKD_METHOD void FindLoadedTechniqueID(void* dstParams__p); // sub_14154c010
     static SKD_METHOD long long GeometrySetupConstantTreeParams(void* ctx__p, void* src__p); // sub_14154c400
-    SKD_METHOD __int64 ResolveTechniqueID_14154acd0(unsigned int techniqueID /* src: GUESS (low) */); // sub_14154acd0
+    SKD_METHOD __int64 ReleaseTechnique(unsigned int techniqueID /* src: GUESS (low) */); // sub_14154acd0
     static SKD_METHOD unsigned int TechniqueSetupConstantHighDetailRange(void* owner__p); // sub_14154c370
-    SKD_METHOD unsigned long ReleaseCachedEntry(int key /* src: GUESS (medium) */); // sub_14154ad10
+    SKD_METHOD unsigned long ReleasePixelShader(int key /* src: GUESS (medium) */); // sub_14154ad10
 };
 
 static_assert(sizeof(BSLightingShader) == 0xF8, "BSLightingShader layout");

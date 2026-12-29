@@ -68,6 +68,7 @@ extern "C" void BSTScatterTable_Insert_7a0d0(void** slot, void* a2, void* key, u
 extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// sub_140d83670  name: GHashSetBase::setRawCapacity  // src: GUESS (confidence: high) (capacity 0 frees all, else builds a power-of-two table and rehashes; entries are resource id to resource handle)
 extern "C" void* sub_140d83670(Struct_140d83670_table* table /* src: GUESS (medium) */, Opaque_140d83670_ctx* ctx /* src: GUESS (low) */, size_t capacity /* src: GUESS (medium) */) {
     void* retval;  // src: GUESS (medium)
     if (capacity == 0) {

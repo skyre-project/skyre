@@ -79,7 +79,7 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void* BSPlatform_GetUserContentEntryInfo(void* a1, void* a2, const void* a3);  // 140611680
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
-extern "C" bool sub_140ce8260(void* a, void* b);
+extern "C" bool IsVersionNewer(void* a, void* b);  // 140ce8260
 
 namespace {
 struct ArgGuard {
@@ -106,6 +106,7 @@ struct TempRec {
 };
 }  // namespace
 
+// sub_140ce8260  name: IsVersionNewer  // src: GUESS (confidence: medium) (true when the first version number is greater, -1 counting as 0; used to spot content newer than the installed one)
 extern "C" void sub_14064a8d0(Struct_14064a8d0_entries* entries /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, UserContent* content /* src: GUESS (high) */) {
     ArgGuard guard{content};  // src: GUESS (medium) destroys content on return
     Struct_14064a8d0_src* src = (Struct_14064a8d0_src*)content;  // src: GUESS (medium)
@@ -144,7 +145,7 @@ extern "C" void sub_14064a8d0(Struct_14064a8d0_entries* entries /* src: GUESS (m
 
             {
                 TempRec tmp((const Rec*)((Struct_14064a8d0_cursor_2*)cursor)->unk06);  // src: GUESS (medium) scratch record, destroyed at scope end
-                if (sub_140ce8260(&tmp.r, &cursor->unk2E)) {
+                if (IsVersionNewer(&tmp.r, &cursor->unk2E)) {
                     *(uint32_t*)cursor->unk2E = tmp.r.val;
                     const char* name4 = &str_Empty_19;  // src: GUESS (medium)
                     if (tmp.r.str.data)

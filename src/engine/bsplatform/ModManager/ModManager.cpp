@@ -189,9 +189,9 @@ __forceinline unsigned char nextByte(char* src /* src: GUESS (medium) */) {
 }
 }
 extern "C" void* DAT_143210fb0;
-extern "C" void ReleaseGlobalRecordTable(void);
-extern "C" void sub_1405985d0(void);
-extern "C" void sub_140597d50(void);
+extern "C" void ReleaseGlobalRecordTable(void);  // 140597520
+extern "C" void ClearContentDownload(void);  // 1405985d0
+extern "C" void ClearMissingContentDownload(void);  // 140597d50
 
 // sub_140577690  name: ModManager::LoadPNGIntoScaleformTexture  // src: FO4_PDB (?LoadPNGIntoScaleformTexture@ModManager@@YAXPEAUDownloadImageRequest@1@PEAVDownloadedTextureData@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.7, gap 5.9)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -351,9 +351,9 @@ void ModManager::LoadPNGIntoScaleformTexture(void* req__p, void* texture__p, voi
     }
 }
 
-// sub_1405a31e0  name: ModManager::WaitingOnAsyncTask  // src: FO4_PDB (?WaitingOnAsyncTask@ModManager@@YA_NW4ASYNC_REQUEST_TYPE@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 3.1)
+// sub_1405a31e0  name: stb_image_jpeg_grow_buffer  // src: GUESS (confidence: medium) (refills the bit buffer and skips the 0xFF 0x00 markers: stb_image's JPEG reader)
 // static
-unsigned long long ModManager::WaitingOnAsyncTask(void* reader__p) {
+unsigned long long ModManager::stb_image_jpeg_grow_buffer(void* reader__p) {
     SKD_FN(1405a31e0);
     Struct_1405a31e0_reader* reader /* src: GUESS (medium) */ = (Struct_1405a31e0_reader*)reader__p;
     u64 outBits;  // src: GUESS (low)
@@ -378,13 +378,13 @@ unsigned long long ModManager::WaitingOnAsyncTask(void* reader__p) {
     return outBits;  // src: GUESS (low)
 }
 
-// sub_140596750  name: ModManager::LinkAccount  // src: FO4_PDB (?LinkAccount@ModManager@@YAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 3.8 above the next one)
+// sub_140596750  name: ModManager::ShutdownDownloads  // src: GUESS (confidence: medium) (clears the menu pointer, open request table and current file names; undoes the init that sets the staging path)
 // sub_140596750: zero qword global, call two helpers, tail-jump to sub_140597d50.
 // static
-void ModManager::LinkAccount() {
+void ModManager::ShutdownDownloads() {
     SKD_FN(140596750);
     g_MemoryManager_InitWithRootPath_ptr = 0;
     ReleaseGlobalRecordTable();
-    sub_1405985d0();
-    sub_140597d50();
+    ClearContentDownload();
+    ClearMissingContentDownload();
 }

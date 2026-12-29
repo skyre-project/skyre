@@ -37,7 +37,7 @@ constexpr long long kTenSeconds = 100000000;
 constexpr unsigned long long kNoOperation = ~0ull;
 extern "C" Params* bnet_CallbackParams_ctor_81040(Params* self, Params* other);  // 141281040: move constructor
 extern "C" BNetResult BSPlatform_GetBNetResultFromError(long long error);  // 1412b4840
-extern "C" void sub_1412b8440(ContentIdList* self, const char* id);  // adds an id unless it is there
+extern "C" void BSPlatform_BSBlacklist_AddContentId(ContentIdList* self, const char* id);  // 1412b8440: adds an id unless it is there
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede: _Xtime_get_ticks
 
 static __forceinline void DelayNextAttempt(ContentIdList* list) {
@@ -58,11 +58,11 @@ extern "C" void sub_1412b8f60(const Callable* self, Params* params) {
     } else if (const ListContentResponse* response = (const ListContentResponse*)moved->answer.object) {
         const Content* content = response->contents.first;
         for (size_t left = response->contents.last - content; left != 0; --left, ++content)
-            sub_1412b8440(self->target, content->id.Get());
+            BSPlatform_BSBlacklist_AddContentId(self->target, content->id.Get());
     }
     ContentIdList* list = self->target;
     if (list->ids.size == 0)
-        sub_1412b8440(list, "-1");
+        BSPlatform_BSBlacklist_AddContentId(list, "-1");
     if (msvc::FunctionImplementation* callable = list->onReceived.callable) {
         using Call = void(msvc::FunctionImplementation * self, BSTArray<ContentId>*);
         ((Call*)callable->vtbl->doCall)(callable, &list->ids);

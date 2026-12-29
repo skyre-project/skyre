@@ -699,9 +699,9 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
     return (long long)g.p;
 }
 
-// sub_1409b2430  name: ScriptEventMap::UnregisterKey  // src: GUESS (confidence: low) (hash-bucket lookup by u64 key, notifies the stored object via vtable+0x50, then unlinks and releases)
+// sub_1409b2430  name: SkyrimScript::Internal::CallbackList::RemoveEvent  // src: GUESS (confidence: high) (takes the handle out of registeredHandles and releases it with the policy; AnimCallbackMgr::RemoveEvent calls it, AddEvent is the counterpart)
 // sub_1409b2430: hash-map lookup/erase of key a2 under a TLS tag guard, releasing refcounted nodes
-unsigned int SkyrimScript__Internal__CallbackList::UnregisterKey(unsigned long long key /* src: GUESS (medium) */) {
+unsigned int SkyrimScript__Internal__CallbackList::RemoveEvent(unsigned long long key /* src: GUESS (medium) */) {
     SKD_FN(1409b2430);
     char* tls = ((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) (per-thread storage block)
     TagScope tag((unsigned int*)(tls + 0x768), 0x14);  // src: GUESS (medium) (TLS tag guard, restored on return)

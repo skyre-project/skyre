@@ -81,7 +81,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_14325a898;
 extern "C" void** DAT_1420bce08[];
 
-extern "C" void* sub_141104fb0(char* a1, uint64_t a2);
+extern "C" void* hkbBehaviorClient_getCharacterStateById(char* a1, uint64_t a2);  // 141104fb0
 extern "C" void hkReferencedObject_AddReference(hkReferencedObject* self);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
@@ -94,7 +94,7 @@ extern "C" void* hkOstream_write_char_const(char* self, const char* a2);  // 140
 extern "C" char* hkbClientCharacterState_ctor_04170(char* a1, long long a2);  // 141104170
 
 extern "C" void sub_141105570(Struct_141105570_a1* clientList /* src: GUESS (low) */, Struct_141105570* charSource /* src: GUESS (low) */) {
-    if (!sub_141104fb0((char*)clientList, (unsigned long long)charSource->unk10)) {
+    if (!hkbBehaviorClient_getCharacterStateById((char*)clientList, (unsigned long long)charSource->unk10)) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mem = tls->heap;
         Struct_141105570_raw* raw = (Struct_141105570_raw*)mem->blockAlloc(0x110);

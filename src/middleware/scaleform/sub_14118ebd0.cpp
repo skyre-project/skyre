@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14118ebd0: conditional release of the pair at +0x50/+0x58 (or +0x48 callee path), then zero both slots; returns 0
 #include "types/GVClass_141ab7728.h"
-extern "C" void sub_141187fa0(void* a, void* b);
+extern "C" void GRendererD3D1xImpl_QueueForRelease(void* a, void* b);  // 141187fa0
 
 extern "C" long long sub_14118ebd0(GVClass_141ab7728* renderTargetD3D1x) {
     void* unk48;
@@ -11,8 +11,8 @@ extern "C" long long sub_14118ebd0(GVClass_141ab7728* renderTargetD3D1x) {
     if (renderTargetD3D1x->unk38) {
         unk48 = renderTargetD3D1x->unk48;
         if (unk48) {
-            sub_141187fa0(unk48, (void*)renderTargetD3D1x->unk50);
-            sub_141187fa0(renderTargetD3D1x->unk48, (void*)renderTargetD3D1x->unk58);
+            GRendererD3D1xImpl_QueueForRelease(unk48, (void*)renderTargetD3D1x->unk50);
+            GRendererD3D1xImpl_QueueForRelease(renderTargetD3D1x->unk48, (void*)renderTargetD3D1x->unk58);
             goto LABEL_4;
         }
         unk50 = (void*)renderTargetD3D1x->unk50;

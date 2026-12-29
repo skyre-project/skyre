@@ -87,7 +87,7 @@ struct Struct_140472dd0_record {
 static_assert(sizeof(Struct_140472dd0_record) == 0x10, "Struct_140472dd0_record layout");
 }
 typedef unsigned long long u64;
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec700[];
 extern "C" unsigned DAT_143230774;
@@ -143,7 +143,7 @@ struct FS {
 // sub_140472c60  name: BGSProcedureForceGreet::CreateExecState  // src: LE_MAP (?CreateExecState@BGSProcedureForceGreet@@UBEPAVIProcedureTreeExecState@@XZ, matched by vtable slot 0x8 of BGSProcedureForceGreet)
 unsigned long long BGSProcedureForceGreet::CreateExecState_140472c60() {
     SKD_FN(140472c60);
-    Opaque_140472c60_singleton* singleton = (Opaque_140472c60_singleton*)sub_14045adc0();  // src: GUESS (medium) singleton returned by lookup, passed as self
+    Opaque_140472c60_singleton* singleton = (Opaque_140472c60_singleton*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) singleton returned by lookup, passed as self
     u64 entry = BSTScatterTable_Lookup_5d070((char*)singleton, (u64*)BGSTypedItem_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) lookup result, nonzero when found
     if (entry) return (unsigned long long)((IBSTCreator*)entry)->CreateImpl();
     return entry;  // src: GUESS (low)

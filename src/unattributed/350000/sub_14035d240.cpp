@@ -11,14 +11,14 @@ extern "C" char DAT_14183e628[];
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" unsigned short Actor_GetLevel(char* actor /* src: GUESS (medium) */);  // 1406797a0: Actor::GetLevel
-extern "C" bool sub_14078e250(void* entry /* src: GUESS (low) */);
+extern "C" bool CharacterProgression_IsReadyToLevelUp(void* entry /* src: GUESS (low) */);  // 14078e250
 extern "C" void CharacterProgression_BeginLevelUp(PlayerCharacter__PlayerSkills* entry /* src: GUESS (low) */);  // 14078e270
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
 extern "C" char sub_14035d240() {
     unsigned short levelBefore = Actor_GetLevel((char*)g_pPlayer);  // src: GUESS (medium)
     PlayerCharacter__PlayerSkills* entry = (PlayerCharacter__PlayerSkills*)(*(char**)&g_pPlayer->skills);  // src: GUESS (low)
-    while (sub_14078e250(entry)) {
+    while (CharacterProgression_IsReadyToLevelUp(entry)) {
         CharacterProgression_BeginLevelUp(entry);
         entry->AdvanceLevel(0);
     }

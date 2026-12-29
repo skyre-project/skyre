@@ -17,8 +17,8 @@ struct Opaque_141572390_ctxC;
 // Opaque_141572390_factory: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141572390_factory;
 extern "C" char DAT_141b4c318[];
-extern "C" void BSShapeConstructor_dtor(BSShapeConstructor* a);
-extern "C" void BSGeometryConstructor_AddShape(void* factory /* src: GUESS (low) */, void* ctorObj /* src: GUESS (low) */, void* ctxA /* src: GUESS (low) */, void* ctxB /* src: GUESS (low) */, void* ctxC /* src: GUESS (low) */);
+extern "C" void BSShapeConstructor_dtor(BSShapeConstructor* a);  // 14158fb70
+extern "C" void BSGeometryConstructor_AddShape(void* factory /* src: GUESS (low) */, void* ctorObj /* src: GUESS (low) */, void* ctxA /* src: GUESS (low) */, void* ctxB /* src: GUESS (low) */, void* ctxC /* src: GUESS (low) */);  // 141572e80
 // 141572e80
 namespace {
 struct SphereCtorObj {
@@ -37,7 +37,7 @@ struct Opaque_1415723f0_arg4;
 struct Opaque_1415723f0_arg5;
 // Opaque_1415723f0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415723f0_ctx;
-extern "C" void BSGeometryConstructor_AddWireShape(void* a1, void* a2, void* a3, void* a4, void* a5);
+extern "C" void BSGeometryConstructor_AddWireShape(void* a1, void* a2, void* a3, void* a4, void* a5);  // 141572fd0
 // 141572fd0
 namespace {
 struct SphereCtorObj_1415723f0 {
@@ -230,12 +230,12 @@ struct ScrapArray {
     static void sub_140ce0ca0_(void* a);
 };
 }
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" void BSGeometryConstructor_TransformVertices(void* a, void* b, void* c, void* d);
-extern "C" void BSTArray_NiColorA_BSScrapArrayAllocator_SetSize(void* a, void* b, int c, void* d);
-extern "C" void sub_14158efe0(void* a, void* b, void* c, void* d);
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" void BSGeometryConstructor_TransformVertices(void* a, void* b, void* c, void* d);  // 141573b20
+extern "C" void BSTArray_NiColorA_BSScrapArrayAllocator_SetSize(void* a, void* b, int c, void* d);  // 141573c50
+extern "C" void BSNiTriShapeConstructor_AddTriangles(void* a, void* b, void* c, void* d);  // 14158efe0
 namespace {
 inline void ScrapArray::sub_140ce0970_(char* a) { BSTArrayBase_ctor(a); }
 inline void ScrapArray::sub_140ce11f0_(ScrapArray* a) { BSScrapArrayAllocator_Deallocate(a); }
@@ -243,7 +243,7 @@ inline void ScrapArray::sub_140ce0ca0_(void* a) { BSTArrayBase_dtor_e0ca0(a); }
 }
 // sub_141572fd0: three scrap-array temporaries; conditional sub-call chain then cleanup of each array.
 struct ScrapArray_141572fd0;
-extern "C" void NiSkinPartition_MergePartition(void* a, void* b, void* c, void* d);
+extern "C" void BSNiLinesConstructor_AddLines_8f800(void* a, void* b, void* c, void* d);  // 14158f800
 #define EH(x) try { x; } catch (...) { throw; }
 namespace {
 struct Slot { unsigned long long lo, hi; int c; int pad; int arr[4]; };
@@ -251,7 +251,7 @@ struct Slot { unsigned long long lo, hi; int c; int pad; int arr[4]; };
 extern "C" __int64 sub_14158ed40(__int64 a1, int a2, void* a3, __int64 a4);
 namespace {
 }
-extern "C" void* sub_14158f6f0(unsigned int* a1, unsigned int a2, const void* a3, const void* a4, void* Src);
+extern "C" void* BSNiLinesConstructor_AddLines(unsigned int* a1, unsigned int a2, const void* a3, const void* a4, void* Src);  // 14158f6f0
 namespace {
 // 16 bytes kept at a 4/8-aligned offset by retail: __m128 & co would force 16-byte alignment and shift the
 // fields after them, so these hold the bytes and convert with unaligned loads / stores
@@ -278,7 +278,7 @@ struct FlagBuf5 {
 }
 namespace {
 }
-extern "C" __int64 sub_14158f5b0(unsigned int* a1, int* a2, int* a3, __m128* a4);
+extern "C" __int64 BSNiLinesConstructor_AddLine(unsigned int* a1, int* a2, int* a3, __m128* a4);  // 14158f5b0
 extern "C" float DAT_141b4c410;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be28;
@@ -377,7 +377,7 @@ struct Struct_14158ed40_buf {
 };
 static_assert(sizeof(Struct_14158ed40_buf) == 0x20, "Struct_14158ed40_buf layout");
 }
-extern "C" unsigned long long sub_14158f1e0(void*);
+extern "C" unsigned long long BSNiTriShapeConstructor_CreateGeometry(void*);  // 14158f1e0
 extern "C" void* DAT_14331d7c0;
 
 // sub_141572390  name: BSGeometryConstructor::AddSphere  // src: FO4_PDB (?AddSphere@BSGeometryConstructor@@QEAAXMAEBVNiPoint3@@AEBVNiColorA@@AEBVNiMatrix3@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 10.1, 2.3 above the next one)
@@ -565,7 +565,7 @@ void BSGeometryConstructor::AddShape(void* arShapeConstructor /* name src: FO4_P
         BSGeometryConstructor_TransformVertices(ctx, &arrA, arCenter, arOrientation);
         if (arrB.i18 != arrA.i18)
             BSTArray_NiColorA_BSScrapArrayAllocator_SetSize(ctx, &arrB, arrA.i18, arColor);
-        sub_14158efe0(ctx, &arrA, &arrB, &arrC);
+        BSNiTriShapeConstructor_AddTriangles(ctx, &arrA, &arrB, &arrC);
     }
 }
 
@@ -588,7 +588,7 @@ void BSGeometryConstructor::AddWireShape(long long filter /* src: GUESS (low) */
         EH(((void (*)(long long a, void* b, long long c, long long d))BSGeometryConstructor_TransformVertices)(self, &arrA, ctx3, ctx5));
         if (arrB.arr[0] != arrA.arr[0])
             EH(((void (*)(long long a, void* b, unsigned int v, long long d))BSTArray_NiColorA_BSScrapArrayAllocator_SetSize)(self, &arrB, (unsigned int)arrA.arr[0], ctx4));
-        EH(NiSkinPartition_MergePartition((void*)(self + 0x28), &arrA, &arrB, &arrC));
+        EH(BSNiLinesConstructor_AddLines_8f800((void*)(self + 0x28), &arrA, &arrB, &arrC));
     }
     // release each array: clear it if it holds data, then free its buffer
     if (arrC.hi) {
@@ -666,7 +666,7 @@ void* BSGeometryConstructor::AddWireQuad(const float* pts /* src: GUESS (low) */
     colors[3] = c;
     colors[4] = c;
 
-    return sub_14158f6f0(&self->linesConstructor, 5u, &verts, colors, &flags);
+    return BSNiLinesConstructor_AddLines(&self->linesConstructor, 5u, &verts, colors, &flags);
 }
 
 // sub_1415732a0  name: BSGeometryConstructor::AddAxisArrows  // src: LE_MAP (?AddAxisArrows@BSGeometryConstructor@@QAEXABVNiPoint3@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -691,7 +691,7 @@ __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium
     color[1] = g_BSGeometryConstructor_AddAxisArrows_float_5;
     color[2] = g_BSGeometryConstructor_AddAxisArrows_float_6;
     color[3] = kFloat_1_copy10;
-    sub_14158f5b0(ctx, reinterpret_cast<int*>(origin), reinterpret_cast<int*>(pEnd), &colorVec);
+    BSNiLinesConstructor_AddLine(ctx, reinterpret_cast<int*>(origin), reinterpret_cast<int*>(pEnd), &colorVec);
 
     float zTipX = pEnd[0];  // src: GUESS (low)
     float zTipY = pEnd[1];  // src: GUESS (low)
@@ -701,11 +701,11 @@ __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium
     pStart[2] = zLabelZ;
     pEnd[0] = zTipX + labelStep;
     pEnd[2] = zLabelZ;
-    sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
+    BSNiLinesConstructor_AddLine(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 
     float doubleStep = labelStep + labelStep;  // src: GUESS (low)
     pEnd[2] = pEnd[2] + doubleStep;
-    sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
+    BSNiLinesConstructor_AddLine(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 
     float zLabelEndX = pEnd[0];  // src: GUESS (low)
     float zLabelEndY = pEnd[1];  // src: GUESS (low)
@@ -714,13 +714,13 @@ __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium
     pStart[1] = zLabelEndY;
     pStart[2] = zLabelEndZ;
     pEnd[0] = zLabelEndX - doubleStep;
-    sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
+    BSNiLinesConstructor_AddLine(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 
     pEnd[0] = axisLen + origin[0];
     pEnd[1] = origin[1];
     pEnd[2] = origin[2];
     colorVec = _mm_loadu_ps(reinterpret_cast<const float*>(&g_BSGeometryConstructor_AddAxisArrows_vector));
-    sub_14158f5b0(ctx, reinterpret_cast<int*>(origin), reinterpret_cast<int*>(pEnd), &colorVec);
+    BSNiLinesConstructor_AddLine(ctx, reinterpret_cast<int*>(origin), reinterpret_cast<int*>(pEnd), &colorVec);
 
     float xLabelX = pEnd[0] + labelStep;  // src: GUESS (low)
     float xLabelY = pEnd[1];  // src: GUESS (low)
@@ -730,11 +730,11 @@ __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium
     pStart[0] = xLabelX + labelStep;
     pStart[1] = xLabelY;
     pStart[2] = doubleStep + xLabelZ;
-    sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
+    BSNiLinesConstructor_AddLine(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 
     pStart[2] = pStart[2] - doubleStep;
     pEnd[2] = pEnd[2] + doubleStep;
-    sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
+    BSNiLinesConstructor_AddLine(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 
     pEnd[0] = origin[0];
     pEnd[1] = axisLen + origin[1];
@@ -743,7 +743,7 @@ __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium
     color[1] = g_BSGeometryConstructor_AddAxisArrows_float_2;
     color[2] = g_BSGeometryConstructor_AddAxisArrows_float_3;
     color[3] = 0.0f;
-    sub_14158f5b0(ctx, reinterpret_cast<int*>(origin), reinterpret_cast<int*>(pEnd), &colorVec);
+    BSNiLinesConstructor_AddLine(ctx, reinterpret_cast<int*>(origin), reinterpret_cast<int*>(pEnd), &colorVec);
 
     float yLabelX = pEnd[0];  // src: GUESS (low)
     float yLabelY = pEnd[1] + labelStep;  // src: GUESS (low)
@@ -753,15 +753,15 @@ __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium
     pStart[2] = yLabelZ + labelStep;
     pEnd[1] = yLabelY;
     pEnd[2] = yLabelZ;
-    sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
+    BSNiLinesConstructor_AddLine(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 
     pEnd[1] = pStart[1];
     pEnd[0] = pStart[0] - (labelStep * kFloat_0p5_copy3);
     pEnd[2] = pStart[2] + labelStep;
-    sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
+    BSNiLinesConstructor_AddLine(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 
     pEnd[0] = pEnd[0] + labelStep;
-    return sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
+    return BSNiLinesConstructor_AddLine(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 }
 
 // sub_141572450  name: BSGeometryConstructor::SetCylinderShape  // src: GUESS (confidence: low) (builds a cylinder constructor radius, radius, height, count 10, passes it to a callee with the targe)
@@ -842,7 +842,7 @@ unsigned long long BSGeometryConstructor::AppendRecord(unsigned count /* src: GU
     Struct_14158ed40_srcPos* srcPos /* src: GUESS (medium) */ = (Struct_14158ed40_srcPos*)srcPos__p;  // src: GUESS (confidence: low) (read off the code: srcVec -> float*)
   // Grow path: when capacity would be exceeded, reallocate and swap the refcounted object at +0x128.
   if (buf->unk00 + count > 0xFFFF || buf->unk04 + count > 0x2FFFD) {
-    Struct_14158ed40* node = (Struct_14158ed40*)sub_14158f1e0(buf);  // src: GUESS (medium)
+    Struct_14158ed40* node = (Struct_14158ed40*)BSNiTriShapeConstructor_CreateGeometry(buf);  // src: GUESS (medium)
     if (node) {
       BSShaderResourceManager* manager = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (low)
       Struct_14158ed40_newRef* newRef = (Struct_14158ed40_newRef*)((void* (*)(void*, bool))(*(BSShaderResourceManager_vtbl**)(manager))->vf20)(manager, true);  // src: GUESS (low)

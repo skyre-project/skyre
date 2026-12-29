@@ -1,6 +1,7 @@
 // name: bnet::WriteLogLine  // src: GUESS (confidence: medium) (makes a line "Channel Log (Level): message" and gives it to the installed log callback; wide characters)
 // Formats a message of wide characters and hands the line to the program's log callback, as narrow characters. Longer lines are cut.
 #include <stddef.h>
+#include "global_names.h"
 
 // bnet's FixedString of wide characters that never goes to the heap
 template <size_t kRoom>
@@ -41,7 +42,7 @@ static __forceinline void Construct(Name* self, const char* text) {
 }
 
 extern "C" void sub_14128c5f0(int level, int channel, const char* channelName, const wchar_t* format, char* arguments) {
-    if (!DAT_143351380)
+    if (!g_bnet_Logger_pCallback)
         return;
     Name wideChannelName;
     Construct(&wideChannelName, channelName);
@@ -63,5 +64,5 @@ extern "C" void sub_14128c5f0(int level, int channel, const char* channelName, c
     char narrowLine[kLineRoom];
     bnet_WideToUtf8(narrowLine, kLineRoom, line, kLineRoom);
     const char* text = narrowLine;
-    DAT_143351380->vtbl->Write(DAT_143351380, &level, &channel, &text);
+    g_bnet_Logger_pCallback->vtbl->Write(g_bnet_Logger_pCallback, &level, &channel, &text);
 }

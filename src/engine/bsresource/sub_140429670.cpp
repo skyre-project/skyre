@@ -59,8 +59,8 @@ static_assert(sizeof(Struct_140429670_obj) == 0x30, "Struct_140429670_obj layout
 }
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void sub_14042ee60(void* base, void* val, unsigned int param3);
-extern "C" void sub_14042f0b0(BSResourceEntryRecord* p);
+extern "C" void BSResource_EntryQueue_Push_2ee60(void* base, void* val, unsigned int param3);  // 14042ee60
+extern "C" void BSFaceGenDB_TRI_TriData_Release(BSResourceEntryRecord* p);  // 14042f0b0
 extern "C" unsigned int NiBinaryStream_PutS(void* a1, const void* a2);  // 140eae250
 
 extern "C" char DAT_1420b06a4[];
@@ -101,7 +101,7 @@ extern "C" long long sub_140429670(Struct_140429670_self* self /* src: GUESS (me
                     _InterlockedIncrement((volatile long*)info);
                 crt_sprintf_s_18990((char*)buf, 0x208u, "\t%3d\t%s\r\n", info->unk00 - 1, (const char*)info->unk08);
                 NiBinaryStream_PutS(buf->unk208, buf);
-                sub_14042f0b0((BSResourceEntryRecord*)info);
+                BSFaceGenDB_TRI_TriData_Release((BSResourceEntryRecord*)info);
                 if (obj) {
                     Struct_140429670_mgr* mgr = (Struct_140429670_mgr*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (medium) global manager, used as base
                     unsigned refc = obj->unk0C;  // src: GUESS (medium) object refcount word
@@ -115,7 +115,7 @@ extern "C" long long sub_140429670(Struct_140429670_self* self /* src: GUESS (me
                         }
                         refc = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000L, 0x30000001L);
                     } while (refc != 0x30000001u);
-                    sub_14042ee60(&mgr->unk1F8, obj, mgr->unk228 + 1);
+                    BSResource_EntryQueue_Push_2ee60(&mgr->unk1F8, obj, mgr->unk228 + 1);
                 }
             }
         }

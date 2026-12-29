@@ -1,4 +1,4 @@
-// name: RefCountedPtr::Assign  // src: GUESS (confidence: low) (refcount inc/dec on new/old target, free at 0xF8 size)
+// name: BSTSmartPointer<PathIdleData>::operator=  // src: GUESS (confidence: high) (Counted assignment of a fresh PathIdleData to storedIdle, frees the old 0xF8 object)
 #include <intrin.h>
 
 #include "types/_nested.h"

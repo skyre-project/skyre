@@ -16,7 +16,7 @@ extern "C" long long DAT_1420da488;
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
-extern "C" void sub_141305700(long long a, void* out);
+extern "C" void bnet_SharedOperation_GetUser(long long a, void* out);  // 141305700
 extern "C" void bnet_StartSessionRequest_f5e40(long long a1, long long, long long v5, void* v13, long long ticks, void* a3);  // 1412f5e40
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede
 
@@ -42,7 +42,7 @@ extern "C" long long sub_1412f6ca0(long long a1, long long a2, void* a3) {
     SP sp;
     Blob b;
     st = 0;
-    sub_141305700(a2, &sp);
+    bnet_SharedOperation_GetUser(a2, &sp);
     b.v15 = 0;
     b.v17lo = 0;
     b.v17hi = 0;

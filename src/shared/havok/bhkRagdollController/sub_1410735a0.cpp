@@ -1,4 +1,4 @@
-// name: bhkRagdollController::ReinitializeRagdoll  // src: GUESS (confidence: low) (acquires and releases a member at owner+0x430 around a conditional reinit of state +0x160 and flag +)
+// name: bhkRagdollController::SetKeyframedWithoutCollisions  // src: LE_MAP (matched by reading the code, confidence: high: motion type 4 with keyframed quality on one hkpRigidBody, from UpdateConstraintsWorld; LE map)
 // sub_1410735a0: acquire/reinit/release sequence on this->+0x10 object (EH-guarded).
 #include "types/hkpEntity.h"
 #include <windows.h>

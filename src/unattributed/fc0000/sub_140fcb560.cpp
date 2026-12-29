@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140fcb560_oldRef2) == 0xC, "Struct_140fcb560_oldRef2
 }
 
 extern "C" void* BSResource_EntryDB_FindOrCreateEntry_0b450(void* self, void* key);  // 14020b450
-extern "C" void sub_14020c650(void* node);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" unsigned int sub_14020cc50(void* self, void* node, void* status);
 extern "C" void BSResource_DrainSubmissionSlot(char* self);  // 140fcb160
 extern "C" void sub_140fcb740(char* node, void* refSlot /* src: GUESS (medium) */);
@@ -57,7 +57,7 @@ extern "C" unsigned sub_140fcb560(Struct_140fcb560_self* self /* src: GUESS (hig
     if (node != prevNode) {
         // Cache the new node and release the previous one.
         *(long long*)cachedNode = (long long)node;
-        sub_14020c650(prevNode);
+        BSModelDB_ReleaseEntry(prevNode);
     }
     if (!node)
         return 1;

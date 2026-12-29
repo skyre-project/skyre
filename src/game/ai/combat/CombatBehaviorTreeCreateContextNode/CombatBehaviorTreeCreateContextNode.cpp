@@ -373,7 +373,7 @@ extern "C" long long sub_140892440(void* a, void* b, void* c);
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" char sub_140856750(char* a);
+extern "C" char CombatState_CheckTargetEngaged(char* a);  // 140856750
 extern "C" void CombatBehaviorAccessors_Fail();  // 1408728f0
 extern "C" char DAT_1420b9e90[];
 extern "C" float DAT_14324430c;
@@ -576,7 +576,7 @@ char CombatBehaviorTreeCreateContextNode::ExchangeTransform(char* self /* src: G
     char result;  // src: GUESS (medium)
     if ((AITimer_fTimer - *valuePtr) >= 5.0f && (&aiState->unk70) && aiState->unk70 && (aiState->unk70->unk3C & 0x80) != 0) {
         Struct_140892440_target* target = aiState->unk70;  // src: GUESS (low)
-        result = sub_140856750((char*)aiState->unk08);
+        result = CombatState_CheckTargetEngaged((char*)aiState->unk08);
         if (result) {
             result = target->unk3C >> 5;
             if ((target->unk3C & 0x20) == 0)

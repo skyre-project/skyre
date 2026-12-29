@@ -1,4 +1,4 @@
-// name: bhkRefObject::GetExtents  // src: GUESS (confidence: low) (forwards to a base call, then copies two qwords from referencedObject into a2 output fields)
+// name: bhkBinaryAction::CopyCinfo  // src: LE_MAP (matched by reading the code, confidence: high: action cinfo plus entities A and B; LE map)
 // sub_1410ede20: forward-call sub_141093370, then copy two qwords from a1->+0x10 into a2[1]/a2[2].
 #include "types/Struct_141093370.h"
 #include "types/bhkRefObject.h"

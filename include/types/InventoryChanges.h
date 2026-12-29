@@ -83,7 +83,7 @@ struct InventoryChanges {
     SKD_METHOD void MarkCurrentlyWornItems();           // sub_1402381a0
     SKD_METHOD void Redress(Actor* owner /* src: GUESS (medium) */);               // sub_140238290
     SKD_METHOD unsigned int GetCount(unsigned char includeAll /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */); // sub_1402383b0
-    SKD_METHOD void CollectMatchingEntries(long long targetKey /* src: GUESS (medium) */, clib::BSTArray<void>* matches /* src: GUESS (medium) */); // sub_1402394c0
+    SKD_METHOD void GetEntriesForObject(long long targetKey /* src: GUESS (medium) */, clib::BSTArray<void>* matches /* src: GUESS (medium) */); // sub_1402394c0
     SKD_METHOD unsigned int GetObjectCount(TESForm* b /* src: GUESS (low) (forwarded as first arg to the counting helper) */);       // sub_1402395c0
     SKD_METHOD unsigned int CountItemsByFormType(int typeFilter /* src: GUESS (medium) */); // sub_140239620
     SKD_METHOD unsigned CountItemsWithKeyword(TESForm* keyword /* src: GUESS (medium) */); // sub_140239750
@@ -103,7 +103,7 @@ struct InventoryChanges {
     SKD_METHOD long long* RemoveDefaultLeveledItems();  // sub_14023c830
     SKD_METHOD char HasEntryMatchingKey(int key /* src: GUESS (low) */); // sub_14023ca70
     SKD_METHOD void* GetInventoryItem(TESBoundObject* form /* src: GUESS (medium) */, int allowCreate /* src: GUESS (low) */);          // sub_14023cb30
-    SKD_METHOD char GetNextMatchingItem(void* cursor__p, void* outResult__p, char flags /* src: GUESS (low) */); // sub_14023e820
+    SKD_METHOD char GetNextItem(void* cursor__p, void* outResult__p, char flags /* src: GUESS (low) */); // sub_14023e820
     SKD_METHOD void* SaveGame(void* buf__p);            // sub_14023ea40
     SKD_METHOD int* LoadGame(void* invChanges__p);      // sub_14023eb70
     SKD_METHOD void UpdateUniqueIDForExtra(BaseExtraList* actor /* src: GUESS (medium) */, TESForm* overrideRef /* src: GUESS (low) */, TESForm* eventRef /* src: GUESS (low) */); // sub_14023f390

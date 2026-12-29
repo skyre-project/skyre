@@ -69,7 +69,7 @@ struct BSAnimationGraphManager : public BSTEventSinkT<BSAnimationGraphEvent>, pu
     SKD_METHOD unsigned char ReconcileBoundChannels(char* ptrList__p /* src: GUESS (high) */, clib::BSTArray<void>* a3); // sub_140bc22d0
     SKD_METHOD unsigned char ReconcileBoundChannels_140bc2740(char* inArr__p /* src: GUESS (medium) */, clib::BSTArray<void>* outList /* src: GUESS (medium) */); // sub_140bc2740
     SKD_METHOD void UnregisterChannels(char* srcList__p /* src: GUESS (medium) */, char* outList__p /* src: GUESS (medium) */); // sub_140bc3190
-    SKD_METHOD unsigned ForEach_140544260(long long ctx /* src: GUESS (low) */); // sub_140544260
+    SKD_METHOD unsigned ForEachAnimationGraph_44260(long long ctx /* src: GUESS (low) */); // sub_140544260
     SKD_METHOD void UpdateChildFlagsFromTable(uint64_t** scatterCtx /* src: GUESS (medium) */); // sub_14054b7b0
     SKD_METHOD void CollectSynchronizedClipGenerators(char** ctxRef /* src: GUESS (low) */); // sub_1405510d0
     SKD_METHOD void Destruct();                         // sub_140bc0280

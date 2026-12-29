@@ -102,14 +102,14 @@ struct Proxy {
 }
 
 extern "C" void* (*DAT_143356368)(size_t, int);
-extern "C" bool sub_14147b3c0(void* self);
+extern "C" bool bnet_SocketHolder_IsClosed(void* self);  // 14147b3c0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** bnet_AsyncOperationProxy_ctor_b3440(void** a1, void** a2);  // 1412b3440
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, Op* op);  // 1412ed4b0
 extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530
 extern "C" void* bnet_DeleteObject_7e2c0(void* a1);  // 14147e2c0
-extern "C" void* bnet_SecureSocket_SendTask_ctor(char* self, void* a2, void* a3, void* a4, void* a5, void* a6, __m128i* a7, void** a8, void* a9, void** a10);  // 1414810d0
+extern "C" void* bnet_SecureSocket_ReceiveTask_ctor_810d0(char* self, void* a2, void* a3, void* a4, void* a5, void* a6, __m128i* a7, void** a8, void* a9, void** a10);  // 1414810d0
 
 namespace {
 
@@ -161,7 +161,7 @@ struct TaskObj {
     }
     static void operator delete(void*, int) {}
     __forceinline TaskObj(void* a2, void* a3, void* a4, void* a5, void* a6, __m128i a7, void** a8, void* a9, void** a10) {
-        bnet_SecureSocket_SendTask_ctor((char*)this, a2, a3, a4, a5, a6, &a7, a8, a9, a10);
+        bnet_SecureSocket_ReceiveTask_ctor_810d0((char*)this, a2, a3, a4, a5, a6, &a7, a8, a9, a10);
     }
 };
 
@@ -172,7 +172,7 @@ extern "C" void** sub_1414804e0(Struct_1414804e0_a1* captures /* src: GUESS (low
     int state = 0;
     (void)state;
     Struct_1414804e0_v10_2* channel = (Struct_1414804e0_v10_2*)captures->unk00;
-    if (channel && !channel->unk1250 && !sub_14147b3c0(((Struct_1414804e0_v10_3*)channel)->unk1A0)) {
+    if (channel && !channel->unk1250 && !bnet_SocketHolder_IsClosed(((Struct_1414804e0_v10_3*)channel)->unk1A0)) {
         Struct_1414804e0_v11* channelState = (Struct_1414804e0_v11*)captures->unk00;
         int flag = channelState->unk1268;
         Opaque_1414804e0_v12* channelArg = (Opaque_1414804e0_v12*)channelState->unk1B0;

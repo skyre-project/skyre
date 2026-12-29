@@ -15,11 +15,11 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 
 extern "C" int16_t sub_140c531d0(const __m128* a1, uint16_t* a2) {
     int epoch = *(int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned int)_tls_index * 8) + 0x2A08);
-    if (DAT_143272f78 > epoch) {
-        crt_Init_thread_header(&DAT_143272f78);
-        if (DAT_143272f78 == -1) {
+    if (hkaSignedQuaternion_Pack48_guard > epoch) {
+        crt_Init_thread_header(&hkaSignedQuaternion_Pack48_guard);
+        if (hkaSignedQuaternion_Pack48_guard == -1) {
             DAT_143272f74 = DAT_141a162f0;
-            crt_Init_thread_footer(&DAT_143272f78);
+            crt_Init_thread_footer(&hkaSignedQuaternion_Pack48_guard);
         }
     }
 

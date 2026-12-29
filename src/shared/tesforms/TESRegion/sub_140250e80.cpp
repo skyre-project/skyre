@@ -13,7 +13,7 @@ struct Struct_140250e80_node {
 static_assert(sizeof(Struct_140250e80_node) == 0x10, "Struct_140250e80_node layout");
 }
 extern "C" unsigned int tList_CountNonNullItems(const void*);  // 140251570
-extern "C" void sub_1402514f0(void*);
+extern "C" void BSSimpleList_TESRegionData_dtor(void*);  // 1402514f0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_140250e80(Struct_140250e80* list /* src: GUESS (medium) list object being drained */) {
@@ -26,7 +26,7 @@ extern "C" void sub_140250e80(Struct_140250e80* list /* src: GUESS (medium) list
             *(void**)&self_->sourceFiles.array = (void*)node->unk08;
             self->unk00 = node->unk00;
             *(void**)&node->unk08 = 0;
-            sub_1402514f0(node);
+            BSSimpleList_TESRegionData_dtor(node);
             operator_delete_sized(node, 0x10);
         } else {
             self->unk00 = 0;
@@ -34,5 +34,5 @@ extern "C" void sub_140250e80(Struct_140250e80* list /* src: GUESS (medium) list
         if (self->unk10 && owner)
             ((PolymorphicObject*)owner)->DeletingDtor(1);
     }
-    sub_1402514f0(list);
+    BSSimpleList_TESRegionData_dtor(list);
 }

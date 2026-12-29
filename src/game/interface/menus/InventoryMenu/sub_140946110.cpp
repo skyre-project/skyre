@@ -29,7 +29,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_1402394c0(InventoryChanges* a, long long b, void* c);
+extern "C" void InventoryChanges_GetEntriesForObject(InventoryChanges* a, long long b, void* c);  // 1402394c0
 extern "C" char InventoryEntryData_IsPlayable(InventoryEntryData* o);  // 140940d00
 extern "C" StandardItemData* Menu_AddListEntry(void* a, void* o, void* out);  // 140904df0
 extern "C" long long ItemList_WriteSoulLevel(void* o, void* p);  // 140940e50
@@ -63,7 +63,7 @@ extern "C" void sub_140946110(void* ctx /* src: GUESS (low) */, InventoryChanges
         else
             id = BSUntypedPointerHandle_16_10_hNull;
         resultId = id;
-        sub_1402394c0(holderOwner, (long long)filter, &objects);
+        InventoryChanges_GetEntriesForObject(holderOwner, (long long)filter, &objects);
         void** it = objects.count ? objects.data : nullptr;  // src: GUESS (medium) iterator
         for (;;) {
             void** last = objects.count ? objects.data + objects.count : nullptr;  // src: GUESS (medium) end sentinel

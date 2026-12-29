@@ -1,4 +1,4 @@
-// name: bnet::ParseFilter  // src: GUESS (confidence: low) (an optional value: 0 for "A", 1 for "I", 2 for "All")
+// name: bnet::Entitlements::ParseStatus  // src: GUESS (confidence: medium) (maps A, I and All to numbers; reads the JSON members status and consolidatedStatus of entitlements)
 // Reads a filter from its name; an unknown name gives no value.
 struct OptionalFilter {
     enum Filter : int { kA = 0,

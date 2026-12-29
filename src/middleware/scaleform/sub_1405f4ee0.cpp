@@ -27,13 +27,13 @@ extern "C" void* DAT_1431e0138;
 extern "C" void BSString_Set_0d710(void* str, const char* src, unsigned reserve);  // 14010d710
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* req, void* content);  // 140584b00
 extern "C" void BNETRequester_QueueRequestResponse(void* self, unsigned id, void* p, unsigned err);  // 1405f6f50
-extern "C" void sub_1405f7140(void* self, unsigned id, void* p, long long handle);
+extern "C" void BNETRequestList_Add(void* self, unsigned id, void* p, long long handle);  // 1405f7140
 extern "C" void BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void BSPlatform_ContentId_SetFromPath(void* self, void* a);  // 14125ad40
 extern "C" void BSPlatform_ContentId_IsSet_AndRelease(void* req);  // 14125b1d0
 extern "C" char* BSWin32SystemUtility_func();  // 141598ef0
-extern "C" long long sub_141254ab0(void* mgr, void* req, void* fn);
+extern "C" long long BSPlatform_BSBethesdaPlatform_RequestContentDetails(void* mgr, void* req, void* fn);  // 141254ab0
 extern "C" long long BSPlatform_BSBethesdaPlatform_DispatchContentRequest(void* mgr, void* req, void* fn);  // 141256730
 extern "C" void BNETRequester_OnRequestDone_fa660(int a1, void* a2, void* a3);  // 1405fa660
 
@@ -94,11 +94,11 @@ extern "C" long long sub_1405f4ee0(Struct_1405f4ee0_a1* self /* src: GUESS (medi
         f.vt = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContent_const_ptr64_vo;
         f.fn = (void*)BNETRequester_OnRequestDone_fa660;
         ((Struct_1405f4ee0_f*)(&f))->unk38 = &f;
-        h = sub_141254ab0(g_pBSPlatform_BSBethesdaPlatform, BSPlatform_ContentId_ContentId_Copy(&r, &c), &f);
+        h = BSPlatform_BSBethesdaPlatform_RequestContentDetails(g_pBSPlatform_BSBethesdaPlatform, BSPlatform_ContentId_ContentId_Copy(&r, &c), &f);
     }
     if (h == -1)
         BNETRequester_QueueRequestResponse(self, a2, a3, 2);
     else
-        sub_1405f7140(&self->unk08, a2, a3, h);
+        BNETRequestList_Add(&self->unk08, a2, a3, h);
     return h;
 }

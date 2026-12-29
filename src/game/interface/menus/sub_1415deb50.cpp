@@ -12,15 +12,15 @@ struct Struct_1415deb50_menu {
 };
 static_assert(sizeof(Struct_1415deb50_menu) == 0x68, "Struct_1415deb50_menu layout");
 }
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
-extern "C" void sub_1415e5a00(void* a1, int a2);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void UI_bottomBar_SetButtonsEnabled(void* a1, int a2);  // 1415e5a00
 extern "C" void OfflineLoadOrder_SaveIfChanged(void* a1);  // 1415dfaf0
-extern "C" void sub_1415ee420(void* a1, unsigned a2, void* a3, void* a4);
+extern "C" void UIPageManager_NavigateToPage_ee420(void* a1, unsigned a2, void* a3, void* a4);  // 1415ee420
 
 // No class headers were provided, so the menu object stays untyped.
 extern "C" void sub_1415deb50(Struct_1415deb50_menu* menu /* src: GUESS (medium) */) {
-    sub_1415e5a00(menu->unk58, 0);
+    UI_bottomBar_SetButtonsEnabled(menu->unk58, 0);
     OfflineLoadOrder_SaveIfChanged(menu);
-    sub_1415ee420(menu->unk60, 7, 0, 0);
-    ((void (*)(unsigned, const char*))sub_1415c1cc0)(3u, "UIMenuOK");  // the original passes two arguments
+    UIPageManager_NavigateToPage_ee420(menu->unk60, 7, 0, 0);
+    ((void (*)(unsigned, const char*))SendMarketplaceEvent_c1cc0)(3u, "UIMenuOK");  // the original passes two arguments
 }

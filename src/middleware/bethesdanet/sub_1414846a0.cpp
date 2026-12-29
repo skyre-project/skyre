@@ -137,7 +137,7 @@ extern "C" void bnet_Log_BDK_Network_f8170(int level, const char* text, ...);  /
 extern "C" void bnet_ReportLog_bdk_network_f81e0(int level, const char* text, ...);  // 1412f81e0
 extern "C" long long bnet_ErrorFromSecurityStatus(long status);  // 1413e3000
 extern "C" char* FixedVector_resize_6e500(Struct_1414846a0_recvBuffer* self, unsigned long long size);  // 14146e500
-extern "C" void* bnet_SocketOperation_StartReceive(void* socket, Struct_1414846a0_operation* result, Struct_1414846a0_span* data,
+extern "C" void* bnet_SocketOperation_StartSend_7c000(void* socket, Struct_1414846a0_operation* result, Struct_1414846a0_span* data,
                                                    unsigned long long* unk, Struct_1414846a0_callback* callback);
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void DestroyObject_86bf0(void* callable);  // 141486bf0
@@ -264,7 +264,7 @@ extern "C" void sub_1414846a0(Struct_1414846a0_socket* self /* src: GUESS (high)
     unsigned long long zero = 0;
 
     Struct_1414846a0_operation operation;
-    bnet_SocketOperation_StartReceive(self->transport, &operation, &span, &zero, &callback);
+    bnet_SocketOperation_StartSend_7c000(self->transport, &operation, &span, &zero, &callback);
     std_shared_ptr_dtor_84e80(operation.link);
 
     if (callback.handler.bufferData) {

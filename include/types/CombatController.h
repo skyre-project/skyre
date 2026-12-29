@@ -114,10 +114,10 @@ struct CombatController {
     SKD_METHOD bool GetAimLocation_1405629f0(void* key /* src: GUESS (medium) */, unsigned* out /* src: GUESS (medium) */); // sub_1405629f0
     SKD_METHOD void ActivatedReference(TESObjectREFR* reference, void* a3__p, void* a4__p, char a5); // sub_140560f60
     SKD_METHOD Struct_140560f80* TargetChanged();       // sub_140560f80
-    SKD_METHOD bool fk03_HasNonZeroCountAt0xD8();       // sub_140561310
+    SKD_METHOD bool IsSearching();       // sub_140561310
     SKD_METHOD bool CheckTargetValidity();              // sub_140561330
     SKD_METHOD void SetCombatTarget(Actor* newRef /* src: GUESS (medium) */); // sub_1405614a0
-    SKD_METHOD long long RemoveTargetSelector(long long target /* src: GUESS (medium) */); // sub_140561970
+    SKD_METHOD long long RemoveTargetSelector_61970(long long target /* src: GUESS (medium) */); // sub_140561970
     SKD_METHOD void ForceUpdateCombatArea();            // sub_140562db0
     SKD_METHOD void RemoveCombatArea(void* key__p);     // sub_140563050
     SKD_METHOD void AddCombatArea(CombatAreaStandard* obj); // sub_140563ef0

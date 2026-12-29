@@ -1,4 +1,4 @@
-// name: BuildAndSubmitTriangleBuffers  // src: GUESS (confidence: low) (allocates entry, pair, and index buffers from a ScrapHeap, copies request arrays, then dispatches to)
+// name: BSNiTriShapeConstructor::CreateGeometry  // src: LE_MAP (matched by reading the code, confidence: high: copies vertices, colours and indices, creates the tri shape, attaches it to the parent node, resets; LE map name)
 // sub_14158f1e0: guarded heap-buffer build (3 allocs + copies), vtable dispatch on a1[+0x20], frees; returns dispatch result.
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"

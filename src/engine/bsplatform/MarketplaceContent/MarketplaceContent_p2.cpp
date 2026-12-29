@@ -87,7 +87,7 @@ extern "C" char DAT_141b58020[];
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void MarketplaceContent_dtor_bdb80(char* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, Opaque_1415bde20_arg3* p3, Opaque_1415bde20_arg4* p4);
-extern "C" bool sub_1415bd060(char* self);
+extern "C" bool MarketplaceContent_RefreshFromLookup(char* self);  // 1415bd060
 namespace {
 struct Guard {
     char* p;
@@ -314,7 +314,7 @@ unsigned char MarketplaceContent::HasAnyMatchingEntry(clib::BSTArray<void>* list
     BSString_Set_0d710(&key, tableName, 0);
     MarketplaceContent_ctor_bde20(ctxBuf, (long long*)&keyStore, 0, 0);
     unsigned char found = 0;  // src: GUESS (high) match result
-    if (sub_1415bd060(ctxBuf) && list->size) {
+    if (MarketplaceContent_RefreshFromLookup(ctxBuf) && list->size) {
         char* tableEnd = ((Struct_1405897a0_ctxBuf*)ctxBuf)->unk130;  // src: GUESS (medium) end of entry array
         for (;;) {
             const char* needle = str_Empty_19;  // src: GUESS (medium) string to search for

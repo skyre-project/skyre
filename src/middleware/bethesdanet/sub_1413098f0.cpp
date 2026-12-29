@@ -36,7 +36,7 @@ static __forceinline int PlatformOf(const char* name) {
         if (bnet_StrICmp(name, known.name) == 0)
             return known.platform;
     }
-    bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 3, "PlatformStringToEnum: Unknown Platform: %s", name);
+    bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 3, "PlatformStringToEnum: Unknown Platform: %s", name);
     return 0;
 }
 

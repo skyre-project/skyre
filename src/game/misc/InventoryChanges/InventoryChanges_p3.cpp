@@ -109,15 +109,15 @@ struct Struct_140235ab0_form {
 };
 static_assert(sizeof(Struct_140235ab0_form) == 0xC8, "Struct_140235ab0_form layout");
 }
-extern "C" void* TESObjectREFR_GetCalcLevel_e8660(void*);  // 1402e8660
+extern "C" void* TESObjectREFR_GetContainer(void*);  // 1402e8660
 extern "C" bool AIProcess_GetHigh_GetPlantedExplosive(void*);  // 1406f6380
 extern "C" void* InventoryChanges_GetWornItem(void*, int, void*, void*, bool);  // 140236bb0
 extern "C" bool ExtraDataList_GetCanNotWear(void*);  // 1401647c0
 extern "C" void InventoryEntryData_dtor(void*);  // 140228110
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long);  // 14010b9f0
-extern "C" int sub_14028c260(void*);
-extern "C" bool sub_14068ac70(void*, void*, bool);
+extern "C" int TESObjectWEAP_GetCombatWeaponType(void*);  // 14028c260
+extern "C" bool Actor_CanUseWeapon(void*, void*, bool);  // 14068ac70
 extern "C" void* TESEnchantableForm_GetFormEnchanting(void*, void*);  // 1401e1fd0
 extern "C" float ExtraDataList_GetCurrentCharge(void*);  // 140164950
 extern "C" void TESEnchantableForm_GetFormBaseCharge(void*, void*);  // 1401e2040
@@ -233,7 +233,7 @@ void InventoryChanges::SetFavorite(InventoryEntryData* src__p, void* obj /* src:
             ExtraDataList* newObj = objMem ? (ExtraDataList*)ExtraDataList_ctor(objMem) : nullptr;  // src: GUESS (medium) -- new tracked object
             short have = 0;  // src: GUESS (medium) -- count held by the source
             if (self->owner) {
-                TESContainer* sourceMgr = self->owner->GetCalcLevel();  // src: GUESS (low) -- source's sub-manager
+                TESContainer* sourceMgr = self->owner->GetContainer();  // src: GUESS (low) -- source's sub-manager
                 if (sourceMgr) have = TESContainer_GetObjectCount(sourceMgr, src->object);
             }
             int cnt = rec->count;  // src: GUESS (medium) -- record's base count
@@ -323,7 +323,7 @@ void* InventoryChanges::GetBestWeapon(void* actor, float* outScore, int kind, in
             freeRecord(r);
         }
     }
-    Array* arr = self->source ? (Array*)TESObjectREFR_GetCalcLevel_e8660(self->source) : nullptr;
+    Array* arr = self->source ? (Array*)TESObjectREFR_GetContainer(self->source) : nullptr;
     unsigned long long n = arr->size;
     Entry** it = arr->data;
     if (n) {
@@ -345,9 +345,9 @@ void* InventoryChanges::GetBestWeapon(void* actor, float* outScore, int kind, in
                 }
                 Record_140235ab0* rec = nd ? (Record_140235ab0*)nd->item : nullptr;
                 if (rec && rec->count + e->count <= 0 && e->count >= 0) goto next;
-                if (kind != 5 && kind != sub_14028c260(form)) goto next;
+                if (kind != 5 && kind != TESObjectWEAP_GetCombatWeaponType(form)) goto next;
                 if (slot != -1 && slot != ((Struct_CombatInventoryItemMelee_item*)form)->unk19D) goto next;
-                if (ref && !sub_14068ac70(ref, form, true)) goto next;
+                if (ref && !Actor_CanUseWeapon(ref, form, true)) goto next;
                 ((VObj*)form->unkC0)->f4();
                 BaseExtraList* first = (BaseExtraList*)(rec ? (rec->objects ? rec->objects->item : nullptr) : nullptr);
                 MagicItem* x = (MagicItem*)TESEnchantableForm_GetFormEnchanting(form, first);
@@ -390,11 +390,11 @@ void* InventoryChanges::GetBestWeapon(void* actor, float* outScore, int kind, in
         Record_140235ab0* rec = (Record_140235ab0*)nd->item;
         Struct_140235ab0_form* form = (Struct_140235ab0_form*)(formType((Struct_140235ab0_formType_f*)rec->form) == 0x29 ? rec->form : nullptr);
         if (!form) continue;
-        if (kind != 5 && kind != sub_14028c260(form)) continue;
+        if (kind != 5 && kind != TESObjectWEAP_GetCombatWeaponType(form)) continue;
         if (slot != -1 && slot != ((Struct_CombatInventoryItemMelee_item*)form)->unk19D) continue;
         if (!rec->count) continue;
-        if (TESContainer_HasItem(self->source ? TESObjectREFR_GetCalcLevel_e8660(self->source) : nullptr, form)) continue;
-        if (!sub_14068ac70(ref, form, true)) continue;
+        if (TESContainer_HasItem(self->source ? TESObjectREFR_GetContainer(self->source) : nullptr, form)) continue;
+        if (!Actor_CanUseWeapon(ref, form, true)) continue;
         bool any = false;
         for (Node* o = rec->objects; o && o->item; o = o->next) {
             any = ExtraDataList_HasLeveledItem(o->item);

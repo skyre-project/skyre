@@ -1,4 +1,4 @@
-// name: Menu::UpdateItemArrays  // src: GUESS (confidence: low) (takes a spin lock at self+0x48, then adds or removes item across three arrays based on the flag at +)
+// name: BSTEventSource<BSRemoteGamepadEvent>::UnregisterSink  // src: GUESS (confidence: high) (removes a sink or queues the removal while notifying; all callers pass BSRemoteGamepadEvent sinks)
 // Under a re-entrant spin lock, ensure item is present in the first array, and remove it from the other two.
 #include "types/_nested.h"
 #include "types/BSTEventSource.h"

@@ -416,8 +416,8 @@ void TaskQueueInterface::PostRefMessage0x55(Actor* refObj /* src: GUESS (medium)
     TaskQueueInterface_TryQueueTask(queue, &u);
 }
 
-// sub_1406683b0  name: TaskQueueInterface::QueueRefMessage  // src: GUESS (confidence: low) (builds type-0x36 message, addrefs obj at +0x28, posts via sub_14066bfc0; exact name is a guess)
-void TaskQueueInterface::QueueRefMessage(long long obj) {
+// sub_1406683b0  name: TaskQueueInterface::QueueInitHavok  // src: GUESS (confidence: high) (queues the reference; all callers run InitHavok directly when the task queue is not needed)
+void TaskQueueInterface::QueueInitHavok(long long obj) {
     SKD_FN(1406683b0);
     void* queue /* src: GUESS (low) */ = (void*)this;
     Msg19 msg;  // src: GUESS (medium) -- message passed to sub_14066bfc0

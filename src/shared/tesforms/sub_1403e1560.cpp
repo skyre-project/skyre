@@ -1,4 +1,4 @@
-// name: ClearNodeList  // src: GUESS (confidence: low) (drains a singly-linked list at self+8, frees nodes, then tail-calls a finalizer; only TESQuest::Clea)
+// name: TESQuestStage::~TESQuestStage  // src: GUESS (confidence: high) (deletes all stage items with conditions, then the item list; caller frees the 0x18-byte stage)
 // Walks a singly-linked list at (a1+8), freeing nodes via sub_1404a6810/sub_1415a743c, then tail-calls sub_140383770.
 
 namespace {
@@ -22,7 +22,7 @@ struct Node;
 extern "C" unsigned char sub_1403e24c0(void* a);
 extern "C" void TESCondition_dtor(void* list);  // 1404a6810
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_140383770(void* p);
+extern "C" void* BSSimpleList_TESQuestStageItem_dtor(void* p);  // 140383770
 
 extern "C" void* sub_1403e1560(Struct_1403e1560_self* self /* src: GUESS (medium) */) {
     Struct_1403e1560_head* head = (Struct_1403e1560_head*)&self->unk08;  // src: GUESS (medium) list head stored at +8
@@ -38,12 +38,12 @@ extern "C" void* sub_1403e1560(Struct_1403e1560_self* self /* src: GUESS (medium
                 head->unk08 = next->unk08;
                 head->unk00 = next->unk00;
                 next->unk08 = 0;  // unlink before freeing
-                sub_140383770(next);
+                BSSimpleList_TESQuestStageItem_dtor(next);
                 operator_delete_sized(next, 0x10);
             } else {
                 head->unk00 = 0;
             }
         }
     }
-    return sub_140383770(head);
+    return BSSimpleList_TESQuestStageItem_dtor(head);
 }

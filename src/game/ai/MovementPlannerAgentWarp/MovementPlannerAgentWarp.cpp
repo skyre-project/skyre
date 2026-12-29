@@ -344,7 +344,7 @@ struct Rec {
     __forceinline ~Rec();
 };
 }
-extern "C" Struct_140650a90* sub_1404d45c0(void);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" long long BSPathingLocation_IsCloseTo(void* a1, void* a2, float a3);  // 1411b81a0
 extern "C" bool BSPathManager_BuildPath(Struct_1411f2e50* self, char** src, char** dst, bool immediate);  // 1411f30e0
 extern "C" bool MovementPlannerAgentWarp_BuildBackwardRequest(char* a1, void* a2, void* a3, void* a4);  // 1407a9f20
@@ -1066,9 +1066,9 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
 
             if (MovementPlannerAgentWarp_BuildBackwardRequest((char*)self - 0x20, &navPtrA.p, targetRef->unk00, &navRef) &&
                 MovementPlannerAgentWarp_BuildForwardRequest((char*)self - 0x20, &navPtrB.p, targetRef->unk00)) {
-                Struct_1411f2e50* pathManager = (Struct_1411f2e50*)sub_1404d45c0();
+                Struct_1411f2e50* pathManager = (Struct_1411f2e50*)BSPathManager_GetSingleton();
                 BSPathManager_BuildPath(pathManager, (char**)&navPtrA.p, (char**)&self->unk78, true);
-                Struct_1411f2e50* secondManager = (Struct_1411f2e50*)sub_1404d45c0();
+                Struct_1411f2e50* secondManager = (Struct_1411f2e50*)BSPathManager_GetSingleton();
                 BSPathManager_BuildPath(secondManager, (char**)&navPtrB.p, (char**)&self->unk80, true);
                 self->unk90 = 2;
             }

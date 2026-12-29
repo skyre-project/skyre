@@ -206,7 +206,7 @@ extern "C" void BGSConstructFormsInAllFilesMap_AddForm(char* a1, char* a2, int a
 extern "C" bool BGSChangeFlags_ReduceToForcedChanges(int* a1, char* a2);  // 140612d50
 extern "C" unsigned long long BGSReconstructFormsInAllFilesMap_ReconstructForms(void* a1, unsigned char a2);  // 140612e70
 extern "C" void* BGSSaveLoadChangesMap_ctor(void* a1);  // 140613000
-extern "C" long long sub_140613050(char* a1);
+extern "C" long long BGSSaveLoadChangesMap_dtor(char* a1);  // 140613050
 extern "C" void BGSSaveLoadChangesMap_AddChangeFlags(char* self, int key, unsigned flags);  // 140613570
 extern "C" char BGSSaveLoadChangesMap_RemoveChanges(char* self, int key);  // 140613850
 extern "C" bool BGSSaveLoadGame_HandleUnrevertibleChanges(long long a1, char** a2, unsigned a3, bool a4);  // 14061a250
@@ -574,7 +574,7 @@ struct SavedFormData {
 extern "C" bool BGSSaveLoadGame_SetThreadAllowChanges(long long, char enable);  // 1402d63b0
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e00
 extern "C" char BGSSaveLoadChangesMap_GetChanges(char* self, int key, void* arg);  // 1406132c0
-extern "C" void sub_1406137b0(char* self, int key, void* a3);
+extern "C" void BGSSaveLoadChangesMap_SetChanges(char* self, int key, void* a3);  // 1406137b0
 extern "C" void BGSSaveLoadReferencesMap_RemoveMovedReference(char* self, unsigned int formId);  // 14061b640
 extern "C" long long sub_140621060(BGSLoadFormBuffer* a1, TESForm* a2, unsigned a3);
 extern "C" void KeyedIntArrayMap_RemoveValue(char* self, unsigned int id1, unsigned int id2);  // 1406315e0
@@ -790,7 +790,7 @@ extern "C" void BTreeNode_InsertRecursive_1a8f0(void* a1, void* a2, void* a3, vo
 extern "C" char* BGSSaveLoadUtilities_ScrapBuffer_4096_ctor(char* self, unsigned int size);  // 14061ad20
 extern "C" void* sub_14061ae10(char* a1);
 extern "C" void sub_14061b120(char* self);
-extern "C" int sub_14061f980(__int64 a1, const char* a2, ...);
+extern "C" int BGSSaveLoadHistory_AddNote(__int64 a1, const char* a2, ...);  // 14061f980
 extern "C" unsigned int BGSSaveLoadInitialData_GetInitialDataTypeDataSize(char* a);  // 140620690
 extern "C" void BGSUnloadedFormBuffer_CopyData(void* a1, void* a2, unsigned int a3);  // 14063ac50
 extern "C" unsigned char* BGSUnloadedFormBuffer_Initialize(void** a1, void* a2, unsigned a3, unsigned a4, char a5);  // 14063b0a0
@@ -1247,7 +1247,7 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* newMap /* src:
     BGSConstructFormsInAllFilesMap_Clear((char*)&self->reconstructFormsMap);
     BGSSaveLoadChangesMap* o = self->oldChangesMap;  // src: GUESS (medium) old map to destroy
     if (o) {
-        sub_140613050((char*)o);
+        BGSSaveLoadChangesMap_dtor((char*)o);
         operator_delete_sized(o, 0x38);
     }
     self->oldChangesMap = 0;
@@ -1566,7 +1566,7 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
         *(unsigned int*)&tls->unk670 |= 1u;
 
         BGSUnloadedFormBuffer_FillLoadFormBuffer(&pair.ptr, loadCtx);
-        sub_1406137b0((char*)loadMgr->changesMap, formId, &pair.unk0);
+        BGSSaveLoadChangesMap_SetChanges((char*)loadMgr->changesMap, formId, &pair.unk0);
 
         loadCtx->form = form;
         unsigned int unkVal = pair.unk0;  // src: GUESS (low)
@@ -2081,7 +2081,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
         }
 
         if (totalRemoved) {
-            sub_14061f980(
+            BGSSaveLoadHistory_AddNote(
                 (long long)&saveGame->history,
                 "CleanupExpiredData removed havok from %i refs: %i removed all changes and %i unloaded refs removed partial changes",
                 totalRemoved,
@@ -2125,7 +2125,7 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
     char gameNameBuf[336];  // src: GUESS (low)
     BGSSaveLoadManager_GetFullFileName(BSWin32SaveDataSystemUtility::GetSingleton(), saveName, saveNameBuf);
     pSaveLoadManager->GetVersionInfo(gameNameBuf, 0x104);
-    ((int (*)(char* self, const char* fmt, ...))sub_14061f980)((char*)&mgr->history, "***Saving game: %s (%s)", saveNameBuf, gameNameBuf);
+    ((int (*)(char* self, const char* fmt, ...))BGSSaveLoadHistory_AddNote)((char*)&mgr->history, "***Saving game: %s (%s)", saveNameBuf, gameNameBuf);
     char flagByte = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);  // src: GUESS (low)
     SaveGameDataToFileFunction((char*)out, &flagByte, 1);
 
@@ -2302,7 +2302,7 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
     sub_140614e70((char*)&mgr->formIDMap, (char*)out);
     sub_140614e70((char*)((Struct_140618260_mgr*)mgr)->unk30, (char*)out);
     header[1] = FormId((char*)out);
-    ((int (*)(char* self, const char* fmt, ...))sub_14061f980)((char*)&mgr->history, "---Finished saving game: %s", saveNameBuf);
+    ((int (*)(char* self, const char* fmt, ...))BGSSaveLoadHistory_AddNote)((char*)&mgr->history, "---Finished saving game: %s", saveNameBuf);
     BGSSaveLoadHistory_Save((char*)&mgr->history, (char*)out);
     ((NiFile*)out)->seek_6(count8, kInt32_0);
     unsigned one = 1;  // src: GUESS (low)

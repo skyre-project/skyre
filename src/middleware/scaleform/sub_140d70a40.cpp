@@ -39,7 +39,7 @@ extern "C" GVClass_141a2d290* sub_140d70a40(GVClass_141a2d290* a1, char a2) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->unk20);
         a1->unk20 = 0;
     }
-    ((void**)a1)[0] = DAT_141a2cf50;
+    ((void**)a1)[0] = GFmtResource_vftable;
     if (a2 & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x48);
     return a1;

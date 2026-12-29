@@ -16,7 +16,7 @@ struct Opaque_1415d3cd0_entryTable;
 extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_1415f0480(void* p);
+extern "C" void UIPageManager_dtor(void* p);  // 1415f0480
 
 extern "C" void* DAT_14369acf8;
 extern "C" unsigned int DAT_14369ad08;
@@ -42,7 +42,7 @@ extern "C" void sub_1415d3cd0() {
     }
     void* acb8Object = g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (medium) ACB8 object to release
     if (acb8Object) {
-        sub_1415f0480(acb8Object);
+        UIPageManager_dtor(acb8Object);
         operator_delete_sized(acb8Object, 0xe8);
     }
     g_MemoryManager_Shutdown_bb9b0_pGlobalMgr = 0;

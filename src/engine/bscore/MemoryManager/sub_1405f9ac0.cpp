@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_1405f9ac0_requestData) == 0x28, "Struct_1405f9ac0_re
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" unsigned long long* std_make_shared_BNETRequester_CollectionListRequestResponse(void* out, const void* a3, const void* pv, const void* pi, const void* a4);  // 1405fb350
-extern "C" void sub_1405f7ea0(void* self, void* src);
+extern "C" void BNETRequester_QueueResponse(void* self, void* src);  // 1405f7ea0
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -95,7 +95,7 @@ extern "C" void sub_1405f9ac0(Struct_1405f9ac0_self* self /* src: GUESS (high) *
         _InterlockedIncrement((long volatile*)&holder->unk08);
     holder = (Struct_1405f9ac0_holder*)pairOut.b;
     pairCopy = pairOut;
-    sub_1405f7ea0(&self->unk48, &pairCopy);
+    BNETRequester_QueueResponse(&self->unk48, &pairCopy);
     // Drop the temporary ref taken above; destroy the control block if it was the last one.
     if (holder && _InterlockedExchangeAdd((long volatile*)&holder->unk08, -1) == 1) {
         Struct_1405f9ac0_obj* obj = (Struct_1405f9ac0_obj*)pairOut.b;  // src: GUESS (medium)

@@ -32,7 +32,7 @@ static_assert(offsetof(Struct_1405829a0_query, id) == 0x10, "Struct_1405829a0_qu
 extern "C" Struct_1405829a0_query** DAT_143210e40;  // src: GUESS (confidence: medium) (the queries that wait: first of a vector of pointers)
 extern "C" Struct_1405829a0_query** DAT_143210e48;  // its end
 
-extern "C" bool sub_140591b80(int result);  // true for the results that count as failure
+extern "C" bool BSPlatform_IsErrorResult(int result);  // 140591b80: true for the results that count as failure
 extern "C" void sub_1405838b0(void* query, const char* name, void* contents);
 extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int what, void* contents, unsigned int id, bool unk4);  // 140587640: the content the game has
 
@@ -41,7 +41,7 @@ extern "C" bool sub_1405829a0(platform::SharedEvent* event /* src: GUESS (high) 
     if (event->object->kind == 0x191) {
         platform::Pass(event, [&](platform::SharedEvent* copy) {
             auto* answer = reinterpret_cast<Struct_1405829a0_answer*>(copy->object);  // src: GUESS (high)
-            handled = !sub_140591b80(answer->result);
+            handled = !BSPlatform_IsErrorResult(answer->result);
             if (answer->result == 0x1D)
                 handled = true;
             const unsigned int id = answer->id;  // src: GUESS (high)

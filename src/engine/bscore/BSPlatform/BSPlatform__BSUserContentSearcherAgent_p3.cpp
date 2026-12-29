@@ -29,7 +29,7 @@ extern "C" void sub_1412b71c0();
 extern "C" void* sub_1412e3590(void* ret_buf, void* ctx, void* req, const void* cb);
 extern "C" void* BSPlatform_BSAsyncRequest_ctor_34960(void* self, void* a2, void* src);  // 141334960
 extern "C" void DestroyObject_3b750(void*** a);  // 14133b750
-extern "C" long long sub_14133d920(void* a1);
+extern "C" long long bnet_Mods_SearchParams_SetDefaults(void* a1);  // 14133d920
 extern "C" char vtbl_141ad18c8[];
 extern "C" char vtbl_141aefd30[];
 extern "C" MemoryManager DAT_14369a810;
@@ -94,7 +94,7 @@ struct FullRequest : RequestBase {
     Sub2A8 s2a8;
     Sub2B0 s2b0;
     __forceinline FullRequest() : RequestBase(), s2a8(), s2b0() {
-        sub_14133d920(raw);
+        bnet_Mods_SearchParams_SetDefaults(raw);
         if (s2a8.has_val) {
             *(uint8_t*)bnet_Optional_value_841e0(&s2a8) = 1;
         } else {

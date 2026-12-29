@@ -1,4 +1,4 @@
-// name: HashTable::Rehash (reserve/resize bucket array)  // src: GUESS (confidence: low) (node chains of 0x18-byte entries, count at +4, head at +0x318)
+// name: BSTScatterTableBase<unsigned char,BSFixedString>::Rehash  // src: GUESS (confidence: medium) (doubles the slots of the byte-to-name table and reinserts every entry; LE map lists this instance)
 #include "types/Struct_141220250.h"
 #include <cstddef>
 

@@ -120,7 +120,7 @@ struct TESObjectLAND : public TESForm, public TESChildCell {
     SKD_METHOD char BelongsInGroup(unsigned int* group, char allowParentGroups, bool currentOnly);           // sub_1402aa320
     SKD_METHOD float GetDefaultTexturePercent(int quad /* src: GUESS (high) */, int idx /* src: GUESS (high) */); // sub_1402aae40
     SKD_METHOD void SetTexturePercent(unsigned char quadrant /* src: GUESS (medium) */, unsigned short texelIdx /* src: GUESS (medium) */, unsigned short layerSlot /* src: GUESS (medium) */, float alpha /* src: GUESS (medium) */); // sub_1402aaf70
-    SKD_METHOD float GetLandScale();                    // sub_1402ad340
+    SKD_METHOD float GetFadeAmount();                    // sub_1402ad340
     SKD_METHOD void SetQuadrantFloat(float v);          // sub_1402ad3a0
     __declspec(noinline) bool LoadVertices(bool forceInit /* src: GUESS (low) */, char initParam /* src: GUESS (low) */); // sub_1402ad4b0
     __declspec(noinline) char UnLoadVertices();                   // sub_1402ae5d0

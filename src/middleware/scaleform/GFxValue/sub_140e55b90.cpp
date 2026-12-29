@@ -11,12 +11,12 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void** sub_140e55b90(GVClass_141a3f960* self, char flags) {
     void* unk18 = self->unk18;
-    *(void**)self = DAT_141a3f960;
+    *(void**)self = GFxCSSFileLoaderAndParserImpl_vftable;
     if (unk18) {
         void* mm = GMemory_pGlobalHeap;
         ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, unk18);
     }
-    *(void**)self = DAT_141a3f538;
+    *(void**)self = GFxASCSSFileLoader_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

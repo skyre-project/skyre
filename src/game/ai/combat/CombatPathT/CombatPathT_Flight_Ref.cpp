@@ -22,7 +22,7 @@
 struct BGSLoadGameBuffer;
 struct BGSSaveGameBuffer;
 struct CombatPath;
-extern "C" void sub_1408ddef0(void* self, BGSSaveGameBuffer* arg);
+extern "C" void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(void* self, BGSSaveGameBuffer* arg);  // 1408ddef0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408ddb60
 extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
@@ -31,7 +31,7 @@ extern "C" void CombatPathT_Save(void* self, BGSSaveGameBuffer* w);  // 1408dbf7
 extern "C" void CombatPathDestinationRef_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408dbfe0
 extern "C" void CombatPath_Start(void* p);  // 1408d9000
 extern "C" unsigned int CombatPathDestinationRef_Update(CombatPath* a, void* b);  // 1408dbeb0
-extern "C" char sub_1408da4d0(void* p);
+extern "C" char CombatPath_UpdateRequest(void* p);  // 1408da4d0
 extern "C" char DAT_141969b38[];
 
 // sub_1408ea870  name: CombatPathT<CombatPathRequestFlight,CombatPathDestinationRef>::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 47 of 47 other sourced functions in this slot have the name)
@@ -39,7 +39,7 @@ extern "C" char DAT_141969b38[];
 void CombatPathT_Flight_Ref::SaveGame_1408ea870(BGSSaveGameBuffer* writer /* src: GUESS (medium) */) {
     SKD_FN(1408ea870);
     ((CombatPath*)this)->CombatPath::SaveGame(writer);
-    sub_1408ddef0(&this->request, writer);
+    CombatPathRequest_CombatPathingRequestAdapter_SaveGame(&this->request, writer);
     CombatPathT_Save(&this->destination, writer);
 }
 // sub_1408ea8b0  name: CombatPathT<CombatPathRequestFlight,CombatPathDestinationRef>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
@@ -63,7 +63,7 @@ void CombatPathT_Flight_Ref::Update() {
         this->state = 5;
         break;
     case 2:
-        sub_1408da4d0(this);
+        CombatPath_UpdateRequest(this);
         CombatPath_Start(this);  // CombatPath::Start
         break;
     }

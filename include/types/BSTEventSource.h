@@ -39,10 +39,10 @@ struct BSTEventSource {
     SKD_METHOD void MoveItemBetweenLists(UIBlurManager* item /* src: GUESS (high) */); // sub_14031c170
     SKD_METHOD void RemoveRange_14031c2f0(int index /* src: GUESS (medium) */, unsigned int maxCount /* src: GUESS (medium) */); // sub_14031c2f0
     SKD_METHOD void RemoveTargetFromPointerArrays(BSTEventSink* target /* src: GUESS (medium) */); // sub_14031c350
-    SKD_METHOD int FlushPendingAndDispatch(void* context__p); // sub_1403dfc60
-    SKD_METHOD void ReleaseThreeArrayHolders();         // sub_1405eab40
+    SKD_METHOD int Notify_dfc60(void* context__p); // sub_1403dfc60
+    SKD_METHOD void dtor_eab40();         // sub_1405eab40
     SKD_METHOD void RemovePointerFromLockedLists(PlayerRegionState* item /* src: GUESS (medium) */); // sub_1405eb300
-    SKD_METHOD void AddActiveRef(BSTEventSink* val /* src: GUESS (high) */); // sub_140485650
+    SKD_METHOD void RegisterSink_85650(BSTEventSink* val /* src: GUESS (high) */); // sub_140485650
     SKD_METHOD void RemoveForm(long long item /* src: GUESS (medium) */); // sub_140280f10
     SKD_METHOD void UpdateItemListMembership(long long item /* src: GUESS (low) */); // sub_1403e0040
     SKD_METHOD void SendEvent_140d03100(long long eventData /* src: GUESS (low) */); // sub_140d03100
@@ -51,7 +51,7 @@ struct BSTEventSource {
     SKD_METHOD void ArrayRemoveRange(int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_1406c2640
     SKD_METHOD void RemoveRange(int pos /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */); // sub_1406c28e0
     SKD_METHOD void RemoveFromTrackedArrays(long long item /* src: GUESS (medium) */); // sub_1406c2f60
-    SKD_METHOD void RemoveListener(long long key /* src: GUESS (medium) */); // sub_1405eb480
+    SKD_METHOD void RegisterSink(long long key /* src: GUESS (medium) */); // sub_1405eb480
     SKD_METHOD void TransferItemBetweenLists(long long item /* src: GUESS (medium) */); // sub_1406c11f0
     SKD_METHOD void MoveToPrimaryList(long long item /* src: GUESS (medium) */); // sub_1406c1370
     SKD_METHOD void AddToPrimaryAndRemoveFromList(long long elem /* src: GUESS (high) */); // sub_1406c14f0
@@ -61,9 +61,9 @@ struct BSTEventSource {
     SKD_METHOD void BSTArrayBase_RemoveRange(int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_1405b9980
     SKD_METHOD void sub_141068e50();                    // sub_141068e50
     SKD_METHOD unsigned int Dispatch(void* evt__p);     // sub_14076b6d0
-    SKD_METHOD void ProcessCellChangeListeners(char* other /* src: GUESS (low) */); // sub_14076d890
-    SKD_METHOD void RemoveDeferredUpdate(unsigned long long item /* src: GUESS (medium) */); // sub_1406c3a50
-    SKD_METHOD void RemoveFromDeferredUpdateList(unsigned long long item /* src: GUESS (medium) (handle to remove) */); // sub_1406c3be0
+    SKD_METHOD void Notify_6d890(char* other /* src: GUESS (low) */); // sub_14076d890
+    SKD_METHOD void UnregisterSink_c3a50(unsigned long long item /* src: GUESS (medium) */); // sub_1406c3a50
+    SKD_METHOD void UnregisterSink_c3be0(unsigned long long item /* src: GUESS (medium) (handle to remove) */); // sub_1406c3be0
     SKD_METHOD void Dispatch_1402fae10(void* arg__p);   // sub_1402fae10
     SKD_METHOD void Notify(void* arg__p);               // sub_1403985e0
     SKD_METHOD __int64 Reset();                         // sub_1401b0b90

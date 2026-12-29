@@ -1,4 +1,4 @@
-// name: MenuRecords_Rebuild  // src: GUESS (confidence: low) (destroys and reappends 0x170-byte records into a global array, then fires a callback with a pointer )
+// name: SubmitLoadOrder  // src: GUESS (confidence: medium) (replaces the global load order list and sends it to the game as command 0x3E; load order screens call it)
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct MarketplaceContent;
@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_1415e14c0_recs) == 0x10, "Struct_1415e14c0_recs layo
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* cnt, void* functor, unsigned int cap, unsigned int elemSize);  // 140ce0a20
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* rec);  // 1415bdb80
-extern "C" void sub_140123a20(void* a, unsigned int idx, void* c, const char* src);
-extern "C" char* sub_14011e4b0(MarketplaceContent* dst, const char* src);
+extern "C" void BSTArray_ConstructItems_23a20(void* a, unsigned int idx, void* c, const char* src);  // 140123a20
+extern "C" char* MarketplaceContent_ctor(MarketplaceContent* dst, const char* src);  // 14011e4b0
 extern "C" char* vector_Emplace_reallocate_1de30(void* vec, MarketplaceContent* pos, MarketplaceContent* val);  // 14011de30
 extern "C" void* std_vector_void_Reallocate_insert_16fe0(void* dst, void* z, const void* srcRange);  // 140116fe0
 extern "C" void DestroyElementVector(void* vec);  // 14011d100
@@ -98,7 +98,7 @@ extern "C" void sub_1415e14c0(Struct_1415e14c0_recs* recs /* src: GUESS (medium)
             Functor functor(&g_pRecord_2);  // src: GUESS (medium)
             unsigned slot = BSTArrayBase_AddUninitialized(&g_ShutdownGlobalRecordArray_BSTArrayBase, &functor, g_RegisterStaticNamedEntry_int, 0x170);  // src: GUESS (medium)
             if (slot != 0xFFFFFFFFu)
-                sub_140123a20(0, slot, 0, (const char*)srcRec);
+                BSTArray_ConstructItems_23a20(0, slot, 0, (const char*)srcRec);
             ++created;
             byteOff += 0x170;
             srcBegin = recs->unk00;
@@ -114,7 +114,7 @@ extern "C" void sub_1415e14c0(Struct_1415e14c0_recs* recs /* src: GUESS (medium)
             if (copies.last == copies.end) {
                 vector_Emplace_reallocate_1de30(&copies, (MarketplaceContent*)copies.last, (MarketplaceContent*)srcPtr);
             } else {
-                sub_14011e4b0((MarketplaceContent*)copies.last, (const char*)srcPtr);
+                MarketplaceContent_ctor((MarketplaceContent*)copies.last, (const char*)srcPtr);
                 copies.last += 0x170;
             }
             ++copied;

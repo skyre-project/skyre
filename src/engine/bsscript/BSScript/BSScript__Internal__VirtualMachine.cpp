@@ -605,7 +605,7 @@ struct Variant_1414ba380;
 extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" char BSScript_ObjectTypeInfo_GetStaticFunction(char* a1, void** a2, void** a3, char a4);  // 141492470
-extern "C" void* sub_141496330(void* a1);
+extern "C" void* BSScript_PropertyTypeInfo_ctor(void* a1);  // 141496330
 extern "C" char BSScript_Stack_PopFrame(Struct_14149c7d0* self);  // 14149e420
 extern "C" int BSScript_Stack_PushFrame(Struct_14149c7d0* a1, void* a2, void* a3, void* a4, void* a5);  // 14149e660
 extern "C" char BSScript_Internal_VirtualMachine_GetProperty(BSScript__Internal__VirtualMachine* a1, Owner** a2, const char* a3, void* a4, Rec_1414ba380* a5);  // 1414b9360
@@ -707,7 +707,7 @@ struct ScrapArray_1414ba380 {
 struct PropInfo {
     uint64_t data[8];
     __forceinline PropInfo() {
-        sub_141496330(this);
+        BSScript_PropertyTypeInfo_ctor(this);
     }
     __forceinline ~PropInfo() {
         BSScript_PropertyTypeInfo_dtor(this);
@@ -1294,7 +1294,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long lo
 extern "C" void** MemoryManager_GetThreadScrapHeap_e3f00(void** out);  // 140ce3f00
 extern "C" void* AllocateFromScrapHeap(char* a, unsigned int b);  // 140ce3f70
 extern "C" void* BSScript_ObjectBindPolicy_HandleLoadedBinding(char* a1, void* a2, unsigned long long a3, unsigned long long a4);  // 141489bb0
-extern "C" ScriptObjectHandleEntry* sub_14148f060(ScriptObjectHandleEntry* a1, volatile long** a2, char* a3, int a4);
+extern "C" ScriptObjectHandleEntry* BSScript_Object_ctor(ScriptObjectHandleEntry* a1, volatile long** a2, char* a3, int a4);  // 14148f060
 extern "C" void BSScript_Object_Construct(char* a1);  // 14148f420
 extern "C" unsigned int BSScript_ObjectTypeInfo_GetVariableCount(const Node* node);  // 141492b90
 extern "C" bool BSScript_Internal_ReadableStringTable_ReadString(char* strtab, void* store, void* out);  // 1414aaa10
@@ -1304,7 +1304,7 @@ extern "C" void sub_1414c6ff0(char* a1);
 extern "C" bool sub_1414c8ec0(char* self, char* a2);
 extern "C" void* MemoryManager_AllocArray24(void* a1, unsigned int a2);  // 1414c9830
 extern "C" bool BSTHashMap_Erase_ccd70(void* a1, unsigned long long* a2);  // 1414ccd70
-extern "C" void sub_1414cd380(unsigned int* a1, unsigned int a2);
+extern "C" void BSTSmallSharedArray_RemoveFast(unsigned int* a1, unsigned int a2);  // 1414cd380
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 extern "C" void* DAT_1433d3750;
@@ -1383,7 +1383,7 @@ struct BSScript__Stack_1414c0150;
 typedef unsigned long long u64;
 }
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_1414c4d30(char* a1, void (*a2)(char*, char*), bool a3);
+extern "C" void BSTScatterTableBase_KillTable_void_cdecl(char* a1, void (*a2)(char*, char*), bool a3);  // 1414c4d30
 extern "C" char BSTScatterTable_Insert_c5310(char* a1, unsigned* a2, volatile long** a3);  // 1414c5310
 extern "C" void BSTScatterTableKernel_NoOpFunctor_ca8e0();  // 1414ca8e0
 extern "C" void EmptyFunction_ca8f0(char*, char*);  // 1414ca8f0
@@ -3136,7 +3136,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                     ScriptObjectHandleEntry* rawMem = (ScriptObjectHandleEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL * (numVars + 3), 0, false);
                     BSScript__Object* newObj = nullptr;
                     if (rawMem)
-                        newObj = (BSScript__Object*)sub_14148f060(rawMem, &typeInfo, (char*)this->handlePolicy, 0);
+                        newObj = (BSScript__Object*)BSScript_Object_ctor(rawMem, &typeInfo, (char*)this->handlePolicy, 0);
                     BSScript__Object* prevObj = obj;
                     if (newObj != prevObj) {
                         if (newObj)
@@ -3219,7 +3219,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                                                 searching = (foundIdx == 0xFFFFFFFFu);
                                             } while (k < arr.count);
                                             if (foundIdx != 0xFFFFFFFFu) {
-                                                sub_1414cd380(&arr.count, foundIdx);
+                                                BSTSmallSharedArray_RemoveFast(&arr.count, foundIdx);
                                                 if (arr.count == 0) {
                                                     unsigned long long remH = (unsigned long long)foundObj->GetHandle();
                                                     BSTHashMap_Erase_ccd70(&this->attachedScripts, &remH);
@@ -3538,7 +3538,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadAllStacks(BSMemStorage* sa
     }
 
     if ((char*)&this->allRunningStacks != (char*)&tmp) {
-        sub_1414c4d30(tmp.table, EmptyFunction_ca8f0, true);
+        BSTScatterTableBase_KillTable_void_cdecl(tmp.table, EmptyFunction_ca8f0, true);
         Entry* cur = nullptr;
         Entry* end = nullptr;
         Entry* srcEntries = (Entry*)self_->allRunningStacks.entries;
@@ -3792,7 +3792,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadAllStacks(BSMemStorage* sa
     }
 
     *tlsSlot = oldTag;
-    sub_1414c4d30(tmp.table, EmptyFunction_ca8f0, true);
+    BSTScatterTableBase_KillTable_void_cdecl(tmp.table, EmptyFunction_ca8f0, true);
     return ok;
 }
 

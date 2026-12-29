@@ -56,7 +56,7 @@ int atexit(void(__cdecl*)(void));
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* dst, unsigned n, unsigned n2);  // 4th arg (r9d) is passed by retail callers (= n)
 void BSCRC32_CRC_4Bytes(unsigned* out, int key);
 void* BSTScatterTable_Lookup_55450(void* ctx, unsigned tag);
-void sub_140855790(void* ctx, unsigned tag, void* obj);
+void CombatObjectSaveLoadManager_SetObject(void* ctx, unsigned tag, void* obj);
 void dtor_1417a1240(void);
 extern char DAT_143252a88[0x1820];  // factory hash map object
 extern int DAT_1432542a8;  // its thread-safe-static guard
@@ -120,7 +120,7 @@ CombatProjectileAimController* BGSLoadGameBuffer::ReadTaggedObject() {
                     } while (&e->unk00 != (int*)((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->unk10);
                 }
             }
-            sub_140855790(ctx, tag & 0xfffffffeu, obj);
+            CombatObjectSaveLoadManager_SetObject(ctx, tag & 0xfffffffeu, obj);
             ((ReadFn)(*(const CombatProjectileAimController_vtbl**)obj)->LoadGame)(obj, this);  // class: GUESS (confidence: medium) (read, not recorded)
         } else {
             return (CombatProjectileAimController*)BSTScatterTable_Lookup_55450(core4_tlsCtx698, tag);  // retail: edx = tag

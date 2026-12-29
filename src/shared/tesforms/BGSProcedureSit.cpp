@@ -107,7 +107,7 @@ static_assert(sizeof(Struct_140485a50_st) == 0x28, "Struct_140485a50_st layout")
 }
 // sub_1404859e0: fetch singleton via sub_14045adc0, look up DAT_1431ec960 through sub_14045d070, tail-call its vtable slot 1 if non-null.
 typedef unsigned long long u64;
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec960[];
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
@@ -168,7 +168,7 @@ extern "C" char vtbl_1418c8e50[];
 // sub_1404859e0: fetch singleton via sub_14045adc0, look up DAT_1431ec960 through sub_14045d070, tail-call its vtable slot 1 if non-null.
 unsigned long long BGSProcedureSit::CreateExecState_1404859e0() {
     SKD_FN(1404859e0);
-    Opaque_1404859e0_singleton* singleton = (Opaque_1404859e0_singleton*)sub_14045adc0();  // src: GUESS (medium) (singleton fetched from sub_14045adc0)
+    Opaque_1404859e0_singleton* singleton = (Opaque_1404859e0_singleton*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (singleton fetched from sub_14045adc0)
     u64 found = BSTScatterTable_Lookup_5d070((char*)singleton, (u64*)BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) (lookup result, used as object pointer)
     if (found)
         return (unsigned long long)((IBSTCreator*)found)->CreateImpl();  // vtable slot 1 (+0x08)

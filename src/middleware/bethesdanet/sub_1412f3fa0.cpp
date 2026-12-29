@@ -1,4 +1,4 @@
-// name: BSPlatform::EventRecord78::EventRecord78_Move  // src: GUESS (confidence: low) (Copy-construct record at a2 from a3 (string at +0x28 via BSString::Set, slots +0x50..+0x60 moved))
+// name: BSPlatform::CatalogPrice::CatalogPrice  // src: GUESS (confidence: medium) (moves the 0x78 record made from the library's Price: amounts, sale flag, tag, start and end time)
 // Copy-construct record at a2 from a3 (string at +0x28 via sub_14010d710, slots +0x50..+0x60 moved).
 #include <windows.h>
 #include <intrin.h>

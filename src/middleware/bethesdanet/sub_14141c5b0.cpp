@@ -86,13 +86,13 @@ extern "C" void* sub_14141c5b0(void* outText /* src: GUESS (high) (the text obje
     scratch.inlineText[0] = 0;
 
     AppendNarrow(text, &scratch, sub_1412fc9e0(bnet_GetLibrarySettings()));
-    AppendLiteral(text, DAT_141af2164);
+    AppendLiteral(text, str_wSemicolon);
     AppendNarrow(text, &scratch, sub_1412fc9f0(bnet_GetLibrarySettings()));
-    AppendLiteral(text, DAT_141af2164);
+    AppendLiteral(text, str_wSemicolon);
     AppendNarrow(text, &scratch, GetGlobal_90e90());
-    AppendLiteral(text, DAT_141af2164);
+    AppendLiteral(text, str_wSemicolon);
     AppendNarrow(text, &scratch, GetGlobal_90ea0());
-    AppendLiteral(text, DAT_141af2164);
+    AppendLiteral(text, str_wSemicolon);
 
     int platform = bnet_LibrarySettings_GetPlatform(bnet_GetLibrarySettings());
     AppendNarrow(text, &scratch, bnet_GetPlatformNameOrUnknown(platform));
@@ -102,7 +102,7 @@ extern "C" void* sub_14141c5b0(void* outText /* src: GUESS (high) (the text obje
         AppendLiteral(text, DAT_141af2168);
         AppendNarrow(text, &scratch, GetPlatformName_f75d0(storefront));
     }
-    AppendLiteral(text, DAT_141af2164);
+    AppendLiteral(text, str_wSemicolon);
 
     FixedString_Append_1d960(text, GetGlobal_90ff0());
 

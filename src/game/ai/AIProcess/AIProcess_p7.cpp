@@ -183,7 +183,7 @@ extern "C" void AIProcess_ProcessGuardStartTravelToLocation(__int64, Actor*, __i
 extern "C" void Actor_HideShield(TESObjectREFR* self, unsigned char flag);  // 140691fe0
 extern "C" TESObjectARMO* Actor_GetCurrentShield(Actor* self);  // 1406ca230
 extern "C" unsigned char Actor_Mount(Actor* a1, void* a2, unsigned char a3);  // 1406d34a0
-extern "C" unsigned char sub_140725ba0(char* a);
+extern "C" unsigned char AIProcess_GetReadyForFurniture(char* a);  // 140725ba0
 extern "C" void AIProcess_SetMiddleHigh32E(char* a, char* b);  // 140725bc0
 extern "C" void Actor_InitiateMountPackage(Actor* a, void* b);  // 1406abe40
 namespace {
@@ -524,7 +524,7 @@ extern "C" void* AIProcess_GetEquippedLeftHand(void*);  // 1406eb4a0
 extern "C" void* AIProcess_GetEquippedRightHand(void*);  // 1406eb4b0
 extern "C" unsigned short BGSEquipType_GetEquipTypeID(void*);  // 1401d74a0
 extern "C" void BSRecursiveLock_Lock(void*, int);  // 1401b4d80
-extern "C" void sub_1407338f0(void*);
+extern "C" void MiddleHighUtil_ClearAnimationSets(void*);  // 1407338f0
 namespace {
 struct RP {
     char* p;
@@ -837,7 +837,7 @@ extern "C" void* TESObjectCELL_GetbhkWorld(void*);  // 1402be9b0
 extern "C" char* Actor_GetCollisionFilter(void*, void*);  // 140690be0
 extern "C" long long BSFadeNode_FindCollisionObjectInHierarchy(BSFadeNode*, int);  // 1410520c0
 extern "C" void RagdollFurnitureListener_AddListenerToScene(void*, BSFadeNode*);  // 140403db0
-extern "C" void sub_1406b7e60(void*, void*);
+extern "C" void IAnimationGraphManagerHolder_SetRagdollPhysicsWorld(void*, void*);  // 1406b7e60
 extern "C" void TaskQueueInterface_QueueHavokMotionChange(void*, BSFadeNode*, int, unsigned char);  // 1406684c0
 extern "C" void bhkWorld_SetMotion(NiAVObject*, int, int, int, int);  // 14104cb90
 extern "C" void* bhkWorldObject_GetCollidable(void*);  // 141047b20
@@ -1250,7 +1250,7 @@ void AIProcess::ProcessMountHorse_High(Actor* actor /* src: GUESS (high) */, Act
             target = form;
         if (target) {
             if ((actor->actorState2.weaponState & 0xe0u) < 0x60u) {
-                if (sub_140725ba0((char*)this)) {
+                if (AIProcess_GetReadyForFurniture((char*)this)) {
                     if (actor->GetEquippedShieldObject()) {
                         Actor_HideShield(actor, 1);
                     }
@@ -1277,7 +1277,7 @@ void AIProcess::UpdateMountPathPackage(Actor* actor /* src: GUESS (high) */) {
         ((void (*)(char*, void*))(*(const Actor_vtbl**)(actor))->DrawWeaponMagicHands)((char*)actor, nullptr);
         AIProcess_SetMiddleHigh32E((char*)this, nullptr);
     }
-    unsigned char hasProcedure = sub_140725ba0((char*)this);  // src: GUESS (low)
+    unsigned char hasProcedure = AIProcess_GetReadyForFurniture((char*)this);  // src: GUESS (low)
     RefPtr mountRef;  // src: GUESS (medium)
     bool hasMount = actor->GetMount(&mountRef.p);  // src: GUESS (high)
     if (hasMount && (((Struct_1407170b0_p*)mountRef.p)->unkC8 & 0x1C0000u) != 0) {
@@ -1494,9 +1494,9 @@ void AIProcess::AddQueuedItem(Actor* ctx /* src: GUESS (low) */, bool flag /* sr
     }
 }
 
-// sub_140721520  name: AIProcess::GetArrowAttachValue  // src: GUESS (confidence: low) (called only by AttachArrow/DetachArrow; looks up a FixedStrings key on a handle's object, returns 0 )
+// sub_140721520  name: AIProcess::GetQuiverBone  // src: GUESS (confidence: high) (Looks up the quiver node of the biped, between the shield and weapon versions; used by arrow attaching)
 // Dispatches sub_140fddac0 on *(a2->+8) with key = sub_1401544f0() + 0xF0 and fallback=true; returns 0 if either pointer is null.
-NiAVObject* AIProcess::GetArrowAttachValue(void** handle /* src: GUESS (low) */) {
+NiAVObject* AIProcess::GetQuiverBone(void** handle /* src: GUESS (low) */) {
     SKD_FN(140721520);
     FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium) FixedStrings singleton
     if (!this->middleHigh || !*handle)
@@ -1504,9 +1504,9 @@ NiAVObject* AIProcess::GetArrowAttachValue(void** handle /* src: GUESS (low) */)
     return BSUtilities_GetObjectByName(*(Obj**)&((Struct_140721520_handle*)(*handle))->unk08, &fixedStrings->quiver, true);
 }
 
-// sub_140721640  name: AIProcess::GetQuiverBone  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; AIProcess::GetQuiverBone: gives the quiver node of a given biped by the fixed string at 270; arrows are attached to it and detached from it)
+// sub_140721640  name: AIProcess::GetRightHandMagicNode  // src: GUESS (confidence: medium) (looks up npcRMagicNode; the quiver bone is 140721520)
 // sub_140721640 -- if self+8 and *pp are set, forward (*pp)->+8 and (singleton+0x270) to sub_140fddac0.
-NiNode* AIProcess::GetNodeByFixedName(void** pp /* src: GUESS (low) (double pointer whose target's +8 is passed on) */) {
+NiNode* AIProcess::GetRightHandMagicNode(void** pp /* src: GUESS (low) (double pointer whose target's +8 is passed on) */) {
     SKD_FN(140721640);
     FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium) FixedStrings::GetSingleton per known-names list
     if (this->middleHigh != nullptr && (*pp) != nullptr) return ((NiNode * (*)(void*, void*, bool)) BSUtilities_GetObjectByName)(*(void**)((char*)*pp + 8), &fixedStrings->npcRMagicNode, true);
@@ -1569,14 +1569,14 @@ bool AIProcess::SetAnimationGraphManager(void* target__p) {
         }
     } else if (keep.p) {
         this->middleHigh->animationVariableCache = nullptr;
-        sub_1407338f0(this->middleHigh);
+        MiddleHighUtil_ClearAnimationSets(this->middleHigh);
     }
     return true;
 }
 
-// sub_1407219f0  name: AIProcess::GetGraphVariableOwner  // src: GUESS (confidence: low) (returns qword at +0x1B0 of this+8 object, null-guarded; called only by GetGraphVariableImpl1/2/3)
+// sub_1407219f0  name: AIProcess::GetVariableCache  // src: GUESS (confidence: high) (Returns animationVariableCache of the middle high process; the graph variable getters read from it)
 // sub_1407219f0: returns the qword at +0x1B0 of the object at this+8, or 0 if that object is null.
-long long AIProcess::GetGraphVariableOwner() {
+long long AIProcess::GetVariableCache() {
     SKD_FN(1407219f0);
     MiddleHighProcessData* child = this->middleHigh;  // src: GUESS (medium)
     if (child) return (long long)child->animationVariableCache;
@@ -2150,7 +2150,7 @@ L45d:
     if (node != 0) RagdollFurnitureListener_AddListenerToScene(g_pRagdollFurnitureListener, node);
     rec.a = 0;
     rec.b = 0;
-    sub_1406b7e60(&static_cast<IAnimationGraphManagerHolder&>(*obj), &rec);
+    IAnimationGraphManagerHolder_SetRagdollPhysicsWorld(&static_cast<IAnimationGraphManagerHolder&>(*obj), &rec);
     if (altPath == 0)
         TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface_pInstance, node, 4, 0);  // retail r9d = 0
     else

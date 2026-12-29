@@ -9,8 +9,8 @@ struct Opaque_140a44e20_extra;
 extern "C" void TESContainer_SetBlockStolenItems(char* a, unsigned char b);  // 1401e09f0
 
 extern "C" void sub_140a44e20(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_140a44e20_extra* extra /* src: GUESS (low) */, TESObjectREFR* handle /* src: GUESS (medium) */, unsigned char clearFlag /* src: GUESS (medium) */) {
-    if (handle->GetCalcLevel()) {
-        TESContainer* target = handle->GetCalcLevel();  // src: GUESS (medium)
+    if (handle->GetContainer()) {
+        TESContainer* target = handle->GetContainer();  // src: GUESS (medium)
         TESContainer_SetBlockStolenItems((char*)target, clearFlag ^ 1);
     }
 }

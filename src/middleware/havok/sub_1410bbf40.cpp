@@ -7,7 +7,7 @@ extern "C" void ahkpBreakableConstraintData_ctor(hkpBreakableConstraintData* sel
 extern "C" void sub_1410bbf40(havok::ConstraintCinfo<hkpBreakableConstraintData>* self, NiStream* stream) {
     hkConstraintCinfo_LoadBinary(self, stream);
     hkpBreakableConstraintData* data = self->data;
-    hkReferencedObject* wrapped = NiStream_ReadHavokObject(stream);
+    hkReferencedObject* wrapped = bhkConstraintManager_LoadBinary(stream);
     ahkpBreakableConstraintData_ctor(data, wrapped);
     hkReferencedObject_RemoveReference(wrapped);
     havok::ReadField(stream, &data->solverResultLimit);

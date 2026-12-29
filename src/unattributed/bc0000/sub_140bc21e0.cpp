@@ -1,4 +1,4 @@
-// name: FindRefCountedEntryIndexByKey  // src: GUESS (confidence: low) (scans ref-counted pointer array from startIndex, holds each entry, compares +0x10 key, returns index)
+// name: FindAnimationGraphChannel  // src: GUESS (confidence: medium) (index of the channel whose name matches in an array of channel pointers; IsChannelRegistered calls it)
 // sub_140bc21e0 -- linear search of a ref-counted pointer array (data +0, size +0x10) from index a3 for the first entry whose +0x10 equals *a2;
 // each probed entry is held (lock inc) across the compare and released (xadd -1, deleting dtor at 0). Returns the index or 0xffffffff.
 #include "polymorphic_object.h"

@@ -13,7 +13,7 @@ static_assert(sizeof(PurchasePreview) == 0x5660, "PurchasePreview layout");
 extern "C" void sub_1413a2010(bnet::Request* self, HttpResponse* response);  // keeps status, code and message for the game
 extern "C" void bnet_Wallet_DeletePurchaseResponse_a14d0(void* answer);  // 1413a14d0: deletes the answer
 extern "C" bnet::JsonConverter ConvertPurchasePreviewResult;
-extern "C" void* sub_1412a1310(void* bundle);  // the constructor of the bundle
+extern "C" void* bnet_Catalog_Bundle_ctor(void* bundle);  // 1412a1310: the constructor of the bundle
 
 extern "C" bnet::OwnedPointer* sub_1413a1cc0(bnet::Request* self, bnet::OwnedPointer* result, HttpResponse* response) {
     sub_1413a2010(self, response);
@@ -26,7 +26,7 @@ extern "C" bnet::OwnedPointer* sub_1413a1cc0(bnet::Request* self, bnet::OwnedPoi
         return bnet::FailMissingMember(self, result, "\"platform.response\" not found in Json");
     PurchasePreview* answer = (PurchasePreview*)g_bnet_ModDetails_dtor_pItem(sizeof(PurchasePreview));
     memset(answer, 0, sizeof(PurchasePreview));
-    sub_1412a1310(answer->bundle);
+    bnet_Catalog_Bundle_ctor(answer->bundle);
     bnet::SetEmpty(&answer->previewToken);
     bnet::NewAnswer owner(answer, bnet_Wallet_DeletePurchaseResponse_a14d0);
     return bnet::FinishWithJsonErrorFirst(self, result, json, &owner, ConvertPurchasePreviewResult, error);

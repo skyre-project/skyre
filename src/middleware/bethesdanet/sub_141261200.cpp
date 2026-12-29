@@ -4,6 +4,7 @@
 #include "bnet_inline_string.h"
 #include "bnet_vector.h"
 #include "bs_game_types.h"
+#include "global_names.h"
 
 namespace {
 
@@ -147,16 +148,16 @@ __forceinline void SetOptional(Optional<T>* self, T value) {
 
 __forceinline int LibrarySort(int sort) {
     for (unsigned i = 0; i < 16; ++i) {
-        if (DAT_1420d4ed0[i].game == sort)
-            return DAT_1420d4ed0[i].library;
+        if (g_SearchSortToBNetSortMap[i].game == sort)
+            return g_SearchSortToBNetSortMap[i].library;
     }
     return 1;
 }
 
 __forceinline unsigned long long LibraryKind(int kind) {
     for (unsigned i = 0; i < 4; ++i) {
-        if (DAT_1420d4f50[i].game == kind)
-            return DAT_1420d4f50[i].library;
+        if (g_SearchKindToBNetKindMap[i].game == kind)
+            return g_SearchKindToBNetKindMap[i].library;
     }
     return 1;
 }

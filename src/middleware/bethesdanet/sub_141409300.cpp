@@ -28,9 +28,9 @@ extern "C" char DAT_141b10648[];
 
 extern "C" void* sub_141409300(Struct_141409300_self* self /* src: GUESS (medium) */) {
     Struct_141409300_result* result = (Struct_141409300_result*)(*(void* (**)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x18);
-    result->unk00 = DAT_141b10480;
+    result->unk00 = bnet_CustomData_Value_vftable;
     unsigned unk08 = self->unk08;
-    result->unk00 = DAT_141b10648;
+    result->unk00 = bnet_CustomData_Int64Value_vftable;
     result->unk08 = unk08;
     result->unk10 = self->unk10;
     return result;

@@ -6,11 +6,11 @@
 struct hkpMoppAssemblerNodeInfo;  // src: HAVOK_SDK (no layout known, the code only passes it on)
 
 struct hkpMoppAssemblerRescaleCommand;  // src: HAVOK_SDK (no layout known, the code only passes it on)
-extern "C" __int64 sub_14112d3f0(__int64, __int64, __int64, __int64);
-extern "C" __int64 sub_14112d620(__int64, __int64, __int64, __int64);
+extern "C" __int64 hkpMoppDefaultAssembler_recalcRescale(__int64, __int64, __int64, __int64);  // 14112d3f0
+extern "C" __int64 hkpMoppDefaultAssembler_checkAndAddProperties(__int64, __int64, __int64, __int64);  // 14112d620
 
 extern "C" __int64 sub_14112c260(hkpMoppDefaultAssembler* self, Struct_14112c260* a2, hkpMoppAssemblerNodeInfo* a3, hkpMoppAssemblerNodeInfo* a4, hkpMoppAssemblerRescaleCommand* a5) {
     if (a2->unk3E == 1)
-        sub_14112d3f0((__int64)self, (__int64)a3, (__int64)a4, (__int64)a5);
-    return sub_14112d620((__int64)self, (__int64)a2, (__int64)a3, (__int64)a4);
+        hkpMoppDefaultAssembler_recalcRescale((__int64)self, (__int64)a3, (__int64)a4, (__int64)a5);
+    return hkpMoppDefaultAssembler_checkAndAddProperties((__int64)self, (__int64)a2, (__int64)a3, (__int64)a4);
 }

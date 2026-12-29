@@ -21,7 +21,7 @@ extern "C" void** sub_1413449e0(Struct_1413449e0_self* self, long long* function
     long long function = *functionPtr;
     int v9 = *a5;
     void** copy = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
-    copy[0] = DAT_141af1cc8;
+    copy[0] = bnet_JobThread_Function_vftable;
     copy[1] = (void*)function;
     copy[2] = (void*)argument;
     ((void**)self)[0] = copy;

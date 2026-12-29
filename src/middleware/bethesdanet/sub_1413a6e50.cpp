@@ -10,7 +10,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 
 extern "C" void sub_1413a6e50(Struct_141328320* a1) {
     if (a1) {
-        a1->unk00 = DAT_141b032b0;
+        a1->unk00 = bnet_SessionUpgradeRequest_Base_vftable;
         void (*v)(void*) = *(void (**)(void*))(&a1->unk23030);
         if (v)
             v(a1->unk23028);

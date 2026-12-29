@@ -202,10 +202,10 @@ extern "C" Struct_14135a400_result* sub_14135a400(Struct_14135a400_request* self
     char* json = bnet_HttpResponse_GetJson(response);
     if (FindJsonMemberDefault(json, str_platformResponse, &platformResponse) != 0) {
         SetMessage(self, str_platformResponseNotFoundInJson);
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal(1, str_JSONResponseErrorInGetCuratedListRequest);
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorInGetCuratedListRequest);
         }
         Fail(self, out, 0x1000000010001LL);

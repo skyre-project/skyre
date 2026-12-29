@@ -23,7 +23,7 @@ extern "C" float sub_140b36870(void* a1, const __m128* a2, float a3) {
     (*(void (**)(void*, __m128*, float, __m128*))(*(char**)a1 + 0x38))(a1, transform, 0.0f, aabb);  // no tolerance (retail: xmm2 = 0)
 
     __m128 half = hkQuadRealHalf;
-    __m128 signMask = DAT_1419e6b60;
+    __m128 signMask = kMask_AllS_copy4;
     __m128 maxPt = aabb[1];
     __m128 minPt = aabb[0];
     __m128 dir = *a2;

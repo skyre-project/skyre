@@ -27,7 +27,7 @@ extern "C" void sub_1411882a0(GVClass_141ab7768* self /* src: GUESS (medium) */,
         __m128 c = *(const __m128*)kVec4_1;
         unsigned int checkedMode = blendMode < 0xF ? blendMode : 0;
         _mm_storeu_ps((float*)blendFactor, c);
-        long long blendIndex = DAT_141aafc58[checkedMode];
+        long long blendIndex = kBlendModeToBlendStateIndex[checkedMode];
         void* blendState;
         if (sourceAlpha)
             blendState = ((Struct_1411882a0_self*)(&((unsigned long long*)self)[blendIndex]))->unk418;

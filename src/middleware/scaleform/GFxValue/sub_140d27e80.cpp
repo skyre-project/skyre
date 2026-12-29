@@ -7,6 +7,7 @@
 #include "types/GASValue.h"
 #include "types/GASString.h"
 #include "types/GFxValueTagPayload.h"
+#include "global_names.h"
 
 namespace {
 // Struct_DropRef_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -177,7 +178,7 @@ extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname,
     int index = (int)(((long long)(void*)self->Stack - (long long)(uint64_t)self->Stack_pPageStart) >> 5) + 0x20 * self->Stack_Pages_Size - 0x20;
 
     Cb cb;
-    cb.vt = DAT_141a23588;
+    cb.vt = GASFnCall_vftable;
     cb.a3 = presult;
     cb.tgt = object ? (void*)((long long)object + 0x98) : (void*)getterThis;
     cb.obj = 0;
@@ -189,7 +190,7 @@ extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname,
     (*(void (**)(void*, void*, void*, int))(*(char**)v37.obj + 0x50))(v37.obj, &cb, ctx, 0);
 
     unsigned char fl = cb.flags;
-    cb.vt = DAT_141a23588;
+    cb.vt = GASFnCall_vftable;
     if (!(fl & 2)) {
         if (cb.obj) {
             DropRef(cb.obj);

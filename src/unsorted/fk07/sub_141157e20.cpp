@@ -1,4 +1,4 @@
-// name: BlockedNodeList::RemoveNode  // src: GUESS (confidence: low) (unlinks a doubly linked node, decrements count, frees a refcounted 0x1020 block at zero)
+// name: hkgpAbstractMeshDefinitions::List::release  // src: GUESS (confidence: medium) (unlinks a triangle from the mesh's list and frees its block when empty; removeTriangle and collapseEdge call it)
 // Unlinks a list node and frees its owning 0x1020-byte block when its refcount reaches zero.
 #include <stdint.h>
 #include "global_names.h"  // global names

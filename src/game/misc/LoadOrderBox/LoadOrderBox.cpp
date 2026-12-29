@@ -136,7 +136,7 @@ struct Button3 {
 };
 }
 extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
-extern "C" void sub_1415f1b00(void* p, float x, float y);
+extern "C" void UI_Button3_CenterImageAt(void* p, float x, float y);  // 1415f1b00
 extern "C" char vtbl_141b59880[];
 extern "C" __m128 DAT_141b5c0f0;
 extern "C" __m128 DAT_141b5c290;
@@ -342,7 +342,7 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
     }
 
     if (this->unkA0) {
-        sub_1415f1b00(this->unk98, 80.0f, 45.0f);
+        UI_Button3_CenterImageAt(this->unk98, 80.0f, 45.0f);
     }
 
     Struct_141601df0_btn2* btn2 = (Struct_141601df0_btn2*)this->unkA8;  // src: GUESS (medium)
@@ -388,7 +388,7 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
     }
 
     if (this->unkB0) {
-        sub_1415f1b00(this->unkA8, 80.0f, 25.0f);
+        UI_Button3_CenterImageAt(this->unkA8, 80.0f, 25.0f);
     }
 
     // per-child update loops; the vtable check selects a direct child walk

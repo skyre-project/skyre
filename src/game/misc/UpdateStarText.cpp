@@ -29,17 +29,17 @@ extern "C" int DAT_14369ac98;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* scrapArray /* src: GUESS (medium) */);  // 140ce11f0
-extern "C" void sub_14093b930(void* mem /* src: GUESS (medium) */);
+extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void* mem /* src: GUESS (medium) */);  // 14093b930
 // Opaque_140981940_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140981940_a2;
 struct IAllocatorFunctor;
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);
-extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_141980358[];
@@ -202,7 +202,7 @@ void UpdateStarText::Destruct() {
     NiCamera* refObj = this->camera;  // src: GUESS (low)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         refObj->DeleteThis();
-    sub_14093b930(&this->unk28);
+    BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(&this->unk28);
     if (this->unk10) {
         BSScrapArrayAllocator_Deallocate(&this->unk08);
         this->unk20 = 0;

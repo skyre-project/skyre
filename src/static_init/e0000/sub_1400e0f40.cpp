@@ -11,7 +11,7 @@ extern "C" char DAT_1420c7360[];
 extern "C" char DAT_141a113d0[];
 
 extern "C" long long sub_1400e0f40() {
-    return hkClass_ctor((void*)DAT_143271790, "hkpExtendedMeshShape", (void*)hkpShapeCollectionClass, 0x150,
+    return hkClass_ctor((void*)hkpExtendedMeshShapeClass, "hkpExtendedMeshShape", (void*)hkpShapeCollectionClass, 0x150,
                          0, 0, (void*)DAT_141a113d0, 3, (void*)DAT_1420c7360, 0xD,
                          (void*)DAT_141a10fd0, 0, 0, 3);
 }

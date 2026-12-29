@@ -4,8 +4,8 @@
 #include <windows.h>
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" void sub_1412f4160(void* out, void* in);
-extern "C" void sub_1412f42f0(void* dst, void* src);
+extern "C" void BSPlatform_CatalogFulfillment_ctor(void* out, void* in);  // 1412f4160
+extern "C" void BSPlatform_CatalogFulfillment_assign(void* dst, void* src);  // 1412f42f0
 
 namespace {
 struct Dt8 {
@@ -22,7 +22,7 @@ extern "C" void sub_1412f40f0(void* object /* src: GUESS (low) */, void* a2) {
     char savedRecord[56];
     Dt8 dt;
     Dt32 savedTail;
-    sub_1412f4160(savedRecord, object);
-    sub_1412f42f0(object, a2);
-    sub_1412f42f0(a2, savedRecord);
+    BSPlatform_CatalogFulfillment_ctor(savedRecord, object);
+    BSPlatform_CatalogFulfillment_assign(object, a2);
+    BSPlatform_CatalogFulfillment_assign(a2, savedRecord);
 }

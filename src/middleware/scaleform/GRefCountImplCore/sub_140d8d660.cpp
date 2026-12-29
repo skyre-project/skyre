@@ -168,7 +168,7 @@ long long GFxTextDocView_ctor(long long mem, long long a, long long b, long long
 void Scaleform_Render_Text_DocView_SetViewRect(long long obj, char* rec, int flag);
 void GDocView_SetAutoSizeX(long long obj);
 void GDocView_SetAutoSizeY(long long obj);
-void sub_140e50300(long long obj);
+void GFxTextDocView_SetWordWrap(long long obj);
 void GFxEditTextCharacter_SetInitialFormatsAsDefault(char* a1);
 void GFxEditTextCharacter_CreateEditorKit(char* a1);
 extern char vtbl_141a2fd20[];
@@ -301,7 +301,7 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     if (isMultiline)
         GDocView_SetAutoSizeY((long long)self->unk118);
     if ((*(unsigned char*)&object->unk70 & 1) != 0)
-        sub_140e50300((long long)self->unk118);
+        GFxTextDocView_SetWordWrap((long long)self->unk118);
     if ((*(unsigned char*)&self->unk160 & 4) != 0)
         *(unsigned char*)((long long)self->unk118 + 0x1C6) |= 0x10;
     if ((((Struct_GFxEditTextCharacter_unk110*)self->unk110)->unk70 & 0x400) != 0)

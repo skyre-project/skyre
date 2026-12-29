@@ -1,4 +1,4 @@
-// name: BSTArray_0x28_Destroy  // src: GUESS (confidence: low) (frees a 0x28-stride array, clearing each element's inner array at +0x08 and resetting the count; Rac)
+// name: BSTArray<RaceSexMenu::RaceAndSliderSet,BSTArrayHeapAllocator>::~BSTArray  // src: LE_MAP (matched by reading the code, confidence: high: destroys 0x28-byte elements with an inner array; destructor of RaceSexMenu's two racesBySex arrays; LE map name)
 // Destroys a BSTArray of 0x28-byte elements, each containing an inner BSTArray at +0x08
 #include "types/_nested.h"
 #include <stdint.h>

@@ -20,19 +20,19 @@ void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, si
 void* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(void*, int*, void*, int*);
 void SharedPtrControlBlock_Decref(void*);  // release
 s64 BSTArray_EmplaceMove(void*, void*);  // array push_back(pair*)
-void* sub_1415e49d0(void*, int, void*, int);
+void* MarketplaceEvent_make_EventHandler(void*, int, void*, int);
 void operator_delete_sized(void*, u64);  // sized operator delete
 void sub_1415ce9f0(void);
 void sub_1415ceab0(void);
 extern "C" void sub_1415ceb00(Opaque_1415ceb00_ctx* a1, char**** a2, int a3);
 void sub_1415cebc0(void);
-void sub_1415cec70(void);
+void MarketplaceEvents_OnAuthoredCreations(void);
 void sub_1415cedf0(void);
 void sub_1415cee20(void);
 void sub_1415cee60(void);
 void MarketplaceCategory_AddItemsForKey(void);
 void MarketplaceEvents_OnCategoryContents(void);
-extern "C" void sub_1415cf150(int code, void** rdi);
+extern "C" void MarketplaceEvents_OnReplaceCategoryItems(int code, void** rdi);  // 1415cf150
 extern "C" void sub_1415cf220(void* a0, void** p);
 extern "C" void ReleaseIdleRegistryEntry(Opaque_1415cf290_unused* unused, void** param);
 void sub_1415cf3c0(void);
@@ -85,9 +85,9 @@ extern "C" extern unsigned DAT_14369ada8;  // size
 extern "C" extern int DAT_14369ada0;  // capacity
 extern "C" extern void** DAT_14369adb0;  // array of owned 0x68-byte records
 extern "C" extern unsigned DAT_14369adc0;  // count
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
-extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, int, int);
-extern "C" char* sub_1415cfbb0(const char*, int, int, bool);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
+extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, int, int);  // 140ce0a20
+extern "C" char* CreateMarketplaceCategory(const char*, int, int, bool);  // 1415cfbb0
 namespace {
 struct AF {
     void* vt;
@@ -184,7 +184,7 @@ s64 MarketplaceEvents::RegisterHandlers() {
         slot->b = reg.b;
     }
     {
-        Set(handler, (void*)&sub_1415cf150);
+        Set(handler, (void*)&MarketplaceEvents_OnReplaceCategoryItems);
         argCount = 2;
         eventType = 0x25;
         Entry* entry = new Entry(&eventType, &handler, &argCount);  // src: GUESS (high) heap-allocated entry
@@ -212,7 +212,7 @@ s64 MarketplaceEvents::RegisterHandlers() {
         slot->b = reg.b;
     }
     {
-        Set(handler, (void*)&sub_1415cf150);
+        Set(handler, (void*)&MarketplaceEvents_OnReplaceCategoryItems);
         argCount = 2;
         eventType = 0x27;
         Entry* entry = new Entry(&eventType, &handler, &argCount);  // src: GUESS (high) heap-allocated entry
@@ -256,115 +256,115 @@ s64 MarketplaceEvents::RegisterHandlers() {
     {
         Set(handler, (void*)&MarketplaceEvents_OnCategoryContents);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x2a, &handler, 2));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x2a, &handler, 2));
     }
     {
         Set(handler, (void*)&sub_1415cf220);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x2b, &handler, 2));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x2b, &handler, 2));
     }
     {
-        Set(handler, (void*)&sub_1415cf150);
+        Set(handler, (void*)&MarketplaceEvents_OnReplaceCategoryItems);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x2c, &handler, 2));
-    }
-    {
-        Set(handler, (void*)&MarketplaceEvents_OnCategoryContents);
-        Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x2d, &handler, 2));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x2c, &handler, 2));
     }
     {
         Set(handler, (void*)&MarketplaceEvents_OnCategoryContents);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x2e, &handler, 2));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x2d, &handler, 2));
     }
     {
         Set(handler, (void*)&MarketplaceEvents_OnCategoryContents);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x2f, &handler, 2));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x2e, &handler, 2));
     }
     {
         Set(handler, (void*)&MarketplaceEvents_OnCategoryContents);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x30, &handler, 2));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x2f, &handler, 2));
     }
     {
         Set(handler, (void*)&MarketplaceEvents_OnCategoryContents);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x31, &handler, 2));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x30, &handler, 2));
+    }
+    {
+        Set(handler, (void*)&MarketplaceEvents_OnCategoryContents);
+        Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x31, &handler, 2));
     }
     {
         Set(handler, (void*)&MarketplaceCategory_AddItemsForKey);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x32, &handler, 2));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x32, &handler, 2));
     }
     {
         Set(handler, (void*)&sub_1415cee60);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x33, &handler, 2));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x33, &handler, 2));
     }
     {
         Set(handler, (void*)&sub_1415cee20);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x34, &handler, 2));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x34, &handler, 2));
     }
     {
         Set(handler, (void*)&sub_1415cedf0);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x1a, &handler, 2));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x1a, &handler, 2));
     }
     {
-        Set(handler, (void*)&sub_1415cec70);
+        Set(handler, (void*)&MarketplaceEvents_OnAuthoredCreations);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x37, &handler, 2));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x37, &handler, 2));
     }
     {
-        Set(handler, (void*)&sub_1415cec70);
+        Set(handler, (void*)&MarketplaceEvents_OnAuthoredCreations);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x3a, &handler, 1));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x3a, &handler, 1));
     }
     {
-        Set(handler, (void*)&sub_1415cec70);
+        Set(handler, (void*)&MarketplaceEvents_OnAuthoredCreations);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x3c, &handler, 1));
-    }
-    {
-        Set(handler, (void*)&sub_1415cebc0);
-        Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x36, &handler, 1));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x3c, &handler, 1));
     }
     {
         Set(handler, (void*)&sub_1415cebc0);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x2, &handler, 1));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x36, &handler, 1));
+    }
+    {
+        Set(handler, (void*)&sub_1415cebc0);
+        Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x2, &handler, 1));
     }
     {
         Set(handler, (void*)&sub_1415ceb00);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x5, &handler, 1));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x5, &handler, 1));
     }
     {
         Set(handler, (void*)&sub_1415ceab0);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x18, &handler, 1));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x18, &handler, 1));
     }
     {
         Set(handler, (void*)&sub_1415ce9f0);
         Rel guard(reg.b);  // src: GUESS (medium) releases reg on scope exit
-        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&reg, 0x40, &handler, 1));
+        BSTArray_EmplaceMove(&g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&reg, 0x40, &handler, 1));
     }
-    sub_1415cfbb0("Banner", 0, 0x2E, true);
-    sub_1415cfbb0("Featured", 1, 0x2F, true);
-    sub_1415cfbb0("My Authored Creations", 8, 0x37, true);
-    sub_1415cfbb0("Verified Creators", 3, 0x30, true);
-    sub_1415cfbb0("Bethesda Game Studios", 4, 0x31, false);
-    sub_1415cfbb0("Creation Club", 5, 0x33, true);
-    sub_1415cfbb0("Updated", 6, 0x35, true);
-    sub_1415cfbb0("Bookmarked", 2, 0x34, true);
-    sub_1415cfbb0("My Library", 7, 0x36, true);
-    MemoryManager* popular = (MemoryManager*)sub_1415cfbb0("MostPopularThisMonth", 9, 0x38, true);  // src: GUESS (medium) category record
+    CreateMarketplaceCategory("Banner", 0, 0x2E, true);
+    CreateMarketplaceCategory("Featured", 1, 0x2F, true);
+    CreateMarketplaceCategory("My Authored Creations", 8, 0x37, true);
+    CreateMarketplaceCategory("Verified Creators", 3, 0x30, true);
+    CreateMarketplaceCategory("Bethesda Game Studios", 4, 0x31, false);
+    CreateMarketplaceCategory("Creation Club", 5, 0x33, true);
+    CreateMarketplaceCategory("Updated", 6, 0x35, true);
+    CreateMarketplaceCategory("Bookmarked", 2, 0x34, true);
+    CreateMarketplaceCategory("My Library", 7, 0x36, true);
+    MemoryManager* popular = (MemoryManager*)CreateMarketplaceCategory("MostPopularThisMonth", 9, 0x38, true);  // src: GUESS (medium) category record
     *(s64*)&popular->heapsByContext[8] = 0x28;
-    MemoryManager* liked = (MemoryManager*)sub_1415cfbb0("MostLikedThisWeek", 0xA, 0x39, true);  // src: GUESS (medium) category record
+    MemoryManager* liked = (MemoryManager*)CreateMarketplaceCategory("MostLikedThisWeek", 0xA, 0x39, true);  // src: GUESS (medium) category record
     *(s64*)&liked->heapsByContext[8] = 0x28;
     return (s64)liked;
 }

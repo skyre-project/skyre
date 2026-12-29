@@ -262,7 +262,7 @@ extern "C" void ModelLoader_QueueReference(long long param_1, long long* param_2
 extern "C" bool ModelLoader_IsReferenceQueued(char* a, char* b);  // 140196600
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" int TES_GetCellPriority(TES* a, char* b, float* c);  // 1401a3b50
-extern "C" void sub_1401bdb30(TESDataHandler* param_1, long long param_2);
+extern "C" void TESDataHandler_AddCompiledFile(TESDataHandler* param_1, long long param_2);  // 1401bdb30
 extern "C" unsigned long long LoadHandler_TESDataHandler_ConstructObjectList(long long param_1, long long param_2, unsigned char param_3);  // 1401c0c70
 extern "C" unsigned long long TESDataHandler_ConstructObject(long long param_1, TESFile* param_2, char param_3, long long* param_4, char param_5);  // 1401c1050
 extern "C" void TESDataHandler_InitAllForms(long long param_1);  // 1401c3690
@@ -273,12 +273,12 @@ extern "C" bool TESFile_GenIndexTable(char* self, long long* loaded, bool flag);
 extern "C" bool TESFile_IsCompiledFile(char* a);  // 1401cc700
 extern "C" char TESFile_FindForm(TESFile* f, void** t);  // 1401ccd50
 extern "C" unsigned int TESFile_SetChecked(char* a, bool b);  // 1401ce4e0
-extern "C" unsigned int sub_1401e2690(void* a, void* b);
+extern "C" unsigned int TESFileArray_IndexInArray(void* a, void* b);  // 1401e2690
 extern "C" char* TESForm_GetOwnerMaster(char* a);  // 1401e5b10
 extern "C" bool TESForm_SetDelete(char* form, bool set);  // 1401e6070
 extern "C" unsigned long long GridCellArray_Get(char* a, unsigned int b, unsigned int c);  // 140227120
 extern "C" void GridCellArray_AttachAllLand3D(char* a1);  // 140227510
-extern "C" unsigned sub_1402c0450(char* self);
+extern "C" unsigned TESObjectCELL_AddObstaclesAndDoors_c0450(char* self);  // 1402c0450
 extern "C" void TESObjectCELL_RemoveObstaclesAndDoors(TESObjectCELL* self);  // 1402c04e0
 extern "C" void* sub_1402e7560(char* a);
 extern "C" void* TESObjectREFR_GetModel(void* a);  // 1402eeb70
@@ -1691,7 +1691,7 @@ found_file:
                         Struct_1401c3a00_fileArr* fileArr = (Struct_1401c3a00_fileArr*)form->unk08;
                         if (fileArr) {
                             unsigned int count = fileArr->unk08;
-                            if (sub_1401e2690(fileArr, targetFile) != count) {
+                            if (TESFileArray_IndexInArray(fileArr, targetFile) != count) {
                                 unsigned char ft = form->unk1A;
                                 if (ft != 0x3c && ft != 0x47) {
                                     unsigned int fid = form->unk14;
@@ -1798,7 +1798,7 @@ found_file:
 
     if (needInit) {
         ((TESFile*)targetFile)->OpenTES(0, 0);
-        sub_1401bdb30(this, (long long)targetFile);
+        TESDataHandler_AddCompiledFile(this, (long long)targetFile);
         TESFile_GenIndexTable(targetFile, (long long*)fileList, true);
         TESFile_SetChecked(targetFile, true);
     }
@@ -1911,7 +1911,7 @@ found_file:
                     Struct_1401c3a00_fileArr* fileArr = (Struct_1401c3a00_fileArr*)form->unk08;
                     if (fileArr) {
                         unsigned int count = fileArr->unk08;
-                        if (sub_1401e2690(fileArr, targetFile) != count && (form->unk10 & 8) == 0) {
+                        if (TESFileArray_IndexInArray(fileArr, targetFile) != count && (form->unk10 & 8) == 0) {
                             unsigned int fid = form->unk14;
                             unsigned int foundIdx = 0xFFFFFFFF;
                             unsigned int i = 0;
@@ -2194,7 +2194,7 @@ found_file:
     TES* tes2 = g_tes;
     TESObjectCELL* worldOrCell2 = tes2->interiorCell;
     if (worldOrCell2) {
-        sub_1402c0450((char*)worldOrCell2);
+        TESObjectCELL_AddObstaclesAndDoors_c0450((char*)worldOrCell2);
     } else {
         Struct_1401c3a00_grid* grid = (Struct_1401c3a00_grid*)*(char**)&tes2->gridCells;
         unsigned int y = 0;
@@ -2205,7 +2205,7 @@ found_file:
                 for (unsigned int curDim = dim; x < curDim; curDim = grid->unk10) {
                     Struct_1401c3a00_cell* cell = (Struct_1401c3a00_cell*)*(char**)GridCellArray_Get((char*)grid, y, x);
                     if (cell && cell->unk44 == 7) {
-                        sub_1402c0450((char*)cell);
+                        TESObjectCELL_AddObstaclesAndDoors_c0450((char*)cell);
                     }
                     ++x;
                 }
@@ -2217,7 +2217,7 @@ found_file:
         if (ext) {
             Struct_1401c3a00_cell* cell = (Struct_1401c3a00_cell*)TESWorldSpace_GetSkyCell(ext);
             if (cell && cell->unk44 == 7) {
-                sub_1402c0450((char*)cell);
+                TESObjectCELL_AddObstaclesAndDoors_c0450((char*)cell);
             }
         }
     }

@@ -17,7 +17,7 @@ struct ByName {};  // the empty comparison object, passed by value as one byte; 
 extern "C" int CompareStrings_8ec10(const char* first, const char* second);  // 14128ec10: strcmp
 extern "C" void FixedString_39_Append(bnet::FixedString<40>* self, const char* text, size_t length);  // 141270740: FixedString::Append
 extern "C" void FixedString_Append_70cc0(bnet::FixedString<64>* self, const char* text, size_t length);  // 141270cc0: FixedString::Append
-extern "C" void* sub_1413c24f0(AccountRecord* self, AccountRecord* other);  // move assignment
+extern "C" void* bnet_Account_ExternalAccount_assign(AccountRecord* self, AccountRecord* other);  // 1413c24f0: move assignment
 extern "C" void std_Push_heap_by_index_AccountRecord_ByName(AccountRecord* first, long long hole, long long top, AccountRecord* value, ByName pred);  // 1413c17e0: std::_Push_heap_by_index
 
 namespace {
@@ -42,7 +42,7 @@ extern "C" void sub_1413c1580(AccountRecord* first /* src: GUESS (high) */, long
     }
     if (child == lastWithTwoChildren && bottom % 2 == 0) {
         // the last inner node has only a left child
-        sub_1413c24f0(&first[hole], &first[bottom - 1]);
+        bnet_Account_ExternalAccount_assign(&first[hole], &first[bottom - 1]);
         hole = bottom - 1;
     }
     std_Push_heap_by_index_AccountRecord_ByName(first, hole, top, value, pred);

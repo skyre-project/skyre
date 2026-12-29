@@ -1,4 +1,4 @@
-// name: Actor::CopyRecordArray  // src: GUESS (confidence: low) (clears owner+0x18 record array, then clones 0x18-byte records from source array; called from PlayerC)
+// name: SetAlternateTintingTextureArray  // src: GUESS (confidence: medium) (frees the array behind the tint masks at 18, then clones the given entries into it or deletes it)
 // sub_14073f430 - rebuild the 24-byte-record array owned at a1+0x18 from the source array a2.
 // Frees every existing record and clears the array; if a2 is null the array object itself is
 // destroyed and the pointer cleared, otherwise the array is created on demand and each source

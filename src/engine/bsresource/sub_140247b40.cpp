@@ -1,4 +1,4 @@
-// name: BSResource::EntryDB::FindEntrySlot  // src: GUESS (confidence: low) (open-addressing probe over a 12-byte key, returns the matching or first free bucket slot)
+// name: BSResource::EntryDB<LipSynchAnimDB::DBTraits>::FindEntrySlot  // src: GUESS (confidence: medium) (open-addressing probe by resource ID, returns the match or first free slot; callers are the lip-sync table)
 // open-addressing probe with perturbation step h = h*5+1 for 12-byte key; returns slot of match or first free
 
 namespace {

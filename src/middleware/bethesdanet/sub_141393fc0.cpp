@@ -43,7 +43,7 @@ extern "C" long long* sub_141393fc0(long long* a1, long long* a2) {
     unsigned char v7;
     long long v8;
     Struct_141393fc0_obj* obj = (Struct_141393fc0_obj*)g_bnet_ModDetails_dtor_pItem(0xAB0);
-    obj->unk00 = DAT_141b00400;
+    obj->unk00 = bnet_detail_CallbackImpl_1_NotificationResponse_vftable;
     void* src = (void*)a1[1];
     if (src) {
         v6 = (long long*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)src + 0x10))(src, &p2, &obj->unk18, 0x60, 0);
@@ -85,7 +85,7 @@ extern "C" long long* sub_141393fc0(long long* a1, long long* a2) {
     *(volatile unsigned char*)&obj->unkAA8 = 0;
     *(volatile long long*)&obj->unk78 = a1[0xF];
     *(volatile long long*)&obj->unkAA0 = a1[0x154];
-    obj->unk00 = DAT_141b00418;
+    obj->unk00 = bnet_Callback_NotificationResponse_vftable;
     a2[0] = (long long)obj;
     a2[1] = (long long)(void*)bnet_DeleteObject_8bb10;
     return a2;

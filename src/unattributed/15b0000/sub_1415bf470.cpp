@@ -25,7 +25,7 @@ struct Struct_1415bf470_list {
 };
 static_assert(sizeof(Struct_1415bf470_list) == 0x18, "Struct_1415bf470_list layout");
 }
-extern "C" char* sub_1415e3b50(void* a1, int a2);
+extern "C" char* RegisterMarketplaceImage(void* a1, int a2);  // 1415e3b50
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
@@ -41,7 +41,7 @@ struct AllocF {
 
 extern "C" long long sub_1415bf470(Struct_1415bf470_self* self /* src: GUESS (high) */, Opaque_1415bd4e0_src* form /* src: GUESS (medium) */) {
     // sub_1415e3b50 = GetOrInsertTreeNodeForKey (known name, comment only)
-    char* target = sub_1415e3b50(form, 2);  // src: GUESS (medium)
+    char* target = RegisterMarketplaceImage(form, 2);  // src: GUESS (medium)
     Struct_1415bf470_list* list = (Struct_1415bf470_list*)&self->unkB0;  // src: GUESS (medium)
     unsigned count = list->unk10;  // src: GUESS (medium)
     char** cur = count ? (char**)list->unk00 : 0;  // src: GUESS (medium)

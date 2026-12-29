@@ -37,7 +37,7 @@ extern "C" GVClass_141a2aa40* sub_140d40b00(GVClass_141a2aa40* self, char a2) {
     v = self->unk18;
     if (v)
         RefCountImpl_Release(v);
-    *(void**)self = DAT_141a2aa40;
+    *(void**)self = GFxTask_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
     if (a2 & 1) {
         if (!(a2 & 4)) {

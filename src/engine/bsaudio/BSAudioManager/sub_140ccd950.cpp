@@ -49,8 +49,8 @@ struct BSStringPool__Entry;
 extern "C" void BSGameSound_ReleaseNodeList(void* list);  // 140cd4c50
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void ClearCircularList_d2320(void* self);  // 140cd2320
-extern "C" void sub_140cd1a50(char* self, void* fn, bool b);
-extern "C" void* sub_140cd4fa0(void* self);
+extern "C" void BSTHashMap_Clear(char* self, void* fn, bool b);  // 140cd1a50
+extern "C" void* SoundMessageStack_Clear(void* self);  // 140cd4fa0
 extern "C" void EmptyFunction_d34f0(void*, void*);  // 140cd34f0
 
 namespace {
@@ -88,19 +88,19 @@ extern "C" void sub_140ccd950(Struct_140ccd950_mgr* mgr /* src: GUESS (high) */)
     } while (remaining);
     Struct_140cd50a0* freeStack = (Struct_140cd50a0*)self->freeMessages;  // src: GUESS (medium)
     if (freeStack) {
-        sub_140cd4fa0(freeStack);
+        SoundMessageStack_Clear(freeStack);
         relsz(freeStack, 0x18);
     }
     Struct_140cd50a0* processedStack = (Struct_140cd50a0*)self->processedMessages;  // src: GUESS (medium)
     if (processedStack) {
-        sub_140cd4fa0(processedStack);
+        SoundMessageStack_Clear(processedStack);
         relsz(processedStack, 0x18);
     }
     BSFixedString_Release(&mgr->unk140);
     BSFixedString_Release(&mgr->unk108);
     ClearCircularList_d2320(&mgr->unkE8);
     HashMapTable_Clear(&mgr->unkC0);
-    sub_140cd1a50((char*)&mgr->unk90, (void*)EmptyFunction_d34f0, true);
+    BSTHashMap_Clear((char*)&mgr->unk90, (void*)EmptyFunction_d34f0, true);
     BSTHashMap_Clear_d24e0(&mgr->unk60);
     BSTHashMap_Clear_d2420(&mgr->unk30);
 }

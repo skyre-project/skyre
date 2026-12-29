@@ -1,4 +1,4 @@
-// name: BSScript::Object::ReleaseVariables  // src: GUESS (confidence: low) (walks a 16-byte value array at owner+0x10, recurses into object-typed entries, then DecRef/frees the)
+// name: BSScript::Array::ClearElements  // src: GUESS (confidence: medium) (walks 16 byte variables, recurses into nested arrays, drops object references; ClearRuntimeState calls it)
 // Recursive walk over 16-byte node entries; frees/releases nodes and updates a global once-table.
 #include "types/BSScript__Object.h"
 #include "types/ScriptBoundObjectRef.h"

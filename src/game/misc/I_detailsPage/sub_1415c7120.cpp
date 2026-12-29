@@ -39,9 +39,9 @@ static_assert(sizeof(Struct_1415c7120_self) == 0x198, "Struct_1415c7120_self lay
 extern "C" char DAT_141b58fa0[];
 
 extern "C" long long ScrollBar_StepForward(char* p);  // 1415ea7d0
-extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // DispatchUIEvent
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0: DispatchUIEvent
 extern "C" long long I_detailsPage_SetFocused(DetailsPageEntry* p, bool flag);  // 1415c5000: I_detailsPage::SetFocused
-extern "C" void sub_1415f2070(UI_Button3* self, char flag);  // UI_Button3::SetComponentMode
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* self, char flag);  // 1415f2070: UI_Button3::SetComponentMode
 
 extern "C" long long sub_1415c7120(Struct_1415c7120_self* self, char flag /* src: GUESS (medium) */) {
     if (flag)
@@ -50,11 +50,11 @@ extern "C" long long sub_1415c7120(Struct_1415c7120_self* self, char flag /* src
     unsigned state = self->unk88;  // src: GUESS (high)
     if (state == 3) {
         self->unk88 = 0;
-        sub_1415f2070((UI_Button3*)self->unkE0, 0);
+        UI_Button3_SetHighlighted((UI_Button3*)self->unkE0, 0);
         Struct_1415c7120_items* list = (Struct_1415c7120_items*)self->unk70;  // src: GUESS (low)
         self->unkD0 = 0;
-        sub_1415f2070((UI_Button3*)list->unk00, 1);
-        sub_1415c1cc0(3, str_UIMenuFocus_copy2, 0, 0);
+        UI_Button3_SetHighlighted((UI_Button3*)list->unk00, 1);
+        SendMarketplaceEvent_c1cc0(3, str_UIMenuFocus_copy2, 0, 0);
         return 0;
     }
     if (state == 0) {
@@ -65,9 +65,9 @@ extern "C" long long sub_1415c7120(Struct_1415c7120_self* self, char flag /* src
         if ((int)nextIndex <= count)
             newIndex = nextIndex;
         if (newIndex != curIndex) {
-            sub_1415c1cc0(3, str_UIMenuFocus_copy2, 0, 0);
+            SendMarketplaceEvent_c1cc0(3, str_UIMenuFocus_copy2, 0, 0);
             int countNow = self->unkD4;  // src: GUESS (low)
-            sub_1415f2070((UI_Button3*)*(char**)((char*)self->unk70 + 8 * (unsigned)self->unkD0), 0);
+            UI_Button3_SetHighlighted((UI_Button3*)*(char**)((char*)self->unk70 + 8 * (unsigned)self->unkD0), 0);
             if (newIndex >= countNow) {
                 DetailsPageEntry* owner = (DetailsPageEntry*)self->unk190;  // src: GUESS (low)
                 self->unkD0 = newIndex;
@@ -76,7 +76,7 @@ extern "C" long long sub_1415c7120(Struct_1415c7120_self* self, char flag /* src
             } else {
                 char* items = (char*)self->unk70;  // src: GUESS (low)
                 self->unkD0 = newIndex;
-                sub_1415f2070((UI_Button3*)*(char**)(items + 8 * (unsigned)newIndex), 1);
+                UI_Button3_SetHighlighted((UI_Button3*)*(char**)(items + 8 * (unsigned)newIndex), 1);
                 return 0;
             }
         }

@@ -142,7 +142,7 @@ typedef unsigned long long u64;
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
-extern "C" long long sub_140119620(char** a1, const char* a2, char* a3);
+extern "C" long long UI_detailsPage_AddActionButton(char** a1, const char* a2, char* a3);  // 140119620
 extern "C" void ClearOwnedElementVector(char** v);  // 140131400
 extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
@@ -287,7 +287,7 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
         }
     }
     const char* loc1 = (const char*)StringInternMap_GetOrInsert(str1);
-    sub_140119620(&ctx.page, loc1, (char*)&firstSlot);
+    UI_detailsPage_AddActionButton(&ctx.page, loc1, (char*)&firstSlot);
 
     Struct_1415ca000_item2* item2 = (Struct_1415ca000_item2*)pageState->owner;
     if (item2->unkDB == 0 && (item2->unkCC != 0 || item2->unkE8 != 0)) {
@@ -297,7 +297,7 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
         firstSlot.f.obj = pageState;
         firstSlot.f.self = &firstSlot;
         const char* loc = (const char*)StringInternMap_GetOrInsert("Purchase");
-        sub_140119620(&ctx.page, loc, (char*)&firstSlot);
+        UI_detailsPage_AddActionButton(&ctx.page, loc, (char*)&firstSlot);
     } else if (item2->unkDE != 0) {
         pageState->unk92 = 0;
         if (item2->unkDD != 0) {
@@ -307,7 +307,7 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
             firstSlot.f.obj = pageState;
             firstSlot.f.self = &firstSlot;
             const char* loc = (const char*)StringInternMap_GetOrInsert("Update");
-            sub_140119620(&ctx.page, loc, (char*)&firstSlot);
+            UI_detailsPage_AddActionButton(&ctx.page, loc, (char*)&firstSlot);
         } else if (pageState->unk90 == 0) {
             ctx.slot = &firstSlot;
             firstSlot.f.vtbl = vtbl;
@@ -315,7 +315,7 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
             firstSlot.f.obj = pageState;
             firstSlot.f.self = &firstSlot;
             const char* loc = (const char*)StringInternMap_GetOrInsert("Delete");
-            sub_140119620(&ctx.page, loc, (char*)&firstSlot);
+            UI_detailsPage_AddActionButton(&ctx.page, loc, (char*)&firstSlot);
         } else {
             const char* loc = (const char*)StringInternMap_GetOrInsert("Installed");
             UI_Button3_SetText(((char**)pageState->entryList)[pageState->buttonCount], loc);
@@ -412,7 +412,7 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
                 mod_str = "EnableMod";
             }
             const char* loc = (const char*)StringInternMap_GetOrInsert(mod_str);
-            sub_140119620(&ctx.page, loc, (char*)&secondSlot);
+            UI_detailsPage_AddActionButton(&ctx.page, loc, (char*)&secondSlot);
         }
     }
 
@@ -423,7 +423,7 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
         secondSlot.f.obj = pageState;
         secondSlot.f.self = &secondSlot;
         const char* loc = (const char*)StringInternMap_GetOrInsert("BundlesWithItem");
-        sub_140119620(&ctx.page, loc, (char*)&secondSlot);
+        UI_detailsPage_AddActionButton(&ctx.page, loc, (char*)&secondSlot);
     }
 
     for (uint32_t j = pageState->buttonCount; j < (uint32_t)pageState->selectedIndex; ++j) {

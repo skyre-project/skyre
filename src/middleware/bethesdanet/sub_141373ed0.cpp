@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141373ed0: init HTTP request object for /ugcmods/v2/update_first_party_entitlements, returns self
 #include "types/Struct_14134dc00.h"
+#include "global_names.h"
 struct Q;
 extern "C" char DAT_141af2038[];
 extern "C" char DAT_141afa9d8[];
@@ -22,7 +23,7 @@ extern "C" void* sub_141373ed0(Struct_14134dc00* self, void* a2, void** a3) {
     unsigned char b = 1;
     unsigned char a = 0;
     bnet_Request_ctor_d39a0(self, 0xA, "/ugcmods/v2/update_first_party_entitlements", 1, a, b);
-    self->unk00 = DAT_141af2038;
+    self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
     self->unk23028 = a3[0];
     self->unk23030 = a3[1];

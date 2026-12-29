@@ -117,7 +117,7 @@ extern "C" long long std_optional_dtor_c1fa0(long long* a1);  // 1412c1fa0
 extern "C" void DestroyObject_c2570(void*** a);  // 1412c2570
 extern "C" long long bnet_FixedVector_push_back_c3b90(long long* a1, long long a2);  // 1412c3b90
 extern "C" unsigned int sub_1412e28b0();
-extern "C" long long sub_1412e6950(long long a1, long long a2, long long a3, char** a4);
+extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long a2, long long a3, char** a4);  // 1412e6950
 
 extern "C" void* vtbl_141ad1848[];
 extern "C" void* vtbl_141ad18c8[];
@@ -219,14 +219,14 @@ extern "C" int64_t sub_1412bf090(uint64_t** a1, const char* object /* src: GUESS
         if (object) {
             uint64_t len = bnet_StringLength(object);
             FixedString_Append_71270(str_buf, object, len);
-        } else if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+        } else if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(
                     (void*)3,
                     "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                     "Appending FixedString with nullptr");
             }
-            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                 bnet_ReportLog_bdk_memory(
                     (void*)3,
                     "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
@@ -288,7 +288,7 @@ extern "C" int64_t sub_1412bf090(uint64_t** a1, const char* object /* src: GUESS
         *(void***)(cb + 0x00) = vtbl_141ad18c8;
 
         uint64_t* globalContext = ((uint64_t* (*)()) & sub_1412b71c0)();
-        sub_1412e6950((long long)out_res, *globalContext, (long long)req, (char**)cb);
+        bnet_Mods_SearchPlayerContent((long long)out_res, *globalContext, (long long)req, (char**)cb);
 
         void (*fn1)(uint64_t) = *(void (**)(uint64_t))(cb + 0x88);
         if (fn1)

@@ -18,7 +18,7 @@ struct Struct_1415e4730_owner {
 };
 static_assert(sizeof(Struct_1415e4730_owner) == 0x40, "Struct_1415e4730_owner layout");
 }
-extern "C" void sub_1415e4910(unsigned a, long long* obj, unsigned b, long long c);
+extern "C" void RegisterEventCallbackIfReady(unsigned a, long long* obj, unsigned b, long long c);  // 1415e4910
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int* sub_1415e4730(Struct_1415e4730_record* record /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */, Struct_1415e4730_owner* owner /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
@@ -44,7 +44,7 @@ extern "C" unsigned int* sub_1415e4730(Struct_1415e4730_record* record /* src: G
         if (next) {
             nextResult = (*(long long (**)(void*, long long*))(*(char**)next))(next, frameState);
         }
-        sub_1415e4910(*(unsigned int*)record, frameState, flags, (long long)record);  // src: GUESS (low)
+        RegisterEventCallbackIfReady(*(unsigned int*)record, frameState, flags, (long long)record);  // src: GUESS (low)
         void* ownerSub = owner->unk38;  // src: GUESS (medium)
         if (ownerSub) {
             // Release the owner's sub-object; skip the self-release case when it is the owner itself.

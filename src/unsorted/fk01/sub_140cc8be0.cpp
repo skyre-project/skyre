@@ -1,4 +1,4 @@
-// name: NavMesh_VisitAdjacentFacesRecursive  // src: GUESS (confidence: low) (recursive walk over 3 face edges, plane dot products, per-face state flags, 100-entry visited list)
+// name: hkGskPolytope_FindHorizon  // src: GUESS (confidence: medium) (walks from face to neighbour faces seen by the new vertex and links horizon edges, which hkGskPolytope_ConnectHorizon then uses)
 // sub_140cc8be0: recursive 3-edge face plane clipping and traversal
 #include <stddef.h>
 #include <stdint.h>

@@ -62,12 +62,12 @@ extern "C" void TESObjectREFR_GetLinkedRef(char* a);  // 140302050
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 struct TESObjectREFR;
 extern "C" unsigned int PackageTarget_GetTargType(char* a);  // 1404a5b10
-extern "C" void* sub_14068be20(TESObjectREFR* self);
+extern "C" void* Actor_GetBestFood(TESObjectREFR* self);  // 14068be20
 extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned int type, void* a3);  // 14045c380
 extern "C" unsigned* PackageTarget_GetTargReference(char* a, unsigned* out);  // 1404a6610
 extern "C" TESForm* PackageTarget_GetTargObject(char* a);  // 1404a5b20
 extern "C" unsigned int PackageTarget_GetTargObjectType(char* a);  // 1404a5b40
-extern "C" unsigned int sub_1404a5b60(char* a);
+extern "C" unsigned int PackageTarget_GetTargRefAlias(char* a);  // 1404a5b60
 extern "C" int Actor_GetProcessLevel_af250(char* a);  // 1406af250
 extern "C" void BGSProcessContext_SetNodeSucceeded(char* a);  // 1404965e0
 namespace {
@@ -156,7 +156,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
             case 4: {
                 TESQuest* ptrRef = (TESQuest*)((*params)[1]);  // src: GUESS (low)
                 if (ptrRef) {
-                    unsigned int keyword = sub_1404a5b60(target);  // src: GUESS (low)
+                    unsigned int keyword = PackageTarget_GetTargRefAlias(target);  // src: GUESS (low)
                     unsigned handleStorage;  // src: GUESS (low)
                     unsigned* handle = ptrRef->GetAliasedRef(&handleStorage, keyword);  // src: GUESS (low)
                     RefGuard guard;  // src: GUESS (low)
@@ -167,7 +167,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
                 break;
             }
             case 6: {
-                Struct_140464650_slot* slot = (Struct_140464650_slot*)sub_14068be20((TESObjectREFR*)**params);  // src: GUESS (low)
+                Struct_140464650_slot* slot = (Struct_140464650_slot*)Actor_GetBestFood((TESObjectREFR*)**params);  // src: GUESS (low)
                 data->targetFoodObject = slot->unk00;
                 break;
             }

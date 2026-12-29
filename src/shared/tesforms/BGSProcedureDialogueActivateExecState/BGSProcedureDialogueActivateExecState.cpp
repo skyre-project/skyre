@@ -86,7 +86,7 @@ extern "C" char* BGSTopicSubtypeUnion_ctor(char* a) throw(...);  // 1403ae540
 extern "C" char DAT_1418ca2b0[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" void Actor_EndInterruptPackage(char* self, char quick);  // 140687080
@@ -385,7 +385,7 @@ int BGSProcedureDialogueActivateExecState::RecycleChildren() {
     obj = (IAIWorldLocation*)this->dialogueExecState;
     if (obj) {
         char* key = ((char* (*)(char*))(*(IAIWorldLocation_vtbl**)obj)->IsRefAt)((char*)obj);  // src: GUESS (low)
-        void* mgr = sub_14045adc0();  // src: GUESS (low)
+        void* mgr = BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         unsigned long long found = BSTScatterTable_Lookup_5d070((char*)mgr, (unsigned long long*)key);  // src: GUESS (low)
         if (found) {
             char* foundObj = (char*)found;  // src: GUESS (low)
@@ -587,7 +587,7 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
     stream->LoadDataEndian(&hasThird, 1);
     if (hasThird) {
         void* obj3 = 0;  // src: GUESS (medium)
-        Opaque_1404634d0_mgr3* mgr3 = (Opaque_1404634d0_mgr3*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_1404634d0_mgr3* mgr3 = (Opaque_1404634d0_mgr3*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         u64 fac3 = BSTScatterTable_Lookup_5d070((char*)mgr3, &BGSTypedItem_BGSProcedureDialogueExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium)
         if (fac3)
             obj3 = (*(void* (**)(u64))(*(u64*)fac3 + 8))(fac3);
@@ -732,7 +732,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                                 Actor_RequestRotate_a5bf0(actor, &targetLoc.x, t);
                             }
                         }
-                        Opaque_140463800_mgr* mgr = (Opaque_140463800_mgr*)sub_14045adc0();
+                        Opaque_140463800_mgr* mgr = (Opaque_140463800_mgr*)BGSProcedureTreeExecStateFactory_QInstance();
                         u64 fac = BSTScatterTable_Lookup_5d070((char*)mgr, &BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName);
                         char* created = nullptr;
                         if (fac) {

@@ -59,7 +59,7 @@ extern "C" extern char str_141908530[];
 extern "C" unsigned int TESDataHandler_GetClearingData(TESDataHandler* a);  // 1401c2280
 extern "C" bool BSTScatterTable_int_int_InsertOrAssign(long long param_1, int* param_2, unsigned* param_3);  // 140293160
 extern "C" char BGSSaveLoadChangesMap_GetChanges(void* self, int key, void* arg);  // 1406132c0
-extern "C" void sub_1406137b0(void* self, int key, void* a3);
+extern "C" void BGSSaveLoadChangesMap_SetChanges(void* self, int key, void* a3);  // 1406137b0
 extern "C" char BGSSaveLoadChangesMap_RemoveChanges(void* self, int key);  // 140613850
 extern "C" unsigned char BGSSaveLoadChangesMap_RemoveChangeFlags(void* a1, unsigned int a2, int a3);  // 140613900
 extern "C" void SaveGameWarning(void* a, ...);  // 140614100
@@ -220,12 +220,12 @@ extern "C" char DAT_1420b52dc[];
 extern "C" char DAT_14207b65c[];
 // Opaque_140615400_owned: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140615400_owned;
-extern "C" long long sub_140613050(void* p);
+extern "C" long long BGSSaveLoadChangesMap_dtor(void* p);  // 140613050
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" long long sub_14061f7c0(void* p);
+extern "C" long long BGSSaveLoadHistory_dtor(void* p);  // 14061f7c0
 extern "C" long long BGSSaveLoadFormIDMap_dtor(void* p);  // 140614b40
 extern "C" void BGSSaveLoadQueuedSubBufferMap_dtor(void* p);  // 140638900
 extern "C" long long sub_140612e60(void*);
@@ -574,7 +574,7 @@ void BGSSaveLoadGame::UnloadForm(TESObjectREFR* apForm /* name src: FO4_PDB */, 
     int saveRes = BGSSaveLoadInitialData_SaveInitialData(buf.raw, apForm, info.flags);  // src: GUESS (medium)
     apForm->SaveGame((BGSSaveFormBuffer*)buf.raw);
     sub_14063aee0(&info.buffer, (BGSSaveFormBuffer*)buf.raw);
-    sub_1406137b0(self->changesMap, id, &info);
+    BGSSaveLoadChangesMap_SetChanges(self->changesMap, id, &info);
     if ((unsigned)(saveRes - 5) <= 1) {
         TESObjectCELL* cell = apForm->parentCell;
         TESForm* worldspace = (TESForm*)apForm->GetWorldSpace();  // src: GUESS (medium)
@@ -759,7 +759,7 @@ void BGSSaveLoadGame::Destruct_140615400() {
     Opaque_140615400_owned* owned = (Opaque_140615400_owned*)self->unk330;  // src: GUESS (medium)
     if (owned) {
         // Owned object is torn down, then freed with its 0x38-byte size.
-        sub_140613050(owned);  // ReleaseAndClearEntries
+        BGSSaveLoadChangesMap_dtor(owned);  // ReleaseAndClearEntries
         operator_delete_sized(owned, 0x38);
     }
     if (self->unk318) {
@@ -768,7 +768,7 @@ void BGSSaveLoadGame::Destruct_140615400() {
     }
     BSTArrayBase_dtor_e0ca0(&self->unk328);
     BSTArrayHeapAllocator_dtor(&self->unk318);
-    sub_14061f7c0(&self->unk300[0]);  // ReleasePointerArray
+    BGSSaveLoadHistory_dtor(&self->unk300[0]);  // ReleasePointerArray
     BGSSaveLoadFormIDMap_dtor(&self->unk298[0]);  // TESForm::ResetSubobjects
     BGSSaveLoadQueuedSubBufferMap_dtor(&self->unk208[0]);  // ClearSlotEntries
     sub_140612e60(&self->unk188[0]);
@@ -964,9 +964,9 @@ void BGSSaveLoadGame::CancelInitPackageLocations(TESForm* form /* src: GUESS (hi
     }
 }
 
-// sub_1406160b0  name: BGSSaveLoadGame::CopyFromReference  // src: GUESS (confidence: low) (stack BGSLoadFormBuffer built, passed with two refs to sub_140616160, then freed; caller is PromoteR)
+// sub_1406160b0  name: BGSSaveLoadGame::LoadForm  // src: LE_MAP (matched by reading the code, confidence: high: builds an empty BGSLoadFormBuffer and calls the two-argument LoadForm; LE map has this one-argument overload)
 // sub_1406160b0: build BGSLoadFormBuffer, run sub_140616160, release buffer, return its bool.
-unsigned char BGSSaveLoadGame::CopyFromReference(TESObjectREFR* target /* src: GUESS (low) */) {
+unsigned char BGSSaveLoadGame::LoadForm_160b0(TESObjectREFR* target /* src: GUESS (low) */) {
     SKD_FN(1406160b0);
     BGSSaveLoadGame* formRef /* src: GUESS (low) */ = this;
     LoadBuf loadBuf;  // src: GUESS (medium) BGSLoadFormBuffer on stack

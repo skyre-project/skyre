@@ -10,7 +10,7 @@ struct Struct_140ea4480_p {
 };
 static_assert(sizeof(Struct_140ea4480_p) == 0x23B8, "Struct_140ea4480_p layout");
 }
-extern "C" long long sub_140ea4520(char* p);
+extern "C" long long scePad_SendStartReports(char* p);  // 140ea4520
 extern "C" char DAT_143278cc0[];
 extern "C" char DAT_143281ba0[];
 
@@ -42,7 +42,7 @@ extern "C" long long sub_140ea4480() {
             default:
                 break;
             }
-            result = sub_140ea4520(rec);
+            result = scePad_SendStartReports(rec);
         }
         ++p;
     } while ((char*)p < DAT_143281ba0);

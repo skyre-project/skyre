@@ -37,7 +37,7 @@ static_assert(offsetof(Struct_14058fb30_set, buckets) == 0x18, "buckets");
 extern "C" int _stricmp(const char* a, const char* b);
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" long long BSScatterTable_CheckLoadFactor(void* self);  // 14058f260
-extern "C" unsigned long long sub_14058f790(void* owner, const void* key);
+extern "C" unsigned long long BSTStringHashSet_GetBucketIndex(void* owner, const void* key);  // 14058f790
 extern "C" long long operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 extern "C" char DAT_141b58020;  // empty string used for a null key
@@ -82,7 +82,7 @@ extern "C" long long sub_14058fb30(Struct_14058fb30_set* self /* src: GUESS (med
     Struct_14058fb30_node* node;
     do {
         node = self->head->next;
-        unsigned long long index = sub_14058f790(self, &node->key);
+        unsigned long long index = BSTStringHashSet_GetBucketIndex(self, &node->key);
         Struct_14058fb30_node* where = FindInsertPosition(self, index, node);
 
         if (!where) {

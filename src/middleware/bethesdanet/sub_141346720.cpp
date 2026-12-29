@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::NetworkInterface::~NetworkInterface  // src: GUESS (confidence: low) (destroys the member at +8 and sets the vtable)
 // sub_141346720: ctor-like thunk; init member at +8, set vtable at +0, return vtable.
 
@@ -14,6 +15,6 @@ extern "C" char DAT_141af1a50[];
 
 extern "C" void* sub_141346720(Struct_141346720_self* self) {
     bnet_BlockAllocator_dtor(&self->unk08);
-    *(void**)self = DAT_141af1a50;
-    return DAT_141af1a50;
+    *(void**)self = bnet_impl_IPool_vftable;
+    return bnet_impl_IPool_vftable;
 }

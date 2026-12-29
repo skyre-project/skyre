@@ -1,4 +1,4 @@
-// name: VectorAdd4  // src: GUESS (confidence: low) (4-float addps of two inputs stored to hidden-pointer output; no class context)
+// name: NiQuaternion::operator+  // src: GUESS (confidence: high) (adds four floats and returns by hidden pointer; the spline key code calls it beside NiQuaternion_minus)
 // sub_140ef8ad0: 4-float vector add returning by hidden pointer: *out = *b + *a (movups/addps/movups, unaligned),
 // returns out. A leaf without unwind data (not in functions_all.csv); written from the retail bytes (gaps3,
 // 2026-11-22); retail executed it in a recorded session (coverage):

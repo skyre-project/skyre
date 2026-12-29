@@ -33,7 +33,7 @@ struct Opaque_140484930_mgrA;
 // Opaque_140484930_mgrB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140484930_mgrB;
 extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(void* self, void* keyPtr);  // 14045d070
 extern "C" unsigned long long BSTFactoryManager_GetFactory(void* self, void* pkey);  // 140461a70
 extern "C" void BSTEventSource_RemoveListener(void* a, void* b);  // 140485830
@@ -75,7 +75,7 @@ void** BGSProcedureShoutExecState::Destruct() {
     char* heldB = (char*)this->travelState;  // src: GUESS (medium) (second held object)
     if (heldB) {
         unsigned long long keyB = (*(unsigned long long (**)(char*))(*(char**)heldB + 0x28))(heldB);  // src: GUESS (medium) (key from held object vcall)
-        Opaque_140484930_mgrB* mgrB = (Opaque_140484930_mgrB*)sub_14045adc0();  // src: GUESS (low) (manager that owns the second held object)
+        Opaque_140484930_mgrB* mgrB = (Opaque_140484930_mgrB*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low) (manager that owns the second held object)
         unsigned long long handleB = BSTScatterTable_Lookup_5d070(mgrB, (unsigned long long*)keyB);  // src: GUESS (medium) (handle looked up by key)
         if (handleB)
             (*(void (**)(unsigned long long, char*))(*(char**)handleB + 0x10))(handleB, heldB);

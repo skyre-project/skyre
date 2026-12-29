@@ -43,7 +43,7 @@ struct Struct_14019c840_list {
 };
 static_assert(sizeof(Struct_14019c840_list) == 0x8, "Struct_14019c840_list layout");
 }
-extern "C" void* sub_14019e980(Struct_14019c840* self);
+extern "C" void* LockFreeQueue_FreeRetiredNodes(Struct_14019c840* self);  // 14019e980
 extern "C" void* sub_14019c840(Struct_14019c840_list* listp /* src: GUESS (medium) */, void* nodep /* src: GUESS (medium) */);
 
 extern "C" void* sub_14019c840(Struct_14019c840_list* listp /* src: GUESS (medium) */, void* nodep /* src: GUESS (medium) */) {
@@ -64,6 +64,6 @@ extern "C" void* sub_14019c840(Struct_14019c840_list* listp /* src: GUESS (mediu
     self_->unk20 = node;
     // If the count has reached the head's limit, hand off to the resize routine.
     if (count == head->unk18)
-        return sub_14019e980(self_);
+        return LockFreeQueue_FreeRetiredNodes(self_);
     return head;  // src: GUESS (low)
 }

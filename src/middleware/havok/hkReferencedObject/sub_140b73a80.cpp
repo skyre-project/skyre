@@ -89,9 +89,9 @@ extern "C" void hkVector4_setRotatedDir(void* result, const void* rotation, cons
 extern "C" void hkVector4_setTransformedPos_a71c0(void* dst, void* m, void* v);  // 140aa71c0
 extern "C" void hkVector4_setTransformedInversePos(void* dst, void* m, void* v);  // 140aa7200
 extern "C" void buildLinearJacobian_23430(void* info, void* in, void* out);  // 140c23430
-extern "C" void sub_140c23a40(void* info, void* in, void* out);
+extern "C" void hk1dAngularBilateralConstraintBuildJacobian(void* info, void* in, void* out);  // 140c23a40
 extern "C" void hkBilateralConstraintBuildJacobian(void* info, void* in, void* out);  // 140c23b50
-extern "C" void sub_140c23e50(void* info, void* in, void* out);
+extern "C" void hk1dLinearFrictionBuildJacobian(void* info, void* in, void* out);  // 140c23e50
 
 extern "C" __m128 DAT_1419ba680;  // first helper axis
 extern "C" __m128 DAT_1419ba7e0;  // second helper axis
@@ -175,7 +175,7 @@ extern "C" void sub_140b73a80(Struct_140b73a80_data* self /* src: GUESS (high) *
         friction.pivot[2] = _mm_cvtss_f32(_mm_shuffle_ps(pathOrigin, pathOrigin, 0xAA));
         friction.maxFrictionForce = self->maxFrictionForce;
         friction.runtime = runtime;
-        sub_140c23e50(&friction, in, out);
+        hk1dLinearFrictionBuildJacobian(&friction, in, out);
     }
 
     Struct_140b73a80_linearInfo linear;
@@ -191,10 +191,10 @@ extern "C" void sub_140b73a80(Struct_140b73a80_data* self /* src: GUESS (high) *
         angular.zeroErrorAxisA = tangent;
         angular.constrainedAxis = pivotInWorld.col[1];
         angular.perpZeroErrorAxis = pivotInWorld.col[2];
-        sub_140c23a40(&angular, in, out);
+        hk1dAngularBilateralConstraintBuildJacobian(&angular, in, out);
         angular.constrainedAxis = _mm_xor_ps(pivotInWorld.col[2], kMask_AllS);
         angular.perpZeroErrorAxis = pivotInWorld.col[1];
-        sub_140c23a40(&angular, in, out);
+        hk1dAngularBilateralConstraintBuildJacobian(&angular, in, out);
 
         if (self->angularConstrainedDof == 3) {
             path = self->path;
@@ -204,7 +204,7 @@ extern "C" void sub_140b73a80(Struct_140b73a80_data* self /* src: GUESS (high) *
             angular.zeroErrorAxisA = pivotInWorld.col[2];
             angular.constrainedAxis = pivotInWorld.col[0];
             angular.perpZeroErrorAxis = _mm_xor_ps(binormal, kMask_AllS);
-            sub_140c23a40(&angular, in, out);
+            hk1dAngularBilateralConstraintBuildJacobian(&angular, in, out);
         }
     }
 

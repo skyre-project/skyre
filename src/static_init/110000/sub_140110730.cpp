@@ -24,7 +24,7 @@ struct Str { union { char* p; char buf[16]; }; size_t size; size_t cap; };
 struct Node { char links[0x20]; Str key; };
 
 extern "C" void std_map_lower_bound(void* a1, Node** out, Str* key);  // 140110ae0
-extern "C" Node* sub_140112970(void* a1, Str* a2, Node** out);
+extern "C" Node* std_Tree_Buynode_12970(void* a1, Str* a2, Node** out);  // 140112970
 extern "C" Node** std_Tree_Insert_hint_129d0(void* a1, Node** out, Node* where, Str* key, Node* nn);  // 1401129d0
 extern "C" int crt_memcmp(const void* a, const void* b, size_t n);  // 1415a9804
 extern "C" Node* DAT_14369ad10;
@@ -53,7 +53,7 @@ extern "C" size_t* sub_140110730(Struct_140110730_a1* a1, Str* a2) {
 insert:
     a1 = (Struct_140110730_a1*)a2;
     {
-        Node* nn = sub_140112970(0, a2, (Node**)&a1);
+        Node* nn = std_Tree_Buynode_12970(0, a2, (Node**)&a1);
         std_Tree_Insert_hint_129d0(0, (Node**)&a1, n, &nn->key, nn);  // src: GUESS (confidence: low) (read off the code: member Str*)
     }
     return (size_t*)&a1->unk40;

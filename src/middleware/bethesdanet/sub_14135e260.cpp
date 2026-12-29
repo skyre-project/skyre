@@ -39,22 +39,22 @@ extern "C" char* sub_14135e260(Struct_14135e260_a1* self /* src: GUESS (medium) 
     if (neededLength >= 0) {
         long long n = neededLength;
         if ((unsigned long long)n > 0x3ff && (unsigned long long)(n + 1) > 0x400) {
-            if (!bnet_Logger_IsMuted(*(int*)g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                if (bnet_Logger_IsStarted() && ((int (*)(int))bnet_Logger_GetCategoryLevel)(*(int*)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+            if (!bnet_Logger_IsMuted(*(int*)g_bnet_LogCategory_BdkMemory, 3)) {
+                if (bnet_Logger_IsStarted() && ((int (*)(int))bnet_Logger_GetCategoryLevel)(*(int*)g_bnet_LogCategory_BdkMemory) <= 3)
                     bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3,
                                                        "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                                        "FixedString size exceeded original capacity, memory will be allocated");
-                if (bnet_Logger_GoesToReport(3, *(int*)g_BSPlatform_BNet_FillContentInfo_index))
+                if (bnet_Logger_GoesToReport(3, *(int*)g_bnet_LogCategory_BdkMemory))
                     bnet_ReportLog_bdk_memory((void*)3,
                                               "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                               "FixedString size exceeded original capacity, memory will be allocated");
             }
-            if (!bnet_Logger_IsMuted(*(int*)g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                if (bnet_Logger_IsStarted() && ((int (*)(int))bnet_Logger_GetCategoryLevel)(*(int*)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+            if (!bnet_Logger_IsMuted(*(int*)g_bnet_LogCategory_BdkMemory, 3)) {
+                if (bnet_Logger_IsStarted() && ((int (*)(int))bnet_Logger_GetCategoryLevel)(*(int*)g_bnet_LogCategory_BdkMemory) <= 3)
                     bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3,
                                                        "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                                        "ENABLE_OVERFLOW is not enabled, the string is clamped to original capacity");
-                if (bnet_Logger_GoesToReport(3, *(int*)g_BSPlatform_BNet_FillContentInfo_index))
+                if (bnet_Logger_GoesToReport(3, *(int*)g_bnet_LogCategory_BdkMemory))
                     bnet_ReportLog_bdk_memory((void*)3,
                                               "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                               "ENABLE_OVERFLOW is not enabled, the string is clamped to original capacity");

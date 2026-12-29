@@ -1,4 +1,4 @@
-// name: GetThreadLocalManagerSlot  // src: GUESS (confidence: low) (reads TLS slot via gs:[0x58], then manager+0x128 pair, returns vtable-offset value)
+// name: GetCombatBehaviorContext  // src: GUESS (confidence: medium) (resolves the object pointer at +128 of the thread's current combat behaviour; ranged attack uses it as context)
 #include "types/Struct_14055d960.h"
 #include <intrin.h>
 #include "skd_ints.h"

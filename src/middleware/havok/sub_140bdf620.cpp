@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
+#include "global_names.h"
 
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
@@ -100,9 +101,9 @@ after_resize:
             }
             _mm_storeu_ps((float*)((char*)a3->data + offset), _mm_loadu_ps((const float*)item));
             if (!item[0]) {
-                const char* g = DAT_14326fba8;
+                const char* g = g_strX;
                 const char* s = (const char*)(a1->entries[(int)i * 2] & ~1ULL);
-                size_t len = (uint32_t)BSFixedString_length(&DAT_14326fba8);
+                size_t len = (uint32_t)BSFixedString_length(&g_strX);
                 _strnicmp(s, g, len);
             }
             ++i;

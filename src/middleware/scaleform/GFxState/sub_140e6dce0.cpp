@@ -9,7 +9,7 @@ extern "C" char DAT_141a3fd58[];
 extern "C" char DAT_141a9a998[];
 
 extern "C" void sub_140e6dce0(GFxFontCacheManager* a) {
-    ((void**)a)[0] = DAT_141a3fd58;
+    ((void**)a)[0] = GFxFontCacheManager_vftable;
     GFxFontCacheManagerImpl* v = a->pCache;  // src: SCALEFORM_SDK (GFxFontCacheManager::pCache, Include/GFxLoader.h)
     if (v)
         GFxFontCacheManagerImpl_delete(v, 1);

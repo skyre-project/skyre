@@ -52,9 +52,9 @@ __forceinline void rgb(float* o, unsigned packed) {
 }
 }
 
-// sub_1403070b0  name: TESWaterForm::GetNoiseTexturePath  // src: GUESS (confidence: low) (index 0..3 selects four BSFixedString members at 0x80-0xb0; returns 0 otherwise)
+// sub_1403070b0  name: TESWaterForm::GetNoiseTextureNameLength  // src: LE_MAP (matched by reading the code, confidence: high: returns length of the indexed noise texture's name; LE map and FO4 PDB name)
 // sub_1403070b0 -- address-of selector: index 0..3 -> sub_140eb1380(this + 0x80/0x90/0xa0/0xb0), else 0.
-long long TESWaterForm::GetNoiseTexturePath(int idx) {
+long long TESWaterForm::GetNoiseTextureNameLength(int idx) {
     SKD_FN(1403070b0);
     switch (idx) {
     case 0: return BSFixedString_length((char* const*)(&this->noiseTextures[0].textureName));

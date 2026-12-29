@@ -1,4 +1,4 @@
-// name: bnet::Account::CredentialsAuthenticateRequest::CredentialsAuthenticateRequest  // src: GUESS (confidence: low) (sub_141321020, the start of bnet::Account::CredentialsAuthenticate, builds its request with it)
+// name: bnet::Account::CredentialsAuthenticateRequest::CredentialsAuthenticateRequest  // src: GUESS (confidence: medium) (builds the login operation with user name and password; started by Account CredentialsAuthenticate)
 // sub_1413b7260: constructor of the request that logs a user in with a user name and a password: the steps operation's parts
 // (sub_141431f40, with its extra step), then a callback for the HTTP answer that calls back into this request, the HTTP
 // request itself (sub_141437000) for another share of the session, and the task that runs it while the session is alive.
@@ -51,9 +51,9 @@ extern "C" void DestroyObject_b7860(void* functor);  // 1413b7860: destroys the 
 extern "C" void bnet_DeleteObject_0b720(void* callback);  // 14130b720: deletes a callback
 extern "C" void* bnet_Session_CredentialsAuthRequest_ctor(void* memory, msvc::SharedPointer* session, void* userName, void* password, bnet::OwnedPointer* callback);  // 141437000: the HTTP request; takes the share by value
 extern "C" void bnet_DeleteSessionTokenRequest_b7050(void* request);  // 1413b7050: deletes it
-extern "C" bnet::OwnedPointer* sub_1413e55a0(MadeTask* result, bnet::OwnedPointer* operation, void* unk);  // the task that runs an operation
+extern "C" bnet::OwnedPointer* bnet_MakeHttpTask(MadeTask* result, bnet::OwnedPointer* operation, void* unk);  // 1413e55a0: the task that runs an operation
 extern "C" msvc::SharedPointer* bnet_unknown_GetShared(void* sessionPart, msvc::SharedPointer* result);  // 141305a60: the session, shared
-extern "C" void sub_141382d60(const void** taskOwner, bnet::OwnedPointer* task);  // takes the task over (by value)
+extern "C" void bnet_TaskList_AddTask(const void** taskOwner, bnet::OwnedPointer* task);  // 141382d60: takes the task over (by value)
 
 namespace {
 
@@ -72,7 +72,7 @@ __forceinline Callback* MakeAnswerCallback(LoginRequest* request) {
     bnet::ClearResponse(&callback->params.response);
     callback->params.userData = nullptr;
     callback->hasAnswer = false;
-    callback->vtbl = DAT_141ae91c0;
+    callback->vtbl = bnet_Callback_SessionAuthResult_vftable;
     return callback;
 }
 
@@ -109,13 +109,13 @@ extern "C" LoginRequest* sub_1413b7260(LoginRequest* self, msvc::SharedPointer* 
     MadeTask made;
     made.unk18 = nullptr;
     made.unk20 = nullptr;
-    bnet::OwnedPointer* source = sub_1413e55a0(&made, &request, nullptr);
+    bnet::OwnedPointer* source = bnet_MakeHttpTask(&made, &request, nullptr);
     bnet::OwnedPointer task = *source;
     source->object = nullptr;
     source->deleter = nullptr;
     if (IsSessionAlive(self)) {
         bnet::OwnedPointer handed = task;
-        sub_141382d60(&self->taskOwnerVtbl, &handed);
+        bnet_TaskList_AddTask(&self->taskOwnerVtbl, &handed);
     } else if (task.deleter) {
         task.deleter(task.object);
     }

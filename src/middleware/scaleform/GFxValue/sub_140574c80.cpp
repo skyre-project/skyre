@@ -104,7 +104,7 @@ extern "C" void sub_140574c80(Struct_140574c80_a1* a1, SharedEvent a2, unsigned 
     EventPayload* ev = a2.ptr;
     unsigned int t = ev->type18;
     if (t == 0) {
-        DAT_1420b3f7d = 1;
+        g_bContentMenuHandleNextDetailImageFailure = 1;
         const char* name = &str_Empty_19;
         if (ev->str28) {
             name = ev->str28;
@@ -112,8 +112,8 @@ extern "C" void sub_140574c80(Struct_140574c80_a1* a1, SharedEvent a2, unsigned 
         ImageLoader_MoveEntryToRemoveList((char*)&a1->unk160, name);
     } else if (t == 2 || t == 0x17) {
         *a3 = 0;
-        if (DAT_1420b3f7d != 0) {
-            DAT_1420b3f7d = 0;
+        if (g_bContentMenuHandleNextDetailImageFailure != 0) {
+            g_bContentMenuHandleNextDetailImageFailure = 0;
             GFxValue v19;
             GFxValue v22;
             GFxValue v16;

@@ -41,10 +41,10 @@ extern "C" void sub_141271ac0(Struct_141271ac0_a1* self /* src: GUESS (medium) *
             *(char*)((char*)self + self->unk08 + 0x10) = 0;
         }
     } else {
-        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3)
                 bnet_Logger_Log_bnet_BdkMemoryLogT((void*)(uintptr_t)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
-            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
                 bnet_ReportLog_bdk_memory((void*)(uintptr_t)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
         }
     }

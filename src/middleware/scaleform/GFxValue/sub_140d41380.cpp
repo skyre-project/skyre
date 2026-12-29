@@ -11,7 +11,7 @@ extern "C" char DAT_141a2a6e0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GVClass_141a2a6e0* sub_140d41380(GVClass_141a2a6e0* a1, char a2) {
-    a1->unk10 = GFxLoader_vftable;
+    a1->unk10 = GFxStateBag_vftable;
     GRefCountImplCore_dtor_f3100((void**)a1);
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {

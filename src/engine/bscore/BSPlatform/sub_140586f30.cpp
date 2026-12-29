@@ -63,16 +63,16 @@ static_assert(offsetof(ScrapStrings, size) == 0x18, "ScrapStrings layout");
 extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long long bytes);  // 14010ec50: allocation for std containers
 extern "C" void BSString_Clear(void* self);  // 14010c3b0: BSString = ""
 extern "C" ContentData* BSPlatform_ContentId_ContentId_Copy(ContentData* self, const ContentData* other);  // 140584b00: copy constructor
-extern "C" MarketplaceContent* sub_1405869a0(void* content);  // FindNamedEntry: the store's entry for it, or null
-extern "C" void* sub_14058c5e0(void* content);  // MarketplaceManager::GetOrCreateBundleContent
+extern "C" MarketplaceContent* FindMarketplaceContent(void* content);  // 1405869a0: FindNamedEntry: the store's entry for it, or null
+extern "C" void* MarketplaceContent_GetOrCreate(void* content);  // 14058c5e0: MarketplaceManager::GetOrCreateBundleContent
 extern "C" void* MarketplaceContent_ctor_bde20(MarketplaceContent* self, BSString* id);  // 1415bde20: constructor; the id is passed by value (the callee destroys it)
-extern "C" void sub_14058b1d0(void* content, void* out);  // BSPlatform::BuildModItemData
+extern "C" void BSPlatform_BSUserContent_FillMarketplaceContent(void* content, void* out);  // 14058b1d0: BSPlatform::BuildModItemData
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self);  // 1415bdb80: destructor
-extern "C" char* sub_14011e4b0(MarketplaceContent* self, const char* other);  // copy constructor
+extern "C" char* MarketplaceContent_ctor(MarketplaceContent* self, const char* other);  // 14011e4b0: copy constructor
 extern "C" char* vector_Emplace_reallocate_1de30(void* self, MarketplaceContent* place, MarketplaceContent* item);  // 14011de30: vector::_Emplace_reallocate
 extern "C" void DestroyElementVector_Thunk(void* self);  // 14011cbe0: ~vector
 extern "C" char BSStringArray_Append_17520(void* self, void* text);  // 140117520: vector::push_back
-extern "C" void sub_14058d370(MarketplaceContent* self);
+extern "C" void MarketplaceContent_UpdateBundles(MarketplaceContent* self);  // 14058d370
 extern "C" bool sub_1415bcbc0(MarketplaceContent* self, void* names);  // copies the names of its entries out
 extern "C" char* BSTArrayBase_ctor(void* size);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* size);  // 140ce0ca0
@@ -83,7 +83,7 @@ extern "C" void ClearCircularList_8ed90(void* list);  // 14058ed90: ClearCircula
 extern "C" __declspec(noreturn) void std_Xlength_error_a6ca9(const char* message);  // std::_Xlength_error
 extern "C" void* msvc_Vector_BSString_insert(void* self, void* place, void* first, void* last);  // 14058e7e0: vector::insert(place, first, last)
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* self, void* place, void* value);  // 14011a950: vector::_Emplace_reallocate
-extern "C" void sub_1415bb460(unsigned int event, void* arguments, unsigned int unk);  // BSPlatform::DispatchListenerEvent
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int event, void* arguments, unsigned int unk);  // 1415bb460: BSPlatform::DispatchListenerEvent
 
 namespace {
 
@@ -133,7 +133,7 @@ __forceinline void SendToListeners(unsigned event, void* list, bool tidy) {
     arguments.endOfBlock = nullptr;
     void* argument = list;
     vector_void_ptr_Emplace_reallocate(&arguments, nullptr, &argument);
-    sub_1415bb460(event, &arguments, 0);
+    BSPlatform_DispatchListenerEvent(event, &arguments, 0);
     if (tidy) {
         arguments.Tidy();
     } else if (arguments.first) {
@@ -169,7 +169,7 @@ extern "C" void sub_140586f30(BSTArray<UserContent>* contents /* src: GUESS (hig
     for (UserContent* content = contents->begin(); content != contents->end(); ++content) {
         ContentData copy;
         CopyContentData(&copy, &content->unk0D0);
-        const bool isNew = sub_1405869a0(&copy) == nullptr;
+        const bool isNew = FindMarketplaceContent(&copy) == nullptr;
         BSPlatform_ContentId_dtor(&copy);
 
         BSString id;
@@ -178,13 +178,13 @@ extern "C" void sub_140586f30(BSTArray<UserContent>* contents /* src: GUESS (hig
         id.capacity = 0;
         BSString_Clear(&id);
         StoreId(&id, content);
-        sub_14058c5e0(content);
+        MarketplaceContent_GetOrCreate(content);
 
         BSString idArgument;
         ConstructString(&idArgument, id.text);
         MarketplaceContent record;
         MarketplaceContent_ctor_bde20(&record, &idArgument);
-        sub_14058b1d0(content, &record);
+        BSPlatform_BSUserContent_FillMarketplaceContent(content, &record);
 
         bool flagged = false;
         const size_t entries = (record.unk128.last - record.unk128.first);
@@ -199,7 +199,7 @@ extern "C" void sub_140586f30(BSTArray<UserContent>* contents /* src: GUESS (hig
                 if (added.endOfBlock == added.last) {
                     vector_Emplace_reallocate_1de30(&added, added.last, &record);
                 } else {
-                    sub_14011e4b0(added.last, (const char*)&record);
+                    MarketplaceContent_ctor(added.last, (const char*)&record);
                     ++added.last;
                 }
             }
@@ -208,7 +208,7 @@ extern "C" void sub_140586f30(BSTArray<UserContent>* contents /* src: GUESS (hig
                 InsertName(&nameSet, id.text, &result);
             } else {
                 BSStringArray_Append_17520(&names, &id);
-                sub_14058d370(&record);
+                MarketplaceContent_UpdateBundles(&record);
                 ScrapStrings entryNames;
                 entryNames.scrapHeap = nullptr;
                 entryNames.data = nullptr;

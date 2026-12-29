@@ -1,4 +1,4 @@
-// name: MovementPathManagerAgentAvoidBox::TryCopyEntry  // src: GUESS (confidence: low) (CAS try-lock at +0x10, copies int and refcounted pointer to dst, swaps refs, releases lock)
+// name: MovementAvoidBoxResultSignal::TryGet  // src: GUESS (confidence: high) (Copies the avoid box result out only when it was signalled, then resets the state; polled by the agent)
 // sub_141230670: try-lock a {int, refcounted ptr} record, copy it into a2 (swapping refs), release lock.
 #include "polymorphic_object.h"
 #include <intrin.h>

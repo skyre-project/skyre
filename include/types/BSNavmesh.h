@@ -118,14 +118,14 @@ struct BSNavmesh {
     SKD_METHOD unsigned GetGridIndicesForTriangle(uint16_t triIdx /* src: GUESS (medium) */, clib::BSScrapArray<void>* scrap /* src: GUESS (medium) */); // sub_1411e71f0
     SKD_METHOD void GetTriangleBounds(float* outMin /* src: GUESS (medium) */, float* outMax /* src: GUESS (medium) */); // sub_1411e0e70
     SKD_METHOD __int64 AddEntry(void* value__p);        // sub_1411df380
-    SKD_METHOD uint16_t fk04_UnpackEntrySlotFlags(uint16_t index, uint16_t slot, bool* outFlag1, bool* outFlag2); // sub_1411df5a0
+    SKD_METHOD uint16_t GetCoverData(uint16_t index, uint16_t slot, bool* outFlag1, bool* outFlag2); // sub_1411df5a0
     SKD_METHOD bool GetMatchingEdge_1411e0010(BSNavmeshTriHandle* out /* src: GUESS (medium) */); // sub_1411e0010
-    SKD_METHOD int FindDoorPortalIndex(unsigned short id); // sub_1411e02c0
+    SKD_METHOD int GetDoorPortalArrayIndex(unsigned short id); // sub_1411e02c0
     SKD_METHOD long long Reset(char* context /* src: GUESS (low) */); // sub_1411e0870
     SKD_METHOD unsigned short FindClosestValidTriangle(BSPathingLocation* ctxA /* src: GUESS (low) */, FindTriangleForLocationFilterCheckDeltaZ* ctxB /* src: GUESS (low) */); // sub_1411e2ed0
     SKD_METHOD bool ComputeNavMeshZForLocation_1411e3cc0(void* point__p, __int64* callback /* src: GUESS (low) */, float* outDist /* src: GUESS (medium) */); // sub_1411e3cc0
     SKD_METHOD int GetCellIndexForPoint(const float* point /* src: GUESS (medium) */); // sub_1411e7120
-    SKD_METHOD void GetTriangleVertexPointers(uint16_t triIdx, void* out0__p, void* out1__p, void* out2__p); // sub_1411df890
+    SKD_METHOD void GetTriangleVertices(uint16_t triIdx, void* out0__p, void* out1__p, void* out2__p); // sub_1411df890
 };
 
 static_assert(sizeof(BSNavmesh) == 0x118, "BSNavmesh layout");

@@ -190,8 +190,8 @@ extern "C" void ContainerMenu_RefreshItemList_12a80(void* a1);  // 140912a80
 extern "C" bool BSTArray_BinarySearch_U64(void* a1, void* a2);  // 140914640
 extern "C" bool Inventory3DManager_ToggleItemZoom(char* a1);  // 14093e2a0
 extern "C" unsigned char ItemMenu_InvokeSelectCategory(void* a1, double a2);  // 140942370
-extern "C" double sub_140942450(void* a1);
-extern "C" void* sub_140947110(char* a1, void** a2);
+extern "C" double GetItemCategoryIndex(void* a1);  // 140942450
+extern "C" void* ItemCard_ctor(char* a1, void** a2);  // 140947110
 extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* a1, void** a2);  // 140966cc0
 extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -618,7 +618,7 @@ extern "C" void BSTEventSource_Event_SendEvent_151a0(void* a1, void* a2);  // 14
 extern "C" void BSTEventSource_Event_SendEvent_153e0(void* a1, void* a2);  // 1409153e0
 extern "C" void* ChestsLooted_GetEventSource();  // 140915620
 extern "C" void* ItemsPickpocketed_GetEventSource();  // 140915710
-extern "C" void* sub_140941290(void* a1, unsigned int a2, bool a3);
+extern "C" void* InventoryListUtils_GetTransferExtra(void* a1, unsigned int a2, bool a3);  // 140941290
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -714,23 +714,23 @@ struct Provider_140912a80;
 extern "C" unsigned int TESContainer_GetBlockStolenItems(char* a);  // 1401e0a00
 extern "C" void** TESObjectREFR_GetInventoryChanges(void* a);  // 14022b2c0
 extern "C" InventoryChanges* TESObjectREFR_MakeInventoryChanges(long long param_1);  // 14022b2e0
-extern "C" TESContainer* TESObjectREFR_GetCalcLevel_e8660(char* a1);  // 1402e8660
-extern "C" void sub_1409030c0(__int64* a1, __int64 a2, unsigned int a3, unsigned int a4);
+extern "C" TESContainer* TESObjectREFR_GetContainer(char* a1);  // 1402e8660
+extern "C" void ItemList_SortItemsByValue(__int64* a1, __int64 a2, unsigned int a3, unsigned int a4);  // 1409030c0
 extern "C" void ItemList_QuickSort(long long* a1, long long a2, unsigned int lo, unsigned int hi);  // 140903200
-extern "C" void sub_140903340(long long* a1, long long a2, unsigned int a3, unsigned int a4);
+extern "C" void ItemList_SortItemsByName(long long* a1, long long a2, unsigned int a3, unsigned int a4);  // 140903340
 extern "C" long long ItemList_SetEntryEnabled(char* a1, char* a2);  // 14090f870
 extern "C" void DisableHeavyItemsFunc_FindEncumbrance(char* a1, unsigned* a2);  // 14090fa80
 extern "C" void sub_140913150(void* self);
 extern "C" void ContainerMenu_UpdateDroppedItems(void* self);  // 1409132f0
-extern "C" void sub_140913eb0(void* a1, void* a2, void* a3);
+extern "C" void InventoryListUtils_AddAllItems(void* a1, void* a2, void* a3);  // 140913eb0
 extern "C" long long ItemList_SetStealingFlags(char* a1, char* a2);  // 1409143f0
 extern "C" void ItemList_Update_ByFilter(void* a1, void* a2);  // 1409146d0
-extern "C" long long sub_1409149e0(char* self);
+extern "C" long long InventoryListUtils_ItemChangeComparator_dtor(char* self);  // 1409149e0
 extern "C" void ItemList_CalcItemWeight(char* a1, char* a2);  // 1409401d0
 extern "C" void ItemList_CalcItemValue(void* a1, char* a2);  // 140940240
 extern "C" void ItemList_FindSelectedItem(void* a1, void* a2, void* a3);  // 1409402c0
-extern "C" void* sub_1409413c0(void* a1);
-extern "C" void* BestInClassEquipment_Construct(void* a1);  // 140941ce0
+extern "C" void* InventoryListUtils_ItemChangeComparator_ctor(void* a1);  // 1409413c0
+extern "C" void* InventoryListUtils_TheBestFunctor_ctor(void* a1);  // 140941ce0
 extern "C" long long BestInClass_AddItem(long long a1, long long a2);  // 140941da0
 extern "C" void BestInClassEquipment_MarkItems(char* a1);  // 140941f20
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
@@ -754,14 +754,14 @@ struct RefGuard_140912a80 {
 
 struct Temp56 {
     char buf[0xB0];
-    __forceinline Temp56() { sub_1409413c0(buf); }
-    __forceinline ~Temp56() { sub_1409149e0(buf); }
+    __forceinline Temp56() { InventoryListUtils_ItemChangeComparator_ctor(buf); }
+    __forceinline ~Temp56() { InventoryListUtils_ItemChangeComparator_dtor(buf); }
 };
 
 struct Temp57 {
     char buf[0x230];
-    __forceinline Temp57() { BestInClassEquipment_Construct(buf); }
-    __forceinline ~Temp57() { sub_1409149e0(buf); }
+    __forceinline Temp57() { InventoryListUtils_TheBestFunctor_ctor(buf); }
+    __forceinline ~Temp57() { InventoryListUtils_ItemChangeComparator_dtor(buf); }
 };
 
 struct ItemList_140912a80 {
@@ -964,7 +964,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_14090ff70_v45* cardStorage = (Opaque_14090ff70_v45*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
         curNewItemList = cardStorage;
-        void* newCard = cardStorage ? sub_140947110((char*)cardStorage, &this->uiMovie) : 0;
+        void* newCard = cardStorage ? ItemCard_ctor((char*)cardStorage, &this->uiMovie) : 0;
         *(void**)&this->itemCard = newCard;
 
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1210,7 +1210,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
     case 12: {
         BSUIMessageData* uiMessageInfo = (BSUIMessageData*)msg->data;
         if (uiMessageInfo) {
-            double userEventIndex = sub_140942450(&uiMessageInfo->str);
+            double userEventIndex = GetItemCategoryIndex(&uiMessageInfo->str);
             uint8_t isHandled = 1;
             uint64_t eventName = ((Struct_14090ff70_v4*)uiMessageInfo)->unk10;
             if (eventName == g_strAll) {
@@ -1563,7 +1563,7 @@ bool ContainerMenu::TransferItem(ContainerItemEntry* entry /* src: GUESS (medium
             PlayerCharacter* playerPtr = (*(PlayerCharacter**)&g_pPlayer);  // src: GUESS (low) (player pointer for vtbl call)
             void* entryHandle = entry->boundObject;  // src: GUESS (low) (entry handle)
             void** refrVtbl = *(void***)refr;  // src: GUESS (medium) (ref vtable)
-            Opaque_1409120d0_extra* extra = (Opaque_1409120d0_extra*)sub_140941290(entry, count, true);  // src: GUESS (low) (extra data for transfer)
+            Opaque_1409120d0_extra* extra = (Opaque_1409120d0_extra*)InventoryListUtils_GetTransferExtra(entry, count, true);  // src: GUESS (low) (extra data for transfer)
             Opaque_1409120d0_outResult* outResult;  // src: GUESS (low) (out-param of transfer call)
             ((void (*)(char*, void**, void*, unsigned int, int, void*, char*, void*, void*))((const TESObjectREFR_vtbl*)refrVtbl)->RemoveItem)((char*)refr, (void**)&outResult, entryHandle, count, transferMode, extra, (char*)playerPtr, nullptr, nullptr);
             (*(void (**)(void*, char*))(*(void***)entry->boundObject + 0x4E))(entry->boundObject, (char*)refr);
@@ -1637,7 +1637,7 @@ bool ContainerMenu::TransferItem(ContainerItemEntry* entry /* src: GUESS (medium
                 PlayerCharacter* playerPtr2 = (*(PlayerCharacter**)&g_pPlayer);  // src: GUESS (low) (player pointer for vtbl call)
                 void* entryHandle2 = entry->boundObject;  // src: GUESS (low) (entry handle)
                 void** playerVtbl = *(void***)playerPtr2;  // src: GUESS (medium) (player vtable)
-                Opaque_1409120d0_extra2* extra2 = (Opaque_1409120d0_extra2*)sub_140941290(entry, count, false);  // src: GUESS (low) (extra data for transfer)
+                Opaque_1409120d0_extra2* extra2 = (Opaque_1409120d0_extra2*)InventoryListUtils_GetTransferExtra(entry, count, false);  // src: GUESS (low) (extra data for transfer)
                 Opaque_1409120d0_outEntry* outEntry;  // src: GUESS (low) (out-param of transfer call)
                 ((void (*)(char*, void**, void*, unsigned int, int, void*, char*, void*, void*))((const PlayerCharacter_vtbl*)playerVtbl)->RemoveItem)((char*)playerPtr2, (void**)&outEntry, entryHandle2, count, transferMode2, extra2, (char*)refr, nullptr, nullptr);
             }
@@ -1750,8 +1750,8 @@ void ContainerMenu::RefreshItemList() {
             ctx.faction = 0;
         }
 
-        if (refForm && TESObjectREFR_GetCalcLevel_e8660((char*)refForm)) {
-            TESContainer* inv = TESObjectREFR_GetCalcLevel_e8660((char*)refForm);  // src: GUESS (low)
+        if (refForm && TESObjectREFR_GetContainer((char*)refForm)) {
+            TESContainer* inv = TESObjectREFR_GetContainer((char*)refForm);  // src: GUESS (low)
             ctx.invFlag = TESContainer_GetBlockStolenItems((char*)inv);
         } else {
             ctx.invFlag = 0;
@@ -1760,10 +1760,10 @@ void ContainerMenu::RefreshItemList() {
         ItemList_ClearItems((char*)menu->itemList);
         ctx.isContainer = 0;
         Opaque_140912a80_pPlayer* pPlayer = (Opaque_140912a80_pPlayer*)TESObjectREFR_GetInventoryChanges(g_pPlayer);  // src: GUESS (medium)
-        sub_140913eb0((*(void**)&menu->itemList), (void**)pPlayer, &ctx);
+        InventoryListUtils_AddAllItems((*(void**)&menu->itemList), (void**)pPlayer, &ctx);
         ctx.isContainer = 1;
         InventoryChanges* pCont = TESObjectREFR_MakeInventoryChanges((long long)refForm);  // src: GUESS (medium)
-        sub_140913eb0((*(void**)&menu->itemList), pCont, &ctx);
+        InventoryListUtils_AddAllItems((*(void**)&menu->itemList), pCont, &ctx);
     }
 
     ContainerMenu_UpdateDroppedItems(menu);
@@ -1786,7 +1786,7 @@ void ContainerMenu::RefreshItemList() {
         GFxValue_ObjectInterface_RemoveElements(itemList->unk20, itemList->unk30, 0, -1);
         unsigned int n = itemList->count;  // src: GUESS (low)
         if (n > 1) {
-            sub_140903340((long long*)&itemList->items, (long long)&sortDesc, 0, n - 1);
+            ItemList_SortItemsByName((long long*)&itemList->items, (long long)&sortDesc, 0, n - 1);
             n = itemList->count;
         }
         char** it = n ? itemList->items : nullptr;  // src: GUESS (low)
@@ -1858,7 +1858,7 @@ void ContainerMenu::RefreshItemList() {
             n = itemList->count;
         }
         if (n > 1) {
-            sub_1409030c0((__int64*)&itemList->items, (__int64)&sortDescAlt, 0, n - 1);
+            ItemList_SortItemsByValue((__int64*)&itemList->items, (__int64)&sortDescAlt, 0, n - 1);
             n = itemList->count;
         }
         char** it = n ? itemList->items : nullptr;  // src: GUESS (low)
@@ -1951,8 +1951,8 @@ long long ContainerMenu::AttemptPickpocket() {
         if (actor)
             rec.v11 = actor->RequestDetectionLevel((Actor*)g_pPlayer, 3);
     }
-    if (form && ((TESContainer * (*)(TESObjectREFR * self)) TESObjectREFR_GetCalcLevel_e8660)((TESObjectREFR*)form)) {
-        TESContainer* subObj = ((TESContainer * (*)(TESObjectREFR * self)) TESObjectREFR_GetCalcLevel_e8660)((TESObjectREFR*)form);  // src: GUESS (low)
+    if (form && ((TESContainer * (*)(TESObjectREFR * self)) TESObjectREFR_GetContainer)((TESObjectREFR*)form)) {
+        TESContainer* subObj = ((TESContainer * (*)(TESObjectREFR * self)) TESObjectREFR_GetContainer)((TESObjectREFR*)form);  // src: GUESS (low)
         rec.v13 = ((unsigned int (*)(TESContainer* a))TESContainer_GetBlockStolenItems)(subObj);
     } else {
         rec.v13 = 0;
@@ -1960,10 +1960,10 @@ long long ContainerMenu::AttemptPickpocket() {
     ((void (*)(ItemList* a))ItemList_ClearItems)((ItemList*)menu->unk48);
     rec.v12 = 0;
     unsigned long long handle = ((unsigned long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)g_pPlayer);  // src: GUESS (low)
-    ((long long (*)(char* a, void* b, void* c))sub_140913eb0)((char*)menu->unk48, (void*)handle, &rec);
+    ((long long (*)(char* a, void* b, void* c))InventoryListUtils_AddAllItems)((char*)menu->unk48, (void*)handle, &rec);
     rec.v12 = 1;
     InventoryChanges* inventoryChanges = TESObjectREFR_MakeInventoryChanges((long long)form);  // src: GUESS (medium)
-    long long result = ((long long (*)(char* a, void* b, void* c))sub_140913eb0)((char*)menu->unk48, inventoryChanges, &rec);  // src: GUESS (low)
+    long long result = ((long long (*)(char* a, void* b, void* c))InventoryListUtils_AddAllItems)((char*)menu->unk48, inventoryChanges, &rec);  // src: GUESS (low)
     if (form) {
         unsigned refCount = _InterlockedExchangeAdd((volatile long*)((Struct_140913020_form*)form)->unk28, -1) - 1;  // src: GUESS (medium)
         result = refCount;
@@ -2015,8 +2015,8 @@ void ContainerMenu::UpdatePickpocketItems() {
         ctx.fc = 0;
     }
 
-    if (ref && ref->GetCalcLevel()) {
-        TESContainer* sub = ref->GetCalcLevel();
+    if (ref && ref->GetContainer()) {
+        TESContainer* sub = ref->GetContainer();
         ctx.flag1 = ((unsigned int (*)(TESContainer* a))TESContainer_GetBlockStolenItems)(sub);
     } else {
         ctx.flag1 = 0;

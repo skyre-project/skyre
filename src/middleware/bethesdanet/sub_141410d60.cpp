@@ -348,11 +348,11 @@ extern "C" char sub_141410d60(const char* a1, Struct_141410d60_a2* a2, char* a3,
             unsigned long long n = bnet_StringLength("\"json\" not found in Json");
             FixedString_Append_8baf0((char*)a4, "\"json\" not found in Json", n);
 
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_ResultFromCoreError_int)))) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {
                     bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in ConvertEntries: \"json\" not found");
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in ConvertEntries: \"json\" not found");
                 }
             }

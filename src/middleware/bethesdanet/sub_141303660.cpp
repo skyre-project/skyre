@@ -42,15 +42,15 @@ extern "C" void bnet_SharedMutex_ctor(void** lock);  // 1413821d0: InitializeSRW
 // Player::Player
 static __forceinline void Construct(Player* self) {
     memset(&self->lock, 0, sizeof(Player) - offsetof(Player, lock));
-    self->vtbl = DAT_141ae7aa8;
-    _InterlockedExchangeAdd64(&DAT_1433513f8, 1);
-    self->vtbl = DAT_141ae7ab0;
+    self->vtbl = bnet_Player_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_PlayerCount, 1);
+    self->vtbl = bnet_Player_vftable;
     bnet_SharedMutex_ctor(&self->lock);
     self->unk010.object = nullptr;
     self->unk010.count = nullptr;
     self->unk020 = nullptr;
     self->unk028 = false;
-    long long timeout = DAT_1420d5e40 * kNanosecondsPerMillisecond;
+    long long timeout = g_bnet_TelemetryPlayerTimeoutMs * kNanosecondsPerMillisecond;
     self->deadline = msvc::SteadyNow() + timeout;
     self->unk040 = nullptr;
     self->unk048 = false;

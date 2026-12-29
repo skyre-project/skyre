@@ -2,6 +2,7 @@
 // sub_140aa29b0: TLS-owner-gated critical section wrapper; calls sub_140aa2890 on each strided element (count=a2, stride=a3).
 #include "types/Struct_140aa26b0.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140aa29b0_g: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -17,9 +18,9 @@ extern "C" unsigned int DAT_14325a840;
 extern "C" char* DAT_14325a808;
 
 extern "C" void sub_140aa29b0(char* a1, int a2, int a3) {
-    Struct_140aa26b0* g = (Struct_140aa26b0*)DAT_14325a808;
+    Struct_140aa26b0* g = (Struct_140aa26b0*)hkSingleton_hkReferencedObjectLock_s_instance;
     long long stride = a3;
-    if (g->unk10 == 0 || (unsigned int)(size_t)TlsGetValue(DAT_14325a840) == 0x23DF4554) {
+    if (g->unk10 == 0 || (unsigned int)(size_t)TlsGetValue(hkReferencedObjectLock_s_lockedAll) == 0x23DF4554) {
         if (a2 > 0) {
             long long n = a2;
             do {
@@ -29,12 +30,12 @@ extern "C" void sub_140aa29b0(char* a1, int a2, int a3) {
             } while (n);
         }
     } else {
-        if ((unsigned int)(size_t)TlsGetValue(DAT_14325a840) == 0x23DF4554) {
+        if ((unsigned int)(size_t)TlsGetValue(hkReferencedObjectLock_s_lockedAll) == 0x23DF4554) {
             ++g->unk14;
         } else {
             EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140aa29b0_g*)g)->unk28);
             g->unk14 = 1;
-            TlsSetValue(DAT_14325a840, (LPVOID)(size_t)0x23DF4554);
+            TlsSetValue(hkReferencedObjectLock_s_lockedAll, (LPVOID)(size_t)0x23DF4554);
         }
         if (a2 > 0) {
             long long n = a2;
@@ -45,7 +46,7 @@ extern "C" void sub_140aa29b0(char* a1, int a2, int a3) {
             } while (n);
         }
         if (--g->unk14 <= 0) {
-            TlsSetValue(DAT_14325a840, nullptr);
+            TlsSetValue(hkReferencedObjectLock_s_lockedAll, nullptr);
             LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140aa29b0_g*)g)->unk28);
         }
     }

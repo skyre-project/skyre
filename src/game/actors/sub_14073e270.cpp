@@ -4,11 +4,11 @@
 
 // Opaque_14073e270_listener: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14073e270_listener;
-extern "C" void* sub_14076f150(void*);
+extern "C" void* RelationshipChange_GetEventSource(void*);  // 14076f150
 extern "C" long long ListenerSet_Remove_74060(void*, Opaque_14073e270_listener*);  // 140774060
 
 // sub_140774060 is ListenerSet::Remove (known name, comment only).
 extern "C" long long sub_14073e270(Opaque_14073e270_listener* listener /* src: GUESS (low) */) {
-    Struct_1407705e0* set = (Struct_1407705e0*)sub_14076f150(listener);  // src: GUESS (low)
+    Struct_1407705e0* set = (Struct_1407705e0*)RelationshipChange_GetEventSource(listener);  // src: GUESS (low)
     return ListenerSet_Remove_74060(set, listener);
 }

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkTempDetectAllocator::init  // src: GUESS (confidence: medium) (stores the allocators, makes the global stack tracer if there is none and starts the call tree with it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c77070: store init args into object, lazily create global singleton, tail-call init on +0x58.
@@ -27,15 +28,15 @@ extern "C" void sub_140c77070(Struct_140c77070_a1* self, void* a2, void* output 
     self->unk48 = a2;
     self->unk90 = output;
     self->unk98 = outputUserData;
-    void* v = DAT_14325b9b0;
+    void* v = hkSingleton_hkStackTracer_s_instance;
     self->unk58 = v;
     if (!v) {
         void* r = hkStackTracer_getSharedInstance();
         self->unk58 = r;
         void* fileStream = r;
-        if (DAT_14325b9b0)
-            RefCountedObject_Release(DAT_14325b9b0);
-        DAT_14325b9b0 = fileStream;
+        if (hkSingleton_hkStackTracer_s_instance)
+            RefCountedObject_Release(hkSingleton_hkStackTracer_s_instance);
+        hkSingleton_hkStackTracer_s_instance = fileStream;
     }
     hkReferencedObject_AddReference((char*)self->unk58);
 }

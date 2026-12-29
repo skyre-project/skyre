@@ -1,4 +1,4 @@
-// name: BSTArray<BSPathingLocation,BSTArrayHeapAllocator>::Add  // src: FO4_PDB (?Add@?$BSTArray@VBSPathingLocation@@VBSTArrayHeapAllocator@@@@QEAAIAEBVBSPathingLocation@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 18.8, 10.2 above the next one)
+// name: BSTArray<BSPathingLocation,BSTArrayHeapAllocator>::Add  // src: GUESS (confidence: high) (reserves one slot, copy constructs a BSPathingLocation there and returns the index)
 // Array slot find (BSTArray-style, 0x30-byte elements): locate via allocator functor, then forward element to sub_1411b6600.
 #include "types/_nested.h"
 #include <windows.h>

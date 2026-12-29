@@ -9,13 +9,13 @@ struct Struct_141105450_result {
 };
 static_assert(sizeof(Struct_141105450_result) == 0xA8, "Struct_141105450_result layout");
 }
-extern "C" long long sub_141104fb0(void* a1, void* a2);
+extern "C" long long hkbBehaviorClient_getCharacterStateById(void* a1, void* a2);  // 141104fb0
 extern "C" long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* a1, long long a2, unsigned a3);  // 140aa6960
 
 struct Opaque_141105450_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_141105450_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_141105450(Opaque_141105450_a1* a1, Opaque_141105450_a2* a2, short nodeId /* src: GUESS (medium) */) {
-    Struct_141105450_result* result = (Struct_141105450_result*)sub_141104fb0(a1, a2);
+    Struct_141105450_result* result = (Struct_141105450_result*)hkbBehaviorClient_getCharacterStateById(a1, a2);
     if (result)
         return hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(result->unkA0, nodeId, 0);
     return (long long)result;

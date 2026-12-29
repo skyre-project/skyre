@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 extern "C" void* MovementPathManagerArbiter_GetStaticName();  // 1411d34e0
 extern "C" void BSTHashMap_Insert_d54e0(void* table, void* key, void** creatorRef, char* flag);  // 1411d54e0
-extern "C" void sub_141220970(char mode, void* key);
+extern "C" void MovementArbiter_RegisterSaveType(char mode, void* key);  // 141220970
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -34,7 +34,7 @@ extern "C" int sub_1400f1870() {
         char flag;
         BSTHashMap_Insert_d54e0(MovementControllerAI_LoadSet_static_data_3, key, &ref, &flag);
         DAT_143350998 = (void*)AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_vftable;
-        sub_141220970(0x1, key);
+        MovementArbiter_RegisterSaveType(0x1, key);
         goto done;
     init:
         crt_Init_thread_header(&MovementControllerAI_LoadSet_guard);

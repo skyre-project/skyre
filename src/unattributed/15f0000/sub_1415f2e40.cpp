@@ -10,10 +10,10 @@ struct Struct_1415f2e40_self {
 };
 static_assert(sizeof(Struct_1415f2e40_self) == 0xB0, "Struct_1415f2e40_self layout");
 }
-extern "C" void sub_1415c1c10(unsigned code);
+extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
 
 extern "C" void sub_1415f2e40(Struct_1415f2e40_self* self /* src: GUESS (high) */) {
-    sub_1415c1c10(0x4cu);
+    SendMarketplaceEvent(0x4cu);
     self->unkA8 = 0;
     self->unkA0 = 0;
 }

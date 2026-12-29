@@ -12,7 +12,7 @@ extern "C" u64 StringIntern_GetOrAdd(const char*, const char*);  // 1401138a0
 extern "C" u64* StringInternMap_CreateNode(char, u64*, u64**);  // 140116010
 extern "C" void MapU64_InsertHint(char, u64**, u64*, u64*, u64*);  // 140116050
 extern "C" long long* std_string_assign_0d1b0(void*, const void*, unsigned long long);  // 14010d1b0
-extern "C" void sub_1415c1cc0(int, const char*);
+extern "C" void SendMarketplaceEvent_c1cc0(int, const char*);  // 1415c1cc0
 
 #define ISNIL(p) (*(char*)((long long)(p) + 0x19))
 
@@ -53,7 +53,7 @@ extern "C" u64* sub_1415c0f90(const char* s /* src: GUESS (high) */) {
         u64 len = -1;  // src: GUESS (high) (strlen counter)
         do { ++len; } while (s[len] != 0);
         std_string_assign_0d1b0(node + 5, s, len);  // assign string into node
-        sub_1415c1cc0(0x21, s);  // logging hook, kept as-is
+        SendMarketplaceEvent_c1cc0(0x21, s);  // logging hook, kept as-is
         head = g_pNode_3;
         node = lb(head, (u64*)head[1], key);
         if (node == head) {

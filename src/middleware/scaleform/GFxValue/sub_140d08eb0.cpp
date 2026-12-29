@@ -1,4 +1,4 @@
-// name: GASStringManager_CreateString  // src: GUESS (confidence: low) (makes a string from a text and stores it, counted)
+// name: GASString::operator=  // src: GUESS (confidence: high) (makes a string node from the C text, releases the old node and keeps the new one)
 // locals: src: GUESS (confidence: medium) (named from their use)
 
 namespace {

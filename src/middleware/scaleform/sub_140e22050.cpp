@@ -169,7 +169,7 @@ extern "C" long long GCompoundShape_AddCurve(long long* a1, float a2, float a3, 
 extern "C" long long GCompoundShape_BeginPath_629a0(long long a1, int a2, int a3, int a4, float a5, float a6);  // 140e629a0
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
 extern "C" bool GCompoundShape_PointInShape(const PathContainer* a1, float x, float y, bool nonZero);  // 140e630a0
-extern "C" void sub_140e636a0(float* a1, float a2);
+extern "C" void GCompoundShape_SetCurveTolerance(float* a1, float a2);  // 140e636a0
 extern "C" void sub_140e84130(void* stroker, void* srcPath, void* dstPath, bool closed);
 
 extern "C" bool sub_140e22050(char* a1, Struct_140e22050_v6* a2, float* a3, float a4, float a5) {
@@ -227,8 +227,8 @@ extern "C" bool sub_140e22050(char* a1, Struct_140e22050_v6* a2, float* a3, floa
                                 helper = (Struct_140e22050_helper*)GFxRenderGenStroker_ctor(mem);
                             else
                                 helper = nullptr;
-                            sub_140e636a0(&helper->unk50, 20.0f);
-                            sub_140e636a0((float*)&helper->unkC0, helper->unk50);
+                            GCompoundShape_SetCurveTolerance(&helper->unk50, 20.0f);
+                            GCompoundShape_SetCurveTolerance((float*)&helper->unkC0, helper->unk50);
                         }
                         GCompoundShape_BeginPath_629a0((long long)&helper->unk50, -1, -1, ls - 1, x0, y0);
                     }

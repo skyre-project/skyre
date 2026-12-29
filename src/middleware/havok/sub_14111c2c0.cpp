@@ -1,4 +1,4 @@
-// name: hkGeomConvexHullBuilder::calculatePerpendicularDirection  // src: GUESS (confidence: low) (helper of the hull builder's extreme-vertex search sub_14111c0e0; returns a unit vector perpendicular to the segment a-b)
+// name: hkGeomConvexHullBuilder::getPlaneEquationZaxis  // src: GUESS (confidence: high) (two points in, a normal perpendicular to their segment out; first step of the common tangent search)
 // sub_14111c2c0: writes a unit direction perpendicular to a - b. When a and b nearly share x and y, the segment is
 // close to the z axis and the result is (1, 0, 0) x (a - b), normalised. Otherwise the normalised segment is crossed
 // with the y axis, or with the z axis when that cross is too short, and the result is normalised.

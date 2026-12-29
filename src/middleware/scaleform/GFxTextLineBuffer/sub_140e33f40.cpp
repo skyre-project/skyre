@@ -48,7 +48,7 @@ struct Struct_140e33f40_unk00 {
 };
 }
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
-extern "C" void sub_140d4fb80(void*);
+extern "C" void GFxFontHandle_Release(void*);  // 140d4fb80
 extern "C" char GHighlighterPosIterator_IsFinished(void*);  // 140e77690
 namespace {
 #pragma pack(push, 1)
@@ -69,7 +69,7 @@ extern "C" void sub_140e33f40(Struct_140e087c0_1* self /* src: GUESS (high) */) 
             if (((unsigned char)(recFlags >> 13)) & 1) {
                 int* ref = *((int**)self->unk10);  // src: GUESS (medium)
                 if (ref != 0) *ref = *ref + 1;
-                if (((void*)self->unk80) != 0) sub_140d4fb80(((void*)self->unk80));
+                if (((void*)self->unk80) != 0) GFxFontHandle_Release(((void*)self->unk80));
                 (*(void**)&self->unk80) = ref;
                 self->unk10 = ((char*)self->unk10) + 8;
             }

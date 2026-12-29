@@ -38,7 +38,7 @@ extern "C" void RefCountedObject_Release(void* p);  // 140aa2890
 }  // namespace
 extern "C" void* sub_140ab3cd0() {
     ArrData a;
-    Struct_140ab3cd0_v0* v0 = (Struct_140ab3cd0_v0*)DAT_14325b800;
+    Struct_140ab3cd0_v0* v0 = (Struct_140ab3cd0_v0*)hkSingletonInitList;
     a.data = (void**)a.inl;
     a.count = 0;
     a.cap = 0x80000080;

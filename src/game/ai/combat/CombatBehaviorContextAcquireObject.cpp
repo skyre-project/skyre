@@ -22,7 +22,7 @@ struct Struct_140876280_oldRef {
 };
 static_assert(sizeof(Struct_140876280_oldRef) == 0xC, "Struct_140876280_oldRef layout");
 }
-extern "C" void sub_140875cb0(void* a, BGSLoadGameBuffer* b);
+extern "C" void CombatAcquireItem_LoadGame(void* a, BGSLoadGameBuffer* b);  // 140875cb0
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct TESForm;
 struct TESObjectREFR;
@@ -50,8 +50,8 @@ extern "C" void CombatBehaviorContextAcquireWeapon_SaveGame(CombatTargetSaveReco
 void* CombatBehaviorContextAcquireObject::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140876280);
     Struct_140875cb0* self /* src: GUESS (medium) */ = (Struct_140875cb0*)this;
-    sub_140875cb0(self, stream);
-    sub_140875cb0(&self->unk18[0], stream);
+    CombatAcquireItem_LoadGame(self, stream);
+    CombatAcquireItem_LoadGame(&self->unk18[0], stream);
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_140876280_oldRef* oldRef = (Struct_140876280_oldRef*)self->unk30;  // src: GUESS (medium)
     if ((void*)oldRef != newRef) {
@@ -69,7 +69,7 @@ void* CombatBehaviorContextAcquireObject::LoadGame(BGSLoadGameBuffer* stream /* 
     return newRef;  // src: GUESS (low)
 }
 
-// sub_140875cb0  name: CombatBehaviorContextAcquireObject::Load  // src: GUESS (confidence: low) (reads form IDs from buffer, casts to refs, creates a handle, then reads 4 bytes; a load routine in c)
+// sub_140875cb0  name: CombatAcquireItem::LoadGame  // src: GUESS (confidence: high) (reads reference handle, bound object and radius from the load buffer, called from LoadGame of the acquire behaviours)
 // sub_140875cb0: resolves two RTTI-cast form values from s into out record a1 (+0 dword, +8 qword), then copies 4 bytes to a1+0x10.
 void CombatBehaviorContextAcquireObject::Load(BGSLoadGameBuffer* s /* src: GUESS (medium) */) {
     SKD_FN(140875cb0);

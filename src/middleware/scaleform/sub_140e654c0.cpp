@@ -224,7 +224,7 @@ extern "C" long long GArray_GFxFillStyle_dtor_25000(void* a1);  // 140e25000
 extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long a2);  // 140e2bf20
 extern "C" long long GCompoundShape_BeginPath_628b0(char* self, int a2, int a3, int a4);  // 140e628b0
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
-extern "C" void sub_140e636a0(void* a1, float a2);
+extern "C" void GCompoundShape_SetCurveTolerance(void* a1, float a2);  // 140e636a0
 extern "C" long long GFxMesh_AddTriangles(char* a1, int a2, char* a3);  // 140e65120
 extern "C" long long GFxMesh_Display(char* a1, GFxDisplayContext* a2, char* a3, unsigned int a4, unsigned int a5, unsigned int a6, float a7, char* a8, char a9);  // 140e66a90
 extern "C" void GArrayDataBase_GFxFillStyle_PushBack(void* a1, void* a2);  // 140e678f0
@@ -848,7 +848,7 @@ extern "C" char sub_140e654c0(
                 unk20->unk104 = (lineStyle->MiterSize);
             }
 
-            sub_140e636a0(&unk20->unk80, scaleMultiplier * errorTolerance);
+            GCompoundShape_SetCurveTolerance(&unk20->unk80, scaleMultiplier * errorTolerance);
             TessellateCompoundShapePaths(&unk20->unkF0, &unk20->unk10, *(unsigned int*)self, &unk20->unk80, 1);
 
             unk20->unk130 = 0;

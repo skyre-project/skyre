@@ -27,9 +27,9 @@ extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void sub_1412f9f40(char* a1);
+extern "C" void bnet_ServerAddress_dtor(char* a1);  // 1412f9f40
 extern "C" void* bnet_ServerAddress_assign_83fd0(void* a1, void* a2);  // 141383fd0
-extern "C" long long sub_1413d2c80(void* a1, void* a2);
+extern "C" long long bnet_HttpConnection_ctor(void* a1, void* a2);  // 1413d2c80
 extern "C" long long bnet_HttpConnection_dtor(void* a1);  // 1413d2cf0
 extern "C" void std_vector_Emplace_reallocate_e38c0(void* a1, void* a2, void* a3);  // 1413e38c0
 extern "C" long long std_vector_bnet_ConnectionEntry_Reallocate(long long* self, long long idx);  // 1413e5010
@@ -49,19 +49,19 @@ extern "C" void sub_1413e50f0(__int64* a1, Struct_1413e50f0_a2* a2) {
     if (newSize <= 0x14) {
         uint64_t off = newSize * 0x680;
         bnet_ServerAddress_assign_83fd0((char*)a1 - 0x660 + off, a2);
-        sub_1413d2c80((char*)a1 - 0x218 + off, &a2->unk448);
+        bnet_HttpConnection_ctor((char*)a1 - 0x218 + off, &a2->unk448);
         ++a1[3];
         return;
     }
 
-    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(
                 (void*)3,
                 "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
                 "FixedVector size exceeded original capacity, memory will be allocated");
         }
-        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
             bnet_ReportLog_bdk_memory(
                 (void*)3,
                 "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
@@ -86,7 +86,7 @@ extern "C" void sub_1413e50f0(__int64* a1, Struct_1413e50f0_a2* a2) {
                 std_vector_Emplace_reallocate_e38c0(a1, end, src);
             } else {
                 bnet_ServerAddress_assign_83fd0(end, src);
-                sub_1413d2c80(&end->unk448, src + 0x448);
+                bnet_HttpConnection_ctor(&end->unk448, src + 0x448);
                 a1[1] += 0x680;
             }
             count = a1[3];
@@ -99,7 +99,7 @@ extern "C" void sub_1413e50f0(__int64* a1, Struct_1413e50f0_a2* a2) {
         char* p = (char*)(a1 + 4);
         do {
             bnet_HttpConnection_dtor(p + 0x448);
-            sub_1412f9f40(p);
+            bnet_ServerAddress_dtor(p);
             ++j;
             p += 0x680;
         } while (j < (uint64_t)a1[3]);

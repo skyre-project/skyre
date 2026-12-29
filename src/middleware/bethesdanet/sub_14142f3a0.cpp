@@ -178,11 +178,11 @@ extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, c
     if (call_e6bd0(a1, "status", &status_node) != 0) {
         *a3 = 0x1000000010001ULL;
         FixedText512_Format(a4, "ConvertAccountInfoResult: \"status\" not found");
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                 bnet_Log_BDK_Internal((void*)1, "JSON response error in ConvertInfoResult: \"status\" not found");
             }
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                 bnet_ReportLog_bdk_internal((void*)1, "JSON response error in ConvertInfoResult: \"status\" not found");
             }
         }
@@ -197,11 +197,11 @@ extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, c
         if (!ReadJsonString_ee180((void**)&ctx1, "status.account_type", &s_type, 0, 0)) {
             *a3 = 0x1000000010001ULL;
             FixedText512_Format(a4, "ConvertInfoResult: \"account_type\" not found");
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in ConvertInfoResult: \"account_type\" not found");
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in ConvertInfoResult: \"account_type\" not found");
                 }
             }

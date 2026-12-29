@@ -11,7 +11,7 @@ extern "C" char DAT_141954428[];
 
 extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void) throw(...);  // 140861130
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode) throw(...);  // 140ce2240
-extern "C" unsigned sub_1408c2230(void) throw(...);
+extern "C" unsigned CombatPathingGoalPolicyExitWater_GetClassType(void) throw(...);  // 1408c2230
 
 namespace {
 __forceinline unsigned HashName_1408c2050(const char* name) {
@@ -22,7 +22,7 @@ __forceinline unsigned HashName_1408c2050(const char* name) {
 // The key: the name's hash combined with the two other ids.
 __forceinline unsigned ComputeType_1408c2050() {
     const unsigned name = HashName_1408c2050(str_CombatPathingRequestGeneric);
-    return sub_1408c2230() ^ CombatNavmeshSearch_GetSearchPolicy() ^ name;
+    return CombatPathingGoalPolicyExitWater_GetClassType() ^ CombatNavmeshSearch_GetSearchPolicy() ^ name;
 }
 }
 

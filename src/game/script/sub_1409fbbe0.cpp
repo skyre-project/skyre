@@ -12,7 +12,7 @@
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" bool sub_1409af400(void* a, void* b, void* c);
+extern "C" bool SkyrimScript_AnimCallbackMgr_AddEvent(void* a, void* b, void* c);  // 1409af400
 extern "C" void* DAT_143258ee8;
 
 namespace {
@@ -46,7 +46,7 @@ extern "C" char sub_1409fbbe0(BSScript__Internal__VirtualMachine* self /* src: G
         BSFixedString_ctor_b1040(&eventKey, (void*)eventName);
         formId = obj->formID;
         BSFixedString_ctor_b1040(&keyName, &eventKey);
-        char ok /* src: GUESS (low) */ = sub_1409af400(GameScript_AnimCallbackMgr_pInstance, &formId, (void*)registrationId);
+        char ok /* src: GUESS (low) */ = SkyrimScript_AnimCallbackMgr_AddEvent(GameScript_AnimCallbackMgr_pInstance, &formId, (void*)registrationId);
         return ok;  // src: GUESS (low)
     } else {
         ((void (*)(void*, const char*, unsigned, int, long long))(*(const BSScript__Internal__VirtualMachine_vtbl**)self)->PostErrorToLogger_2)(

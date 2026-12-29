@@ -5,7 +5,7 @@
 // Opaque_14056cbd0_shapeB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14056cbd0_shapeB;
 extern "C" unsigned DAT_1432049a4;
-extern "C" bool sub_14056cbd0(void* p, void* q);
+extern "C" bool CombatMathUtilities_CheckIntersection(void* p, void* q);  // 14056cbd0
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_14056f480(float* params /* src: GUESS (low) */, Opaque_14056cbd0_shapeB* other /* src: GUESS (low) */) {
@@ -20,5 +20,5 @@ extern "C" unsigned int sub_14056f480(float* params /* src: GUESS (low) */, Opaq
     key[8] = params[5];
     // key[7] = squared length of params[6..8]
     key[7] = (params[7] * params[7] + params[6] * params[6]) + params[8] * params[8];
-    return (unsigned int)(bool)(sub_14056cbd0(key, other));
+    return (unsigned int)(bool)(CombatMathUtilities_CheckIntersection(key, other));
 }

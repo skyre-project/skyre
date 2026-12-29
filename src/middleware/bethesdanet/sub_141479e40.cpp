@@ -51,9 +51,9 @@ extern "C" char* sub_141479e40(Struct_141479e40_self* self, char flags) {
         self->unk50 = nullptr;
         self->unk58 = nullptr;
     }
-    self->unk18 = DAT_141ae8920;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    *(void**)self = DAT_141afd3e0;
+    *(void**)self = bnet_Job_vftable;
     if (flags & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x118);
     return (char*)self;

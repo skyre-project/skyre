@@ -1105,7 +1105,7 @@ void hkp3AxisSweep::set32BitOffsetAndScale(void* offLow__p, void* offHigh__p, vo
     *(__m128*)a1->unkA0 = *scale;
     __m128 lo = *offLow;
     *(__m128*)a1->unk50 = lo;
-    *(__m128*)a1->unk60 = _mm_add_ps(_mm_mul_ps(_mm_loadu_ps((const float*)DAT_141a10040), span), lo);
+    *(__m128*)a1->unk60 = _mm_add_ps(_mm_mul_ps(_mm_loadu_ps((const float*)kVec4_Inv65532), span), lo);
 
     __m128 zero = _mm_setzero_ps();
     __m128 vone = _mm_set_ss(one);
@@ -1119,7 +1119,7 @@ void hkp3AxisSweep::set32BitOffsetAndScale(void* offLow__p, void* offHigh__p, vo
     *(__m128*)a1->unk60 = clear_w(*(__m128*)a1->unk60, zero);
 }
 
-// sub_140c10f90  name: hkp3AxisSweep_UpdateNodeEndPoints  // src: GUESS (confidence: low) (for a node index goes through its end points on the axes and writes the node's new index into them)
+// sub_140c10f90  name: hkp3AxisSweep::_fixDeterministicOrderAfterNodeIdWasDecreased  // src: GUESS (confidence: high) (re-sorts equal end points of a node after its id moved down; called by defragment and removal)
 // sub_140c10f90: unlink/relink record a2 across six 16-bit index fields in the 0x18-byte record table (a1[0x16]).
 // locals: src: GUESS (confidence: medium) (named from their use)
 long long hkp3AxisSweep::sub_140c10f90(unsigned int a2) {

@@ -12,7 +12,7 @@ extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void** sub_141306210(void* a1, void** out /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x2c0);
     move_constructor_03770(memory, a1);
-    *(void**)memory = DAT_141ae7b00;
+    *(void**)memory = bnet_Callback_void_t_Message_vftable;
     out[1] = (void*)bnet_DeleteObject_029b0;
     out[0] = memory;
     return out;

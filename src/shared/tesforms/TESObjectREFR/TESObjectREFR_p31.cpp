@@ -236,7 +236,7 @@ struct Pair {
 }
 extern "C" void* DefaultAllocator_Allocate(void* pool, unsigned int size);  // 140ce3e60
 extern "C" void BSTDeque_Clear(char* self);  // 14021eab0
-extern "C" void sub_1402dd640(TESObjectREFR* self);
+extern "C" void LOADED_REF_DATA_ClearReplayDelayA(TESObjectREFR* self);  // 1402dd640
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec /* src: GUESS (low) record pointer passed to ReleaseOwnedBuffer */);  // 140ce2900
 namespace {
@@ -434,11 +434,11 @@ extern "C" char desc_1420df628[];
 extern "C" const float DAT_1417fde5c;
 extern "C" float DAT_1420a0298;
 
-// sub_140279200  name: TESObjectREFR::SetModelHandle  // src: LE_MAP (?SetModelHandle@TESObjectREFR@@QAEXAAV?$BSTSmartPointer@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@UHandleOPol@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@2@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 3.5 above the next one)
+// sub_140279200  name: TESObjectREFR::SetModelHandle  // src: GUESS (confidence: medium) (moves the model database handle into a queue in loadedData; Clone3D and LoadGraphics call it after loading)
 // sub_140279200 -- append an 0x88-byte node to the queue at p1+0x68: reuse the free-list head (+0x48) or allocate
 // via sub_140ce3e60 when the tail block is full (+0x40 / +0x50), link it, bump the count (+0x60) and move the
 // write cursor (+0x50) forward; then transfer *p2 into the node and clear *p2.
-void TESObjectREFR::SetModelHandle(void** item /* src: GUESS (medium) */) {
+void TESObjectREFR::SetModelHandle_79200(void** item /* src: GUESS (medium) */) {
     SKD_FN(140279200);
     Struct_140279200_loadedData* loadedData = (Struct_140279200_loadedData*)this->loadedData;
     if (loadedData == nullptr) {
@@ -472,7 +472,7 @@ void TESObjectREFR::SetModelHandle(void** item /* src: GUESS (medium) */) {
 // sub_1402dd590  name: TESObjectREFR::ReleaseOwnedData  // src: GUESS (confidence: medium) (releases refcounted members at +0x70/+0x68, tears down +0x30 sub-object, resets +0x10 record; looks )
 void TESObjectREFR::ReleaseOwnedData() {
     SKD_FN(1402dd590);
-    sub_1402dd640(this);
+    LOADED_REF_DATA_ClearReplayDelayA(this);
     LOADED_REF_DATA* holder = (LOADED_REF_DATA*)*(char**)&this->extraList;  // src: GUESS (low) pointer stored in extraList slot
     if (holder && _InterlockedExchangeAdd((volatile long*)&holder->unk00.data, -1) == 1)
         ((NiRefObject*)holder)->DeleteThis();

@@ -1,4 +1,4 @@
-// name: ArrayQuickSortRecursive<TESForm *,TESForm::FormSortFunc,BSTArrayHeapAllocator>  // src: FO4_PDB (??$ArrayQuickSortRecursive@PEAVTESForm@@UFormSortFunc@1@VBSTArrayHeapAllocator@@@@YAXAEAV?$BSTArray@PEAVTESForm@@VBSTArrayHeapAllocator@@@@AEBUFormSortFunc@TESForm@@II@Z, best candidate within its source file (tools: small pool), confidence: low: score 13.2, 7.2 above the next one)
+// name: ArrayQuickSortRecursive  // src: GUESS (confidence: high) (partitions then sorts the left part recursively and loops on the right; Script::HelpFunction sorts its forms)
 // sub_140382f60: recursive range walk; split via sub_140382d60, recurse on [v5, split-1], advance while below a4 and count at +0x10.
 
 // Opaque_140382f60_data: an object the code only passes on; src: SHAPE (class not known)

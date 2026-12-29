@@ -95,14 +95,14 @@ extern "C" float DAT_1420ba690;
 extern "C" float DAT_14181ab90;
 extern "C" char* DAT_1431a5698;
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
-extern "C" float sub_1407ae130(char* a);
-extern "C" float sub_1407ae110(char* a);
+extern "C" float PlayerControls_GetSmoothedHeadingDelta(char* a);  // 1407ae130
+extern "C" float PlayerControls_GetSixaxisPitchDelta(char* a);  // 1407ae110
 extern "C" unsigned char sub_1407ae0e0(char* a);
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
 extern "C" void PlayerCamera_GetCameraTarget(char* a);  // 1408fb240
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void WrapAngleToRange(float* a1, float a2, float a3);  // 14055d520
-extern "C" char sub_1406ab930(Actor* self);
+extern "C" char Actor_UsesHorseControls(Actor* self);  // 1406ab930
 extern "C" float Actor_GetCurrentMovementSpeed_Process(char* a);  // 1406af0d0
 extern "C" float* CombatUtilities_GetAngleToProjectedPoint(float* out, const float* from, const float* to);  // 140867050
 extern "C" void NiQuaternion_FromEulerAnglesXYZ(float* q, float a, float b, float c);  // 140ef9110
@@ -296,8 +296,8 @@ long long DragonCameraState::HandleLookInput(const clib::NiPoint2* input /* src:
     if (!((unsigned char (*)(char*, void*))PlayerCamera_GetCameraTarget)((char*)this->camera, &refHolder))
         goto L9;
     if (sub_1407ae0e0(PlayerControls_pInstance)) {
-        this->freeRotation.x = sub_1407ae130(PlayerControls_pInstance) + this->freeRotation.x;
-        float yawStep = sub_1407ae110(PlayerControls_pInstance);  // src: GUESS (low)
+        this->freeRotation.x = PlayerControls_GetSmoothedHeadingDelta(PlayerControls_pInstance) + this->freeRotation.x;
+        float yawStep = PlayerControls_GetSixaxisPitchDelta(PlayerControls_pInstance);  // src: GUESS (low)
         newFreeRotY = this->freeRotation.y - yawStep;
     } else {
         // input is a packed pair of floats (x, y), loaded as one 64-bit value
@@ -363,7 +363,7 @@ void DragonCameraState::UpdateRotation_14055cdf0() {
     Actor* dragon = (Actor*)(dragonGuard.p);  // src: GUESS (medium) dragon ref pointer
     float dragonYaw = dragon->GetHeading(0);  // src: GUESS (low) current yaw of dragon
 
-    if (Actor_GetCurrentMovementSpeed_Process((char*)dragon) != 0.0f && sub_1406ab930(dragon)) {
+    if (Actor_GetCurrentMovementSpeed_Process((char*)dragon) != 0.0f && Actor_UsesHorseControls(dragon)) {
         float wrappedDelta = WrapAngle(this->prevDragonYaw - dragonYaw, kNegPi, kTwoPi, kPi);  // src: GUESS (low) yaw delta
         float newYaw = wrappedDelta + this->freeRotation.x;  // src: GUESS (low) updated free yaw
         this->freeRotation.x = newYaw;

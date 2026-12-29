@@ -44,7 +44,7 @@ struct Struct_140b5dca0_subRec {
 };
 static_assert(sizeof(Struct_140b5dca0_subRec) == 0xC, "Struct_140b5dca0_subRec layout");
 }
-extern "C" void* sub_140b3b520(void* p);
+extern "C" void* hkpCollidable_BoundingVolumeData_ctor(void* p);  // 140b3b520
 extern "C" void* sub_140b5dca0(Struct_140b5dca0_self* self /* src: GUESS (medium) (object written field by field) */, s64 vtbl /* src: GUESS (low) (stored at +0x00) */, long long b /* src: GUESS (low) (stored at +0x10) */, unsigned char d /* src: GUESS (low) (stored byte at +0x28) */) {
     *(long long*)self = vtbl;
     Struct_140b5dca0_subRec* subRec = (Struct_140b5dca0_subRec*)&self->unk24;  // src: GUESS (medium) (sub-record base used for byte/dword fields)
@@ -56,7 +56,7 @@ extern "C" void* sub_140b5dca0(Struct_140b5dca0_self* self /* src: GUESS (medium
     subRec->unk04 = d;
     subRec->unk08 = 0;
     *(unsigned short*)((Struct_140b5dca0_subRec_2*)subRec)->unk05 = 0xff7f;
-    sub_140b3b520((long long*)self + 6);  // src: GUESS (low)
+    hkpCollidable_BoundingVolumeData_ctor((long long*)self + 6);  // src: GUESS (low)
     self->unk68 = 0xbf800000u;
     *((char*)((Struct_140b5dca0_subRec_2*)subRec)->unk05) = (unsigned char)(unsigned long long)self - (unsigned char)(unsigned long long)subRec;
     self->unk22 = 0;

@@ -28,11 +28,11 @@ struct Struct_140e476a0_self {
 };
 static_assert(sizeof(Struct_140e476a0_self) == 0x8, "Struct_140e476a0_self layout");
 }
-// name: DestroyEntryTable  // src: GUESS (confidence: medium) (walks 0x18-stride entries, frees each +0x20 payload, marks slots -2, then frees the table and nulls )
+// sub_140e476a0  name: DestroyEntryTable  // src: GUESS (confidence: medium) (walks 0x18-stride entries, frees each +0x20 payload, marks slots -2, then frees the table and nulls )
 // sub_140e476a0 -- destroy a 0x18-stride entry table owned through *self: each live entry's +0x20
 // payload goes to sub_140d4fb80 (when non-null), the slot is marked -2, then the table is freed.
 
-extern "C" void sub_140d4fb80(void* p);
+extern "C" void GFxFontHandle_Release(void* p);  // 140d4fb80
 extern "C" void* DAT_143275ae0;
 
 namespace {
@@ -49,7 +49,7 @@ extern "C" void sub_140e476a0(Struct_140e476a0_self* self) {
     do {
         char* table = (char*)self->unk00;  // src: GUESS (medium) entry table base
         if (((Struct_140e476a0_table*)((char*)table + offset))->unk10 != -2) {
-            if (((Struct_140e476a0_table*)((char*)table + offset))->unk20 != 0) sub_140d4fb80(((Struct_140e476a0_table*)((char*)table + offset))->unk20);
+            if (((Struct_140e476a0_table*)((char*)table + offset))->unk20 != 0) GFxFontHandle_Release(((Struct_140e476a0_table*)((char*)table + offset))->unk20);
             ((Struct_140e476a0_table*)((char*)table + offset))->unk10 = -2;
         }
         offset += 0x18;

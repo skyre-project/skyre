@@ -1,4 +1,4 @@
-// name: BSScript_ReleaseNodeTree  // src: GUESS (confidence: low) (recursively walks child pointers at node+0x30, then frees the node or pushes it onto a free list at )
+// name: BSTBTree::FreeSubtree  // src: GUESS (confidence: medium) (recurses over the child pointers releasing the held object of each entry, then frees or recycles the node)
 #include "types/Struct_1414c6ff0.h"
 #include "types/Struct_1414c2930.h"
 #include <windows.h>

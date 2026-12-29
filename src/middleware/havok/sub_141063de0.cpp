@@ -15,13 +15,13 @@ extern "C" char* DAT_143337720;
 extern "C" char DAT_1433376c8[];
 
 extern "C" int sub_141063de0() {
-    if (DAT_143337728 > *(int*)(((char*)((void**)__readgsqword(0x58))[g_tls_index]) + 0x2a08)) {
-        crt_Init_thread_header(&DAT_143337728);
-        if (DAT_143337728 == -1) {
+    if (bhkCharacterController_InitSDM_guard > *(int*)(((char*)((void**)__readgsqword(0x58))[g_tls_index]) + 0x2a08)) {
+        crt_Init_thread_header(&bhkCharacterController_InitSDM_guard);
+        if (bhkCharacterController_InitSDM_guard == -1) {
             try {
                 BSFixedString_ctor_b0f90(&g_strCharacterBumper, "CharacterBumper");
                 crt_atexit(dtor_1417b3e00);
-                crt_Init_thread_footer(&DAT_143337728);
+                crt_Init_thread_footer(&bhkCharacterController_InitSDM_guard);
             } catch (...) {
                 throw;
             }

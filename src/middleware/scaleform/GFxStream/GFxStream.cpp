@@ -118,9 +118,9 @@ void* GFxStream::BSScaleform_ReadNullTerminatedString(void* allocObj /* src: GUE
     return outStr;  // src: GUESS (low)
 }
 
-// sub_140d795c0  name: GFxStream::BSScaleform_ReadStringFromBuffer  // src: GUESS (confidence: low) (reads NUL-terminated bytes from self+0x60 buffer with refill, builds string, assigns to out, then no)
+// sub_140d795c0  name: GFxStream::ReadString  // src: GUESS (confidence: high) (reads bytes up to the zero from the stream buffer and assigns them to a GString)
 // Reads a NUL-terminated byte string from self's buffer into a growable buffer, hands it to out, then notifies a global vtable.
-bool GFxStream::BSScaleform_ReadStringFromBuffer(Struct_140cfe3d0* out /* src: GUESS (medium) */) {
+bool GFxStream::ReadString(Struct_140cfe3d0* out /* src: GUESS (medium) */) {
     SKD_FN(140d795c0);
     Struct_140d271d0* self = (Struct_140d271d0*)this;
     StrBuf str;  // src: GUESS (medium) (growable string buffer)

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASSelectionProto::GASSelectionProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASSelectionProto)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dc3d50: object init/rebind (vtbl set, refcounted owner swap, state zeroing, sub-inits)
@@ -65,8 +66,8 @@ extern "C" char* sub_140dc3d50(Struct_140dc3d50_a1* self, long long* stringConte
     unsigned char flags;
     unsigned char buffer[56];
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = DAT_141a36760;
-    self->unk20 = DAT_141a367a8;
+    self->unk00 = GASSelection_vftable;
+    self->unk20 = GASSelection_vftable_GASObjectInterface;
     if (self->unk30 == 0) {
         long long* v8 = (long long*)(*stringContext + 0x280);
         flags = 3;
@@ -94,9 +95,9 @@ extern "C" char* sub_140dc3d50(Struct_140dc3d50_a1* self, long long* stringConte
     self->unk88 = 0;
     self->unk90 = 0;
     self->unkA0 = 0;
-    self->unk00 = DAT_141a36850;
-    self->unk20 = DAT_141a36898;
-    self->unk68 = DAT_141a36940;
+    self->unk00 = GASPrototype_GASSelection_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASSelection_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASSelection_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a36948;

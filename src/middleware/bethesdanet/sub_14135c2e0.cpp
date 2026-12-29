@@ -95,7 +95,7 @@ extern "C" char* sub_14135c2e0(Struct_14135c2e0_a1* self, void** a2, Struct_1413
     if (url->unk10 == (void*)s)
         s = (char*)&url->unk20;
     bnet_Request_ctor_d39a0(self, 10, s, 0, 0, 0);
-    self->unk00 = DAT_141af58c8;
+    self->unk00 = bnet_Mods_GetUploadStatusRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
     void* t0 = a4[0];
     void* t1 = a4[1];

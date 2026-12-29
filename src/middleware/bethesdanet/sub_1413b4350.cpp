@@ -41,7 +41,7 @@ struct SPtr {
 
 extern "C" char* bnet_HttpResponseInfo_ctor(char* a1, char* a2);  // 141378cc0
 extern "C" void** bnet_unknown_GetShared(char* self, void* out);  // 141305a60
-extern "C" void** sub_141305700(char* self, void* out);
+extern "C" void** bnet_SharedOperation_GetUser(char* self, void* out);  // 141305700
 extern "C" char bnet_User_ClearSession_IfSame(char* self, void** a2);  // 141306ae0
 
 extern "C" char sub_1413b4350(Struct_1413b4350_a1* self /* src: GUESS (medium) */, long long* a2) {
@@ -58,7 +58,7 @@ extern "C" char sub_1413b4350(Struct_1413b4350_a1* self /* src: GUESS (medium) *
     long long v10;
     SPtr sPtr;
     void** shared = bnet_unknown_GetShared((char*)unk08, &v10);
-    void** session = sub_141305700((char*)unk08, &sPtr);
+    void** session = bnet_SharedOperation_GetUser((char*)unk08, &sPtr);
     char r = bnet_User_ClearSession_IfSame((char*)*session, shared);
     volatile long* controlBlock = sPtr.c;
     if (controlBlock) {

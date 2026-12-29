@@ -7,7 +7,7 @@
 extern "C" char DAT_141b58020[];
 struct Out;
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
-extern "C" void* sub_141305620(char* a1);
+extern "C" void* bnet_User_GetPersistentUuid(char* a1);  // 141305620
 
 namespace {
 struct SharedRef {
@@ -30,6 +30,6 @@ extern "C" const char* sub_1412902f0(unsigned long long a1) {
     if (!r.p)
         text = str_Empty_19;
     else
-        text = (const char*)sub_141305620(r.p);
+        text = (const char*)bnet_User_GetPersistentUuid(r.p);
     return text;
 }

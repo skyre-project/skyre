@@ -9,12 +9,12 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatPathT.h"
 #include "polymorphic_object.h"
-extern "C" void sub_1408ddef0(void* self, BGSSaveGameBuffer*);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);
+extern "C" void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(void* self, BGSSaveGameBuffer*);  // 1408ddef0
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 struct BGSLoadGameBuffer;
 namespace {
 }
-extern "C" void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(void*, BGSLoadGameBuffer*);
+extern "C" void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(void*, BGSLoadGameBuffer*);  // 1408ddb60
 namespace {
 struct Struct_1408daf80_held;
 }
@@ -58,14 +58,14 @@ static_assert(sizeof(Struct_1408daf80_self) == 0x10, "Struct_1408daf80_self layo
 void* CombatPathRequestOrbit::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1408dafd0);
     CombatController* self = (CombatController*)this;
-    sub_1408ddef0(self, buf);
+    CombatPathRequest_CombatPathingRequestAdapter_SaveGame(self, buf);
     // Copies 4 bytes from self+8 into buf (SaveDataEndian, name from known-names list).
     return ((void* (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)(
         (char*)buf, (const char*)self + 8, 4u, 4u, 0u);
 }
 
 // sub_140637e70 is also given the element size; its body does not read it
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* dst, unsigned int size, unsigned int elementSize);
+extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* dst, unsigned int size, unsigned int elementSize);  // 140637e70
 
 // body: MUDCRAB (unmapped/support/Obj8db020.cpp)
 // sub_1408db020  name: CombatPathRequestOrbit::LoadGame  // src: LE_MAP (?LoadGame@CombatPathRequestOrbit@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

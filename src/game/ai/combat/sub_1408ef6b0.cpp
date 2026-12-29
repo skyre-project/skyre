@@ -22,11 +22,11 @@ struct Struct_1408ef6b0_self {
 static_assert(sizeof(Struct_1408ef6b0_self) == 0x10, "Struct_1408ef6b0_self layout");
 }
 
-extern "C" __int64 sub_1404f6700(void* p);
+extern "C" __int64 BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* p);  // 1404f6700
 
 extern "C" __int64 sub_1408ef6b0(s64* self /* src: GUESS (medium) */) {
     __int64 status;  // src: GUESS (low)
-    status = sub_1404f6700(((Struct_1408ef6b0_self*)self)->unk08);  // src: GUESS (low)
+    status = BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(((Struct_1408ef6b0_self*)self)->unk08);  // src: GUESS (low)
     Struct_1408ef6b0_refCounted* refCounted = (Struct_1408ef6b0_refCounted*)(*self);  // src: GUESS (medium)
     if (refCounted) {
         // drop one reference; the last release calls the object's vtbl[0]

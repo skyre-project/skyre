@@ -33,11 +33,11 @@ static_assert(sizeof(Struct_140f95cd0_records) == 0x20, "Struct_140f95cd0_record
 }
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
-extern "C" void NiRotKey_LoadBinary(void* a, void* b);
-extern "C" void sub_140f96cb0(void* p);
-extern "C" void EmptyFunction_96ce0(void* p);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" void NiRotKey_LoadBinary(void* a, void* b);  // 140f6f530
+extern "C" void NiTCBRotKey_ctor(void* p);  // 140f96cb0
+extern "C" void EmptyFunction_96ce0(void* p);  // 140f96ce0
 namespace {
 // Struct_140f95f10_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f95f10_record {
@@ -48,11 +48,11 @@ static_assert(sizeof(Struct_140f95f10_record) == 0x20, "Struct_140f95f10_record 
 }
 // Opaque_140f95f10_record: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f95f10_record;
-extern "C" void NiRotKey_SaveBinary(Struct_140f60230* self, void* p);
+extern "C" void NiRotKey_SaveBinary(Struct_140f60230* self, void* p);  // 140f6f580
 namespace {
 struct T {
     char d[0x40];
-    T() { sub_140f96cb0(this); }
+    T() { NiTCBRotKey_ctor(this); }
     ~T() {}
     static void* operator new[](size_t n) noexcept {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -61,9 +61,9 @@ struct T {
     static void operator delete[](void*) noexcept {}
 };
 }
-extern "C" char NiAnimationKey_OkayToInsert(float a1, void* p, unsigned int n, unsigned int* out, unsigned int sz);
-extern "C" void* NiRotKey_GenInterpDefault(void* out, float a, void* p, unsigned int cnt, unsigned int n, unsigned char sz);
-extern "C" void NiQuatKeyArray_ComputeTCBTangents(void* p, unsigned int n, unsigned char sz);
+extern "C" char NiAnimationKey_OkayToInsert(float a1, void* p, unsigned int n, unsigned int* out, unsigned int sz);  // 140f60810
+extern "C" void* NiRotKey_GenInterpDefault(void* out, float a, void* p, unsigned int cnt, unsigned int n, unsigned char sz);  // 140f6fa90
+extern "C" void NiQuatKeyArray_ComputeTCBTangents(void* p, unsigned int n, unsigned char sz);  // 140f964c0
 namespace {
 // Struct_140f96220_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f96220_block {
@@ -90,9 +90,9 @@ struct Struct_140f96220_slot {
 };
 static_assert(sizeof(Struct_140f96220_slot) == 0x20, "Struct_140f96220_slot layout");
 }
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void operator_delete_array_sized(void* block, unsigned long long size);
-extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
+extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 // sub_140f96400: forwards (a4, a1, a2+4, a2+0x20, a3+0x30, a3+4) to sub_140ef8f90
 namespace {
 // Struct_140f96400_dstBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -116,23 +116,23 @@ static_assert(sizeof(Struct_140f96400_srcBlock) == 0x24, "Struct_140f96400_srcBl
 }
 // Opaque_140f96400_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f96400_ctx;
-extern "C" void NiQuaternion_Squad(void*, float, float*, float*, float*, float*);
+extern "C" void NiQuaternion_Squad(void*, float, float*, float*, float*, float*);  // 140ef8f90
 struct NiQuaternion;
-extern "C" char* NiQuaternion_ctor_f8a30(void* a, float b, float c, float d, float e);
-extern "C" float* sub_140ef8ad0(const void* a1, void* a2, const void* a3);
-extern "C" void* NiQuaternion_minus(void* a1, void* a2, void* a3);
-extern "C" NiQuaternion* NiQuaternion_UnitInverse(void* a1, void* a2);
-extern "C" void* NiQuaternion_Log(void* a1, const NiQuaternion* a2);
-extern "C" NiQuaternion* NiQuaternion_multiply_f96e0(void* a1, void* a2, void* a3);
-extern "C" char* NiQuaternion_Exp(void* a1, void* a2);
+extern "C" char* NiQuaternion_ctor_f8a30(void* a, float b, float c, float d, float e);  // 140ef8a30
+extern "C" float* NiQuaternion_plus(const void* a1, void* a2, const void* a3);  // 140ef8ad0
+extern "C" void* NiQuaternion_minus(void* a1, void* a2, void* a3);  // 140ef8af0
+extern "C" NiQuaternion* NiQuaternion_UnitInverse(void* a1, void* a2);  // 140ef8d30
+extern "C" void* NiQuaternion_Log(void* a1, const NiQuaternion* a2);  // 140ef8d70
+extern "C" NiQuaternion* NiQuaternion_multiply_f96e0(void* a1, void* a2, void* a3);  // 140ef96e0
+extern "C" char* NiQuaternion_Exp(void* a1, void* a2);  // 140f0a820
 // 140f0a820
 namespace {
 struct alignas(16) Quat {
     float x, y, z, w;
 };
 }
-extern "C" bool NiRotKey_Equal(void* a, void* b);
-extern "C" bool Float4_Equal(void* a, void* b);
+extern "C" bool NiRotKey_Equal(void* a, void* b);  // 140f6f600
+extern "C" bool Float4_Equal(void* a, void* b);  // 140f96cf0
 
 // sub_140f95cd0  name: NiTCBRotKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiTCBRotKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 5.9)
 // sub_140f95cd0: allocate a2 x 0x40-byte record block (count header), run per-record init and three indirect stream calls
@@ -151,7 +151,7 @@ void* NiTCBRotKey::CreateFromStream(NiStream* self /* src: GUESS (medium) */, un
     if (block) {
         block->unk00 = count;
         records = (Struct_140f95cd0_records*)&block->unk08;
-        EHVectorConstructorIterator(records, 0x40, count, sub_140f96cb0, EmptyFunction_96ce0);  // src: GUESS (low)
+        EHVectorConstructorIterator(records, 0x40, count, NiTCBRotKey_ctor, EmptyFunction_96ce0);  // src: GUESS (low)
     } else {
         records = 0;
     }
@@ -284,7 +284,7 @@ char NiTCBRotKey::Insert(float key /* src: GUESS (medium) */, s64* arrayPtr /* s
     if (block) {
         block->unk00 = newCount;
         data = (char*)&block->unk08;
-        EHVectorConstructorIterator(data, 0x40, newCount, (void(__cdecl*)(void*))sub_140f96cb0, EmptyFunction_96ce0);
+        EHVectorConstructorIterator(data, 0x40, newCount, (void(__cdecl*)(void*))NiTCBRotKey_ctor, EmptyFunction_96ce0);
     } else {
         data = 0;
     }
@@ -384,7 +384,7 @@ void NiTCBRotKey::CalculateDVals(float* prevKey /* src: GUESS (medium) */, float
         qNextDiff.z * wPrevB,
         qNextDiff.w * wPrevB);
 
-    sub_140ef8ad0(&tmp60, &tmp70, &tmp50);
+    NiQuaternion_plus(&tmp60, &tmp70, &tmp50);
     Quat* diff1 = (Quat*)NiQuaternion_minus(&tmp70, &tmp50, &qNextDiff);
 
     float half = 0.5f;
@@ -422,7 +422,7 @@ void NiTCBRotKey::CalculateDVals(float* prevKey /* src: GUESS (medium) */, float
         qNextDiff.z * wNextB,
         qNextDiff.w * wNextB);
 
-    sub_140ef8ad0(&tmp50, &tmp80, &tmp60);
+    NiQuaternion_plus(&tmp50, &tmp80, &tmp60);
     Quat* diff2 = (Quat*)NiQuaternion_minus(&qPrevDiff, &tmpA0, &tmp80);
 
     NiQuaternion_ctor_f8a30(

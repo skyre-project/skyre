@@ -423,7 +423,7 @@ struct ExtraDecalGroup : MMObj {
 };
 extern "C" char DAT_1417ea098[];
 struct LN;
-extern "C" long long sub_14017f180(LN* a1, unsigned int* a2, long long (*a3)(LN*, void*), Opaque_14017f180_callbackArg* a4);
+extern "C" long long BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(LN* a1, unsigned int* a2, long long (*a3)(LN*, void*), Opaque_14017f180_callbackArg* a4);
 extern "C" void ExtraDataList_RemoveExtra(char* self, void* a, bool b);  // 14017fa30
 namespace {
 struct TagScope_14016b900 {
@@ -499,7 +499,7 @@ extern "C" void ExtraDataList_RemoveObjectHealth(char* a);  // 140170f00
 extern "C" void TESForm_SetDestroyed(TESObjectREFR* self, bool enable);  // 1401e6520
 extern "C" unsigned long long ExtraDataList_GetModelSwap(void* self);  // 14016fbd0
 extern "C" void ExtraDataList_RemoveModelSwap(char* a);  // 14016fc00
-extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" bool bhkWorld_Activate(NiAVObject* self, unsigned char val, unsigned char flag, char force);  // 14104cd50
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" void CombatThreatMap_RemoveThreat(char* self, TESForm* a);  // 140864490
@@ -511,14 +511,14 @@ inline void* Vcall380(char* self) {
 extern "C" char DAT_14331c670[];
 struct ShadowSceneNode;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
-extern "C" void sub_1401eec60(NiAVObject* p, unsigned char* f);
+extern "C" void BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(NiAVObject* p, unsigned char* f);  // 1401eec60
 extern "C" {
 extern int DAT_14369ac98;
 void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);
 void* MemoryManager_Allocate_0b9f0(unsigned long long);
 void* BGSDefaultObjectManager_GetDefaultObject(int);
 extern "C" void TESObjectREFR_RemoveOutfitItems(char*, char*);  // 1402e7ea0
-void* ExtraDataList_GetSeedIndex(void*);
+void* ExtraDataList_GetInventoryChanges(void*);
 }
 namespace {
 struct TagScope_14022b060 {
@@ -642,7 +642,7 @@ struct ScrapArray {
 };
 typedef void (*VisitFn)(long long, long long);
 extern "C" void* ExtraDataList_GetDismembermentExtra(char* a);  // 140171370
-extern "C" bool sub_140180680(void* a, int b);
+extern "C" bool ExtraDismemberedLimbs_Dismembered(void* a, int b);  // 140180680
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void TESObjectREFR_GatherHavokSaveData(TESObjectREFR* obj, unsigned char* out);  // 1402e1700
 extern "C" void TESObjectREFR_LoadHavokDataForCollisionObject(long long, long long);  // 1402e2520
@@ -723,7 +723,7 @@ extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 extern "C" BSDismemberSkinInstance* NiDynamicCast(void* a, BSDismemberSkinInstance* b);  // 1402163f0
 extern "C" void** BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" char sub_140fde7a0(void* p);
+extern "C" char BSUtilities_HasMorpherController(void* p);  // 140fde7a0
 extern "C" char TES_IsCellLoaded(void* mgr, TESObjectCELL* p, int z);  // 1401a2200
 extern "C" void TESObjectCELL_AttachReference3D(TESObjectCELL* a, void* b, int z);  // 1402d77d0
 extern "C" void BGSOpenCloseForm_HandleAnimEndHavok(TESObjectREFR* self, void* p);  // 1401d9d90
@@ -814,7 +814,7 @@ struct Point2D {
     float x;
     float y;
 };
-extern "C" void* sub_14020d060(long long* out, const char* name);
+extern "C" void* BGSLocalizedString_ctor_0d060(long long* out, const char* name);  // 14020d060
 extern "C" char** TESWorldSpace_GetMapNameForLocation(TESWorldSpace* a1, float* a2, Point2D pt);  // 14030e510
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -1078,7 +1078,7 @@ void TESObjectREFR::RemoveItemFromExtraList(unsigned int* item /* src: GUESS (me
     if (extra) {
         Struct_14016b900* extraData = (Struct_14016b900*)extra->data;  // src: GUESS (low)
         if (extraData) {
-            sub_14017f180((LN*)&extraData->unk10, item, 0, 0);
+            BSSimpleList_BSPointerHandle_TESObjectREFR_Remove((LN*)&extraData->unk10, item, 0, 0);
             // list emptied: drop the extra entry
             if (!extraData->unk18 && !extraData->unk10) {
                 long long* extraAgain = ((long long* (*)(long long param_1, unsigned long long param_2))BaseExtraList_GetExtraByType)((long long)this, 0x77);  // src: GUESS (medium)
@@ -1164,7 +1164,7 @@ bool TESObjectREFR::InitInventoryIfRequired(bool keep /* src: GUESS (medium) */)
     SKD_FN(14022b060);
     bool qualifies = false;  // src: GUESS (high)
     if (this) {
-        TESContainer* extraEntries = this->GetCalcLevel();  // src: GUESS (medium)
+        TESContainer* extraEntries = this->GetContainer();  // src: GUESS (medium)
         if (extraEntries) {
             unsigned count = extraEntries->numContainerObjects;  // src: GUESS (medium)
             char** entries = (char**)extraEntries->containerObjects;  // src: GUESS (medium)
@@ -1199,7 +1199,7 @@ bool TESObjectREFR::InitInventoryIfRequired(bool keep /* src: GUESS (medium) */)
             have:
                 InventoryChanges* extra = 0;  // src: GUESS (medium)
                 ExtraDataList* extraContainer = (ExtraDataList*)(&this->extraList);  // 0x70: inline extraList container on the ref (src: GUESS (low))
-                if (extraContainer && this->GetCalcLevel() && (extra = (InventoryChanges*)ExtraDataList_GetSeedIndex(extraContainer /* src: GUESS (low) */)) == 0) {
+                if (extraContainer && this->GetContainer() && (extra = (InventoryChanges*)ExtraDataList_GetInventoryChanges(extraContainer /* src: GUESS (low) */)) == 0) {
                     TagScope_14022b060 t(0x62);
                     extra = (InventoryChanges*)(new Extra((char*)this));
                     extraContainer->SetOrCreateTyped(extra);  // src: GUESS (low)
@@ -1428,7 +1428,7 @@ void TESObjectREFR::LoadHavokData(BGSLoadGameBuffer* loadBuffer /* src: GUESS (h
     u64 updateArg = 0;  // src: GUESS (low)
     if (actor && actor->unkF8 != 0) {
         ExtraDismemberedLimbs* skelObj = (ExtraDismemberedLimbs*)ExtraDataList_GetDismembermentExtra((char*)&this->extraList);  // src: GUESS (low)
-        if (skelObj && sub_140180680(skelObj, 1)) {
+        if (skelObj && ExtraDismemberedLimbs_Dismembered(skelObj, 1)) {
             NiAVObject* ragdollNode = AIProcess_GetDamageNode((void*)actor->unkF8, 1);  // src: GUESS (low)
             bhkWorld::SetMotion(ragdollNode, 1, 1, 1, 1);
         }
@@ -1707,13 +1707,13 @@ void TESObjectREFR::ResetAnimation() {
                         activate = true;
                 }
             }
-            if (!activate && sub_140fde7a0(parent))
+            if (!activate && BSUtilities_HasMorpherController(parent))
                 activate = true;
         }
         if (activate) {
             TESBoundObject* bound = this->data.objectReference;  // src: GUESS (medium)
             NiAVObject* clone = bound->Clone3D_4A(this);  // src: GUESS (medium)
-            sub_14017fcd0(this, clone, true);
+            TESObjectREFR_TrySet3D(this, clone, true);
             this->InitHavok();
             refreshed = 1;
             if (this->parentCell) {
@@ -2044,7 +2044,7 @@ default_label:
     if (TESNPC_InitializeData_guard > boot_tls2a08) {
         crt_Init_thread_header(&TESNPC_InitializeData_guard);
         if (TESNPC_InitializeData_guard == -1) {
-            sub_14020d060(&g_BGSLocalizedString, str_Empty_19);
+            BGSLocalizedString_ctor_0d060(&g_BGSLocalizedString, str_Empty_19);
             crt_atexit(BSFixedString_Release_On_3dc30);
             crt_Init_thread_footer(&TESNPC_InitializeData_guard);
         }

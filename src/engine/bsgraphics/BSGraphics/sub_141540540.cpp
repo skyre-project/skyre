@@ -1,4 +1,4 @@
-// name: BSGraphics::DispatchImagespaceGridCompute  // src: GUESS (confidence: low) (reads GRIDSIZE_X macro from shader, binds grid state, dispatches compute via vtable, restores state)
+// name: BSGraphics::DispatchHorizontalGridCompute  // src: GUESS (confidence: medium) (reads GRIDSIZE_X, splits only the width into groups; callers pass the HCS blur shaders, GRIDSIZE_Y twin follows)
 // Parses GRIDSIZE_X from a config source, sets up grid state and dispatches the grid-cell virtual call.
 #include "types/Struct_141540300.h"
 #include "types/BSImagespaceShader.h"

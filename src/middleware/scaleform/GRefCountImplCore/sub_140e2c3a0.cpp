@@ -25,15 +25,15 @@ static_assert(sizeof(Struct_140e2c3a0_v2) == 0x10, "Struct_140e2c3a0_v2 layout")
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GArrayPagedBase_ClearAndRelease_25250(void* p);  // 140e25250
 extern "C" void GArrayPagedBase_ClearAndRelease_251c0(void* p);  // 140e251c0
-extern "C" void sub_140e2c480(void* p);
-extern "C" void sub_140e2c540(void* p);
+extern "C" void GRasterizer_dtor(void* p);  // 140e2c480
+extern "C" void GRectPacker_dtor(void* p);  // 140e2c540
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" char DAT_141a3ebc8[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Destructor: reset vptr, sentinel+release entry table at +0x218, destroy members, free owned ptrs, tail-free self.
 extern "C" void sub_140e2c3a0(GVClass_141a3ebc8* self) {
-    *(char**)self = DAT_141a3ebc8;
+    *(char**)self = GFxFontGlyphPacker_vftable;
     Struct_140e2c3a0_v2* unk218 = (Struct_140e2c3a0_v2*)self->unk218;
     if (unk218) {
         ptrdiff_t offset = 0;
@@ -50,8 +50,8 @@ extern "C" void sub_140e2c3a0(GVClass_141a3ebc8* self) {
     }
     GArrayPagedBase_ClearAndRelease_25250(&self->unk1D0);
     GArrayPagedBase_ClearAndRelease_251c0(&self->unk1B0);
-    sub_140e2c480((void**)self + 0x21);
-    sub_140e2c540(&self->unk50);
+    GRasterizer_dtor((void**)self + 0x21);
+    GRectPacker_dtor(&self->unk50);
     void* unk40 = self->unk40;
     if (unk40)
         RefCountImpl_Release(unk40);

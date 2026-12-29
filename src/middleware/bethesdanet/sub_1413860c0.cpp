@@ -44,22 +44,22 @@ extern "C" void bnet_JobShard_dtor_f9f20(void* self);  // 1412f9f20
 extern "C" void sub_1413860c0(void** self) {
     if (!self) return;
     Struct_1413860c0_p* p = (Struct_1413860c0_p*)self;
-    p->unk00 = DAT_141afdff0;
-    p->unk18 = DAT_141afe040;
-    p->unk178 = DAT_141afe050;
-    p->unk198 = DAT_141afe090;
+    p->unk00 = bnet_UserProcessor_vftable;
+    p->unk18 = bnet_UserProcessor_vftable_for_IJobCollection;
+    p->unk178 = bnet_UserProcessor_vftable_for_UserTimers;
+    p->unk198 = bnet_UserProcessor_vftable_for_CounterBase;
     sub_1413875b0(&p->unk178);
     std_shared_ptr_dtor_84e80((void**)&p->unk1F0);
     std_shared_ptr_dtor_84e80((void**)&p->unk1C8);
     volatile long* v2 = (volatile long*)p->unk1A8;
     if (v2 && _InterlockedExchangeAdd(v2 + 3, -1) == 1)
         (*(void (**)(void*))(*(char**)v2 + 8))((void*)v2);
-    p->unk198 = DAT_141afdfe8;
-    _InterlockedExchangeAdd64(&DAT_143351408, -1);
-    p->unk178 = DAT_141afdf70;
+    p->unk198 = bnet_UserProcessor_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_UserProcessorCount, -1);
+    p->unk178 = bnet_UserTimers_Base_vftable;
     sub_1413875b0(&p->unk178);
     CRT_EHVectorDestructorIterator(&p->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    p->unkE8 = DAT_141ae63e8;
+    p->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor(self);
     if (g_bnet_ModDetails_dtor_pItem) {
         void (*f)(void*) = (void (*)(void*))g_bnet_ModDetails_dtor_ptr;

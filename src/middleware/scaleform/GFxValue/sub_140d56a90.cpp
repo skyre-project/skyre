@@ -106,8 +106,8 @@ extern "C" long long sub_140d56a90(Struct_140d56a90_a1* object /* src: GUESS (lo
         p.scratch = 0;
         p.pad0 = 0;
         p.id = (int)depthNumber + 0x4000;
-        copy16(p.blk28, DAT_1420cd878);
-        copy16(p.blk18, DAT_1420cd868);
+        copy16(p.blk28, GRenderer_Cxform_Identity_BlueAlpha);
+        copy16(p.blk18, GRenderer_Cxform_Identity);
         copy16(p.blk38, g_MapMenu_GetVisibleRect_vector);
         p.f48 = *(float*)g_MapMenu_GetVisibleRect_float;
         p.f4c = *(float*)g_MapMenu_GetVisibleRect_float_2;

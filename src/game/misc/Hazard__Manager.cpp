@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_1407ed3b0_self) == 0x8, "Struct_1407ed3b0_self layou
 }
 extern "C" bool TESForm_IsCreated(char* obj /* src: GUESS (medium) */);  // 1401e6010
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* obj /* src: GUESS (medium) */);  // 1402e4ac0
-extern "C" bool sub_1405c8c10(void* h, void* pp);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_c8c10(void* h, void* pp);  // 1405c8c10
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" GarbageCollector* DAT_14219e5d0;
 namespace {
@@ -173,7 +173,7 @@ void Hazard__Manager::Update(float dt /* src: GUESS (medium) */) {
         do {
             HandleRef ref;
             unsigned int* handles = (unsigned int*)self->unk10;  // src: GUESS (medium)
-            sub_1405c8c10(handles + entryIdx, &ref.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_c8c10(handles + entryIdx, &ref.p);
             Hazard* obj = (Hazard*)ref.p;
             bool keepEntry = false;  // src: GUESS (medium)
             if (obj) {

@@ -607,7 +607,7 @@ extern "C" float DAT_141b5bdd0;
 extern "C" void __cdecl NiPointer_Release_9adc0(void* a);  // 14019adc0
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
-extern "C" void sub_14020c650(char* node);
+extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" void* TESEffectShader_CreateEffectShaderData(void* a1, BSFadeNode* a2, void* a3, void* a4, void* a5);  // 14026c0f0
 extern "C" void __cdecl sub_1403cb1d0(void* a);
 extern "C" bool sub_1405e1850(unsigned long long* a1);
@@ -926,7 +926,7 @@ __forceinline SRE::SRE(void* src /* src: GUESS (low) */) : Mid(src) {
           }
           toRelease = loaded;
           node = (long long*)((Struct_Mid_node*)node)->unk08;
-          ((void (*)(void* p))sub_14020c650)(toRelease);
+          ((void (*)(void* p))BSModelDB_ReleaseEntry)(toRelease);
         } while (node);
       }
     }
@@ -1900,7 +1900,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
                     uint32_t n = self->modelHandles.size;
                     if (n) {
                         for (uint64_t k = n; k != 0; --k, ++handleCursor) {
-                            sub_14020c650(*handleCursor);
+                            BSModelDB_ReleaseEntry(*handleCursor);
                         }
                     }
                     BSTArrayHeapAllocator_Deallocate(&self->modelHandles);
@@ -1927,11 +1927,11 @@ void ShaderReferenceEffect::StartParticleShaders() {
                                 char* tmp = held;
                                 held = nullptr;
                                 table.ptrs[idx] = tmp;
-                                sub_14020c650(prev);
+                                BSModelDB_ReleaseEntry(prev);
                             }
                             table.count++;
                         }
-                        sub_14020c650(held);
+                        BSModelDB_ReleaseEntry(held);
 
                         unsigned idx2;
                         {
@@ -1945,7 +1945,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
                     }
                     Struct_140152b50* toFree = (Struct_140152b50*)loaded;
                     cur = (Struct_1405e07b0_cur*)cur->unk08;
-                    sub_14020c650((char*)toFree);
+                    BSModelDB_ReleaseEntry((char*)toFree);
                 }
 
                 char* addonTargets = ((Struct_1405de900_data*)self->particleShaders.data)->unk08;
@@ -1978,14 +1978,14 @@ void ShaderReferenceEffect::StartParticleShaders() {
                                     }
                                     r -= w;
                                     if (++k >= table.count) {
-                                        sub_14020c650(nullptr);
+                                        BSModelDB_ReleaseEntry(nullptr);
                                         break;
                                     }
                                 }
                             } else {
-                                sub_14020c650(nullptr);
+                                BSModelDB_ReleaseEntry(nullptr);
                             }
-                            sub_14020c650(nullptr);
+                            BSModelDB_ReleaseEntry(nullptr);
 
                             if (chosen) {
                                 NiAVObject* chosenModel = (NiAVObject*)chosen->unk28;
@@ -2035,7 +2035,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
                                     NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&cp.a0);
                                 }
                             }
-                            sub_14020c650((char*)chosen);
+                            BSModelDB_ReleaseEntry((char*)chosen);
                         }
                         ++targetIndex;
                     } while (targetIndex < ((unsigned int (*)(char *))(*(ParticleShaderTargets_vtbl**)addonTargets)->GetCount)(addonTargets));  // class: GUESS (confidence: low) (read, not recorded)

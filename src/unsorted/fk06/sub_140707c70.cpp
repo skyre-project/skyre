@@ -217,7 +217,7 @@ unsigned char TESObjectCELL_IsActorCellOwner(char* p1, char* p2);
 void* TESObjectREFR_GetWorldSpace(void** self);
 float TESObjectREFR_GetRelevantWaterHeight(char* self);
 int* TESObjectREFR_GetHandle_6d8a0(int* out, char* obj);
-float sub_14041d4d0(float a1);
+float AiFormulas_GetFollowRadiusStop(float a1);
 float AiFormulas_GetFollowRadiusSlow(float a1);
 float AiFormulas_GetFollowRadiusStartMoving(float a1);
 float AiFormulas_GetFollowRadiusMatchSpeed(float a1);
@@ -498,7 +498,7 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
         }
     }
     radius += AiFormulas_GetFollowRadiusFudgeForMultipleFollowers(subject, (float*)gTargetActor.p);
-    float rMax = sub_14041d4d0(radius);
+    float rMax = AiFormulas_GetFollowRadiusStop(radius);
     float rMin = targetInCombat ? rMax : AiFormulas_GetFollowRadiusSlow(radius);
     float rScaled = rMin * kFloat_0p75;
 
@@ -827,7 +827,7 @@ AFTER_PATHING: {
         float val1 = subject->GetRunSpeed();
         if (curTargetActor) {
             float catchUpRate = AiFormulas_GetFollowRadiusMatchSpeed(radius);
-            float closeEnough = sub_14041d4d0(radius);
+            float closeEnough = AiFormulas_GetFollowRadiusStop(radius);
             Actor_AdjustSpeedForFollowing(subject, curTargetActor, &val1, closeEnough, catchUpRate, dist);
         }
         sub_140692620((char*)subject, val1);
@@ -836,7 +836,7 @@ AFTER_PATHING: {
         float val2 = subject->GetWalkSpeed();
         if (curTargetActor) {
             float catchUpRate = AiFormulas_GetFollowRadiusMatchSpeed(radius);
-            float closeEnough = sub_14041d4d0(radius);
+            float closeEnough = AiFormulas_GetFollowRadiusStop(radius);
             Actor_AdjustSpeedForFollowing(subject, curTargetActor, &val2, closeEnough, catchUpRate, dist);
         }
         sub_1406925f0((char*)subject, val2);

@@ -205,8 +205,8 @@ extern "C" void* ImageSpaceShaderParam_ctor(char* self);  // 14152ae10
 extern "C" void** ImageSpaceShaderParam_dtor_2aeb0(char* a1);  // 14152aeb0
 extern "C" char BSLensFlare_LoadRampAndMaskTextures(Struct_1415401b0* a1);
 extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
-extern "C" void sub_14158ad50(char* a1, void* a2);
-extern "C" void sub_14158aea0(char* a1, void* a2);
+extern "C" void BSImagespaceShader_SetBlurConstants(char* a1, void* a2);  // 14158ad50
+extern "C" void BSImagespaceShader_SetDownsampleConstants(char* a1, void* a2);  // 14158aea0
 extern "C" void sub_14158afe0(char* a1, void* a2);
 
 namespace {
@@ -442,7 +442,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
         SetPSTexture0(TargetSRV(idx));
         SetPSTexture1(U64((char*)&((Struct_14153e620_RaceSexMenu_spFaceTintTexture_el*)((Struct_14153e620_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk1BB0)[(u64)prev]));
         SetPSTexture2(U64(BSGraphics_gRenderer + 0xbc0));
-        sub_14158aea0((char*)pass->unk08, &scb);
+        BSImagespaceShader_SetDownsampleConstants((char*)pass->unk08, &scb);
         SetSampler0(4, 1);
         BSImagespaceShader_Render_65090(pass->unk08, 0);
         SetSampler0(0, 3);
@@ -480,7 +480,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
     dcb.count = 4;
     dcb.invW = 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unk9F4[0]);
     dcb.invH = 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unk9F8[0]);
-    sub_14158aea0((char*)pass->unk08, &dcb);
+    BSImagespaceShader_SetDownsampleConstants((char*)pass->unk08, &dcb);
     SetSampler0(4, 1);
     BSImagespaceShader_Render_65090(pass->unk08, 0);
     SetSampler0(0, 3);
@@ -511,7 +511,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
     dcb.count = 2;
     dcb.invW = 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkA80[0]);
     dcb.invH = 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkA84[0]);
-    sub_14158aea0((char*)pass->unk08, &dcb);
+    BSImagespaceShader_SetDownsampleConstants((char*)pass->unk08, &dcb);
     SetSampler0(4, 1);
     BSImagespaceShader_Render_65090(pass->unk08, 0);
     SetSampler0(0, 3);
@@ -531,7 +531,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
     bcb.one = 1.0f;
     bcb.taps = 1 + n * 2;
     TapsH(bcb, 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unk9F4[0]), SqrtF(g_ConfigureIBLF_Execute_float_12), kern);
-    sub_14158ad50((char*)pass->unk00, &bcb);
+    BSImagespaceShader_SetBlurConstants((char*)pass->unk00, &bcb);
     SetSampler0(4, 1);
     BSImagespaceShader_Render_65090(pass->unk00, 0);
     SetSampler0(0, 3);
@@ -541,7 +541,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
     SetPSTexture0(U64(BSGraphics_gRenderer + 0xf50));
     if (bcb.taps != 0)
         TapsV(bcb, 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unk2D8[0]), SqrtF(g_ConfigureIBLF_Execute_float_12), kern);
-    sub_14158ad50((char*)pass->unk00, &bcb);
+    BSImagespaceShader_SetBlurConstants((char*)pass->unk00, &bcb);
     SetSampler0(4, 1);
     BSImagespaceShader_Render_65090(pass->unk00, 0);
     SetSampler0(0, 3);
@@ -554,7 +554,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
     scb.one = 1;
     scb.invW = 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unk268[0]);
     scb.invH = 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unk26C[0]);
-    sub_14158aea0((char*)pass->unk08, &scb);
+    BSImagespaceShader_SetDownsampleConstants((char*)pass->unk08, &scb);
     SetSampler0(4, 1);
     BSImagespaceShader_Render_65090(pass->unk08, 0);
     SetSampler0(0, 3);
@@ -566,7 +566,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
     SetPSTexture0(TargetSRV(rtD));
     if (bcb.taps != 0)
         TapsH(bcb, InvW(rtD), SqrtF(g_ConfigureIBLF_Execute_float_12), kern);
-    sub_14158ad50((char*)pass->unk00, &bcb);
+    BSImagespaceShader_SetBlurConstants((char*)pass->unk00, &bcb);
     SetSampler0(4, 1);
     BSImagespaceShader_Render_65090(pass->unk00, 0);
     SetSampler0(0, 3);
@@ -576,7 +576,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
     SetPSTexture0(U64(BSGraphics_gRenderer + 0x1df0));
     if (bcb.taps != 0)
         TapsV(bcb, 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkB60[0]), SqrtF(g_ConfigureIBLF_Execute_float_12), kern);
-    sub_14158ad50((char*)pass->unk00, &bcb);
+    BSImagespaceShader_SetBlurConstants((char*)pass->unk00, &bcb);
     SetSampler0(4, 1);
     BSImagespaceShader_Render_65090(pass->unk00, 0);
     SetSampler0(0, 3);
@@ -596,7 +596,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
             bcb.taps = 1 + nx * 2;
             const float* k = Kernel(U32(g_ConfigureIBLF_Execute_int_2), nx);  // src: GUESS (medium)
             TapsH(bcb, 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkA80[0]), SqrtF(g_ConfigureIBLF_Execute_float_8), k);
-            sub_14158ad50((char*)pass->unk00, &bcb);
+            BSImagespaceShader_SetBlurConstants((char*)pass->unk00, &bcb);
             BSImagespaceShader_Render_65090(pass->unk00, 0);
             SetPSTexture0(0);
             BSGraphics_State_FlushDeferredState(0);
@@ -609,7 +609,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
             bcb.taps = 1 + ny * 2;
             const float* k = Kernel(U32(g_ConfigureIBLF_Execute_int_3), ny);  // src: GUESS (medium)
             TapsV(bcb, 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkAA0[0]), SqrtF(g_ConfigureIBLF_Execute_float_8), k);
-            sub_14158ad50((char*)pass->unk00, &bcb);
+            BSImagespaceShader_SetBlurConstants((char*)pass->unk00, &bcb);
             BSImagespaceShader_Render_65090(pass->unk00, 0);
             SetPSTexture0(0);
             BSGraphics_State_FlushDeferredState(0);
@@ -628,7 +628,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
             bcb.taps = 1 + ny * 2;
             const float* k = Kernel(U32(g_ConfigureIBLF_Execute_int_3), ny);  // src: GUESS (medium)
             TapsV(bcb, 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkB10[0]), SqrtF(g_ConfigureIBLF_Execute_float_9), k);
-            sub_14158ad50((char*)pass->unk00, &bcb);
+            BSImagespaceShader_SetBlurConstants((char*)pass->unk00, &bcb);
             BSImagespaceShader_Render_65090(pass->unk00, 0);
             SetPSTexture0(0);
             BSGraphics_State_FlushDeferredState(0);
@@ -641,7 +641,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
             bcb.taps = 1 + nx * 2;
             const float* k = Kernel(U32(g_ConfigureIBLF_Execute_int_2), nx);  // src: GUESS (medium)
             TapsH(bcb, 1.0f / (float)U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkAF0[0]), SqrtF(g_ConfigureIBLF_Execute_float_9), k);
-            sub_14158ad50((char*)pass->unk00, &bcb);
+            BSImagespaceShader_SetBlurConstants((char*)pass->unk00, &bcb);
             BSImagespaceShader_Render_65090(pass->unk00, 0);
             SetPSTexture0(0);
             BSGraphics_State_FlushDeferredState(0);

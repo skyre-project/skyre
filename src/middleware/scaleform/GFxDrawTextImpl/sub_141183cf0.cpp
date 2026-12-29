@@ -44,7 +44,7 @@ extern "C" void GFxValue_ctor_fcc30(void* self, void* arg);  // 140cfcc30
 extern "C" void GFxTextDocView_SetTextFormat(char* self, char* obj, unsigned long long key, long long adj);  // 140e50030
 extern "C" unsigned int* GFxTextFormat_Merge(long long param_1, unsigned int* param_2, long long param_3);  // 140dffb60
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(char* self, void* src);  // 140e45180
-extern "C" void sub_140d4fb80(int* self);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" void GFxTextFormat_SetFontName(void*, void*, long long);  // 140e005f0
 namespace {
 struct Frame {  // src: GUESS (low)
@@ -92,7 +92,7 @@ extern "C" long long sub_141183cf0(GFxDrawTextImpl* self, char* srcArg /* src: G
     unsigned int* resolved = GFxTextFormat_Merge(resolveRoot->owner->unk38, f.buf, (long long)&f.flags);  // src: GUESS (low)
     ((void (*)(void* self, void* src))GFxStyledText_SetDefaultTextFormat_45180)(resolveRoot->owner, resolved);  // src: GUESS (low)
     if (f.ptrD)
-        sub_140d4fb80((int*)f.ptrD);
+        GFxFontHandle_Release((int*)f.ptrD);
     if (f.ptrC)
         GRefCountNTSImpl_Release((void*)f.ptrC);
     if (_InterlockedExchangeAdd(&((GString__DataDesc*)(f.handleC & ~3LL))->RefCount, -1) == 1)
@@ -100,7 +100,7 @@ extern "C" long long sub_141183cf0(GFxDrawTextImpl* self, char* srcArg /* src: G
     if (_InterlockedExchangeAdd(&((GString__DataDesc*)(f.handleD & ~3LL))->RefCount, -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(f.handleD & ~3LL));
     if (f.ptrB)
-        sub_140d4fb80((int*)f.ptrB);
+        GFxFontHandle_Release((int*)f.ptrB);
     if (f.ptrA)
         GRefCountNTSImpl_Release((void*)f.ptrA);
     if (_InterlockedExchangeAdd(&((GString__DataDesc*)(f.handleB & ~3LL))->RefCount, -1) == 1)

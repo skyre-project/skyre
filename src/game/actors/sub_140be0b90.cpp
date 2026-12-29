@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_140be0b90_node) == 0x60, "Struct_140be0b90_node layo
 struct Dst;
 struct Loader;
 
-extern "C" void sub_140bc8620(void* base, void* p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
 extern "C" void* BSResourceAssetLoader_dtor(void* self);  // 140be14e0
 extern "C" void hkbHandlePointer_assign(void* dst, void* src);  // 140be24f0
 extern "C" _A0x3d37f7d5__BSResourceAssetLoader* BSResourceAssetLoader_ctor_e2d50(_A0x3d37f7d5__BSResourceAssetLoader* self);  // 140be2d50
@@ -121,7 +121,7 @@ extern "C" bool sub_140be0b90(Opaque_140be0b90_lookup* lookup /* src: GUESS (low
             rcVal = _InterlockedCompareExchange(refcount, 0x40000000, 0x30000001);
             if (rcVal == 0x30000001) break;
         }
-        sub_140bc8620(&globals->unk1F8, held, globals->unk228 + 1);
+        BSResource_EntryQueue_Push_c8620(&globals->unk1F8, held, globals->unk228 + 1);
     }
 done:
     return r;

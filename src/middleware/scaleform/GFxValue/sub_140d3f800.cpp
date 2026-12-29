@@ -2,6 +2,7 @@
 // sub_140d3f800: class teardown; sets vtables, releases members +0x30/+0x28, tail-frees +0x20 with flag 1.
 #include <windows.h>
 #include "types/Struct_140d40be0.h"
+#include "global_names.h"
 // Opaque_140d3f800_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d3f800_result;
 // Opaque_140d3f800_v4: an object the code only passes on; src: SHAPE (class not known)
@@ -29,7 +30,7 @@ extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" Struct_140d40be0* GFxLoadStates_delete_40be0(void*, int);
 
 extern "C" void* sub_140d3f800(Struct_140d3f800_a1* self) {
-    self->unk00 = DAT_141a2ad70;
+    self->unk00 = GFxLoadQueueEntryMT_LoadVars_vftable;
     Opaque_140d3f800_v2* unk30 = (Opaque_140d3f800_v2*)(self->unk30);
     if (unk30)
         RefCountImpl_Release(unk30);
@@ -37,8 +38,8 @@ extern "C" void* sub_140d3f800(Struct_140d3f800_a1* self) {
     if (unk28)
         RefCountImpl_Release(unk28);
     Opaque_140d3f800_v4* unk20 = (Opaque_140d3f800_v4*)(self->unk20);
-    Opaque_140d3f800_result* result = (Opaque_140d3f800_result*)DAT_141a2ad10;
-    self->unk00 = DAT_141a2ad10;
+    Opaque_140d3f800_result* result = (Opaque_140d3f800_result*)GFxLoadQueueEntryMT_vftable;
+    self->unk00 = GFxLoadQueueEntryMT_vftable;
     if (unk20)
         return GFxLoadStates_delete_40be0(unk20, 1);
     return result;

@@ -63,7 +63,7 @@ extern "C" char DAT_1420ced68[];
 extern "C" char DAT_1420ced6c[];
 extern "C" char DAT_1420ced70[];
 extern "C" char DAT_143275610[];
-extern "C" long long sub_141058c70(bhkRefObject* self, char* aabbOut);
+extern "C" long long bhkRigidBody_GetAabbLocal(bhkRefObject* self, char* aabbOut);  // 141058c70
 extern "C" char NiMatrix3_ToEulerAnglesXYZ(float* m, float* a, float* b, float* c);  // 140eddc30
 namespace {
 

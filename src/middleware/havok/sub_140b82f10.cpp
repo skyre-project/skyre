@@ -13,6 +13,7 @@
 #include "types/hkpConstraintInstance.h"
 #include "field_vcall_dyn_cast.h"
 #include "types/hkpEntity.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140b82f10_constraintModifiers: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -118,7 +119,7 @@ extern "C" void sub_140b82f10(hkpConstraintInstance* self, hkpConstraintOwner* c
                         (*(unsigned char*)&((hkpEntity*)self->entities[1])->responseModifierFlags |
                          *(unsigned char*)&((hkpEntity*)self->entities[0])->responseModifierFlags)) &
                        7;
-        unsigned short oldSchemaSize = ((unsigned short*)DAT_1419f6470)[(unsigned long long)idx];
+        unsigned short oldSchemaSize = ((unsigned short*)hkpResponseModifier_tableOfAdditionalSchemaSizes)[(unsigned long long)idx];
         constraintOwner->constraintInfo.sizeOfSchemas = constraintOwner->constraintInfo.sizeOfSchemas - (unsigned)oldSchemaSize;
         short* ps = (short*)&self->internal->sizeOfSchemas;
         *ps = *ps - (short)oldSchemaSize;

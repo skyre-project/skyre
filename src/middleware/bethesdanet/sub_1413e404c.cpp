@@ -7,8 +7,8 @@ struct Opaque_1413e404c_worker;
 }
 
 // sub_141347280: the JobWorker destructor; flag 1 also frees the memory; src: GUESS (confidence: low) (name from the packet's callee note)
-extern "C" void* sub_141347280(Opaque_1413e404c_worker* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (high) */);
+extern "C" void* bnet_HttpWorker_dtor(Opaque_1413e404c_worker* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (high) */);  // 141347280
 
 extern "C" void* sub_1413e404c(char* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (high) */) {
-    return sub_141347280((Opaque_1413e404c_worker*)(self - 0x20), flags);
+    return bnet_HttpWorker_dtor((Opaque_1413e404c_worker*)(self - 0x20), flags);
 }

@@ -36,7 +36,7 @@ struct Vec3 {
     float x, y, z;
 };
 }
-extern "C" unsigned char sub_14120eb60(char* a);
+extern "C" unsigned char MovementUtils_CanStrafe(char* a);  // 14120eb60
 extern "C" float EvaluatePiecewiseLinear(float scale /* src: GUESS (medium) */, void* rec /* src: GUESS (medium) */);  // 14120f610
 namespace {
 struct Rec {

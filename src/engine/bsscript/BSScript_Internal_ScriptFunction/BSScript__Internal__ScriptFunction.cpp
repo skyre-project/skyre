@@ -78,7 +78,7 @@ extern "C" void BSScript_Internal_VDescTable_RemoveTable(s64* slot);  // 1414dd0
 extern "C" void sub_1414a3130(void* p);
 extern "C" void BSScript_ByteCode_PackedInstructionStream_dtor(BSScript__ByteCode__PackedInstructionStream* a1);  // 1414a3150
 extern "C" void BSScript_ByteCode_PackedInstructionStream_Adopt(void* dst, void* src);  // 1414a3170
-extern "C" void sub_1414dd140(void* dst, void* src);
+extern "C" void BSScript_Internal_VDescTable_Adopt(void* dst, void* src);  // 1414dd140
 extern "C" char vtbl_141b2e990[];
 namespace {
 struct FnBase {
@@ -127,7 +127,7 @@ struct Fn : FnBase {
         : name(desc), owner(((Struct_1414e50c0_Fn_desc*)desc)->unk08), state(((Struct_1414e50c0_Fn_desc*)desc)->unk10), f28(((Struct_1414e50c0_Fn_desc*)desc)->unk18), f40(((Struct_1414e50c0_Fn_desc*)desc)->unk38),
           f58(((Struct_1414e50c0_Fn_desc*)desc)->unk34), f5a(((Struct_1414e50c0_Fn_desc*)desc)->unk30), doc(((Struct_1414e50c0_Fn_desc*)desc)->unk40), user(((Struct_1414e50c0_Fn_desc*)desc)->unk58) {
         BSScript_ByteCode_PackedInstructionStream_Adopt(&m2, ((Struct_1414e50c0_Fn_desc*)desc)->unk48);
-        sub_1414dd140(&m1, ((Struct_1414e50c0_Fn_desc*)desc)->unk20);
+        BSScript_Internal_VDescTable_Adopt(&m1, ((Struct_1414e50c0_Fn_desc*)desc)->unk20);
         unsigned lineCountIn = ((Struct_1414e50c0_Fn_desc*)desc)->unk78;  // src: GUESS (high) (u32 at +0x78 read first, tested for zero)
         if (lineCountIn) {
             lineCount = lineCountIn;
@@ -150,7 +150,7 @@ struct Fn : FnBase {
 };
 }
 static_assert(sizeof(Fn) == 0x80, "ScriptFunction is 0x80 bytes");
-extern "C" char** sub_1414aa440(char* self);
+extern "C" char** BSScript_GetEmptyParamInfo(char* self);  // 1414aa440
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 struct Variant;
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
@@ -197,7 +197,7 @@ long long BSScript__Internal__ScriptFunction::GetDescTableEntry(unsigned int ind
     // Index past the 16-bit count at +0x38 (inside descTable) takes the slow path.
     char** entry;  // src: GUESS (medium)
     if (index >= this->paramCount)
-        entry = sub_1414aa440((char*)this);
+        entry = BSScript_GetEmptyParamInfo((char*)this);
     else
         entry = (char**)&((Struct_Holder_cap_el*)(*(char**)&this->descTable))[(unsigned long long)index];
     BSFixedString_assign_b11e0(out, entry);
@@ -229,7 +229,7 @@ long long BSScript__Internal__ScriptFunction::InitializeLocalVariables(long long
             char* entry;  // src: GUESS (medium)
             // out-of-range index falls back to the helper, as in the original path
             if (idx >= this->totalEntries)
-                entry = (char*)((void* (*)())sub_1414aa440)();
+                entry = (char*)((void* (*)())BSScript_GetEmptyParamInfo)();
             else
                 entry = (char*)ARRAY_ELEMENT(Struct_Holder_cap_el, (*(char**)&this->descTable), idx);
             Tmp tmp;  // src: GUESS (low)
@@ -296,7 +296,7 @@ unsigned int BSScript__Internal__ScriptFunction::GetVariableEntry(unsigned int i
         if (idx < *(volatile uint16_t*)&this->totalEntries)  // retail re-reads the count
             src = (char**)&((Struct_Holder_cap_el*)(*(char**)&this->descTable))[(uint64_t)idx];
         else
-            src = (char**)((void** (*)())sub_1414aa440)();
+            src = (char**)((void** (*)())BSScript_GetEmptyParamInfo)();
     } else {
         if (BSFixedString_QEmptyString_guard > boot_tls2a08) {
             crt_Init_thread_header(&BSFixedString_QEmptyString_guard);

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkReferencedObject::unlockAll  // src: HAVOK_SDK (declared in hkReferencedObject.h; lowers the lock depth and at zero leaves the critical section)
 // sub_140aa2b50 -- recursive-lock leave: drop recursion count; on zero clear the TLS slot and leave the critical section.
 
@@ -16,10 +17,10 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" char* DAT_14325a808;
 extern "C" unsigned DAT_14325a840;
 extern "C" void sub_140aa2b50(void) {
-    Struct_140aa2b50_c* c = (Struct_140aa2b50_c*)DAT_14325a808;
+    Struct_140aa2b50_c* c = (Struct_140aa2b50_c*)hkSingleton_hkReferencedObjectLock_s_instance;
     --c->unk14;
     if (c->unk14 <= 0) {
-        TlsSetValue(DAT_14325a840, 0);
+        TlsSetValue(hkReferencedObjectLock_s_lockedAll, 0);
         LeaveCriticalSection(&c->unk28);
     }
 }

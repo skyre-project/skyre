@@ -1,6 +1,7 @@
 // name: bnet::Operation::~Operation_WithOwned_141461f30  // src: GUESS (confidence: low) (sets the two vtables, releases the owned object and takes one off the counter)
 // sub_141461f30: ctor-style init of object at rcx (two vtables + member init via sub_141479b50), then atomic dec of global, returns old value.
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141461f30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -20,11 +21,11 @@ extern "C" char DAT_141b1c828[];
 extern "C" __int64 DAT_143351410;
 
 extern "C" __int64 sub_141461f30(Struct_141461f30_p* p) {
-    p->unk00 = DAT_141b1c880;
-    p->unk08 = DAT_141b1c8d0;
+    p->unk00 = bnet_Socket_vftable;
+    p->unk08 = bnet_Socket_vftable_for_CounterBase;
     bnet_OwnedPointer_dtor_79b50(&p->unk10);
-    p->unk08 = DAT_141b1c878;
-    __int64 r = _InterlockedExchangeAdd64(&DAT_143351410, -1);
-    p->unk00 = DAT_141b1c828;
+    p->unk08 = bnet_Socket_CounterBase_vftable;
+    __int64 r = _InterlockedExchangeAdd64(&g_bnet_PlainSocketCount, -1);
+    p->unk00 = bnet_SocketInterface_vftable;
     return r;
 }

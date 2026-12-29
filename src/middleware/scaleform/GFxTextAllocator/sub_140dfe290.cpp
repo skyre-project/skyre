@@ -66,10 +66,10 @@ struct Format;
 
 extern "C" long long* DAT_143275ae0;
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
-extern "C" void sub_140d4fb80(int* self);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" void BSTScatterTable_ReplaceValue(u64** a1, void* a2, unsigned** a3);  // 140dfc9d0
 extern "C" unsigned* sub_140dfd540(unsigned* d, char* s, long long n);
-extern "C" bool sub_140dfd7a0(char* a, char* b);
+extern "C" bool GFxTextFormat_equals(char* a, char* b);  // 140dfd7a0
 extern "C" unsigned long long BSScaleformTextFormat_ComputeHash(void* self, Format* f);  // 140dfdb70
 extern "C" bool GFxTextAllocator_PurgeUnreferencedEntries(BSScaleformResourceTable* self, bool noShrink);  // 140dfe870
 
@@ -92,7 +92,7 @@ extern "C" unsigned* sub_140dfe290(BSScaleformResourceTable* table /* src: GUESS
             unsigned long long* tableData;  // src: GUESS (low)
             if (((Struct_140dfe290_data_el_2*)table->data)[lVar3].unk00 != -2 && entry->unk08 == bucket) {
                 unsigned long long probe = bucket;  // src: GUESS (low)
-                while (entry->unk08 != bucket || !sub_140dfd7a0((char*)entry->unk10, (char*)key)) {
+                while (entry->unk08 != bucket || !GFxTextFormat_equals((char*)entry->unk10, (char*)key)) {
                     probe = entry->unk00;
                     if (probe == 0xffffffffffffffffULL) goto miss;
                     entry = (Struct_140dfe290_entry*)&((Struct_140dfe290_data_el*)table->data)[probe].unk10[0];
@@ -128,7 +128,7 @@ extern "C" unsigned* sub_140dfe290(BSScaleformResourceTable* table /* src: GUESS
     if ((table->purgePending & 1) != 0 &&
         (res->unk42 >> 0xb & 1) != 0) {
         int* p30 /* src: GUESS (medium) */ = (int*)res->unk30;
-        if (p30 != 0) sub_140d4fb80(p30);
+        if (p30 != 0) GFxFontHandle_Release(p30);
         res->unk30 = 0;
         res->unk42 = res->unk42 & 0xf7ff;
     }

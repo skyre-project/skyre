@@ -57,7 +57,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
 extern "C" unsigned long long GString_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdb70
-extern "C" void sub_140de6c70(void* a1, void* a2, void* a3, uint64_t a4);
+extern "C" void GHashSetBase_Add(void* a1, void* a2, void* a3, uint64_t a4);  // 140de6c70
 extern "C" void GArrayData_Resize_5f940(unsigned long long* a1, unsigned long long a2);  // 140e5f940
 
 namespace {
@@ -156,7 +156,7 @@ extern "C" void sub_140e5f040(Struct_140e5f040_a1* a1, Stream* a2, unsigned int 
                 goto release_val;
             }
         insert_new:
-            sub_140de6c70(&a1->unk28, &a1->unk28, pair, hash);
+            GHashSetBase_Add(&a1->unk28, &a1->unk28, pair, hash);
 
         release_val:
             GString__DataDesc* ptr = (GString__DataDesc*)(val & ~3ULL);

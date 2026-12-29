@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140d61be0_v6) == 0xF8, "Struct_140d61be0_v6 layout")
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" char DAT_141a2bf30[];
 extern "C" char DAT_141a2bf78[];
-extern "C" void* sub_140d27aa0(void* p);
+extern "C" void* GASGlobalContext_GetGC(void* p);  // 140d27aa0
 extern "C" void GASObject_ctor_10ed0(void* a, void* b);  // 140d10ed0
 extern "C" void* GRefCountWeakSupportImpl_CreateWeakProxy(char* self);  // 140cf31f0
 extern "C" void GASMovieClipObject_Set_proto(void* a, void* b, void* c);  // 140d672c0
@@ -47,7 +47,7 @@ extern "C" void* sub_140d61be0(GFxSprite* self) {
     Struct_140d61be0_v3* clipObject = (Struct_140d61be0_v3*)inner->vtbl->Alloc_A(inner, 0x78, 0);
     if (clipObject) {
         void* environment = ((void* (*)(void*))self->vtbl->vf34)(self);
-        void* v5 = sub_140d27aa0(environment);
+        void* v5 = GASGlobalContext_GetGC(environment);
         GASObject_ctor_10ed0(clipObject, v5);
         clipObject->unk00 = DAT_141a2bf30;
         clipObject->unk20 = DAT_141a2bf78;

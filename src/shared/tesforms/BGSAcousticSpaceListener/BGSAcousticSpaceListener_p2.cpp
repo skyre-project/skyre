@@ -193,7 +193,7 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, voi
 extern "C" char DAT_141863d98[];
 extern "C" char DAT_141823fe8[];
 extern "C" void sub_1403f68b0(void*);
-extern "C" void sub_1403f67b0(void*);
+extern "C" void BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(void*);  // 1403f67b0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_14209e020[];
@@ -505,7 +505,7 @@ BGSAcousticSpaceListener* BGSAcousticSpaceListener::DeletingDtor(unsigned int de
     SKD_FN(1403f6970);
     (*(void**)this) = BGSAcousticSpaceListener_vftable;
     sub_1403f68b0((uint64_t*)((char*)SCATTER_BODY(&this->pendingRemovals)));
-    sub_1403f67b0(&this->trackedObjects);
+    BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(&this->trackedObjects);
     (*(void**)this) = hkpEntityListener_vftable;
     // bit 0 of the flag argument selects "free the object" (size 0x50)
     if (deleteFlags & 1)

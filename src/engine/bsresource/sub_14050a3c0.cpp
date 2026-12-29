@@ -1,4 +1,4 @@
-// name: BSResource::EntryDB::FindEntrySlot  // src: GUESS (confidence: low) (open-addressing probe on 12-byte {hash,hash,hash} key in bsresource folder; returns match or free sl)
+// name: BSResource::EntryDB<BGSBtoDB::DBTraits>::FindEntrySlot  // src: GUESS (confidence: medium) (open-addressing probe by resource ID, returns match or first free slot; callers are this database's lookups)
 // sub_14050a3c0: cloned from sub_1404305d0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14050a3c0 -- open-addressing probe (mask = size-1, step i*5+1) for a 12-byte key {u32 a, u32 b, u32 c} in a table of node pointers; returns the matching slot, else the first free/hinted slot.
 

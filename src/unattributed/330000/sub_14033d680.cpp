@@ -14,7 +14,7 @@ struct Opaque_14033d680_unused2;
 struct Opaque_14033d680_unused3;
 
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" float* sub_140702fb0(AIProcess* p);
+extern "C" float* AIProcess_GetPathingCurrentMovementSpeed(AIProcess* p);  // 140702fb0
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
 
@@ -28,7 +28,7 @@ extern "C" char sub_14033d680(TESObjectREFR* self /* src: GUESS (high) */, Opaqu
             if ((int)actor->Actor::GetProcessLevel()) {
                 ConsoleLog_PrintLine(g_pConsoleLog, "GetPathingCurrentSpeed: actor is not in High Process");
             } else {
-                float* velocity = sub_140702fb0(actor->currentProcess);  // src: GUESS (medium)
+                float* velocity = AIProcess_GetPathingCurrentMovementSpeed(actor->currentProcess);  // src: GUESS (medium)
                 float vy = velocity[1];  // src: GUESS (medium)
                 float vx = velocity[0];  // src: GUESS (medium)
                 float vz = velocity[2];  // src: GUESS (medium)

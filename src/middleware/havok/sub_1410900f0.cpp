@@ -5,6 +5,6 @@
 extern "C" void sub_1410900f0(havok::ConstraintCinfo<hkpMalleableConstraintData>* self, NiStream* stream) {
     hkConstraintCinfo_SaveBinary(self, stream);
     const hkpMalleableConstraintData* data = self->data;
-    hkConstraintCinfo_SaveWrappedData(stream, data->constraintData);
+    bhkConstraintManager_SaveBinary(stream, data->constraintData);
     havok::WriteField(stream, &data->strength);
 }

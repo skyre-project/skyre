@@ -55,7 +55,7 @@ extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" unsigned BSResource_DeleteFile(const char* path);  // 140ec0250
 extern "C" int BSSystemFile_DoWrite(int* f, const void* buf, unsigned long n, unsigned long long* written);  // 140ec0600
 extern "C" unsigned BSSystemFile_DoFlush(char* self);  // 140ec0760
-extern "C" bool BSGameDataSystemUtility_IsPluginNameFiltered(const char* s);  // 14159a260
+extern "C" bool BSGameDataSystemUtility_IsDLCMasterOrCCFile(const char* s);  // 14159a260
 
 extern "C" char DAT_1417f5d58[];
 extern "C" char DAT_1417f6458[];
@@ -186,7 +186,7 @@ extern "C" bool sub_1401c0550(Struct_1401c0550_pluginList* pluginList /* src: GU
             char** end = cur + count;  // src: GUESS (medium)
             for (; cur != end; ++cur) {
                 Struct_1401c0550_item* item = (Struct_1401c0550_item*)*cur;  // src: GUESS (medium)
-                if (item && !BSGameDataSystemUtility_IsPluginNameFiltered((char*)&item->unk58)) {
+                if (item && !BSGameDataSystemUtility_IsDLCMasterOrCCFile((char*)&item->unk58)) {
                     FixedStrBuf lineBuf;  // src: GUESS (medium)
                     lineBuf.str.data = nullptr;
                     *(uint32_t*)&lineBuf.str.len = 0;

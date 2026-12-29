@@ -49,8 +49,8 @@ struct IAllocatorFunctor {
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" bool sub_14124f4e0(void* self, void* a2, void* a3);
-extern "C" char* sub_14124fd30(void* a1, void* a2, void* a3, int a4);
+extern "C" bool BSNavmeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(void* self, void* a2, void* a3);  // 14124f4e0
+extern "C" char* BSNavmeshObstacleCutter_CreateEdge(void* a1, void* a2, void* a3, int a4);  // 14124fd30
 
 IAllocatorFunctor::~IAllocatorFunctor() {
     vftable = vtbl_1417e1408;
@@ -70,8 +70,8 @@ extern "C" void sub_14124e290(Struct_14124b080* self /* src: GUESS (medium) */) 
                 do {
                     Struct_14124e290_itemB* itemB = (Struct_14124e290_itemB*)((uint8_t**)self->unk10)[j];  // src: GUESS (medium) inner entry
                     if (!itemB->unk06 && (itemB->unk03 || itemB->unk04)) {
-                        if (sub_14124f4e0(self, itemA, itemB)) {
-                            char* created = sub_14124fd30(self, itemA, itemB, 0);  // src: GUESS (low) new entry from pair
+                        if (BSNavmeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(self, itemA, itemB)) {
+                            char* created = BSNavmeshObstacleCutter_CreateEdge(self, itemA, itemB, 0);  // src: GUESS (low) new entry from pair
                             Struct_14124e290_arr* arr = (Struct_14124e290_arr*)&self->unk28;  // src: GUESS (medium) BSTArray at +0x28
                             unsigned idx;  // src: GUESS (medium) index returned by array insert
                             {

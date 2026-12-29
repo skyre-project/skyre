@@ -2,7 +2,7 @@
 #include "mkt_common.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" void sub_1415c1c10(unsigned int);
+extern "C" void SendMarketplaceEvent(unsigned int);  // 1415c1c10
 extern "C" void sub_1415c1f50(char* a, char* b, char* c);
 extern "C" void sub_1415c1f30(char* a, char* b, char* c);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
@@ -55,5 +55,5 @@ extern "C" void sub_1415c1f70() {
     g_MemoryManager_Shutdown_bb9b0_ptr_8 = 0;
     AddEntry((void*)sub_1415c1f50, 0x3f);
     AddEntry((void*)sub_1415c1f30, 0x40);
-    sub_1415c1c10(0x49);
+    SendMarketplaceEvent(0x49);
 }

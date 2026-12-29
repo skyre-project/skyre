@@ -24,7 +24,7 @@ struct Struct_140583e80_desc {
 static_assert(sizeof(Struct_140583e80_desc) == 0x18, "Struct_140583e80_desc layout");
 }
 extern "C" void sub_1412610f0(void* p);
-extern "C" long long sub_141261050(void* p, const char* s);
+extern "C" long long BSPlatform_ContentQueryParams_AddCategory(void* p, const char* s);  // 141261050
 extern "C" char DAT_141b58020[];
 
 extern "C" long long sub_140583e80(Struct_140583e80_src* src /* src: GUESS (medium) */, Struct_140583e80_desc* desc /* src: GUESS (medium) */) {
@@ -40,5 +40,5 @@ extern "C" long long sub_140583e80(Struct_140583e80_src* src /* src: GUESS (medi
     const char* name = str_Empty_19;  // src: GUESS (medium)
     if (src->unk00)  // use the source name when one is set, else the default
         name = (const char*)src->unk00;
-    return sub_141261050(desc, name);
+    return BSPlatform_ContentQueryParams_AddCategory(desc, name);
 }

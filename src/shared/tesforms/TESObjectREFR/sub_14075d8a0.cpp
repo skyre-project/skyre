@@ -1,4 +1,4 @@
-// name: TESObjectREFR::IsPlacementValid  // src: GUESS (confidence: low) (resolves worldspace from ref or pos, checks probe list via GetItemIndex, grid reject test)
+// name: PlayerCharacter::IsValidMountLandingSpot  // src: GUESS (confidence: medium) (rejects crash markers, listed locations and border region for player-mounted dragon attacks and landing path goals)
 // sub_14075d8a0 -- (self, ref, pos): decide whether a position check against the nav/placement system passes.
 // Uses ref's world position (ref+0x54) when a ref is given, else `pos`; resolves a cell/grid (sub_1402f3e00), allocs
 // a probe (sub_140154440(0x15c)) and (if a grid) a candidate from sub_140310ff0((TESWorldSpace*)grid, &p). A ref (or a non-default pos)

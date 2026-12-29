@@ -116,11 +116,11 @@ extern "C" const char DAT_141b17a20[];  // "ConvertUserItemList"
 
 namespace {
 __forceinline void LogMissingResponse() {
-    if (bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1))
+    if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1))
         return;
-    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
         bnet_Log_BDK_Internal(1, str_JSONResponseErrorIn_8);
-    if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+    if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
         bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorIn_8);
 }
 }

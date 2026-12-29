@@ -26,7 +26,7 @@ extern "C" void BSAudioManager_GetListenerPosition(void*);  // 140cccf30
 extern "C" unsigned int BSAudioUtil_ClampFadeTimeSeconds(float x);  // 140cd4860
 extern "C" unsigned short BSAudioUtil_ClampAttenDecibels(float x);  // 140cd48c0
 extern "C" char* InitPointerHolder(void* a, void* b);  // 140cd48e0
-extern "C" void sub_140cd4a70(void* a1, void* a2, unsigned short a3);
+extern "C" void BSSoundCategoryHandle_FadeTo(void* a1, void* a2, unsigned short a3);  // 140cd4a70
 
 extern "C" float DAT_1420b4b38;
 extern "C" float DAT_1420b4b68;
@@ -155,7 +155,7 @@ extern "C" void sub_1405e8b80() {
         else
             vol = 0x64;
         unsigned short fade = BSAudioUtil_ClampFadeTimeSeconds(fHighlightSpeechOverlap_Audio);  // src: GUESS (medium) (fade amount)
-        sub_140cd4a70(&handle, (void*)(uintptr_t)vol, fade);
+        BSSoundCategoryHandle_FadeTo(&handle, (void*)(uintptr_t)vol, fade);
     }
     g_UpdateNearbyRefAmbientState_flag = hasActive;
 }

@@ -3,6 +3,7 @@
 // in the library has to go.
 #include <windows.h>
 #include "gfx_object.h"
+#include "global_names.h"
 
 namespace {
 enum ResolveState { kInProgress,
@@ -49,7 +50,7 @@ extern "C" void GEvent_dtor(void* event);  // 140d749c0: ~GEvent
 
 extern "C" ResourceSlot* sub_140d076c0(ResourceSlot* self, unsigned flags) {
     WeakLibrary* library = self->library;
-    self->vtbl = DAT_141a27a08;
+    self->vtbl = GFxResourceLib_ResourceSlot_vftable;
     EnterCriticalSection(&library->lock);
     if (self->state != kInProgress)
         gfx::ReleaseResource(self->resource);

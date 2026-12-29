@@ -1,4 +1,4 @@
-// name: RegisterOrUpdateNamedEntry  // src: GUESS (confidence: low) (lowercases lookup name, scans sorted array by name, updates match or allocates 0xB0 entry)
+// name: AddOrUpdateInstalledContent  // src: GUESS (confidence: medium) (finds the entry by file name or makes one, then sets path, ContentId, version and flags)
 // Reconstruct sub_140a762e0: Register/update papyrus/UI log or mod entry in sorted array
 #include "types/MemoryManager.h"
 #include "types/Struct_140a762e0.h"
@@ -138,7 +138,7 @@ unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc,
 bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);
 Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);
 void FreeBlockAndNull_Member08(char* a);
-bool sub_140ce8230(char* a, char* b);
+bool IsVersionOlder(char* a, char* b);
 void BSPlatform_ContentId_dtor(char* self);
 bool sub_14125b020(char* a);
 bool BSPlatform_ContentId_IsSet_AndRelease(int* rec);
@@ -234,14 +234,14 @@ extern "C" void sub_140a762e0(
                             const char* storedName = v27_raw ? v27_raw : fallback;
                             bool namesEqual = lowerName ? (_stricmp(storedName, lowerName) == 0) : (v27_raw == nullptr);
                             if (namesEqual) {
-                                if (sub_140ce8230((char*)&existing->unk78, (char*)new_rec)) {
+                                if (IsVersionOlder((char*)&existing->unk78, (char*)new_rec)) {
                                     sub_14010c5f0(&existing->unk78, new_rec);
                                 }
                                 FreeStr(name_lc);
                                 return;
                             }
                         } else {
-                            if (sub_140ce8230((char*)&existing->unk78, (char*)new_rec)) {
+                            if (IsVersionOlder((char*)&existing->unk78, (char*)new_rec)) {
                                 sub_14010c5f0(&existing->unk78, new_rec);
                                 const char* name = name_lc ? name_lc : fallback;
                                 TESFile* listFile = (TESFile*)TESDataHandler_GetListFile(g_pTESDataHandler, name);

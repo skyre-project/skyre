@@ -79,14 +79,14 @@ extern "C" unsigned long long sub_141300150(void* object /* src: GUESS (low) */,
         FixedString_Append_00a70(&f, escaped, v6);
         ++cursor;
     }
-    unsigned long long n1 = bnet_StringLength(DAT_141b588fc);
-    FixedString_Append_008e0(object, DAT_141b588fc, n1);
+    unsigned long long n1 = bnet_StringLength(str_DoubleQuote);
+    FixedString_Append_008e0(object, str_DoubleQuote, n1);
     const char* buffer = f.buf;
     if (f.c != f.a)
         buffer = f.a;
     FixedString_Append_008e0(object, buffer, f.d);
-    unsigned long long n2 = bnet_StringLength(DAT_141b588fc);
-    FixedString_Append_008e0(object, DAT_141b588fc, n2);
+    unsigned long long n2 = bnet_StringLength(str_DoubleQuote);
+    FixedString_Append_008e0(object, str_DoubleQuote, n2);
     if (f.a && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
         ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(f.a);
     return (unsigned long long)object;

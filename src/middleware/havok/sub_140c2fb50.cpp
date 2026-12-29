@@ -27,8 +27,8 @@ extern "C" uint8_t* hkPredGskAgent3_process(float* a1, uint8_t* a2, uint8_t* a3,
 extern "C" float** hkPredGskAgent3_sepNormal(float*** a1, int64_t a2, unsigned char* a3, __m128* a4);  // 140c2f850
 extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* a3, void* a4);  // 140c2f990
 extern "C" void hkpGskManifold_findPointByKey();  // 140c2fa00
-extern "C" void sub_140c2fa40();
-extern "C" void sub_140c2fa90();
+extern "C" void hkPredGskAgent3_commitPotential();  // 140c2fa40
+extern "C" void hkPredGskAgent3_createZombie();  // 140c2fa90
 extern "C" void hkPredGskAgent3_cleanup_Jump();  // 140c2fac0
 
 extern "C" void sub_140c2fb50(Struct_140c2fb50_a1* a1) {
@@ -37,8 +37,8 @@ extern "C" void sub_140c2fb50(Struct_140c2fb50_a1* a1) {
     a1->unk50 = (void*)&hkPredGskAgent3_sepNormal;
     a1->unk10 = (void*)&hkPredGskAgent3_cleanup;
     a1->unk18 = (void*)&hkpGskManifold_findPointByKey;
-    a1->unk20 = (void*)&sub_140c2fa40;
-    a1->unk28 = (void*)&sub_140c2fa90;
+    a1->unk20 = (void*)&hkPredGskAgent3_commitPotential;
+    a1->unk28 = (void*)&hkPredGskAgent3_createZombie;
     a1->unk08 = (void*)&hkPredGskAgent3_cleanup_Jump;
     a1->unk70 = 1;
 }

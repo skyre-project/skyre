@@ -71,7 +71,7 @@ struct Struct_140e57540_v4 {
 static_assert(sizeof(Struct_140e57540_v4) == 0x10, "Struct_140e57540_v4 layout");
 }
 
-extern "C" void sub_140e62250(Struct_140e5b0c0* tbl, unsigned long long key, unsigned long long newsize);
+extern "C" void GHashSetBase_setRawCapacity_62250(Struct_140e5b0c0* tbl, unsigned long long key, unsigned long long newsize);  // 140e62250
 extern "C" void GHashsetCachedNodeEntry_GHashNode_GHashNode_NodeHashF_ctor(void* dst, void* src);  // 140e57880
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
@@ -89,7 +89,7 @@ extern "C" long long sub_140e57540(Struct_140e5b0c0* self /* src: GUESS (medium)
     } else {
         v8 = 8;
     }
-    sub_140e62250(self, a2, v8);
+    GHashSetBase_setRawCapacity_62250(self, a2, v8);
 L6: {
     unsigned long long homeSlot = ((Struct_140e57540_unk00*)self->unk00)->unk08 & a4;
     ++*(unsigned long long*)self->unk00;

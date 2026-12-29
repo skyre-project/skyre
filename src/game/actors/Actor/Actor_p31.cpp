@@ -168,7 +168,7 @@ struct LocalRef {
 extern "C" {
 extern int DAT_14219deb8;  // thread-safe-static guard
 extern char DAT_14219d180[];  // default-object table (function static)
-void sub_14173c080(void);  // its atexit destructor thunk
+void DestroyDefaultObjectManagerAtExit(void);  // its atexit destructor thunk
 extern char* DAT_143230a40;
 extern char vtbl_1418058f8[];  // TESActionData::vftable
 extern char vtbl_1418058c0[];  // BGSActionData::vftable
@@ -231,7 +231,7 @@ bool Actor::PerformDefaultAction(int* id /* src: GUESS (medium) */, Opaque_1407d
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
             BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-            crt_atexit((void*)sub_14173c080);
+            crt_atexit((void*)DestroyDefaultObjectManagerAtExit);
             crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
     }

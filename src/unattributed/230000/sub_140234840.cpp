@@ -148,7 +148,7 @@ extern "C" void sub_140234840(SourceObj* source /* src: GUESS (medium) */, OutSt
 
     TESForm* defItem = BGSDefaultObjectManager_GetDefaultObject(4);  // src: GUESS (medium)
     TESObjectREFR* ext = (TESObjectREFR*)(source->extra);
-    ExtraData* extData = ext ? (ExtraData*)ext->GetCalcLevel() : nullptr;  // src: GUESS (medium)
+    ExtraData* extData = ext ? (ExtraData*)ext->GetContainer() : nullptr;  // src: GUESS (medium)
 
     unsigned int count = extData->size;  // src: GUESS (medium)
     ExtraNode** extraNodes = extData->data;  // src: GUESS (medium)

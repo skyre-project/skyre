@@ -5,14 +5,14 @@
 #include <new>
 
 extern "C" void bnet_ServerAddress_ctor(void* a1);  // 141384130
-extern "C" void sub_1412f9f40(char* a1);
+extern "C" void bnet_ServerAddress_dtor(char* a1);  // 1412f9f40
 extern "C" long long* bnet_FixedString_assign_84270(long long* a1, long long* a2);  // 141384270
 
 namespace {
 struct Elem448 {
     char pad[0x448];
     Elem448() { bnet_ServerAddress_ctor(this); }
-    ~Elem448() { sub_1412f9f40((char*)this); }
+    ~Elem448() { bnet_ServerAddress_dtor((char*)this); }
 };
 
 struct ArrayWrap {

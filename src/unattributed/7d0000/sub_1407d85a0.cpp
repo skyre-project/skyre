@@ -56,7 +56,7 @@ extern "C" char* DAT_1431df300;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" char* BipedAnim_LoadAndAttachAddOn(TESModel* model, int slot, void* actor, char** biped, void** root);  // 14021c5f0
-extern "C" void sub_1407d9000(long long* a1, unsigned int a2, unsigned int a3);
+extern "C" void AnimationObjects_DestroyEntries(long long* a1, unsigned int a2, unsigned int a3);  // 1407d9000
 extern "C" void ScaleHandsIfFemale(char* a1, NiAVObject* a2, float a3);  // 1407d90f0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void ControlMap_SetUserEventEnabled(char* self, unsigned mask, bool set, bool mirror);  // 140cefaa0
@@ -161,7 +161,7 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
             if (rem < 1) {
                 moveCount = rem;
             }
-            sub_1407d9000((long long*)&queue->unk08, idx, 1);
+            AnimationObjects_DestroyEntries((long long*)&queue->unk08, idx, 1);
             BSTArrayBase_MoveItems(&queue->unk18, (char*)self_->unk08, idx, self_->unk18 - moveCount, moveCount, 0x28);
             --self_->unk18;
         } else {

@@ -11,18 +11,18 @@
 #include <string.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
-extern "C" void NiColorKey_LoadBinary(void* elem, NiStream* a1);
-extern "C" void EmptyFunction_a8ba0(void* p);
-extern "C" void sub_1402a8ae0(void* p);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" void NiColorKey_LoadBinary(void* elem, NiStream* a1);  // 140f6f050
+extern "C" void EmptyFunction_a8ba0(void* p);  // 1402a8ba0
+extern "C" void NiLinColorKey_ctor(void* p);  // 1402a8ae0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __int64 NiColorKey_SaveBinary(__int64 a1, __int64 a2);
-extern "C" char NiAnimationKey_OkayToInsert(float a1, char* arr, unsigned count, unsigned* out, unsigned sz);
-extern "C" void NiColorKey_GenInterpDefault(void* out, float x, char* arr, int flag, unsigned n, unsigned char sz);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void operator_delete_array_sized(void* block, unsigned long long size);
+extern "C" __int64 NiColorKey_SaveBinary(__int64 a1, __int64 a2);  // 140f6f0a0
+extern "C" char NiAnimationKey_OkayToInsert(float a1, char* arr, unsigned count, unsigned* out, unsigned sz);  // 140f60810
+extern "C" void NiColorKey_GenInterpDefault(void* out, float x, char* arr, int flag, unsigned n, unsigned char sz);  // 140f6f310
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 // 1402a8ba0
 namespace {
 // Destroys the old block's records and frees it (count is stored 8 bytes before the records).
@@ -70,7 +70,7 @@ void* NiLinColorKey::CreateFromStream(NiStream* initArg /* src: GUESS (low) */, 
     if (header) {
         *header = n;
         data = (char*)(header + 1);
-        EHVectorConstructorIterator(data, 0x14, n, EmptyFunction_a8ba0, sub_1402a8ae0);  // src: GUESS (low)
+        EHVectorConstructorIterator(data, 0x14, n, EmptyFunction_a8ba0, NiLinColorKey_ctor);  // src: GUESS (low)
     } else {
         data = 0;
     }
@@ -125,7 +125,7 @@ unsigned long long* NiLinColorKey::CreateArray(unsigned int count /* src: GUESS 
             return nullptr;
         *header = count64;
         unsigned long long* elements = header + 1;  // src: GUESS (medium) first element after header
-        EHVectorConstructorIterator(header + 1, 0x14, count64, sub_1402a8ae0, EmptyFunction_a8ba0);
+        EHVectorConstructorIterator(header + 1, 0x14, count64, NiLinColorKey_ctor, EmptyFunction_a8ba0);
         return elements;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -159,7 +159,7 @@ char NiLinColorKey::Insert(float key /* src: GUESS (medium) */, s64* arrRef /* s
         if (block) {
             *block = newCount;
             newArr = (char*)(block + 1);
-            EHVectorConstructorIterator(newArr, 0x14, newCount, (void(__cdecl*)(void*))sub_1402a8ae0, (void(__cdecl*)(void*))EmptyFunction_a8ba0);
+            EHVectorConstructorIterator(newArr, 0x14, newCount, (void(__cdecl*)(void*))NiLinColorKey_ctor, (void(__cdecl*)(void*))EmptyFunction_a8ba0);
         } else {
             newArr = nullptr;
         }
@@ -210,9 +210,9 @@ void NiLinColorKey::Interpolate(float t /* src: GUESS (medium) */, const char* a
     *(Color_140f90640*)out = *(const Color_140f90640*)(b + 4) * t + *(const Color_140f90640*)(a + 4) * (1.0f - t);
 }
 
-// sub_1402a8ae0  name: NiLinColorKey::NiLinColorKey  // src: FO4_PDB (??0NiLinColorKey@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 6.1, 2.6 above the next one)
+// sub_1402a8ae0  name: NiLinColorKey::NiLinColorKey  // src: GUESS (confidence: medium) (constructor of 0x14-byte keys time, colour in NiLinColorKey::CreateFromStream and TESImageSpaceModifier)
 // sub_1402a8ae0 -- constructor: zero the two unaligned qwords at +4 and +0xC.
-char* NiLinColorKey::Construct_1402a8ae0() {
+char* NiLinColorKey::ctor() {
     SKD_FN(1402a8ae0);
     Struct_1402a8ae0_self* self = (Struct_1402a8ae0_self*)this;
     *(unsigned long long*)self->unk04 = 0;

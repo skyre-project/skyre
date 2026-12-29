@@ -17,9 +17,9 @@ extern "C" char DAT_141b105e8[];  // vtable of the class
 
 extern "C" Object* sub_141409180(const Object* self) {
     Object* copy = (Object*)g_bnet_ModDetails_dtor_pItem(sizeof(Object));
-    copy->vtbl = DAT_141b10480;
+    copy->vtbl = bnet_CustomData_Value_vftable;
     copy->unk08 = self->unk08;
-    copy->vtbl = DAT_141b105e8;
+    copy->vtbl = bnet_CustomData_Int32Value_vftable;
     copy->unk10 = self->unk10;
     return copy;
 }

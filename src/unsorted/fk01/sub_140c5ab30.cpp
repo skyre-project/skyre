@@ -1,4 +1,4 @@
-// name: ForwardVirtualSlotA8  // src: GUESS (confidence: low) (thin wrapper; calls vtable slot +0xA8 on a1[0] with a1[1] and a2)
+// name: hkDataObject::Value::operator=  // src: GUESS (confidence: high) (calls the object's string assign slot with the member name; used for string members)
 // sub_140c5ab30: forwards a virtual call (+0xA8) on the object at a1[0] with args (a1[0], a1[1], a2).
 #include "types/hkDataObjectImpl.h"
 #include <stdint.h>

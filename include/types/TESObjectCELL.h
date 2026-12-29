@@ -176,7 +176,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD TESObjectLAND* GetLand();                // sub_1402bcbf0
     SKD_METHOD void* GetOrCreateRoomForRef(unsigned* handlePtr, bool flag); // sub_1402da3d0
     SKD_METHOD void AddReferenceSimple(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_1402dafa0
-    SKD_METHOD void SetRootFlagForTypedObjects(char setFlag /* src: GUESS (medium) */); // sub_1401b5740
+    SKD_METHOD void SetBoundMarkersHidden(char setFlag /* src: GUESS (medium) */); // sub_1401b5740
     SKD_METHOD void CreateGroupData(unsigned int* out /* src: GUESS (medium) */, FORM_GROUP* apParentGroup /* name src: FO4_PDB */ /* src: GUESS (low) */);           // sub_1402b94b0
     SKD_METHOD unsigned int ForEachReference(long long* ctx /* src: GUESS (low) */); // sub_1401ace20
     SKD_METHOD void UpdateLightingAndProximity(float deltaTime /* src: GUESS (medium) */); // sub_1402b9750
@@ -282,7 +282,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD bool GetLowestProcessMiddleLow();        // sub_1402bb5d0
     SKD_METHOD unsigned char IsActorCellOwner(TESObjectREFR* apActor /* name src: FO4_PDB */); // sub_1402bb630
     SKD_METHOD bool IsActorTrespassing(TESObjectREFR* apActor /* name src: FO4_PDB */);  // sub_1402bb7e0
-    SKD_METHOD unsigned char IsFormValidForCellTarget(TESForm* form /* src: GUESS (medium) */); // sub_1402bb860
+    SKD_METHOD unsigned char IsActorBaseCellOwner(TESForm* form /* src: GUESS (medium) */); // sub_1402bb860
     SKD_METHOD BGSEncounterZone* GetOwner_1402be700();  // sub_1402be700
     SKD_METHOD bool LoadTempDataFromFile(TESFile* file); // sub_1402c5490
     SKD_METHOD void* GetLightingTemplateRefCounted();   // sub_1402c7150
@@ -411,7 +411,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD bool IsCrimeFlagSet();                   // sub_1402bf600
     SKD_METHOD int RegisterAllWaterRefs();              // sub_1402c06a0
     SKD_METHOD int UnregisterAllWaterRefs();            // sub_1402c0820
-    SKD_METHOD void InsertMapEntry(long long val);      // sub_1402c1800
+    SKD_METHOD void AddMapMarkersToList(long long val);      // sub_1402c1800
     SKD_METHOD unsigned long Unlock_1402c1ed0();        // sub_1402c1ed0
     static SKD_METHOD unsigned char CheckShouldReset(unsigned current /* src: GUESS (low) */, unsigned base /* src: GUESS (low) */, unsigned char useAltThreshold /* src: GUESS (medium) */); // sub_1402c4080
     SKD_METHOD bool IsReferenceListLocked_c9600();                 // sub_1402c9600
@@ -419,7 +419,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD uint32_t fk03_GetSubobjectU32Field();    // sub_1402c9700
     SKD_METHOD LOADED_CELL_DATA* AcquireRuntimeDataRef(); // sub_1402c9740
     SKD_METHOD void AssignWorldSpaceRef(void* rhs__p);  // sub_1402caf00
-    SKD_METHOD void* fk03_GetSelectedSubobject();       // sub_1402cb160
+    SKD_METHOD void* GetMultiboundRefMap();       // sub_1402cb160
     SKD_METHOD void* GetActiveDataPtr();                // sub_1402cb190
     SKD_METHOD void AddWaterRef(unsigned int* newState /* src: GUESS (medium) */); // sub_1402d9f10
     SKD_METHOD bool AddDecalRef(int* handle /* src: GUESS (low) */); // sub_1402da100

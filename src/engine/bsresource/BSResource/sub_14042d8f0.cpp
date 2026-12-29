@@ -62,7 +62,7 @@ struct ArgumentPool {
 
 }  // namespace
 
-extern "C" unsigned int sub_14042e280(void* manager, void* entry, const char* name, void* factory, void* stream);  // opens the file; 0 is success
+extern "C" unsigned int BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_OpenEntryStream(void* manager, void* entry, const char* name, void* factory, void* stream);  // 14042e280: opens the file; 0 is success
 extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* place, void* newStream, void* stream);  // 140151e20: compares and exchanges a pointer
 extern "C" void BSFaceGenDB_TRI_DBTraits_Create(void* stream, const char* name, void* arguments, void* triData);  // 140427a20: BSFaceGenDB::TRI::DBTraits::Create
 extern "C" void BSFixedString_Release(void* string);  // 140eb1100: ~BSFixedString
@@ -118,7 +118,7 @@ static __forceinline void SetPhase(Entry* entry, unsigned state, unsigned phase)
 // Opens the file, or takes the stream that an earlier step has left in the entry.
 static __forceinline bool GetStream(Struct_14042cd50* manager, Entry* entry, const char* name, unsigned phase, Stream** stream) {
     if (phase == kWanted)
-        return sub_14042e280(manager, entry, name, manager->unk160, stream) == 0;
+        return BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_OpenEntryStream(manager, entry, name, manager->unk160, stream) == 0;
     Stream* current = entry->stream;
     if (current)
         AddAtomically(&current->flagsAndCount, kOneReference);

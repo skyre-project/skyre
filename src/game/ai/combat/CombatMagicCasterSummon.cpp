@@ -55,7 +55,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 extern "C" bool CombatMagicCaster_CheckStartCast_339f0(CombatMagicCaster* a, const CombatController* b);  // 1408339f0
 extern "C" char CombatMagicCaster_CheckAlreadyCast_338f0(Actor* a, MagicItem* b);  // 1408338f0
 extern "C" bool CombatMagicCaster_CheckTargetValid_33780(void* a, Actor* b, void* c);  // 140833780
-extern "C" bool sub_140856750(void* a);
+extern "C" bool CombatState_CheckTargetEngaged(void* a);  // 140856750
 namespace {
 struct Pair {
     unsigned id;
@@ -171,7 +171,7 @@ found:
         handleSlots[1] = target;
         if (CombatMagicCaster_CheckStartCast_339f0(this, apCombatController) && !CombatMagicCaster_CheckAlreadyCast_338f0((Actor*)target, this->magicItem) && CombatMagicCaster_CheckTargetValid_33780(apCombatController, (Actor*)target, this->inventoryItem)) {
             if (this->inventoryItem->tacticalDuration <= fCombatMagicDefaultLongDuration)
-                castResult = sub_140856750(apCombatController->state);
+                castResult = CombatState_CheckTargetEngaged(apCombatController->state);
             else
                 castResult = ((Struct_1408358a0_state*)apCombatController->state)->unk05;
         }
@@ -284,7 +284,7 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
             vtblValue = ((CombatInventoryItemMagic*)apMagicItem)->GetMagic();
             if (!((bool (*)(char* a, __int64 b))CombatMagicCaster_CheckAlreadyCast_338f0)((char*)owner, (__int64)vtblValue) && ((bool (*)(char* a, char* b, float* c))CombatMagicCaster_CheckTargetValid_33780)((char*)apCombatController, (char*)owner, apMagicItem)) {
                 if (apMagicItem[0xE] <= fCombatMagicDefaultLongDuration)
-                    result = ((unsigned char (*)(char* p))sub_140856750)((char*)apCombatController->state);
+                    result = ((unsigned char (*)(char* p))CombatState_CheckTargetEngaged)((char*)apCombatController->state);
                 else
                     result = ((Struct_1408356e0_state*)apCombatController->state)->unk05;
             }

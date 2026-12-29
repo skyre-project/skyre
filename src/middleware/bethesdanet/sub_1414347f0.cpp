@@ -24,16 +24,16 @@ struct Operation {
 static_assert(offsetof(Operation, lock) == 0x190, "Operation layout");
 static_assert(offsetof(bnet::CallbackParams<Answer>, error) == 0x50, "CallbackParams layout");
 
-extern "C" bool sub_141433430(Operation* self);  // the session still exists
-extern "C" void sub_1414250e0(void* results, int step, long long error, const bnet::HttpResponseInfo* response);  // stores a step's result
+extern "C" bool bnet_SessionSteps_HasSession(Operation* self);  // 141433430: the session still exists
+extern "C" void bnet_SetStepResult(void* results, int step, long long error, const bnet::HttpResponseInfo* response);  // 1414250e0: stores a step's result
 extern "C" msvc::SharedPointer* bnet_unknown_GetShared(void* weakPointer, msvc::SharedPointer* result);  // 141305a60: std::weak_ptr::lock
 extern "C" void MoveStringUnderLock(void* session, const Answer* answer);  // 1413091c0
 
 extern "C" void sub_1414347f0(Operation* self, const bnet::CallbackParams<Answer>* result) {
     constexpr int kThirdStep = 2;
     bnet::WriteLock lock(self->lock);
-    sub_141433430(self);
-    sub_1414250e0(self->state->results, kThirdStep, result->error, &result->response);
+    bnet_SessionSteps_HasSession(self);
+    bnet_SetStepResult(self->state->results, kThirdStep, result->error, &result->response);
     if (result->error == 0) {
         msvc::SharedPointer session;
         bnet_unknown_GetShared(self->weakSession, &session);

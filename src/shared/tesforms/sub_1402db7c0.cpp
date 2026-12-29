@@ -1,4 +1,4 @@
-// name: BSTArray<NiPointer<TESObjectREFR>,BSTArrayHeapAllocator>::Add<TESObjectREFR *>  // src: FO4_PDB (??$Add@PEAVTESObjectREFR@@@?$BSTArray@V?$NiPointer@VTESObjectREFR@@@@VBSTArrayHeapAllocator@@@@QEAAIPEAVTESObjectREFR@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 22.3, 13.9 above the next one)
+// name: BSTArray<NiPointer<TESObjectREFR>,BSTArrayHeapAllocator>::Add  // src: GUESS (confidence: high) (reserves a slot, stores the reference and raises its reference count)
 // sub_1402db7c0 -- BSTArray<T*, heap> push with AddRef (rc at +0x28).
 #include "types/TESObjectREFR.h"
 #include "mem_tag_ref8_release_rwlock.h"

@@ -116,7 +116,7 @@ extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 1
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" unsigned long long hkMemorySystem_getInstance();  // 140abfb50
 extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(hkpProcessCollisionInput* self, void* p, int count);  // 140b67210
-extern "C" void sub_140c03d90(PairArr* added, PairArr* removed);
+extern "C" void hkpTypedBroadPhaseDispatcher_removeDuplicates(PairArr* added, PairArr* removed);  // 140c03d90
 extern "C" void hkpTypedBroadPhaseDispatcher_addPairs(char* self, char** e, int n, char** cmp);  // 140c04200
 extern "C" void hkpTypedBroadPhaseDispatcher_removePairs(char* tbl, char** pair, int n);  // 140c042b0
 extern "C" void SetHkOutOfMemoryState(unsigned int a);  // 140c1eca0
@@ -256,7 +256,7 @@ extern "C" void sub_140b6d390(char** a1, unsigned int a2, hkpWorld* a3) {
 
     if (added.size + removed.size > 0) {
         TraceStep(hkMonitorStream_m_instance, "StRemoveDup");
-        sub_140c03d90(&added, &removed);
+        hkpTypedBroadPhaseDispatcher_removeDuplicates(&added, &removed);
 
         TraceStep(hkMonitorStream_m_instance, "StRemoveAgt");
         hkpTypedBroadPhaseDispatcher_removePairs((char*)a3->broadPhaseDispatcher, removed.data, removed.size);

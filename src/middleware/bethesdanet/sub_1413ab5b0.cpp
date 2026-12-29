@@ -86,7 +86,7 @@ struct CheckDone {  // what goes to sub_1413ac1c0; src: SHAPE
 extern "C" void bnet_DocumentStatus_ctor_abc90(ResponseHistory* self);  // 1412abc90: src: GUESS (confidence: low) (the constructor of the history)
 extern "C" void FixedString_Append_28a50(Message* self, const char* text);  // 141328a50: FixedString::Append, up to the zero
 extern "C" void FixedString_Append_8baf0(Message* self, const char* text, size_t length);  // 14128baf0: FixedString::Append
-extern "C" void sub_1414250e0(ResponseHistory* self, int unk, long long error, bnet::HttpResponseInfo* response);  // src: GUESS (confidence: low) (logs the failure)
+extern "C" void bnet_SetStepResult(ResponseHistory* self, int unk, long long error, bnet::HttpResponseInfo* response);  // 1414250e0: src: GUESS (confidence: low) (logs the failure)
 extern "C" void FixedVector_push_back_ac1c0(void* self, CheckDone* done);  // 1413ac1c0
 extern "C" void bnet_TokenUpgradeTask_HasUser(User* self);  // 1413aa5e0
 extern "C" msvc::SharedPointer* bnet_unknown_GetShared(void* session, msvc::SharedPointer* result);  // 141305a60: a copy of the shared pointer at +18
@@ -98,7 +98,7 @@ extern "C" size_t bnet_StringLength(const char* text);  // 14128eb90: strlen
 extern "C" void FixedString_Append_ae090(bnet::FixedString<0x20>* self, const char* text, size_t length);  // 1412ae090: FixedString::Append
 extern "C" void* bnet_Legal_ListDocumentsRequest_ctor_242a0(void* self, void* session, bnet::FixedString<0x20>* name, bnet::OwnedPointer* callback);  // 1414242a0: the request's constructor
 extern "C" void bnet_DeleteObject_a41f0(void* request);  // 1413a41f0: deletes the request
-extern "C" bnet::OwnedPointer* sub_1413e55a0(bnet::OwnedPointer* result, bnet::OwnedPointer* operation, void* unk);  // the task that runs an operation
+extern "C" bnet::OwnedPointer* bnet_MakeHttpTask(bnet::OwnedPointer* result, bnet::OwnedPointer* operation, void* unk);  // 1413e55a0: the task that runs an operation
 
 namespace {
 
@@ -147,7 +147,7 @@ __forceinline unsigned UserState(User* user) {
 
 __forceinline void PostTask(User* user, bnet::OwnedPointer* operation) {
     bnet::OwnedPointer made;
-    bnet::OwnedPointer* source = sub_1413e55a0(&made, operation, nullptr);
+    bnet::OwnedPointer* source = bnet_MakeHttpTask(&made, operation, nullptr);
     alignas(16) bnet::OwnedPointer task = *source;  // 16-aligned, as retail passes it
     source->object = nullptr;
     source->deleter = nullptr;
@@ -204,7 +204,7 @@ extern "C" void sub_1413ab5b0(User* self, bnet::CallbackParams<bool>* result /* 
         if (result->error) {
             if (self->errors && !self->errors->vtbl->Slot10(self->errors)) {
                 self->errors->error = result->error;
-                sub_1414250e0(&self->errors->history, 1, result->error, &result->response);
+                bnet_SetStepResult(&self->errors->history, 1, result->error, &result->response);
             }
             return;
         }

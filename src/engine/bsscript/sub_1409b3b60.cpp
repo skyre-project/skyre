@@ -40,9 +40,9 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
-extern "C" long long sub_1409b5d90(char* a1, int a2, void** a3);
+extern "C" long long SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(char* a1, int a2, void** a3);  // 1409b5d90
 extern "C" void BSScatterTable_Insert_b6330(void* table, const unsigned* key, void** val, void* out);  // 1409b6330
-extern "C" long long sub_1409b8f50(char* a1);
+extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(char* a1);  // 1409b8f50
 extern "C" void ReleaseRefCountedObject_b90e0(char* a1);  // 1409b90e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
@@ -91,7 +91,7 @@ struct EntryPtr {
     char* p;
     __forceinline EntryPtr() : p(nullptr) {}
     __forceinline ~EntryPtr() {
-        sub_1409b8f50(p);
+        BSTSmartPointerIntrusiveRefCount_Release(p);
     }
 };
 
@@ -156,7 +156,7 @@ extern "C" void sub_1409b3b60(Struct_1409b3b60_self* self /* src: GUESS (low) */
         LockGuard lock((unsigned*)&self->unkA0);
 
         SubTablePtr subTable;
-        sub_1409b5d90((char*)self, index, &subTable.p);
+        SkyrimScript_FragmentSystem_GetOrCreateSceneFragments((char*)self, index, &subTable.p);
 
         EntryPtr entry;
         Struct_1409b3b60_tbl* tbl = (Struct_1409b3b60_tbl*)subTable.p;
@@ -177,7 +177,7 @@ extern "C" void sub_1409b3b60(Struct_1409b3b60_self* self /* src: GUESS (low) */
                             break;
                         _InterlockedIncrement(&found->refCount);
                         entry.p = (char*)found;
-                        sub_1409b8f50(nullptr);
+                        BSTSmartPointerIntrusiveRefCount_Release(nullptr);
                         goto have_entry;
                     }
                     cur = cur->next;
@@ -196,11 +196,11 @@ extern "C" void sub_1409b3b60(Struct_1409b3b60_self* self /* src: GUESS (low) */
                 _InterlockedIncrement(&raw->refCount);
                 _InterlockedIncrement(&raw->refCount);
                 entry.p = (char*)raw;
-                sub_1409b8f50(nullptr);
+                BSTSmartPointerIntrusiveRefCount_Release(nullptr);
             } else {
                 raw = nullptr;
             }
-            sub_1409b8f50((char*)raw);
+            BSTSmartPointerIntrusiveRefCount_Release((char*)raw);
             BSScatterTable_Insert_b6330(&tbl->unk50, &key, (void**)&entry.p, &dummyOut);
         }
 

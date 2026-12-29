@@ -92,7 +92,7 @@ extern "C" void* sub_140df1160(Struct_140df1160_p* a1, unsigned char a2) {
     p->unk18 = 0;
     p->unk20 = 0;
     *(void* volatile*)&p->unk00 = (void*)GRefCountImplCore_vftable;
-    p->unk00 = DAT_141a3bc70;
+    p->unk00 = GFxMeshCacheManager_vftable;
     p->unk08 = 1;
     p->unk28 = 0;
     p->unk30 = 0;
@@ -120,7 +120,7 @@ extern "C" void* sub_140df1160(Struct_140df1160_p* a1, unsigned char a2) {
         void* m = p->unk18;
         *(void* volatile*)&s->unk00 = (void*)GRefCountImplCore_vftable;
         s->unk08 = 1;
-        s->unk00 = DAT_141a3bcb0;
+        s->unk00 = GFxMeshCache_vftable;
         s->unk10 = m;
         *(long long*)&s->unk18 = 0x800000;
         s->unk20 = DAT_141a3bc88;

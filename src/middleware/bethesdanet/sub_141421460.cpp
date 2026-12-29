@@ -1,6 +1,7 @@
 // name: destructor  // src: GUESS (confidence: medium) (detaches the observer, destroys the members in reverse order and ends with the base class's destructor)
 // Destroys an operation that other threads may still point to.
 #include "bnet_shared_ptr.h"
+#include "global_names.h"
 
 struct Tracked {  // an object that pointers to it are told about when it goes away
     const void* vtbl;                   // 00
@@ -33,17 +34,17 @@ extern "C" char DAT_141ae8920[];  // vtables of its members' base classes
 extern "C" char DAT_141ae63e8[];
 
 extern "C" void sub_141421460(Operation* self) {
-    self->vtbl = DAT_141b131e0;
-    self->secondVtbl = DAT_141b13230;
-    self->tracked.vtbl = DAT_141b13240;
+    self->vtbl = bnet_RetryRequestTask_vftable;
+    self->secondVtbl = bnet_RetryRequestTask_vftable_for_IJobCollection;
+    self->tracked.vtbl = bnet_RetryRequestTask_vftable_for_Observable;
     bnet_Subscription_Detach(&self->tracked);
     self->unk1C0.Reset();
     msvc::RefCount* count = self->weakUnk1A0.count;
     if (count && _InterlockedExchangeAdd(&count->weaks, -1) == 1)
         (*(const msvc::RefCountVtbl* const*)count)->deleteThis(count);
-    self->tracked.vtbl = DAT_141ae8920;
+    self->tracked.vtbl = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach(&self->tracked);
     CRT_EHVectorDestructorIterator(self->queues, sizeof(self->queues[0]), 2, bnet_JobShard_dtor_f9f20);
-    self->memberVtbl = DAT_141ae63e8;
+    self->memberVtbl = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor(self);
 }

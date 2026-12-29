@@ -9,7 +9,7 @@ constexpr size_t kBundleSize = 0x5618;
 extern "C" void bnet_Request_KeepResponse_3ffb0(bnet::Request* self, HttpResponse* response);  // 14143ffb0: keeps status, code and message for the game
 extern "C" void bnet_Mods_DeleteListContentResponse_3f500(void* answer);  // 14143f500: deletes the answer
 extern "C" bnet::JsonConverter ConvertGetBundlePreview;
-extern "C" void* sub_1412a1310(void* bundle);  // the constructor of the bundle
+extern "C" void* bnet_Catalog_Bundle_ctor(void* bundle);  // 1412a1310: the constructor of the bundle
 
 extern "C" bnet::OwnedPointer* sub_14143fa90(bnet::Request* self, bnet::OwnedPointer* result, HttpResponse* response) {
     bnet_Request_KeepResponse_3ffb0(self, response);
@@ -22,7 +22,7 @@ extern "C" bnet::OwnedPointer* sub_14143fa90(bnet::Request* self, bnet::OwnedPoi
         return bnet::FailMissingMember(self, result, "\"platform.response\" not found in Json");
     void* memory = g_bnet_ModDetails_dtor_pItem(kBundleSize);
     memset(memory, 0, kBundleSize);
-    void* answer = sub_1412a1310(memory);
+    void* answer = bnet_Catalog_Bundle_ctor(memory);
     bnet::NewAnswer owner(answer, bnet_Mods_DeleteListContentResponse_3f500);
     return bnet::FinishWithJson(self, result, json, &owner, ConvertGetBundlePreview, error);
 }

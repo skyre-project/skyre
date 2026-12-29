@@ -1,5 +1,6 @@
 // name: bnet::CustomData::ObjectValue::`scalar deleting destructor'  // src: GUESS (confidence: medium) (frees the text at +0x10, sets the base vtable and by the flag frees the object)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141458cc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -18,7 +19,7 @@ extern "C" char DAT_141b10480[];
 // Scalar deleting destructor: base dtor on this+0x10, set vptr, optional free (size 0xB0).
 extern "C" void* sub_141458cc0(Struct_141458cc0_a1* a1, char a2) {
     bnet_Buffer_dtor_58790(&a1->unk10);
-    a1->unk00 = DAT_141b10480;
+    a1->unk00 = bnet_CustomData_Value_vftable;
     if ((a2 & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0xb0);
     return a1;

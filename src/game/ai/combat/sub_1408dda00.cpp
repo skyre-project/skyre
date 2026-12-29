@@ -1,4 +1,4 @@
-// name: Combat_FindAndAcquireRefs  // src: GUESS (confidence: low) (CRC32 hashes the key into a bucket, then on a hit swaps three refcounted pointers into the caller's )
+// name: BSTHashMapBase<CombatPath*,CombatPathManager::QueuedPathData>::GetAt  // src: LE_MAP (matched by reading the code, confidence: high: pathMap lookup copying request, solution and result pointers out; CombatPathManager::GetPath uses it; LE map instance)
 // sub_1408dda00: hash-map find by key; on hit, retains/swaps the node's three shared refs into *a3 and returns true.
 #include "polymorphic_object.h"
 #include "types/Struct_1408dd390.h"

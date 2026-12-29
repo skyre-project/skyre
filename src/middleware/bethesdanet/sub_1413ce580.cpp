@@ -13,7 +13,7 @@ struct Struct_1413ce580_self {
 };
 static_assert(sizeof(Struct_1413ce580_self) == 0x28, "Struct_1413ce580_self layout");
 }
-extern "C" void sub_1413cf970(void* elem);
+extern "C" void bnet_Entitlements_CombinedItem_dtor(void* elem);  // 1413cf970
 extern "C" void* std_vector_dtor_cf8e0(void* self);  // 1413cf8e0
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
@@ -28,14 +28,14 @@ extern "C" void* sub_1413ce580(long long* a1) {
         if (self->unk18) {
             char* p = (char*)&self->unk20;
             do {
-                sub_1413cf970(p);
+                bnet_Entitlements_CombinedItem_dtor(p);
                 i++;
                 p += 0x760;
             } while (i < self->unk18);
         }
     } else {
         do {
-            if (b) sub_1413cf970(b);
+            if (b) bnet_Entitlements_CombinedItem_dtor(b);
             b += 0x760;
         } while (b != e);
         self->unk08 = self->unk00;

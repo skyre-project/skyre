@@ -30,7 +30,7 @@ extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void SpawnHazardEffect_SpawnHazard(SpawnHazardEffect* a);  // 140666ed0
 extern "C" void TaskQueueInterface_QueueTaskRecord(void* a, SpawnHazardEffect* b);  // 140667f50
 extern "C" void* DAT_143242650;
-extern "C" bool sub_1405c8c10(void* h, void* pp);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_c8c10(void* h, void* pp);  // 1405c8c10
 extern "C" void Hazard_Kill(TESObjectREFR* self);  // 1407edef0
 namespace {
 struct RefBlk {
@@ -51,9 +51,9 @@ static_assert(sizeof(Struct_140666d30_cause) == 0x18, "Struct_140666d30_cause la
 // Opaque_140666d30_newCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140666d30_newCtx;
 struct Ctx;
-extern "C" void* ActorCause_ctor(void* self, TESObjectREFR* ref);
+extern "C" void* ActorCause_ctor(void* self, TESObjectREFR* ref);  // 140441cb0
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
@@ -89,7 +89,7 @@ long long SpawnHazardEffect::Finish_140666c00() {
     long long ret = 0;  // src: GUESS (medium) (returned value, last flags or refcount)
     if (this->elapsedSeconds < this->duration) {
         Struct_140666c00_lookup* lookup = 0;  // src: GUESS (medium) (out-param of sub_1405c8c10)
-        ret = sub_1405c8c10(&this->hazard, &lookup);  // src: GUESS (low) (hazard handle is the lookup key)
+        ret = BSPointerHandleManagerInterface_GetSmartPointer_c8c10(&this->hazard, &lookup);  // src: GUESS (low) (hazard handle is the lookup key)
         TESObjectREFR* lookupRef = (TESObjectREFR*)lookup;  // src: GUESS (medium) (same value as lookup, kept as byte pointer)
         if (lookup) {
             unsigned lookupFlags = lookup->unk10;  // src: GUESS (medium) (flags word at +0x10)

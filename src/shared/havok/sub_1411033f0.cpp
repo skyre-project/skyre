@@ -1,4 +1,4 @@
-// name: ComputeFrameLimitedTargetPoint  // src: GUESS (confidence: low) (builds an orthonormal frame from ctx rows, clamps a frame-space step by R6, rotates back and adds or)
+// name: hkpCharacterMovementUtil::calculateMovement  // src: LE_MAP (matched by reading the code, confidence: high: forward, up, surface normal, velocities, gain and maximum change give the output velocity; LE map)
 // sub_1411033f0: given a 7-row context ctx (rows of 16 bytes: R0,R1 = axis pair, R2 = third axis, R3 = point,
 // R4 = target, R5 = origin offset, R6 = {f0, f1, ...}) build an orthonormal frame {X = n(R1 x R0 ...), Y, R2}
 // (hardware rsqrtss + one Newton step, 0 -> 0), move the frame-space target point toward the frame-space point R3-R5 by

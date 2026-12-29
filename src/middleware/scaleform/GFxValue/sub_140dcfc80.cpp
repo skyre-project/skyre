@@ -1,6 +1,7 @@
 // name: GASPrototype<GASTextSnapshotObject, GASEnvironment>::GASPrototype<GASTextSnapshotObject, GASEnvironment>  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.231, 3 matched callees agree; declared GASPrototype<GASTextSnapshotObject,GASEnvironment>::GASPrototype<GASTextSnapshotObject,GASEnvironment>(GASStringContext *,GASObject *,GASFunctionRef const &))
 // sub_140dcfc80: constructs object at a1 (vtables, sub-object inits, zeroed 0x90 block); returns a1
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dcfc80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -51,8 +52,8 @@ extern "C" char* sub_140dcfc80(Struct_140dcfc80_a1* self, void** stringContext, 
     unsigned char flags;
     Struct_140dcfc80_b* b;
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = DAT_141a37d30;
-    self->unk20 = DAT_141a37d78;
+    self->unk00 = GASTextSnapshotObject_vftable;
+    self->unk20 = GASTextSnapshotObject_vftable_GASObjectInterface;
     GFxStaticTextSnapshotData_ctor(&self->unk68);
     GASObject_Set_proto(&self->unk20, (long long*)stringContext, protoObj);
     b = (Struct_140dcfc80_b*)&self->unk90;
@@ -63,9 +64,9 @@ extern "C" char* sub_140dcfc80(Struct_140dcfc80_a1* self, void** stringContext, 
     b->unk20 = 0;
     b->unk28 = 0;
     b->unk38 = 0;
-    self->unk00 = DAT_141a37e20;
-    self->unk20 = DAT_141a37e68;
-    b->unk00 = DAT_141a37f10;
+    self->unk00 = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable_20;
+    b->unk00 = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable_90;
     GASObject_SetConstMemberRaw((char*)b, (char*)self, (long long**)stringContext, a4);
     flags = 6;
     self->unk00 = DAT_141a37f18;

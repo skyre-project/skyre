@@ -147,19 +147,19 @@ namespace {
 static_assert(sizeof(Struct_14041d570_rec) == 0x18, "Struct_14041d570_rec layout");
 }
 struct ShadowSceneNode;
-extern "C" void TESNPC_ApplyAllCustomizationMorphs_c03e0(char* a, char* b, char* c);
-extern "C" void TESNPC_ApplyWeightFaceMorph(char* a, char* b);
-extern "C" void BSFaceGenManager_PrepareHeadPart(void* mgr, char* a, BGSHeadPart* b, char* c, char d);
-extern "C" void BSFaceGenManager_PrepareHeadPartForShaders(void* mgr, char* a, char* b, char* c);
-extern "C" void BSFaceGenNiNode_FixSkinInstances_39830(char* a, unsigned long long b, unsigned long long c, bool d);
-extern "C" void TESNPC_AddHeadPart(Struct_14043d490* self, BGSHeadPart* key, bool a, int b);
-extern "C" unsigned char TESNPC_HasOverlays(char* p1);
-extern "C" long long TESNPC_GetBaseOverlays(long long key);
-extern "C" unsigned TESNPC_GetNumBaseOverlays(long long key);
+extern "C" void TESNPC_ApplyAllCustomizationMorphs_c03e0(char* a, char* b, char* c);  // 1403c03e0
+extern "C" void TESNPC_ApplyWeightFaceMorph(char* a, char* b);  // 1403c0190
+extern "C" void BSFaceGenManager_PrepareHeadPart(void* mgr, char* a, BGSHeadPart* b, char* c, char d);  // 140432ca0
+extern "C" void BSFaceGenManager_PrepareHeadPartForShaders(void* mgr, char* a, char* b, char* c);  // 140433120
+extern "C" void BSFaceGenNiNode_FixSkinInstances_39830(char* a, unsigned long long b, unsigned long long c, bool d);  // 140439830
+extern "C" void TESNPC_AddHeadPart(Struct_14043d490* self, BGSHeadPart* key, bool a, int b);  // 1403bf7f0
+extern "C" unsigned char TESNPC_HasOverlays(char* p1);  // 1403c8c00
+extern "C" long long TESNPC_GetBaseOverlays(long long key);  // 1403c8d00
+extern "C" unsigned TESNPC_GetNumBaseOverlays(long long key);  // 1403c8d90
 extern "C" unsigned long long sub_14043d930(void** self, char* flag);
-extern "C" unsigned long long Actor_GetActorBase(char* a);
-extern "C" void NiAVObject_Update(void** self, void* arg);
-extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, unsigned long long p2);
+extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
+extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
+extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, unsigned long long p2);  // 1414e7f80
 extern "C" void* DAT_14219e5e0;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" char DAT_1420b0748;
@@ -498,9 +498,9 @@ struct Struct_14043b120_parent {
 };
 static_assert(sizeof(Struct_14043b120_parent) == 0x28, "Struct_14043b120_parent layout");
 }
-extern "C" int BSModelDB_Demand_c92c0(const char* modelDb, void* outOwner, const void* lookupParam);
-extern "C" void NiObjectNET_RemoveAllExtraData_eb0f0(NiObjectNET* self);
-extern "C" long long NiObjectNET_RemoveAllControllers(void* self);
+extern "C" int BSModelDB_Demand_c92c0(const char* modelDb, void* outOwner, const void* lookupParam);  // 140fc92c0
+extern "C" void NiObjectNET_RemoveAllExtraData_eb0f0(NiObjectNET* self);  // 140eeb0f0
+extern "C" long long NiObjectNET_RemoveAllControllers(void* self);  // 140eeb4f0
 // 140eeb4f0
 namespace {
 struct Ref {
@@ -516,7 +516,7 @@ struct Z {
     int i;
 };
 }
-extern "C" unsigned long long BSFaceGenDB_TRI_Demand(const char*, void*, void*);
+extern "C" unsigned long long BSFaceGenDB_TRI_Demand(const char*, void*, void*);  // 140427dc0
 // 140427dc0
 namespace {
 struct Rec {
@@ -525,7 +525,7 @@ struct Rec {
     char pad;  // src: GUESS (low) field name
 };
 }
-extern "C" long long ResizeUInt32Vector(Struct_14043b4d0* self, unsigned long long, void* p);
+extern "C" long long ResizeUInt32Vector(Struct_14043b4d0* self, unsigned long long, void* p);  // 14043dd90
 namespace {
 // Struct_14043b4d0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043b4d0_base {
@@ -543,7 +543,7 @@ struct Struct_14043b4d0_base {
 };
 static_assert(sizeof(Struct_14043b4d0_base) == 0x60, "Struct_14043b4d0_base layout");
 }
-extern "C" void* crt_memset(void*, int, unsigned long long);
+extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 namespace {
 // Struct_14043c410_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043c410_vtbl {
@@ -569,7 +569,7 @@ struct RCObj {
     uint32_t pad0C;
     volatile long flags;
 };
-extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* p4);
+extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* p4);  // 140eceac0
 // 140eceac0
 namespace {
 struct RCObjGuard {
@@ -636,14 +636,14 @@ struct Struct_14043c530_entry {
 };
 static_assert(sizeof(Struct_14043c530_entry) == 0x10, "Struct_14043c530_entry layout");
 }
-extern "C" void sub_14043df10(void* self);
-extern "C" void ReleaseRefCountedSlot_54ed0(void* self);
-extern "C" void ImageSpaceShaderParam_ctor(void* self);
-extern "C" void BSTSmartPointer_Assign_54fe0(void* self, void* p);
-extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b170(char* self, unsigned long long index, float x, float y, float z, float w);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);
-extern "C" unsigned BSTextureDB_Demand(char* Source, volatile long** a2, bool a3, char a4, int a5, unsigned char a6, char a7);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
+extern "C" void ImageSpaceTexture_ctor(void* self);  // 14043df10
+extern "C" void ReleaseRefCountedSlot_54ed0(void* self);  // 141554ed0
+extern "C" void ImageSpaceShaderParam_ctor(void* self);  // 14152ae10
+extern "C" void BSTSmartPointer_Assign_54fe0(void* self, void* p);  // 141554fe0
+extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b170(char* self, unsigned long long index, float x, float y, float z, float w);  // 14152b170
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" unsigned BSTextureDB_Demand(char* Source, volatile long** a2, bool a3, char a4, int a5, unsigned char a6, char a7);  // 140fd39a0
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" volatile long DAT_1431e7708;
 extern "C" volatile long DAT_1431e770c;
 extern "C" char DAT_1431e76f0[];
@@ -711,8 +711,8 @@ __forceinline void ReleaseRef(volatile long* p) {
         ((NiRefObject*)p)->DeleteThis();
 }
 }
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
-extern "C" void* crt_strrchr_a97fe(const char* s, int c);
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" void* crt_strrchr_a97fe(const char* s, int c);  // 1415a97fe
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long cap, const char* src);
 extern "C" char DAT_1417e1068[];
 extern "C" char DAT_141b58020[];
@@ -723,8 +723,8 @@ const int kMaxPath = 260;
 extern "C" char str_1417f7018[];
 // Opaque_14043d250_Source: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14043d250_Source;
-extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);
-extern "C" void BSResource_ID_GenerateFromPath(void* out, const char* str);
+extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);  // 140ecd760
+extern "C" void BSResource_ID_GenerateFromPath(void* out, const char* str);  // 140ed4140
 extern "C" void* DAT_14219dee8;
 namespace {
 // What the search through the face model looks for; src: SHAPE (the three words that sub_14043d7f0 reads)
@@ -735,9 +735,9 @@ struct Struct_14043d6e0_search {
 };
 static_assert(sizeof(Struct_14043d6e0_search) == 0x18, "Struct_14043d6e0_search layout");
 }
-extern "C" unsigned long long BSFaceGenUtils_RemoveHeadPartOnActor(Actor* actor, const BGSHeadPart* part);
+extern "C" unsigned long long BSFaceGenUtils_RemoveHeadPartOnActor(Actor* actor, const BGSHeadPart* part);  // 14043d670
 extern "C" unsigned long long sub_14043d7f0(BSFaceGenNiNode* node, Struct_14043d6e0_search* search);
-extern "C" void BSFaceGenUtils_AddHeadPartOnActor(Actor* actor, const BGSHeadPart* part);
+extern "C" void BSFaceGenUtils_AddHeadPartOnActor(Actor* actor, const BGSHeadPart* part);  // 14043d490
 // 14043d490: Actor::UpdateHeadPart: puts one part on
 namespace {
 __forceinline void RemovePart(Actor* actor, const BGSHeadPart* part) {
@@ -991,7 +991,7 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
     EnsureMM();
     Struct_14043c530_tintSlot* tintSlot = (Struct_14043c530_tintSlot*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x288, 0, false);  // src: GUESS (medium)
     if (tintSlot) {
-        EHVectorConstructorIterator(tintSlot, 0x20, 0x10, sub_14043df10, ReleaseRefCountedSlot_54ed0);
+        EHVectorConstructorIterator(tintSlot, 0x20, 0x10, ImageSpaceTexture_ctor, ReleaseRefCountedSlot_54ed0);
         ImageSpaceShaderParam_ctor(&tintSlot->unk200);
         tintSlot->unk280 = 0;
     } else {

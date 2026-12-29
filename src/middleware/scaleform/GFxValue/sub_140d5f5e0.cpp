@@ -51,7 +51,7 @@ extern "C" unsigned char GASGlobalContext_FindRegisteredClass(char* ctxf0, char*
 extern "C" char* GASObjectInterface_ToSprite_14810(long long owner);  // 140d14810
 extern "C" void GFxASCharacter_SetProtoToPrototypeOf(char* o, long long x);  // 140d38650
 extern "C" void GFxMovieRoot_ActionEntry_Execute(void* ev, void* r);  // 140d46df0
-extern "C" void sub_140d5aad0(void* ev);
+extern "C" void GFxMovieRoot_ActionEntry_dtor(void* ev);  // 140d5aad0
 extern "C" void GASFunctionRefBase_Assign(void* dst, void* pair);  // 140d16820
 extern "C" void GRefCountNTSImpl_Release(void* o);  // 140cf3270
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* o);  // 140cf6c80
@@ -129,7 +129,7 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
             e1.A = (char*)v9;
             void* r1 = (*(GetFn*)(*(char**)v9 + 0xa8))((char*)v9);
             GFxMovieRoot_ActionEntry_Execute(&e1, r1);
-            sub_140d5aad0(&e1);
+            GFxMovieRoot_ActionEntry_dtor(&e1);
             Ev e2;
             evInit(e2, 3);
             ++v9->unk08;
@@ -143,7 +143,7 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
             e2.d68 = 0;
             void* r2 = (*(GetFn*)(*(char**)v9 + 0xa8))((char*)v9);
             GFxMovieRoot_ActionEntry_Execute(&e2, r2);
-            sub_140d5aad0(&e2);
+            GFxMovieRoot_ActionEntry_dtor(&e2);
         } else {
             v9 = (Struct_140d5f5e0_v9*)GASObjectInterface_ToSprite_14810(thisPtr);
             if (v9)
@@ -163,7 +163,7 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
             e3.d68 = 0;
             void* r3 = (*(GetFn*)(*(char**)v9 + 0xa8))((char*)v9);
             GFxMovieRoot_ActionEntry_Execute(&e3, r3);
-            sub_140d5aad0(&e3);
+            GFxMovieRoot_ActionEntry_dtor(&e3);
         }
         GRefCountNTSImpl_Release(v9);
         object = (Struct_140d5f5e0_v5*)className;

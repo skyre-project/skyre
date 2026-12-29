@@ -117,8 +117,8 @@ struct ScatterNode {
 };
 
 }
-extern "C" unsigned long sub_14154ad10(BSLightingShader*, int);
-extern "C" unsigned int sub_141562bf0(void*);
+extern "C" unsigned long BSLightingShader_ReleasePixelShader(BSLightingShader*, int);  // 14154ad10
+extern "C" unsigned int BSShaderPackageManager_FlushPendingShaders(void*);  // 141562bf0
 extern "C" void* DAT_1432309e0;
 extern "C" unsigned int BSLightingShader_func_896d0(void* id /* src: GUESS (low) */);  // 1415896d0
 extern "C" unsigned int BSLightingShaderMacros_GetVertexShaderID(void* id /* src: GUESS (low) */);  // 1415896f0
@@ -238,33 +238,33 @@ void BSLightingShader::IncrementKeyRefCount(int key /* src: GUESS (medium) */) {
     }
 }
 
-// sub_14154b5c0  name: BSLightingShader::InitializeTechniques  // src: GUESS (confidence: medium) (Calls sub_14154ad10 on self with a fixed list of technique IDs, then finalizes via a global)
-void BSLightingShader::InitializeTechniques() {
+// sub_14154b5c0  name: BSLightingShader::ReleaseFixedTechniques  // src: GUESS (confidence: medium) (releases a fixed list of techniques one by one)
+void BSLightingShader::ReleaseFixedTechniques() {
     SKD_FN(14154b5c0);
-    sub_14154ad10(this, 0x1);
-    sub_14154ad10(this, 0x201);
-    sub_14154ad10(this, 0x5);
-    sub_14154ad10(this, 0x7);
-    sub_14154ad10(this, 0x8001);
-    sub_14154ad10(this, 0x9000005);
-    sub_14154ad10(this, 0x8000001);
-    sub_14154ad10(this, 0x13000001);
-    sub_14154ad10(this, 0x9040005);
-    sub_14154ad10(this, 0x12040005);
-    sub_14154ad10(this, 0xD040001);
-    sub_14154ad10(this, 0xD048001);
-    sub_14154ad10(this, 0xF040001);
-    sub_14154ad10(this, 0xF048001);
-    sub_141562bf0(g_BSShaderManager_Free_ptr);
+    BSLightingShader_ReleasePixelShader(this, 0x1);
+    BSLightingShader_ReleasePixelShader(this, 0x201);
+    BSLightingShader_ReleasePixelShader(this, 0x5);
+    BSLightingShader_ReleasePixelShader(this, 0x7);
+    BSLightingShader_ReleasePixelShader(this, 0x8001);
+    BSLightingShader_ReleasePixelShader(this, 0x9000005);
+    BSLightingShader_ReleasePixelShader(this, 0x8000001);
+    BSLightingShader_ReleasePixelShader(this, 0x13000001);
+    BSLightingShader_ReleasePixelShader(this, 0x9040005);
+    BSLightingShader_ReleasePixelShader(this, 0x12040005);
+    BSLightingShader_ReleasePixelShader(this, 0xD040001);
+    BSLightingShader_ReleasePixelShader(this, 0xD048001);
+    BSLightingShader_ReleasePixelShader(this, 0xF040001);
+    BSLightingShader_ReleasePixelShader(this, 0xF048001);
+    BSShaderPackageManager_FlushPendingShaders(g_BSShaderManager_Free_ptr);
 }
 
-// sub_14154acd0  name: BSLightingShader::ResolveTechniqueID  // src: GUESS (confidence: low) (maps technique ID through two lookups, then tail-calls a per-self helper unless result is 1 or 0x400)
+// sub_14154acd0  name: BSLightingShader::ReleaseTechnique  // src: GUESS (confidence: medium) (maps the technique to its pixel shader key and drops one reference; property calls it when its technique goes)
 // sub_14154acd0: calls sub_1415896d0/sub_1415896f0, tail-calls sub_14154ad10 unless (r-1)&0xFFFFFBFF==0.
-__int64 BSLightingShader::ResolveTechniqueID_14154acd0(unsigned int techniqueID /* src: GUESS (low) */) {
+__int64 BSLightingShader::ReleaseTechnique(unsigned int techniqueID /* src: GUESS (low) */) {
     SKD_FN(14154acd0);
     unsigned int mappedTechnique = ((unsigned int (*)(void* a))BSLightingShader_func_896d0)((char*)(uintptr_t)techniqueID);  // src: GUESS (low)
     unsigned int r = ((unsigned int (*)(void* a))BSLightingShaderMacros_GetVertexShaderID)((char*)(uintptr_t)mappedTechnique);  // src: GUESS (low)
     if (((r - 1) & 0xFFFFFBFFu) != 0)
-        return ((__int64 (*)(BSLightingShader* a, unsigned int b))sub_14154ad10)(this, r);
+        return ((__int64 (*)(BSLightingShader* a, unsigned int b))BSLightingShader_ReleasePixelShader)(this, r);
     return r;
 }

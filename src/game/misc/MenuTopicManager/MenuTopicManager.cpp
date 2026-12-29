@@ -342,8 +342,8 @@ typedef void (*VisitFn2)(void*, void*);
 }
 extern "C" void* sub_14016e0c0(void* p1);
 extern "C" void sub_1405eec80(char* self, long long* l, bool flag);
-extern "C" long long* sub_1405f2390(void* self, unsigned flags);
-extern "C" char* sub_1405f2420(char* self, unsigned flags);
+extern "C" long long* BSSimpleList_MenuTopic_DeletingDtor(void* self, unsigned flags);  // 1405f2390
+extern "C" char* MenuTopic_DeletingDtor(char* self, unsigned flags);  // 1405f2420
 extern "C" void freeList_f2780(long long* list, void (*callback)(long long, long long), s64 context);  // 1405f2780
 extern "C" void BSSimpleList_Clear_f2830(char* self, void (*cb)(void*, void*), Opaque_1405f2830_arg* arg);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -519,7 +519,7 @@ struct ListNode {
 };
 
 }
-extern "C" long long sub_1402e0620();
+extern "C" long long TESObjectREFR_AdvanceDialogueMenu();  // 1402e0620
 extern "C" long long TESTopicInfo_RunResult(TESTopicInfo* handlerObj /* src: GUESS (medium) */, int notifyKind /* src: GUESS (low) */, void* idPtr /* src: GUESS (low) */, char notifyFlag /* src: GUESS (low) */);  // 1403f2bb0
 extern "C" void TESObjectREFR_SetSayToTopicInfo(char* self, void* a2);  // 140300c30
 extern "C" void TESObjectREFR_SetSayToTopic(char* self, void* a2);  // 140300c60
@@ -528,7 +528,7 @@ extern "C" DialogueResponseEntry* MenuTopic_ctor(DialogueResponseEntry* record, 
 extern "C" void MenuTopicManager_ProcessCurrentTopic(MenuTopicManager* self, char skipOwner, char forceFlag);  // 1405efb90
 extern "C" long long MenuTopicManager_LoadNextTopicList(MenuTopicManager* self);  // 1405f04b0
 extern "C" void MenuTopicManager_SkipText(char* a1);  // 1405f0820
-extern "C" void sub_14098e4e0(char flag);
+extern "C" void DialogueMenuUtils_ShowDialogueTopicList(char flag);  // 14098e4e0
 extern "C" void SendDialogueMenuUpdate();  // 14098e5a0
 extern "C" char DAT_143211afa;
 extern "C" PlayerCharacter* DAT_143230778;
@@ -636,7 +636,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void MenuTopicManager_ClearData(void* p);  // 1405ee910
 extern "C" void BSTEventSource_UnregisterSink(void* list, void* node);  // 1403cd9e0
-extern "C" void sub_1405f2130(void* p);
+extern "C" void BSSimpleList_dtor_f2130(void* p);  // 1405f2130
 extern "C" char DAT_1417f3e58[];
 extern "C" char DAT_14185ec08[];
 extern "C" char vtbl_1418fea40[];
@@ -1041,7 +1041,7 @@ void MenuTopicManager::ClearData() {
             child->item = 0;
             long long* cur = (long long*)chain->unk08;  // src: GUESS (medium) current child
             if (cur)
-                sub_1405f2390(cur, 1);
+                BSSimpleList_MenuTopic_DeletingDtor(cur, 1);
             *(long long*)&chain->unk08 = (long long)next;
             child = (DialogueQueueNode*)next;
         }
@@ -1052,7 +1052,7 @@ void MenuTopicManager::ClearData() {
     *(unsigned char*)&this->menuOpen = 0;
     DialogueSpeakerRecord* instance = this->lastSelectedDialogue;  // src: GUESS (medium) per-instance object
     if (instance)
-        sub_1405f2420((char*)instance, 1);
+        MenuTopic_DeletingDtor((char*)instance, 1);
     this->lastSelectedDialogue = nullptr;
 }
 
@@ -1155,7 +1155,7 @@ long long MenuTopicManager::PopDialogueList() {
         }
     }
     head->unk00 = 0;
-    sub_1405f2390(head, 1);
+    BSSimpleList_MenuTopic_DeletingDtor(head, 1);
     return (long long)this->dialogueList;
 }
 
@@ -1175,14 +1175,14 @@ long long MenuTopicManager::AdvanceCurrentResponse(char flag /* src: GUESS (low)
                 child->topicRecord = nextNode;
                 if (nextNode) {
                     if (nextNode->unk00 && (!parent || (long long)parent->topic == (long long)child->unk50))
-                        return sub_1402e0620();
+                        return TESObjectREFR_AdvanceDialogueMenu();
                 }
             }
         }
     }
     TESTopicInfo* handler = (TESTopicInfo*)(long long)this->currentTopicInfo;  // src: GUESS (medium)
     if (!handler)
-        return sub_1402e0620();
+        return TESObjectREFR_AdvanceDialogueMenu();
     int id = this->speaker;  // src: GUESS (low)
     this->canSkip = false;
     long long result = TESTopicInfo_RunResult(handler, 1, &id, 1);  // src: GUESS (low)
@@ -1225,7 +1225,7 @@ __forceinline DialogueLines*& Selected(MenuTopicManager* self) { return *(Dialog
 __forceinline DialogueLines* Lines(MenuTopicManager* self) { return (DialogueLines*)self->dialogueList; }
 __forceinline DialogueLine* SelectedLine(MenuTopicManager* self) { return Selected(self) ? Selected(self)->item : nullptr; }
 
-void FreeLineNode(DialogueLines* node) { sub_1405f2390(node, 1); }
+void FreeLineNode(DialogueLines* node) { BSSimpleList_MenuTopic_DeletingDtor(node, 1); }
 
 // The player chose another line: makes a copy of it the current one and deletes the one before.
 __forceinline void TakeSelectedLine(MenuTopicManager* self, TESObjectREFR* speaker) {
@@ -1236,7 +1236,7 @@ __forceinline void TakeSelectedLine(MenuTopicManager* self, TESObjectREFR* speak
         if (Lines(self))
             bslist::Remove(Lines(self), old, FreeLineNode);
         if (DialogueLine* stillOld = LastSelected(self))
-            sub_1405f2420((char*)stillOld, 1);
+            MenuTopic_DeletingDtor((char*)stillOld, 1);
     }
     DialogueLine* line = (DialogueLine*)h11::MMAlloc(sizeof(DialogueLine));
     if (line)
@@ -1261,7 +1261,7 @@ __forceinline void SelectFirstLine(MenuTopicManager* self) {
 
 __forceinline void ShowTopics(MenuTopicManager* self) {
     MenuTopicManager_LoadNextTopicList(self);
-    sub_14098e4e0(self->rootTopicInfo != nullptr);
+    DialogueMenuUtils_ShowDialogueTopicList(self->rootTopicInfo != nullptr);
     SendDialogueMenuUpdate();
 }
 
@@ -1435,7 +1435,7 @@ void MenuTopicManager::SkipText() {
                 if (refObj && (!refTarget || Actor_IsTalking((char*)refTarget)))
                     self->skipNextVoiceAdvance = 1;
                 MenuTopicManager_LoadNextTopicList(self);
-                sub_14098e4e0(self->rootTopicInfo != nullptr);
+                DialogueMenuUtils_ShowDialogueTopicList(self->rootTopicInfo != nullptr);
                 SendDialogueMenuUpdate();
             }
         } else if (self->forceGoodbye) {
@@ -1609,11 +1609,11 @@ L38:
                 prev->unk08 = cur->unk08;
                 cur->unk08 = 0;
             }
-            sub_1405f2390(cur, 1);
+            BSSimpleList_MenuTopic_DeletingDtor(cur, 1);
         }
     }
 L51:
-    sub_1405f2420((char*)newObj, 1);  // src: GUESS (low)
+    MenuTopic_DeletingDtor((char*)newObj, 1);  // src: GUESS (low)
     return 0;
 }
 
@@ -1649,7 +1649,7 @@ MenuTopicManager* MenuTopicManager::DeletingDtor(unsigned int deleteFlag /* src:
     BSTArrayHeapAllocator_dtor(&this->blockingBranches);
 
     DeleteCriticalSection((LPCRITICAL_SECTION)this->criticalSection);
-    sub_1405f2130(&this->dialogueList);
+    BSSimpleList_dtor_f2130(&this->dialogueList);
 
     *(char**)&this->unk08 = BSTEventSink_PositionPlayerEvent_vftable;
     (*(void**)this) = BSTEventSink_MenuOpenCloseEvent_vftable;
@@ -1676,7 +1676,7 @@ void MenuTopicManager::Destruct_1405ee4d0() {
         DestroyArray((char*)&this->topLevelBranches);
         DestroyArray((char*)&this->blockingBranches);
         DeleteCriticalSection((LPCRITICAL_SECTION)(&this->criticalSection));
-        ((void* (*)(void** a1))sub_1405f2130)((void**)&this->dialogueList);
+        ((void* (*)(void** a1))BSSimpleList_dtor_f2130)((void**)&this->dialogueList);
     }
     // Clear the singleton pointer after the object is fully torn down.
     MenuTopicManager_pInstance = nullptr;
@@ -1909,7 +1909,7 @@ noTalk: {
         char* nx = *(char**)&scene->topicRecord->nextNode;  // src: GUESS (low) (next dialogue in chain)
         *(char**)&scene->topicRecord = nx;
         if (nx && *(void**)nx && (!cur || cur->topic == scene->unk50)) {
-            ((void (*)())sub_1402e0620)();
+            ((void (*)())TESObjectREFR_AdvanceDialogueMenu)();
             goto talked;
         }
     }
@@ -1920,7 +1920,7 @@ noTalk: {
         dt->NotifyTopicInfoChanged(1, (Opaque_1403f2bb0_topicKey*)&h, 1);
         this->currentTopicInfo = nullptr;
     } else {
-        ((void (*)())sub_1402e0620)();
+        ((void (*)())TESObjectREFR_AdvanceDialogueMenu)();
     }
 }
 talked:

@@ -1,5 +1,5 @@
 #include "types/NiPoint3.h"
-// name: bsgraphics_CopyVec4ToVec3  // src: GUESS (confidence: low) (copies three 4-byte lanes from a 16-byte-stride source into a 12-byte-stride packed destination; the)
+// name: BSGraphics::CopyVec4ArrayToVec3Array  // src: GUESS (confidence: high) (three strided copies, stride 16 to 12, over a vertex count; unpacks dynamic shape vertices)
 // sub_141018b60 -- copies three 4-byte lanes (offsets 0,4,8) of a 16-byte-stride vector via
 // sub_1410193c0(dst, 12, src, 16, flag, 0).
 extern "C" void CopyStridedFloats(void*, unsigned int, const void*, unsigned int, unsigned int, const void*);  // 1410193c0

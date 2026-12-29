@@ -10,7 +10,7 @@ struct Item {
     BSString unk18;                     // 18
 };
 static_assert(sizeof(Item) == 0x28, "Item layout");
-extern "C" unsigned sub_14058f0e0(BSTArray<Item>* self, const Item* item);  // push_back
+extern "C" unsigned BSTArray_BSPlatform_ContentId_push_back(BSTArray<Item>* self, const Item* item);  // 14058f0e0: push_back
 
 extern "C" unsigned sub_1412b8aa0(BSTArray<Item>* self, const Item* item) {
     for (unsigned i = 0; i < self->size; ++i) {
@@ -18,5 +18,5 @@ extern "C" unsigned sub_1412b8aa0(BSTArray<Item>* self, const Item* item) {
         if (_stricmp(TextOf(item->name.text), TextOf(other->name.text)) == 0 && item->kind == other->kind)
             return i;
     }
-    return sub_14058f0e0(self, item);
+    return BSTArray_BSPlatform_ContentId_push_back(self, item);
 }

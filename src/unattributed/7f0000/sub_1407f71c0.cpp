@@ -1,4 +1,4 @@
-// name: MagicCaster::MatchesTargetRef  // src: GUESS (confidence: low) (resolves ref from src, compares cell field and type selector against `want`, called from FinishCast)
+// name: Projectile::MatchesLaunchData  // src: GUESS (confidence: medium) (Resolves the projectile handle and compares its base, shooter and casting source with the launch data)
 // sub_1407f71c0 -- resolve a ref handle from `src`, then test whether its two cell/world fields and
 // a type selector match those in `want`. Both lookups hold ref-counted handle smart pointers.
 #include "types/TESObjectREFR.h"

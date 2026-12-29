@@ -93,10 +93,10 @@ extern "C" char sub_1413ede40(char** a1, char* a2, Struct_1413ede40_a3* a3, char
         if (rc == 0x21) {
             FixedText512_Format(log, str_notFoundInJSON, name, a2);
             *(long long*)a1[2] = 0x1000000010001LL;
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
                     bnet_Log_BDK_Internal(1, str_JSONResponseErrorInNotFound, *a1, a2);
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                     bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorInNotFound, *a1, a2);
             }
             return 0;
@@ -104,10 +104,10 @@ extern "C" char sub_1413ede40(char** a1, char* a2, Struct_1413ede40_a3* a3, char
         FixedText512_Format(log, str_wasInvalidInJSON, name, a2);
     err33:
         *(long long*)a1[2] = 0x1000000010002LL;
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal(1, str_JSONResponseErrorIn, a1[3] + 0x10);
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorIn, a1[3] + 0x10);
         }
     }

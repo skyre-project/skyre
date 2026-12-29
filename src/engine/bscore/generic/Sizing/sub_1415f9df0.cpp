@@ -12,8 +12,8 @@ struct RectF {
 };
 }
 
-extern "C" float sub_1415fa350(void* p);
-extern "C" float sub_1415fa3e0(void* self);
+extern "C" float Sizing_GetItemHeight(void* p);  // 1415fa350
+extern "C" float Sizing_GetItemWidth(void* self);  // 1415fa3e0
 extern "C" void* RectSizing_ApplyAnchorMargins(void* self, void* out, const void* in);  // 1415fa1a0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -38,8 +38,8 @@ extern "C" void sub_1415f9df0(clib::BSTArray<void>* self /* src: GUESS (medium) 
             right -= (float)*(int32_t*)&self->size;
 
         if (!fitInside && (right < left || bottom < top)) {
-            sub_1415fa350(self);
-            sub_1415fa3e0(self);
+            Sizing_GetItemHeight(self);
+            Sizing_GetItemWidth(self);
         }
         return;
     }

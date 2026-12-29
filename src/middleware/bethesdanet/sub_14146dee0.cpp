@@ -1,6 +1,7 @@
 // name: bnet::Operation::~Operation_WithOwned_14146dee0  // src: GUESS (confidence: medium) (Releases sub-object at +0x20, sets vtables at +0x18/+0x10, atomically decrements global refcount; returns old value)
 // Releases sub-object at +0x20, sets vtables at +0x18/+0x10, atomically decrements global refcount; returns old value.
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14146dee0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -21,8 +22,8 @@ extern "C" volatile long long DAT_143356640;
 extern "C" long long sub_14146dee0(Struct_14146dee0_a1* a1) {
     long long result;
     bnet_OwnedPointer_dtor_81d80(&a1->unk20);
-    a1->unk18 = DAT_141b1c918;
-    result = _InterlockedExchangeAdd64(&DAT_143356640, -1);
-    a1->unk10 = DAT_141b1c828;
+    a1->unk18 = bnet_SecureSocket_CounterBase_vftable;
+    result = _InterlockedExchangeAdd64(&g_bnet_SecureSocketCount, -1);
+    a1->unk10 = bnet_SocketInterface_vftable;
     return result;
 }

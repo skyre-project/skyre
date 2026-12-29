@@ -270,7 +270,7 @@ extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" char** hkbBehaviorGraph_setActiveGeneratorLocalTime(__int64** a1, unsigned long long a2, float a3);  // 140acdfe0
 extern "C" void hkbGeneratorSyncInfo_findActiveInterval(void* self, float a2, void* a3);  // 140adc520
 extern "C" int hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(char* a1, Req* a2, float* a3);  // 140adc8d0
-extern "C" float sub_140b236f0(char* self, int idx);
+extern "C" float hkbBlenderGeneratorUtils_getGeneratorWeight(char* self, int idx);  // 140b236f0
 extern "C" void hkbSyncUtils_blendSyncInfos(void* syncInfos, int count, float* weights, float minWeight, bool subtractLastChild, char* outSync);  // 140b26820
 namespace {
 __forceinline char* resolveChildSync(__int64** r15, char* childEntry) {
@@ -331,8 +331,8 @@ struct Struct_140b01df0_p {
 };
 static_assert(sizeof(Struct_140b01df0_p) == 0x90, "Struct_140b01df0_p layout");
 }
-extern "C" uint64_t hkbBlenderGeneratorUtils_generateInternal(hkbBlenderGenerator* a1, void* a2, void* a3, void* a4, void* a5);
-extern "C" void hkbBlenderGenerator_computeEndInterval(hkbBlenderGenerator* self);
+extern "C" uint64_t hkbBlenderGeneratorUtils_generateInternal(hkbBlenderGenerator* a1, void* a2, void* a3, void* a4, void* a5);  // 140b21d20
+extern "C" void hkbBlenderGenerator_computeEndInterval(hkbBlenderGenerator* self);  // 140b028e0
 namespace {
 struct TrackState {
     uint8_t active;
@@ -549,7 +549,7 @@ void hkbBlenderGenerator::updateSync(__int64* a2, char* a3) {
                         if (lastFlag4F || ((int)curIdx == (int)numChildren - 1 && (char)this->subtractLastChild != 0)) {
                             *weightPtr = 0.0f;
                         } else {
-                            *weightPtr = sub_140b236f0((char*)this, curIdx);
+                            *weightPtr = hkbBlenderGeneratorUtils_getGeneratorWeight((char*)this, curIdx);
                         }
                     } else if ((int)curIdx == (int)forcedIdx) {
                         *weightPtr = 1.0f;
@@ -811,7 +811,7 @@ bool hkbBlenderGenerator::updateChildrenActiveFlags() {
         } else if (i == this->indexOfSyncMasterChild) {
             *(uint16_t*)&states[i] = 1;
         } else {
-            float weight = ((float (*)(hkbBlenderGenerator* self, int index))sub_140b236f0)(this, i);
+            float weight = ((float (*)(hkbBlenderGenerator* self, int index))hkbBlenderGeneratorUtils_getGeneratorWeight)(this, i);
             bool wasActive = states[i].active != 0;
             bool isActive = weight != 0.0f;
             states[i].active = isActive;

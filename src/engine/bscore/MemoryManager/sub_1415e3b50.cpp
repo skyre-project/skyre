@@ -1,4 +1,4 @@
-// name: GetOrInsertTreeNodeForKey  // src: GUESS (confidence: low) (walks a sentinel-headed tree by key, allocates and inserts a 0x28-byte node on miss)
+// name: RegisterMarketplaceImage  // src: GUESS (confidence: medium) (interns an image name and adds its record with a kind if missing; callers store the key per item)
 #include "types/Struct_1415e3d60.h"
 #include "types/MemoryManager.h"
 

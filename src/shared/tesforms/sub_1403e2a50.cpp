@@ -1,4 +1,4 @@
-// name: Obj::ReleaseMembers  // src: GUESS (confidence: low) (called from Obj::~Obj; tears down member fields at self+0x18 and self+0x8)
+// name: TESQuestTarget::~TESQuestTarget  // src: GUESS (confidence: high) (destroys teleport path and conditions of the 0x60-byte targets a quest objective owns)
 // sub_1403e2a50: calls sub_1404e6b80(self+0x18), then tail-calls sub_1404a6810(self+8).
 
 namespace {

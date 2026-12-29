@@ -864,10 +864,10 @@ void Actor::AlertAccompanyToPackageChange(void*, void*, void*) {
     }
 }
 
-// sub_14068c020  name: Actor::GetMovementSpeed  // src: GUESS (confidence: low) (reads currentProcess sub-object float when flag set, else falls back to another getter)
+// sub_14068c020  name: Actor::GetCachedDPS  // src: GUESS (confidence: medium) (returns the process's cached damage per second when valid, else CalculateCachedDPS)
 // sub_14068c020: float getter: if self+0xF8 -> +0x50 object exists and its flags (+0x2C) bit 3 is set, returns
 // the float at +0x10 of it, else falls back to sub_1406cc570(self).
-float Actor::GetMovementSpeed_14068c020() {
+float Actor::GetCachedDPS() {
     SKD_FN(14068c020);
     Struct_14068c020_process* process = (Struct_14068c020_process*)this->currentProcess;  // src: GUESS (medium)
     if (process) {
@@ -1015,8 +1015,8 @@ unsigned Actor::SetSpaceTransitionFlag(char on /* src: GUESS (medium) */) {
     return cleared;  // src: GUESS (low)
 }
 
-// sub_1406a0380  name: Actor::SetFlag04000000  // src: GUESS (confidence: low) (sets or clears bit 0x04000000 in a flags word at +0x204; semantic meaning unknown)
-void Actor::SetFlag04000000(bool set /* src: GUESS (high) */) {
+// sub_1406a0380  name: Actor::SetNotShowOnStealthMeter  // src: GUESS (confidence: high) (sets the actor flag from the base record flag kDoesntAffectStealthMeter; Papyrus SetNotShowOnStealthMeter forwards to it)
+void Actor::SetNotShowOnStealthMeter(bool set /* src: GUESS (high) */) {
     SKD_FN(1406a0380);
     unsigned int* flagWord = &this->boolFlags;  // src: GUESS (medium) flags word at +0x204, not in the shown header
     if (set)
@@ -1025,9 +1025,9 @@ void Actor::SetFlag04000000(bool set /* src: GUESS (high) */) {
         *flagWord &= ~0x04000000u;
 }
 
-// sub_1406a03b0  name: Actor::IsRaceFlag0x200Set  // src: GUESS (confidence: low) (reads race pointer, tests bit 0x200 in race flags, returns bool; callers are knockdown and package c)
+// sub_1406a03b0  name: Actor::IsImmobile  // src: GUESS (confidence: medium) (race flag 0x200, the immobile flag; such actors are not staggered and guards do not walk back)
 // sub_1406a03b0 -- bit 9 of the flags word at (self+0x1f8)->+0x108; returns the pointer (low byte replaced) when null.
-char Actor::IsRaceFlag0x200Set() {
+char Actor::IsImmobile() {
     SKD_FN(1406a03b0);
     TESRace* p = this->race;
     if (!p) return 0;

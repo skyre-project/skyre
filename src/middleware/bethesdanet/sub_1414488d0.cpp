@@ -19,7 +19,7 @@ extern "C" bool sub_1414488d0(const JsonReadContext* context, const char* member
     if (!optional) {
         FixedText512_Format((void*)context->request, "%s: \"%s\" not found in JSON", context->converter, member);
         *context->error = kMemberNotFound;
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kErrorLevel, "JSON response error in %s: \"%s\" not found", context->converter, member);
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kErrorLevel, "JSON response error in %s: \"%s\" not found", context->converter, member);
     }
     return false;
 }

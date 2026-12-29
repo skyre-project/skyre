@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Task::~Task_141479f40  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Scalar-deleting-style dtor: reset vtables, release callbacks, optional sized delete.
@@ -24,8 +25,8 @@ extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 
 extern "C" char* sub_141479f40(Struct_141479f40_self* self, char flags) {
-    *(void**)self = DAT_141b1f3a0;
-    self->unk18 = DAT_141b1f3d8;
+    *(void**)self = bnet_Socket_ReceiveOperation_vftable;
+    self->unk18 = bnet_Socket_ReceiveOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
     void (*function)(void*) = *(void (**)(void*))(&self->unk90);
     if (function)
@@ -35,9 +36,9 @@ extern "C" char* sub_141479f40(Struct_141479f40_self* self, char flags) {
     if (release)
         release(self->unk50);
     self->unk50 = nullptr;
-    self->unk18 = DAT_141ae8920;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    *(void**)self = DAT_141afd3e0;
+    *(void**)self = bnet_Job_vftable;
     if (flags & 1)
         operator_delete_sized((char*)self, 0x98);
     return (char*)self;

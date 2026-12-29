@@ -22,7 +22,7 @@ extern "C" GVClass_141a2ad88* sub_140d410e0(GVClass_141a2ad88* self, char flags)
     v = self->unk18;
     if (v)
         RefCountImpl_Release(v);
-    *(void**)self = DAT_141a2aa40;
+    *(void**)self = GFxTask_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
     if (flags & 1) {
         if (!(flags & 4)) {

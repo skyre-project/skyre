@@ -1,4 +1,4 @@
-// name: bnet::Session::SetAccountInfo_Locked  // src: GUESS (confidence: low) (swap a1[+0x30,+0x38] with a2[0,1], invoke old a2[1] callback, clear a2[0], SRW-unlock a1+0x18)
+// name: bnet::Session::SetAccountInfo_Locked  // src: GUESS (confidence: medium) (swaps in the answer kept at +0x30 under the lock; callers are the account data steps of a login)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141309140: swap a1[+0x30,+0x38] with a2[0,1], invoke old a2[1] callback, clear a2[0], SRW-unlock a1+0x18.
 #include <windows.h>

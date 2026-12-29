@@ -39,7 +39,7 @@ struct Struct_141010cc0_slot {
 };
 static_assert(sizeof(Struct_141010cc0_slot) == 0x50, "Struct_141010cc0_slot layout");
 }
-extern "C" void sub_141015100(void* tbl);
+extern "C" void BSGraphics_CollectGPUTimerResults(void* tbl);  // 141015100
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" unsigned int DAT_143331a84;
 extern "C" char DAT_143334780[];
@@ -57,7 +57,7 @@ extern "C" char sub_141010cc0(Opaque_141010cc0_ctx* ctx /* src: GUESS (low) */, 
     long long count;  // src: GUESS (low)
     float spanF;  // src: GUESS (low)
     float countF;  // src: GUESS (low)
-    sub_141015100(slot);
+    BSGraphics_CollectGPUTimerResults(slot);
     BSCRC32_CRC_8Bytes(&hash, *keyPtr);
     unsigned long long buckets = slot->unk48;  // src: GUESS (medium)
     if (!buckets) goto L5;

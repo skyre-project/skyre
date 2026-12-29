@@ -25,13 +25,13 @@ static_assert(sizeof(Struct_140db3cb0_v7) == 0x18, "Struct_140db3cb0_v7 layout")
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" long long sub_140d08eb0(char* rcx, long long rdx);
+extern "C" long long GASString_assign(char* rcx, long long rdx);  // 140d08eb0
 
 extern "C" long long sub_140db3cb0(Struct_140db3cb0_a1* self, long long environment, char* object /* src: GUESS (low) */) {
     Struct_140db3cb0_v7* v7;
     long long result;
     GASValue_ToStringImpl(object, (long long*)&v7, environment, -1, 0);
-    result = sub_140d08eb0((char*)&self->unk68, v7->unk00);
+    result = GASString_assign((char*)&self->unk68, v7->unk00);
     if (--v7->unk10 == 0) {
         GASStringNode_ReleaseNode((Obj*)v7);
     }

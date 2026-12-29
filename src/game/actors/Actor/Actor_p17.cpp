@@ -128,7 +128,7 @@ extern "C" void BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
-extern "C" unsigned char sub_140547910(Actor*, void*, unsigned, void*);
+extern "C" unsigned char AnimationSystemUtils_GetClipInfoFromEvent_47910(Actor*, void*, unsigned, void*);  // 140547910
 extern "C" char DAT_1417efb40[];
 namespace {
 // the functor retail builds: {BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable 0x1417efb40, array} (this was a
@@ -294,7 +294,7 @@ extern "C" void ExtraDataList_RemoveSavedHavokData(char* a);  // 1401701b0
 extern "C" bool ExtraDataList_HasAlias(long long a1);  // 140172e00
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" unsigned char TESActorBaseData_IsLeveledBase(char* a);  // 1401dcb60
 extern "C" void TESActorBaseData_CalcTemplateForRef(char* self, void** ref, bool keepState);  // 1401dcba0
 extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short mask, bool set);  // 1401e6b60
@@ -401,7 +401,7 @@ extern "C" void BipedAnim_dtor(char* self);  // 140217d30
 extern "C" void ItemChange_SetItemOwnership(InventoryEntryData* self, void* item);  // 140229db0
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" long long* InventoryChanges_GetWornItem(long long* param_1, int param_2, char param_3, char param_4, char param_5);  // 140236bb0
-extern "C" Struct_14069e080* sub_140288950(int kind, char flag);
+extern "C" Struct_14069e080* WeaponUtils_GetWeaponHandBoneName(int kind, char flag);  // 140288950
 extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
 extern "C" void TESObjectREFR_DropAddOn3DReplacement(TESObjectREFR* param_1, long long* param_2);  // 1402e87e0
 extern "C" void TESObjectREFR_SetDroppedItemData(TESObjectREFR* a, TESObjectREFR* b);  // 140303a80
@@ -554,7 +554,7 @@ extern "C" unsigned char sub_1401de960(char* a);
 extern "C" unsigned char TESAIForm_GetConfidence(char* a);  // 1401dead0
 extern "C" unsigned char TESAIForm_GetEnergy(void*);  // 1401deb20
 extern "C" unsigned char sub_1401debb0(char* a);
-extern "C" void sub_1406683b0(void* queue, long long obj);
+extern "C" void TaskQueueInterface_QueueInitHavok(void* queue, long long obj);  // 1406683b0
 extern "C" void TaskQueueInterface_QueueHavokDetach(void* dispatcher, long long* obj);  // 1406686c0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" int AIProcess_GetBumped(AIProcess* a);  // 1406fde30
@@ -607,7 +607,7 @@ unsigned char Actor::MatchScrapName(TESIdleForm* source /* src: GUESS (medium) *
     unsigned idx = Find(&scrap.h, AF(&scrap.a), scrap.a.size);  // src: GUESS (medium) â€” index of the new entry
     if (idx != 0xFFFFFFFFu)
         BSFixedString_ctor_b1040((char*)&((Struct_1403b98d0_data_el*)scrap.a.data)[(size_t)idx], &source->animEventName);  // +0x50 is the BSFixedString name field
-    return sub_140547910(this, &scrap.a, flags, ctx);
+    return AnimationSystemUtils_GetClipInfoFromEvent_47910(this, &scrap.a, flags, ctx);
 }
 
 // sub_140420a20  name: Actor::GetScaledValue  // src: GUESS (confidence: low) (returns a global float constant times a helper's result; no callers or names to confirm)
@@ -618,10 +618,10 @@ float Actor::GetScaledValue(float arg /* src: GUESS (low) */) {
     return fMoveSwimMult * value;
 }
 
-// sub_140547910  name: AnimationSystemUtils::GetClipInfoFromEvent  // src: LE_MAP (?GetClipInfoFromEvent@AnimationSystemUtils@@YA_NABVTESObjectREFR@@ABV?$BSScrapArray@VBSFixedStringCI@@@@HAAV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 6.2 above the next one)
+// sub_140547910  name: AnimationSystemUtils::GetClipInfoFromEvent  // src: GUESS (confidence: high) (TESObjectREFR overload: fetches the graph manager and forwards to the manager overload of the same name)
 // sub_140547910 -- fetch a counted object through the provider at +0x38 (virtual +0x10 fills an out ref), and if present
 // run sub_140547a50(obj, id, a, b) on it; the ref is released on exit. Returns the result (0 when nothing fetched).
-unsigned char Actor::InvokeOnProvidedObject(void* ctx__p, unsigned id /* src: GUESS (low) id forwarded to callee */, Struct_140547a50* extra /* src: GUESS (low) passed through to callee */) {
+unsigned char Actor::GetClipInfoFromEvent(void* ctx__p, unsigned id /* src: GUESS (low) id forwarded to callee */, Struct_140547a50* extra /* src: GUESS (low) passed through to callee */) {
     SKD_FN(140547910);
     Opaque_140547910_ctx* ctx /* src: GUESS (low) passed through to callee */ = (Opaque_140547910_ctx*)ctx__p;
     unsigned char result = 0;  // src: GUESS (medium) 0 when nothing was fetched
@@ -931,7 +931,7 @@ void Actor::HandleActorReset() {
         long long* oldObjectRef = (long long*)this->data.objectReference;  // src: GUESS (medium)
         TESForm* newRef = ExtraDataList_GetLevCreaOriginalBase(&this->extraList);  // src: GUESS (medium)
         if (newRef && (long long*)newRef != oldObjectRef) {
-            sub_14017fcd0(this, nullptr, false);
+            TESObjectREFR_TrySet3D(this, nullptr, false);
             this->SetObjectReference((TESBoundObject*)newRef);
             TESObjectREFR_SetLeveledCreature(this, nullptr, nullptr);
             GarbageCollector_Add_4df30(g_pGarbageCollector, oldObjectRef);
@@ -1231,7 +1231,7 @@ void Actor::DropAddOnObjects() {
                 if (cellRef.p) {
                     int kind4 = heldObj->unk19D;  // src: GUESS (low)
                     Obj* obj4 = (Obj*)((Struct_140677c90_p*)cellRef.p)->unk08;  // src: GUESS (low)
-                    Struct_14069e080* key4 = sub_140288950(kind4, isLeft);  // src: GUESS (low)
+                    Struct_14069e080* key4 = WeaponUtils_GetWeaponHandBoneName(kind4, isLeft);  // src: GUESS (low)
                     node4 = BSUtilities_GetObjectByName(obj4, key4, true);
                 } else {
                     node4 = AIProcess_GetWeaponBone_21400(this->currentProcess, (long long*)&cellRef.p);
@@ -1293,7 +1293,7 @@ char Actor::RecalcLeveledActor(unsigned int stateFlags /* src: GUESS (low) */) {
         if (!Actor_ShouldReset(this, stateFlags, 1))
             return 0;
     }
-    sub_14017fcd0(this, 0, false);
+    TESObjectREFR_TrySet3D(this, 0, false);
     ((TESObjectREFR*)this)->SetObjectReference((TESBoundObject*)nextForm);
     TESObjectREFR_SetLeveledCreature(this, 0, 0);
     ((GarbageCollector*)g_pGarbageCollector)->Add((long long*)currentTarget);
@@ -1527,7 +1527,7 @@ char Actor::HandleSkyCellLoadedAreaChange() {
             NiAVObject* obj3D = self->Get3D2();  // src: GUESS (medium) 3D object of the reference
             if (!obj3D) return (char)((long long)obj3D);
             if (TaskQueueInterface_ShouldUseTaskQueue())
-                return ((char (*)(void*, long long))sub_1406683b0)(TaskQueueInterface_pInstance, (long long)self);
+                return ((char (*)(void*, long long))TaskQueueInterface_QueueInitHavok)(TaskQueueInterface_pInstance, (long long)self);
             return ((char (*)(char*))(*(const TESObjectREFR_vtbl**)(self))->InitHavok)((char*)self);
         }
         return result;

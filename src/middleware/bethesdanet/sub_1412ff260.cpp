@@ -2,6 +2,7 @@
 // Stops both queues, marks the engine as terminated and tells all workers.
 #include <intrin.h>
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct Queue {
     struct Vtbl {
@@ -27,7 +28,7 @@ constexpr int kTerminated = 5;
 extern "C" int DAT_143351354;  // the log channel's number, "bdk_engine_state"
 extern "C" void bnet_Log_BDK_Engine_State(int level, const char* text, ...);  // 1412f8130: log
 extern "C" void bnet_ReportLog_bdk_engine_state(int level, const char* text, ...);  // 1412f81b0: report, the same channel
-extern "C" void sub_141348890(Engine* self);  // sets the flag of every worker
+extern "C" void bnet_Network_SignalStop(Engine* self);  // 141348890: sets the flag of every worker
 
 static __forceinline void StopOnce(Queue* queue) {
     if (!_InterlockedExchange8(&queue->isStopping, 1))
@@ -35,9 +36,9 @@ static __forceinline void StopOnce(Queue* queue) {
 }
 
 extern "C" void sub_1412ff260(Engine* self) {
-    bnet::Log(DAT_143351354, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 1, "BDK Terminate Now!");
+    bnet::Log(g_bnet_LogCategory_BdkEngineState, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 1, "BDK Terminate Now!");
     StopOnce(&self->queueB7c0);
     StopOnce(&self->queueD828);
     self->state = kTerminated;
-    sub_141348890(self);
+    bnet_Network_SignalStop(self);
 }

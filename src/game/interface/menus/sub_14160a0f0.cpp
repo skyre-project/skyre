@@ -56,9 +56,9 @@ static_assert(sizeof(Struct_14160a0f0_self) == 0xB8, "Struct_14160a0f0_self layo
 }
 
 extern "C" char* GRenderer_Cxform_ctor(void* a);  // 140d6dcf0
-extern "C" int sub_1415d3220();
-extern "C" unsigned long long sub_1415d3280(void* a1);
-extern "C" long long sub_1415d3460();
+extern "C" int PopMenuViewport();  // 1415d3220
+extern "C" unsigned long long PushMenuViewport(void* a1);  // 1415d3280
+extern "C" long long BeginMenuDisplay();  // 1415d3460
 extern "C" void DrawFrameImage_four_borders(void* a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9);  // 1415d54d0
 extern "C" void DrawFrameImage(void* a1, float a2, float a3, float a4, float a5);  // 1415d5770
 
@@ -98,8 +98,8 @@ struct QuadData {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14160a0f0(Struct_14160a0f0_self* self /* src: GUESS (high) */, Opaque_14160a0f0_ctx* ctx /* src: GUESS (medium) */) {
     if (self->unkB0 && self->unk08) {
-        sub_1415d3280(ctx);
-        sub_1415d3460();
+        PushMenuViewport(ctx);
+        BeginMenuDisplay();
 
         ColorMatrix mat;  // src: GUESS (medium)
         GRenderer_Cxform_ctor(&mat);
@@ -178,6 +178,6 @@ extern "C" void sub_14160a0f0(Struct_14160a0f0_self* self /* src: GUESS (high) *
                 r, &q, 1, 0, 1, obj, g_MapMenu_GetVisibleRect_vector, nullptr);
         }
 
-        sub_1415d3220();
+        PopMenuViewport();
     }
 }

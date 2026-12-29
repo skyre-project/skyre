@@ -9,11 +9,11 @@ extern "C" void* DAT_143271430;
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" void sub_140c1ed60() {
-    void* v0 = DAT_143271430;
+    void* v0 = hkMemoryExceptionTestingUtil_s_instance;
     if (v0) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = Value->heap;
         obj->blockFree(v0, 0x3C);
     }
-    DAT_143271430 = 0;
+    hkMemoryExceptionTestingUtil_s_instance = 0;
 }

@@ -504,7 +504,7 @@ extern "C" void sub_140662fb0(void* a, void* b);
 extern "C" void TaskQueueInterface_Instantiate(void* a, void* b);  // 1406697c0
 extern "C" void SetThreadName_aed40(unsigned id, const char* name);  // 140eaed40
 extern "C" char* BSWin32GamerProfile_GetSingleton();  // 140cfac80
-extern "C" void sub_1405b9800(void* a, void* b);
+extern "C" void BSTEventSource_BSGamerProfileEvent_RegisterSink(void* a, void* b);  // 1405b9800
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct FS {
@@ -593,7 +593,7 @@ extern "C" void Main_InitTES();  // 14065d510
 extern "C" void CombatManager_Init();  // 140851710
 extern "C" void MemoryManager_CleanCompactingStore(char* self, unsigned char a);  // 140cdd6d0
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
-extern "C" void*** sub_14159db80(void);
+extern "C" void*** BSSystemUtilitiesStrings_QInstance(void);  // 14159db80
 extern "C" void BSSystemUtilitiesStrings_SetString(char* a1, int a2, const char* a3);  // 14159dcc0
 extern "C" char vtbl_1419142d8[];
 extern "C" const char* DAT_1420ac260;
@@ -749,7 +749,7 @@ extern "C" void sub_141520c90(char* a, unsigned int b);
 extern "C" DWORD sub_141537a80();
 extern "C" void Main_RenderFirstPersonView(unsigned char a1, unsigned char a2);  // 141537b10
 extern "C" long long sub_1415376b0();
-extern "C" void sub_1406e4a90(bool set);
+extern "C" void TaskQueueInterface_SetThreadBit(bool set);  // 1406e4a90
 extern "C" void sub_1415436b0(void* a1, void* a2);
 extern "C" long long sub_14153ac00(unsigned a1);
 extern "C" long long sub_14153abb0();
@@ -775,14 +775,14 @@ extern "C" void ScriptLocals_ClearOptimizations();  // 140342a00
 extern "C" void Script_RunDelayedScriptActionsOnReferences();  // 140346090
 extern "C" void Script_ClearOptimizations();  // 140346440
 extern "C" void BSTreeManager_Update(char* a1, char* a2, char a3);  // 14043f1a0
-extern "C" void* sub_1404d45c0(void);
+extern "C" void* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" int sub_14055a0d0();
 extern "C" void sub_1405d9500(char* a);
 extern "C" long long fUnkSoundUpdate();  // 1405e8a50
 extern "C" bool sub_14060e990(int id);
 extern "C" int sub_14060eaf0();
 extern "C" DWORD JobListManager_WaitForJobCompletion();  // 14060eb80
-extern "C" void sub_14060ebd0();
+extern "C" void JobListManager_WaitForAllJobLists();  // 14060ebd0
 extern "C" void* AppResourceCaching_Pause();  // 14063bf40
 extern "C" long long AppResourceCaching_Resume();  // 14063bf70
 extern "C" long long BGSImpactManager_CleanCollisionSoundHistory(char* a1, int a2);  // 140642750
@@ -814,11 +814,11 @@ extern "C" unsigned int sub_1407f8400(char* a1);
 extern "C" void CombatManager_UpdateMainThread(char* self, char skipExtra);  // 140851a00
 extern "C" void Console_ExecuteQueuedCommand();  // 14090a2d0
 extern "C" void UIMessageQueue_CaptureSharedState(void* a1);  // 140935fb0
-extern "C" char sub_14095a8f0(unsigned char a1);
+extern "C" char MainMenu_OpenMainMenu(unsigned char a1);  // 14095a8f0
 extern "C" void EmptyFunction_83e30();  // 140983e30
 extern "C" void EmptyFunction_83e40();  // 140983e40
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
-extern "C" void* sub_140992740();
+extern "C" void* GetConsoleCommandQueue();  // 140992740
 extern "C" void* Console_ProcessConsoleCommandQueue(void* a1);  // 1409928f0
 extern "C" void SkyrimVM_Update(long long a1, float a2);  // 1409d7450
 extern "C" void sub_1409d8410(long long a1, float a2);
@@ -856,7 +856,7 @@ extern "C" void** ShadowSceneNode_UpdateOcclusionPlaneVisibility(char* a1, NiCam
 extern "C" void Main_UpdateFOV(float x);  // 141537a20
 extern "C" void sub_14154af70(char* a);
 extern "C" void sub_1415993c0(void*** a);
-extern "C" void*** sub_14159de50();
+extern "C" void*** BSStreamSystemUtility_QInstance();  // 14159de50
 extern "C" unsigned char DAT_14207b7e0;
 extern "C" char* DAT_1420b5728;
 extern "C" unsigned int DAT_1420b5790;
@@ -991,7 +991,7 @@ extern "C" void* DAT_143211b68;
 extern "C" float DAT_14219e5f0;
 extern "C" float DAT_1421a3798;
 extern "C" void WaitAndReleaseEventRef(void* a);  // 1406670d0
-extern "C" void sub_140667130(void* a);
+extern "C" void TaskQueueInterface_RunQueuedTasks(void* a);  // 140667130
 extern "C" void BGSStoryEventManager_ProcessEvents(void* a);  // 1405336e0
 extern "C" void sub_1407e3880(char* a);
 extern "C" void BGSSynchronizedAnimationManager_RemoveExpiredInstances(void* a);  // 14054fe30
@@ -1313,7 +1313,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     sub_1406632b0((char*)BGSPlayerMusicChanger::GetSingleton() + 0x10, musicManager);
     BSAudioManager_InitAudioPlatform();
     core1_tlsAllocTag = tag3;
-    ::sub_1405b9800(BSWin32GamerProfile_GetSingleton() + 8, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
+    ::BSTEventSource_BSGamerProfileEvent_RegisterSink(BSWin32GamerProfile_GetSingleton() + 8, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
     return this;
 }
 
@@ -1424,13 +1424,13 @@ unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */
     EmptyFunction_0dfa0();
 
     const char* outOfSpaceMsg = sSaveGameOutOfDiskSpace;
-    BSSystemUtilitiesStrings_SetString((char*)sub_14159db80(), 5, outOfSpaceMsg);
+    BSSystemUtilitiesStrings_SetString((char*)BSSystemUtilitiesStrings_QInstance(), 5, outOfSpaceMsg);
 
     const char* gamepadMsg = sGamepadDisconnectedMessage;
-    BSSystemUtilitiesStrings_SetString((char*)sub_14159db80(), 0x11, gamepadMsg);
+    BSSystemUtilitiesStrings_SetString((char*)BSSystemUtilitiesStrings_QInstance(), 0x11, gamepadMsg);
 
     const char* gamepadTitle = sGamepadDisconnectedTitle;
-    BSSystemUtilitiesStrings_SetString((char*)sub_14159db80(), 0x10, gamepadTitle);
+    BSSystemUtilitiesStrings_SetString((char*)BSSystemUtilitiesStrings_QInstance(), 0x10, gamepadTitle);
 
     BSWin32SystemUtility_func();
 
@@ -1775,7 +1775,7 @@ __int64 Main::DrawWorldStandard(unsigned int target, unsigned char isMainMenuOpe
     BSThreadStagesManager_SetThreadStage(kWaitUnk6);
     if (drawsFirstPerson)
         DrawFirstPerson(fillMode, isUnkState);
-    sub_1406e4a90(false);
+    TaskQueueInterface_SetThreadBit(false);
     if (!drawsFirstPerson)
         BSThreadStagesManager_SetThreadStage(kWaitUnk7);
     if (g_BSGraphics_State_Reset_flag_3 && g_BSGraphics_SetWireframeMode_flag)
@@ -1807,7 +1807,7 @@ main_body:
     bhkWorld_StopBatchingAdds(*ExteriorCellSingleton_pInstance, 0);
     sub_1415993c0((void***)BSWin32SystemUtility_func());
     ResortPendingEntries_On();
-    sub_1406e4a90(1);
+    TaskQueueInterface_SetThreadBit(1);
 
     int menuPauseCount = ((UI*)UI_pInstance)->numPausesGame;
     Main_bInMenuMode = (menuPauseCount != 0);
@@ -1842,7 +1842,7 @@ main_body:
 
     if (advanceTime) {
         AITimer_fTimer = AITimer_fTimer + appTimer_2;
-        sub_14060ebd0();
+        JobListManager_WaitForAllJobLists();
         sub_14060eaf0();
     }
 
@@ -2071,10 +2071,10 @@ main_body:
 
     if (g_Main_OnIdle_flag_2) {
         EmptyFunction_83e40();
-        void*** platformSvc = sub_14159de50();
+        void*** platformSvc = BSStreamSystemUtility_QInstance();
         if (((unsigned char (*)(void***))(*(const PlatformService_vtbl**)platformSvc)->Slot_04)(platformSvc)) {  // class: GUESS (confidence: low) (placeholder: class not known)
             EmptyFunction_83e30();
-            sub_14095a8f0(1);
+            MainMenu_OpenMainMenu(1);
             ((UI*)UI_pInstance)->menuSystemVisible = true;
             if (bResetGameAfterStreamingInstall_StreamInstall) {
                 Main_PerformGameReset(appMain);
@@ -2108,7 +2108,7 @@ main_body:
 
     if (!advanceTime) {
         UI_AdvanceMenus(UI_pInstance);
-        Console_ProcessConsoleCommandQueue(sub_140992740());
+        Console_ProcessConsoleCommandQueue(GetConsoleCommandQueue());
     }
 
     if (PlayerCharacter_TestDragonRideTargetLocked((char*)(*(PlayerCharacter**)&g_pPlayer))) {
@@ -2122,7 +2122,7 @@ main_body:
         {
             TagScope_140658870 tagScope2(0x4E);
             if (!this->freezeTime) {
-                BSPathManager_Update((Struct_1411f2e50*)sub_1404d45c0(), 0);
+                BSPathManager_Update((Struct_1411f2e50*)BSPathManager_GetSingleton(), 0);
             }
         }
         SkyrimVM_DispatchPostRenderCalls(GameVM_pInstance, 0.0f);
@@ -2227,7 +2227,7 @@ void Main::OnIdle_UpdatePlayer() {
 void Main::UpdateNonRenderSafeAITasks() {
     SKD_FN(14065b1f0);
     WaitAndReleaseEventRef(TaskQueueInterface_pInstance);
-    sub_140667130(TaskQueueInterface_pInstance);
+    TaskQueueInterface_RunQueuedTasks(TaskQueueInterface_pInstance);
     // TLS block lookup used by the sync-init guard
     Struct_14065b1f0_tls* tls = (Struct_14065b1f0_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
     if (Papyrus_Actor_SetRelationshipRank_guard > tls->unk2A08) {
@@ -2345,7 +2345,7 @@ void Main::OnIdle_UpdatePathingAndNavMesh(void* arg__p) {
     core1_tlsAllocTag = 0x4E;
     // freezeTime (+0x16) gates the dispatch; when clear, dispatch the call
     if (!this->freezeTime)
-        ((void (*)(void* a1, void* a2))BSPathManager_Update)(((Struct_140650a90 * (*)()) sub_1404d45c0)(), arg);
+        ((void (*)(void* a1, void* a2))BSPathManager_Update)(((Struct_140650a90 * (*)()) BSPathManager_GetSingleton)(), arg);
     core1_tlsAllocTag = old;
 }
 

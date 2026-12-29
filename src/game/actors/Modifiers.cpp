@@ -32,7 +32,7 @@ void Modifiers::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     } while (index < 3);
 }
 
-// sub_1406e2a40  name: Modifiers::SaveGame  // src: LE_MAP (?SaveGame@Modifiers@@QAEXPAVBGSSaveFormBuffer@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.0, 4.7 above the next one)
+// sub_1406e2a40  name: Modifiers::SaveGame  // src: GUESS (confidence: high) (writes count 3 and three floats; Actor::SaveGame calls it for health, magicka, stamina and voice modifiers)
 // Writes a 3-count header then three 4-byte chunks from a1 via sub_140639f00; returns last call's result.
 void* Modifiers::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */) {
     SKD_FN(1406e2a40);

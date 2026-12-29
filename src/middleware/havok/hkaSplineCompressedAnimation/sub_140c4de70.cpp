@@ -31,11 +31,11 @@ extern "C" __int64 sub_140c4de70(long long* object /* src: GUESS (low) */, unsig
         hkaSplineCompressedAnimation_readPackedQuaternions(object, a6, v16, a5, span, v18);
         return ((Fn5*)DAT_1420c8590)[a5](segmentTime, a5, v17, v18, a7);
     } else if ((a5 & 0xF) != 0) {
-        int m = ((int*)DAT_141a15d80)[a6] - 1;
+        int m = ((int*)hkaSplineCompressedAnimation_readAlignQuaternion_align)[a6] - 1;
         __int64 alignedData = (*object + (__int64)m) & ~(__int64)m;
         *object = alignedData;
         ((Fn2*)DAT_1420c8560)[a6](alignedData, a7);
-        __int64 result = ((int*)DAT_141a15d98)[a6];
+        __int64 result = ((int*)hkaSplineCompressedAnimation_bytesPerQuaternion_size)[a6];
         *object += result;
         return result;
     } else {

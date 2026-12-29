@@ -341,18 +341,18 @@ char** BlockPool_AllocateSlot(char* p);
 int TESActorBase_GetSex(char* npc);
 int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 bool BSModelDB_GetCached(const char* name, char* slot);
-unsigned char sub_140fde7a0(char* p);
+unsigned char BSUtilities_HasMorpherController(char* p);
 __declspec(dllimport) int strcpy_s(char* d, unsigned long long n, const char* s);
 char* NiObject_Clone_dc920(char* self, void* cloning);
 bool sub_140fea110(char* a, char* b, float f, char** out);
-void sub_14020c650(char* handle);
+void BSModelDB_ReleaseEntry(char* handle);
 void BSShaderProperty_SetFadeNodeRecurse(char* node, char* p2);
 void TESModelTextureSwap_SwapTextures(char* src, char* dst);
 void BSFadeNode_SetLODMultType(char* a, int b);
 void BSModelDB_AddModel(const char* path, char** node, char* slot, bool flag);
 char* BipedAnim_ApplySkinnedObjects(char* self, char* node, int idx, bool isPlayer, char a5, char* a6);
-void sub_14021bab0(char* self, int idx, char** out);
-void sub_14021f3b0(char* root, char* node, char* a3, char** biped, int idx);
+void BipedAnim_LoadPartFaceGenModel(char* self, int idx, char** out);
+void BipedAnim_AttachEquipmentNode(char* root, char* node, char* a3, char** biped, int idx);
 unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* node);
 void AIProcess_ForceWeaponDrawnSheathed(char* self, char flag, char** biped, char* actor, unsigned idx);
 char** BSFixedString_ctor_b0f90(char** out, const char* str);
@@ -798,7 +798,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                 NiAVObject* clone;  // rdi
                 if (((char*)actor) != *(char**)TESObjectREFR_pPlayerRefr && BSModelDB_GetCached(buf, (char*)&((Struct_140218e50_slot*)slot)->unk80)) {
                     clone = (NiAVObject*)NiObject_Clone_dc920(((Struct_140218e50_unk80*)(*(char**)&((Struct_140218e50_slot*)slot)->unk80))->unk28, &cp);
-                } else if (sub_140fde7a0(modelNode)) {
+                } else if (BSUtilities_HasMorpherController(modelNode)) {
                     clone = 0;
                 } else if (*(char*)bUseBodyMorphs_General && *(char**)&((Struct_140218e50_slot*)slot)->unk18 &&
                            ((Struct_140218e50_unk18*)((char*)(*(char**)&((Struct_140218e50_slot*)slot)->unk18) + (long long)TESActorBase_GetSex((char*)base)))->unk42 > 1) {
@@ -873,7 +873,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                         }
                         clone = 0;  // rbp-0x48, never set
                     }
-                    sub_14020c650((char*)handle2);
+                    BSModelDB_ReleaseEntry((char*)handle2);
                     niRelease(other);
                 } else {
                     clone = (NiAVObject*)NiObject_Clone_dc920(modelNode, &cp);
@@ -922,7 +922,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                         attached = (NiNode*)(char*)node;
                         if (fp) {
                             Opaque_140218e50_skin* skin = 0;  // rbp-0x20
-                            sub_14021bab0((char*)this, idx, (char**)&skin);
+                            BipedAnim_LoadPartFaceGenModel((char*)this, idx, (char**)&skin);
                             if (skin) {
                                 for (unsigned k = 0; k < node->children.freeIdx; ++k) {
                                     Struct_140218e50_ch* ch = (Struct_140218e50_ch*)((char**)node->children.data)[k];
@@ -931,7 +931,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                             }
                             niRelease((char*)skin);
                         }
-                        sub_14021f3b0((char*)this->root, (char*)node, 0, (char**)&bipedRef, idx);  // src: GUESS (low)
+                        BipedAnim_AttachEquipmentNode((char*)this->root, (char*)node, 0, (char**)&bipedRef, idx);  // src: GUESS (low)
                         if (ref != *(char**)TESObjectREFR_pPlayerRefr ||
                             (unsigned char)(isPlayer ^ ((unsigned char (*)(char*))(*(const TESObjectREFR_vtbl**)(*(char**)g_pPlayer))->Is3rdPersonVisible)(
                                                            *(char**)g_pPlayer)) != 0)
@@ -978,7 +978,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                 BSTArrayBase_ClearAndDeallocate(cp.raw + 0x38);
                 NiCloningProcess_TableType_NiObject_NiObject_dtor(cp.raw + 8);
             }
-            sub_14020c650(handle);
+            BSModelDB_ReleaseEntry(handle);
             niRelease(modelNode);
         }
 
@@ -1073,12 +1073,12 @@ uint8_t BipedAnim::fk04_CountNonNullSlots() {
     return count;
 }
 
-// sub_14021bab0  name: BipedAnim::LoadEntryModel  // src: GUESS (confidence: low) (builds "Meshes\" plus an object name, registers the path with the resource manager, loads it, and st)
+// sub_14021bab0  name: BipedAnim::LoadPartFaceGenModel  // src: GUESS (confidence: medium) (fetches the FaceGen model for the part's mesh path into the out pointer, demands the nif into the slot)
 // sub_14021bab0 -- under a global recursive spin-lock (owner tid DAT_1421a3f68, depth DAT_1421a3f6c), for entry
 // `idx` (stride 0x78) of the table at `self`: if entry+0x20 holds an object, build "Meshes\" + obj->vfn[4]() into a
 // 260-byte path buffer, register the path with the resource manager (sub_140432630), then try to load it
 // (sub_140fc8fe0); on failure release the half-built result, on success store it in the entry's slot (+0x38).
-void BipedAnim::LoadEntryModel(int idx, NiRefObject* ctx /* src: GUESS (low) */) {
+void BipedAnim::LoadPartFaceGenModel(int idx, NiRefObject* ctx /* src: GUESS (low) */) {
     SKD_FN(14021bab0);
     char* self = (char*)this;
     LockGuard g;  // src: GUESS (medium) holds the global recursive lock for the scope
@@ -1099,7 +1099,7 @@ void BipedAnim::LoadEntryModel(int idx, NiRefObject* ctx /* src: GUESS (low) */)
             toRelease = nullptr;
             out = nullptr;
         }
-        ((void (*)(void* p))sub_14020c650)(toRelease);
+        ((void (*)(void* p))BSModelDB_ReleaseEntry)(toRelease);
     }
 }
 

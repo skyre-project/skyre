@@ -1,4 +1,4 @@
-// name: InitPhysicsPresetSettings  // src: GUESS (confidence: low) (fills a 0x40-byte struct with float defaults, then switches on a preset id to override fields)
+// name: hkpConstraintProjector::hkpConstraintProjector  // src: GUESS (confidence: high) (sets defaults and applies a preset; the object goes straight into hkpConstraintProjector::project)
 // sub_1410a20d0: initializes a 0x40-byte preset struct and applies preset overrides for cases 1..3.
 #include <stdint.h>
 

@@ -11,10 +11,10 @@ struct SynchronizedQueue;
 // Opaque_1401951d0_objSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401951d0_objSlot;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" void* BSAutoLock_BSSpinLock_ctor(void* out, void* lock);
-extern "C" void* sub_14019cdb0(SynchronizedQueue* bucket);
+extern "C" void* BSAutoLock_BSSpinLock_ctor(void* out, void* lock);  // 140199fa0
+extern "C" void* SynchronizedQueue_GetThreadInterface_9cdb0(SynchronizedQueue* bucket);  // 14019cdb0
 extern "C" void sub_14019d530(void* a, void* objp);
-extern "C" void SignalWorkerThread_At50(void* self);
+extern "C" void SignalWorkerThread_At50(void* self);  // 140fc27b0
 
 // sub_1401951d0  name: BackgroundProcessThread::QueueObjectToBucket  // src: GUESS (confidence: medium) (addrefs obj, locks per-bucket recursive lock, pushes obj into bucket queue, releases, then drops ref)
 // sub_1401951d0 -- addref obj; run a bucket-guarded call under a per-thread recursive lock; release; finalize
@@ -28,7 +28,7 @@ void BackgroundProcessThread::QueueObjectToBucket(clib::BSTArray<void>* obj /* s
     Opaque_1401951d0_objSlot* objSlot = (Opaque_1401951d0_objSlot*)obj;  // src: GUESS (low)
     unsigned* recursiveLock;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&recursiveLock, &bucket->queueLock);
-    void* queue = sub_14019cdb0(bucket);  // src: GUESS (low)
+    void* queue = SynchronizedQueue_GetThreadInterface_9cdb0(bucket);  // src: GUESS (low)
     sub_14019d530(queue, &objSlot);
     // release the per-thread recursive lock if this thread owns it
     if (recursiveLock != 0 && *recursiveLock == GetCurrentThreadId()) {

@@ -44,7 +44,7 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(unsigned int a);  // 14128c
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
-extern "C" long long sub_141410540(void* p);
+extern "C" long long bnet_Messages_MessagePart_ctor(void* p);  // 141410540
 extern "C" __int64 bnet_FixedVector_T970_1_EmplaceReallocate(void*, void*);  // 14140fb10
 extern "C" void* std_vector_0x970_Emplace_reallocate(void* vec, void* where, void* val);  // 14140ffe0
 extern "C" void bnet_Messages_MessagePart_MessagePart_MoveMembers(void* dst, void* src);  // 14137ce20
@@ -68,7 +68,7 @@ extern "C" long long sub_1414127e0(Struct_1414127e0_a1* a1) {
             bnet_FixedVector_T970_1_EmplaceReallocate(a1, (void*)((long long*)a1)[1]);
         } else {
             memset(end, 0, kElem);
-            sub_141410540(end);
+            bnet_Messages_MessagePart_ctor(end);
             ((long long*)a1)[1] += kElem;
         }
         ((long long*)a1)[3] = (((long long*)a1)[1] - ((long long*)a1)[0]) / kElem;
@@ -79,15 +79,15 @@ extern "C" long long sub_1414127e0(Struct_1414127e0_a1* a1) {
     if (n <= kInline) {
         char* slot = (char*)&a1->unk20 + (n - 1) * kElem;
         memset(slot, 0, kElem);
-        sub_141410540(slot);
+        bnet_Messages_MessagePart_ctor(slot);
         ++((long long*)a1)[3];
         return (long long)slot;
     }
 
-    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, (const char*)str_FixedVectorSizeExceededOriginalCapacity);
-        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory(3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, (const char*)str_FixedVectorSizeExceededOriginalCapacity);
     }
     if (n > (unsigned long long)((((long long*)a1)[2] - ((long long*)a1)[0]) / kElem)) {

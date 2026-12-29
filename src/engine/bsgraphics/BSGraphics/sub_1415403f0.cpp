@@ -3,11 +3,11 @@
 #include "types/BSImagespaceShader.h"
 #include "types/Struct_141540300.h"
 struct BSImagespaceShader;
-extern "C" char sub_141540540(void* self, int a2, unsigned int a3, BSImagespaceShader* a4, char f5, unsigned char f6);
-extern "C" void BSImagespaceShader_DispatchGridCompute(Struct_141540300* self, int a2, unsigned int a3, BSImagespaceShader* a4, bool f5, bool f6);  // 141540780
+extern "C" char BSGraphics_DispatchHorizontalGridCompute(void* self, int a2, unsigned int a3, BSImagespaceShader* a4, char f5, unsigned char f6);  // 141540540
+extern "C" void BSImagespaceShader_DispatchVerticalGridCompute(Struct_141540300* self, int a2, unsigned int a3, BSImagespaceShader* a4, bool f5, bool f6);  // 141540780
 
 extern "C" unsigned int sub_1415403f0(Struct_141540300* self /* src: GUESS (medium) */, int group /* src: GUESS (low) */, unsigned int value /* src: GUESS (low) */, int index /* src: GUESS (low) */) {
-    sub_141540540(self, group, index, (BSImagespaceShader*)self->imagespaceShaderISVolumetricLightingBlurHCS, false, true);
-    BSImagespaceShader_DispatchGridCompute(self, index, value, (BSImagespaceShader*)self->imagespaceShaderISVolumetricLightingBlurVCS, false, true);  // src: GUESS (low)
+    BSGraphics_DispatchHorizontalGridCompute(self, group, index, (BSImagespaceShader*)self->imagespaceShaderISVolumetricLightingBlurHCS, false, true);
+    BSImagespaceShader_DispatchVerticalGridCompute(self, index, value, (BSImagespaceShader*)self->imagespaceShaderISVolumetricLightingBlurVCS, false, true);  // src: GUESS (low)
     return value;  // src: GUESS (low)
 }

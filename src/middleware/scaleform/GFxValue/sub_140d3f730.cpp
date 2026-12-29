@@ -1,5 +1,6 @@
 // name: GFxLoadQueueEntryMT_LoadCSS::~GFxLoadQueueEntryMT_LoadCSS  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.750))
 #include "types/Struct_140d40be0.h"
+#include "global_names.h"
 // Opaque_140d3f730_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d3f730_result;
 // Opaque_140d3f730_v4: an object the code only passes on; src: SHAPE (class not known)
@@ -28,7 +29,7 @@ extern "C" Struct_140d40be0* GFxLoadStates_delete_40be0(void* p, int flag);
 
 extern "C" void* sub_140d3f730(Struct_140d3f730_p* self) {
     Struct_140d3f730_p* p = self;
-    p->unk00 = DAT_141a2add0;
+    p->unk00 = GFxLoadQueueEntryMT_LoadCSS_vftable;
     Opaque_140d3f730_v2* unk30 = (Opaque_140d3f730_v2*)(p->unk30);
     if (unk30)
         RefCountImpl_Release(unk30);
@@ -36,8 +37,8 @@ extern "C" void* sub_140d3f730(Struct_140d3f730_p* self) {
     if (unk28)
         RefCountImpl_Release(unk28);
     Opaque_140d3f730_v4* unk20 = (Opaque_140d3f730_v4*)(p->unk20);
-    Opaque_140d3f730_result* result = (Opaque_140d3f730_result*)DAT_141a2ad10;
-    p->unk00 = DAT_141a2ad10;
+    Opaque_140d3f730_result* result = (Opaque_140d3f730_result*)GFxLoadQueueEntryMT_vftable;
+    p->unk00 = GFxLoadQueueEntryMT_vftable;
     if (unk20)
         return GFxLoadStates_delete_40be0(unk20, 1);
     return result;

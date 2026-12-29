@@ -1,4 +1,4 @@
-// name: BGSModelTable::LoadModelSlots  // src: GUESS (confidence: low) (loops a manager table, appends 0x40 slots, loads "Meshes\<name>" via BSModelDB::Demand)
+// name: BGSSceneInfo::CollectAddonNodeData  // src: GUESS (confidence: medium) (loads each addon node's model and collects its statistics into one 0x40-byte slot of the global array)
 // sub_140213f10: for every entry of the global form/mesh table (count at +0xd32 of the manager), append a zeroed
 // 0x40-byte slot to the global BSTArray, then (when the entry has a loaded name and isn't flagged) build the path
 // "Meshes\<name>", load it via sub_140fc92c0 and hand the loaded object (if it derives from the expected class) plus
@@ -42,7 +42,7 @@ extern "C" bool BSTArrayBase_InsertUninitialized(void* arrTail, void* allocFunct
 extern "C" BGSAddonNode* TESDataHandler_GetAddonNode(TESDataHandler* mgr, unsigned int index);  // 1401ba9d0
 extern "C" int BSFixedString_length(void* p);  // 140eb1380
 extern "C" int BSModelDB_Demand_c92c0(const char* path, void* outObj, const void* params);  // 140fc92c0
-extern "C" int sub_1402143a0(void* self, void* obj, void* slot, char a, long long b);
+extern "C" int BGSSceneInfo_CollectObjectData(void* self, void* obj, void* slot, char a, long long b);  // 1402143a0
 
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 extern "C" __declspec(dllimport) int strcat_s(char* dst, unsigned long long n, const char* src);
@@ -103,7 +103,7 @@ extern "C" void sub_140213f10(Struct_140214180* owner /* src: GUESS (medium) */)
                         break;
                     }
                 }
-                sub_1402143a0(owner, match ? ref.obj : 0, slotBase + ((unsigned long long)i << 6), 0, 0);
+                BGSSceneInfo_CollectObjectData(owner, match ? ref.obj : 0, slotBase + ((unsigned long long)i << 6), 0, 0);
             }
         }
     }

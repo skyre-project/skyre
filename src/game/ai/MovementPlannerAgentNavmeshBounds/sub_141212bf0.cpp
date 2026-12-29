@@ -1,4 +1,4 @@
-// name: BSTArray<VelocityObstacle::ObstaclePolygon,BSTSmallArrayHeapAllocator<672> >::~BSTArray<VelocityObstacle::ObstaclePolygon,BSTSmallArrayHeapAllocator<672> >  // src: FO4_PDB (??1?$BSTArray@VObstaclePolygon@VelocityObstacle@@V?$BSTSmallArrayHeapAllocator@$0CKA@@@@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 21.3, 14.6 above the next one)
+// name: BSTArray<VelocityObstacle::ObstaclePolygon,BSTSmallArrayHeapAllocator<672>>::~BSTArray  // src: GUESS (confidence: high) (Destroys the small array of obstacle polygons at the end of its users)
 // sub_141212bf0: release array elements at a1+8 (stride 0xA8, count at +0x2a8), run sub_140ce2900(a1), zero count, tail-call sub_140ce0ca0.
 #include <stddef.h>
 

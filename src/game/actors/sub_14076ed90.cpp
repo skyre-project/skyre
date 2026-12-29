@@ -1,4 +1,4 @@
-// name: GetPrisonStaticData  // src: GUESS (confidence: low) (thread-safe lazy-init static returning DAT_143244ef0; atexit-registered teardown; sole named caller )
+// name: Jailing::GetEventSource  // src: GUESS (confidence: high) (static event source notified by GoToPrison; the Jailing stat incrementer registers on it)
 // sub_14076ed90: thread-safe (magic static) lazy init getter; returns &DAT_143244ef0
 #include <intrin.h>
 #include "global_names.h"  // global names

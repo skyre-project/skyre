@@ -40,12 +40,12 @@ struct Struct_140e33a70_src {
 };
 static_assert(sizeof(Struct_140e33a70_src) == 0x20, "Struct_140e33a70_src layout");
 }
-extern "C" void sub_140e336e0(void*, unsigned, void*);
+extern "C" void GFxTextLineBuffer_ReleasePartOfLine(void*, unsigned, void*);  // 140e336e0
 extern "C" void sub_140e33a70(Struct_140e33a70_dst* dst /* src: GUESS (medium) */, Struct_140e33a70_src* src /* src: GUESS (medium) */) {
     unsigned srcCount = src->unk10;  // src: GUESS (medium)
     if (srcCount < dst->unk10 && dst->unk14 != 0) {
         // trailing slots beyond src's count are released (ReleaseDescriptorSlots)
-        sub_140e336e0((void*)&((Struct_140e33a70_a0_el*)src->unk00)[(unsigned long long)srcCount], dst->unk10 - srcCount, (void*)&((Struct_140e33a70_a2_el*)src->unk08)[(unsigned long long)src->unk18]);
+        GFxTextLineBuffer_ReleasePartOfLine((void*)&((Struct_140e33a70_a0_el*)src->unk00)[(unsigned long long)srcCount], dst->unk10 - srcCount, (void*)&((Struct_140e33a70_a2_el*)src->unk08)[(unsigned long long)src->unk18]);
     }
     dst->unk00 = src->unk00;
     dst->unk08 = src->unk08;

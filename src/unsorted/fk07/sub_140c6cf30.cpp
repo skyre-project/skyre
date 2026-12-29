@@ -50,7 +50,7 @@ extern "C" void Writer_writeMembersCommon(void* a1, void* a2, void* a3);  // 140
 extern "C" unsigned int hkMapBase_getWithDefault_6bf10(void* a1, void* a2, unsigned int a3);  // 140c6bf10
 extern "C" long long Writer_writeInt(void* a1, long long a2);  // 140c6d4a0
 extern "C" char* hkBinaryTagfileWriter_WriteObjectReference(void* a1, void* a2);  // 140c6d670
-extern "C" long long sub_140c6d840(char* a1, long long a2);
+extern "C" long long hkBinaryTagfileWriter_Writer_writeString(char* a1, long long a2);  // 140c6d840
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c6cf30(char* object /* src: GUESS (low) */, Struct_140c5ac30* dataValue /* src: GUESS (low) */, Struct_140c6cf30_a3* writer /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: dataValue -> Struct_140c5ac30)
@@ -120,7 +120,7 @@ extern "C" void sub_140c6cf30(char* object /* src: GUESS (low) */, Struct_140c5a
         }
         case 10: {
             long long val = ((long long (*)(char*))hkDataObject_Value_asString)((char*)dataValue);
-            sub_140c6d840(object, val);
+            hkBinaryTagfileWriter_Writer_writeString(object, val);
             break;
         }
         default:

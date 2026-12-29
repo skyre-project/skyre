@@ -147,7 +147,7 @@ extern "C" void sub_14115cc00(void* tree, Ray* rays, RayCastCommand* commands, v
 extern "C" void hkTreeRayCastJobUtil_castRayKdTree(void* kdTree, RayCastCommand* command, void* filter, FixedCollector* collector, void* a5, void* a6, void* a7, void* a8);  // 14115bd20: hkTreeRayCastJobUtil::castRayKdTree
 extern "C" void sub_14115c620(void* tree, BundleCommand* bundle, void* filter, __m128* fractions, void* a5, void* a6, void* a7, void* a8, void* a9);
 extern "C" void sub_14115c1f0(void* tree, BundleCommand* bundle, void* filter, __m128* fractions, void* a5, void* a6, void* a7, void* a8, void* a9);
-extern "C" void sub_14115be60(void* kdTree, BundleCommand* bundle, void* filter, __m128* fractions, void* a5, void* a6, void* a7, void* a8, void* a9);
+extern "C" void hkTreeRayCastJobUtil_castRayBundleKdTree(void* kdTree, BundleCommand* bundle, void* filter, __m128* fractions, void* a5, void* a6, void* a7, void* a8, void* a9);  // 14115be60
 extern "C" long long hkCpuWorldRayCastJob_CastOne(void* broadphase, RayCastCommand* command, CpuCollector* collector, FixedCollector* fixedCollector);  // 1411272a0
 
 namespace {
@@ -247,7 +247,7 @@ extern "C" unsigned int sub_141126b40(void* queue /* src: GUESS (high) */, RayCa
             alignas(16) __m128 fractions = _mm_set1_ps(1.0f);
             sub_14115c620(job->aabbTree16, bundle, filter, &fractions, nullptr, nullptr, nullptr, nullptr, nullptr);
             sub_14115c1f0(job->aabbTree, bundle, filter, &fractions, nullptr, nullptr, nullptr, nullptr, nullptr);
-            sub_14115be60(kdTree, bundle, filter, &fractions, nullptr, nullptr, nullptr, nullptr, nullptr);
+            hkTreeRayCastJobUtil_castRayBundleKdTree(kdTree, bundle, filter, &fractions, nullptr, nullptr, nullptr, nullptr, nullptr);
         }
     } else {
         // through the broad phase, one ray at a time

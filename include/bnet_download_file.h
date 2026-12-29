@@ -34,7 +34,7 @@ struct Operation;
 
 }  // namespace download_file
 
-extern "C" download_file::Operation* sub_1412ef760(download_file::Operation* self, const download_file::Params* params,
+extern "C" download_file::Operation* bnet_StartStreamDownload(download_file::Operation* self, const download_file::Params* params,
                                                   const download_file::Callback* callback);  // starts a request
 extern "C" void bnet_FixedVector_dtor_93bc0(size_t* headers);  // 141293bc0: ~FixedVector
 
@@ -69,7 +69,7 @@ __forceinline Operation* Start(const Kind& kind, Operation* result, const char* 
     callback.hasAnswer = false;
     callback.vtbl = kind.callbackVtbl;
 
-    sub_1412ef760(result, &params, &callback);
+    bnet_StartStreamDownload(result, &params, &callback);
     if (callback.params.answer.count)
         callback.params.answer.count->Release();
     callback.callable.Reset();

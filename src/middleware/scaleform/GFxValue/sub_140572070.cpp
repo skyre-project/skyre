@@ -40,7 +40,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" char* BSPlatform_BSBNetAccountInfo_ctor(char* a1);  // 14125be30
-extern "C" void sub_14125bef0(void* a1, unsigned int a2);
+extern "C" void QuickAccountReq_AddLegalDocument(void* a1, unsigned int a2);  // 14125bef0
 
 extern "C" long long DAT_1432049c0;
 
@@ -83,7 +83,7 @@ extern "C" void sub_140572070(Struct_140572070_a1* a1, Struct_140571400* a2, boo
     req.flag = a3;
     for (unsigned int i = 0; i < a1->unkC0; ++i) {
         char* base = (char*)a1->unkB0;
-        sub_14125bef0(&req, ((Struct_140572070_base_el*)base)[(unsigned long long)i].unk00);
+        QuickAccountReq_AddLegalDocument(&req, ((Struct_140572070_base_el*)base)[(unsigned long long)i].unk00);
     }
     if (sub_1405f6770(g_pRequester, 0x6A, (const char**)&req) == -1) {
         ContentMenu_OnLoginError((char*)a1, 0x1E);

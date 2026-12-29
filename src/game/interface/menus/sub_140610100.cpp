@@ -7,7 +7,7 @@ extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
-extern "C" void sub_140ce3e00(void* p);
+extern "C" void BSTimer_dtor(void* p);  // 140ce3e00
 extern "C" void* DAT_143220e70;
 
 extern "C" void sub_140610100(Struct_140610230* self /* src: GUESS (high) */) {
@@ -27,7 +27,7 @@ extern "C" void sub_140610100(Struct_140610230* self /* src: GUESS (high) */) {
         BSTArrayHeapAllocator_Deallocate(&self->unk08);
         self->unk18 = 0;
     }
-    sub_140ce3e00(&self->unk78[0]);
+    BSTimer_dtor(&self->unk78[0]);
     // owned child object; destroy through its vtable unless it is the embedded instance
     char* child = (char*)self->unk68;  // src: GUESS (medium) owned object at +0x68
     if (child) {

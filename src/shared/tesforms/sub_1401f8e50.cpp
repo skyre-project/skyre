@@ -10,17 +10,17 @@ struct Struct_1401f8e50_self {
 static_assert(sizeof(Struct_1401f8e50_self) == 0x10, "Struct_1401f8e50_self layout");
 }
 // sub_1401f8e50: calls sub_1401fc460(this,true) under EH scope, then tail-jumps sub_1401fd730(this+8).
-extern "C" void sub_1401fc460(void* self, bool flag);
-extern "C" __int64 sub_1401fd730(void* self);
+extern "C" void BSContainer_ClearHashMap(void* self, bool flag);  // 1401fc460
+extern "C" __int64 BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(void* self);  // 1401fd730
 
 extern "C" __int64 sub_1401f8e50(Struct_1401f8e50_self* self /* src: GUESS (high) */, s64 unused /* src: GUESS (high) */) {
     (void)unused;
     // Known as FormEntryTable::Clear(self, true); the EH scope rethrows unchanged.
     try {
-        sub_1401fc460(self, true);
+        BSContainer_ClearHashMap(self, true);
     } catch (...) {
         throw;
     }
     // Known as ClearEntryArray on the self+8 subobject; tail-called for its return value.
-    return sub_1401fd730(&self->unk08);
+    return BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(&self->unk08);
 }

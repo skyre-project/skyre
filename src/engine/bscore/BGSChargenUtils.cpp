@@ -12,12 +12,12 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 struct MemoryManager;
 extern "C" void* DAT_1431e0138;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" int crt_memmove_s_0c1d0(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);
-extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);
-extern "C" void FreeBlockAndNull(void* str);
-extern "C" void operator_delete_sized(void* p, unsigned long long size);
-extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(void* self, void* key);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" int crt_memmove_s_0c1d0(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c1d0
+extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c240
+extern "C" void FreeBlockAndNull(void* str);  // 14010d6a0
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
+extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(void* self, void* key);  // 141257f70
 // 141257f70
 namespace {
 struct Ctrl {  // std::shared_ptr control block
@@ -86,7 +86,7 @@ struct Self {
     unsigned short strCap;              // +0x8a
 };
 }
-extern "C" void sub_1405fccb0(void* key, SharedPtr payload, void* ctx);
+extern "C" void BNETRequestList_AppendCancelled(void* key, SharedPtr payload, void* ctx);  // 1405fccb0
 
 // sub_1405f6c50  name: BGSChargenUtils::ClearMetadata  // src: FO4_PDB (?ClearMetadata@BGSChargenUtils@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 2.0 above the next one)
 // sub_1405f6c50: reset routine. Under the lock at +0x18 it drains the pending list at +0x08
@@ -101,7 +101,7 @@ void BGSChargenUtils::ClearMetadata() {
         Lock lock(self->lock18);  // src: GUESS (medium) (scope guard over the pending list)
         for (PendingNode* n = self->pending; n;) {  // src: GUESS (medium) (current pending node)
             if (n->payload.ptr) {
-                sub_1405fccb0(n->key, n->payload, self->ctx10);
+                BNETRequestList_AppendCancelled(n->key, n->payload, self->ctx10);
             } else {
                 BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, n->key);
             }

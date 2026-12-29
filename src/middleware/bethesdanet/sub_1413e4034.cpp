@@ -7,10 +7,10 @@ struct Opaque_1413e4034_worker;
 }
 
 // sub_141347280: the destructor of the enclosing object; flag 1 also frees the memory. src: GUESS (confidence: low) (taken from the neighbour note in the packet)
-extern "C" void* sub_141347280(Opaque_1413e4034_worker* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (high) */);
+extern "C" void* bnet_HttpWorker_dtor(Opaque_1413e4034_worker* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (high) */);  // 141347280
 
 extern "C" void* sub_1413e4034(Opaque_1413e4034_worker* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (high) */) {
     // The subobject sits 8 bytes into the enclosing object.
     Opaque_1413e4034_worker* enclosing = (Opaque_1413e4034_worker*)((char*)self - 8);
-    return sub_141347280(enclosing, flags);
+    return bnet_HttpWorker_dtor(enclosing, flags);
 }

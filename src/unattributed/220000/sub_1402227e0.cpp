@@ -3,7 +3,7 @@
 #include "types/_nested.h"
 #include "types/NiAVObject.h"
 #include "types/ClonedObjectCacheNode.h"
-extern "C" void* sub_140222b20(char b);
+extern "C" void* ClonedObjectCache_GetInstance(char b);  // 140222b20
 extern "C" void sub_1402220e0(ClonedObjectCacheNode* r, NiAVObject* arr, unsigned int n);
 
 extern "C" void sub_1402227e0(clib::BSTArray<void>* self /* src: GUESS (low) */) {
@@ -12,7 +12,7 @@ extern "C" void sub_1402227e0(clib::BSTArray<void>* self /* src: GUESS (low) */)
         unsigned int count = self->capacity;  // src: GUESS (medium)
         if (count != 0) {
             // Fetch the global list/allocator handle that owns the buffer before releasing it.
-            ClonedObjectCacheNode* allocator = (ClonedObjectCacheNode*)sub_140222b20(true);  // src: GUESS (low)
+            ClonedObjectCacheNode* allocator = (ClonedObjectCacheNode*)ClonedObjectCache_GetInstance(true);  // src: GUESS (low)
             sub_1402220e0(allocator, arr, count);
         }
     }

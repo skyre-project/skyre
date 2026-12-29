@@ -1,4 +1,4 @@
-// name: TESObjectCELL::AddRefToTypedLists  // src: GUESS (confidence: low) (reads base form type at +0x1a, dispatches obj into per-type sublists at self+0x40/+0x180)
+// name: BGSLoadedReferenceCollection::RemoveReference  // src: LE_MAP (matched by reading the code, confidence: high: removes reference from the same maps AddReference fills; LE map and FO4 PDB name)
 // sub_140296720 -- same dispatch as sub_140296650 without the TLS tag, via sub_140295e90.
 #include "types/TESBoundObject.h"
 #include "types/TESObjectREFR.h"
@@ -15,15 +15,15 @@ struct Struct_140296720_self {
 static_assert(sizeof(Struct_140296720_self) == 0x188, "Struct_140296720_self layout");
 }
 extern "C" bool TESContainer_ContainerCanHoldType(char);  // 1401e0bf0
-extern "C" bool sub_140295e90(void*, TESObjectREFR*);
+extern "C" bool LoadedReferenceMap_RemoveReference(void*, TESObjectREFR*);  // 140295e90
 extern "C" char* GetFormTypeSlot(void*, int);  // 1402967b0
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR*);  // 140301090
 extern "C" void sub_140296720(Struct_140296720_self* self, TESObjectREFR* obj /* src: GUESS (medium) */) {
     unsigned char baseFormType = ((TESBoundObject*)obj->data.objectReference)->formType;  // src: GUESS (medium)
-    if (TESContainer_ContainerCanHoldType(baseFormType)) sub_140295e90(&self->unk40, obj);
+    if (TESContainer_ContainerCanHoldType(baseFormType)) LoadedReferenceMap_RemoveReference(&self->unk40, obj);
     Struct_140295d80* dispatchResult = (Struct_140295d80*)GetFormTypeSlot(self, baseFormType);  // src: GUESS (low)
-    if (dispatchResult) sub_140295e90(dispatchResult, obj);
+    if (dispatchResult) LoadedReferenceMap_RemoveReference(dispatchResult, obj);
     if (baseFormType == 0x1d) {
-        if (TESObjectREFR_GetTeleport(obj)) sub_140295e90(&self->unk180, obj);
+        if (TESObjectREFR_GetTeleport(obj)) LoadedReferenceMap_RemoveReference(&self->unk180, obj);
     }
 }

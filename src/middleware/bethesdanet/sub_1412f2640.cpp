@@ -15,7 +15,7 @@ struct EventQueue {
     int countOfType[1];                 // 148
 };
 static_assert(offsetof(EventQueue, countOfType) == 0x148, "EventQueue layout");
-extern "C" void sub_1412f3fa0(bnet::Vector<Event>* vector, Event* place, const Event* event);  // constructs a copy at `place`
+extern "C" void BSPlatform_CatalogPrice_ctor(bnet::Vector<Event>* vector, Event* place, const Event* event);  // 1412f3fa0: constructs a copy at `place`
 extern "C" void std_vector_Emplace_reallocate_f2c10(bnet::Vector<Event>* vector, Event* place, const Event* event);  // 1412f2c10: std::vector::_Emplace_reallocate
 
 extern "C" void sub_1412f2640(EventQueue* self, const Event* event) {
@@ -24,7 +24,7 @@ extern "C" void sub_1412f2640(EventQueue* self, const Event* event) {
     if (events->endOfBlock == events->last) {
         std_vector_Emplace_reallocate_f2c10(events, events->last, event);
     } else {
-        sub_1412f3fa0(events, events->last, event);
+        BSPlatform_CatalogPrice_ctor(events, events->last, event);
         ++events->last;
     }
 }

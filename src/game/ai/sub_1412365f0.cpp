@@ -1,4 +1,4 @@
-// name: BuildShapeQueryRecord  // src: GUESS (confidence: low) (fills a type-2 result record from shape vtable extents, inverse transform, and RotationMatrixToEuler)
+// name: MovementSelectIdleUtils::LargeDeltaIdleSelectorWorld::BuildSelectionData  // src: LE_MAP (matched by reading the code, confidence: high: state, rotation and velocity against idle thresholds, then fills the idle selection data)
 // sub_1412365f0: fill in the result record a2 for a shape query. a1[0] = shape object (vtable: +0x28 radius-like
 // float, +0x30 float, +0x38 fills a vec3, +0x80 bool(limits[3])), a1[1] = vec3, a1[2] = vec3 position. Returns 0 when
 // the shape has no usable limits (and the global flag DAT_1420d4aa8 is clear) or the position is inside the

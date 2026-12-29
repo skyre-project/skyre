@@ -1,4 +1,4 @@
-// name: ClearLinkedList  // src: GUESS (confidence: low) (walks a chain via node+8, optionally invokes callback, else recursively clears and frees children, n)
+// name: BSSimpleList<TESQuestStageItem *>::RemoveAll  // src: GUESS (confidence: medium) (unlinks and frees every node, optional callback, clears head; used on the quest log list)
 #include <windows.h>
 #include "skd_ints.h"
 

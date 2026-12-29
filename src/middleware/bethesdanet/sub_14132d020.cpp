@@ -24,10 +24,10 @@ extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char*
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" __int64 BSPlatform_GetUserLanguage();  // 1412b4d00
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_34960(void** self, void* a2, char* src);  // 141334960
-extern "C" void sub_141336f00(char* a1);
+extern "C" void bnet_Mods_SearchBundlesParams_dtor(char* a1);  // 141336f00
 extern "C" void DestroyObject_3b840(void*** a);  // 14133b840
-extern "C" long long sub_14133d920(char* a1);
-extern "C" void sub_1413356d0(void* a1);
+extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* a1);  // 14133d920
+extern "C" void bnet_Mods_SearchBundlesParams_ctor(void* a1);  // 1413356d0
 extern "C" void* bnet_Mods_StartSearchBundles(void* out, unsigned int a2, void* a3, void* a4);  // 1412e5910
 
 extern "C" char vtbl_141aef698[];
@@ -68,10 +68,10 @@ struct SearchParams {
     char pad2aa[0x396];
 
     __forceinline SearchParams() {
-        sub_1413356d0(this);
+        bnet_Mods_SearchBundlesParams_ctor(this);
     }
     __forceinline ~SearchParams() {
-        sub_141336f00((char*)this);
+        bnet_Mods_SearchBundlesParams_dtor((char*)this);
     }
 };
 
@@ -129,7 +129,7 @@ extern "C" int64_t sub_14132d020(Struct_14132d020_a1* a1, StdFunc* a2) {
     int64_t v3 = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
         SearchParams params;
-        sub_14133d920((char*)&params);
+        bnet_Mods_SearchParams_SetDefaults((char*)&params);
         params.f0 = 0xC;
         if (!params.f4)
             params.f4 = 1;

@@ -9,7 +9,7 @@ struct BSStr;
 }
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" bool sub_140583570(const void* a1, const char* a2);
+extern "C" bool BSString_EqualsNoCase(const void* a1, const char* a2);  // 140583570
 extern "C" bool sub_1405835c0(const void* a1, unsigned int a2, unsigned int a3);
 extern "C" unsigned long long sub_1405f57c0(void* a1, unsigned int a2, const void* a3, unsigned int a4, int a5);
 
@@ -64,7 +64,7 @@ extern "C" void sub_140582fe0(CmdData** cmdSlot /* src: GUESS (medium) */) {
     if (it != g_ClearDeferredDeleteQueue_ptr) {
         while (true) {
             const char** item = *it;  // src: GUESS (low)
-            if (sub_140583570(item, query)) {
+            if (BSString_EqualsNoCase(item, query)) {
                 if (item) {
                     sub_1405835c0(item, 0x191, flags);
                     return;

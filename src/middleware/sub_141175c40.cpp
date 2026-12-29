@@ -15,7 +15,7 @@ extern "C" char DAT_14369a810[];
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" int* sub_141177190();
+extern "C" int* ScaleformFile_GetDefaultFile();  // 141177190
 
 namespace {
 struct TagScope {
@@ -30,7 +30,7 @@ extern "C" unsigned int sub_141175c40(BSResourceLoadContext* resourceLoadContext
     unsigned* v7 = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
     TagScope t(v7, 0x47);
     unsigned long long saved = 0;
-    int* block = sub_141177190();
+    int* block = ScaleformFile_GetDefaultFile();
     volatile int* stream = *streamPtr;
     _m_prefetchw(stream + 4);
     int oldFlags;

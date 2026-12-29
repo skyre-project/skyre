@@ -69,8 +69,8 @@ extern "C" TreeNode* DAT_143210e88;
 
 extern "C" bool BSString_Set_0d710(void* self /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */, unsigned int reserve /* src: GUESS (low) */);  // 14010d710
 extern "C" char* vector_Emplace_reallocate_1de30(void* v /* src: GUESS (medium) */, MarketplaceContent* where /* src: GUESS (medium) */, MarketplaceContent* val /* src: GUESS (medium) */);  // 14011de30
-extern "C" char* sub_14011e4b0(MarketplaceContent* self /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */);
-extern "C" bool sub_1415bd060(void* self /* src: GUESS (medium) */);
+extern "C" char* MarketplaceContent_ctor(MarketplaceContent* self /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */);  // 14011e4b0
+extern "C" bool MarketplaceContent_RefreshFromLookup(void* self /* src: GUESS (medium) */);  // 1415bd060
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self /* src: GUESS (medium) */) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* self, long long* s, Opaque_1415bde20_arg3* p3, Opaque_1415bde20_arg4* p4);
 
@@ -100,7 +100,7 @@ extern "C" void sub_14058cfe0(Vec* out /* src: GUESS (medium) */) {
         BSString_Set_0d710(&str, src, 0);
 
         Entry entry(&str);  // src: GUESS (medium)
-        if (sub_1415bd060(&entry) && (entry.flag1 || entry.flag2)) {
+        if (MarketplaceContent_RefreshFromLookup(&entry) && (entry.flag1 || entry.flag2)) {
             bool found = false;  // src: GUESS (high)
             Struct_14058cfe0_item* item = out->begin;  // src: GUESS (medium)
             char* itemEnd = out->end;  // src: GUESS (medium)
@@ -124,7 +124,7 @@ extern "C" void sub_14058cfe0(Vec* out /* src: GUESS (medium) */) {
             }
             if (!found) {
                 if (out->cap != itemEnd) {
-                    sub_14011e4b0((MarketplaceContent*)itemEnd, (const char*)&entry);
+                    MarketplaceContent_ctor((MarketplaceContent*)itemEnd, (const char*)&entry);
                     out->end += 0x170;
                 } else {
                     vector_Emplace_reallocate_1de30(out, (MarketplaceContent*)itemEnd, (MarketplaceContent*)&entry);

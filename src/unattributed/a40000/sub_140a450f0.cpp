@@ -18,7 +18,7 @@ extern "C" float ExtraLevCreaModifier_GetMultiplier_84a50(unsigned int a);  // 1
 extern "C" float DAT_141b5be28;
 
 extern "C" long long sub_140a450f0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_140a450f0_unkB* unkB /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (medium) */, unsigned int level /* src: GUESS (medium) */) {
-    // ref->GetCalcLevel(false) (sub_140300b90) gives the scale factor, cast through ushort
+    // ref->GetContainer(false) (sub_140300b90) gives the scale factor, cast through ushort
     float calcLevel = (float)(unsigned short)ref->GetCalcLevel(false);  // src: GUESS (medium)
     float scaled = ExtraLevCreaModifier_GetMultiplier_84a50(level) * calcLevel;  // src: GUESS (medium)
     int truncated = (int)scaled;  // src: GUESS (medium)

@@ -36,14 +36,14 @@ extern "C" __int64 sub_14133e1b0(__int64* a1, char* a2, void* a3) {
     if (len > cap) {
         uint64_t req = len + 1;
         if (req > 0x41) {
-            if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                     bnet_Logger_Log_bnet_BdkMemoryLogT(
                         (void*)3,
                         "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                         "FixedString size exceeded original capacity, memory will be allocated");
                 }
-                if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                     bnet_ReportLog_bdk_memory(
                         (void*)3,
                         "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",

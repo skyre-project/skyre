@@ -31,14 +31,14 @@ extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2);  // 1415bde20
-extern "C" void sub_14058b1d0(void* self, void* a);
-extern "C" void* sub_14058c5e0(void* a);
+extern "C" void BSPlatform_BSUserContent_FillMarketplaceContent(void* self, void* a);  // 14058b1d0
+extern "C" void* MarketplaceContent_GetOrCreate(void* a);  // 14058c5e0
 extern "C" char DAT_1417c8ed8[];   // api-ms-win-crt-runtime-l1-1-0.dll _invalid_parameter_noinfo_noreturn
 typedef void (*sub_10000000000000188_fn)(void);
 #define sub_10000000000000188 ((sub_10000000000000188_fn)*(void**)import_invalid_parameter_noinfo_noreturn)
@@ -83,10 +83,10 @@ extern "C" void sub_1405882b0(MarketplaceContentRecord* self) {
     if (!srcStr) srcStr = str_Empty_19;
     STEP(BSString_Set_0d710((BSStr*)&strB.s, srcStr, 0));
 
-    MarketplaceContent* found = sub_1405869a0(&scratch);  // src: GUESS (low) lookup result
+    MarketplaceContent* found = FindMarketplaceContent(&scratch);  // src: GUESS (low) lookup result
     BSPlatform_ContentId_dtor(&scratch);
     if (!found)
-        sub_14058c5e0(self);
+        MarketplaceContent_GetOrCreate(self);
 
     CGuard guardC;  // src: GUESS (medium) scope guard for string
     guardC.s = 0;
@@ -108,12 +108,12 @@ extern "C" void sub_1405882b0(MarketplaceContentRecord* self) {
 
     DGuard guardD;  // src: GUESS (medium) scope guard for buffer
     STEP(MarketplaceContent_ctor_bde20(guardD.buf, (long long*)&scratch));
-    sub_14058b1d0(self, guardD.buf);
+    BSPlatform_BSUserContent_FillMarketplaceContent(self, guardD.buf);
 
     memset(&scratch, 0, sizeof(scratch));
     cursor = guardD.buf;
     vector_void_ptr_Emplace_reallocate(&scratch, nullptr, &cursor);
-    STEP(sub_1415bb460(2, &scratch, 0));  // src: GUESS (low) BSPlatform::DispatchListenerEvent per known name
+    STEP(BSPlatform_DispatchListenerEvent(2, &scratch, 0));  // src: GUESS (low) BSPlatform::DispatchListenerEvent per known name
 
     if (scratch.vec[0]) {
         void* buf = scratch.vec[0];  // src: GUESS (low) buffer to free

@@ -25,7 +25,7 @@ extern "C" void* sub_140eaa3a0(Struct_140eaa3a0_p* self, const char* s, int v) {
     Struct_140eaa3a0_p* p = self;
     p->unk00 = GRefCountImplCore_vftable;
     p->unk08 = 1;
-    p->unk00 = DAT_141a41320;
+    p->unk00 = GFILEFile_vftable;
     GString_ctor_fc860((void**)&p->unk10, s);
     p->unk28 = v;
     GFILEFile_init(self);

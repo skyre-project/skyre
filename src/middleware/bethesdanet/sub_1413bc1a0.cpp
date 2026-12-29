@@ -26,14 +26,14 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_bc590(void* self);  // 1413bc590
-extern "C" void sub_1413d45f0(void* self, void* name);
+extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* name);  // 1413d45f0
 
 extern "C" char* sub_1413bc1a0(Struct_14134dc00* self, void* a2, void** a3) {
     bnet_Request_ctor_d39a0(self, 0x10, (*(char**)DAT_1420d6100), 1, 0, 1);
-    self->unk00 = DAT_141b06ea0;
+    self->unk00 = bnet_Account_SessionValidateRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = *a3;
     self->unk23030 = a3[1];
@@ -44,14 +44,14 @@ extern "C" char* sub_1413bc1a0(Struct_14134dc00* self, void* a2, void** a3) {
     void* v8 = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v8);
     self->unk00 = DAT_141b06f28;
-    sub_1413d4330((long long)self, str_sessionToken);
-    sub_1413d45f0(self, str_username);
-    sub_1413d45f0(self, str_masterAccountId);
-    sub_1413d45f0(self, str_id);
-    sub_1413d45f0(self, str_applicationId);
-    sub_1413d45f0(self, str_externalUsername);
-    sub_1413d45f0(self, str_externalAccountId);
-    sub_1413d45f0(self, str_externalSecondaryId);
+    bnet_Request_AddMaskedField_d4330((long long)self, str_sessionToken);
+    bnet_Request_AddMaskedResponseField(self, str_username);
+    bnet_Request_AddMaskedResponseField(self, str_masterAccountId);
+    bnet_Request_AddMaskedResponseField(self, str_id);
+    bnet_Request_AddMaskedResponseField(self, str_applicationId);
+    bnet_Request_AddMaskedResponseField(self, str_externalUsername);
+    bnet_Request_AddMaskedResponseField(self, str_externalAccountId);
+    bnet_Request_AddMaskedResponseField(self, str_externalSecondaryId);
     bnet_Request_AddStandardHeaders(self);
     ((void (*)(void*))sub_1413d4070)(self);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);

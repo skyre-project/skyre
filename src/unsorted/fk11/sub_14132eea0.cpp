@@ -60,7 +60,7 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
 extern "C" unsigned long long std_vector_Emplace_reallocate_80b30(unsigned long long* a1, unsigned long long a2, unsigned long long* a3);  // 141280b30
-extern "C" void sub_141281300(void* a1);
+extern "C" void bnet_Mods_SearchParams_ctor(void* a1);  // 141281300
 extern "C" void bnet_SearchParams_dtor(void* a1);  // 141282420
 extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
 extern "C" long long std_vector_Reallocate_85760(long long* a1, long long a2);  // 141285760
@@ -70,10 +70,10 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" char bnet_ReportAssert(void* a, void* b, void* c, unsigned d);  // 14128e9d0
-extern "C" void* sub_141335ae0(void* self, void* fn, void* ctx, int optVal, const char* defStr);
+extern "C" void* bnet_Mods_PagedSearch_ctor(void* self, void* fn, void* ctx, int optVal, const char* defStr);  // 141335ae0
 extern "C" long long std_Ref_count_obj_Destroy_3bec0(char* a1);  // 14133bec0
 extern "C" long long bnet_Mods_ListAuthoredContent(void* sp);  // 14133c8a0
-extern "C" long long sub_14133d920(char* a1);
+extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* a1);  // 14133d920
 
 extern "C" void* vtbl_141aefa30[];
 extern "C" char DAT_141b58020[];
@@ -117,7 +117,7 @@ struct SearchCtx {
     char pad4[0x300];
 
     SearchCtx() {
-        sub_141281300(this);
+        bnet_Mods_SearchParams_ctor(this);
     }
     ~SearchCtx() {
         bnet_SearchParams_dtor(this);
@@ -151,7 +151,7 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* agent
     long long result = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)agent->bethesdaPlatform)) {
         SearchCtx ctx;
-        sub_14133d920((char*)&ctx);
+        bnet_Mods_SearchParams_SetDefaults((char*)&ctx);
         if (ctx.b1 != 0) {
             *(unsigned char*)bnet_Optional_value_841e0((char*)&ctx.flagWord) = 1;
         } else {
@@ -177,14 +177,14 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* agent
                     cur += 0x28;
                     continue;
                 }
-                if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+                if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkMemory) <= 3) {
                         bnet_Logger_Log_bnet_BdkMemoryLogT(
                             (void*)3,
                             "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
                             "FixedVector size exceeded original capacity, memory will be allocated");
                     }
-                    if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                    if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                         bnet_ReportLog_bdk_memory(
                             (void*)3,
                             "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
@@ -279,7 +279,7 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* agent
             if (callback->impl) {
                 fnCopy.impl = (*(void* (**)(void*, void*))(*(char**)callback->impl))(callback->impl, fnCopy.buf);
             }
-            sub_141335ae0(blk->obj, &fnCopy, &ctx, optVal, defStr);
+            bnet_Mods_PagedSearch_ctor(blk->obj, &fnCopy, &ctx, optVal, defStr);
         }
 
         Struct_14132eea0_objPtr* objPtr = (Struct_14132eea0_objPtr*)(blk ? blk->obj : (char*)0x10);

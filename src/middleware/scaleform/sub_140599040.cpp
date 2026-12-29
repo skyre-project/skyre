@@ -49,17 +49,17 @@ struct InstalledContent;
 extern "C" InstalledContent* DAT_143210eb0;
 extern "C" void* DAT_143210fb0;  // the store's menu, if it is open
 extern "C" ContentData* BSPlatform_ContentId_ContentId_FromPath(ContentData* self, const char* name);  // 14125ac30: constructor: takes the name of a content apart
-extern "C" const StoreContent* sub_1405869a0(const ContentData* id);  // finds the content
+extern "C" const StoreContent* FindMarketplaceContent(const ContentData* id);  // 1405869a0: finds the content
 extern "C" Version* Rec_ctor_e7ac0(Version* self, const Version* other);  // 140ce7ac0: copy constructor
 extern "C" unsigned InstalledContent_AddEntry(InstalledContent* self, const void* files, const ContentData* id, Version* version, const char* path,
                                               bool unk6);  // AddEntry; destroys `version'
-extern "C" void sub_1405890b0(const ContentData* id, bool unk2, bool unk3);  // marks the content as installed
+extern "C" void SetMarketplaceContentInstalled(const ContentData* id, bool unk2, bool unk3);  // 1405890b0: marks the content as installed
 extern "C" void SetFlag_At49(void* menu);  // 14057f9f0: updates the menu
-extern "C" void sub_1405971f0(ContentData* id, int error);  // tells the listeners; destroys `id'
+extern "C" void NotifyContentInstallResult(ContentData* id, int error);  // 1405971f0: tells the listeners; destroys `id'
 
 namespace {
 __forceinline int AddToInstalled(const Answer* answer, const ContentData* id) {
-    const StoreContent* content = sub_1405869a0(id);
+    const StoreContent* content = FindMarketplaceContent(id);
     if (!content)
         return kUnknownContent;
     BSString path = {};
@@ -99,7 +99,7 @@ extern "C" int sub_140599040(SharedResult<Answer> answer) {
     } else {
         error = AddToInstalled(answer.object, &id);
         if (error == kInstalled) {
-            sub_1405890b0(&id, true, true);
+            SetMarketplaceContentInstalled(&id, true, true);
             if (g_MemoryManager_InitWithRootPath_ptr)
                 SetFlag_At49(g_MemoryManager_InitWithRootPath_ptr);
         }
@@ -109,7 +109,7 @@ extern "C" int sub_140599040(SharedResult<Answer> answer) {
     reported.unk04 = id.unk04;
     Construct(&reported.unk08, id.unk08.text);
     Construct(&reported.unk18, id.unk18.text);
-    sub_1405971f0(&reported, error);
+    NotifyContentInstallResult(&reported, error);
     BSPlatform_ContentId_dtor(&id);
     return error;
 }

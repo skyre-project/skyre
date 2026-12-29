@@ -1,4 +1,4 @@
-// name: ItemListMenu::SetItemList  // src: GUESS (confidence: low) (resizes a grid's item vector to match an input array, re-lays out, updates selection and button flag)
+// name: SearchResultsPage::SetItems  // src: GUESS (confidence: medium) (fits the result grid to the new content list, resets scroll buttons and sets the caption)
 // Updates grid container items from an input array, resizing and re-laying out as needed.
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
@@ -73,7 +73,7 @@ extern "C" char* Vector_InsertReallocate(char** a1, char* a2, unsigned long long
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
 extern "C" void UIComponent_SetLabelText(char* self, const char* s);  // 1415f54c0
-extern "C" void sub_141612f70(char* a1, int a2);
+extern "C" void InfiniteList_SetFocusedIndex(char* a1, int a2);  // 141612f70
 extern "C" void sub_1416134c0(GridContainer* self, float delta, float* yOffset);
 extern "C" void* UI_listEntry_ctor(void* mem, char* parent, void* data);  // 141624e90
 
@@ -176,7 +176,7 @@ extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */
             }
             size_t finalCnt = (char**)grid->unk60 - (char**)grid->unk58;
             if ((size_t)(intptr_t)(int)target >= finalCnt) {
-                sub_141612f70((char*)grid, (int)finalCnt - 1);
+                InfiniteList_SetFocusedIndex((char*)grid, (int)finalCnt - 1);
             }
         }
     } else if ((size_t)(intptr_t)curCount < newCount) {
@@ -245,7 +245,7 @@ extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */
         }
     }
 
-    sub_141612f70((char*)pageRoot->unk68, 0);
+    InfiniteList_SetFocusedIndex((char*)pageRoot->unk68, 0);
 
     OffsetData off = *(OffsetData*)&pageRoot->unk80;
     sub_1416134c0((GridContainer*)pageRoot->unk68, 0.001f, off.v);

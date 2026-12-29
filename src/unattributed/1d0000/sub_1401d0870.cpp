@@ -1,4 +1,4 @@
-// name: BSSimpleList_Clear  // src: GUESS (confidence: low) (pops and frees each head node in a loop, then clears the first-field; its caller is TESFile::~TESFil)
+// name: BSSimpleList<_ULARGE_INTEGER *>::~BSSimpleList  // src: GUESS (confidence: medium) (deletes all following nodes and clears the item; destroys the nodes of TESFile's master data list)
 // sub_1401d0870 -- destroy a singly-linked chain of 16-byte nodes owned by this node (head at +8): pop each head node, destroy it recursively, free it with the sized delete (16 bytes), then reset the first-field.
 #include <stddef.h>
 

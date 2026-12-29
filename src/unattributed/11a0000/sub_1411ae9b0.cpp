@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1411ae9b0_profile) == 0x8, "Struct_1411ae9b0_profile
 extern "C" int png_warning_a16f0(PngReadContext* p, const char* msg);  // 1411a16f0
 extern "C" long long png_check_keyword(void* p, const char* kw, void** out);  // 1411aba10
 extern "C" unsigned CompressDataToChunks(PngReadContext* p, const unsigned char* data, int len, int zero, long long* out);  // 1411abf00
-extern "C" void sub_1411ad380(void* p, const char* name, unsigned int len);
+extern "C" void png_write_chunk_start(void* p, const char* name, unsigned int len);  // 1411ad380
 extern "C" void png_write_chunk_data_ad2e0(void* p, void* buf, long long n);  // 1411ad2e0
 extern "C" void sub_1411ad400(void* p, long long* scratch);
 extern "C" void png_write_chunk_end_ad330(void* p);  // 1411ad330
@@ -77,7 +77,7 @@ extern "C" void sub_1411ae9b0(PngReadContext* Buf /* src: GUESS (medium) png wri
     }
     profileSize = 0;
 emit:
-    sub_1411ad380(Buf, "iCCP", keywordId + 2 + profileSize);
+    png_write_chunk_start(Buf, "iCCP", keywordId + 2 + profileSize);
     chunkBuf = keywordRec;
     *((char*)keywordRec + keywordId + 1) = 0;
     png_write_chunk_data_ad2e0(Buf, chunkBuf, keywordId + 2);

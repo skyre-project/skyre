@@ -1,4 +1,4 @@
-// name: GArrayDataBase<GFxButtonAction>::Reserve  // src: GUESS (confidence: low) (allocates, moves or frees the block of 0x20-byte elements for a new capacity)
+// name: GArrayDataBase<GFxButtonAction>::Reserve  // src: GUESS (confidence: high) (capacity change for 0x20-byte items of ButtonActions, with the character definition memory id)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ddb050: resize/free a 32-byte-entry array via global allocator vtable (slots 0x58/0x60/0x70).
 #include "types/GMemoryHeap.h"

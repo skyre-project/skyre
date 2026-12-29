@@ -58,7 +58,7 @@ extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_Descend(void* a, void* b);  // 140872ff0
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" bool CombatUtilities_IsStaggeredOrRecoiling(const Actor* a);  // 14086aa30
-extern "C" bool sub_14087f8f0(void* a);
+extern "C" bool CombatBehaviorContextBlock_CheckStopBlocking(void* a);  // 14087f8f0
 
 namespace {
 struct HandleOrPtr {
@@ -134,7 +134,7 @@ extern "C" void sub_14087fdb0(float* ascendTimers /* src: GUESS (medium) */) {
             if (relPtr.base) {
                 arg = *relPtr.base + relPtr.offset;
             }
-            if (sub_14087f8f0(arg)) {
+            if (CombatBehaviorContextBlock_CheckStopBlocking(arg)) {
                 CombatBehaviorThread_Ascend(tlsBase->unk6A0);
             }
         }

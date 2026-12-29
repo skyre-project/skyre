@@ -52,9 +52,9 @@ static_assert(sizeof(Struct_140517420_self) == 0x44, "Struct_140517420_self layo
 // Opaque_140517420_terrainBlock: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140517420_terrainBlock;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
-extern "C" __int64 sub_140505920(char a1);
+extern "C" __int64 BGSDistantObjectBlock_SetMapMode(char a1);  // 140505920
 extern "C" long long BGSTerrainChunk_AttachWater(char a1, long long a2);  // 1405115e0
-extern "C" long long sub_140511630(char a1);
+extern "C" long long BGSTerrainChunk_SetMapMode(char a1);  // 140511630
 extern "C" void BGSTerrainChunk_AllocateStaticData();  // 140511810
 extern "C" long long BGSTerrainManager_RunUpdate(void* a1, void* a2, void* a3, TESObjectCELL* a4, unsigned char a5);  // 140517420
 extern "C" unsigned int BSRecursiveLock_Unlock_17560(char* a1);  // 140517560
@@ -660,8 +660,8 @@ void BGSTerrainManager::Update(float* pos /* src: GUESS (low) */, unsigned int* 
                 g_BGSTerrainManager_Update_flag = 0;
                 self_->rootNode->LeaveMapMode();
             }
-            sub_140511630(0);
-            sub_140505920(0);
+            BGSTerrainChunk_SetMapMode(0);
+            BGSDistantObjectBlock_SetMapMode(0);
         }
         return;
     }

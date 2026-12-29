@@ -1,4 +1,4 @@
-// name: MovementAgentPathFollowerStandard::CopyFollowState  // src: GUESS (confidence: low) (copies a 0x61-byte record with a BSFixedString sub-object; called from UpdateFollowState)
+// name: IdleResultMovementData::operator=  // src: GUESS (confidence: high) (Copies the 0x68 idle result with its event name into PathIdleData after an idle was picked)
 // sub_1411d2950: copy 0x61-byte record (22 dwords, sub-object at +0x58 via sub_140eb11e0, byte at +0x60); returns dst
 
 namespace {

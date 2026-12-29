@@ -26,7 +26,7 @@ struct Struct_141492d30_out {
 };
 static_assert(sizeof(Struct_141492d30_out) == 0x20, "Struct_141492d30_out layout");
 }
-extern "C" unsigned int sub_141495670(void* self, void* out, unsigned int flag);
+extern "C" unsigned int BSScript_ObjectTypeInfo_ForEachVariable_95670(void* self, void* out, unsigned int flag);  // 141495670
 extern "C" char* BSScript_MemberArrayBuilderFunctor_ctor(void* out, unsigned int cnt, unsigned int bits, void* node);  // 141496210
 extern "C" void BSTArray_Clear_ba870(void* self);  // 1403ba870
 
@@ -54,7 +54,7 @@ extern "C" void sub_141492d30(char* head /* src: GUESS (medium) */, Struct_14149
     }
     Blk temp;  // src: GUESS (medium) scratch block
     BSScript_MemberArrayBuilderFunctor_ctor(&temp, count, bits, node);
-    sub_141495670(head, &temp, 0);
+    BSScript_ObjectTypeInfo_ForEachVariable_95670(head, &temp, 0);
     // retail swaps a2+0x18 with the temp's size dword at +0x18 (v15, rsp+0x40 = v12+0x18), not +0x14: ours handed
     // the caller a garbage element count, and its teardown released garbage strings (save crash in
     // sub_140eb2360 under sub_1414a1a00, 11-08)

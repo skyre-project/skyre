@@ -2,10 +2,10 @@
 // sub_1409428a0: v = sub_140946b30(a1); return sub_140946c20(v, a1);
 #include "types/MiscStatIncrementer.h"
 #include "types/BSTEventSource.h"
-extern "C" void* sub_140946b30(void* a1);
+extern "C" void* SoulGemsUsed_QEventSource(void* a1);  // 140946b30
 extern "C" long long sub_140946c20(BSTEventSource* a1, void* a2);
 
 extern "C" long long sub_1409428a0(MiscStatIncrementer* obj /* src: GUESS (low) */) {
-    BSTEventSource* related = (BSTEventSource*)sub_140946b30(obj);  // src: GUESS (low)
+    BSTEventSource* related = (BSTEventSource*)SoulGemsUsed_QEventSource(obj);  // src: GUESS (low)
     return sub_140946c20(related, obj);
 }

@@ -1,4 +1,4 @@
-// name: Actor_GetStealStatics  // src: GUESS (confidence: low) (magic-static lazy init of a global block, atexit-registered cleanup, sole named caller is StealAlarm)
+// name: GrandTheftHorse::GetEventSource  // src: GUESS (confidence: high) (static event source notified by StealAlarm for horses; the GrandTheftHorse stat incrementer registers on it)
 // sub_1406c0f90: thread-safe (magic static) lazy init getter; returns &DAT_143243210
 #include <intrin.h>
 #include "global_names.h"  // global names

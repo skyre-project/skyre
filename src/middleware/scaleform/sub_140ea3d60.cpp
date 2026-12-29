@@ -66,7 +66,7 @@ extern "C" void* crt_memset(void* to, int value, size_t size);  // 1415a97f8: me
 static __forceinline Pad* Pads() { return (Pad*)g_scePad_StoreInputState_data; }
 extern "C" int libpadGiantLock(void);  // 140ea4a00: _libpadGiantLock: 0 if the lock was taken
 extern "C" void libpadGiantUnlock(void);  // 140ea4a30: _libpadGiantUnlock
-extern "C" void sub_140ea4520(Pad* pad);  // tells the listeners about the pad
+extern "C" void scePad_SendStartReports(Pad* pad);  // 140ea4520: tells the listeners about the pad
 extern "C" void sub_140ea4bd0(void* block);
 extern "C" int pad_SetSensorCalibration(Pad* pad, const Calibration* calibration);  // 140ea4de0: pad::SetSensorCalibration
 extern "C" void* gbeInit(void* motion);  // 140eabfd0: resets the motion filter
@@ -82,7 +82,7 @@ extern "C" int sub_140ea3d60(int handle /* src: GUESS (high) */, unsigned versio
         if (pad->isUsed == 1 && pad->handle == handle) {
             pad->isByRadio = isByRadio;
             pad->versionNumber = versionNumber;
-            sub_140ea4520(pad);
+            scePad_SendStartReports(pad);
             libpadGiantUnlock();
             return 0;
         }
@@ -137,7 +137,7 @@ extern "C" int sub_140ea3d60(int handle /* src: GUESS (high) */, unsigned versio
     pad->unk23B0 = unk23B0;
     pad->unk0048 = unk0048;
     pad->isUsed = 1;
-    sub_140ea4520(pad);
+    scePad_SendStartReports(pad);
     libpadGiantUnlock();
     return 0;
 }

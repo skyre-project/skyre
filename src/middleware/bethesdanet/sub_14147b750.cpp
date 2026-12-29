@@ -1,4 +1,4 @@
-// name: bnet::SocketOperation::StartSend  // src: GUESS (confidence: medium) (Allocates and initialises a 0x98-byte callback record, links it into obj+0x18's list, returns a2)
+// name: bnet::SocketOperation::StartReceive  // src: GUESS (confidence: high) (makes the operation whose update calls Winsock's recv)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Allocates and initialises a 0x98-byte callback record, links it into obj+0x18's list, returns a2.
 #include <windows.h>
@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_14147b750_rsi) == 0x98, "Struct_14147b750_rsi layout
 struct Op;
 
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, Op* op);  // 1412ed4b0
-extern "C" void** sub_141390450(void** self);
+extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" void bnet_DeleteObject_78fa0(void* p);  // 141478fa0
 extern "C" char off_141AFD3E0[];
 extern "C" char off_141B1F3A0[];
@@ -91,7 +91,7 @@ extern "C" void** sub_14147b750(void*** a1, void** proxyOut /* src: GUESS (mediu
     rsi->unk00 = off_141AFD3E0;
     rsi->unk08 = 0;
     rsi->unk10 = 0;
-    sub_141390450((void**)&rsi->unk18);
+    bnet_Subscription_ctor((void**)&rsi->unk18);
 
     rsi->unk00 = off_141B1F3A0;
     rsi->unk18 = off_141B1F3D8;

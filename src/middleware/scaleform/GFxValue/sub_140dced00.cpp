@@ -98,7 +98,7 @@ extern "C" void* sub_140dced00(void** a1, long long a2, unsigned long long newSi
             do {
                 char* oldTable = (char*)*a1;
                 if (((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk10 != -2) {
-                    ((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk20 = DAT_141a37a48;
+                    ((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk20 = GASSharedObjectPtr_vftable;
                     Struct_140dced00_o* o = (Struct_140dced00_o*)((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk28;
                     if (o) {
                         int eax = o->unk10;
@@ -145,7 +145,7 @@ extern "C" void* sub_140dced00(void** a1, long long a2, unsigned long long newSi
                 char* tableData = (char*)*a1;
                 if (((Struct_140dced00_tableData*)((char*)tableData + v15))->unk10 != -2) {
                     GHashSetBase_add_cc410(&object, a2, tableData + v15 + 0x18, ((Struct_140dced00_x18*)(((Struct_140dced00_tableData_b*)((char*)tableData + v15))->unk18))->unk14);
-                    ((Struct_140dced00_tableData*)((char*)tableData + v15))->unk20 = DAT_141a37a48;
+                    ((Struct_140dced00_tableData*)((char*)tableData + v15))->unk20 = GASSharedObjectPtr_vftable;
                     Struct_140dced00_o* o = (Struct_140dced00_o*)((Struct_140dced00_tableData*)((char*)tableData + v15))->unk28;
                     if (o) {
                         int eax = o->unk10;

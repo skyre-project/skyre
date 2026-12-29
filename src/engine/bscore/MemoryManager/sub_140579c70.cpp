@@ -10,11 +10,11 @@
 // Opaque_140579c70_dest: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140579c70_dest;
 
-extern "C" long long sub_1401211b0(void* p1, void* p2);
+extern "C" long long MemoryManager_Reallocate(void* p1, void* p2);  // 1401211b0
 extern "C" void MemoryManager_Free_21210(void* p);  // 140121210
 extern "C" int stbi_check_png_header(char* a1);  // 140578010
 extern "C" int stbi_create_png_image_78530(void* a1, void* a2, unsigned int a3, unsigned int a4, int a5, int a6, int a7);  // 140578530
-extern "C" unsigned int sub_140579830(char* a1);
+extern "C" unsigned int stbi_get16be_79830(char* a1);  // 140579830
 extern "C" int ParseZlibStream(void* a1, int a2);  // 14057ab40
 extern "C" long long sub_14057ae50(char* self);
 extern "C" void BufferedStream_Skip_7aec0(char* s, int n);  // 14057aec0
@@ -87,8 +87,8 @@ static __forceinline unsigned char get8(stbi_context* s) {
 
 // sub_140579830 = ReadBigEndianU16; the 32-bit value is two 16-bit reads.
 static __forceinline uint32_t get32be(stbi_context* s) {
-    uint32_t z = sub_140579830((char*)s);
-    return (z << 16) + sub_140579830((char*)s);
+    uint32_t z = stbi_get16be_79830((char*)s);
+    return (z << 16) + stbi_get16be_79830((char*)s);
 }
 
 static __forceinline stbi_chunk get_chunk_header(stbi_context* s) {
@@ -317,7 +317,7 @@ extern "C" int sub_140579c70(stbi_png* z, int scan, int req_comp) {
                 if (c.length != (uint32_t)s->img_n * 2) return err("bad tRNS len");
                 has_trans = 1;
                 for (k = 0; k < s->img_n; ++k)
-                    tc[k] = sub_140579830((char*)s) * g_ParsePngFile_79c70_data[depth];
+                    tc[k] = stbi_get16be_79830((char*)s) * g_ParsePngFile_79c70_data[depth];
             }
             break;
         }
@@ -335,7 +335,7 @@ extern "C" int sub_140579c70(stbi_png* z, int scan, int req_comp) {
                 if (idata_limit == 0) idata_limit = c.length > 4096 ? c.length : 4096;
                 while (ioff + c.length > idata_limit)
                     idata_limit *= 2;
-                p = (unsigned char*)sub_1401211b0(z->idata, (void*)(uintptr_t)idata_limit);
+                p = (unsigned char*)MemoryManager_Reallocate(z->idata, (void*)(uintptr_t)idata_limit);
                 if (p == NULL) return err("outofmem");
                 z->idata = p;
             }

@@ -84,7 +84,7 @@ struct CombatInventory {
     SKD_METHOD CombatInventoryItem* FindCurrentMaximumRangeItem(int listKind /* src: GUESS (medium) */); // sub_140824bb0
     SKD_METHOD float GetMaximumScore(int index /* src: GUESS (high) */);           // sub_140824f60
     SKD_METHOD bool CheckSlot(BGSEquipSlot* group /* src: GUESS (medium) */); // sub_140825220
-    SKD_METHOD unsigned GetNodeBitMask(BGSEquipSlot* node /* src: GUESS (high) */); // sub_140825340
+    SKD_METHOD unsigned GetSlot(BGSEquipSlot* node /* src: GUESS (high) */); // sub_140825340
     SKD_METHOD bool AddItem_140826ba0(char* form /* src: GUESS (high) */); // sub_140826ba0
     SKD_METHOD char AddFormAndLinkMatches(TESObjectWEAP* form /* src: GUESS (medium) */); // sub_140827420
     SKD_METHOD char RegisterEntryAndDispatchMatches(TESAmmo* newEntry /* src: GUESS (medium) */); // sub_140827510

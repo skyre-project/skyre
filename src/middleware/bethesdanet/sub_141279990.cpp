@@ -190,7 +190,7 @@ extern "C" void sub_141279990(Collection* self, const ModCollection* source) {
         AddText(&self->texts, text);
     const unsigned long long* category = Items(source->categories);
     for (const unsigned long long* end = category + source->categories.size; category != end; ++category)
-        AddCategory(&self->categories, sub_1412b4530(*category));
+        AddCategory(&self->categories, BSPlatform_GetPlatformFlag(*category));
 
     AddItems(self, &source->unkE98, &self->unk138);
     AddItems(self, &source->items, &self->items);

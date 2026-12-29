@@ -30,7 +30,7 @@ extern "C" GVClass_141ab7618* sub_141189a80(void* self) {
     if (v3) {
         GRendererNode_LinkIntoList(v3, &p->unk620);
         v3->unk68 = (GVClass_141ab7768*)self;
-        *(void**)v3 = DAT_141ab7618;
+        *(void**)v3 = GTextureD3D1x_vftable;
         v3->unk70 = 0;
         v3->unk78 = 0;
         *(uint64_t*)&v3->unk38 = 0;

@@ -22,7 +22,7 @@ struct FnObj {
 
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" bool sub_14059b400(void* r);
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" unsigned long long BNETRequester_StartRequest_f54f0(void* mgr, unsigned int id, void* obj, long long a4);  // 1405f54f0
 extern "C" long long BNETRequester_StartRequest_f4380(void* mgr, unsigned int id, const void* name, void* fo);  // 1405f4380
 extern "C" long long sub_140599890(void* r);
@@ -37,7 +37,7 @@ extern "C" void* sub_1405999a0(Struct_1405869a0* self /* src: GUESS (medium) */)
     Opaque_1405999a0_ret* result;  // src: GUESS (medium) return value of the lookup path
     MarketplaceContent* entry;  // src: GUESS (medium) object found by sub_1405869a0
     Rec* r = (Rec*)BSPlatform_ContentId_ContentId_Copy(&copy, self);  // src: GUESS (medium)
-    if (sub_14059b400(r) && (entry = sub_1405869a0(self)) != 0) {
+    if (sub_14059b400(r) && (entry = FindMarketplaceContent(self)) != 0) {
         if (entry->unk68) {
             // entry has a cached handle at +0x68; use it directly
             result = (Opaque_1405999a0_ret*)(BNETRequester_StartRequest_f54f0(g_pRequester, 0xfb, self, entry->unk68));

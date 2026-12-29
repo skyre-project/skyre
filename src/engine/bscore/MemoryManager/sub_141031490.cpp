@@ -1,4 +1,4 @@
-// name: RoundFloatToNearestEven  // src: GUESS (confidence: low) (truncates to int, adjusts for sign, then rounds ties by parity via modff)
+// name: DirectX::Internal::round_to_nearest  // src: GUESS (confidence: high) (DirectXMath scalar helper: rounds to nearest, ties to even through modff; used for packed float stores)
 // Rounds a float: truncate (floor for negatives), then round up when the fraction is >= 0.5 (ties via modff parity check).
 #include <intrin.h>
 

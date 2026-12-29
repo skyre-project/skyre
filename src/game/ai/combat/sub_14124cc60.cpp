@@ -1,4 +1,4 @@
-// name: CombatController::Init  // src: GUESS (confidence: low) (caches two inputs in self, conditional range call on a3 count, then two field-setting calls, returns)
+// name: BSNavmeshObstacleCutter::ResetNavMeshFromObstacleUndoData  // src: LE_MAP (matched by reading the code, confidence: high: drops added triangles, shrinks vertices and triangles to original counts; LE map name, called by BSNavmesh::RemoveObstacle)
 // sub_14124cc60: stores a2/a3 into self, conditional sub_1411e1ee0 call, then sub_1404c0f60/sub_1404c0ee0 calls; returns 1.
 #include "types/BSNavmeshObstacleUndoData.h"
 #include "types/Struct_14124cc60.h"

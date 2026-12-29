@@ -15,7 +15,7 @@ struct Item {
 };
 static_assert(offsetof(Item, pairs) == 0x5750 && sizeof(Item) == 0x5768, "Item layout");
 extern "C" void std_vector_dtor_6e6c0(Values* self);  // 14126e6c0: destructor
-extern "C" void sub_14126eab0(Item* self);  // destroys the first part of the item
+extern "C" void bnet_Mods_ContentBase_dtor(Item* self);  // 14126eab0: destroys the first part of the item
 
 extern "C" void sub_14135e680(bnet::Vector<Item>* self) {
     bnet::DestroyVector(self, [](Item* item) {
@@ -23,6 +23,6 @@ extern "C" void sub_14135e680(bnet::Vector<Item>* self) {
             std_vector_dtor_6e6c0(&pair->second);
             std_vector_dtor_6e6c0(&pair->first);
         });
-        sub_14126eab0(item);
+        bnet_Mods_ContentBase_dtor(item);
     });
 }

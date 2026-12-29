@@ -1,4 +1,4 @@
-// name: BSPlatform_CollectFilteredRecords  // src: GUESS (confidence: low) (gathers 0x88 records, filters via sub_14125b1d0, appends matches to output array a1 or forwards to a)
+// name: CollectEnabledContent  // src: GUESS (confidence: medium) (walks the installed content, skips disabled entries, lists those with a known name and puts the rest in the second array)
 // sub_1405ae7b0 -- gather the global list of 0x88-byte records (filled by sub_140a694a0 from DAT_1421a36f8), and for
 // each enabled record (flag @+0x80) that passes the filter sub_14125b1d0 either append a 0x40-byte entry
 // {copy of the 0x28-byte key, record index, name string} to the output array a1 (when its resolved owner has a
@@ -36,16 +36,16 @@ static_assert(sizeof(Struct_1405ae7b0_dst) == 0x40, "Struct_1405ae7b0_dst layout
 
 extern "C" char* BSTArrayHeapAllocator_ctor(void* arr);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void* cnt);  // 140ce0970
-extern "C" unsigned int sub_140a694a0(void* owner, void* arr);
+extern "C" unsigned int GetInstalledContentList(void* owner, void* arr);  // 140a694a0
 extern "C" bool BSString_Set_0d710(void* slot, const char* s, unsigned int n);  // 14010d710
 extern "C" void FreeBlockAndNull(void* slot);  // 14010d6a0
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* key);  // 14125b1d0
-extern "C" MarketplaceContent* sub_1405869a0(void* rec);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* rec);  // 1405869a0
 extern "C" char IsStringBlank(const void* name);  // 140ce7690
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void BSPlatform_ContentId_dtor(void* key);  // 14125ad10
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned int count, unsigned int elemSize);  // 140ce0a20
-extern "C" unsigned int sub_14058f0e0(void* a2, void* rec);
+extern "C" unsigned int BSTArray_BSPlatform_ContentId_push_back(void* a2, void* rec);  // 14058f0e0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* cnt);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* arr);  // 140ce0f30
@@ -108,7 +108,7 @@ inline const char* orDefault(char* s) { return s ? s : str_Empty_19; }
 
 extern "C" void sub_1405ae7b0(clib::BSTArray<void>* outList /* src: GUESS (medium) */, Opaque_1405ae7b0_a2* missingSink /* src: GUESS (medium) */) {
     Arr arr;  // src: GUESS (high) gathered record list
-    sub_140a694a0(g_Main_Init_ptr, &arr);
+    GetInstalledContentList(g_Main_Init_ptr, &arr);
     for (unsigned i = 0; i < arr.count; ++i) {  // src: GUESS (high) loop index
         Struct_1405869a0* e = (Struct_1405869a0*)(arr.data + 0x88ull * i);  // src: GUESS (high) current record
         if (!(((Struct_1405ae7b0_e*)e)->unk80)) continue;
@@ -122,7 +122,7 @@ extern "C" void sub_1405ae7b0(clib::BSTArray<void>* outList /* src: GUESS (mediu
         k.p2 = 0;
         BSString_Set_0d710(&k.s2, orDefault((char*)e->unk18), 0);
         if (!BSPlatform_ContentId_IsSet_AndRelease(&k)) continue;
-        MarketplaceContent* owner = sub_1405869a0(e);  // src: GUESS (medium) resolved owner of record
+        MarketplaceContent* owner = FindMarketplaceContent(e);  // src: GUESS (medium) resolved owner of record
         if (owner && !IsStringBlank(orDefault((char*)owner->unk78))) {
             const char* nm = orDefault((char*)owner->unk78);  // src: GUESS (medium) owner name
             Rec40 r;  // src: GUESS (medium) output entry
@@ -146,6 +146,6 @@ extern "C" void sub_1405ae7b0(clib::BSTArray<void>* outList /* src: GUESS (mediu
             BSPlatform_ContentId_dtor(r.key);
             continue;
         }
-        sub_14058f0e0(missingSink, e);
+        BSTArray_BSPlatform_ContentId_push_back(missingSink, e);
     }
 }

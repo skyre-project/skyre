@@ -142,9 +142,9 @@ static_assert(sizeof(Struct_1414e1430_entry) == 0x18, "Struct_1414e1430_entry la
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p);  // 141491e00
 extern "C" int BSScript_PropertyTypeCheck_call(void* functor, char* rec, char* recName);  // 1414e3890
-extern "C" unsigned int sub_1414e1fb0(void* obj, void* functor, int mode);
+extern "C" unsigned int BSScript_ObjectTypeInfo_ForEachProperty(void* obj, void* functor, int mode);  // 1414e1fb0
 extern "C" int BSScript_ParentTypeCheck_call(void* functor, void* member);  // 1414e3750
-extern "C" unsigned int sub_1414e2220(void* obj, const void* key, void* functor, unsigned int mode);
+extern "C" unsigned int BSScript_ObjectTypeInfo_ForEachStateFunction(void* obj, const void* key, void* functor, unsigned int mode);  // 1414e2220
 extern "C" unsigned int sub_1414e20c0(void* obj, void* pfunctor, unsigned int mode);
 extern "C" char DAT_1433d3b50[];
 namespace {
@@ -435,7 +435,7 @@ void BSScript__LinkerProcessor::TypeCheckObjects() {
                     convOk = BSScript_PropertyTypeCheck_call(&functor, recBeg, recBeg + 8);
                 }
                 void* ownerObj = info->parentTypeInfo;  // src: GUESS (medium)
-                if (ownerObj && convOk == 1) sub_1414e1fb0(ownerObj, &functor, 2);
+                if (ownerObj && convOk == 1) BSScript_ObjectTypeInfo_ForEachProperty(ownerObj, &functor, 2);
                 if (functor.flag && Loaded((char*)info)) F20((BSScript__ObjectTypeInfo*)info) = (F20((BSScript__ObjectTypeInfo*)info) & 0xFFFFFFFEu) | 2;
             }
 
@@ -464,7 +464,7 @@ void BSScript__LinkerProcessor::TypeCheckObjects() {
                         memberOk = BSScript_ParentTypeCheck_call(&memberFunctor, *memberBeg);
                     }
                     Struct_141492010* parentObj = (Struct_141492010*)info->parentTypeInfo;  // src: GUESS (medium)
-                    if (parentObj && memberOk == 1) sub_1414e2220(parentObj, sEmptyStateNameC_3, &memberFunctor, 2);
+                    if (parentObj && memberOk == 1) BSScript_ObjectTypeInfo_ForEachStateFunction(parentObj, sEmptyStateNameC_3, &memberFunctor, 2);
                     if (memberFunctor.flag && Loaded((char*)info)) F20((BSScript__ObjectTypeInfo*)info) = (F20((BSScript__ObjectTypeInfo*)info) & 0xFFFFFFFEu) | 2;
                 }
             }

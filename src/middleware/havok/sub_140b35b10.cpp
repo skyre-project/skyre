@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140b35b10_a4) == 0x20, "Struct_140b35b10_a4 layout")
 
 extern "C" char* hkpCollisionFilter_ctor(char* a);  // 140b3cda0
 extern "C" char* hkpRayCollidableFilter_dtor_3cef0(char* a);  // 140b3cef0
-extern "C" void sub_140b3b520(char* a);
+extern "C" void hkpCollidable_BoundingVolumeData_ctor(char* a);  // 140b3b520
 
 extern "C" void* vtbl_141820b98[];
 extern "C" void* vtbl_1419e6888[];
@@ -133,7 +133,7 @@ extern "C" char* sub_140b35b10(char* a1, Struct_140b35b10_a2* a2, void* a3, Stru
     *reinterpret_cast<uint16_t*>(&bodyA.collisionFilterInfo) = 0x7F00;
     bodyA.filterInfo = 0;
     bodyA.shapeSizeOnSpu = 0xFF;
-    sub_140b3b520(bodyA.boundingVolumeData);
+    hkpCollidable_BoundingVolumeData_ctor(bodyA.boundingVolumeData);
     bodyA.allowedPenetrationDepth = -1.0f;
     bodyA.ownerOffset = 8;
     bodyA.handleFlags = 0;
@@ -148,7 +148,7 @@ extern "C" char* sub_140b35b10(char* a1, Struct_140b35b10_a2* a2, void* a3, Stru
     *reinterpret_cast<uint16_t*>(&bodyB.collisionFilterInfo) = 0x7F00;
     bodyB.filterInfo = 0;
     bodyB.shapeSizeOnSpu = 0xFF;
-    sub_140b3b520(bodyB.boundingVolumeData);
+    hkpCollidable_BoundingVolumeData_ctor(bodyB.boundingVolumeData);
     bodyB.allowedPenetrationDepth = -1.0f;
     bodyB.ownerOffset = 8;
     bodyB.ForceCollideOntoPpu = reinterpret_cast<char*>(&bodyB) - reinterpret_cast<char*>(&bodyB.handleId);

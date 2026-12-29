@@ -33,7 +33,7 @@ struct BSStr {
 extern "C" char* MemoryManager_AllocAligned_0ec50(unsigned long long bytes);  // 14010ec50: allocate
 extern "C" bool  BSString_Set_0d710(void*, const char*, unsigned);  // 14010d710: BSString::Set
 extern "C" void  ReleaseRecordBlockRange(void* first, void* last);  // 140117ce0: destroy range
-extern "C" void  sub_140117f20(Vec* v, void* first, void* last, void* dest);   // move/copy range
+extern "C" void  std_Uninitialized_copy(Vec* v, void* first, void* last, void* dest);  // 140117f20: move/copy range
 extern "C" void  operator_delete_sized(void* p, unsigned long long size);  // 1415a743c: sized free
 extern "C" __declspec(noreturn) void std_vector_Xlength_17d90();                          // length_error
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
@@ -97,9 +97,9 @@ extern "C" char* sub_140117910(Vec* v, char* where, const BSStr* val)
         }
         old.release();
     } else {
-        sub_140117f20(v, v->first, where, nv);
+        std_Uninitialized_copy(v, v->first, where, nv);
         built.first = nv;
-        sub_140117f20(v, where, v->last, afterSlot);
+        std_Uninitialized_copy(v, where, v->last, afterSlot);
     }
     built.release();
 

@@ -114,7 +114,7 @@ extern "C" void DeviceConnectEvent_ctor(void*);  // 140cf9fa0
 extern "C" void InputEvent_dtor_fa3a0(void*);  // 140cfa3a0
 extern "C" void KinectEvent_ctor(void*);  // 140cf9ff0
 extern "C" void InputEvent_dtor_fa3b0(void*);  // 140cfa3b0
-extern "C" void AttackBlockHandler_ctor(void*);  // 1407b1380
+extern "C" void SixaxisEvent_ctor(void*);  // 1407b1380
 extern "C" void InputEvent_dtor_b1740(void*);  // 1407b1740
 extern "C" void BSInputEvent_ctor_fa030(void*);  // 140cfa030
 extern "C" void InputEvent_dtor_b1710(void*);  // 1407b1710
@@ -243,7 +243,7 @@ char* BSInputDeviceManager::Construct_140cf90c0() {
             EHVectorConstructorIterator(g_ThumbstickEvent, 0x30, 2, ThumbstickEvent_ctor, InputEvent_dtor_72970);
             EHVectorConstructorIterator(g_DeviceConnectEvent, 0x20, 1, DeviceConnectEvent_ctor, InputEvent_dtor_fa3a0);
             EHVectorConstructorIterator(g_KinectEvent, 0x30, 1, KinectEvent_ctor, InputEvent_dtor_fa3b0);
-            EHVectorConstructorIterator(g_SixaxisEvent, 0x90, 2, AttackBlockHandler_ctor, InputEvent_dtor_b1740);
+            EHVectorConstructorIterator(g_SixaxisEvent, 0x90, 2, SixaxisEvent_ctor, InputEvent_dtor_b1740);
             EHVectorConstructorIterator(g_MotionGestureEvent, 0x38, 2, BSInputEvent_ctor_fa030, InputEvent_dtor_b1710);
             EHVectorConstructorIterator(g_AmiiboEvent, 0x40, 1, BSInputEvent_ctor_f9a40, InputEvent_dtor_fa350);
             g_BSInputDeviceManager_ctor_qword = 0;

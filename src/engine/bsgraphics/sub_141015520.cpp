@@ -1,4 +1,4 @@
-// name: BSGraphics::State::GetCurrentDepthStencilValue  // src: GUESS (confidence: low) (indexes state table by current index with 0x1c stride, returns second dword; fallback table at 0xcb4)
+// name: BSGraphics::RenderTargetManager::GetDepthStencilHeight  // src: GUESS (confidence: high) (second dword of the current target's properties; every caller uses it as height beside the width getter)
 // Render state manager: second word of the current depth-stencil entry (see sub_1410154e0).
 #include "global_names.h"  // global names
 

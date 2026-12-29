@@ -82,8 +82,8 @@ struct RelGuard {
 };
 }
 
-// sub_1408b8b40  name: CombatBehaviorContextMelee::FinishedAttack  // src: FO4_PDB (?FinishedAttack@CombatBehaviorContextMelee@@QEAAXPEBVCombatAttackData@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.7, 2.2 above the next one)
-void CombatBehaviorContextMelee::FinishedAttack() {
+// sub_1408b8b40  name: CombatBehaviorContextMelee::FinishedAttack  // src: GUESS (confidence: medium) (stores the current AI time in the melee context when the actor's movement is animation driven, else -max)
+void CombatBehaviorContextMelee::FinishedAttack_b8b40() {
     SKD_FN(1408b8b40);
     Struct_1408b8b40_self* self /* src: GUESS (medium) */ = (Struct_1408b8b40_self*)this;
     RelGuard g;  // src: GUESS (low) (RAII release of temp reference)

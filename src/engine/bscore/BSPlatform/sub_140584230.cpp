@@ -23,7 +23,7 @@ struct BSStr;
 
 extern "C" char DAT_141b58020[];
 extern "C" char sub_1405841b0(BSPlatformNamedEntryMap* self, const char* name);
-extern "C" char sub_14125d340(void* rec);
+extern "C" char BSPlatform_BSUserContent_IsDownloaded(void* rec);  // 14125d340
 extern "C" unsigned int BSTArray_AppendAndInitElement(void* self, BSPlatform__BSUserContent* rec);  // 140585a50
 extern "C" void sub_1405843a0(void* self, const void* rec);
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
@@ -45,7 +45,7 @@ extern "C" bool sub_140584230(BSPlatformNamedEntryMap* owner /* src: GUESS (medi
         } else if (recCount) {
             do {
                 BSPlatform__BSUserContent* elem = &((BSPlatform__BSUserContent*)recs->unk00)[idx];  // src: GUESS (medium)
-                if (sub_14125d340(elem) || elem->isBundle)
+                if (BSPlatform_BSUserContent_IsDownloaded(elem) || elem->isBundle)
                     BSTArray_AppendAndInitElement(&self->creations, elem);
                 ++idx;
             } while (idx < recs->unk10);

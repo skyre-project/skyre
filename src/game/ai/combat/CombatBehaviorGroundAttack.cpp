@@ -125,7 +125,7 @@ extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
 extern "C" float Actor_GetBoundRadius(void* self);  // 140685900
-extern "C" bool sub_14075d8a0(char* self, char* ref, float* pos);
+extern "C" bool PlayerCharacter_IsValidMountLandingSpot(char* self, char* ref, float* pos);  // 14075d8a0
 extern "C" void CombatBehaviorAccessors_Fail(char* a1, CombatBehaviorThread* a2);  // 1408728f0
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
@@ -397,7 +397,7 @@ void CombatBehaviorGroundAttack::Enter() {
     float pos[3];
     if (!actor->IsMountedBy(g_pPlayer) ||
         (pos[0] = NiPoint3_ZERO, pos[1] = g_HighProcessData_ctor_float, pos[2] = g_HighProcessData_ctor_float_2,
-         sub_14075d8a0((char*)g_pPlayer, target, pos))) {
+         PlayerCharacter_IsValidMountLandingSpot((char*)g_pPlayer, target, pos))) {
         Struct_1408aa950_subctx* subctx = (Struct_1408aa950_subctx*)*(char**)(*(char**)(((Struct_1408aa950_unk6A0*)tls->unk6A0)->unk158 + 0x20) + 0x10);
         float xmm6_val = subctx->unk1A0;
         float xmm7_val = subctx->unk1A8;

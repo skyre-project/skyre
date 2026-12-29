@@ -1,4 +1,4 @@
-// name: BSResource::Entry::Entry  // src: GUESS (confidence: low) (copy-constructs base at a1, sets fields and string, inserts lowercased list strings into table, retu)
+// name: InitContentCatalogEntry  // src: GUESS (confidence: medium) (fills a catalog entry with ContentId, version, title, lowercase file list, files size, time stamp and the achievement flag)
 // sub_140a6dbd0: init record at a1 from name/array args; lowercases and inserts each array string into a table at +0x50; returns a1.
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names

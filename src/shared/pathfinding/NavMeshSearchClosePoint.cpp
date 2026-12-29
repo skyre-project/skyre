@@ -199,7 +199,7 @@ struct Rec {
     char data[0x30];
 };
 }
-extern "C" char* sub_1411b66b0(char* out, char* src);
+extern "C" char* BSPathingLocation_ctor(char* out, char* src);  // 1411b66b0
 extern "C" char* BSPathingLocation_ctor_b68b0(char* out, const float* pos, unsigned long long a3);  // 1411b68b0
 extern "C" void BSPathingLocation_dtor_b6ab0(char* self);  // 1411b6ab0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
@@ -216,7 +216,7 @@ struct ScopedRec {
         BSPathingLocation_ctor_b68b0(r.data, pos, a3);
     }
     __forceinline ScopedRec(char* src) {
-        sub_1411b66b0(r.data, src);
+        BSPathingLocation_ctor(r.data, src);
     }
     __forceinline ~ScopedRec() {
         BSPathingLocation_dtor_b6ab0(r.data);

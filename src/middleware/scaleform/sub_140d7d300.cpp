@@ -92,8 +92,8 @@ extern "C" MovieDefImpl* sub_140d7d300(MovieDefImpl* self, unsigned flags) {
     gfx::ReleaseShared(self->unk30);
     gfx::ReleaseShared(self->unk28);
     gfx::ReleaseShared(self->unk20);
-    self->stateBagVtbl = GFxLoader_vftable;
-    self->vtbl = DAT_141a2b938;
+    self->stateBagVtbl = GFxStateBag_vftable;
+    self->vtbl = GFxResource_vftable;
     gfx::FinishDelete(self, flags, sizeof(MovieDefImpl));
     return self;
 }

@@ -1,4 +1,4 @@
-// name: ResetToDefaults  // src: GUESS (confidence: low) (writes 1.0f, 0xFFFFFF and zero defaults across a 0x1A0-byte struct; owner class unknown)
+// name: EffectShaderData::SetDefaults  // src: GUESS (confidence: high) (fills the effect shader data with its default values; TESEffectShader's constructor calls it on its data)
 // sub_14026ab40: initializes default fields of a 0x1A0-byte structure
 #include "types/Struct_14026ab00.h"
 #include "types/_nested.h"

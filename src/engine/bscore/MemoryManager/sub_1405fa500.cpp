@@ -60,9 +60,9 @@ struct BSStr;
 extern "C" void* DAT_1432049c0;
 extern "C" char DAT_141b58020[];
 
-extern "C" bool sub_1405f7950(void* self, void* a, void* key);
+extern "C" bool BNETRequestList_Take(void* self, void* a, void* key);  // 1405f7950
 extern "C" void* BSStringRecord_InitEmpty(void* key);  // 1405fbe40
-extern "C" void sub_1405f7ea0(void* self, void* v);
+extern "C" void BNETRequester_QueueResponse(void* self, void* v);  // 1405f7ea0
 extern "C" void* LegalDocumentListRequestResponse_Create(void* ret, void* key, const void* name, void* flag, void* a3);  // 1405fb6a0
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
@@ -96,7 +96,7 @@ extern "C" void sub_1405fa500(int kind /* src: GUESS (low) */, void* source /* s
     unsigned long long pending[2];  // src: GUESS (medium)
 
     BSStringRecord_InitEmpty(&o);
-    if (sub_1405f7950(((Struct_1405fa500_DAT_1432049c0*)g_pRequester)->unk08, source, &o)) {
+    if (BNETRequestList_Take(((Struct_1405fa500_DAT_1432049c0*)g_pRequester)->unk08, source, &o)) {
         pathField = kind;
         Struct_1405fa500_globals* globals = (Struct_1405fa500_globals*)g_pRequester;  // src: GUESS (medium)
         const char* srcName = str_Empty_19;  // src: GUESS (medium)
@@ -120,7 +120,7 @@ extern "C" void sub_1405fa500(int kind /* src: GUESS (low) */, void* source /* s
         }
         pending[0] = result[0];
         pending[1] = result[1];
-        sub_1405f7ea0(&globals->unk48, pending);
+        BNETRequester_QueueResponse(&globals->unk48, pending);
         if (tempRef) {
             if (_InterlockedExchangeAdd((volatile long*)&tempRef->unk08, -1) == 1) {
                 Struct_1405fa500_releasing* releasing = (Struct_1405fa500_releasing*)result[1];  // src: GUESS (low)

@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1412a6360_aCallback) == 0x40, "Struct_1412a6360_aCal
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" unsigned char sub_1412904a0(void* a);
+extern "C" unsigned char bnet_Account_IsLoggedIn(void* a);  // 1412904a0
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_ab690(void** a1, void* a2, char* a3);  // 1412ab690
 extern "C" void DestroyObject_b1190(void*** a);  // 1412b1190
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -68,7 +68,7 @@ struct CallbackObj {
 
 extern "C" unsigned long long sub_1412a6360(void** a1, Struct_1412a6360_aCallback* aCallback /* name src: FO4_PDB */) {
     unsigned long long handle = 0xFFFFFFFFFFFFFFFFULL;
-    if (*a1 && *((unsigned char*)*a1 + 0xA) && sub_1412904a0(DAT_1433516e0)) {
+    if (*a1 && *((unsigned char*)*a1 + 0xA) && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         CallbackObj cb;
         cb.callable_vtbl = vtbl_141ad8c20;
         cb.callable_ptr = &cb.callable_vtbl;
@@ -88,7 +88,7 @@ extern "C" unsigned long long sub_1412a6360(void** a1, Struct_1412a6360_aCallbac
 
         unsigned long long v5 = GetGlobal_b4b40();
         ResultObj res;
-        sub_141310da0(&res, DAT_1433516e0, v5, &cb);
+        sub_141310da0(&res, g_BSPlatform_BNetUser, v5, &cb);
 
         if (cb.f_d8) {
             cb.f_d8(cb.f_d0);

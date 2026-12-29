@@ -130,8 +130,8 @@ struct LvlcData {
 extern "C" void TESLeveledList_ResolveEntries(char* a, char* b);  // 1401e9d60
 struct Node;
 struct L;
-extern "C" long long* sub_140273280(LevSpellEntryNode* self, unsigned flags);
-extern "C" void sub_140273420(L* self, void (*cb)(void*, void*), Opaque_140273420_arg* arg);
+extern "C" long long* BSSimpleList_SpellItem_dtor(LevSpellEntryNode* self, unsigned flags);  // 140273280
+extern "C" void BSSimpleList_SpellItem_RemoveAll(L* self, void (*cb)(void*, void*), Opaque_140273420_arg* arg);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned sub_140153900(unsigned x);
 extern "C" void TESLeveledList_SaveGame(char* self, char* p2);  // 1401ea3a0
@@ -350,7 +350,7 @@ long long* TESLevSpell::GetLeveledSpells(char* owner /* src: GUESS (low) */) {
                 *nextSlot = 0;
                 long long tempList = head->next;  // src: GUESS (medium)
                 if (tempList) {
-                    sub_140273420((L*)tempList, 0, 0);
+                    BSSimpleList_SpellItem_RemoveAll((L*)tempList, 0, 0);
                     operator_delete_sized((void*)tempList, 0x10);
                 }
             }
@@ -362,7 +362,7 @@ long long* TESLevSpell::GetLeveledSpells(char* owner /* src: GUESS (low) */) {
                     *nextSlot = 0;
                     LevSpellEntryNode* tempList = (LevSpellEntryNode*)head->next;  // src: GUESS (medium)
                     if (tempList)
-                        sub_140273280(tempList, 1);
+                        BSSimpleList_SpellItem_dtor(tempList, 1);
                     head->next = (long long)next;
                 } while (next);
             }

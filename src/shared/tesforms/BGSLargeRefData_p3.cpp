@@ -14,7 +14,7 @@
 #include "global_names.h"  // global names
 #include <windows.h>
 #include "types/ExtraLargeRefOwnerCells.h"
-extern "C" void crt_memcpy_s_0c240(void* destination, unsigned long long destinationSize, const void* source, unsigned long long count);
+extern "C" void crt_memcpy_s_0c240(void* destination, unsigned long long destinationSize, const void* source, unsigned long long count);  // 14010c240
 // 14010c240: memcpy_s
 namespace {
 
@@ -35,8 +35,8 @@ __forceinline unsigned int* NewIdList(unsigned int count) {
 }
 
 }
-extern "C" char BSTScatterTable_Insert_932d0(void* map, void* cell, void* list);
-extern "C" bool BSTScatterTable_int_int_InsertOrAssign(clib::BSTScatterTableBody* map, const unsigned int* formId, const unsigned int* cell);
+extern "C" char BSTScatterTable_Insert_932d0(void* map, void* cell, void* list);  // 1402932d0
+extern "C" bool BSTScatterTable_int_int_InsertOrAssign(clib::BSTScatterTableBody* map, const unsigned int* formId, const unsigned int* cell);  // 140293160
 namespace {
 // Struct_140290b50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140290b50_self {
@@ -61,8 +61,8 @@ struct Struct_140290b50_self {
 static_assert(sizeof(Struct_140290b50_self) == 0x90, "Struct_140290b50_self layout");
 }
 struct MemoryManager;
-extern "C" void BSTScatterTable_NoOpFunctor(void* a1, void* a2);
-extern "C" void operator_delete_sized(void* p, unsigned long long size);
+extern "C" void BSTScatterTable_NoOpFunctor(void* a1, void* a2);  // 140294250
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 // 1415a743c
 namespace {
 
@@ -103,12 +103,12 @@ struct ScrapArray {
     unsigned pad2;
 };
 extern "C" unsigned int DAT_14369a278;
-extern "C" unsigned int TESObjectCELL_GetDataXandY(TESObjectCELL* a, void* b, void* c);
-extern "C" unsigned int TESWorldSpace_GetKeyForWorldCoord(void* pos);
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* a);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" void BGSLargeRefData_AddOverlapData(void* a, unsigned int b, unsigned int c, unsigned int d);
+extern "C" unsigned int TESObjectCELL_GetDataXandY(TESObjectCELL* a, void* b, void* c);  // 1402bc660
+extern "C" unsigned int TESWorldSpace_GetKeyForWorldCoord(void* pos);  // 14030e860
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" void BGSLargeRefData_AddOverlapData(void* a, unsigned int b, unsigned int c, unsigned int d);  // 1402908b0
 // 1402908b0
 namespace {
 struct TagScope_140290cd0 {
@@ -135,11 +135,11 @@ struct Struct_14028ff50_self {
 };
 static_assert(sizeof(Struct_14028ff50_self) == 0xD8, "Struct_14028ff50_self layout");
 }
-extern "C" void BGSLargeRefData_ClearAllOverlapData(void* self);
+extern "C" void BGSLargeRefData_ClearAllOverlapData(void* self);  // 140290b50
 extern "C" void sub_140293c90(void* a1);
-extern "C" void Table_Clear(void* self);
+extern "C" void Table_Clear(void* self);  // 140293de0
 extern "C" void sub_140293bd0(void* self);
-extern "C" long long BSTHashMap_dtor_93b10(void* self);
+extern "C" long long BSTHashMap_dtor_93b10(void* self);  // 140293b10
 struct BSExtraData;
 namespace {
 // Struct_140290f90_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -184,10 +184,10 @@ struct Struct_140290f90_self {
 };
 static_assert(sizeof(Struct_140290f90_self) == 0xF8, "Struct_140290f90_self layout");
 }
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);
-extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);
-extern "C" unsigned int sub_140294130(ExtraLargeRefOwnerCells* a1);
-extern "C" char BSTScatterTable_InsertOrAssign_93460(void* self, void* key, void* val, void* out);
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);  // 14017e840
+extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
+extern "C" unsigned int ExtraLargeRefOwnerCells_GetGridKey(ExtraLargeRefOwnerCells* a1);  // 140294130
+extern "C" char BSTScatterTable_InsertOrAssign_93460(void* self, void* key, void* val, void* out);  // 140293460
 extern "C" unsigned int DAT_14207b628;
 extern "C" unsigned int DAT_142079eb0;
 extern "C" float DAT_1420d666c;
@@ -383,7 +383,7 @@ void BGSLargeRefData::DecrementQueuedRefTimer(TESObjectREFR* refr /* src: GUESS 
         ExtraLargeRefOwnerCells* extraData = (ExtraLargeRefOwnerCells*)BaseExtraList_GetExtraByType(&refr->extraList, 0xA5);  // src: GUESS (medium)
         if (extraData) {
             BSAutoLock_BSSpinLock_ctor(&g, &((Struct_140290f90_self*)this)->unk90);
-            unsigned key = sub_140294130(extraData);  // src: GUESS (high)
+            unsigned key = ExtraLargeRefOwnerCells_GetGridKey(extraData);  // src: GUESS (high)
             unsigned hash;  // src: GUESS (high)
             ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
             Struct_140290f90_entry* buckets = (Struct_140290f90_entry*)((Struct_140290f90_self*)this)->unkF0;  // src: GUESS (high)
@@ -401,7 +401,7 @@ void BGSLargeRefData::DecrementQueuedRefTimer(TESObjectREFR* refr /* src: GUESS 
                                 unsigned lo = appTimer + (int)(long long)(BSFadeNode_fFadeInTime * kFloat_1000);  // src: GUESS (low)
                                 val = ((unsigned long long)0xFFFFFFFFu << 32) | lo;
                             }
-                            unsigned updateKey = sub_140294130(extraData);  // src: GUESS (medium)
+                            unsigned updateKey = ExtraLargeRefOwnerCells_GetGridKey(extraData);  // src: GUESS (medium)
                             char out;  // src: GUESS (low)
                             BSTScatterTable_InsertOrAssign_93460(&((Struct_140290f90_self*)this)->unkD0, &updateKey, &val, &out);
                         }

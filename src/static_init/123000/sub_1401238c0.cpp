@@ -17,7 +17,7 @@ struct IAllocatorFunctor {
     ~IAllocatorFunctor() {}
 };
 
-extern "C" void sub_140123a20(void*, unsigned idx, void*, const char* src);
+extern "C" void BSTArray_ConstructItems_23a20(void*, unsigned idx, void*, const char* src);  // 140123a20
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
 }  // namespace
@@ -29,7 +29,7 @@ extern "C" unsigned sub_1401238c0(Opaque_1401238c0_a1* unusedArg /* src: GUESS (
     unsigned r = BSTArrayBase_AddUninitialized(&g_ShutdownGlobalRecordArray_BSTArrayBase, &f, g_RegisterStaticNamedEntry_int, 0x170);
     unsigned index = r;
     if (r != 0xFFFFFFFFu) {
-        sub_140123a20(nullptr, r, nullptr, a2);    // HARMLESS: callee only home-spills rcx (slot reused) and never reads r8
+        BSTArray_ConstructItems_23a20(nullptr, r, nullptr, a2);    // HARMLESS: callee only home-spills rcx (slot reused) and never reads r8
         return index;
     }
     return r;

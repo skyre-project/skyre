@@ -43,7 +43,7 @@ struct BSStr;
 struct MemoryManager;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
-extern "C" void sub_1405f7ea0(void* self, void* pair);
+extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7ea0
 
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418ffce0[];
@@ -99,5 +99,5 @@ extern "C" void sub_1405f81a0(Struct_1405f81a0_self* self /* src: GUESS (medium)
         pairGuard.p[0] = &block->unk10;
         pairGuard.p[1] = block;
     }
-    sub_1405f7ea0(&self->unk48, pairGuard.p);
+    BNETRequester_QueueResponse(&self->unk48, pairGuard.p);
 }

@@ -1,4 +1,4 @@
-// name: ClearTableEntryByKey  // src: GUESS (confidence: low) (scans 8-byte entries at header+0x10 for matching u16 key at +2, zeroes its u16 at +0; Havok-style, t)
+// name: hkPredGskAgent3::createZombie  // src: GUESS (confidence: high) (clears the dimensions of the manifold point with the given id; registered in the agent's createZombie slot)
 #include "skd_ints.h"
 
 namespace {

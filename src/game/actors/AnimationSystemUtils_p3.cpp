@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140548d60_base) == 0x20, "Struct_140548d60_base layo
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
-extern "C" unsigned long long sub_14053ff70(void* obj, float scale, void* out);
+extern "C" unsigned long long BoundAnimationData_GetTranslationAtTime(void* obj, float scale, void* out);  // 14053ff70
 
 // sub_140548d60  name: AnimationSystemUtils::GetTranslationFromClipData  // src: FO4_PDB (?GetTranslationFromClipData@AnimationSystemUtils@@YAXAEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@MAEAVNiPoint3@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.9, 2.6 above the next one)
 // Accumulates per-element transformed vectors (scale, optional negate) from a1's array into out triple a3.
@@ -55,7 +55,7 @@ void AnimationSystemUtils::GetTranslationFromClipData_140548d60(void* owner__p, 
             tmp[0] = *(float*)NiPoint3_ZERO;
             tmp[1] = *(float*)g_HighProcessData_ctor_float;
             tmp[2] = *(float*)g_HighProcessData_ctor_float_2;
-            sub_14053ff70(obj, scale * base->unk10, tmp);
+            BoundAnimationData_GetTranslationAtTime(obj, scale * base->unk10, tmp);
             base = (Struct_140548d60_base*)((char*)self->unk08 + (size_t)(idx << 5));
             float s = base->unk14;  // src: GUESS (medium)
             float scaledY = tmp[1] * s;  // src: GUESS (medium)

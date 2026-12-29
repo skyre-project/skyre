@@ -2,6 +2,7 @@
 // Builds the request that takes money out of the player's wallet: the body has the currency, the amount and, if the caller
 // says so, whether the wallet is the one for all games.
 #include "bnet_b_request.h"
+#include "global_names.h"
 
 struct OptionalBool {
     bool value;                         // 00
@@ -38,7 +39,7 @@ static __forceinline void WriteAsText(void* writer, long long value) {
 
 extern "C" void* sub_1413a38e0(bnet::Request* self, msvc::SharedPointer* session, long long amount, long long currencyId, OptionalBool* isGlobal,
                                bnet::OwnedPointer* callback) {
-    bnet::ConstructJsonRequest(self, DAT_141b01ef0, 0x13, "/wallet/serverless/debit", 1, false, false, callback, bnet_Request_AddAgentHeader_a2e00);
+    bnet::ConstructJsonRequest(self, bnet_Wallet_ServerlessRequest_Base_vftable, 0x13, "/wallet/serverless/debit", 1, false, false, callback, bnet_Request_AddAgentHeader_a2e00);
     bnet::SetVtbl(self, DAT_141b02120);
     bnet_Request_AddStandardHeaders(self);
     {

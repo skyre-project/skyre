@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141212de0_obj) == 0x2C8, "Struct_141212de0_obj layou
 }
 
 extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
-extern "C" void sub_141212bf0(void*);
+extern "C" void BSTArray_dtor_12bf0(void*);  // 141212bf0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_141212de0(Struct_141212de0* tableOwner /* src: GUESS (low) */, unsigned firstIndex /* src: GUESS (low) */, unsigned count /* src: GUESS (medium) */) {
@@ -29,7 +29,7 @@ extern "C" void sub_141212de0(Struct_141212de0* tableOwner /* src: GUESS (low) *
                 // Refcount drops to zero: release sub-objects and free.
                 if (_InterlockedExchangeAdd((volatile long*)obj, -1) == 1) {
                     BSPathingLocation_dtor_b6ab0(&obj->unk2C0);
-                    sub_141212bf0(&obj->unk08);
+                    BSTArray_dtor_12bf0(&obj->unk08);
                     operator_delete_sized(obj, 0x2f8);
                 }
             }

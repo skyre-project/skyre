@@ -15,7 +15,7 @@ struct Struct_14097fc80_ret {
 
 extern "C" void* ActorValueList_GetActorValueName(unsigned int a1);  // 140442fd0
 extern "C" char* ActorValueList_GetActorValueInfo(unsigned int a1);  // 1404432f0
-extern "C" char* sub_1404469c0(char* a1);
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(char* a1);  // 1404469c0
 extern "C" long long ActorValueInfo_FreeEntryArray(char* a1);  // 140446b20
 extern "C" unsigned int StatsMenu_GetTreeActorValue(StatsMenu* a1, unsigned int a2);  // 140979680
 extern "C" void StatsMenu_perk_tree_CountAvailablePerks(void* a1, void* a2);  // 140981130
@@ -73,7 +73,7 @@ struct PerkVisitor {
     int count;
 
     __forceinline PerkVisitor() {
-        sub_1404469c0((char*)this);
+        BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((char*)this);
         count = 0;
     }
 };

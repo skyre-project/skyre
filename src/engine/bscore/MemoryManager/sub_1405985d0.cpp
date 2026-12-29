@@ -1,4 +1,4 @@
-// name: CopyStringToCachedBuffer  // src: GUESS (confidence: low) (lazy-allocates a buffer via MemoryManager, copies a string clamped to 0xFFFF, then calls sub_14125b0)
+// name: ClearContentDownload  // src: GUESS (confidence: medium) (empties the current file name and resets the ContentId and request id after install, cancel or failure)
 // Lazy-init string buffer copy with 0xFFFF clamp; resets DAT_1420b43c0 on exit after sub_14125b000.
 #include <windows.h>
 #include "types/MemoryManager.h"

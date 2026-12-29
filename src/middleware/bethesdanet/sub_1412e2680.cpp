@@ -22,7 +22,7 @@ extern "C" void* bnet_DeleteObject_d7280(void* p);  // 1412d7280
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" long long bnet_MakeOperation_AndQueueCallback_da8c0(long long a1, long long a2, long long* a3);  // 1412da8c0
-extern "C" long long sub_1412e9ed0(unsigned long long* a1);
+extern "C" long long bnet_Mods_ValidateHardwarePlatforms(unsigned long long* a1);  // 1412e9ed0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* bnet_ListCuratedRequest_ctor(void* a1, unsigned int a2, __int64 a3, const wchar_t* a4);  // 141359b30
@@ -62,11 +62,11 @@ extern "C" long long sub_1412e2680(long long a1, unsigned int a2, __int64 a3, vo
         long long* r = (*(long long* (**)(void*, Guard*))(*(void***)a4 + 3))(a4, &g);
         bnet_MakeOperation_AndQueueCallback_da8c0(a1, 0x1000000000006LL, r);
     } else if (!sub_14128f330((char*)(uintptr_t)a2)) {
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 4)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 4) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 4) {
                 bnet_Log_BDK_Internal((void*)4, "Invalid Language.");
             }
-            if (bnet_Logger_GoesToReport(4, g_bnet_ResultFromCoreError_int)) {
+            if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkInternal)) {
                 bnet_ReportLog_bdk_internal((void*)4, "Invalid Language.");
             }
         }
@@ -76,7 +76,7 @@ extern "C" long long sub_1412e2680(long long a1, unsigned int a2, __int64 a3, vo
     } else {
         char buf[104];
         void* v10 = bnet_FixedVector_FixedVector_Copy_6be60(buf, (void*)(a3 + 8));
-        long long v11 = sub_1412e9ed0((unsigned long long*)v10);
+        long long v11 = bnet_Mods_ValidateHardwarePlatforms((unsigned long long*)v10);
         if (v11) {
             Guard g;
             long long* r = (*(long long* (**)(void*, Guard*))(*(void***)a4 + 3))(a4, &g);

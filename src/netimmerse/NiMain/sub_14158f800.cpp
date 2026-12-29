@@ -1,4 +1,4 @@
-// name: NiSkinPartition::MergePartition  // src: GUESS (confidence: medium) (grows past 0xFFFF limit, then appends vertex/index records and swaps a refcounted partition pointer)
+// name: BSNiLinesConstructor::AddLines  // src: GUESS (confidence: medium) (the overload with separate arrays: appends lines to the constructor's shape and flushes when full)
 // sub_14158f800: grow-and-append copy of 12-byte, 16-byte and 1-byte records with a refcounted pointer swap.
 #include "types/Struct_14158f5b0.h"
 #include "types/NiRefObject.h"
@@ -47,7 +47,7 @@ struct Struct_14158f800_srcHeader {
 static_assert(sizeof(Struct_14158f800_srcHeader) == 0x20, "Struct_14158f800_srcHeader layout");
 }
 
-extern "C" unsigned long long sub_14158f9d0(void*);
+extern "C" unsigned long long BSNiLinesConstructor_CreateGeometry(void*);  // 14158f9d0
 extern "C" void* DAT_14331d7c0;
 
 extern "C" long long sub_14158f800(Struct_14158f800_dst* dst /* src: GUESS (medium) */,
@@ -57,7 +57,7 @@ extern "C" long long sub_14158f800(Struct_14158f800_dst* dst /* src: GUESS (medi
     long long byteValue;  // src: GUESS (low)
     unsigned int sum = *(unsigned int*)dst + srcHeader->unk18;  // src: GUESS (medium)
     if (sum > 0xFFFF) {
-        Struct_14158f5b0* grown = (Struct_14158f5b0*)sub_14158f9d0(dst);  // src: GUESS (medium)
+        Struct_14158f5b0* grown = (Struct_14158f5b0*)BSNiLinesConstructor_CreateGeometry(dst);  // src: GUESS (medium)
         if (grown) {
             BSShaderResourceManager* factory = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (low)
             NiRefObject* newRef = (NiRefObject*)((void* (*)(void*, bool))(*(BSShaderResourceManager_vtbl**)(factory))->vf20)(factory, true);  // src: GUESS (low)

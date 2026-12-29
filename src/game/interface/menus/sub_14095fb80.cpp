@@ -30,7 +30,7 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 // HasActiveInputDevice
 extern "C" bool BSInputManager_IsGamepadConnected(void* a1);  // 140cf9840
 extern "C" void* AppendFixedEntry(void* self, int a, bool b);  // 141172bf0
-extern "C" char* sub_141172c40(void* self, int a, int b, float c, float d, float e, int f);
+extern "C" char* BSInputEventPool_AddMouseEvent(void* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 // QueueUIMessage
 extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
 
@@ -56,7 +56,7 @@ extern "C" void sub_14095fb80(MenuControls* owner /* src: GUESS (low) */, Struct
             return;
         TagScope scope(0x46);  // src: GUESS (medium) restores tag on exit
         float* cfg = g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low) config floats
-        task = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 1, 0, cfg[1], cfg[2], 0.0f, 0);
+        task = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, cfg[1], cfg[2], 0.0f, 0);
     } else if (kind == 2) {
         if (ControlMap_pInstance->byTextEntryCount <= 0)
             return;

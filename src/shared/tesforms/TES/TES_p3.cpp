@@ -43,7 +43,7 @@ void ExteriorCellLoader_Release();
 void ProcessLists_UnloadAllActorPermanentMagic(void*);
 void BGSWaterCollisionManager_SetAllEnabled(int);
 void TESWorldSpace_ClearPortalGraph(void*);
-void sub_140291f50(void*);
+void BGSLargeRefData_DemoteAllLargeRefs(void*);
 char TESObjectCELL_IsReferenceListLocked(void*);
 void TESDataHandler_UnloadCell_bbc80(void*, void*);
 void TESWorldSpace_FreeLoadedWorldData(void*);
@@ -60,7 +60,7 @@ void sub_1405297d0(void*);
 void sub_140520fe0(void*);
 void ShadowSceneNode_RemoveAllLights(void*);
 extern "C" void ShadowSceneNode_ProcessQueuedLights(void*, long long);  // 14150d410
-void sub_140eec730(int);
+void FlushDeferredReleaseQueue(int);
 void GarbageCollector_ClearAll(void*, int);
 void SetCurrentThreadFlag(void*, int);
 void IOManager_Pause(void*);
@@ -164,7 +164,7 @@ void TES::Destruct_14019f8d0() {
         Struct_14019f8d0_o* o = (Struct_14019f8d0_o*)FLD<void**>(self, 0x78);
         ((NiRefObject*)o)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    if (Q(0x148) != 0) sub_140291f50(FLD<char*>(self, 0x148) + 0x250);
+    if (Q(0x148) != 0) BGSLargeRefData_DemoteAllLargeRefs(FLD<char*>(self, 0x148) + 0x250);
 
     unsigned n = g_TES_index;
     if (n != 0) {
@@ -297,7 +297,7 @@ void TES::Destruct_14019f8d0() {
         ++gp;
         --cnt;
     } while (cnt != 0);
-    sub_140eec730(0);
+    FlushDeferredReleaseQueue(0);
     g_pGarbageCollector->ClearAll(0);
     SetCurrentThreadFlag(g_pGarbageCollector, 0);
     IOManager_Pause(pIOManager);

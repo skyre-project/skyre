@@ -1,4 +1,4 @@
-// name: bnet::(unknown)::SetEvent  // src: GUESS (confidence: low) (sub_14146cbd0 hands an event of three values and a text to it; the flag at 0x338 says that there is one)
+// name: bnet::SetCloseEvent  // src: GUESS (confidence: medium) (keeps status code and text and sets hasEvent; callers build a CloseEvent or error payload)
 // sub_14145f980: keeps an event: three values are copied, the text is moved (a text on the heap changes its owner, one in the
 // buffer is copied; the event's text is empty afterwards), and the object notes that it has an event.
 #include "bnet_b_fixed_string_move.h"

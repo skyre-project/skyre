@@ -2,6 +2,7 @@
 // sub_141310da0: starts a request for the session of a user (bnet_user_request.h): the request (sub_14139d100) gets a share of the
 // session, the parameter, an empty optional flag and the callback. Returns `result`.
 #include "bnet_user_request.h"
+#include "global_names.h"
 
 using bnet::user_request::Operation;
 using bnet::user_request::Source;
@@ -34,5 +35,5 @@ extern "C" Operation* sub_141310da0(Operation* result /* src: GUESS (high) */, u
             Struct_141310da0_flag none;  // src: GUESS (high)
             return bnet_Wallet_BalanceRequest_ctor_9d100(memory, session, parameter, none, callback);
         },
-        bnet_DeleteObject_0f8c0, DAT_143358030);
+        bnet_DeleteObject_0f8c0, g_bnet_Purchase_NoSession);
 }

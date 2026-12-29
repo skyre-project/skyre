@@ -1,4 +1,4 @@
-// name: ScriptEventSource::RemoveRegistration  // src: GUESS (confidence: low) (locks self+0x48, searches and compacts arrays at +0x18/+0x10/+0x30 for a 64-bit key, removes it)
+// name: BSTEventSource<TESQuestStageItemDoneEvent>::RemoveEventSink  // src: GUESS (confidence: high) (sink removal with pending lists, on the holder's source at AA8; BGSStoryTeller and QuestCallbackMgr sinks use it)
 #include "types/SkyrimScript__QuestCallbackMgr.h"
 #include "types/BSTEventSource.h"
 #include <intrin.h>

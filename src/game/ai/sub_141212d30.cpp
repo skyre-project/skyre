@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_141212d30_array) == 0x18, "Struct_141212d30_array la
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
-extern "C" void sub_141212bf0(void* p);
+extern "C" void BSTArray_dtor_12bf0(void* p);  // 141212bf0
 
 extern "C" void sub_141212d30(Struct_141212d30_array* array /* src: GUESS (medium) */, char freeHolder /* src: GUESS (low) */) {
     void** elements = (void**)array->unk00;  // src: GUESS (medium) first element of the array
@@ -42,7 +42,7 @@ extern "C" void sub_141212d30(Struct_141212d30_array* array /* src: GUESS (mediu
                 // Last reference dropped: tear the object down (sub_141212bf0 is MovementPlannerAgentNavmeshBounds::Clear).
                 if (refObj && _InterlockedExchangeAdd((volatile long*)refObj, -1) == 1) {
                     BSPathingLocation_dtor_b6ab0(((Struct_141212d30_refObj*)refObj)->unk2C0);
-                    sub_141212bf0(((Struct_141212d30_refObj*)refObj)->unk08);
+                    BSTArray_dtor_12bf0(((Struct_141212d30_refObj*)refObj)->unk08);
                     operator_delete_sized(refObj, 0x2f8);
                 }
                 ++elements;

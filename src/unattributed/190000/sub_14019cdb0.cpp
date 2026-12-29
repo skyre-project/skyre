@@ -1,4 +1,4 @@
-// name: GetOrCreatePerThreadSlot  // src: GUESS (confidence: low) (TLS lookup with miss path that interlocked-increments a slot index, creates via vtable slot 1, and r)
+// name: SynchronizedQueue::GetThreadInterface  // src: GUESS (confidence: high) (returns this thread's queue interface from TLS, making one with AllocateInterface; used by the IO task queues)
 // sub_14019cdb0: per-thread slot cache: TLS value for this thread; on miss allocate via vslot 1, record (thread id, value) and store it back in TLS.
 #include "types/SynchronizedQueue.h"
 #include <intrin.h>

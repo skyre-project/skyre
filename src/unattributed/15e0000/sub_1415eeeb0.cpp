@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_1415eeeb0_rec) == 0x60, "Struct_1415eeeb0_rec layout
 struct BSStr;
 extern "C" void UI_detailsPage_OnItemChanged(void* obj, void* a2);  // 1415c9d80
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" bool sub_1401189f0(const void* a, void* b);
+extern "C" bool MarketplaceItem_HasID(const void* a, void* b);  // 1401189f0
 extern "C" void sub_1415f8750(LoadOrder* obj, void* a2, char flag);
 extern "C" char DAT_141b58020[];
 
@@ -81,7 +81,7 @@ extern "C" void sub_1415eeeb0(Struct_1415eeeb0* self, Struct_1415f8750* replacem
                     if (name)
                         nameStr = name;
                     BSString_Set_0d710(&keyObj, nameStr, 0);
-                    if (sub_1401189f0((void*)rec->unk58, &keyData)) {
+                    if (MarketplaceItem_HasID((void*)rec->unk58, &keyData)) {
                         long long recVtbl = (long long)rec->unk00;  // src: GUESS (low) vtable pointer of rec, loaded before the store
                         rec->unk58 = (long long)replacement;
                         (*(void (**)(void*))(rec->unk00)->unk70)(rec);

@@ -110,7 +110,7 @@ extern "C" void sub_14113ac90(const Struct_14113ac90_tree* tree /* src: GUESS (h
                 continue;
             }
             for (int ray = 0; ray < 4; ++ray) {
-                if (hits & DAT_1419bee50[ray]) {
+                if (hits & hkVector4Comparison_s_components[ray]) {
                     Struct_14113ac90_collector* collector = collectors[ray];
                     fractions[ray] = ((LeafFn)collector->vtbl[1])(collector, node);
                 }

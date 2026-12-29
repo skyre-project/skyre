@@ -59,7 +59,7 @@ extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" char DAT_1418f02e0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 struct ControlMap;
-extern "C" bool ControlMap_PushInputContext(void* p, unsigned int v);
+extern "C" bool ControlMap_PushInputContext(void* p, unsigned int v);  // 140cef8a0
 extern "C" unsigned int DAT_14369a278;
 // 140cefbe0
 namespace {
@@ -83,10 +83,10 @@ extern "C" char* DAT_143210e30;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141a9c040;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" float GetAspectRatioAdjustedValue_70400(void* device /* src: GUESS (low) */);
-extern "C" float GetAspectRatioAdjustedValue_703b0(void* device /* src: GUESS (low) */);
-extern "C" char* sub_141172c40(char* self, int a, int b, float c, float d, float e, int f);
-extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);
+extern "C" float GetAspectRatioAdjustedValue_70400(void* device /* src: GUESS (low) */);  // 141170400
+extern "C" float GetAspectRatioAdjustedValue_703b0(void* device /* src: GUESS (low) */);  // 1411703b0
+extern "C" char* BSInputEventPool_AddMouseEvent(char* self, int a, int b, float c, float d, float e, int f);  // 141172c40
+extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
 // 14116eca0
 namespace {
 struct TagScope_14117a740 {
@@ -285,7 +285,7 @@ void CursorMenu::InitCursorBounds() {
         cursorState->cursorY = centerY;
 
         InterfaceStrings* menuMgr = g_pInterfaceStrings;  // src: GUESS (low) (menu manager global)
-        char* cursorNode = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 1, 0, centerX, centerY, 0.0f, 0);  // src: GUESS (low) (node built at center point)
+        char* cursorNode = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, centerX, centerY, 0.0f, 0);  // src: GUESS (low) (node built at center point)
         UIMessageQueue_AddScaleformEvent(&menuMgr->cursorMenu, cursorNode);
 
         if (cursorState->cursorVisible >= 0) {

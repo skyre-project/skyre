@@ -1,4 +1,4 @@
-// name: BSResource_TryAcquireTaskOwnership  // src: GUESS (confidence: low) (CAS state machine on task+0xC with owner swap via refcounted ptr at +0x20; sets out-flag when taking)
+// name: BSResource::EntryDB<BSTextureDB::DBTraits>::ClaimEntry  // src: GUESS (confidence: medium) (returns the entry's load state and tells the caller whether it won the right to load it)
 // sub_140fd5730 -- lock-free state machine step on a task node (state word at +0xC, ref-counted owner ptr at +0x20,
 // refcount at +0x10 in units of 0x1000). Returns 0 / 6; *a3 set to 1 when it took ownership.
 #include "types/BSResource__StreamBase.h"

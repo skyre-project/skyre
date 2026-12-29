@@ -1,4 +1,4 @@
-// name: IMenu::RegisterMenuName  // src: GUESS (confidence: low) (appends name to a global FixedString array, then fires the stored std::function callback when self's)
+// name: RegisterOwnedContent  // src: GUESS (confidence: medium) (adds a content id to the owned list and answers the waiting callback with true when it matches)
 // sub_140610ea0 -- appends BSFixedString(name) to the global string array at DAT_143220e70+8 (data +8, capacity
 // +0x10, size +0x18; grown through a stack BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>), then looks up this
 // object's own name (BSFixedString at +0x20) in that array. If present: copies the name into a heap BSString, takes
@@ -17,7 +17,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizeField, void* fun
 extern "C" void* BSFixedString_ctor_b0f90(void* str, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool BSString_Set_0d710(void* str, const char* s, unsigned int len);  // 14010d710
-extern "C" void sub_140610d20(void* self);
+extern "C" void ClearPendingEntitlement(void* self);  // 140610d20
 
 namespace {
 struct StrArray {
@@ -106,7 +106,7 @@ extern "C" void sub_140610ea0(Struct_140610230* self /* src: GUESS (high) */, co
     BSString_Set_0d710(&str, own ? own : str_Empty_19, 0);
     {
         Function cb(*(Function*)&self->unk30);  // src: GUESS (medium) copy of the callback
-        sub_140610d20(self);
+        ClearPendingEntitlement(self);
         if (cb.impl) {
             const char* s = str.data ? str.data : str_Empty_19;  // src: GUESS (low) name argument
             bool b = true;  // src: GUESS (low) second callback argument

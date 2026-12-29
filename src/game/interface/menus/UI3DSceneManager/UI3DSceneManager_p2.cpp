@@ -95,7 +95,7 @@ extern "C" long long sub_14098be80(UI3DSceneManager* self, unsigned int idx);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" long long MenuLight_ClearLights(void* p);  // 14098bf90
-extern "C" long long sub_14098c020(void* p, int idx, long long extra);
+extern "C" long long MenuLight_AddLights(void* p, int idx, long long extra);  // 14098c020
 extern "C" char NiCamera_LookAtWorldPoint(NiCamera* self, void* arg, void* out);  // 140eefcd0
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 struct BSCullingProcess;
@@ -239,7 +239,7 @@ extern "C" void BSCullingProcess_Process_2b740(void* self, unsigned int a2, unsi
 extern "C" void ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
 extern "C" unsigned sub_141544680(char* a1, unsigned a2, unsigned a3);
 extern "C" unsigned int sub_141544da0(char* a1, unsigned int a2, unsigned int a3);
-extern "C" unsigned int sub_141562bf0(char* a1);
+extern "C" unsigned int BSShaderPackageManager_FlushPendingShaders(char* a1);  // 141562bf0
 extern "C" extern float DAT_1418de6c0;
 extern "C" extern float DAT_1419843f4;
 extern "C" extern unsigned int DAT_1420bbdd0;
@@ -515,7 +515,7 @@ long long UI3DSceneManager::PopLightScheme(int lightScheme /* src: GUESS (medium
         if (activeLight) {
             if (activeScheme == 4)
                 extra = (long long)this->menuObjects[(int)this->currentlightScheme];
-            result = sub_14098c020((void*)activeLight, activeScheme, extra);
+            result = MenuLight_AddLights((void*)activeLight, activeScheme, extra);
         }
     }
     this->currentlightScheme = activeScheme;
@@ -642,7 +642,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
     int targetIdx = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);  // src: GUESS (medium)
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, targetIdx, 0, 0, 0);
     g_UI3DSceneManager_DrawUIElements_flag_2 = 0;
-    sub_141562bf0(g_BSShaderManager_Free_ptr);
+    BSShaderPackageManager_FlushPendingShaders(g_BSShaderManager_Free_ptr);
     BSGraphics_Renderer_SetPerFrameBuffers(BSGraphics_gRenderer);
 
     if (!renderCamera) {
@@ -1029,8 +1029,8 @@ __int64 UI3DSceneManager::ProcessSlotEntry(unsigned int slotIndex /* src: GUESS 
         void* entry = ((void**)result)[(unsigned __int64)slotIndex];  // src: GUESS (low)
         if (entry) {
             if (slotIndex == 4)
-                return ((__int64 (*)(void* p /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */))sub_14098c020)(entry, 4, ((__int64*)((Struct_14098be80_self_h*)self)->unk38)[(__int64)(int)self->currentlightScheme]);
-            return ((__int64 (*)(void* p /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */))sub_14098c020)(entry, slotIndex, 0);
+                return ((__int64 (*)(void* p /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */))MenuLight_AddLights)(entry, 4, ((__int64*)((Struct_14098be80_self_h*)self)->unk38)[(__int64)(int)self->currentlightScheme]);
+            return ((__int64 (*)(void* p /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */))MenuLight_AddLights)(entry, slotIndex, 0);
         }
     }
     return result;

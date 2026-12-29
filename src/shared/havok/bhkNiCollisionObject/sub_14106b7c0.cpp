@@ -4,12 +4,12 @@
 #include "types/bhkRefObject.h"
 #include "types/NiAVObject.h"
 #include "types/bhkNiCollisionObject.h"
-extern "C" void sub_141048340(bhkRefObject*, unsigned char);
+extern "C" void bhkWorldObject_EnableCollision(bhkRefObject*, unsigned char);  // 141048340
 extern "C" void sub_14106b7c0(NiAVObject* self, unsigned char flag /* src: GUESS (medium) */) {
     NiCollisionObject* collision = self->collisionObject;  // src: GUESS (medium)
     if (collision != 0) {
         // vfn 0x90 yields the bhkNiCollisionObject whose body (+0x20) receives the flag
         bhkNiCollisionObject* r = collision->AsBhkNiCollisionObject();  // src: GUESS (low)
-        if (r != 0 && r->body != 0) sub_141048340((bhkRefObject*)r->body, flag);
+        if (r != 0 && r->body != 0) bhkWorldObject_EnableCollision((bhkRefObject*)r->body, flag);
     }
 }

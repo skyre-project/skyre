@@ -54,7 +54,7 @@ extern "C" long long sub_14118df90(GVClass_141ab7768* self /* src: GUESS (medium
             unsigned long long modePair[2];
             __m128i v = _mm_load_si128((__m128i*)kVec4_1);
             _mm_storeu_si128((__m128i*)modePair, v);
-            return ((long long (*)(void*, unsigned long long, void*, unsigned int, unsigned long long, unsigned long long))(*(ID3D11DeviceContext_vtbl**)obj)->OMSetBlendState)(obj, ((unsigned long long*)((Struct_14118df90_self_h*)self)->unk3D8)[(long long)DAT_141aafc58[idx]], modePair, 0xFFFFFFFFu, modePair[0], modePair[1]);
+            return ((long long (*)(void*, unsigned long long, void*, unsigned int, unsigned long long, unsigned long long))(*(ID3D11DeviceContext_vtbl**)obj)->OMSetBlendState)(obj, ((unsigned long long*)((Struct_14118df90_self_h*)self)->unk3D8)[(long long)kBlendModeToBlendStateIndex[idx]], modePair, 0xFFFFFFFFu, modePair[0], modePair[1]);
         }
     }
     return result;

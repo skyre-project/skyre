@@ -467,13 +467,13 @@ struct ScrapArray_1408e0760 {
     unsigned int pad1c;
 };
 }
-extern "C" Struct_140650a90* sub_1404d45c0(void);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" char BSTArray_CopyTo_f3240(void* a1, void* a2);  // 1404f3240
-extern "C" bool sub_1408de1d0(char* a1, const Rec_1408e0760* a2, const Rec_1408e0760* a3);
+extern "C" bool CombatRayCastPath_BuildPath(char* a1, const Rec_1408e0760* a2, const Rec_1408e0760* a3);  // 1408de1d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" Struct_1411b6600* BSPathingLocation_ctor_b6600(void* dst, const void* src);
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b7080
-extern "C" unsigned int sub_1411f3580(long long* a1, unsigned long long* a2, long long a3, long long a4, long long a5);
+extern "C" unsigned int BSPathManager_GetRayCastPath(long long* a1, unsigned long long* a2, long long a3, long long a4, long long a5);  // 1411f3580
 extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* a1, Struct_1411b6ab0* a2, unsigned int* a3);  // 141203cd0
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
@@ -531,7 +531,7 @@ struct FunctorGuard {
     }
 };
 }
-extern "C" bool sub_1408de410(void* a, const void* b, void* c);
+extern "C" bool CombatRayCastPath_BuildPath_de410(void* a, const void* b, void* c);  // 1408de410
 extern "C" bool CombatRayCastPath_BuildPath_de640(void* a, void* b, const void* c);  // 1408de640
 extern "C" bool CombatRayCastPath_GetResult(void* a, void* b);  // 1408de880
 extern "C" float DAT_1420a3e20;
@@ -999,7 +999,7 @@ void CombatPathBuilderStandard::BuildStraightRaycastPath() {
             float dy = rayState->unk1C - rayState->unk54;
             float dz = rayState->unk20 - rayState->unk58;
             if ((dy * dy + dx * dx + dz * dz) <= (maxd * maxd)) {
-                bool ok = sub_1408de1d0((char*)&rayState->unk90, (const Rec_1408e0760*)&rayState->unk18, (const Rec_1408e0760*)&rayState->unk50);
+                bool ok = CombatRayCastPath_BuildPath((char*)&rayState->unk90, (const Rec_1408e0760*)&rayState->unk18, (const Rec_1408e0760*)&rayState->unk50);
                 rayState->unk48 = ok ? 1u : 2u;
             }
         }
@@ -1012,8 +1012,8 @@ void CombatPathBuilderStandard::BuildStraightRaycastPath() {
         ScrapTemp arr;
         {
             RefPtr ref(rayState->unk90);
-            Struct_140650a90* mgr = sub_1404d45c0();
-            rayState->unkF8 = sub_1411f3580(
+            Struct_140650a90* mgr = BSPathManager_GetSingleton();
+            rayState->unkF8 = BSPathManager_GetRayCastPath(
                 (long long*)mgr,
                 (unsigned long long*)&ref.p,
                 (long long)(&rayState->unk98),
@@ -1080,7 +1080,7 @@ char CombatPathBuilderStandard::ValidateStartAndGoal() {
         ((char* (*)(void* a))BSTArrayBase_ctor)(&arrCount);
         if (!((unsigned char (*)(void* a))BSPathingLocation_HasNavMeshData)(&self->startLocation[0])) {
             if (((unsigned char (*)(void* self, void* obj, float thr, void* out))CombatPathBuilder_FindCloseEdges)(self, &self->startLocation[0], fCombatPathingStartRayCastPathDistance, &arrView))
-                self->state = 2 - sub_1408de410(((unsigned char*)&((CombatPathBuilderStandard*)self)->unk90), &self->startLocation[0], &arrView);
+                self->state = 2 - CombatRayCastPath_BuildPath_de410(((unsigned char*)&((CombatPathBuilderStandard*)self)->unk90), &self->startLocation[0], &arrView);
             else
                 self->state = 4;
         }

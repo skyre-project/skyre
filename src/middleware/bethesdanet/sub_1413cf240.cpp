@@ -46,7 +46,7 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_cfd30(void* self);  // 1413cfd30
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* unused, void** src);  // 141349740
-extern "C" void sub_1413d45f0(void* self, const char* s);
+extern "C" void bnet_Request_AddMaskedResponseField(void* self, const char* s);  // 1413d45f0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddSessionToken(void* self, void* sp, bool flag);  // 1413d48b0
 extern "C" void sub_1413d4070();
@@ -97,7 +97,7 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* a2, l
     if (((unsigned long long*)url)[2] == *(unsigned long long*)url)
         unk20 = (unsigned long long)&url->unk20;
     bnet_Request_ctor_d39a0(self, 5, (void*)unk20, 0, 0, 1);
-    self->unk00 = DAT_141b0a5a0;
+    self->unk00 = bnet_Entitlements_ListCombinedRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a4[0];
     self->unk23030 = a4[1];
@@ -115,8 +115,8 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* a2, l
         v22[2] = 0;
     }
     self->unk00 = DAT_141b0a628;
-    sub_1413d45f0(self, "buid");
-    sub_1413d45f0(self, "email");
+    bnet_Request_AddMaskedResponseField(self, "buid");
+    bnet_Request_AddMaskedResponseField(self, "email");
     bnet_Request_AddStandardHeaders(self);
     copy[0] = 0;
     copy[1] = 0;

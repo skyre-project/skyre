@@ -161,14 +161,14 @@ extern "C" void* sub_1410ac0e0(Struct_1410ac0e0_a1* a1, Struct_1410ac0e0_a2* a2)
     p->unk04 = kFloat_0p2_copy3;
     p->unk08 = 0x1388;
     p->unk0C = 1;
-    p->unk10 = DAT_1419f6ab8;
+    p->unk10 = kFloat_1em7;
 
     hkpCompressedMeshShape* v4 = hkpCompressedMeshShapeBuilder_createMeshShape((char*)&o, kFloat_0p001, 1, 0x11);
     for (int i = 0; i < a1->unk08; ++i) {
         int v6 = hkpCompressedMeshShapeBuilder_beginSubpart((char*)&o, (char*)v4);
-        hkpCompressedMeshShapeBuilder_addGeometry(&o, (char*)ARRAY_ELEMENT(Struct_1410ac0e0_a1_el, (*(void**)a1), i), DAT_14325bac0, v4);
+        hkpCompressedMeshShapeBuilder_addGeometry(&o, (char*)ARRAY_ELEMENT(Struct_1410ac0e0_a1_el, (*(void**)a1), i), hkMatrix4Identity, v4);
         hkpCompressedMeshShapeBuilder_endSubpart(&o, v4);
-        hkpCompressedMeshShapeBuilder_addInstance(&o, v6, DAT_14325bac0, v4, 0);
+        hkpCompressedMeshShapeBuilder_addInstance(&o, v6, hkMatrix4Identity, v4, 0);
     }
     hkpCompressedMeshShape* r = v4;
     *(long long*)&r->meshMaterials = a2->unk00;

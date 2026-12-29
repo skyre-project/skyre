@@ -1,4 +1,4 @@
-// name: AllocateElementArray  // src: GUESS (confidence: low) (thin wrapper; `new Elem[count]` routes through MemoryManager allocator with per-element constructor)
+// name: NiTNewInterface<NiPointer<NiControllerSequence>>::Allocate  // src: LE_MAP (matched by reading the code, confidence: high: new array of counted pointers for the NiControllerSequence array's SetSize; LE map has this instance)
 // sub_140f53810: allocates and constructs an array of 8-byte elements via MemoryManager
 #include "types/MemoryManager.h"
 #include <stddef.h>

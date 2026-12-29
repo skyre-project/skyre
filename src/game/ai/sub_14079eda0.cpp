@@ -27,8 +27,8 @@ struct IAllocatorFunctor {
 };
 }
 
-extern "C" unsigned sub_1407a2010(unsigned* a1, char* a2);
-extern "C" unsigned sub_1407a20d0(unsigned* a1, void* const* a2);
+extern "C" unsigned BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
 extern "C" void* MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0(void);  // 1407a56f0
 extern "C" void* MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20(void);  // 1407a5b20
 extern "C" void* MovementPlannerAgentHorseControls_GetAgentType_a7fa0();  // 1407a7fa0
@@ -119,7 +119,7 @@ __forceinline void reg1(unsigned* out /* src: GUESS (medium) */, TempSlot& t, vo
     BSFixedString_ctor_b1040(&t.s1, &MovementManager_CurrentMovementStateInterfaceName);
     t.ptr = p;
     t.len = l;
-    sub_1407a2010(out, (char*)&t.s0);
+    BSTArray_Add_a2010(out, (char*)&t.s0);
     BSFixedString_Release(&t.s1);
     BSFixedString_Release(&t.s0);
 }
@@ -130,7 +130,7 @@ __forceinline void reg2(unsigned* out44 /* src: GUESS (medium) */, TempSlot& t, 
     BSFixedString_ctor_b1040(&t.s1, &MovementManager_CurrentMovementStateInterfaceName);
     t.ptr = p;
     t.len = l;
-    sub_1407a20d0(out44, &t.s0);
+    BSTArray_Add_a20d0(out44, &t.s0);
     BSFixedString_Release(&t.s1);
     BSFixedString_Release(&t.s0);
 }

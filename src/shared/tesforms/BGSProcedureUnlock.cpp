@@ -26,7 +26,7 @@ namespace {
 struct Opaque_140476d70_manager;
 extern "C" char vtbl_1418c8e50[];
 extern "C" long long BGSProcedureLockUnlockExecState_Process(void* a1, void* a2);  // 140476fd0
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(char* self, unsigned long long* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec898[];
 extern "C" char DAT_1418cddb8[];
@@ -89,7 +89,7 @@ long long BGSProcedureUnlock::EvaluateUnlockConditions(void* arContext /* name s
 // sub_140476d70  name: BGSProcedureUnlock::CreateExecState  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of IProcedure; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
 unsigned long long BGSProcedureUnlock::GetDefaultObjectValue() {
     SKD_FN(140476d70);
-    Opaque_140476d70_manager* manager = (Opaque_140476d70_manager*)sub_14045adc0();  // src: GUESS (low)
+    Opaque_140476d70_manager* manager = (Opaque_140476d70_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
     unsigned long long found = BSTScatterTable_Lookup_5d070((char*)manager, (unsigned long long*)BGSTypedItem_BGSProcedureLockUnlockExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium)
     if (found) {
         BSTDerivedCreator* obj = (BSTDerivedCreator*)found;  // src: GUESS (medium)

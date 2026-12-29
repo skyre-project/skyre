@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140deb840_node) == 0x18, "Struct_140deb840_node layo
 }
 
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
-extern "C" void sub_140de6c70(void* a, void* b, void* c, unsigned long long d);
+extern "C" void GHashSetBase_Add(void* a, void* b, void* c, unsigned long long d);  // 140de6c70
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140deb840(Struct_140deb840* table /* src: GUESS (medium) */, unsigned char* key /* src: GUESS (medium) */, unsigned long long* value /* src: GUESS (medium) */) {
@@ -48,26 +48,26 @@ extern "C" void sub_140deb840(Struct_140deb840* table /* src: GUESS (medium) */,
     ScaleformHashSetTable* buckets = table->unk00;  // src: GUESS (medium) (bucket array pointer)
     unsigned long long hash = key[0] + 0x5D02F409D62AEE81ULL * key[6] + 0xD7C3E496A311B1BFULL * key[7] + 0x9B302C28162C613FULL * key[5] + 0xFC5D1543EC5F01ULL * key[4] + 0x1003FULL * hashEnd - 0x514D9AFBC3E934FBULL;  // src: GUESS (medium) (key hash)
     if (!buckets) {
-        sub_140de6c70(table, table, callArgs, hash);
+        GHashSetBase_Add(table, table, callArgs, hash);
         return;
     }
     unsigned long long index = hash & buckets->entryCount;  // src: GUESS (medium) (bucket index)
     long long prevIndex = index;  // src: GUESS (low) (chain index)
     Struct_140deb840_node* node = (Struct_140deb840_node*)((Struct_140deb840_buckets_el*)buckets)[index].unk10;  // src: GUESS (medium) (bucket node)
     if (node->unk00 == 0xFFFFFFFFFFFFFFFEULL || node->unk08 != index) {
-        sub_140de6c70(table, table, callArgs, hash);
+        GHashSetBase_Add(table, table, callArgs, hash);
         return;
     }
     while (node->unk08 != index || node->unk10 != *(unsigned long long*)key) {
         prevIndex = node->unk00;
         if (node->unk00 == 0xFFFFFFFFFFFFFFFFULL) {
-            sub_140de6c70(table, table, callArgs, hash);
+            GHashSetBase_Add(table, table, callArgs, hash);
             return;
         }
         node = (Struct_140deb840_node*)((Struct_140deb840_buckets_el*)buckets)[prevIndex].unk10;
     }
     if (prevIndex < 0) {
-        sub_140de6c70(table, table, callArgs, hash);
+        GHashSetBase_Add(table, table, callArgs, hash);
         return;
     }
     Struct_140deb840_newNode* newNode = (Struct_140deb840_newNode*)((Struct_140deb840_buckets_el*)buckets)[prevIndex + 1].unk00;  // src: GUESS (low) (slot after chain end)

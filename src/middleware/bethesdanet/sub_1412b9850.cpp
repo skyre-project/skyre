@@ -52,7 +52,7 @@ extern "C" void DestroyObject_bd540(void*** a);  // 1412bd540
 extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" void sub_1412bbc60(void* a1, unsigned long long a2, void* a3);
+extern "C" void std_allocator_construct(void* a1, unsigned long long a2, void* a3);  // 1412bbc60
 extern "C" void bnet_UGC_SendContentUsed(void* a1, unsigned long long a2, void* a3, void* a4);  // 141329fa0
 
 extern "C" char vtbl_141ad47d8[];
@@ -169,14 +169,14 @@ extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medi
                     unsigned long long stringLength = bnet_StringLength(v14);
                     FixedString_Append_71380(&f.temp_str[0], v14, stringLength);
                 } else {
-                    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+                    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                             bnet_Logger_Log_bnet_BdkMemoryLogT(
                                 (void*)3,
                                 "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                 "Appending FixedString with nullptr");
                         }
-                        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                             bnet_ReportLog_bdk_memory(
                                 (void*)3,
                                 "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
@@ -187,7 +187,7 @@ extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medi
                 if (f.vec2_cap == f.vec2_end) {
                     std_vector_0x88_Emplace_reallocate_bba10((__int64*)&f.vec2_begin, f.vec2_end, (__int64)&f.temp_str[0]);
                 } else {
-                    sub_1412bbc60(&f.vec2_begin, f.vec2_end, &f.temp_str[0]);
+                    std_allocator_construct(&f.vec2_begin, f.vec2_end, &f.temp_str[0]);
                     f.vec2_end += 0x88;
                 }
                 if (f.temp_str[0] && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

@@ -10,7 +10,7 @@ extern bool DAT_1420b1680;
 extern void* DAT_1420b1688;
 extern const char str_1418cc658[];
 extern void* DAT_1420b1690;
-extern void* sub_1404732d0();
+extern void* BGSPackageDataTypeCheck_GetInstance_732d0();  // 1404732d0
 extern void* DAT_1420b16a0;
 extern const char str_1418cc668[];
 extern bool DAT_1420b1698;
@@ -36,9 +36,9 @@ extern "C" void sub_140083510()
     DAT_1420b1678 = GetTypeCheck<BGSPackageDataTopic, BGSPackageDataTopic>();
     DAT_1420b1680 = true;
     DAT_1420b1688 = (void*)str_NpcWaitLocation;
-    DAT_1420b1690 = sub_1404732d0();
+    DAT_1420b1690 = BGSPackageDataTypeCheck_GetInstance_732d0();
     DAT_1420b16a0 = (void*)str_TargetTriggerLocation;
     DAT_1420b1698 = true;
-    DAT_1420b16a8 = sub_1404732d0();
+    DAT_1420b16a8 = BGSPackageDataTypeCheck_GetInstance_732d0();
     DAT_1420b16b0 = true;
 }

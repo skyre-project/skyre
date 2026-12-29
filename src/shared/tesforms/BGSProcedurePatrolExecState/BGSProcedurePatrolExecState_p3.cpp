@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14047bd20_refCounted) == 0x10, "Struct_14047bd20_ref
 typedef unsigned long long u64;
 extern "C" char DAT_1418ced50[];
 extern "C" char DAT_1418c6910[];
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(void* self, void* keyPtr);  // 14045d070
 extern "C" void* BGSPackageDataPointerTemplate_dtor_54360(BGSPackageDataPointerTemplate* self);  // 140454360
 
@@ -40,7 +40,7 @@ void** BGSProcedurePatrolExecState::Destruct() {
     if (lookupObjA) {
         void** vtbl = *(void***)lookupObjA;  // src: GUESS (high) (vtable slot call)
         void* lookupKey = ((void* (*)(void*))vtbl[5])(lookupObjA);  // src: GUESS (medium) (key from vslot 5)
-        void* manager = sub_14045adc0();  // src: GUESS (medium) (AIProcedureManager singleton)
+        void* manager = BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (AIProcedureManager singleton)
         char* scatterEntry = (char*)BSTScatterTable_Lookup_5d070(manager, lookupKey);  // src: GUESS (low) (table lookup result)
         if (scatterEntry) {
             void** entryVtbl = *(void***)scatterEntry;  // src: GUESS (high) (vtable slot call)
@@ -52,7 +52,7 @@ void** BGSProcedurePatrolExecState::Destruct() {
     if (lookupObjB) {
         void** vtbl = *(void***)lookupObjB;  // src: GUESS (high) (vtable slot call)
         void* lookupKey = ((void* (*)(void*))vtbl[5])(lookupObjB);  // src: GUESS (medium) (key from vslot 5)
-        void* manager = sub_14045adc0();  // src: GUESS (medium) (AIProcedureManager singleton)
+        void* manager = BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (AIProcedureManager singleton)
         char* scatterEntry = (char*)BSTScatterTable_Lookup_5d070(manager, lookupKey);  // src: GUESS (low) (table lookup result)
         if (scatterEntry) {
             void** entryVtbl = *(void***)scatterEntry;  // src: GUESS (high) (vtable slot call)

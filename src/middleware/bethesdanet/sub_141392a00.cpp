@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141392a00: class dtor with vtable chain, payload release via +0x30 hook, optional delete (flag bit 0).
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141392a00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -26,17 +27,17 @@ extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 
 extern "C" char* sub_141392a00(Struct_141392a00_a1* self, char flags) {
     void (*function)(void*);
-    self->unk00 = DAT_141b00740;
-    self->unk40 = DAT_141b00780;
+    self->unk00 = bnet_FailedOperation_vftable;
+    self->unk40 = bnet_FailedOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk40);
-    self->unk40 = DAT_141ae8920;
+    self->unk40 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk40);
-    self->unk00 = DAT_141b006c0;
+    self->unk00 = bnet_BaseCallbackJob_Job_vftable;
     function = *(void (**)(void*))(&self->unk30);
     if (function)
         function(self->unk28);
     self->unk28 = 0;
-    self->unk00 = DAT_141afd3e0;
+    self->unk00 = bnet_Job_vftable;
     if (flags & 1)
         operator_delete_sized((char*)self, 0x68);
     return (char*)self;

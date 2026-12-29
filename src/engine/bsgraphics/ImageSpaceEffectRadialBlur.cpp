@@ -34,7 +34,7 @@ struct Opaque_14150b630_oldPixelGroup;
 
 // Opaque_14150b630_oldVertexGroup: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14150b630_oldVertexGroup;
-extern "C" long long sub_141553df0(ImageSpaceEffect* self, unsigned int n);
+extern "C" long long ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, unsigned int n);  // 141553df0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -128,7 +128,7 @@ void* ImageSpaceEffectRadialBlur::Setup(char* src__p /* src: GUESS (low) */) {
     ImageSpaceManager* src = (ImageSpaceManager*)src__p;
     SKD_FN(141565cd0);
     try {
-        sub_141553df0(this, 1);
+        ImageSpaceEffect_SetEffectCount(this, 1);
         EnsureMM();
         ImageSpaceShaderParam* record = (ImageSpaceShaderParam*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium)
         ImageSpaceShaderParam* pass = 0;  // src: GUESS (medium)

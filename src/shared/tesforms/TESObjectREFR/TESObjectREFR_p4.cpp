@@ -70,8 +70,8 @@ extern char DAT_142078218[];  // form-type table, stride 0x18, name pointer at +
 extern char str_141829130[];  // "Found ReferenceHandle extra on invalid %..." format
 char* TESForm_GetFormByNumericID(unsigned id);
 void* RTDynamicCast_a97da(void* p, long c, void* from, void* to, int flags);
-extern "C" void sub_14017fcd0(TESObjectREFR* ref, void*, bool b);
-void sub_1401e64c0(char* ref, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* ref, void*, bool b);  // 14017fcd0
+void TESForm_SetEmpty(char* ref, bool b);
 void TESProduceForm_UpdateProduce3D(char* ref, char* x);
 void BGSLoadGameBuffer_LoadDataEndian(char* buf, void* dst, unsigned n, unsigned m);
 void ExtraDataList_LoadGame(char* holder, char* buf);
@@ -211,14 +211,14 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */) {
         buf->ReadTag3((int*)&id);
         char* base = (char*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(id), 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
         if (base != (char*)this->data.objectReference && base) {
-            sub_14017fcd0(this, 0, true);
+            TESObjectREFR_TrySet3D(this, 0, true);
             this->SetObjectReference((TESBoundObject*)base);
         }
     }
 
     TESObjectREFR* actor = (TESObjectREFR*)((this->formType == FormType::kActorCharacter) ? (char*)this : 0);
     if (!actor && ((buf->changeFlags >> 0x15) & 1)) {
-        sub_1401e64c0((char*)this, true);
+        TESForm_SetEmpty((char*)this, true);
         if ((char*)this->Get3D2())
             TESProduceForm_UpdateProduce3D((char*)this, (char*)this->Get3D2());
     }

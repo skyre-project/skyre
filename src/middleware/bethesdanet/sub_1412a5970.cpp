@@ -8,12 +8,12 @@ struct AccountManager {
 };
 extern "C" void* DAT_1433516e0;  // the library's task queue
 extern "C" char DAT_141ad86d0[];  // vtable of the function that stores the result
-extern "C" bool sub_1412904a0(void* queue);  // the library is ready
+extern "C" bool bnet_Account_IsLoggedIn(void* queue);  // 1412904a0: the library is ready
 extern "C" unsigned long long BSPlatform_Legal_AcceptLegalDocument(AccountManager* self, int option, msvc::Function* onResult);  // 1412a5a10: starts the operation
 
 extern "C" BNetResult sub_1412a5970(AccountManager* self, int option) {
     BNetResult result = BNetResult::kPending;
-    if (!self->platform || !self->platform->isInitialized || !sub_1412904a0(DAT_1433516e0))
+    if (!self->platform || !self->platform->isInitialized || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser))
         return BNetResult::kNotSignedIn;
     StoreResultFunction onResult(std_Func_impl_no_alloc_lambda_58d13940c48784d3b1554372249df947_void_BSPlatform_BNetResult_unsigned_int64_int_v, &result);
     BSPlatform_BSAsyncRequestMap_Wait(BSPlatform_Legal_AcceptLegalDocument(self, option, &onResult));

@@ -19,7 +19,7 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" void ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void TESQuest_GetQuestLog(void* rcx, TESQuest* rdx, bool r8, bool r9, bool s5);  // 1403d0f00
-extern "C" void* sub_140383770(void* rcx);
+extern "C" void* BSSimpleList_TESQuestStageItem_dtor(void* rcx);  // 140383770
 extern "C" void* crt_memset(void* rcx, int rdx, unsigned long long r8);  // 1415a97f8
 extern "C" void* DAT_1431dfb70;
 extern "C" char str_141841458[];
@@ -65,7 +65,7 @@ extern "C" char sub_140376e90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
             *nextPtr = 0;
             long long cur = (long long)list.tail;  // src: GUESS (medium) (node being freed)
             if (cur) {
-                sub_140383770((void*)cur);
+                BSSimpleList_TESQuestStageItem_dtor((void*)cur);
                 operator_delete_sized((void*)cur, 0x10);
             }
         }

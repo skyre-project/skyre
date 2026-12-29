@@ -103,7 +103,7 @@ extern "C" unsigned DAT_1433363c4;
 extern "C" unsigned DAT_1433363c8;
 extern "C" unsigned DAT_1433363cc;
 extern "C" unsigned DAT_1433363d0;
-extern "C" void sub_141015400(void* p, const void* q);
+extern "C" void BSGraphics_RenderTargetManager_SetFrameBufferProperties(void* p, const void* q);  // 141015400
 struct MemoryManager;
 namespace {
 // Struct_141012f80_firstImage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -116,7 +116,7 @@ struct Struct_141012f80_firstImage {
 static_assert(sizeof(Struct_141012f80_firstImage) == 0x18, "Struct_141012f80_firstImage layout");
 }
 extern "C" __declspec(dllimport) size_t mbstowcs(wchar_t* dst, const char* src, size_t maxCount);
-extern "C" void* sub_1410207e0(int codec);
+extern "C" void* DirectX_GetWICCodec(int codec);  // 1410207e0
 extern "C" void DirectX_ScratchImage_Release(MemoryManager* p);  // 141021860
 extern "C" void* DirectX_ScratchImage_GetImage(const void* p, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141021930
 extern "C" int DirectX_SaveToDDSFile(const void* a1, unsigned long long a2, void* a3, int a4, const void* a5);  // 141022a10
@@ -198,7 +198,7 @@ extern "C" char DAT_143435fa0[];
 extern "C" float DAT_1433d3d20;
 extern "C" float DAT_1420d6818;
 extern "C" float DAT_143275608;
-extern "C" char* sub_14101ccb0(char* a1, NiCamera* a2, char a3);
+extern "C" char* BSGraphics_State_FindCameraDataCache(char* a1, NiCamera* a2, char a3);  // 14101ccb0
 extern "C" void* D3DXMatrixTranspose_a9c78(void* out, const void* in);  // 1415a9c78
 extern "C" void* D3DXMatrixInverse(void* out, float* det, const void* in);  // 1415a9c72
 extern "C" __m128 sincosf_a8050(float x, float unused1, float unused2);  // 1415a8050
@@ -583,7 +583,7 @@ long long BSGraphics::CreateSwapChainRenderTarget(unsigned int index /* src: GUE
     properties.height = texDesc[1];
     properties.copyable = false;
     properties.format = 0x1C;  // DXGI_FORMAT_R8G8B8A8_UNORM
-    sub_141015400(BSGraphics_gRenderTargetManager, &properties);
+    BSGraphics_RenderTargetManager_SetFrameBufferProperties(BSGraphics_gRenderTargetManager, &properties);
     ((Struct_141012480_entryOffset*)((char*)entryOffset + BSGraphics_pData))->unk70 = 0;
     return ((long long (*)(void*))(*(IUnknown_vtbl**)backBuffer)->Release)(backBuffer);
 }
@@ -604,15 +604,15 @@ void BSGraphics::SaveD3D11TextureToFile(void* texture /* src: GUESS (low) */, co
     Struct_141012f80_firstImage* firstImage = (Struct_141012f80_firstImage*)DirectX_ScratchImage_GetImage(&capture, 0, 0, 0);  // src: GUESS (medium)
 
     if (saveFormat == 0) {
-        void* guid = sub_1410207e0(1);  // src: GUESS (medium)
+        void* guid = DirectX_GetWICCodec(1);  // src: GUESS (medium)
         DirectX_SaveToWICFile_26a80(firstImage, 0, guid, widePath);
     } else if (saveFormat == 1) {
-        void* guid = sub_1410207e0(2);  // src: GUESS (medium)
+        void* guid = DirectX_GetWICCodec(2);  // src: GUESS (medium)
         DirectX_SaveToWICFile_26a80(firstImage, 0, guid, widePath);
     } else if (saveFormat == 2) {
         DirectX_SaveToTGAFile(firstImage, widePath);
     } else if (saveFormat == 3) {
-        void* guid = sub_1410207e0(3);  // src: GUESS (medium)
+        void* guid = DirectX_GetWICCodec(3);  // src: GUESS (medium)
         DirectX_SaveToWICFile_26a80(firstImage, 0, guid, widePath);
     } else if (saveFormat == 4) {
         TexMetadata meta;  // src: GUESS (medium)
@@ -814,7 +814,7 @@ unsigned long long BSGraphics::VolumetricLightingUpdateConstants(Struct_1415312d
 
     const Point3& zero = *(const Point3*)&NiPoint3_ZERO;
     const Point3 cameraPosition = zero + *(const Point3*)&g_BSGraphics_UpdateCameraState_float;
-    void* const viewProjection = sub_14101ccb0(g_BSGraphics_ShadowSampleSet, camera, 0) + 0xB0;
+    void* const viewProjection = BSGraphics_State_FindCameraDataCache(g_BSGraphics_ShadowSampleSet, camera, 0) + 0xB0;
     WriteShadowMatrices(constants, sun, cameraPosition);
     D3DXMatrixTranspose_a9c78(constants.viewProjection, viewProjection);
     alignas(16) float inverse[4][4];
@@ -846,7 +846,6 @@ unsigned long long BSGraphics::VolumetricLightingUpdateConstants(Struct_1415312d
 // holds the picture now.
 // locals: src: GUESS (confidence: high) (named from their use)
 // static
-// sub_141015790  name: GetDepthStencilTarget_MAIN  // src: COMMUNITY (CrashLogger; the code agrees: returns 0, used as the main depth-stencil target index)
 // sub_141015790  name: GetDepthStencilTarget_MAIN  // src: COMMUNITY (CrashLogger; the code agrees: returns 0, used as the main depth-stencil target index)
 int BSGraphics::RenderImageSpaceEffect(void* blend__p, int source, unsigned int target) {
     SKD_FN(1415466e0);

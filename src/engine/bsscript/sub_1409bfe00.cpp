@@ -9,7 +9,7 @@ struct ScrapArray {
 };
 }  // namespace
 
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
@@ -22,7 +22,7 @@ extern "C" __int64 sub_1409bfe00(ScrapArray* arr /* src: GUESS (medium) */) {
                 size_t remaining = *countPtr;  // src: GUESS (medium)
                 do {
                     // each entry is a refcounted object; release it via DecRefAndDestroy
-                    sub_140630200((int*)*entry++);
+                    BSScript_BoundScript_DecRef((int*)*entry++);
                     --remaining;
                 } while (remaining);
             }

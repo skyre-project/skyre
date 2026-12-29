@@ -4,6 +4,7 @@
 #include "types/Struct_14134dc00.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413bd280_r6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -31,7 +32,7 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_bd880(void* self);  // 1413bd880
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
-extern "C" void sub_1413d45f0(void* self, const char* s);
+extern "C" void bnet_Request_AddMaskedResponseField(void* self, const char* s);  // 1413d45f0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void sub_1413d4070();
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
@@ -39,7 +40,7 @@ extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  /
 extern "C" void* sub_1413bd280(void* object /* src: GUESS (low) */, void** a2, void** a3) {
     Struct_14134dc00* self = (Struct_14134dc00*)object;
     bnet_Request_ctor_d39a0(object, 1, DAT_1420d6110, 0, 0, 0);
-    self->unk00 = DAT_141b072d8;
+    self->unk00 = bnet_Account_QueryByEmailRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a3[0];
     self->unk23030 = a3[1];
@@ -50,7 +51,7 @@ extern "C" void* sub_1413bd280(void* object /* src: GUESS (low) */, void** a2, v
     const wchar_t* v11 = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&v11);
     self->unk00 = DAT_141b07360;
-    sub_1413d45f0(object, "email_address");
+    bnet_Request_AddMaskedResponseField(object, "email_address");
     bnet_Request_AddStandardHeaders(object);
     ((void (*)(void*))sub_1413d4070)(object);
     SP v10 = {0, 0};

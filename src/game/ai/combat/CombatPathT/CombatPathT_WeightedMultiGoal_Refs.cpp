@@ -41,7 +41,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct Struct_1408dc9d0;
 extern "C" void* DAT_143254a80;
 extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, Struct_1408dc9d0* keyPtr);
-extern "C" void sub_1408da4d0(void* p);
+extern "C" void CombatPath_UpdateRequest(void* p);  // 1408da4d0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -93,7 +93,7 @@ void CombatPathT_WeightedMultiGoal_Refs::UpdateState() {
         break;
     case 1:
         // Cleanup, then CombatPath::Start per the known callee name.
-        sub_1408da4d0(this);
+        CombatPath_UpdateRequest(this);
         ((CombatPath*)this)->Start();
         break;
     }

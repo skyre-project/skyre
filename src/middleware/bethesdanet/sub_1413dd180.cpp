@@ -94,14 +94,14 @@ extern "C" void sub_1413dd180(Struct_1413dd180_a1* a1) {
     setup_err:
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-                const wchar_t* s1 = DAT_1420d61a0[v2->unk3B0];
+                const wchar_t* s1 = g_HttpMethodNames[v2->unk3B0];
                 unsigned long long err = a1->unk08;
                 const wchar_t* s2 = (*(const wchar_t* (**)(char*))(*(uint64_t*)v2 + 0x70))((char*)v2);
                 const char* errStr = BNetErrorCodeToString(err);
                 bnet_Log_BDK_Network_f8170(nullptr, "Setup error %s in request [%ls %ls]", errStr, s1, s2);
             }
             if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                const wchar_t* s1 = DAT_1420d61a0[v2->unk3B0];
+                const wchar_t* s1 = g_HttpMethodNames[v2->unk3B0];
                 unsigned long long err = a1->unk08;
                 const wchar_t* s2 = (*(const wchar_t* (**)(char*))(*(uint64_t*)v2 + 0x70))((char*)v2);
                 const char* errStr = BNetErrorCodeToString(err);
@@ -125,14 +125,14 @@ extern "C" void sub_1413dd180(Struct_1413dd180_a1* a1) {
             (*(void (**)(char*, __int64))(*(uint64_t*)a1 + 0x28))((char*)a1, res2);
             if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-                    const wchar_t* s1 = DAT_1420d61a0[v2->unk3B0];
+                    const wchar_t* s1 = g_HttpMethodNames[v2->unk3B0];
                     unsigned long long err = a1->unk08;
                     const wchar_t* s2 = (*(const wchar_t* (**)(char*))(*(uint64_t*)v2 + 0x70))((char*)v2);
                     const char* errStr = BNetErrorCodeToString(err);
                     bnet_Log_BDK_Network_f8170(nullptr, "Connection error %s in request [%ls %ls]", errStr, s1, s2);
                 }
                 if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                    const wchar_t* s1 = DAT_1420d61a0[v2->unk3B0];
+                    const wchar_t* s1 = g_HttpMethodNames[v2->unk3B0];
                     unsigned long long err = a1->unk08;
                     const wchar_t* s2 = (*(const wchar_t* (**)(char*))(*(uint64_t*)v2 + 0x70))((char*)v2);
                     const char* errStr = BNetErrorCodeToString(err);
@@ -145,14 +145,14 @@ extern "C" void sub_1413dd180(Struct_1413dd180_a1* a1) {
                 (*(void (**)(char*, __int64))(*(uint64_t*)a1 + 0x28))((char*)a1, res3);
                 if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-                        const wchar_t* s1 = DAT_1420d61a0[v2->unk3B0];
+                        const wchar_t* s1 = g_HttpMethodNames[v2->unk3B0];
                         unsigned long long err = a1->unk08;
                         const wchar_t* s2 = (*(const wchar_t* (**)(char*))(*(uint64_t*)v2 + 0x70))((char*)v2);
                         const char* errStr = BNetErrorCodeToString(err);
                         bnet_Log_BDK_Network_f8170(nullptr, "Creation error %s in request [%ls %ls]", errStr, s1, s2);
                     }
                     if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                        const wchar_t* s1 = DAT_1420d61a0[v2->unk3B0];
+                        const wchar_t* s1 = g_HttpMethodNames[v2->unk3B0];
                         unsigned long long err = a1->unk08;
                         const wchar_t* s2 = (*(const wchar_t* (**)(char*))(*(uint64_t*)v2 + 0x70))((char*)v2);
                         const char* errStr = BNetErrorCodeToString(err);
@@ -191,14 +191,14 @@ extern "C" void sub_1413dd180(Struct_1413dd180_a1* a1) {
         (*(void (**)(char*, uint64_t))(*(uint64_t*)a1 + 0x28))((char*)a1, 0x1000000000001ULL);
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-                const wchar_t* s1 = DAT_1420d61a0[v2->unk3B0];
+                const wchar_t* s1 = g_HttpMethodNames[v2->unk3B0];
                 unsigned long long err = a1->unk08;
                 const wchar_t* s2 = (*(const wchar_t* (**)(char*))(*(uint64_t*)v2 + 0x70))((char*)v2);
                 const char* errStr = BNetErrorCodeToString(err);
                 bnet_Log_BDK_Network_f8170(nullptr, "Argument error %s in request [%ls %ls]", errStr, s1, s2);
             }
             if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                const wchar_t* s1 = DAT_1420d61a0[v2->unk3B0];
+                const wchar_t* s1 = g_HttpMethodNames[v2->unk3B0];
                 unsigned long long err = a1->unk08;
                 const wchar_t* s2 = (*(const wchar_t* (**)(char*))(*(uint64_t*)v2 + 0x70))((char*)v2);
                 const char* errStr = BNetErrorCodeToString(err);

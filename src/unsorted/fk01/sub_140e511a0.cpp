@@ -1,4 +1,4 @@
-// name: GetScrolledViewRect  // src: GUESS (confidence: low) (wraps sub_140e50e80, then offsets the output rect by scroll and view offsets read from the owner obj)
+// name: GFxTextEditorKit::CalcCursorRectOnScreen  // src: GUESS (confidence: high) (takes the line buffer cursor rectangle and applies horizontal and vertical scroll and the view rectangle)
 // sub_140e511a0: delegates to sub_140e50e80 and adjusts the output 2D rect by scroll/view offsets
 #include "types/BSTask.h"
 #include <stdint.h>

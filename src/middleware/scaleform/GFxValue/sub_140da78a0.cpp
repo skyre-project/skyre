@@ -2,6 +2,7 @@
 // sub_140da78a0: Scaleform GFx ActionScript Rectangle.union method
 #include <stdint.h>
 #include <math.h>
+#include "global_names.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -161,7 +162,7 @@ extern "C" void sub_140da78a0(Struct_140da78a0_a1* a1) {
         }
         GASRectangleObject_SetProperties_a9780((char*)v4, (char*)a1->unk30, &r.x1);
     } else {
-        GASRectangleObject_SetProperties_a9970((char*)v4, (void**)&a1->unk30->unkF0, DAT_143276610);
+        GASRectangleObject_SetProperties_a9970((char*)v4, (void**)&a1->unk30->unkF0, g_GASRectangle_NaNValues);
     }
 
     if (v4) {

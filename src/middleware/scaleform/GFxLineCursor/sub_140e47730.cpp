@@ -5,7 +5,7 @@
 
 extern "C" void GFxTextFormat_dtor(void*);  // 140d403b0
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
-extern "C" void sub_140d4fb80(void*);
+extern "C" void GFxFontHandle_Release(void*);  // 140d4fb80
 extern "C" void* DAT_143275ae0;
 extern "C" void sub_140e47730(GFxLineCursor* self /* src: GUESS (low) */) {
     unsigned* block = (unsigned int*)self->unkB0;  // src: GUESS (medium)
@@ -19,5 +19,5 @@ extern "C" void sub_140e47730(GFxLineCursor* self /* src: GUESS (low) */) {
         ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, block);
     }
     if (self->unk28 != nullptr) GRefCountNTSImpl_Release((self->unk28));
-    if (self->unk08 != nullptr) sub_140d4fb80(self->unk08);
+    if (self->unk08 != nullptr) GFxFontHandle_Release(self->unk08);
 }

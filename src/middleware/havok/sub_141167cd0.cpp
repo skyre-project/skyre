@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" __int64 sub_1411680a0(void* a1, void* a2, __m128* a3, __m128* a4, __m128* a5);
+extern "C" __int64 hkpCvxCvxDistByHeuristicSamplingPerformSample(void* a1, void* a2, __m128* a3, __m128* a4, __m128* a5);  // 1411680a0
 
 extern "C" __m128 DAT_14325a850[];
 extern "C" __m128 DAT_141864da0;
@@ -29,8 +29,8 @@ extern "C" __m128* sub_141167cd0(Opaque_141167cd0_a1* a1, Opaque_141167cd0_a2* a
     intptr_t count = 3;
     do {
         dirs[0] = _mm_xor_ps(*pAxis++, kMask_AllS);
-        sub_1411680a0(a1, a2, a3, &dirs[0], state);
-        sub_1411680a0(a1, a2, a3, &dirs[0], state);
+        hkpCvxCvxDistByHeuristicSamplingPerformSample(a1, a2, a3, &dirs[0], state);
+        hkpCvxCvxDistByHeuristicSamplingPerformSample(a1, a2, a3, &dirs[0], state);
         --count;
     } while (count);
 
@@ -105,10 +105,10 @@ extern "C" __m128* sub_141167cd0(Opaque_141167cd0_a1* a1, Opaque_141167cd0_a2* a
         dirs[2] = _mm_mul_ps(_mm_add_ps(v, bestDir), invLen2);
         dirs[3] = _mm_mul_ps(_mm_sub_ps(bestDir, v), invLen2);
 
-        sub_1411680a0(a1, a2, a3, &dirs[0], state);
-        sub_1411680a0(a1, a2, a3, &dirs[1], state);
-        sub_1411680a0(a1, a2, a3, &dirs[2], state);
-        sub_1411680a0(a1, a2, a3, &dirs[3], state);
+        hkpCvxCvxDistByHeuristicSamplingPerformSample(a1, a2, a3, &dirs[0], state);
+        hkpCvxCvxDistByHeuristicSamplingPerformSample(a1, a2, a3, &dirs[1], state);
+        hkpCvxCvxDistByHeuristicSamplingPerformSample(a1, a2, a3, &dirs[2], state);
+        hkpCvxCvxDistByHeuristicSamplingPerformSample(a1, a2, a3, &dirs[3], state);
 
         step *= half;
     } while (step > threshold);

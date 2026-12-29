@@ -1,4 +1,4 @@
-// name: GTessellator::FindStyles_140e92260  // src: GUESS (confidence: low) (winding numbers of the fill styles along the edges of one beam)
+// name: GTessellator::perceiveStyles  // src: GUESS (confidence: high) (counts styles along the active chains, sets left and right style and visible flag of each)
 // Goes over the edges of one scan beam from left to right and finds the fill style on both sides of each of them.
 #include <stddef.h>
 

@@ -1,4 +1,4 @@
-// name: UnlinkNodeByKeyAndName  // src: GUESS (confidence: low) (walks a linked list matching int key and stricmp name, unlinks the node, copies payload out, then fr)
+// name: BNETRequestList::CancelRequest  // src: GUESS (confidence: medium) (finds the request by id and name, cancels its operation or remembers it as cancelled, unlinks it)
 // sub_1405fd110: find node by (key,name) in linked list, unlink, fill out-params, return success.
 #include <intrin.h>
 #include <string.h>
@@ -41,8 +41,8 @@ struct BSStr;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(void* a, void* b);  // 141257f70
-extern "C" long long sub_1405fccb0(void* a, void* b, void* c);
-extern "C" void sub_1405fcc20(void* self, int flag);
+extern "C" long long BNETRequestList_AppendCancelled(void* a, void* b, void* c);  // 1405fccb0
+extern "C" void BNETRequester_DeleteRequest(void* self, int flag);  // 1405fcc20
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1431e0138;
 
@@ -79,7 +79,7 @@ extern "C" char sub_1405fd110(int key /* src: GUESS (medium) */, const char* nam
         }
         outPair[0] = (long long)payload;
         outPair[1] = (long long)payloadRef;
-        sub_1405fccb0(node->unk30, outPair, outPtr);
+        BNETRequestList_AppendCancelled(node->unk30, outPair, outPtr);
     } else {
         BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, node->unk30);
     }
@@ -93,6 +93,6 @@ extern "C" char sub_1405fd110(int key /* src: GUESS (medium) */, const char* nam
     if (node->unk20)
         defaultName = (char*)node->unk20;
     BSString_Set_0d710(outInfo + 2, defaultName, 0);
-    sub_1405fcc20(node, 1);
+    BNETRequester_DeleteRequest(node, 1);
     return 1;
 }

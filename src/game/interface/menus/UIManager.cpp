@@ -13,12 +13,12 @@
 //   alloc-tag scope (0x46) lazily constructs the two global static queues:
 //   the UIMessage queue (DAT_1421a05c0, 0x40-entry ehvec array) and the fade
 //   params (DAT_143210e38, defaults 1.0/0.5/3.0). -2 EH frame.
-extern "C" void BSTArrayHeapAllocator_ctor(long long);
-extern "C" void BSTArrayBase_ctor(long long);
+extern "C" void BSTArrayHeapAllocator_ctor(long long);  // 140ce0cb0
+extern "C" void BSTArrayBase_ctor(long long);  // 140ce0970
 extern "C" void sub_140ce8350(unsigned long long*, int);
 extern "C" void ehvec_ctor(void*, unsigned long long, int, void*, void*);
 extern "C" void* sub_1401ae4e0(void* a1);
-extern "C" void BSFixedString_Release();
+extern "C" void BSFixedString_Release();  // 140eb1100
 extern "C" long long DAT_14219e5c0;
 extern "C" char DAT_1420d2f64[];
 extern "C" char DAT_1420d2f60[];
@@ -55,20 +55,20 @@ struct TagScope {
     __forceinline ~TagScope() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" void* OfflineLoadOrder_Init(void* a, void* mgr);
-extern "C" long long Options_InitWidgets(void* a, void* mgr);
-extern "C" void UI_topBar_InitLayout(void* a, void* mgr);
-extern "C" void SideBar_CreateChildElements(void* a, void* mgr);
-extern "C" void* LoadOrder_Initialize(void* a, void* mgr);
-extern "C" void LoadOrderArchiveMenu_Initialize(void* a, void* mgr);
-extern "C" void LoadOrderArchiveMenu_InitWidgets(void* a);
-extern "C" void SearchResultsPage_InitLayout(void* a, void* mgr);
-extern "C" void SearchPage_InitComponents(void* a, void* mgr);
-extern "C" void UI_homePage_Initialize(void* a, void* mgr);
-extern "C" void* UI_bottomBar_ctor(void* mem, void* owner);
-extern "C" void sub_1415e6c50(void* a, void* mgr);
-extern "C" void CreationsMenu_RebuildBottomBar(void* p);
-extern "C" void* FilterSideBar_ctor_1eac0(void* a, void* mgr);
+extern "C" void* OfflineLoadOrder_Init(void* a, void* mgr);  // 1415e0160
+extern "C" long long Options_InitWidgets(void* a, void* mgr);  // 141606a20
+extern "C" void UI_topBar_InitLayout(void* a, void* mgr);  // 14161f520
+extern "C" void SideBar_CreateChildElements(void* a, void* mgr);  // 1415fcc50
+extern "C" void* LoadOrder_Initialize(void* a, void* mgr);  // 1415f7d60
+extern "C" void LoadOrderArchiveMenu_Initialize(void* a, void* mgr);  // 1416192c0
+extern "C" void LoadOrderArchiveMenu_InitWidgets(void* a);  // 141618b60
+extern "C" void SearchResultsPage_InitLayout(void* a, void* mgr);  // 141616410
+extern "C" void SearchPage_InitComponents(void* a, void* mgr);  // 141612560
+extern "C" void UI_homePage_Initialize(void* a, void* mgr);  // 1415ff4e0
+extern "C" void* UI_bottomBar_ctor(void* mem, void* owner);  // 1415e6cf0
+extern "C" void UI_bottomBar_Initialize(void* a, void* mgr);  // 1415e6c50
+extern "C" void CreationsMenu_RebuildBottomBar(void* p);  // 1415f2570
+extern "C" void* FilterSideBar_ctor_1eac0(void* a, void* mgr);  // 14161eac0
 struct MemoryManager;
 namespace {
 // Struct_1415f02b0_child_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -93,8 +93,8 @@ struct Struct_1415f02b0_child {
 };
 static_assert(sizeof(Struct_1415f02b0_child) == 0x68, "Struct_1415f02b0_child layout");
 }
-extern "C" long long Options_Build(void* a, unsigned b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" long long Options_Build(void* a, unsigned b);  // 1416054b0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char vtbl_141b58240[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -229,7 +229,7 @@ long long UIManager::Refresh() {
         ((char*)child)[0x92] = 0;
         Struct_1415e4ea0* helper = (Struct_1415e4ea0*)(new Helper(((char*)child)));  // src: GUESS (medium) (0x90-byte helper stored in child+0x58)
         child->unk58 = helper;
-        sub_1415e6c50(helper, ui_mgr);
+        UI_bottomBar_Initialize(helper, ui_mgr);
         if (child->unk00 == (void*)vtbl_141b58240)
             CreationsMenu_RebuildBottomBar(child);
         else

@@ -128,7 +128,7 @@ void hkpWorld_queueOperation(char* a, void* cmd);
 void hkpWorld_executePendingOperations(char* a);
 void hkpWorld_executePendingBodyOperations(char* a);
 void hkpEntityAabbUtil_entityBatchRecalcAabb(void* a1, void* a2, unsigned int a3);
-void sub_140c03d90(PairArr* added, PairArr* removed);
+void hkpTypedBroadPhaseDispatcher_removeDuplicates(PairArr* added, PairArr* removed);
 void hkpTypedBroadPhaseDispatcher_addPairs(char* self, char** e, int n, char** cmp);
 void hkpTypedBroadPhaseDispatcher_removePairs(char* tbl, char** pair, int n);
 }
@@ -231,7 +231,7 @@ extern "C" void sub_140b5e070(hkpWorld* a1, hkpRigidBody* a2) {
         bp->updateAabbsUint32(&handlePtr, aabb, 1, &added, &removed);
 
         if (added.size + removed.size > 0) {
-            sub_140c03d90((PairArr*)&added, (PairArr*)&removed);
+            hkpTypedBroadPhaseDispatcher_removeDuplicates((PairArr*)&added, (PairArr*)&removed);
             hkpTypedBroadPhaseDispatcher_removePairs((char*)a1->broadPhaseDispatcher, removed.data, removed.size);
             Struct_140b5e070_d0* d0 = (Struct_140b5e070_d0*)a1->collisionFilter;
             char** cmp = d0 ? (char**)&d0->unk10 : nullptr;

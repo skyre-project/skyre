@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 struct NiNode;
 
-extern "C" void* sub_14024db10();
+extern "C" void* BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance();  // 14024db10
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
 extern "C" void NiNode_ReleaseChildren(NiNode* self);  // 14024dce0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -17,7 +17,7 @@ extern "C" long long DAT_1431a5000;
 
 extern "C" void sub_14024c890(ScreenSplatter* self /* src: GUESS (medium) */) {
     // Release the three entries of the global table returned by sub_14024db10.
-    long long* slots = (long long*)sub_14024db10();  // src: GUESS (medium)
+    long long* slots = (long long*)BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance();  // src: GUESS (medium)
     u64 remaining = 3;  // src: GUESS (medium)
     do {
         NiRefObject* owned = (NiRefObject*)(*slots);  // src: GUESS (medium)

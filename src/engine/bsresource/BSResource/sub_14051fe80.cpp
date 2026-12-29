@@ -1,4 +1,4 @@
-// name: BSResource_SpinLockedAppend  // src: GUESS (confidence: low) (spin lock per 0x18-byte slot, masked index, stores entry at cursor and advances it)
+// name: BSResource::EntryBucketQueue::Push  // src: GUESS (confidence: medium) (locks one of 16 queues and appends the released entry at its tail, like the two-queue EntryQueue Push)
 // sub_14051fe80: spin-locked append (same shape as sub_140246e80) with a
 // 0xf-masked slot index: slot = param_1 + (param_3 & 0xf) * 0x18.
 #include <intrin.h>

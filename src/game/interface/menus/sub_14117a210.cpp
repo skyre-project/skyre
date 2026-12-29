@@ -1,4 +1,4 @@
-// name: MenuBase::SetViewRect  // src: GUESS (confidence: low) (stores four rect floats at +0xC..+0x18, derives center and width, hides cursor in a loop)
+// name: MenuCursor::SetCursorBounds  // src: LE_MAP (matched by reading the code, confidence: high: stores four screen limits and centres the cursor; LE map name and four-float signature)
 #include "module_tls.h"
 #include <intrin.h>
 // Sets view rect floats, toggles TLS tag 0x46 around cursor-hide loop (ShowCursor until <0), writes scaled extent.
@@ -28,7 +28,7 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 extern "C" void* DAT_143210e30;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141a9c040;
-extern "C" char* sub_141172c40(void* layoutOwner /* src: GUESS (low) */, int layoutMode /* src: GUESS (low) */, int layoutFlags /* src: GUESS (low) */, float centerX /* src: GUESS (low) */, float centerY /* src: GUESS (low) */, float z /* src: GUESS (low) */, int extra /* src: GUESS (low) */);
+extern "C" char* BSInputEventPool_AddMouseEvent(void* layoutOwner /* src: GUESS (low) */, int layoutMode /* src: GUESS (low) */, int layoutFlags /* src: GUESS (low) */, float centerX /* src: GUESS (low) */, float centerY /* src: GUESS (low) */, float z /* src: GUESS (low) */, int extra /* src: GUESS (low) */);  // 141172c40
 extern "C" void UIMessageQueue_AddScaleformEvent(void* target /* src: GUESS (medium) */, void* layoutResult /* src: GUESS (medium) */);  // 14116eca0: QueueUIMessage
 
 namespace {
@@ -58,7 +58,7 @@ extern "C" int sub_14117a210(Struct_14117a210_self* self /* src: GUESS (high) */
         float centerY = (self->unk18 + self->unk10) * kFloat_0p5_copy3;  // src: GUESS (medium)
         self->unk08 = centerY;
         InterfaceStrings* menuMgr = g_pInterfaceStrings;  // src: GUESS (low)
-        void* layoutResult = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 1, 0, centerX, centerY, 0.0f, 0);  // src: GUESS (low)
+        void* layoutResult = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, centerX, centerY, 0.0f, 0);  // src: GUESS (low)
         UIMessageQueue_AddScaleformEvent(&menuMgr->cursorMenu, layoutResult);
         if (self->unk2C >= 0) {
             do {

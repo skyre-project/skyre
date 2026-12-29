@@ -46,6 +46,6 @@ extern "C" void* sub_1411a3dc0(Struct_1411a3dc0_s* self) {
         s->unk10 = 0;
         s->unk18 = 0;
     }
-    s->unk00 = DAT_141ab9490;
-    return DAT_141ab9490;
+    s->unk00 = GRenderTarget_vftable;
+    return GRenderTarget_vftable;
 }

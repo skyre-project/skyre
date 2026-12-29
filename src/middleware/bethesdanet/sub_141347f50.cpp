@@ -58,7 +58,7 @@ static __forceinline void StartThread(JobQueue* self, Thread* thread, size_t ind
     size_t affinity = SettingOf(&self->affinities, index);
     Owner* owner = self->owner;
     ThreadFunction* function = (ThreadFunction*)g_bnet_ModDetails_dtor_pItem(sizeof(ThreadFunction));
-    function->vtbl = DAT_141af1cc8;
+    function->vtbl = bnet_JobThread_Function_vftable;
     function->worker = worker;
     function->owner = owner;
     thread->function = function;

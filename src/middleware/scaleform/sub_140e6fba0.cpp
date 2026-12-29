@@ -1,6 +1,7 @@
 // name: GFxFontCacheManagerImpl::IsGlyphTooTall  // src: GUESS (confidence: medium) (compares the glyph's height in pixels at its raster size with the height of a slot of the texture)
 // Does the glyph fit into a slot of the texture? `sizeFactor` is how much larger than the slot it may be.
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 struct FontCacheManager {
@@ -37,7 +38,7 @@ extern "C" float crt_ceilf(float value);  // 1415a9ad4: ceilf
 
 static __forceinline unsigned RasterSizeFor(const FontCacheManager* self, unsigned size) {
     const unsigned enlarged = size + ((size + 3) >> 2);
-    return enlarged <= kMaxRasterSize ? DAT_1420ce7f4[self->sizeIndexes[enlarged]] : kMaxRasterSize;
+    return enlarged <= kMaxRasterSize ? GFxFontCacheManagerImpl_FontSizeRamp[self->sizeIndexes[enlarged]] : kMaxRasterSize;
 }
 
 extern "C" bool sub_140e6fba0(const FontCacheManager* self, const Bounds* bounds, unsigned size, float scale, const GlyphParams* params,

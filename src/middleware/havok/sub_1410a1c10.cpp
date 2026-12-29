@@ -37,10 +37,10 @@ extern "C" void* DAT_1420bce08;
 
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void* hkJobQueueHwSetup_ctor(void* a1);  // 140bf84e0
-extern "C" hkJobQueue* hkJobQueue_ctor(char* a1, char* a2);
+extern "C" hkJobQueue* hkJobQueue_ctor(char* a1, char* a2);  // 140bf8530
 extern "C" void hkJobQueueHwSetup_dtor(void* a1);  // 140bfa080
 extern "C" long long RegisterPhysicsJobs(void* a1);  // 1410e4a20
-extern "C" long long hkpCollideAndSolveJobs_registerWithJobQueue(long long a1);  // 1410e4b50
+extern "C" long long hkbBehaviorJobQueueUtils_registerWithJobQueue(long long a1);  // 1410e4b50
 extern "C" char* HavokWorkerThreadInfo_ctor(char* a1);  // 1410e4c60
 
 namespace {
@@ -158,7 +158,7 @@ extern "C" void sub_1410a1c10(Struct_1410a1c10_a1* a1) {
             Obj420* p2 = new Obj420(ci2);
             a1->unk28 = p2;
             RegisterPhysicsJobs(p2);
-            hkpCollideAndSolveJobs_registerWithJobQueue((long long)a1->unk28);
+            hkbBehaviorJobQueueUtils_registerWithJobQueue((long long)a1->unk28);
         }
     }
 }

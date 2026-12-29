@@ -8,7 +8,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_1411a4010(GVClass_141ab9430* p /* src: EXE (the objects of vtable 141ab9430 this stores) */, char f) {
-    p->__vftable = DAT_141ab9430;
+    p->__vftable = GTexture_vftable;
     if (f & 1) {
         if (!(f & 4)) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);

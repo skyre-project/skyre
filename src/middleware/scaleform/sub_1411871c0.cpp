@@ -3,6 +3,7 @@
 #include "types/GVClass_141ab7618.h"
 #include <string.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1411871c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -17,7 +18,7 @@ extern "C" char DAT_141ab7618[];
 extern "C" GVClass_141ab7618* sub_1411871c0(GVClass_141ab7618* self, Struct_1411871c0_a2* a2) {
     GRendererNode_LinkIntoList(self, &a2->unk620);
     self->unk68 = (GVClass_141ab7768*)a2;
-    *(char**)self = DAT_141ab7618;
+    *(char**)self = GTextureD3D1x_vftable;
     self->unk70 = 0;
     self->unk78 = 0;
     *(uint64_t*)&self->unk38 = 0;

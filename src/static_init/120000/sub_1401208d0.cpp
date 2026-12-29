@@ -26,9 +26,9 @@ static inline void msvc_free_block(char* p, size_t n) {
     operator_delete_sized(q, n);
 }
 
-extern "C" void sub_1415f0480(void* p);
+extern "C" void UIPageManager_dtor(void* p);  // 1415f0480
 extern "C" void* sub_1401208d0(void* p) {
-    sub_1415f0480(p);
+    UIPageManager_dtor(p);
     operator_delete_sized(p, 0xe8);
     return p;
 }

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::StreamTask::~StreamTask  // src: GUESS (confidence: medium) (destroys the two lists at +0xF0, sets the vtable at +0xE0 and destroys the task list base)
 // sub_14137a6c0: ctor — builds 2-element array at +0xF0, sets vtable at +0xE0, tail-calls sub_1413825b0.
 
@@ -22,6 +23,6 @@ extern "C" void sub_14137a6c0(Struct_14137a6c0_self* self) {
     } catch (...) {
         throw;
     }
-    self->unkE0 = DAT_141ae63e8;
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
 }

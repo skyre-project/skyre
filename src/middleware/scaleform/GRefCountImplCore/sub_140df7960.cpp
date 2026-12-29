@@ -2,6 +2,7 @@
 // The end of loading a movie: the file is closed, what was read stays with its owners, and everybody who waits for the movie is told.
 #include "gfx_array.h"
 #include "gfx_object.h"
+#include "global_names.h"
 
 namespace {
 struct LoadUpdateSync {  // GFxLoadUpdateSync
@@ -82,6 +83,6 @@ extern "C" void sub_140df7960(LoadProcess* self) {
     GFxStream_dtor(self->stream);
     gfx::ReleaseShared(self->loadData);
     gfx::ReleaseShared(self->bindProcess);
-    self->logVtbl = DAT_141a3c300;
+    self->logVtbl = GFxLogBase_GFxLoadProcess_vftable;
     GFxLoaderTask_dtor(self);
 }

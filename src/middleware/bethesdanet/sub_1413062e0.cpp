@@ -154,7 +154,7 @@ extern "C" long long sub_1413062e0(Struct_1413062e0_a1* a1) {
 
     {
         SharedPtrPair res;
-        bnet_Telemetry_SendEventType4(&res, a1, 1, DAT_1420d5e40, &cb);
+        bnet_Telemetry_SendEventType4(&res, a1, 1, g_bnet_TelemetryPlayerTimeoutMs, &cb);
     }
 
     if (cb.f_80) {
@@ -170,7 +170,7 @@ extern "C" long long sub_1413062e0(Struct_1413062e0_a1* a1) {
         cb.fn(cb.ctx);
     }
 
-    long long delay = DAT_1420d5e40;
+    long long delay = g_bnet_TelemetryPlayerTimeoutMs;
     long long freq2 = crt_Query_perf_frequency();
     long long counter2 = crt_Query_perf_counter();
     long long sec2 = counter2 / freq2;

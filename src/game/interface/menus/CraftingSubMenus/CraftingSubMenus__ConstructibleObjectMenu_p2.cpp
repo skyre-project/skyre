@@ -37,16 +37,16 @@ extern "C" void* DAT_1420afad0;
 extern "C" void* DAT_1420abc90;
 extern "C" void* DAT_1420abca8;
 extern "C" void* DAT_1420afab8;
-extern "C" bool sub_14025e420(BGSConstructibleObject* obj);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);
-extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);
-extern "C" long RefCountImpl_AddRef(void* p);
-extern "C" void* BSTSmartPointer_IMessageBoxCallback_assign(void* a, IMessageBoxCallback* b);
-extern "C" unsigned char MessageBoxMenu_QueueMessage(void* param_1);
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);
-extern "C" BGSSoundDescriptorForm* TESAudio_GetNoActivationSound(void);
-extern "C" void UIUtils_PlayMenuSound_92170(BGSSoundDescriptorForm* p1);
+extern "C" bool BGSConstructibleObject_PlayerHasRequiredItems(BGSConstructibleObject* obj);  // 14025e420
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
+extern "C" long RefCountImpl_AddRef(void* p);  // 140cf31e0
+extern "C" void* BSTSmartPointer_IMessageBoxCallback_assign(void* a, IMessageBoxCallback* b);  // 14091c770
+extern "C" unsigned char MessageBoxMenu_QueueMessage(void* param_1);  // 140962a90
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
+extern "C" BGSSoundDescriptorForm* TESAudio_GetNoActivationSound(void);  // 1405e9ae0
+extern "C" void UIUtils_PlayMenuSound_92170(BGSSoundDescriptorForm* p1);  // 140992170
 namespace {
 // Struct_140926900_menu: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140926900_menu {
@@ -58,8 +58,8 @@ struct Struct_140926900_menu {
 };
 static_assert(sizeof(Struct_140926900_menu) == 0x150, "Struct_140926900_menu layout");
 }
-extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateItemInfo(void* arg);
-extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);
+extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateItemInfo(void* arg);  // 1409283d0
+extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" char DAT_141971dc0[];
 
 // sub_140920e30  name: CraftingSubMenus::ConstructibleObjectMenu::ChooseItem  // src: EXE (FxDelegate callback "ChooseItem" registered by sub_14091de10, vtable slot of that class)
@@ -73,7 +73,7 @@ void CraftingSubMenus__ConstructibleObjectMenu::ChooseItem() {
         Struct_140920e30_owner* owner = (Struct_140920e30_owner*)*(long long*)&self->_handler;  // src: GUESS (medium)
         if ((int)entryIndex < owner->unk110) {
             BGSConstructibleObject* entry = (BGSConstructibleObject*)(*(long long*)(owner->unk100 + 0x10ULL * entryIndex));  // src: GUESS (medium)
-            if (sub_14025e420(entry)) {
+            if (BGSConstructibleObject_PlayerHasRequiredItems(entry)) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 MessageBoxData* allocRaw = (MessageBoxData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)

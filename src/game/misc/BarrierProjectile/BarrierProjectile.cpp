@@ -349,7 +349,7 @@ struct NodePtr {  // NiPointer (count at +8)
 };
 }
 extern "C" unsigned char Projectile_ProcessImpacts(Projectile* self);  // 1407fa910
-extern "C" void sub_1407f6c40(char* self);
+extern "C" void Projectile_ImpactData_dtor(char* self);  // 1407f6c40
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
@@ -703,7 +703,7 @@ unsigned int BarrierProjectile::ProcessImpacts() {
             break;
         Struct_1407f2c00* item = (Struct_1407f2c00*)this->impacts.item;  // src: GUESS (medium) (payload of list head)
         if (item) {
-            sub_1407f6c40((char*)item);
+            Projectile_ImpactData_dtor((char*)item);
             operator_delete_sized(item, 0x50);
             node = (clib::BSSimpleList<void*>*)this->impacts.next;
         }

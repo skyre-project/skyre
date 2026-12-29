@@ -76,7 +76,7 @@ struct Struct_140e9fc80_v9 {
 static_assert(sizeof(Struct_140e9fc80_v9) == 0x30, "Struct_140e9fc80_v9 layout");
 }
 extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* a1, unsigned short* a2, short a3, short a4);  // 140ea0510
-extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* a1, unsigned a2, unsigned a3, Struct_140ea0ae0* a4);
+extern "C" long long GFxGlyphSlotQueue_packGlyph_a0f60(GFxGlyphSlotQueue* a1, unsigned a2, unsigned a3, Struct_140ea0ae0* a4);  // 140ea0f60
 
 extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int a2, unsigned int slot /* src: GUESS (medium) */) {
     GFxGlyphSlotQueue* p = self;
@@ -126,5 +126,5 @@ extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int a2,
     *(char**)&unk0C->unk30 = unk90;
     ((Struct_140e9fc80_unk90*)p->unk90)->unk28 = (char*)unk0C;
     p->unk90 = unk0C;
-    return (GFxGlyphNode*)sub_140ea0f60(p, a2, slot, unk0C);
+    return (GFxGlyphNode*)GFxGlyphSlotQueue_packGlyph_a0f60(p, a2, slot, unk0C);
 }

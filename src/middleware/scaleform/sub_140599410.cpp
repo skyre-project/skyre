@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140599410_a1) == 0x10, "Struct_140599410_a1 layout")
 }
 
 extern "C" void InstallContent(void* tmp);  // 140599040
-extern "C" void sub_140598e00();
+extern "C" void MissingContent_DownloadNext();  // 140598e00
 
 extern "C" char sub_140599410(Struct_140599410_a1* object /* src: GUESS (low) */) {
     void* v5[2];
@@ -38,7 +38,7 @@ extern "C" char sub_140599410(Struct_140599410_a1* object /* src: GUESS (low) */
     v5[0] = object->unk00;
     v5[1] = unk08;
     InstallContent(v5);
-    sub_140598e00();
+    MissingContent_DownloadNext();
     volatile long* holder = (volatile long*)object->unk08;
     if (holder) {
         if (!_InterlockedDecrement(holder + 2)) {

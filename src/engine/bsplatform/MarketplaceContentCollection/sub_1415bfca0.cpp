@@ -1,4 +1,4 @@
-// name: MarketplaceContentCollection::MakeRecord  // src: GUESS (confidence: low) (0x100-byte record ctor in bsplatform dir; calls BSPlatformRecord ctor)
+// name: MarketplaceContentCollection::MarketplaceContentCollection  // src: GUESS (confidence: medium) (initialises the record's strings, version and arrays from a name; callers destroy it with the collection destructor)
 // Constructs a 0x100-byte record: three empty std::string-like members (+0x00/+0x20/+0x40), a BSFixedString-style
 // name at +0x60 copied from *a2 (or ""), sub-objects at +0x70/+0xb0/+0xe0, then releases the caller's *a2 buffer
 // back to the global pool and nulls it.
@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_1415bfca0_record) == 0xF8, "Struct_1415bfca0_record 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void sub_140ce7930(void* self, int id);
+extern "C" void BSPlatform_ContentVersion_ctor(void* self, int id);  // 140ce7930
 extern "C" void Struct_Struct_bf9b0(void* s);  // 1415bf9b0
 
 extern "C" char DAT_141b58020[];
@@ -86,7 +86,7 @@ extern "C" char* sub_1415bfca0(Struct_1415bfca0_record* record /* src: GUESS (me
     if (srcStr)
         nameStr = srcStr;
     BSString_Set_0d710(nameField, nameStr, 0);  // BSString::Set
-    sub_140ce7930(&record->unk70, 0);  // src: GUESS (low) (BSPlatformRecord ctor)
+    BSPlatform_ContentVersion_ctor(&record->unk70, 0);  // src: GUESS (low) (BSPlatformRecord ctor)
     BSTArrayHeapAllocator_ctor(&record->unkB0);  // src: GUESS (low)
     BSTArrayBase_ctor(&record->unkC0);  // src: GUESS (low)
     record->unkC8 = 0;

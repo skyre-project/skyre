@@ -660,7 +660,7 @@ struct ZeroArgs_1409de930 {
 }
 extern "C" unsigned long long SkyrimScript_HandlePolicy_GetHandleForFormID(char* a);  // 1409ba420
 extern "C" void sub_1409bbfc0(void* a1, unsigned long long a2, unsigned long long a3);
-extern "C" int sub_1409bc750(void* a1, unsigned long long a2);
+extern "C" int SkyrimScript_ObjectBindPolicy_HandleObjectDeletion(void* a1, unsigned long long a2);  // 1409bc750
 extern "C" unsigned long SkyrimScript_Profiler_UnregisterObjectForProfile(char* a1, unsigned long long a2);  // 1409c3e40
 extern "C" int sub_1409c3f30(char* a1, unsigned long long a2, unsigned long long a3);
 extern "C" unsigned SkyrimVM_UnregisterObjectHandle(char* a1, void* a2);  // 1409da9f0
@@ -832,7 +832,7 @@ struct Struct_1409e0990_self {
 };
 static_assert(sizeof(Struct_1409e0990_self) == 0x98, "Struct_1409e0990_self layout");
 }
-extern "C" void BSFixedString_Release_On_ae190();
+extern "C" void BSFixedString_Release_On_ae190();  // 1417ae190
 extern "C" void* vtbl_141991cd8[];
 extern "C" char* DAT_143259538;
 extern "C" int DAT_143259540;
@@ -880,7 +880,7 @@ struct AmiiboTouchArguments {
 }
 struct TESForm;
 struct Opaque_1409e1160_handle;
-extern "C" void BSFixedString_Release_On_ae120();
+extern "C" void BSFixedString_Release_On_ae120();  // 1417ae120
 extern "C" char vtbl_141991bb8[];
 extern "C" char* DAT_143259738;
 extern "C" int DAT_143259740;
@@ -915,7 +915,7 @@ struct AnimationEventArguments {
 extern "C" char* DAT_143259788;
 extern "C" int DAT_143259790;
 extern "C" void* vtbl_1419922b8[];
-extern "C" void BSFixedString_Release_On_adcc0();
+extern "C" void BSFixedString_Release_On_adcc0();  // 1417adcc0
 // 1417adcc0
 namespace {
 
@@ -1358,7 +1358,7 @@ __int64 SkyrimVM::ProcessEvent(TESUniqueIDChangeEvent* inputs__p) {
     if (target != cur) {
         SkyrimScript_Profiler_UnregisterObjectForProfile((char*)&(*(unsigned char(*)[388])(&self->objectBindPolicy.unk60.entries)), target);
         SkyrimVM_UnregisterObjectHandle((char*)self - 0x170, (void*)target);
-        sub_1409bc750(targetRegistry, target);
+        SkyrimScript_ObjectBindPolicy_HandleObjectDeletion(targetRegistry, target);
     }
 
     if (isZero0) {

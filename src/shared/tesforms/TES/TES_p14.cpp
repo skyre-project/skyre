@@ -144,7 +144,7 @@ extern "C" void TESObjectCELL_UpdateGrassFade(char* p1);  // 1402cb300
 extern "C" void sub_1402cb270(TESForm*);
 typedef unsigned int u32;
 typedef unsigned long long u64;
-extern "C" void sub_140291f50(void* p);
+extern "C" void BGSLargeRefData_DemoteAllLargeRefs(void* p);  // 140291f50
 extern "C" bool TESObjectCELL_IsReferenceListLocked(long long o);  // 1402c9600
 extern "C" void BSTextureDB_PurgeUnusedTextures(int v);  // 140fd6590
 extern "C" void ProcessLists_ProcessInitPackageLocationsQueue_7d7b0(void* p);  // 14077d7b0
@@ -239,7 +239,7 @@ struct Struct_1401a71c0_self {
 static_assert(sizeof(Struct_1401a71c0_self) == 0x150, "Struct_1401a71c0_self layout");
 }
 extern "C" void* TESWorldSpace_GetMapNameForLocation(void* p, void* a2);  // 14030e510
-extern "C" void* sub_14020d060(void* out, const char* name);
+extern "C" void* BGSLocalizedString_ctor_0d060(void* out, const char* name);  // 14020d060
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -777,7 +777,7 @@ void TES::ReloadGridCells(Struct_1401a0450* unused, char full) {
             terrainManager->Update((float*)&((NiCamera*)worldCamera)->world.translate.x, (unsigned int*)&one);
             ((void (*)(void*, u32, u32))(*(GridCellArray_vtbl**)(this->gridCells))->SetCenter)(this->gridCells, this->currentGridX, this->currentGridY);
             TESWorldSpace* worldSpaceNow = (TESWorldSpace*)(*(long long*)&this->worldSpace);  // src: GUESS (medium) (same field re-read after the calls above)
-            if (worldSpaceNow) sub_140291f50((char*)&worldSpaceNow->largeRefData);
+            if (worldSpaceNow) BGSLargeRefData_DemoteAllLargeRefs((char*)&worldSpaceNow->largeRefData);
             int exteriorCount = g_TES_index;  // src: GUESS (medium) (loop bound for exteriorBuffer)
             for (u32 idx = 0; idx < (u32)exteriorCount; ++idx) {  // src: GUESS (medium)
                 Struct_1401aadc0_ref* ref = (Struct_1401aadc0_ref*)((long long*)this->exteriorBuffer)[idx];  // src: GUESS (medium)
@@ -954,7 +954,7 @@ unsigned long long TES::FreeExteriorBuffer(unsigned char flag /* src: GUESS (med
     SKD_FN(1401ab800);
     u64 released = 0;  // src: GUESS (high) -- counts released entries, returned
     if (flag == 0 && this->worldSpace != nullptr) {
-        sub_140291f50(((Struct_1401ab800_item*)this->worldSpace)->unk250);
+        BGSLargeRefData_DemoteAllLargeRefs(((Struct_1401ab800_item*)this->worldSpace)->unk250);
     }
     unsigned long long lim = (*(unsigned int*)&g_TES_index);  // src: GUESS (medium) -- slot count
     u64 i = 0;  // src: GUESS (high) -- loop index
@@ -1142,7 +1142,7 @@ void* TES::GetThreadLocalSingleton(void* context__p, TESWorldSpace* cached /* sr
     crt_Init_thread_header(&TESNPC_InitializeData_guard);
     if (TESNPC_InitializeData_guard != -1)
         return g_BGSLocalizedString;
-    sub_14020d060(g_BGSLocalizedString, str_Empty_19);
+    BGSLocalizedString_ctor_0d060(g_BGSLocalizedString, str_Empty_19);
     crt_atexit(BSFixedString_Release_On_3dc30);
     crt_Init_thread_footer(&TESNPC_InitializeData_guard);
     return g_BGSLocalizedString;
@@ -1178,9 +1178,9 @@ long long TES::ClearPersistentRef3DInLoadedCells() {
     return result;
 }
 
-// sub_1401a73c0  name: TES::QueueEventIfValid  // src: GUESS (confidence: low) (null-checks form, then forwards it with a global singleton and flag true to sub_1402a1b90)
+// sub_1401a73c0  name: TES::PreloadInterior  // src: GUESS (confidence: medium) (queues loading of the interior cell behind a door; FO4 TES has PreloadInteriorTESObjectCELL*)
 // sub_1401a73c0: forwards non-null second argument to sub_1402a1b90 with global singleton DAT_1431a57b8
-void TES::QueueEventIfValid(TESForm* form /* src: GUESS (high) */) {
+void TES::PreloadInterior(TESForm* form /* src: GUESS (high) */) {
     SKD_FN(1401a73c0);
     if (form)
         ExteriorCellLoader_QueueCellLoad_a1b90(pExteriorCellLoader, form, true);

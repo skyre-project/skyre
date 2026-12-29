@@ -69,7 +69,7 @@ extern "C" char DAT_1418d7c30[];
 extern "C" void* ITempEffectFactory_UnregisterFactory(unsigned char slot) throw(...);  // 1404a97c0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" void sub_1404b8a50(char* self, void* obj);
+extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(char* self, void* obj);  // 1404b8a50
 extern "C" char DAT_1418d8818[];
 extern "C" char DAT_1418d89d8[];
 extern "C" char DAT_14331d790[];
@@ -432,7 +432,7 @@ BSTerrainEffect* ConcreteTempEffectFactory::Create_BSTerrainEffect() {
         p->physicsWorld = 0;
         p->collisionFilter = 0;
         p->followNode = 0;
-        sub_1404b8a50(g_pPlayer + 0x390, &static_cast<BSTEventSinkT<PositionPlayerEvent>&>(*p));
+        BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, &static_cast<BSTEventSinkT<PositionPlayerEvent>&>(*p));
         return p;
     }
     return p;

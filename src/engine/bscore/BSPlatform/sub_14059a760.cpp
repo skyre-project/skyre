@@ -29,16 +29,16 @@ extern "C" void* DAT_1432049c0;
 extern "C" void* DAT_143210fb0;
 
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
-extern "C" unsigned char sub_141257a10(char* a, char* b);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
+extern "C" unsigned char BSPlatform_BSBethesdaPlatform_IsValidDownloadRecord(char* a, char* b);  // 141257a10
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" void sub_1405971f0(void* p, unsigned int v);
+extern "C" void NotifyContentInstallResult(void* p, unsigned int v);  // 1405971f0
 extern "C" unsigned long long BNETRequester_StartRequest_f6640(void* ctx, unsigned int n, const void* a, void* b);  // 1405f6640
 extern "C" void sub_140597590(void* p, long long v);
 extern "C" void MarketplaceMenu_ShowError(void* p, unsigned int v);  // 14057f5d0
-extern "C" long long ReleaseSharedControlBlock_75800(void* p);
-extern "C" int sub_14059a2f0(void* pair, void* r, const void* out);
+extern "C" long long ReleaseSharedControlBlock_75800(void* p);  // 140575800
+extern "C" int GetDownloadFromResponse(void* pair, void* r, const void* out);  // 14059a2f0
 
 extern "C" char sub_14059a760(Struct_140575800* pair /* src: GUESS (medium) */) {
     struct {
@@ -59,17 +59,17 @@ extern "C" char sub_14059a760(Struct_140575800* pair /* src: GUESS (medium) */) 
     }
     keyPair.p = pair->unk00;
     keyPair.q = secondRef;
-    int status = sub_14059a2f0(&keyPair, &rec, &errMsg);  // src: GUESS (low)
+    int status = GetDownloadFromResponse(&keyPair, &rec, &errMsg);  // src: GUESS (low)
     if (status >= -3) {
         if (status <= -2) {
             Rec* tmp = (Rec*)BSPlatform_ContentId_ContentId_Copy(buf, &rec);
-            sub_1405971f0(tmp, 0xFFFFFFF5u);
+            NotifyContentInstallResult(tmp, 0xFFFFFFF5u);
         } else if (status == -1) {
             BSPlatform_ContentId_dtor(&rec);
             ReleaseSharedControlBlock_75800(pair);
             return 0;
         } else if (status == 0) {
-            MarketplaceContent* obj = sub_1405869a0(&rec);  // src: GUESS (medium)
+            MarketplaceContent* obj = FindMarketplaceContent(&rec);  // src: GUESS (medium)
             bool failed = true;  // src: GUESS (medium)
             if (obj) {
                 const char* fileName = str_Empty_19;  // src: GUESS (medium)
@@ -77,7 +77,7 @@ extern "C" char sub_14059a760(Struct_140575800* pair /* src: GUESS (medium) */) 
                 const char* objName = (const char*)obj->unk98;  // src: GUESS (medium)
                 if (objName)
                     fileName = objName;
-                if (sub_141257a10((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)fileName)) {
+                if (BSPlatform_BSBethesdaPlatform_IsValidDownloadRecord((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)fileName)) {
                     if (rec.name)
                         recName = rec.name;
                     long long res = BNETRequester_StartRequest_f6640(g_pRequester, 0x100, recName, (void*)fileName);  // src: GUESS (low)

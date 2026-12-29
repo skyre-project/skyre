@@ -16,7 +16,7 @@
 #include "global_names.h"  // global names
 #include "types/Struct_140811b70.h"
 #include "types/_nested.h"
-extern "C" unsigned int* BSReadWriteLock_ctor(void* p);
+extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 extern "C" char DAT_1420b9708[];
 namespace {
 // Struct_140812240_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -43,13 +43,13 @@ struct Struct_140812240_node {
 };
 static_assert(sizeof(Struct_140812240_node) == 0x18, "Struct_140812240_node layout");
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder /* src: GUESS (low) */);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void BSCRC32_CRC_4Bytes(void* out /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */);
-extern "C" void BSReadWriteLock_LockForRead(void* lock /* src: GUESS (low) */);
-extern "C" void BSReadWriteLock_UnlockForRead(void* p /* src: GUESS (low) */);
-extern "C" void* sub_140811630(void* out /* src: GUESS (low) */, const void* key /* src: GUESS (low) */);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder /* src: GUESS (low) */);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void BSCRC32_CRC_4Bytes(void* out /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */);  // 140ce2570
+extern "C" void BSReadWriteLock_LockForRead(void* lock /* src: GUESS (low) */);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* p /* src: GUESS (low) */);  // 140ce3510
+extern "C" void* CombatCoverReservation_ctor(void* out /* src: GUESS (low) */, const void* key /* src: GUESS (low) */);  // 140811630
 extern "C" bool sub_1408116f0(void* obj /* src: GUESS (low) */, void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);
 namespace {
 struct LockGuard {
@@ -90,13 +90,13 @@ struct IAllocatorFunctor {
     void* vtbl;
 };
 }
-extern "C" void CombatCoverReservation_ReserveCoverSegment(void* a1, void* a2, unsigned int a3, float a4);
-extern "C" char BSTHashMap_Insert_12900(void* a1, void* a2, void* a3);
-extern "C" CombatCoverLocation* CombatCoverLocation_ctor(void* a1, const void* a2, const void* a3, float a4);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" void BSReadWriteLock_LockForWrite(void* lock);
-extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
+extern "C" void CombatCoverReservation_ReserveCoverSegment(void* a1, void* a2, unsigned int a3, float a4);  // 140811ed0
+extern "C" char BSTHashMap_Insert_12900(void* a1, void* a2, void* a3);  // 140812900
+extern "C" CombatCoverLocation* CombatCoverLocation_ctor(void* a1, const void* a2, const void* a3, float a4);  // 140814900
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
+extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" float DAT_141b5be14;
@@ -136,7 +136,7 @@ struct Obj70 {
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Obj70(char* a2) {
-        ((void* (*)(void* a1, const void* a2))sub_140811630)(this, a2);
+        ((void* (*)(void* a1, const void* a2))CombatCoverReservation_ctor)(this, a2);
     }
 };
 
@@ -168,8 +168,8 @@ struct Struct_140812630_scatter {
 };
 static_assert(sizeof(Struct_140812630_scatter) == 0x38, "Struct_140812630_scatter layout");
 }
-extern "C" bool CombatCoverReservation_UnreserveCover(void* a1, CombatCoverLocation* a2);
-extern "C" void operator_delete_sized(void* aw1, unsigned long long size);
+extern "C" bool CombatCoverReservation_UnreserveCover(void* a1, CombatCoverLocation* a2);  // 140811b70
+extern "C" void operator_delete_sized(void* aw1, unsigned long long size);  // 1415a743c
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
 namespace {
@@ -245,7 +245,7 @@ bool CombatCoverMap::FindCoverReservations(Struct_140811630* keySource /* src: G
         } obj;  // src: GUESS (medium)
         static_assert(sizeof(obj) == 0x70, "retail size");
         char(&scratchBuf)[88] = obj.scratch;  // src: GUESS (low)
-        sub_140811630(&obj, keySource);
+        CombatCoverReservation_ctor(&obj, keySource);
         result = sub_1408116f0(&obj, argA, argB);
         void*(&arrayRef)[2] = obj.scratchArray;  // src: GUESS (low)
         unsigned(&sizeRef)[2] = obj.scratchSize;  // src: GUESS (low)

@@ -7,7 +7,7 @@ struct PtrVec;
 extern "C" void* GetLocalizedDownloadingString();  // 14059b120
 extern "C" int snprintf_9b5e0(char* Buffer, unsigned long long BufferCount, char* Format, ...);  // 14059b5e0
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 extern "C" void* DAT_143210f18;
@@ -54,5 +54,5 @@ extern "C" void sub_140597ee0(unsigned code /* src: GUESS (medium) */, int value
     statusVec.e = 0;
     char* bufPtr = Buffer;  // src: GUESS (medium)
     vector_void_ptr_Emplace_reallocate(&statusVec, nullptr, &bufPtr);
-    sub_1415bb460(code, &statusVec, 0);
+    BSPlatform_DispatchListenerEvent(code, &statusVec, 0);
 }

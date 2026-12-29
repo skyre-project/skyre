@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* std_Uninitialized_copy_0x380(void* a1, char* a2, char* a3, char* a4);  // 141268c20
-extern "C" void sub_14126ef60(char* a1) noexcept;
+extern "C" void bnet_Catalog_Price_dtor_6ef60(char* a1) noexcept;  // 14126ef60
 extern "C" char std_vector_Buy_736f0(long long* a1, unsigned long long a2, long long a3);  // 1412736f0
 extern "C" void std_copy_645d0(char* first, char* last, char* dest, void* tag);  // 1412645d0
 extern "C" __declspec(noreturn) void std_vector_Xlen_742a0();
@@ -36,7 +36,7 @@ extern "C" void sub_141264070(long long* a1, char* a2, char* a3) {
         if (first) {
             for (char* p = first; p != last; p += 0x380) {
                 if (p) {
-                    sub_14126ef60(p);
+                    bnet_Catalog_Price_dtor_6ef60(p);
                 }
             }
             first = (char*)a1[0];
@@ -59,7 +59,7 @@ extern "C" void sub_141264070(long long* a1, char* a2, char* a3) {
         char* cur_last = (char*)a1[1];
         for (char* p = new_last; p != cur_last; p += 0x380) {
             if (p) {
-                sub_14126ef60(p);
+                bnet_Catalog_Price_dtor_6ef60(p);
             }
         }
         a1[1] = (long long)new_last;

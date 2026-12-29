@@ -282,7 +282,7 @@ extern "C" int DAT_14209deb4;
 extern "C" int DAT_14209deb8;
 extern "C" char* DAT_14209dec0;
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" void sub_1403f5a10(char* self, int flag);
+extern "C" void TESTopicInfo_SetSpeaker(char* self, int flag);  // 1403f5a10
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" void BGSStoryManagerNodeBase_InitializeData(BGSStoryManagerNodeBase* self);  // 1405360f0
@@ -751,8 +751,8 @@ TESForm* ConcreteFormFactory::CreateImpl_TESTopicInfo() {
         }
     }
 LABEL_19:
-    sub_1403f5a10((char*)topicInfo, 0);  // src: GUESS (low)
-    topicInfo->UpdateInfoLookupEntry(0);  // src: GUESS (low)
+    TESTopicInfo_SetSpeaker((char*)topicInfo, 0);  // src: GUESS (low)
+    topicInfo->SetWalkAwayTopic(0);  // src: GUESS (low)
     return topicInfo;  // src: GUESS (low)
 }
 

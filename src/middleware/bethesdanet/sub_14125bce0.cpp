@@ -36,7 +36,7 @@ extern "C" uint32_t sub_14125bce0(char* a1) {
 
     uint32_t res = 0;
     LocalBSString s;
-    FormatString_27190(&s, "%s%s%s", DAT_1420d4e20, DAT_1420d4e10, DAT_1420d4e20);
+    FormatString_27190(&s, "%s%s%s", g_pszContentIdSeparator, DAT_1420d4e10, g_pszContentIdSeparator);
 
     char* def = &str_Empty_19;
     char* arg = def;
@@ -45,7 +45,7 @@ extern "C" uint32_t sub_14125bce0(char* a1) {
         arg = buf;
 
     if (!BSstristr(a1, arg)) {
-        FormatString_27190(&s, "%s%s%s", DAT_1420d4e20, DAT_1420d4e18, DAT_1420d4e20);
+        FormatString_27190(&s, "%s%s%s", g_pszContentIdSeparator, g_pszContentSortFolderTC, g_pszContentIdSeparator);
         buf = s.data;
         if (buf)
             def = buf;

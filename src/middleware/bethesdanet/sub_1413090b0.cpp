@@ -1,4 +1,4 @@
-// name: bnet::Session::SetAuthInfo_Locked  // src: GUESS (confidence: low) (Swap lock-guarded handler pair at this+0x20/0x28 with a2, invoke old handler, then tail-call bnet::SharedState::Leave(this+0x40))
+// name: bnet::Session::SetAuthInfo_Locked  // src: GUESS (confidence: medium) (swaps in the login or refresh answer at +0x20 under the lock; callers are login and SessionRefresh)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Swap lock-guarded handler pair at this+0x20/0x28 with a2, invoke old handler, then tail-call sub_141387180(this+0x40).
 

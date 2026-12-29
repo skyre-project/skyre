@@ -37,8 +37,8 @@ struct Struct_1401a1340_oldGrid {
 };
 static_assert(sizeof(Struct_1401a1340_oldGrid) == 0x8, "Struct_1401a1340_oldGrid layout");
 }
-extern "C" bool GridArray_SetCenter(GridArray*, unsigned int, unsigned int);
-extern "C" u64* GridCellArray_Get(void*, unsigned, unsigned);
+extern "C" bool GridArray_SetCenter(GridArray*, unsigned int, unsigned int);  // 140226ce0
+extern "C" u64* GridCellArray_Get(void*, unsigned, unsigned);  // 140227120
 extern "C" unsigned DAT_142079eb0;
 namespace {
 // Struct_1401a7df0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -58,11 +58,11 @@ static_assert(sizeof(Struct_1401a83d0_slot) == 0x8, "Struct_1401a83d0_slot layou
 }
 struct TESDataHandler;
 extern "C" extern "C" QueuedFile* QueuedFile_ctor(QueuedFile*, int, QueuedReference*);  // 140fc7900
-extern "C" char* TESDataHandler_GetAddonNode(void*, unsigned);
-extern "C" void TESModel_QueueChildData(void*, void*, unsigned);
-extern "C" void* BSAutoQueuedResourceCollection_arrow_b3120(void*);
-extern "C" void sub_1401d1790(void*, void*, void*);
-extern "C" void QueuedFile_QueueMe(void*);
+extern "C" char* TESDataHandler_GetAddonNode(void*, unsigned);  // 1401ba9d0
+extern "C" void TESModel_QueueChildData(void*, void*, unsigned);  // 1401eb580
+extern "C" void* BSAutoQueuedResourceCollection_arrow_b3120(void*);  // 1401b3120
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void*, void*, void*);  // 1401d1790
+extern "C" void QueuedFile_QueueMe(void*);  // 140fc7a60
 extern "C" extern char vtbl_1417f41d0[];
 extern "C" extern TESDataHandler* DAT_14219ded8;
 extern "C" __declspec(thread) unsigned h10_tls5d4;
@@ -93,7 +93,7 @@ static __forceinline void queueFrom(char* source /* src: GUESS (medium) */,
 extern "C" {
 void* NiObject_Clone_dc850(void*);  // NiObject::Clone
 void EHVectorConstructorIterator(void*, u64, u64, void*, void*);  // _eh_vector_constructor_iterator_
-extern "C" void* sub_14017b040(void* self);
+extern "C" void* NiPointer_ctor_7b040(void* self);  // 14017b040
 extern "C" long long NiSmartPointerRelease(void* a1);  // 140152030
 }
 struct RegNode : MMObj {
@@ -210,7 +210,7 @@ void TES::PreloadAddonNodes() {
                     request.b = 3;
                     request.c = 0x1010001;
                     Struct_1401a83d0_slot* slot = (Struct_1401a83d0_slot*)BSAutoQueuedResourceCollection_arrow_b3120(&coll);  // src: GUESS (low) (slot returned by the handle getter)
-                    sub_1401d1790(slot->unk00, &static_cast<TESModelTextureSwap&>(*formRec), &request);
+                    TESModelDB_TESQueuedHandles_AddRequest(slot->unk00, &static_cast<TESModelTextureSwap&>(*formRec), &request);
                 } else {
                     formRec->AddMasterParticleSystemToManager(0);
                 }
@@ -295,7 +295,7 @@ void TES::AddTemporaryParticleObjectToCache(void* src__p) {
     if (blk) {
         *blk = 3;
         tbl = (RefObj**)(blk + 1);
-        EHVectorConstructorIterator(tbl, 8, 3, (void*)sub_14017b040, (void*)NiSmartPointerRelease);
+        EHVectorConstructorIterator(tbl, 8, 3, (void*)NiPointer_ctor_7b040, (void*)NiSmartPointerRelease);
     }
     node->tbl = (u64)tbl;
     assignRef(&tbl[0], src);

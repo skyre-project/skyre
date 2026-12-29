@@ -16,7 +16,7 @@ struct Struct_140d2bcb0_self {
 static_assert(sizeof(Struct_140d2bcb0_self) == 0x20, "Struct_140d2bcb0_self layout");
 }
 
-extern "C" void sub_140d1ad40(void* ctx, const char* fmt, void* args, void* extra);
+extern "C" void G_Format(void* ctx, const char* fmt, void* args, void* extra);  // 140d1ad40
 
 extern "C" void sub_140d2bcb0(Struct_140d2bcb0_self* a1, const char* pfmt /* src: GUESS (medium) */, ...) {
     va_list va;
@@ -52,7 +52,7 @@ extern "C" void sub_140d2bcb0(Struct_140d2bcb0_self* a1, const char* pfmt /* src
             formatContext = 2;
             formatArgs[1] = curPosition;
             bufferSize = 0x100;
-            sub_140d1ad40(&formatContext, "{0} : {1}\n", formatArgs, &self->unk18);
+            G_Format(&formatContext, "{0} : {1}\n", formatArgs, &self->unk18);
             unk08 = self->unk08;
             outputText = messageBuffer;
         } else {

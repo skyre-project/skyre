@@ -1,4 +1,4 @@
-// name: IsPointBehindPlane  // src: GUESS (confidence: low) (dots point - origin with a normal from planeBasis[0] and compares to a threshold, returning bool)
+// name: hkSimplexSolverSolveTest1d  // src: GUESS (confidence: high) (tests relative velocity against a surface plane with an epsilon; the solver's active plane check calls it)
 // sub_140c2e130: tests whether dot3(*queryPoint - planeBasis[1], planeBasis[0]) < DAT_1417eab78 and writes result to *isBehind
 #include <intrin.h>
 #include "global_names.h"  // global names

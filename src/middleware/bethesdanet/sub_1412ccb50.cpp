@@ -3,6 +3,7 @@
 #include <string.h>
 #include "bs_game_types.h"
 #include "msvc_std.h"
+#include "global_names.h"
 
 struct NamePair {
     BSString node;                      // 00
@@ -40,7 +41,7 @@ static __forceinline Node* FindNode(Node* first, const char* name) {
 }
 
 extern "C" void sub_1412ccb50(const Registry* self) {
-    for (const NamePair* pair = DAT_143355c60; (long long)pair < (long long)DAT_143356180; ++pair) {
+    for (const NamePair* pair = g_ModTagToCategoryTable; (long long)pair < (long long)g_DefaultModCategories; ++pair) {
         const char* nodeName = TextOf(pair->node.text);
         Record* record = sub_1412ce3f0(TextOf(pair->record.text), self->records);
         if (!record)

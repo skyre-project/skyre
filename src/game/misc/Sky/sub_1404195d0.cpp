@@ -1,4 +1,4 @@
-// name: BSSimpleList<SkySound *>::~BSSimpleList<SkySound *>  // src: FO4_PDB (??1?$BSSimpleList@PEAVSkySound@@@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 13.4, 8.6 above the next one)
+// name: BSSimpleList<SkySound*>::~BSSimpleList  // src: GUESS (confidence: high) (frees the chain of 0x10 nodes and clears the head; Sky runs it on its sound list nodes)
 // sub_1404195d0 -- intrusive singly-linked list clear (next at +8): unlink each node, run the node dtor (recursive clear) and sized-free 0x10.
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void sub_1404195d0(void* listHead /* src: GUESS (high) */);

@@ -1,6 +1,7 @@
 // name: bnet::Task::~Task_1413b3a60  // src: GUESS (confidence: medium) (sets the vtables 141b05260, 141b052b0 and 141b052c0, clears the subscription, releases the request and destroys the base)
 // sub_1413b3a60: vtable/member reset for a 0x18-element subobject array owner; tail-calls sub_1413825b0.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413b3a60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -40,10 +41,10 @@ extern "C" void* sub_1413b3a60(Struct_1413b3a60_self* self) {
     if (f)
         f(self->unk148);
     self->unk148 = nullptr;
-    self->unk120 = DAT_141ae8920;
+    self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = DAT_141ae63e8;
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     return 0;
 }

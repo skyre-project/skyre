@@ -1,4 +1,4 @@
-// name: GetStaticPairSingleton  // src: GUESS (confidence: low) (function-local static guarded by MSVC thread-safe init, constructs three-pair object once and return)
+// name: ContractedDisease::GetEventSource  // src: GUESS (confidence: high) (Guarded static event source; sent with the contracted disease message, the ContractedDisease statistic counter registers there)
 // sub_1406d1660 -- function-local static getter for the 3-pair object at 143243d00 (pairs built by
 // sub_140ce0cb0 / sub_140ce0970), under the MSVC thread-safe-static guard 143243d58.
 #include <new>

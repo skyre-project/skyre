@@ -4,6 +4,7 @@
 #include "types/GFxASCharacter.h"
 #include "types/GASPagedStack_GASValue_32.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d32620_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -98,7 +99,7 @@ extern "C" char sub_140d32620(GFxASCharacter* self, void (*function)(void*), Str
     CbFrame f;
     f.buf = buffer;
     f.count = count;
-    f.vt = DAT_141a23588;
+    f.vt = GASFnCall_vftable;
     f.ref = (long long*)&self->unk98;
     f.lo = 0;
     f.hi = 0;
@@ -107,7 +108,7 @@ extern "C" char sub_140d32620(GFxASCharacter* self, void (*function)(void*), Str
     f.idx = unk08;
     function(&f);
     unsigned char flags = f.flags;
-    f.vt = DAT_141a23588;
+    f.vt = GASFnCall_vftable;
     if ((flags & 2) == 0) {
         Struct_140d32620_v19* lo = (Struct_140d32620_v19*)f.lo;
         if (lo) {

@@ -47,8 +47,8 @@ struct Struct_140ecbdb0_newNode {
 static_assert(sizeof(Struct_140ecbdb0_newNode) == 0x400, "Struct_140ecbdb0_newNode layout");
 }
 extern "C" void crt_memcpy_s_0c240(void*, unsigned long long, const void*, unsigned long long);  // 14010c240
-extern "C" void sub_140ecca80(void*, unsigned int, int);
-extern "C" void sub_140ecc140(void*, unsigned, void*, unsigned, unsigned);
+extern "C" void BSResource_BPlusTree_ShiftEntriesUp(void*, unsigned int, int);  // 140ecca80
+extern "C" void BSResource_BPlusTree_CopyEntries(void*, unsigned, void*, unsigned, unsigned);  // 140ecc140
 static __forceinline void Move8(unsigned* d, Struct_140ecbdb0_Move8_s* s) {
     unsigned long long t = ((unsigned long long)s->unk04 << 32) | *(const unsigned*)s;
     d[0] = t;
@@ -87,7 +87,7 @@ extern "C" void sub_140ecbdb0(Struct_140ecbdb0_newNode* newNode /* src: GUESS (m
         pushedChild = fullNode->unk320;
         crt_memcpy_s_0c240(newNode, 0x12C, ((Struct_140ecbdb0_fullNode_2*)fullNode)->unk12C, 0x12C);
         crt_memcpy_s_0c240(&newNode->unk260, 0xC8, &fullNode->unk328, 0xC8);
-        sub_140ecca80(fullNode, insertSlot, 0x18);
+        BSResource_BPlusTree_ShiftEntriesUp(fullNode, insertSlot, 0x18);
         unsigned long long slotOff = 3ull * insertSlot;  // src: GUESS (low)
         ((unsigned*)fullNode)[slotOff] = oldKey0;
         *(unsigned*)&((Struct_140ecbdb0_fullNode_a*)fullNode)->unk04[slotOff] = oldKey1;
@@ -103,16 +103,16 @@ extern "C" void sub_140ecbdb0(Struct_140ecbdb0_newNode* newNode /* src: GUESS (m
             midKey[2] = fullNode->unk134;
             Move8(midKey, (Struct_140ecbdb0_Move8_s*)((Struct_140ecbdb0_fullNode_2*)fullNode)->unk12C);
             pushedChild = fullNode->unk328;
-            sub_140ecc140(newNode, 0, fullNode, 0x1A, insertSlot - 0x1A);
+            BSResource_BPlusTree_CopyEntries(newNode, 0, fullNode, 0x1A, insertSlot - 0x1A);
             unsigned long long slotOff = 3ull * (insertSlot - 0x1A);  // src: GUESS (low)
             splitIdx = insertSlot - 0x19;
             ((unsigned*)newNode)[slotOff] = keyA0;
             *(unsigned*)&((Struct_140ecbdb0_newNode_a*)newNode)->unk04[slotOff] = keyA1;
             *(unsigned*)&((Struct_140ecbdb0_newNode_a*)newNode)->unk08[slotOff] = keyA2;
             ((Struct_140ecbdb0_newNode_a*)newNode)->unk258[tailIdx] = midChild;
-            if ((unsigned)tailIdx < 0x19) sub_140ecc140(newNode, splitIdx, fullNode, splitIdx + 0x19, 0x19 - splitIdx);
+            if ((unsigned)tailIdx < 0x19) BSResource_BPlusTree_CopyEntries(newNode, splitIdx, fullNode, splitIdx + 0x19, 0x19 - splitIdx);
         } else {
-            sub_140ecc140(newNode, splitIdx, fullNode, splitIdx + 0x19, 0x19 - splitIdx);
+            BSResource_BPlusTree_CopyEntries(newNode, splitIdx, fullNode, splitIdx + 0x19, 0x19 - splitIdx);
         }
     }
     newNode->unk3FC = 0x19;

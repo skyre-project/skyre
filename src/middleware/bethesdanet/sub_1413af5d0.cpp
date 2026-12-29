@@ -16,7 +16,7 @@ struct Holder {
     void* (*fn)(void*);
 };
 
-extern "C" void sub_141382d60(char* thisAdj, Holder* h);
+extern "C" void bnet_TaskList_AddTask(char* thisAdj, Holder* h);  // 141382d60
 extern "C" void* bnet_unknown_GetShared(char* self, void* out);  // 141305a60
 
 namespace {
@@ -47,7 +47,7 @@ extern "C" void* sub_1413af5d0(Struct_1413af5d0_a1* a1, Holder* a2) {
         Holder tmp = *a2;
         a2->obj = 0;
         a2->fn = 0;
-        sub_141382d60((char*)a1, &tmp);
+        bnet_TaskList_AddTask((char*)a1, &tmp);
         result = (void*)a2->fn;
         if (result)
             result = a2->fn(a2->obj);

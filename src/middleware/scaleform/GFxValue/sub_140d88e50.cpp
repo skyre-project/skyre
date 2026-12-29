@@ -7,6 +7,7 @@
 #include "types/GASFnCall.h"
 #include "types/GVClass_141a2c670.h"
 #include "types/GASGlobalContext.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d88e50_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -156,6 +157,6 @@ extern "C" long long sub_140d88e50(GASFnCall* fnCall) {
             GRefCountBaseGC_323_ReleaseInternal((char*)arrayObject);
         }
     }
-    arr[0] = DAT_141a2dc58;
+    arr[0] = GFxMovieDef_ResourceVisitor_vftable;
     return GHash_GString_GString_Destructor(&fontnames);
 }

@@ -58,7 +58,7 @@ static __forceinline __m128 BodyVector(const unsigned char* bodies, const unsign
 }
 }  // namespace
 
-extern "C" void sub_140c54f40(bool notLast, Struct_140c54760_link* link, const unsigned char* record, __m128i* scratch,
+extern "C" void hkPoweredChain_ComputeLuDecompositionForOneRow(bool notLast, Struct_140c54760_link* link, const unsigned char* record, __m128i* scratch,
                               __m128i** scratchTop);
 
 extern "C" void sub_140c54760(int count /* src: GUESS (high) */, const float* params /* src: GUESS (medium) */,
@@ -154,7 +154,7 @@ extern "C" void sub_140c54760(int count /* src: GUESS (high) */, const float* pa
 
     int remaining = count - 1;
     for (int i = 0; i < count; ++i) {
-        sub_140c54f40(remaining != 0, &links[i], records + i * 0x40, scratch, &scratchTop);
+        hkPoweredChain_ComputeLuDecompositionForOneRow(remaining != 0, &links[i], records + i * 0x40, scratch, &scratchTop);
         --remaining;
     }
 }

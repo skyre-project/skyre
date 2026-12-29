@@ -28,7 +28,7 @@ extern "C" char DAT_141a28cb0[];
 
 extern "C" GASActionBuffer* sub_140d1c1c0(GASActionBuffer* self, void** stringContext, char* pbufferData) {
     *(void* volatile*)self = GRefCountImplCore_vftable;
-    *(void**)self = DAT_141a28cb0;
+    *(void**)self = GASActionBuffer_vftable;
     self->RefCount = 1;
     if (pbufferData)
         RefCountImpl_AddRef(pbufferData);

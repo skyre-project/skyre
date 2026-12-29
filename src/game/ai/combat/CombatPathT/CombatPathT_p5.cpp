@@ -77,7 +77,7 @@ extern "C" void CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGa
 extern "C" void CombatPathDestinationRef_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408dbfe0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" unsigned int CombatPathDestinationRef_Update(CombatPath* a, void* b);  // 1408dbeb0
-extern "C" char sub_1408da4d0(void* p);
+extern "C" char CombatPath_UpdateRequest(void* p);  // 1408da4d0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, void* param_2);  // 1406a56b0
 extern "C" void* DAT_143254a80;
@@ -96,7 +96,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 struct VObj_140894ac0;
 extern "C" void CombatPathingGoalPolicyFindTargetLocation_SaveGame(void* a, void* b);  // 14085d1f0
 extern "C" void* CombatData_Load(void* self, BGSLoadGameBuffer* r);  // 14089e220
-extern "C" char* sub_14089c4b0(void* dst, void* src);
+extern "C" char* CombatPathingSearchPolicyFlank_ctor(void* dst, void* src);  // 14089c4b0
 extern "C" char DAT_14195c948[];
 extern "C" char DAT_14195c8d8[];
 extern "C" void sub_14089c800(void* p);

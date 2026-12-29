@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140e3af10_owner) == 0x28, "Struct_140e3af10_owner la
 }
 namespace {
 }
-extern "C" unsigned long long* sub_140e40730(IntervalRangeArray*, void*, void*);
+extern "C" unsigned long long* GRangeDataArray_GetIteratorByNearestIndex(IntervalRangeArray*, void*, void*);  // 140e40730
 namespace {
 struct Buffer {
     uint16_t* data;
@@ -57,7 +57,7 @@ long long* GParagraph__CharactersIterator::CharactersIterator(void* owner__p, lo
     self->unk10 = 0;
     self->rangeArray = (long long)&owner->unk20;
     // BSTArrayBase::GetClampedIterator (sub_140e40730)
-    sub_140e40730((IntervalRangeArray*)&owner->unk20, &self->iteratorArray, (void*)n);
+    GRangeDataArray_GetIteratorByNearestIndex((IntervalRangeArray*)&owner->unk20, &self->iteratorArray, (void*)n);
     self->unk30 = (long long)owner;
     self->textPosition = n;
     unsigned long long idx = self->rangeIndex;  // src: GUESS (medium) current chunk index

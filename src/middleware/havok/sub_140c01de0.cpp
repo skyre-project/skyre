@@ -14,7 +14,7 @@ extern "C" __m128 DAT_1419ba670;
 extern "C" float sub_140c01de0() {
     float lo = kFloat_10;
     s64 count = 0x17;
-    float hi = DAT_141a0d850;
+    float hi = kFloat_11;
     float half = kFloat_0p5_copy3;
     __m128 mul_v = kVec4_1;
     __m128 add_v = kVec4_Zero_copy2;
@@ -34,5 +34,5 @@ extern "C" float sub_140c01de0() {
         --count;
     } while (count != 0);
 
-    return (hi + lo) * half - DAT_141a0d850;
+    return (hi + lo) * half - kFloat_11;
 }

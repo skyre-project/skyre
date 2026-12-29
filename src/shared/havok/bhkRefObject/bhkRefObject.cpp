@@ -277,7 +277,7 @@ extern "C" float DAT_1419ba8c0[];
 extern "C" char DAT_1420d1a10[];
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, hkpWorldObject* self, int key);  // 141047d80
-extern "C" char* sub_1402fa1f0(bhkRefObject* self);
+extern "C" char* bhkWorldObject_GetShape(bhkRefObject* self);  // 1402fa1f0
 extern "C" void* sub_1410693a0(void* a1p, void* a2p);
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
@@ -567,11 +567,11 @@ void bhkRefObject::ApplyHavokProperty(NiAVObject* target /* src: GUESS (medium) 
     }
 }
 
-// sub_141048090  name: bhkRefObject::LookupKeyedValue  // src: GUESS (confidence: low) (linear search of a 16-byte {int key, ptr value} array behind referencedObject, key 0 remapped to 1, )
+// sub_141048090  name: bhkWorldObject::GetAVObject  // src: LE_MAP (matched by reading the code, confidence: high: looks up the scene object property under the world lock, beside SetAVObject; LE map)
 // sub_141048090 -- look up a 16-byte {int key, ptr value} entry in the array owned by self->+0x10 (data +0xb8, count +0xc0)
 // by key (0 maps to 1) and return its value (0 when absent). The linear search is done once to test presence and once
 // to fetch the index.
-unsigned long long bhkRefObject::LookupKeyedValue(int key) {
+unsigned long long bhkRefObject::GetAVObject(int key) {
     SKD_FN(141048090);
     unsigned long long result = 0;  // src: GUESS (medium) returned value, 0 when absent
     int k = key != 0 ? key : 1;  // src: GUESS (medium) key with 0 remapped to 1
@@ -605,10 +605,10 @@ float bhkRefObject::GetReferencedObjectFloat() {
     return 0.0f;
 }
 
-// sub_14105ca20  name: bhkRefObject::GetMaterialFriction  // src: GUESS (confidence: low) (returns a float table entry indexed by a byte from the wrapped Havok object, 0.0f when null)
+// sub_14105ca20  name: bhkRigidBody::GetMaxAngularVelocity  // src: LE_MAP (matched by reading the code, confidence: high: ApplyHardKeyframe uses the result as spin limit; LE map)
 // Returns float table lookup keyed by byte from self->referencedObject (0.0f if null).
 // body: MUDCRAB (unmapped/support/FreeFunction_105ca20.cpp)
-float bhkRefObject::GetMaterialFriction() {
+float bhkRefObject::GetMaxAngularVelocity() {
     SKD_FN(14105ca20);
     hkReferencedObject* referenced = this->referencedObject;
     if (referenced) {
@@ -621,9 +621,9 @@ float bhkRefObject::GetMaterialFriction() {
     return 0.0f;
 }
 
-// sub_14105ca70  name: bhkRefObject::GetMaterialScalar  // src: GUESS (confidence: low) (reads referencedObject, indexes a global float table by a material byte, returns 0 if null)
+// sub_14105ca70  name: bhkRigidBody::GethkMaxLinearVelocity  // src: LE_MAP (matched by reading the code, confidence: high: max linear speed without unit scaling, used beside the angular one; LE map)
 // Returns float table[idx] (idx from byte at +0xCA of sub_140b4d460(obj->+0x10), else +0x21A); 0.0f if obj->+0x10 is null.
-float bhkRefObject::GetMaterialScalar() {
+float bhkRefObject::GethkMaxLinearVelocity() {
     SKD_FN(14105ca70);
     Struct_14105ca70_refObj* refObj = (Struct_14105ca70_refObj*)this->referencedObject;  // src: GUESS (medium) (object at +0x10 of this)
     if (!refObj)
@@ -633,7 +633,7 @@ float bhkRefObject::GetMaterialScalar() {
     return str_Empty_11[idx];
 }
 
-// sub_141069be0  name: CharacterController_BuildBoneShape  // src: GUESS (confidence: low) (called only from RebuildShapes; re-seats tracker vectors via skeleton transform, then allocates a 0x)
+// sub_141069be0  name: AddBumperShape  // src: LE_MAP (matched by reading the code, confidence: high: checks bAllowCharacterBumper, builds list shape of shape plus moved bumper; same three parameters in LE map)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141069be0: Havok-side bone re-seat. If a1's skeleton node chain (+0x10 -> +0x20 -> +0x10) is valid and the
 // global enable byte (0x1420d1a10) is set, take the skeleton transform of the node found via sub_141047d80(.., 2)
@@ -655,7 +655,7 @@ char* bhkRefObject::sub_141069be0(bhkRefObject* source /* src: GUESS (medium) */
     unsigned long long skelOut[4] = {0, 0, 0, 0};  // src: GUESS (low) -- retail uses the caller shadow slot; keep headroom for the vslot 0x178 out-param
     void** skelFound = (void**)hkpWorldObject_GetProperty_47d80(skelOut, refObject, 2);  // src: GUESS (low)
     RayCastHitResult* skelNode = (RayCastHitResult*)((*skelFound) ? ((Struct_141069be0_skelFound*)(*skelFound))->unk10 : 0);  // src: GUESS (medium)
-    bhkRefObject* shapeNode = (bhkRefObject*)sub_1402fa1f0(this);  // src: GUESS (low)
+    bhkRefObject* shapeNode = (bhkRefObject*)bhkWorldObject_GetShape(this);  // src: GUESS (low)
     if (skelNode) {
         shapeNode = (bhkRefObject*)shapeNode->Clone();
         float offX = offset[0] * K_TO_HAVOK;  // src: GUESS (medium)

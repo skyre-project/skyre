@@ -1,4 +1,4 @@
-// name: InitFK11Object  // src: GUESS (confidence: low) (zeroes many sub-structs and flag fields at fixed offsets, returns this; likely a constructor, owning)
+// name: bnet::Entitlements::CombinedItem::CombinedItem  // src: GUESS (confidence: medium) (empties the members of the 0x760 record whose destructor is CombinedItem's)
 // sub_1413ceff0: initializes sub-structures and pointer/flag fields on a 0x660-byte object
 #include <stdint.h>
 #include <intrin.h>

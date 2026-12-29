@@ -97,7 +97,7 @@ struct DeviceInfo {
 
 extern "C" unsigned short libScePad_ReadUInt16(const unsigned char* bytes);  // 140ea3ab0: a number of two bytes, the lower one first
 // The number in some bits of a report
-extern "C" unsigned sub_140ea43f0(const unsigned char* bytes, int firstBit, int bitCount, bool isSigned);
+extern "C" unsigned ExtractBits(const unsigned char* bytes, int firstBit, int bitCount, bool isSigned);  // 140ea43f0
 
 static __forceinline void ReadDirection(unsigned direction, unsigned* buttons) {
     switch (direction) {
@@ -162,8 +162,8 @@ extern "C" void sub_140ea9830(const DeviceInfo* device, const unsigned char* byt
     data->unk26 = 0;
     data->touchId1 = touch.id1;
     data->touchId2 = touch.id2;
-    data->touch1X = sub_140ea43f0(&touch.position1[0], 0, 12, false);
-    data->touch1Y = sub_140ea43f0(&touch.position1[1], 4, 12, false);
-    data->touch2X = sub_140ea43f0(&touch.position2[0], 0, 12, false);
-    data->touch2Y = sub_140ea43f0(&touch.position2[1], 4, 12, false);
+    data->touch1X = ExtractBits(&touch.position1[0], 0, 12, false);
+    data->touch1Y = ExtractBits(&touch.position1[1], 4, 12, false);
+    data->touch2X = ExtractBits(&touch.position2[0], 0, 12, false);
+    data->touch2Y = ExtractBits(&touch.position2[1], 4, 12, false);
 }

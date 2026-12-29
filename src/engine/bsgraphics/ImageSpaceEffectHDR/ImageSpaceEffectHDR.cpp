@@ -55,7 +55,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420d7410[];
 extern "C" char DAT_1420d7450[];
-extern "C" void sub_141553df0(ImageSpaceEffect* self, int n);
+extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, int n);  // 141553df0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void ImageSpaceShaderParam_SetBlurClearMode(void* p);  // 14152b1e0
 extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b1b0(ImageSpaceShaderParam* p, int a, void* tbl, int n);  // 14152b1b0
@@ -187,7 +187,7 @@ void ImageSpaceEffectHDR::Setup(ImageSpaceManager* a2__p /* src: GUESS (medium) 
     SKD_FN(14153cab0);
     ImageSpaceManager* manager = a2__p;
     try {
-        sub_141553df0(this, 9);
+        ImageSpaceEffect_SetEffectCount(this, 9);
         NiTArray_SetSize(&this->effectTextures, 3);
 
         ImageSpaceShaderParam* target1 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)

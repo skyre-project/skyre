@@ -22,7 +22,7 @@ extern "C" void bnet_CustomDataConverter_ReadArray(void* a1, void* a2, void* a3,
 extern "C" void bnet_CustomDataConverter_ReadString(void* a1, void* a2, void* a3, u64* a4, void* a5);  // 14140a350
 extern "C" int bnet_JsonNode_ReadBool(void* a1, void* a2, unsigned char* out);  // 1413e6660
 extern "C" int bnet_JsonNode_ReadInt(void* a1, void* a2, int* out);  // 1413e67c0
-extern "C" int ReadJsonUnsigned64(void* a1, void* a2, u64* out);  // 1413e68c0
+extern "C" int bnet_JsonNode_ReadInt64_e68c0(void* a1, void* a2, u64* out);  // 1413e68c0
 extern "C" int bnet_JsonNode_ReadUInt64(void* a1, void* a2, u64* out);  // 1413e7330
 extern "C" int bnet_JsonNode_ReadFloat(void* a1, void* a2, double* out);  // 1413e66e0
 extern "C" int bnet_JsonNode_ReadStringView(void* a1, void* a2, u64* out);  // 1413e71d0
@@ -39,10 +39,10 @@ namespace {
 __forceinline void Fail(char* a5, void* a2, u64* a4) {
     SetConversionError(a5, a2);
     *a4 = 0x1000000010002ull;
-    if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-        if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+        if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
             bnet_Log_BDK_Internal(1, "JSON response error in CustomDataConverter: %s", a5 + 0x10);
-        if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+        if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
             bnet_ReportLog_bdk_internal(1, "JSON response error in CustomDataConverter: %s", a5 + 0x10);
     }
 }
@@ -86,7 +86,7 @@ extern "C" void sub_14140b010(void* object /* src: GUESS (low) */, void* a2, Str
     }
     case 4: {
         u64 v = 0;
-        int r = ReadJsonUnsigned64(object, a2, &v);
+        int r = bnet_JsonNode_ReadInt64_e68c0(object, a2, &v);
         if (r == 0x21) return;
         if (r) Fail(a5, a2, out);
         converter->unk10 = v;
@@ -96,7 +96,7 @@ extern "C" void sub_14140b010(void* object /* src: GUESS (low) */, void* a2, Str
     case 5:
     case 6: {
         u64 v = 0;
-        int r = (converter->unk08 == 5) ? ReadJsonUnsigned64(object, a2, &v) : bnet_JsonNode_ReadUInt64(object, a2, &v);
+        int r = (converter->unk08 == 5) ? bnet_JsonNode_ReadInt64_e68c0(object, a2, &v) : bnet_JsonNode_ReadUInt64(object, a2, &v);
         if (r == 0x21) return;
         if (r) Fail(a5, a2, out);
         *(u64*)&converter->unk10 = v;

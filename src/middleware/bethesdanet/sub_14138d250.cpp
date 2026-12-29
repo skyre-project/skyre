@@ -13,6 +13,6 @@ extern "C" void* sub_14138d250(void** a1) {
     void** result = (void**)((alloc_fn_t) * (void**)g_bnet_ModDetails_dtor_pItem)(0x10);
     *result = DAT_141b00b98;
     result[1] = *a1;
-    *result = DAT_141b00bb8;
+    *result = bnet_std_Functional_UnsubscribeSent_vftable;
     return result;
 }

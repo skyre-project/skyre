@@ -3,6 +3,7 @@
 #include "types/GTexture.h"
 #include "types/GImageInfoBaseImpl.h"
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140e6c390_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -20,8 +21,8 @@ extern "C" char DAT_141a3fbf0[];
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 
 extern "C" void sub_140e6c390(GImageInfoBaseImpl* self) {
-    ((void**)self)[0] = DAT_141a3fc60;
-    self->__vftable_10 = DAT_141a3fc98;
+    ((void**)self)[0] = GImageInfoBaseImpl_vftable;
+    self->__vftable_10 = GImageInfoBaseImpl_vftable_GTexture_ChangeHandler;
     GTexture* texture = (GTexture*)self->pTexture;
     if (texture) {
         texture->vtbl->RemoveChangeHandler(texture, &self->__vftable_10);
@@ -31,6 +32,6 @@ extern "C" void sub_140e6c390(GImageInfoBaseImpl* self) {
                 (*(void (**)(void*, int))(heldTexture->unk00))(heldTexture, 1);
         }
     }
-    self->__vftable_10 = DAT_141a3fbf0;
+    self->__vftable_10 = GTexture_ChangeHandler_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
 }

@@ -25,7 +25,7 @@ extern "C" bool MagicItem_CanCastUnderwater(void* self);  // 1401502e0
 extern "C" int BGSEquipType_GetEquipTypeID(TESForm* p);  // 1401d74a0
 extern "C" bool ActorState_DoGetMoveModeBits(ActorState* a, void* b);  // 1406e1530
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(AIProcess* a);  // 1406eb4b0
-extern "C" bool sub_1407b4490(LookHandler* unused, int a2);
+extern "C" bool LookHandler_CanAimCurrentSpell(LookHandler* unused, int a2);  // 1407b4490
 
 extern "C" MagicCaster* Actor_GetMagicCasterAt(Actor* self, int hand);  // 1406d4d20
 extern "C" bool Actor_GetIsDualCasting(Actor* self);  // 1406d6b30
@@ -74,7 +74,7 @@ extern "C" bool sub_1407b5200(LookHandler* self /* src: GUESS (medium) */, Struc
         if (isMagicAimingEnabled) {
             int cachedKind = self->activeSixaxisID;  // src: GUESS (low)
             if (cachedKind != -1 && self->sixaxisSampleCount >= self->minSixaxisSampleCount &&
-                sub_1407b4490(self, cachedKind != 2)) {
+                LookHandler_CanAimCurrentSpell(self, cachedKind != 2)) {
                 return entry->unk28 == (uint32_t)self->activeSixaxisID;
             }
 

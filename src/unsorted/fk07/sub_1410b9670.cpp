@@ -1,4 +1,4 @@
-// name: ScaleVectorPairByFactor  // src: GUESS (confidence: low) (multiplies two 128-bit vectors at +0x60 and +0xA0 by a broadcast scalar, skipping when scale is 1.0)
+// name: hkRagdollConstraintCinfo::ApplyScale  // src: GUESS (confidence: high) (multiplies both pivots by a scale; called for constraint type 7, the ragdoll constraint)
 // Scales two 128-bit float vectors at +0x60 and +0xA0 of a2 by a1 if a2 != null and a1 != 1.0f.
 #include <intrin.h>
 

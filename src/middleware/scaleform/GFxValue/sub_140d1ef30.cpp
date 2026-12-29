@@ -27,7 +27,7 @@ extern "C" GASActionBufferData* sub_140d1ef30() {
     if (!r)
         return nullptr;
     r->unk00 = GRefCountImplCore_vftable;
-    r->unk00 = DAT_141a28c98;
+    r->unk00 = GASActionBufferData_vftable;
     r->unk10 = 0;
     r->unk18 = 0;
     r->unk20 = 0;

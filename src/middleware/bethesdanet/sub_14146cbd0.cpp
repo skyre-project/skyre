@@ -46,7 +46,7 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 
 extern "C" unsigned long long ByteSwap64_6e830(unsigned long long x);  // 14146e830
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" void sub_14145f980(void* a1, void* a2);
+extern "C" void bnet_SetCloseEvent(void* a1, void* a2);  // 14145f980
 
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
@@ -172,7 +172,7 @@ extern "C" void sub_14146cbd0(Struct_14146cbd0_a1* a1, __m128i* a2) {
 
     {
         CloseEvent ev(status_code, buf);
-        sub_14145f980((void*)a1->unk60, &ev);
+        bnet_SetCloseEvent((void*)a1->unk60, &ev);
     }
 
     v14 = _mm_loadu_si128(a2);

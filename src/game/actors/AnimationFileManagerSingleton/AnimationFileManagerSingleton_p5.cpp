@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_140be7a70_entry) == 0x10, "Struct_140be7a70_entry la
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" long long* BSTArray_T_ctor(void* self, void* src);  // 140bea660
 extern "C" long long BSTArray_CtorWithCapacity(void* self, unsigned int n);  // 140bead90
-extern "C" bool sub_140bea050(void* a1);
-extern "C" void sub_14071bff0(void* self);
+extern "C" bool BSAnimationSetRequest_DemandSet(void* a1);  // 140bea050
+extern "C" void BSTArray_dtor_1bff0(void* self);  // 14071bff0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -82,7 +82,7 @@ struct Buffer {
         BSTArray_CtorWithCapacity(data, n);
     }
     __forceinline ~Buffer() {
-        sub_14071bff0(data);
+        BSTArray_dtor_1bff0(data);
     }
 };
 
@@ -154,7 +154,7 @@ bool AnimationFileManagerSingleton::sub_140be77e0(unsigned int kind /* src: GUES
     bool res = false;  // src: GUESS (medium)
     if (((Struct_140be77e0_taskBuf*)taskBuf)->unk18 > 0) {
         Context ctx(taskBuf, kind, (void*)userData);
-        if (sub_140bea050(&ctx)) {
+        if (BSAnimationSetRequest_DemandSet(&ctx)) {
             // Completion: use the stored callback if set, otherwise the adapter's vtable slot 1
             if (ctx.v19_lo) {
                 if (ctx.v17) {

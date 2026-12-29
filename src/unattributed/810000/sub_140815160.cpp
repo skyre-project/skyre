@@ -60,12 +60,12 @@ struct ScrapArray {
 }  // namespace
 
 extern "C" bool CombatCoverMap_FindCoverReservations(char* a1, char* a2, void* a3, void* a4);  // 140812240
-extern "C" bool sub_140813630(char* a1, unsigned short* a2);
+extern "C" bool CombatCoverEdge_Init(char* a1, unsigned short* a2);  // 140813630
 extern "C" bool CombatCoverUtilities_CheckCoverLocation(void* a1, float a2, int64_t a3);  // 1408154e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" unsigned short sub_1411df5a0(char* a1, unsigned short a2, unsigned short a3, uint8_t* a4, uint8_t* a5);
+extern "C" unsigned short BSNavmesh_GetCoverData(char* a1, unsigned short a2, unsigned short a3, uint8_t* a4, uint8_t* a5);  // 1411df5a0
 extern "C" bool sub_1411e6810(char* a1, unsigned short a2, void** a3);
 extern "C" char BSNavmeshMath_Find2DIntersection_fb320(float* a1, float* a2, float* a3, float* a4, float* a5);  // 1411fb320
 
@@ -135,7 +135,7 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
         uint8_t b[4];
     } info;
 
-    uint8_t r = sub_1411df5a0(*(char**)query, query->unk08, query->unk10, &info.b[1], &info.b[2]);
+    uint8_t r = BSNavmesh_GetCoverData(*(char**)query, query->unk08, query->unk10, &info.b[1], &info.b[2]);
     uint8_t c = r;
     info.b[0] = r;
     info.b[3] = (r == 2);
@@ -178,7 +178,7 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
     _mm_store_ps(obj.n, _mm_setzero_ps());
     obj.f50 = 0;
 
-    sub_140813630((char*)&obj, (unsigned short*)query);
+    CombatCoverEdge_Init((char*)&obj, (unsigned short*)query);
 
     float rad = *(float*)&state->searchDataActorRadius[0];
     if (obj.f54 < rad + rad) {

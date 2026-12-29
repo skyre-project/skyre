@@ -90,7 +90,7 @@ extern "C" Task* sub_14145eb00(const msvc::SharedPointer* socket /* src: GUESS (
     Task* const task = (Task*)g_bnet_ModDetails_dtor_pItem(sizeof(Task));  // src: GUESS (high)
 
     Struct_14145eb00_lambda* const onHeap = (Struct_14145eb00_lambda*)g_bnet_ModDetails_dtor_pItem(sizeof(Struct_14145eb00_lambda));  // src: GUESS (high)
-    onHeap->vtbl = (const Struct_14145eb00_lambdaVtbl*)DAT_141b1d890;
+    onHeap->vtbl = (const Struct_14145eb00_lambdaVtbl*)bnet_std_Functional_IsHttpReplyComplete_vftable;
     onHeap->job = *job;
     bnet::OwnedPointer handler = {onHeap, bnet_DeleteObject_5d000};  // src: GUESS (high)
     sub_14145cfd0(nullptr);  // the holder it came from, emptied
@@ -98,7 +98,7 @@ extern "C" Task* sub_14145eb00(const msvc::SharedPointer* socket /* src: GUESS (
     Callback callback;  // src: GUESS (high)
     Struct_14145eb00_lambda* const lambda = (Struct_14145eb00_lambda*)callback.callableBuffer;  // src: GUESS (high)
     lambda->job = *job2;
-    lambda->vtbl = (const Struct_14145eb00_lambdaVtbl*)DAT_141b1db68;
+    lambda->vtbl = (const Struct_14145eb00_lambdaVtbl*)bnet_std_Functional_WebSocket_OnHandshakeReceived_vftable;
     callback.callable.object = lambda;
     callback.callable.deleter = DestroyObject_6b740;
     callback.params.operationId = ~0ull;
@@ -111,7 +111,7 @@ extern "C" Task* sub_14145eb00(const msvc::SharedPointer* socket /* src: GUESS (
     bnet::ClearString(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
-    callback.vtbl = DAT_141b1cae8;
+    callback.vtbl = bnet_Callback_size_t_Message_vftable;
 
     msvc::SharedPointer byValue = {nullptr, nullptr};  // src: GUESS (high)
     CopyShared(&byValue, socket);

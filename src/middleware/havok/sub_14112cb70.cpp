@@ -132,7 +132,7 @@ extern "C" unsigned __int64 hkpMoppDefaultAssembler_assembleCutAndTerminalComman
 extern "C" int hkpMoppDefaultAssembler_assembleNonTerminalCommand(Struct_14112cb70_assembler* self, Struct_14112cb70_node* node, Struct_14112cb70_nodeState* parent, Struct_14112cb70_nodeState* state, Struct_14112cb70_rescale* rescale);  // 14112c360
 extern "C" unsigned int hkpMoppDefaultAssembler_assembleJumpChunkCommand(Struct_14112cb70_assembler* self, Struct_14112cb70_node* node);  // 14112c460
 extern "C" long long hkpMoppDefaultAssembler_addDataOffset(Struct_14112cb70_assembler* self, unsigned offset, int count);  // 14112e380: retail passes the full dword
-extern "C" __int64 sub_14112e7b0(Struct_14112cb70_childInfo* out, Struct_14112cb70_nodeState* parent, Struct_14112cb70_node* node, void* settings);
+extern "C" __int64 hkpMoppAssemblerNodeInfo_ctor(Struct_14112cb70_childInfo* out, Struct_14112cb70_nodeState* parent, Struct_14112cb70_node* node, void* settings);  // 14112e7b0
 extern "C" unsigned copyCodeAndEmbedTerminals(Struct_14112cb70_chunks* chunks, void* code, Struct_14112cb70_codeGenerator* chunkCode, Struct_14112cb70_intArray* offsets);  // 14112ee80
 
 extern "C" unsigned int DAT_14325a844;  // TLS index of the Havok memory router
@@ -202,11 +202,11 @@ extern "C" void sub_14112cb70(Struct_14112cb70_assembler* self /* src: GUESS (hi
 
     Struct_14112cb70_childInfo childInfo;
     Struct_14112cb70_node* child = node->child0;
-    sub_14112e7b0(&childInfo, state, child, self->unk50);
+    hkpMoppAssemblerNodeInfo_ctor(&childInfo, state, child, self->unk50);
     sub_14112cb70(self, child, state, (Struct_14112cb70_nodeState*)&childInfo, chunkId, offsets);
 
     child = node->child1;
-    sub_14112e7b0(&childInfo, state, child, self->unk50);
+    hkpMoppAssemblerNodeInfo_ctor(&childInfo, state, child, self->unk50);
     sub_14112cb70(self, child, state, (Struct_14112cb70_nodeState*)&childInfo, chunkId, offsets);
 
     hkpMoppDefaultAssembler_assembleNonTerminalCommand(self, node, parent, state, &rescale);

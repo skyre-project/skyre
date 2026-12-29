@@ -31,7 +31,7 @@ extern "C" long long hkCpuPairGetClosestPointsJob(void* lpCriticalSection, void*
 extern "C" void hkCpuWorldGetClosestPointsJob();  // 1411250b0
 extern "C" int hkCpuKdTreeAabbJob(void* lpCriticalSection, char* a2);  // 141126030
 extern "C" int hkCpuAabbTreeAabbJob(void* a1, char* a2);  // 141126170
-extern "C" long long sub_140bf9680(long long, int, void*);
+extern "C" long long hkJobQueue_registerJobHandler(long long, int, void*);  // 140bf9680
 extern "C" long long sub_14110c6a0(long long jobQueue /* src: GUESS (medium) */) {
     H2 jobType;
     H3 jobFunctions;
@@ -49,5 +49,5 @@ extern "C" long long sub_14110c6a0(long long jobQueue /* src: GUESS (medium) */)
     *(void**)DAT_14333adb0 = (void*)hkCpuAabbTreeAabbJob;
     out.x = jobType;
     out.y = jobFunctions;
-    return sub_140bf9680(jobQueue, 2, &out);
+    return hkJobQueue_registerJobHandler(jobQueue, 2, &out);
 }

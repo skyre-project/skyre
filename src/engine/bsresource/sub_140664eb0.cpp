@@ -24,7 +24,7 @@ struct Struct_140664eb0_cache {
 static_assert(sizeof(Struct_140664eb0_cache) == 0x130, "Struct_140664eb0_cache layout");
 }
 
-extern "C" void sub_140664e40(void* base, void* node, unsigned int idx);  // BSResource_AppendToStripedList
+extern "C" void BSResource_EntryBucketQueue_Push_64e40(void* base, void* node, unsigned int idx);  // 140664e40: BSResource_AppendToStripedList
 extern "C" void BSTSmartPointerRelease(void* slot);  // 140fd5d50: BSTSmartPointerRelease
 extern "C" bool sub_140fd5dd0(void* self, void* ref);
 extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a743c
@@ -73,7 +73,7 @@ extern "C" void sub_140664eb0(Struct_140664eb0_cache* cache /* src: GUESS (mediu
                               int idx /* src: GUESS (low) */) {
     // Bail to the recycler path if the cache's lock word at +0x5C is already held
     if (_InterlockedCompareExchange((VL*)&cache->unk5C, 0x80000000, 0) != 0) {
-        sub_140664e40(&cache->unk128, node, idx + 0x1F);
+        BSResource_EntryBucketQueue_Push_64e40(&cache->unk128, node, idx + 0x1F);
         return;
     }
     int state = 2;  // src: GUESS (medium)
@@ -100,7 +100,7 @@ extern "C" void sub_140664eb0(Struct_140664eb0_cache* cache /* src: GUESS (mediu
     if (state) {
         if (state != 3 || !sub_140fd5dd0(node, &node->unk28) ||
             _InterlockedCompareExchange((VL*)&node->unk0C, 0x70000000, 0x40000000) != 0x40000000) {
-            sub_140664e40(&cache->unk128, node, idx + 0x1F);
+            BSResource_EntryBucketQueue_Push_64e40(&cache->unk128, node, idx + 0x1F);
             return;
         }
     }

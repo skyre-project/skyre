@@ -12,10 +12,10 @@ static_assert(sizeof(Struct_1412895a0_a1) == 0x168, "Struct_1412895a0_a1 layout"
 }
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void std_vector_dtor_8a070(void* p);  // 14128a070
-extern "C" void sub_1412893f0(void* p);
+extern "C" void BSPlatform_CatalogItem_dtor(void* p);  // 1412893f0
 
 extern "C" void sub_1412895a0(Struct_1412895a0_a1* a1) {
     std_vector_dtor_8a070(&a1->unk160);
     FreeBlockAndNull((void**)&a1->unk150);
-    sub_1412893f0(a1);
+    BSPlatform_CatalogItem_dtor(a1);
 }

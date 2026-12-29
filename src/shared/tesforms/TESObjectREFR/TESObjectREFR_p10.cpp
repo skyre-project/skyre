@@ -568,9 +568,9 @@ void TESObjectREFR::KillLight(char wantSecond /* src: GUESS (low) */) {
     }
 }
 
-// sub_1402e7a40  name: TESObjectREFR::UpdateOpenCloseState  // src: GUESS (confidence: low) (op==4 gates a save-change check and add/remove change flag 0x800000; called from BGSOpenCloseForm::S)
+// sub_1402e7a40  name: TESObjectREFR::SetAction  // src: GUESS (confidence: high) (stores action flag in extra data and tracks open change; opposite of ClearAction, next to GetAction)
 // locals: src: GUESS (confidence: medium) (named from their use)
-long long TESObjectREFR::UpdateOpenCloseState(int op /* src: GUESS (medium) */) {
+long long TESObjectREFR::SetAction(int op /* src: GUESS (medium) */) {
     SKD_FN(1402e7a40);
     if (op == 4) {
         // Save-load change check (BGSSaveLoadGame::GetChange), gates the vslot choice below
@@ -703,10 +703,10 @@ bool TESObjectREFR::WearingObject(TESBoundObject* key /* src: GUESS (low) */) {
     return false;
 }
 
-// sub_1402e8440  name: TESObjectREFR::HasBaseSubRecordMatch  // src: GUESS (confidence: low) (reads base object at +0x40, picks sub-record by form type 0x1C/0x2B, tests it against an int key)
+// sub_1402e8440  name: TESObjectREFR::HasObjectId  // src: GUESS (confidence: high) (gets inventory changes for a container or NPC base and returns InventoryChanges::HasObjectId of the form ID)
 // sub_1402e8440 -- resolve the sub-record of the object at +0x40 (type 0x1c -> +0x30, type 0x2b -> +0x88)
 // and test it with sub_1402343b0(sub_14022b2c0(self, x, rec), x).
-bool TESObjectREFR::HasBaseSubRecordMatch(int key /* src: GUESS (low) */) {
+bool TESObjectREFR::HasObjectId(int key /* src: GUESS (low) */) {
     SKD_FN(1402e8440);
     TESBoundObject* baseObj = this->data.objectReference;  // src: GUESS (medium) (object at +0x40)
     char* subRecord = 0;  // src: GUESS (medium) (sub-record chosen by type byte)

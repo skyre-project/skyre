@@ -42,8 +42,8 @@ extern "C" void JsonWriter_WritePriceId_738d0(char* self, void* a);  // 1413738d
 extern "C" void bnet_Request_AddSessionToken(void* self, void* sp, bool flag);  // 1413d48b0
 extern "C" void sub_1413d4070(void* self);
 extern "C" void* bnet_Request_AddNumberHeader(void* a1);  // 1413d3e90
-extern "C" void* sub_1413d3e40(void* a1);
-extern "C" long long sub_1413d3f00(void* a1, void* a2);
+extern "C" void* bnet_Request_AddGameSessionHeader(void* a1);  // 1413d3e40
+extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, void* a2);  // 1413d3f00
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 
 extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** a2, void* a3, void** a4) {
@@ -52,7 +52,7 @@ extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** a2, void* a3, void
     void* v16;
 
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Purchase, 1, 0, 0);
-    self->unk00 = DAT_141afa730;
+    self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
     self->unk23028 = a4[0];
     self->unk23030 = a4[1];
@@ -77,7 +77,7 @@ extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** a2, void* a3, void
     bnet_Request_AddSessionToken(self, tokenSession, false);
     sub_1413d4070(self);
     bnet_Request_AddNumberHeader(self);
-    sub_1413d3e40(self);
+    bnet_Request_AddGameSessionHeader(self);
 
     userSession[0] = 0;
     userSession[1] = 0;
@@ -88,7 +88,7 @@ extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** a2, void* a3, void
     }
     userSession[0] = a2[0];
     userSession[1] = d;
-    sub_1413d3f00(self, userSession);
+    bnet_Request_AddPersistentUserIdHeader(self, userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     JsonWriter_WritePriceId_738d0((char*)&self->unk21FB8, a3);

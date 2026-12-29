@@ -3,6 +3,7 @@
 // sub_140dc68a0: object init (vtable setup, member init, ref swap, field zeroing); returns self.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dc68a0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -86,9 +87,9 @@ extern "C" char* sub_140dc68a0(Struct_140dc68a0_self* self, long long** stringCo
     self->unk88 = 0;
     self->unk90 = 0;
     self->unkA0 = 0;
-    self->unk00 = DAT_141a36e48;
-    self->unk20 = DAT_141a36e90;
-    self->unk68 = DAT_141a36f38;
+    self->unk00 = GASPrototype_GASAmpMarker_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASAmpMarker_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASAmpMarker_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, stringContext, constructor);
     self->unk00 = DAT_141a36f40;
     self->unk20 = DAT_141a36f88;

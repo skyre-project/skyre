@@ -1,5 +1,5 @@
 // name: FormToScriptObjectVariable  // src: GUESS (confidence: medium) (gets form's script type via vtable, resolves or creates a BSScript::Object, binds it, and assigns it)
-// sub_140a0a020: resolves/creates and binds a BSScript::Object (form type 0x1A) into a BSScript::Variable
+// sub_140a0a020: resolves/creates and binds a BSScript::ctor (form type 0x1A) into a BSScript::Variable
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names

@@ -43,11 +43,11 @@ extern "C" bool sub_1413ee540(char** p1, void* p2, void* p3, bool p4, bool p5) {
         if (iVar2 == 0x21) {
             FixedText512_Format(uVar3, "%s: \"%s\" not found in JSON", uVar5, p2);
             *(unsigned long long*)p1[2] = 0x1000000010001ULL;
-            if (bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1))
+            if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1))
                 return false;
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal(1, "JSON response error in %s: \"%s\" not found", p1[0], p2);
-            if (!bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+            if (!bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 return false;
             bnet_ReportLog_bdk_internal(1, "JSON response error in %s: \"%s\" not found", p1[0], p2);
             return false;
@@ -56,10 +56,10 @@ extern "C" bool sub_1413ee540(char** p1, void* p2, void* p3, bool p4, bool p5) {
     }
     FixedText512_Format(uVar3, fmt, uVar5, p2);
     *(unsigned long long*)p1[2] = 0x1000000010002ULL;
-    if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
             bnet_Log_BDK_Internal(1, "JSON response error in %s", p1[3] + 0x10);
-        if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+        if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
             bnet_ReportLog_bdk_internal(1, "JSON response error in %s", p1[3] + 0x10);
     }
     return false;

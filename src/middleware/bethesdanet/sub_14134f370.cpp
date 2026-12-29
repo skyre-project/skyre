@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_14134f370_p) == 0xAB58, "Struct_14134f370_p layout")
 
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
-extern "C" void bnet_ContentDetails_ctor(void* p);  // 14134f4e0
+extern "C" void bnet_Mods_ContentBase_ctor(void* p);  // 14134f4e0
 extern "C" void bnet_Mods_MediaInfo_ctor(void* p);  // 14134ddb0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl std_vector_ctor_4f4c0(void* p);  // 14134f4c0
@@ -40,7 +40,7 @@ extern "C" void* sub_14134f370() {
     try {
         Struct_14134f370_p* p = (Struct_14134f370_p*)g_bnet_ModDetails_dtor_pItem(0xAB58);
         crt_memset(p, 0, 0xAB58);
-        bnet_ContentDetails_ctor(p);
+        bnet_Mods_ContentBase_ctor(p);
         crt_memset(&p->unk5750, 0, 0x5A8);
         bnet_Mods_MediaInfo_ctor(&p->unk5750);
         p->unk5CF8 = 0;

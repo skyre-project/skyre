@@ -30,13 +30,13 @@ extern "C" void* DAT_1431e0138;  // src: GUESS (confidence: low) (the BSBethesda
 extern "C" void* DAT_1432049c0;  // src: GUESS (confidence: low) (the user-content service of sub_1405f4ee0)
 
 extern "C" long long ReleaseSharedControlBlock_75800(void* event);  // 140575800: ~shared_ptr, out of line
-extern "C" bool sub_140591b80(int result);  // src: GUESS (confidence: medium) (false for the results that count as success)
+extern "C" bool BSPlatform_IsErrorResult(int result);  // 140591b80: src: GUESS (confidence: medium) (false for the results that count as success)
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* text);  // 14125ac30: ContentData from a text
 extern "C" void* sub_140589030(void* content, unsigned char unk);
 extern "C" void* NamedEntry_SetBundleContents(void* content, void* bundle);  // 140589170
-extern "C" long long sub_140586cf0(MarketplaceContentRecord* self);  // ResolveMarketplaceContent
+extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord* self);  // 140586cf0: ResolveMarketplaceContent
 extern "C" void BSPlatform_UpdateMarketplaceContent(MarketplaceContentRecord* self);  // 1405882b0: BSPlatform::UpdateMarketplaceContent
-extern "C" void sub_1405884e0(void* self);  // MarketplaceContentCollection::OnContentChanged
+extern "C" void MarketplaceContentCollection_UpdateAndNotify(void* self);  // 1405884e0: MarketplaceContentCollection::OnContentChanged
 extern "C" unsigned BSPlatform_BSBethesdaPlatform_Mods_Telemetry_SendBundleViewEvent(void* platform, ContentData* content, const char* text, const char* name, bool unk);  // 1412571c0: content by value: the callee destroys it
 extern "C" long long BNETRequester_StartRequest_f4ee0(void* service, unsigned int what, const void* text, bool unk);  // 1405f4ee0
 extern "C" void BNETRequester_SetRequestText(void* service, long long request, const char* text);  // 1405f5fe0
@@ -78,7 +78,7 @@ template <class Action>
 __forceinline bool UnlessFailed(const SharedEvent* original, Action action) {
     SharedEvent event;
     platform::Copy(&event, original);
-    if (sub_140591b80(event.object->result)) {
+    if (BSPlatform_IsErrorResult(event.object->result)) {
         platform::Release(&event);
         return false;
     }
@@ -92,7 +92,7 @@ __forceinline void OnContentChanged(SharedEvent* event, int kind) {
     ContentEvent* changed = static_cast<ContentEvent*>(event->object);
     if (changed->result != 0)
         return;
-    sub_140586cf0((MarketplaceContentRecord*)&changed->content);
+    MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)&changed->content);
     if (kind == 0xDC)
         return;
     ContentData content;
@@ -105,7 +105,7 @@ __forceinline void OnContentList(SharedEvent* event) {
     ContentListEvent* list = static_cast<ContentListEvent*>(event->object);
     for (unsigned i = 0; i < list->contents.size; ++i) {
         UserContent* content = &list->contents.data[i];
-        sub_140586cf0((MarketplaceContentRecord*)content);
+        MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)content);
         const long long request = BNETRequester_StartRequest_f4ee0(g_pRequester, 0xD6, TextOf(content->unk0D0.unk18.text), false);
         BNETRequester_SetRequestText(g_pRequester, request, TextOf(event->object->name.text));
     }
@@ -114,7 +114,7 @@ __forceinline void OnContentList(SharedEvent* event) {
 // Kind 0xD6: a bundle of Creations.
 __forceinline void OnBundle(SharedEvent* event) {
     ContentEvent* bundle = static_cast<ContentEvent*>(event->object);
-    sub_140586cf0((MarketplaceContentRecord*)&bundle->content);
+    MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)&bundle->content);
     ContentData content;
     BSPlatform_ContentId_ContentId_FromPath(&content, TextOf(event->object->unk28.text));
     NamedEntry_SetBundleContents(&content, &bundle->content);
@@ -189,7 +189,7 @@ extern "C" unsigned char sub_1405a8470(SharedEvent* event /* src: GUESS (high) *
     case 0xD9:
         handled = UnlessFailed(event, [](SharedEvent* copy) {
             if (copy->object->result == 0)
-                sub_1405884e0(&static_cast<ContentEvent*>(copy->object)->content);
+                MarketplaceContentCollection_UpdateAndNotify(&static_cast<ContentEvent*>(copy->object)->content);
         });
         break;
     case 0xDA:

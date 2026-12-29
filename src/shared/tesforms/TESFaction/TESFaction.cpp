@@ -82,8 +82,8 @@ extern "C" char DAT_1417df548[];
 struct Node;
 struct TESTexture;
 extern "C" void** TESReactionForm_dtor_ef970(void** self);  // 1401ef970
-extern "C" void* sub_1403b6000(void* node /* src: GUESS (low) */);
-extern "C" void sub_1403b6080(char* self);
+extern "C" void* BSSimpleList_RANK_DATA_dtor(void* node /* src: GUESS (low) */);  // 1403b6000
+extern "C" void BSTHashMap_TESNPC_const_unsigned_int_dtor(char* self);  // 1403b6080
 struct BSStringPool__Entry;
 extern "C" void TESCondition_dtor(Node** list);  // 1404a6810
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -95,13 +95,13 @@ struct BaseDtorGuard {
 };
 }
 typedef void* (*Fn_1403b66a0)(void*, long long);
-extern "C" void* sub_1403b66a0(void* a1, Fn_1403b66a0 a2, long long a3);
+extern "C" void* BSSimpleList_RANK_DATA_RemoveAll(void* a1, Fn_1403b66a0 a2, long long a3);
 namespace {
 struct ChainNode {
     void* first;
     void* next;
     ~ChainNode() {
-        sub_1403b66a0(this, 0, 0);
+        BSSimpleList_RANK_DATA_RemoveAll(this, 0, 0);
     }
     static void operator delete(void* p) noexcept {
         operator_delete_sized(p, 0x10);
@@ -199,7 +199,7 @@ struct RankListNode {
     RankData* item;
     RankListNode* next;
     __forceinline ~RankListNode() noexcept {
-        ((void* (*)(void* a1))sub_1403b6000)(this);
+        ((void* (*)(void* a1))BSSimpleList_RANK_DATA_dtor)(this);
     }
     static void operator delete(void* p) noexcept {
         ((void (*)(__int64 aw1, unsigned int sz))operator_delete_sized)((__int64)p, 0x10);
@@ -219,7 +219,7 @@ struct VendorContainerWrapper {
 struct CrimeValuesWrapper {
     char data[0x30];
     __forceinline ~CrimeValuesWrapper() noexcept {
-        ((void (*)(char* self))sub_1403b6080)(data + 8);
+        ((void (*)(char* self))BSTHashMap_TESNPC_const_unsigned_int_dtor)(data + 8);
     }
     static void operator delete(void* p) noexcept {
         ((void (*)(__int64 aw1, unsigned int sz))operator_delete_sized)((__int64)p, 0x30);
@@ -332,7 +332,7 @@ void TESFaction::Destruct_1403b3710() {
             entryList->unk08 = nextNode->unk08;
             entryList->unk00 = nextNode->unk00;
             nextNode->unk08 = 0;
-            sub_1403b6000(nextNode);
+            BSSimpleList_RANK_DATA_dtor(nextNode);
             ((void (*)(void*))operator_delete_sized)(nextNode);
         } else {
             entryList->unk00 = 0;
@@ -348,10 +348,10 @@ void TESFaction::Destruct_1403b3710() {
     }
     Struct_1403b3710_ownedC* ownedC = (Struct_1403b3710_ownedC*)((void**)this)[0xA];  // src: GUESS (low)
     if (ownedC) {
-        sub_1403b6080((char*)&ownedC->unk08);
+        BSTHashMap_TESNPC_const_unsigned_int_dtor((char*)&ownedC->unk08);
         operator_delete_sized(ownedC, 0x30);
     }
-    sub_1403b6000(entryList);
+    BSSimpleList_RANK_DATA_dtor(entryList);
     TESReactionForm_dtor_ef970((void**)this + 6);
     ((void**)this)[4] = TESFullName_vftable;
     BSFixedString_Release((clib::BSFixedString*)((void**)this + 5));
@@ -393,7 +393,7 @@ void TESFaction::ClearData() {
     }
     FactionCrimeGoldRecord* extraObj = (FactionCrimeGoldRecord*)this->crimeGoldMap;  // src: GUESS (low) owned sub-object
     if (extraObj) {
-        sub_1403b6080((char*)((Struct_1403b3940_extraObj*)extraObj)->unk08);
+        BSTHashMap_TESNPC_const_unsigned_int_dtor((char*)((Struct_1403b3940_extraObj*)extraObj)->unk08);
         operator_delete_sized(extraObj, 0x30);
     }
 }

@@ -9,6 +9,7 @@
 #include "types/Struct_140d17a90.h"
 #include "types/GASCFunctionObject.h"
 #include "types/GASArrayCtorFunction.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d6cea0_DAT_141a2c480: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -180,7 +181,7 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
         GASCFunctionObject_ctor_16080((char*)arrayCtorFunction, &ctx, (void*)GASArrayCtorFunction_GlobalCtor);
         *(char**)arrayCtorFunction = vtbl_141a2c950;
         arrayCtorFunction->unk20 = vtbl_141a2c9d8;
-        const char* v7 = *(const char**)DAT_141a2c480;
+        const char* v7 = *(const char**)GASArray_SortFlagTable;
         if (v7) {
             unsigned long long constantIndex = 0;
             unsigned long long off = 0;
@@ -189,7 +190,7 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
                 unsigned char propertyFlags;
                 Struct_140d6cea0_v30* constStringNode;
                 unsigned long long position = -1;
-                intVal.i = ((Struct_140d6cea0_DAT_141a2c480*)((char*)DAT_141a2c480 + off))->unk08;
+                intVal.i = ((Struct_140d6cea0_DAT_141a2c480*)((char*)GASArray_SortFlagTable + off))->unk08;
                 propertyFlags = 3;
                 intVal.type = 4;
                 do
@@ -203,7 +204,7 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
                 GASValue_dtor(&intVal);
                 ++constantIndex;
                 off = constantIndex << 4;
-                v7 = *(const char**)(DAT_141a2c480 + off);
+                v7 = *(const char**)(GASArray_SortFlagTable + off);
             } while (v7);
         }
     } else {

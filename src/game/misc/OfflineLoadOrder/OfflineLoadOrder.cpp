@@ -83,18 +83,18 @@ struct Struct_1415df0c0_hudState {
 };
 static_assert(sizeof(Struct_1415df0c0_hudState) == 0xE8, "Struct_1415df0c0_hudState layout");
 }
-extern "C" void sub_1415c1c10(unsigned code);
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 extern "C" void CreationsMenu_ShowDeleteConfirmation(char* a1);  // 1415deba0
-extern "C" void sub_1415df9a0(OfflineLoadOrder* a1);
+extern "C" void OfflineLoadOrder_FocusLoadOrderBox(OfflineLoadOrder* a1);  // 1415df9a0
 extern "C" void OfflineLoadOrder_SaveIfChanged(char* a1);  // 1415dfaf0
 extern "C" void MenuList_ShowNoContentPlaceholder(OfflineLoadOrder* self);  // 1415e0c60
-extern "C" void sub_1415e5a00(void* self, unsigned char flag);
+extern "C" void UI_bottomBar_SetButtonsEnabled(void* self, unsigned char flag);  // 1415e5a00
 extern "C" void ScrollBar_ScrollToNextStep(char* a1);  // 1415ea640
-extern "C" void sub_1415ea740(DescriptionBox* a1);
+extern "C" void DescriptionBox_ScrollUp(DescriptionBox* a1);  // 1415ea740
 extern "C" void ScrollBar_StepForward(char* a1);  // 1415ea7d0
 extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* a1);  // 1415ea900
-extern "C" unsigned long long sub_1415ee420(const void** a1, int a2, long long a3, char a4);
+extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void** a1, int a2, long long a3, char a4);  // 1415ee420
 extern "C" char DAT_141b59e38[];
 namespace {
 __forceinline void vcall2(void* o /* src: GUESS (high) */) {
@@ -259,9 +259,9 @@ static_assert(offsetof(Struct_1415dfaf0_content, isEnabled) == 0xE1, "Struct_141
 struct ContentVector;
 
 }
-extern "C" void ListMenu_RebuildEntryList(void* contents);
-extern "C" void sub_1415e14c0(void* contents);
-extern "C" void DestroyElementVector(void* contents);
+extern "C" void ListMenu_RebuildEntryList(void* contents);  // 1415e1400
+extern "C" void SubmitLoadOrder(void* contents);  // 1415e14c0
+extern "C" void DestroyElementVector(void* contents);  // 14011d100
 // 14011d100: std::vector::~vector
 namespace {
 
@@ -354,14 +354,14 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
         inputState->unk178 = 0;
         if (flag178) {
             OfflineLoadOrder_SaveIfChanged((char*)this);
-            sub_1415c1cc0(3, "UIMenuCancel", 0, 0);
-            sub_1415c1c10(2);
+            SendMarketplaceEvent_c1cc0(3, "UIMenuCancel", 0, 0);
+            SendMarketplaceEvent(2);
         }
 
         unsigned char flag38 = inputState->unk38;  // src: GUESS (low)
         inputState->unk38 = 0;
         if (flag38)
-            sub_1415df9a0(this);
+            OfflineLoadOrder_FocusLoadOrderBox(this);
 
         unsigned char flag4C = inputState->unk4C;  // src: GUESS (low)
         inputState->unk4C = 0;
@@ -397,10 +397,10 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
         unsigned char flag114 = inputState->unk114;  // src: GUESS (low)
         inputState->unk114 = 0;
         if (flag114) {
-            sub_1415e5a00(this->unk58, 0);
+            UI_bottomBar_SetButtonsEnabled(this->unk58, 0);
             OfflineLoadOrder_SaveIfChanged((char*)this);
-            sub_1415ee420((const void**)this->unk60, 7, 0, 0);
-            sub_1415c1cc0(3, "UIMenuOK", 0, 0);
+            UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 7, 0, 0);
+            SendMarketplaceEvent_c1cc0(3, "UIMenuOK", 0, 0);
         }
     } else {
         unsigned char flag178 = inputState->unk178;  // src: GUESS (low)
@@ -408,7 +408,7 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
         if (flag178) {
             this->unk74 = 0;
             MenuList_ShowNoContentPlaceholder(this);
-            sub_1415c1cc0(3, "UIMenuCancel", 0, 0);
+            SendMarketplaceEvent_c1cc0(3, "UIMenuCancel", 0, 0);
         }
     }
 
@@ -418,7 +418,7 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
         LoadOrderBox* listData = this->loadOrderBox;  // src: GUESS (low)
         if ((listData->selectedIndex) != 0) {
             this->unk74 = (this->unk74 == 0);
-            sub_1415c1cc0(3, "UIMenuOK", 0, 0);
+            SendMarketplaceEvent_c1cc0(3, "UIMenuOK", 0, 0);
         }
     }
 
@@ -426,7 +426,7 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
     inputState->unk60 = 0;
     if (flag60) {
         if (this->unk74) {
-            sub_1415df9a0(this);
+            OfflineLoadOrder_FocusLoadOrderBox(this);
             this->loadOrderBox->SwapLastTwoEntries();
         } else {
             int state = this->unk70;  // src: GUESS (low)
@@ -443,7 +443,7 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
     inputState->unk74 = 0;
     if (flag74) {
         if (this->unk74) {
-            sub_1415df9a0(this);
+            OfflineLoadOrder_FocusLoadOrderBox(this);
             this->loadOrderBox->MoveSelectedEntryDown();
         } else {
             int state = this->unk70;  // src: GUESS (low)
@@ -459,7 +459,7 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
     while (inputState->unk08 > 0) {
         int state = this->unk70;  // src: GUESS (low)
         if (state == 1) {
-            sub_1415ea740(this->unk80);
+            DescriptionBox_ScrollUp(this->unk80);
         } else if (this->unk74) {
             this->loadOrderBox->SwapLastTwoEntries();
         } else if (state == 0) {
@@ -475,7 +475,7 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
             ScrollBar_ScrollToNextStep((char*)this->unk80);
             --inputState->unk0C;
         } else if (this->unk74) {
-            sub_1415df9a0(this);
+            OfflineLoadOrder_FocusLoadOrderBox(this);
             this->loadOrderBox->MoveSelectedEntryDown();
             --inputState->unk0C;
         } else {
@@ -530,7 +530,7 @@ __int64 OfflineLoadOrder::Update(float delta /* src: GUESS (low) (passed to ever
         long long tailValue = 0;  // src: GUESS (low) (last element of that vector, or 0 if empty)
         if (((long long)listObj->entriesEnd - (long long)listObj->unk90) >> 3)
             tailValue = *(long long*)((char*)listObj->entriesEnd - 8);
-        sub_1415e5a00(this->unk58, tailValue == 0);
+        UI_bottomBar_SetButtonsEnabled(this->unk58, tailValue == 0);
         target = (UI_bottomBar*)this->unk58;
     }
     ((void (*)(void*, float))(*(UI_bottomBar_vtbl**)target)->vf3)(target, delta);
@@ -624,13 +624,13 @@ void OfflineLoadOrder::SaveIfChanged() {
     ListMenu_RebuildEntryList(&installed);
 
     if (!IsSame(shown, installed))
-        sub_1415e14c0(&shown);
+        SubmitLoadOrder(&shown);
 }
 
-// sub_1415df9a0  name: OfflineLoadOrder::ResetBlendState  // src: GUESS (confidence: low) (clears flag at +0x70, sets entry flag at +0x98, resets blend floats at +0xD0-0xE4; class is unclear)
+// sub_1415df9a0  name: OfflineLoadOrder::FocusLoadOrderBox  // src: GUESS (confidence: medium) (when the description box has focus, gives it back to the list's selected entry and restarts the box's fade)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415df9a0: resets state flag at +0x70, marks current entry at (+0x68) active, and reinitializes blend parameters at (+0x80).
-void OfflineLoadOrder::ResetBlendState() {
+void OfflineLoadOrder::FocusLoadOrderBox() {
     SKD_FN(1415df9a0);
     if (this->unk70 == 1) {
         LoadOrderBox* listBox = this->loadOrderBox;

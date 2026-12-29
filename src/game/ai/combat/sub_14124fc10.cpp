@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_14124fc10_node) == 0x808, "Struct_14124fc10_node lay
 }
 
 extern "C" char* AllocateFromScrapHeap(char* pool /* src: GUESS (low) */, char* size /* src: GUESS (low) */);  // 140ce3f70: returns the new block
-extern "C" char sub_14124fa90(void* list /* src: GUESS (low) */, void* entry /* src: GUESS (low) */);
+extern "C" char BSNavmeshObstacleCutter_IsPointInOverlappedArea(void* list /* src: GUESS (low) */, void* entry /* src: GUESS (low) */);  // 14124fa90
 
 extern "C" char* sub_14124fc10(Struct_14124b080* self /* src: GUESS (medium) */, unsigned short nodeType /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */) {
     Struct_14124fc10* pool = self->unk08;  // src: GUESS (medium)
@@ -66,7 +66,7 @@ extern "C" char* sub_14124fc10(Struct_14124b080* self /* src: GUESS (medium) */,
         node->unk05 = 1;
     else {
         char* entry = (char*)((BSNavmesh*)self->navmesh)->vertices.data;  // src: GUESS (low)
-        node->unk05 = sub_14124fa90(self, (char*)ARRAY_ELEMENT(Struct_14124fc10_a1_el, entry, (unsigned)nodeType));  // src: GUESS (low)
+        node->unk05 = BSNavmeshObstacleCutter_IsPointInOverlappedArea(self, (char*)ARRAY_ELEMENT(Struct_14124fc10_a1_el, entry, (unsigned)nodeType));  // src: GUESS (low)
     }
     return (char*)node;  // src: GUESS (low)
 }

@@ -1,4 +1,4 @@
-// name: BSScript::Internal::ClearEntryArray  // src: GUESS (confidence: low) (iterates 0x18-byte entries, releases refcounted handles, then frees buffer and zeroes count)
+// name: SkyrimScript::QuestCallbackMgr::ClearQuestStageCallbacks  // src: GUESS (confidence: medium) (hash map clear for questStageCallbacks: releases every per-quest stage table and optionally frees the entries)
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names

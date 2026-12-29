@@ -3,12 +3,12 @@
 #include "bnet_containers.h"
 
 struct Dispatcher;
-extern "C" void sub_141382d60(Dispatcher* self, bnet::OwnedPointer* task);
+extern "C" void bnet_TaskList_AddTask(Dispatcher* self, bnet::OwnedPointer* task);  // 141382d60
 
 extern "C" void sub_141388510(Dispatcher* self, bnet::OwnedPointer* task) {
     bnet::OwnedPointer moved = *task;
     task->object = nullptr;
     task->deleter = nullptr;
-    sub_141382d60(self, &moved);
+    bnet_TaskList_AddTask(self, &moved);
     task->Reset();
 }

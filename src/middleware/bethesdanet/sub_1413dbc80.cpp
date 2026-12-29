@@ -1,6 +1,7 @@
 // name: SkipScheme  // src: GUESS (confidence: high) (looks for a text in an address and returns what follows it; its callers split addresses)
 // Where an address goes on behind its scheme: behind the first "://". If that is missing (or at the very beginning), the address itself.
 #include <stddef.h>
+#include "global_names.h"
 
 struct WideText {
     const wchar_t* text;                // 00
@@ -26,7 +27,7 @@ static __forceinline const wchar_t* Find(const wchar_t* first, const wchar_t* la
 extern "C" const wchar_t* sub_1413dbc80(const WideText* address) {
     const wchar_t* const first = address->text;
     const wchar_t* const last = first + address->length;
-    const size_t length = DAT_1420d6240;
-    const wchar_t* const found = Find(first, last, DAT_1420d6238, length);
+    const size_t length = g_uiSchemeSeparatorLength;
+    const wchar_t* const found = Find(first, last, g_pwszSchemeSeparator, length);
     return found == last || found == first ? first : found + length;
 }

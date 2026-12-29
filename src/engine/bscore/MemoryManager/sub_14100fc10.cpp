@@ -1,4 +1,4 @@
-// name: ReadTaggedRecordFromStream  // src: GUESS (confidence: low) (checks 0x11223344 magic, allocates recordSize+0x68 via MemoryManager, reads fields, resolves tables,)
+// name: BSGraphics::Renderer::CreateVertexShaderFromStream  // src: GUESS (confidence: high) (reads a shader record behind magic 0x11223344 and calls CreateVertexShader; pixel and compute twins are so named)
 // sub_14100fc10: validate stream tag, alloc record, read fields, resolve 3 tables, vcall slot 0x60.
 #include "d3d11_slots.h"
 #include "types/MemoryManager.h"

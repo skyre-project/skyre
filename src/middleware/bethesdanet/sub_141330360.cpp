@@ -120,7 +120,7 @@ extern "C" void sub_141330360(const ModListLambda* self, Params* params) {
     const long long error = params->error;
     BSPlatform_LogOperationResult_Stripped(operation, error, &params->response);
     if (AsyncRequestBase* base = BSPlatform_BSAsyncRequestMap_Find(operation)) {
-        if (AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_14217be20, 0))
+        if (AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_BSUserContentArray_TypeDescriptor, 0))
             Finish(self, request, operation, answer, error);
         BSPlatform_BSAsyncRequestMap_Remove(operation);
     }

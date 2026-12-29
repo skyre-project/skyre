@@ -45,7 +45,7 @@ struct TargetOperation {
 };
 static_assert(sizeof(TargetOperation) == 0x98, "TargetOperation layout");
 
-extern "C" void* sub_141390450(bnet::AsyncOperation* self);  // constructor
+extern "C" void* bnet_Subscription_ctor(bnet::AsyncOperation* self);  // 141390450: constructor
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void* self, bnet::AsyncOperation* operation);  // 1412ed4b0: AsyncOperationProxy's constructor
 extern "C" void bnet_DeleteObject_78fa0(void* operation);  // 141478fa0: deletes the operation
 extern "C" char DAT_141b1f3a0[];  // vtables of the class
@@ -56,9 +56,9 @@ extern "C" void* sub_14147b9b0(const Lambda* self, void* result, const Pair* unk
     TargetOperation* operation = (TargetOperation*)g_bnet_ModDetails_dtor_pItem(sizeof(TargetOperation));
     void* unk48 = target->unk1A0;
     bnet::ConstructBase(&operation->base);
-    sub_141390450(&operation->base.async);
-    operation->base.vtbl = DAT_141b1f3a0;
-    operation->base.async.vtbl = DAT_141b1f3d8;
+    bnet_Subscription_ctor(&operation->base.async);
+    operation->base.vtbl = bnet_Socket_ReceiveOperation_vftable;
+    operation->base.async.vtbl = bnet_Socket_ReceiveOperation_vftable_for_Observable;
     operation->target = target;
     operation->unk48 = unk48;
     callback->vtbl->MakeCopy(callback, &operation->callback);

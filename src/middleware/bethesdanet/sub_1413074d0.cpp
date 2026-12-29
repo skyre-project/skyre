@@ -44,8 +44,8 @@ extern "C" void DeleteUserSession_077e0(void* client);  // 1413077e0: deletes a 
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede: _Xtime_get_ticks
 
 static __forceinline void Construct(Session* self) {
-    self->vtbl = DAT_141ae83a8;
-    _InterlockedExchangeAdd64(&DAT_1433514b0, 1);
+    self->vtbl = bnet_User_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_UserCount, 1);
     self->self.object = nullptr;
     self->self.count = nullptr;
     self->vtbl = DAT_141ae83b0;

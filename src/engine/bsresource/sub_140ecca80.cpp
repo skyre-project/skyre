@@ -9,7 +9,6 @@ struct Struct_140ecca80_entry12 {
 };
 static_assert(sizeof(Struct_140ecca80_entry12) == 0x10, "Struct_140ecca80_entry12 layout");
 }
-// name: BTree::ShiftEntriesUp  // src: GUESS (confidence: medium) (memmoves tail of 12-byte and 8-byte arrays up one slot; sole named caller is BTree::InsertEntry)
 // sub_140ecca80: shift tail elements up by one slot: memmove over the 12-byte
 // array and the 8-byte array (count = param_3 - param_2). Invalid-parameter path
 // sets errno = EINVAL and calls _invalid_parameter_noinfo.
@@ -23,6 +22,7 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned int n);  // 1415a97f2: memmove
 
+// sub_140ecca80  name: BSResource::BPlusTree::ShiftEntriesUp  // src: GUESS (confidence: medium) (moves the 12-byte keys and 8-byte values one place up; callers then insert a key there)
 extern "C" void sub_140ecca80(long long base /* src: GUESS (medium) */, unsigned int start /* src: GUESS (medium) */, int end /* src: GUESS (medium) */) {
     end = end - (int)start;  // end now holds the element count
     if (end == 0)

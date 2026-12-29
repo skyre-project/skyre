@@ -74,13 +74,13 @@ extern "C" void BSPathingStreamSimpleBufferWrite_DoWrite_eba00(void* self, unsig
 extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
 extern "C" void* MovementStateFollowPath_GetStateName(void);  // 1412340c0
 extern "C" void* MovementPlannerArbiter_GetSingleton(void);  // 141224a00
-extern "C" void sub_1407a2010(void* self, Blk* k);
+extern "C" void BSTArray_Add_a2010(void* self, Blk* k);  // 1407a2010
 extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton(void);  // 141223840
-extern "C" void sub_1407a1660(void* self, void* a, void* b, void* c);
+extern "C" void MovementControllerActiveSetDescription_AddArbiter(void* self, void* a, void* b, void* c);  // 1407a1660
 extern "C" void* MovementTweenerArbiter_GetSingleton(void);  // 141230c40
 extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
-extern "C" void sub_1407a20d0(void* self, Blk* k);
-extern "C" void sub_1407a15e0(void* self, void* a, void* b, void* c);
+extern "C" void BSTArray_Add_a20d0(void* self, Blk* k);  // 1407a20d0
+extern "C" void MovementControllerActiveSetDescription_AddAgent(void* self, void* a, void* b, void* c);  // 1407a15e0
 extern "C" void* MovementAgentActorState_GetStateName(void);  // 1411ca860
 extern "C" void* GetActorAvoiderSingleton(void);  // 14121dc80
 extern "C" void* MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName(void);  // 141227650
@@ -182,7 +182,7 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     BSFixedString_ctor_b1040(&b.f1, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     b.f2 = str_Empty_6;
     b.f3 = 4;
-    sub_1407a2010(self, &b);
+    BSTArray_Add_a2010(self, &b);
     rel(&b.f1);
     rel(&b);
 
@@ -192,20 +192,20 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     BSFixedString_ctor_b1040(&b.f1, (void* const*)stateName);
     b.f2 = str_Empty_6;
     b.f3 = 4;
-    sub_1407a2010(self, &b);
+    BSTArray_Add_a2010(self, &b);
     rel(&b.f1);
     rel(&b);
 
     void* followName = MovementStateFollowPath_GetStateName();
     MovementHandlerArbiter* movementHandlerArbiter = MovementHandlerArbiter_GetSingleton();
-    sub_1407a1660(self, movementHandlerArbiter, followName, &s->unk520);
+    MovementControllerActiveSetDescription_AddArbiter(self, movementHandlerArbiter, followName, &s->unk520);
 
     void* movementTweenerArbiter = MovementTweenerArbiter_GetSingleton();
     BSFixedString_ctor_b1040((void**)&b, (void* const*)movementTweenerArbiter);
     BSFixedString_ctor_b1040(&b.f1, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     b.f2 = str_Empty_6;
     b.f3 = 4;
-    sub_1407a2010(self, &b);
+    BSTArray_Add_a2010(self, &b);
     rel(&b.f1);
     rel(&b);
 
@@ -214,7 +214,7 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     BSFixedString_ctor_b1040(&b.f1, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     b.f2 = str_Empty_6;
     b.f3 = 4;
-    sub_1407a2010(self, &b);
+    BSTArray_Add_a2010(self, &b);
     rel(&b.f1);
     rel(&b);
 
@@ -223,24 +223,24 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     BSFixedString_ctor_b1040(&b.f1, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     b.f2 = &s->unk638;
     b.f3 = 8;
-    sub_1407a20d0(&s->unk110, &b);
+    BSTArray_Add_a20d0(&s->unk110, &b);
     rel(&b.f1);
     rel(&b);
 
     void* pathStateName = MovementStateFollowPath_GetStateName();
     void* pathAgentType = MovementAgentPathFollowerStandard::GetAgentType_1411cd050();
-    sub_1407a15e0(self, pathAgentType, pathStateName, &s->unk630);
+    MovementControllerActiveSetDescription_AddAgent(self, pathAgentType, pathStateName, &s->unk630);
 
     void* followPathState = MovementStateFollowPath_GetStateName();
     void* actorStateAgent = MovementAgentActorState_GetStateName();
-    sub_1407a15e0(self, actorStateAgent, followPathState, &s->unk628);
+    MovementControllerActiveSetDescription_AddAgent(self, actorStateAgent, followPathState, &s->unk628);
 
     void* actorAvoiderSingleton = GetActorAvoiderSingleton();
     BSFixedString_ctor_b1040((void**)&b, (void* const*)actorAvoiderSingleton);
     BSFixedString_ctor_b1040(&b.f1, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     b.f2 = &s->unk620;
     b.f3 = 8;
-    sub_1407a20d0(&s->unk110, &b);
+    BSTArray_Add_a20d0(&s->unk110, &b);
     rel(&b.f1);
     rel(&b);
 
@@ -249,7 +249,7 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     BSFixedString_ctor_b1040(&b.f1, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     b.f2 = str_Empty_6;
     b.f3 = 4;
-    sub_1407a20d0(&s->unk110, &b);
+    BSTArray_Add_a20d0(&s->unk110, &b);
     rel(&b.f1);
     rel(&b);
 
@@ -258,7 +258,7 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     BSFixedString_ctor_b1040(&b.f1, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     b.f2 = str_Empty_6;
     b.f3 = 4;
-    sub_1407a20d0(&s->unk110, &b);
+    BSTArray_Add_a20d0(&s->unk110, &b);
     rel(&b.f1);
     rel(&b);
 
@@ -268,7 +268,7 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     BSFixedString_ctor_b1040(&b.f1, (void* const*)angleState);
     b.f2 = str_Empty_6;
     b.f3 = 4;
-    sub_1407a20d0(&s->unk110, &b);
+    BSTArray_Add_a20d0(&s->unk110, &b);
     rel(&b.f1);
     rel(&b);
 
@@ -277,7 +277,7 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     BSFixedString_ctor_b1040(&b.f1, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     b.f2 = str_Empty_6;
     b.f3 = 4;
-    sub_1407a20d0(&s->unk110, &b);
+    BSTArray_Add_a20d0(&s->unk110, &b);
     rel(&b.f1);
     rel(&b);
 
@@ -286,7 +286,7 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     BSFixedString_ctor_b1040(&b.f1, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     b.f2 = str_Empty_6;
     b.f3 = 4;
-    sub_1407a20d0(&s->unk110, &b);
+    BSTArray_Add_a20d0(&s->unk110, &b);
     rel(&b.f1);
     rel(&b);
 
@@ -295,7 +295,7 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     BSFixedString_ctor_b1040(&b.f1, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     b.f2 = str_Empty_6;
     b.f3 = 4;
-    sub_1407a20d0(&s->unk110, &b);
+    BSTArray_Add_a20d0(&s->unk110, &b);
     rel(&b.f1);
     rel(&b);
 
@@ -304,7 +304,7 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     BSFixedString_ctor_b1040(&b.f1, (void* const*)MovementManager_CurrentMovementStateInterfaceName);
     b.f2 = str_Empty_6;
     b.f3 = 4;
-    sub_1407a20d0(&s->unk110, &b);
+    BSTArray_Add_a20d0(&s->unk110, &b);
     rel(&b.f1);
     rel(&b);
 

@@ -26,7 +26,7 @@ long long DLCPurchased__PurchasedDLCDialogCallback::OpenPurchasedDLCPage(char us
             reinterpret_cast<BSWin32SystemUtility* (*)(void*)>(&BSWin32SystemUtility_func)(this);
         s64 resolved /* src: GUESS (low) */ = reinterpret_cast<long long (*)(void*)>(&BSSystemUtility_CallVirtualSlot8)(systemUtility);
         if ((char)resolved)
-            return reinterpret_cast<long long (*)(void*)>(&sub_1406057c0)(g_InitSingletonObject_ptr);
+            return reinterpret_cast<long long (*)(void*)>(&sub_1406057c0)(g_pDownloadAll);
         return resolved;  // src: GUESS (low)
     }
     return MainMenu_ShowCreationClubDownloadMessage();

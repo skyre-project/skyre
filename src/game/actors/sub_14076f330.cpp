@@ -1,4 +1,4 @@
-// name: GetActorStaticTables  // src: GUESS (confidence: low) (thread-safe guarded init of a function-local static, registers atexit teardown, returns the static's)
+// name: ShoutMastered::GetEventSource  // src: GUESS (confidence: high) (static event source used when all words are learned; the ShoutMastered stat incrementer registers on it)
 // sub_14076f330 -- thread-safe lazy construction of a function-local static: three {handle, array} pairs
 // (sub_140ce0cb0 / sub_140ce0970 initialisers at +0x00/+0x10, +0x18/+0x28, +0x30/+0x40), a qword at +0x48 and a
 // byte at +0x50, registered with atexit (sub_14179b960); the guard dword is at +0x58.  Returns the static.

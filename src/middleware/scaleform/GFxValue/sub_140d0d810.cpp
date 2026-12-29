@@ -1,4 +1,4 @@
-// name: GASValue::SetAsObject_Or_Function  // src: GUESS (confidence: low) (takes over an object, as a function when the object says that it is one, counted)
+// name: GASValue::SetAsObjectInterface  // src: GUESS (confidence: high) (stores an object interface as character, function or object value depending on its type)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Variant-slot rebind: classify a2 via vcall, update tagged handle at a1 with refcount juggling.
 #include "types/GASValue.h"

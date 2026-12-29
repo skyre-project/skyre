@@ -20,8 +20,8 @@ struct ModWithParts : ModRecord {
 static_assert(offsetof(ModWithParts, name) == 0x150 && offsetof(ModWithParts, parts) == 0x160, "ModWithParts layout");
 }
 
-extern "C" ModRecord* sub_1412f1c60(ModRecord* self, const ServerMod* mod);  // constructor
-extern "C" ModRecord* sub_141288a20(ModRecord* self, ModRecord* other);  // move constructor
+extern "C" ModRecord* BSPlatform_CatalogItem_ctor_f1c60(ModRecord* self, const ServerMod* mod);  // 1412f1c60: constructor
+extern "C" ModRecord* BSPlatform_CatalogItem_ctor(ModRecord* self, ModRecord* other);  // 141288a20: move constructor
 extern "C" ModRecord* std_vector_Emplace_reallocate_87a60(msvc::Vector<ModRecord>* self, ModRecord* place, ModRecord* record);  // 141287a60: _Emplace_reallocate
 extern "C" void std_vector_Reallocate_89c30(msvc::Vector<ModRecord>* self, size_t capacity);  // 141289c30: _Reallocate
 extern "C" void std_vector_Xlen_8a6f0();  // 14128a6f0: _Xlen
@@ -51,7 +51,7 @@ __forceinline const ServerMod* Find(const ServerMods* mods, const char* contentI
 }
 
 extern "C" ModWithParts* sub_141286db0(ModWithParts* self, const char* name, const ServerModWithParts* mod, const ServerMods* mods) {
-    sub_1412f1c60(self, mod);
+    BSPlatform_CatalogItem_ctor_f1c60(self, mod);
     Construct(&self->name, name);
     SetEmpty(&self->parts);
     const bnet::FixedString<0x50>* part = mod->parts.IsInline() ? mod->parts.inlineItems : mod->parts.first;
@@ -62,9 +62,9 @@ extern "C" ModWithParts* sub_141286db0(ModWithParts* self, const char* name, con
         if (found == mods->End())
             continue;
         ModRecord memory;
-        ModRecord* const added = sub_1412f1c60(&memory, found);
+        ModRecord* const added = BSPlatform_CatalogItem_ctor_f1c60(&memory, found);
         if (self->parts.endOfBlock != self->parts.last) {
-            sub_141288a20(self->parts.last, added);
+            BSPlatform_CatalogItem_ctor(self->parts.last, added);
             ++self->parts.last;
         } else {
             std_vector_Emplace_reallocate_87a60(&self->parts, self->parts.last, added);

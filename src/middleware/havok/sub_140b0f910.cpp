@@ -71,8 +71,8 @@ extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
 extern "C" char* hkbContext_getWorld(void* a);  // 140acae70
 extern "C" void hkbClosestLocalFrameCollector_ctor(void* a1, const char* a2);  // 140b279a0
-extern "C" void sub_140b27b50(void* a1, void* a2);
-extern "C" void sub_140b27b70(void* a1, void* a2, uint16_t a3);
+extern "C" void hkbClosestLocalFrameCollector_setRigidBody(void* a1, void* a2);  // 140b27b50
+extern "C" void hkbClosestLocalFrameCollector_setCharacterAndBone(void* a1, void* a2, uint16_t a3);  // 140b27b70
 extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
@@ -129,7 +129,7 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* a1, void** a2) {
             if (vobj) {
                 FindCtx ctx;
                 hkbClosestLocalFrameCollector_ctor(&ctx, (const char*)((uint64_t)a1->localFrameName._data & ~1ULL));
-                sub_140b27b50(&ctx, node);
+                hkbClosestLocalFrameCollector_setRigidBody(&ctx, node);
                 (*(void (**)(void*, void*, float, FindCtx*))(*(char**)vobj + 0x30))(
                     vobj, kVec4_Zero_copy2, kFloat_3p40282e38, &ctx);
                 if (ctx.f28 || ctx.f30) {
@@ -204,7 +204,7 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* a1, void** a2) {
 
             FindCtx ctx;
             hkbClosestLocalFrameCollector_ctor(&ctx, (const char*)((uint64_t)a1->localFrameName._data & ~1ULL));
-            sub_140b27b70(&ctx, *a2, a1->animationBoneIndex);
+            hkbClosestLocalFrameCollector_setCharacterAndBone(&ctx, *a2, a1->animationBoneIndex);
             (*(void (**)(void*, void*, float, FindCtx*))(*(char**)vobj + 0x30))(
                 vobj, kVec4_Zero_copy2, kFloat_3p40282e38, &ctx);
             if (ctx.f28 || ctx.f30) {

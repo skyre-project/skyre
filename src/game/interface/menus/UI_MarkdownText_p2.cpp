@@ -6,7 +6,7 @@
 #include "skd_ints.h"
 
 typedef void (*VFi)(void*, int);
-extern "C" void sub_14013c6e0(void*, void*);
+extern "C" void UI_MarkdownText_DestroyRecordRange(void*, void*);  // 14013c6e0
 
 // sub_14160f280  name: UI_MarkdownText::ClearRecordEntries  // src: GUESS (confidence: medium) (destructor caller; loops 0x58-byte records, deletes each non-null pointer-vector entry via vtable sl)
 void UI_MarkdownText::ClearRecordEntries() {
@@ -35,6 +35,6 @@ void UI_MarkdownText::ClearRecordEntries() {
             recordsBegin = (long long)this->unk58;
         } while (recordIndex < (unsigned long long)((recordsEnd - recordsBegin) / 0x58));
     }
-    sub_14013c6e0((void*)recordsBegin, (void*)recordsEnd);
+    UI_MarkdownText_DestroyRecordRange((void*)recordsBegin, (void*)recordsEnd);
     this->unk60 = this->unk58;
 }

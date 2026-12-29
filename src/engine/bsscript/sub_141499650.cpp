@@ -1,4 +1,4 @@
-// name: BSScript::Internal::ReloadList::Clear  // src: GUESS (confidence: low) (frees a block at +0x10 and chained nodes at +0x18, zeroes counters, tail-calls a cleanup; caller is )
+// name: BSTBTree::~BSTBTree  // src: GUESS (confidence: medium) (frees all nodes with their string keys and the free list, then the scrap allocator; called at scope end)
 // sub_141499650: tears down a1's node list (v2 block, then chained nodes at a1+0x18), resets counters, tail-calls sub_140ce3f60(a1).
 #include "types/Struct_1414c2860.h"
 #include "types/Struct_141498fc0.h"

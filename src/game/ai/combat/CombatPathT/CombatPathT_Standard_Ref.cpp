@@ -42,13 +42,13 @@ static_assert(sizeof(Struct_1408eab60_p) == 0x10, "Struct_1408eab60_p layout");
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
-extern "C" void sub_1408f0eb0(void* self, BGSSaveGameBuffer* w);
-extern "C" void sub_1408f0c90(void* slot, BGSLoadGameBuffer* src);
+extern "C" void CombatPathRequest_CombatPathingRequestStandard_SaveGame(void* self, BGSSaveGameBuffer* w);  // 1408f0eb0
+extern "C" void CombatPathRequest_CombatPathingRequestStandard_LoadGame(void* slot, BGSLoadGameBuffer* src);  // 1408f0c90
 extern "C" void* DAT_143254a80;
 extern "C" unsigned char CombatPathManager_QueueRequest(void* g, void* self, void* out);  // 1408dc9d0
 extern "C" void CombatPathT_Save(void* self, BGSSaveGameBuffer* stream);  // 1408dbf70
 extern "C" void CombatPathDestinationRef_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408dbfe0
-extern "C" char sub_1408da4d0(void* p);
+extern "C" char CombatPath_UpdateRequest(void* p);  // 1408da4d0
 namespace {
 struct RefGuard {
     void* p;
@@ -66,7 +66,7 @@ extern "C" char DAT_141969ba8[];
 void* CombatPathT_Standard_Ref::SaveGame_1408eaa50(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1408eaa50);
     ((CombatPath*)this)->CombatPath::SaveGame(buf);
-    sub_1408f0eb0(&this->request, buf);
+    CombatPathRequest_CombatPathingRequestStandard_SaveGame(&this->request, buf);
     // Result of the last sub-call is returned directly (tail call).
     return ((void* (*)(char* self, BGSSaveGameBuffer* w))CombatPathT_Save)((char*)&this->destination, buf);
 }
@@ -76,7 +76,7 @@ void CombatPathT_Standard_Ref::LoadGame_1408eaa90(BGSLoadGameBuffer* r /* src: G
     SKD_FN(1408eaa90);
     // base class load first
     ((CombatPath*)this)->CombatPath::LoadGame(r);
-    sub_1408f0c90(&this->request, r);
+    CombatPathRequest_CombatPathingRequestStandard_LoadGame(&this->request, r);
     CombatPathDestinationRef_LoadGame(&this->destination, r);
     // state word at +0x14 is a byte array in the header, so read it as int as the original does
     if ((int)this->state == 6) {
@@ -93,7 +93,7 @@ void CombatPathT_Standard_Ref::Update_1408eaae0() {
         this->state = 5;
         break;
     case 2:  // the target was checked: move on
-        sub_1408da4d0(this);
+        CombatPath_UpdateRequest(this);
         ((CombatPath*)this)->Start();  // CombatPath::Start
         break;
     }

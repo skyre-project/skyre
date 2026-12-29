@@ -33,12 +33,12 @@ struct Ent {
 extern "C" char DAT_141b58020[];
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bdf90(void* self);  // 1415bdf90
-extern "C" bool sub_1415bd060(void* self);
-extern "C" unsigned int sub_14058f0e0(void* arr, void* key);
-extern "C" void sub_14058d370(MarketplaceContent* self);
+extern "C" bool MarketplaceContent_RefreshFromLookup(void* self);  // 1415bd060
+extern "C" unsigned int BSTArray_BSPlatform_ContentId_push_back(void* arr, void* key);  // 14058f0e0
+extern "C" void MarketplaceContent_UpdateBundles(MarketplaceContent* self);  // 14058d370
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
 namespace {
@@ -68,17 +68,17 @@ extern "C" long long sub_14058d800(MarketplaceBundleContent* self /* src: GUESS 
     }
 
     // miss path: register the key, then build and dispatch the pointer vector
-    sub_14058f0e0(&self->unkE0, key);
+    BSTArray_BSPlatform_ContentId_push_back(&self->unkE0, key);
     Scope s;  // src: GUESS (medium) (scratch record for the miss path)
-    if (sub_1415bd060(s.d)) {
+    if (MarketplaceContent_RefreshFromLookup(s.d)) {
         PtrVec v;  // src: GUESS (medium) (pointer vector built on miss)
         v.b = 0;
         v.m = 0;
         v.e = 0;
         Opaque_14058d800_recPtr* recPtr = (Opaque_14058d800_recPtr*)s.d;  // src: GUESS (low) (record address passed by pointer)
         vector_void_ptr_Emplace_reallocate(&v, nullptr, &recPtr);
-        sub_14058d370((MarketplaceContent*)s.d);
-        sub_1415bb460(3, &v, 0);
+        MarketplaceContent_UpdateBundles((MarketplaceContent*)s.d);
+        BSPlatform_DispatchListenerEvent(3, &v, 0);
         unsigned long long* buf = v.b;  // src: GUESS (medium) (vector storage to free)
         if (v.b) {
             if ((unsigned long long)(8 * ((v.e - v.b) >> 3)) >= 0x1000) {

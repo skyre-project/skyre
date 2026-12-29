@@ -27,10 +27,10 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 
 extern "C" void* sub_140da0140(Struct_140da0140_p* self, char a2) {
     Struct_140da0140_p* p = self;
-    p->unk00 = DAT_141a30950;
-    p->unk20 = DAT_141a30998;
+    p->unk00 = GASPrototype_GASColorObject_GASEnvironment_vftable;
+    p->unk20 = GASPrototype_GASColorObject_GASEnvironment_vftable_20;
     void** sub = (void**)&self->unk70;
-    *sub = DAT_141a30a40;
+    *sub = GASPrototype_GASColorObject_GASEnvironment_vftable_70;
     GASPrototypeBase_dtor((Rec*)sub);
     int* rc = (int*)p->unk68;
     if (rc) {

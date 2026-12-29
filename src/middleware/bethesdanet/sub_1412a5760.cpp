@@ -53,7 +53,7 @@ extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void DestroyObject_b11d0(void*** a);  // 1412b11d0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
-extern "C" unsigned char sub_1412904a0(void* p);
+extern "C" unsigned char bnet_Account_IsLoggedIn(void* p);  // 1412904a0
 extern "C" void bnet_Legal_MakeFormatName(void* p, int n);  // 1412abdc0
 extern "C" void sub_141319f60(void* out, void* mgr, void* obj, bool flag, void* cb);
 extern "C" long long BSPlatform_BSAsyncRequest_ctor_ab5f0(void* a, void* b, void* c);  // 1412ab5f0
@@ -74,7 +74,7 @@ extern "C" unsigned long long sub_1412a5760(char* a1, Struct_1412a5760_v2* objec
     unsigned long long destination[8];
     unsigned long long o[3];
 
-    if (*(char**)a1 && (*(char**)a1)[0xa] && sub_1412904a0(DAT_1433516e0)) {
+    if (*(char**)a1 && (*(char**)a1)[0xa] && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         *(char**)((char*)rbp - 0x40) = a1;
         *(void**)((char*)rbp - 0x48) = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_35;
         *(void**)((char*)rbp - 0x58) = (char*)rbp - 0x48;
@@ -93,7 +93,7 @@ extern "C" unsigned long long sub_1412a5760(char* a1, Struct_1412a5760_v2* objec
         *(void**)((char*)rbp - 0x60) = bnet_Callback_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_Document_5_1_1_bnet_impl_StdAllocator_bnet_Legal;
 
         bnet_Legal_MakeFormatName(destination, 1);
-        sub_141319f60(o, DAT_1433516e0, destination, true, (char*)rbp - 0x60);
+        sub_141319f60(o, g_BSPlatform_BNetUser, destination, true, (char*)rbp - 0x60);
 
         if (destination[0]) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

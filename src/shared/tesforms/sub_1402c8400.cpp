@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1402c8400_self) == 0x128, "Struct_1402c8400_self lay
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* DAT_1431df300;
 
-extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* a);  // 1402e4ac0
 
@@ -116,7 +116,7 @@ extern "C" void sub_1402c8400(Struct_1402c8400_self* self /* src: GUESS (medium)
                 RefSlotGuard refGuard((char**)&slotRef);
                 if (entryRef && entryRef != TESObjectREFR_pPlayerRefr) {
                     if (TESObjectREFR_GetRefPersists(entryRef)) {
-                        sub_14017fcd0(slotRef, nullptr, true);
+                        TESObjectREFR_TrySet3D(slotRef, nullptr, true);
                     }
                 }
             }

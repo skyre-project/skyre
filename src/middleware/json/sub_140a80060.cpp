@@ -43,9 +43,9 @@ extern "C" char sub_140a80060(char* a1) {
         try {
             Struct_140a80060_obj* obj = (Struct_140a80060_obj*)(frame + 4);
             int* v8p = (int*)frame;
-            obj->unk00 = DAT_1419b3e98;
+            obj->unk00 = std_basic_ostringstream_char_vbtable;
             ((void (*)(void*))(*(void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk88);
-            ((void (*)(void*, void*, int, int))(*(void**)DAT_1417c8778))(obj, &obj->unk08, 0, 0);
+            ((void (*)(void*, void*, int, int))(*(void**)import_basic_ostream_char_ctor_streambuf))(obj, &obj->unk08, 0, 0);
             {
                 int* vb = (int*)obj->unk00;
                 *(void**)((char*)obj + vb[1]) = std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_vftable_at_88;

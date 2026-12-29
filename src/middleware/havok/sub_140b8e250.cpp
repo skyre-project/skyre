@@ -30,7 +30,7 @@ struct Struct_140b8e250_a2 {
 };
 static_assert(sizeof(Struct_140b8e250_a2) == 0x10, "Struct_140b8e250_a2 layout");
 }
-extern "C" long long sub_140b8fb70(void* a, void* b, unsigned long long c, void* d);
+extern "C" long long hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree(void* a, void* b, unsigned long long c, void* d);  // 140b8fb70
 extern "C" char DAT_1419f6880[];
 extern "C" long long sub_140b8e250(__m128* moppCode /* src: GUESS (medium) */, __m128* a2, long long query /* src: GUESS (medium) */, long long a4) {
     struct Frame {
@@ -58,5 +58,5 @@ extern "C" long long sub_140b8e250(__m128* moppCode /* src: GUESS (medium) */, _
     __m128 scaledOffset = _mm_add_ps(offset, offset);
     f.v16 = _mm_shuffle_ps(scaledOffset, _mm_unpackhi_ps(scaledOffset, f.v16), 0xC4);
     ((Struct_140b8e250_v16*)(&f.v16))->unk0C = ((Struct_140b8e250_a2*)a2)->unk0C * 2.0f;
-    return sub_140b8fb70(f.v13, &f.v10, unk20, f.v12);
+    return hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree(f.v13, &f.v10, unk20, f.v12);
 }

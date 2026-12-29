@@ -5,6 +5,7 @@
 #include "havok_gp_mesh.h"
 #include "havok_object.h"
 #include "havok_simd.h"
+#include "global_names.h"
 
 namespace {
 struct Struct_141158730_edge {  // a piece of a concave edge  src: GUESS (confidence: medium)
@@ -129,15 +130,15 @@ extern "C" void sub_141158730(Job* job /* src: GUESS (high) */) {
             nearest.squaredDistance = kRealMax;
             nearest.inside = false;
             nearest.featureType = 0;
-            if (DAT_14333ae40 > boot_tls2a08) {  // static const Edge null = {}
-                crt_Init_thread_header(&DAT_14333ae40);
-                if (DAT_14333ae40 == -1) {
-                    DAT_14333ae30.triangle = nullptr;
-                    DAT_14333ae30.index = 0;
-                    crt_Init_thread_footer(&DAT_14333ae40);
+            if (hkgpMeshBase_Edge_null_guard > boot_tls2a08) {  // static const Edge null = {}
+                crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
+                if (hkgpMeshBase_Edge_null_guard == -1) {
+                    hkgpMeshBase_Edge_null_e.triangle = nullptr;
+                    hkgpMeshBase_Edge_null_e.index = 0;
+                    crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
                 }
             }
-            nearest.feature = DAT_14333ae30;
+            nearest.feature = hkgpMeshBase_Edge_null_e;
             hkgpMesh_locate(job->mesh, &middle, &nearest, true);
             const float distance = Sqrt(nearest.squaredDistance) * (float)(nearest.inside ? -1 : 1);
             if (distance > halfLength * 0.99f && distance < halfLength * 2.0f) {

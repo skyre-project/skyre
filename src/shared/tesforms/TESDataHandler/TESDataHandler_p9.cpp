@@ -508,7 +508,7 @@ extern "C" void ExtraDataList_SetOwnership(void* extra, void* owner);  // 14015f
 extern "C" void ExtraDataList_dtor_c6f30(void* node, int flags);  // 1401c6f30
 extern "C" int BaseExtraList_ItemsInList(const ExtraDataList* extra);  // 1401573b0
 extern "C" void* BaseExtraList_GetComponentByTypeId(const ExtraDataList* extra, unsigned type);  // 1401571c0
-extern "C" void* ExtraDataList_GetSeedIndex(void* extra);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* extra);  // 140164c20
 extern "C" void ExtraDataList_dtor_57470(ExtraDataList* extra);  // 140157470
 namespace {
 
@@ -567,7 +567,7 @@ __forceinline void Delete(ExtraDataList* extra) {
 
 // Whether the reference holds an item of this kind with this very extra data.
 __forceinline bool IsHeldBy(TESObjectREFR* holder, const TESBoundObject* object, const ExtraDataList* extra) {
-    void* inventory = ExtraDataList_GetSeedIndex(&holder->extraList);
+    void* inventory = ExtraDataList_GetInventoryChanges(&holder->extraList);
     if (!inventory)
         return false;
     const InventoryEntryData* entry = InventoryChanges_GetObjectInList(inventory, object, true, 0);
@@ -1325,7 +1325,7 @@ void TESDataHandler::RemoveItemBarterContainer(const InventoryEntryData* bought 
             continue;
         }
 
-        if (source.reference->GetCalcLevel()) {
+        if (source.reference->GetContainer()) {
             if (!TakeFromContainer(source.reference, entry, extra, taken)) {
                 node = entry->extraLists;
                 Delete(extra);

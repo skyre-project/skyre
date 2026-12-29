@@ -77,10 +77,10 @@ extern "C" char* DAT_1431e1180;
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" unsigned long long BSFaceGenDB_TRI_Demand(const char* path, long long* pout, long long p3);  // 140427dc0
-extern "C" void sub_14042ee60(char* base, char* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_2ee60(char* base, char* val, unsigned int param3);  // 14042ee60
 extern "C" void BSResource_Entry_DecRef(char* p);  // 14042f1b0
 extern "C" volatile signed __int32** BSTSmartPointer_assign_35c70(volatile signed __int32** a1, volatile signed __int32* a2);  // 140435c70
-extern "C" void sub_140435d30(char* p);
+extern "C" void BSFaceGenModelMeshData_Release(char* p);  // 140435d30
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void NiObjectNET_RemoveAllExtraData_eb0f0(char* self);  // 140eeb0f0
@@ -220,7 +220,7 @@ struct AnimHandleGuard {
                     if (cur == expected) {
                         char* base = mgr + 0x1f8;
                         unsigned int arg3 = *(unsigned int*)&((Struct_1404357a0_AnimHandleGuard_base*)base)->unk30 + 1;
-                        sub_14042ee60(base, (char*)p, arg3);
+                        BSResource_EntryQueue_Push_2ee60(base, (char*)p, arg3);
                         break;
                     }
                 } else {
@@ -250,7 +250,7 @@ bool BSFaceGenModel::LoadModelMesh(void* modelDB /* src: GUESS (medium) */, cons
             if (obj)
                 _InterlockedIncrement(&obj->refCount);
             *(DataObj**)&this->modelMeshData = obj;
-            sub_140435d30((char*)oldObj);
+            BSFaceGenModelMeshData_Release((char*)oldObj);
         }
 
         if (modelDB) {

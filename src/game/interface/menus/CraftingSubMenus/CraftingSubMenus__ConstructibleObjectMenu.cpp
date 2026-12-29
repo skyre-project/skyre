@@ -224,16 +224,16 @@ static_assert(sizeof(Struct_1409225f0_data_el) == 0x10, "Struct_1409225f0_data_e
 struct Opaque_1409225f0_extraKw;
 // Opaque_1409225f0_kw: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409225f0_kw;
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);
-extern "C" void* TESForm_GetDescription(void* form);
-extern "C" void* BGSStoryEventManager_func();
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
+extern "C" void* TESForm_GetDescription(void* form);  // 1401d8a50
+extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" float sub_140421be0(BGSConstructibleObject* a1);
-extern "C" void* BGSCraftItemEvent_ctor(void* a1, TESObjectREFR* a2, long long a3, long long a4);
-extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* self, unsigned* out);
-extern "C" int sub_1409242d0(BSTEventSource* a1, void* a2);
-extern "C" char* ItemCrafted_GetEventSource();
-extern "C" void HUDMenu_ShowPlayerItemMessage(void* item, unsigned n, bool added, bool notify, const char* name);
-extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);
+extern "C" void* BGSCraftItemEvent_ctor(void* a1, TESObjectREFR* a2, long long a3, long long a4);  // 140530710
+extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* self, unsigned* out);  // 140725300
+extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* a1, void* a2);  // 1409242d0
+extern "C" char* ItemCrafted_GetEventSource();  // 140924920
+extern "C" void HUDMenu_ShowPlayerItemMessage(void* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
+extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned DAT_1420b3a84;
 namespace {
@@ -637,7 +637,7 @@ void CraftingSubMenus__ConstructibleObjectMenu::FinishCraftItem() {
     craftEvt.unk0A = matched;
 
     BSTEventSource* craftSource = (BSTEventSource*)ItemCrafted_GetEventSource();  // src: GUESS (medium) ItemCrafted event source
-    sub_1409242d0(craftSource, &craftEvt);
+    BSTEventSource_ItemCrafted_Event_Notify(craftSource, &craftEvt);
 
     ((void (*)(CraftingSubMenus__ConstructibleObjectMenu* self))CraftingSubMenus_ConstructibleObjectMenu_RebuildList)(this);
 

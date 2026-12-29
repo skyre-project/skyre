@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_1409b66e0_bucket) == 0x18, "Struct_1409b66e0_bucket 
 
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSTScatterTable_Grow_b82d0(void* self);  // 1409b82d0
-extern "C" void sub_1409b9000(void* p);
+extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* p);  // 1409b9000
 
 extern "C" char sub_1409b66e0(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, unsigned* key /* src: GUESS (high) */, volatile long** value /* src: GUESS (high) */) {
     unsigned hashed;  // src: GUESS (medium)
@@ -80,7 +80,7 @@ extern "C" char sub_1409b66e0(clib::BSTScatterTableBody* table /* src: GUESS (me
                     if (newRef != oldRef) {
                         if (newRef) _InterlockedIncrement(newRef);
                         *(volatile long**)&chainNode->unk08 = newRef;
-                        sub_1409b9000((void*)oldRef);
+                        BSTSmartPointerIntrusiveRefCount_Release_b9000((void*)oldRef);
                     }
                     return 1;
                 }

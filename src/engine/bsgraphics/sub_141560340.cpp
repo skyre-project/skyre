@@ -30,7 +30,7 @@ extern "C" void BSBatchRenderer_Draw(BSRenderPass* a1);  // 14155f050
 extern "C" char* NiSkinPartition_Partition_ctor(void* rec);  // 140f07490
 extern "C" void NiSkinPartition_Partition_ReleaseBuffers(void* rec);  // 140f074d0
 extern "C" NiAlphaProperty* BSRenderPass_GetAlphaProperty(BSRenderPass* a1);  // 141555400
-extern "C" void sub_141578ad0(BSShader* owner, NiAlphaProperty* a, void* b, bool c);
+extern "C" void BSShader_ApplyAlphaPropertyState(BSShader* owner, NiAlphaProperty* a, void* b, bool c);  // 141578ad0
 extern "C" void sub_141578930(BSShader* owner, void* a, void* b);
 extern "C" void* AllocateDynamicBufferRange(void* tbl, unsigned size, void* out);  // 14100c560
 extern "C" long long sub_14100c6a0(void* tbl, void* p);
@@ -135,7 +135,7 @@ extern "C" long long  // Draws one pass: selects its shader if the last pass use
             DrawSkinned(pass);
     } else if (geometry->flags02 & kCustomRender) {
         shader->SetupGeometry(pass, renderFlags);
-        sub_141578ad0(shader, (NiAlphaProperty*)BSRenderPass_GetAlphaProperty(pass), pass->shaderProperty, true);
+        BSShader_ApplyAlphaPropertyState(shader, (NiAlphaProperty*)BSRenderPass_GetAlphaProperty(pass), pass->shaderProperty, true);
         if (BSRenderPass_GetAlphaProperty(pass)) sub_141578930(shader, BSRenderPass_GetAlphaProperty(pass), pass->shaderProperty);
         BSBatchRenderer_Draw(pass);
     } else {

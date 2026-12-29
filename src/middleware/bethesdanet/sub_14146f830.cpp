@@ -2,6 +2,7 @@
 #include <intrin.h>
 // Scalar deleting destructor: tears down sub-objects, releases refcounted member at +0x20, sets vtable, optionally frees (0x3c0 bytes).
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14146f830_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -29,7 +30,7 @@ extern "C" void* sub_14146f830(Struct_14146f830_self* self, char flags) {
     volatile long* unk20 = (volatile long*)self->unk20;
     if (unk20 && _InterlockedExchangeAdd(unk20 + 3, -1) == 1)
         (*(void (**)(volatile long*))(*(char**)unk20 + 8))(unk20);
-    self->unk00 = DAT_141afd3e0;
+    self->unk00 = bnet_Job_vftable;
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x3c0);
     return self;

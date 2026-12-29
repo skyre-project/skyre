@@ -61,9 +61,9 @@ extern "C" char* DAT_1432049c0;
 extern "C" char DAT_141b58020[];
 
 extern "C" void BSStringRecord_InitEmpty(void* p);  // 1405fbe40
-extern "C" bool sub_1405f7950(void* a, void* b, void* c);
+extern "C" bool BNETRequestList_Take(void* a, void* b, void* c);  // 1405f7950
 extern "C" void std_make_shared_BNETRequester_CollectionListRequestResponse(void* out, void* a, void* name, void* flag, void* a3);  // 1405fb350
-extern "C" void sub_1405f7ea0(void* dst, void* src);
+extern "C" void BNETRequester_QueueResponse(void* dst, void* src);  // 1405f7ea0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
@@ -96,7 +96,7 @@ extern "C" void sub_1405fa930(int a1, void* a2, void* a3) {
     unsigned long long v16[2];
 
     BSStringRecord_InitEmpty(&v17);
-    if (sub_1405f7950(((Struct_1405fa930_DAT_1432049c0*)g_pRequester)->unk08, a2, &v17)) {
+    if (BNETRequestList_Take(((Struct_1405fa930_DAT_1432049c0*)g_pRequester)->unk08, a2, &v17)) {
         v22 = a1;
         Struct_1405fa930_v6* requester = (Struct_1405fa930_v6*)g_pRequester;
         char* v7 = str_Empty_19;
@@ -121,7 +121,7 @@ extern "C" void sub_1405fa930(int a1, void* a2, void* a3) {
         }
         v15[0] = v16[0];
         v15[1] = v16[1];
-        sub_1405f7ea0(&requester->unk48, v15);
+        BNETRequester_QueueResponse(&requester->unk48, v15);
         if (controlBlock) {
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
                 Struct_1405fa930_v12* releasedBlock = (Struct_1405fa930_v12*)v16[1];

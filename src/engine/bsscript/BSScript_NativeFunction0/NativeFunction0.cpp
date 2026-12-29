@@ -351,7 +351,7 @@ struct VariantGuard_140a2b280 {
 };
 }
 // (table, addr): addr was missing
-extern "C" long long sub_140a2efd0(int* a, long long b);
+extern "C" long long BSScript_TypeTraits_IngredientItem_ExtractFromVariable(int* a, long long b);  // 140a2efd0
 namespace {
 struct VarGuard_140a2f1e0 {
     unsigned long long d[2];
@@ -1880,7 +1880,7 @@ char NativeFunction0::MarshallAndDispatch_IngredientItem_ToUInt(int* arSelf /* n
     char result = 0;  // src: GUESS (high) return value
     BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)arStackFrame->parent, (unsigned long long)(arStackFrame));
     Fn dispatchFn = (Fn)this->stub;  // src: GUESS (medium) vtable slot callback
-    long long handle = sub_140a2efd0(arSelf, arVM);  // src: GUESS (medium) looked-up handle
+    long long handle = BSScript_TypeTraits_IngredientItem_ExtractFromVariable(arSelf, arVM);  // src: GUESS (medium) looked-up handle
     if (handle) {
         unsigned long long variant[2];  // src: GUESS (medium) Variant payload
         variant[0] = 3;
@@ -1902,7 +1902,7 @@ unsigned int NativeFunction0::MarshallAndDispatch_IngredientItem(int* arSelf /* 
     BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)arStackFrame->parent, (unsigned long long)(arStackFrame));
     void (*callback)(void*, unsigned, void*) = *(void (**)(void*, unsigned, void*))(&this->stub);  // src: GUESS (medium) slot at +0x50
     unsigned char found = 1;  // src: GUESS (medium) set to 0 when lookup fails
-    void* resolved = ((void* (*)(void* p, void* q))sub_140a2efd0)(arSelf, arVM);  // src: GUESS (medium) lookup result
+    void* resolved = ((void* (*)(void* p, void* q))BSScript_TypeTraits_IngredientItem_ExtractFromVariable)(arSelf, arVM);  // src: GUESS (medium) lookup result
     if (resolved) {
         callback(arVM, auiStackID, resolved);
     } else {
@@ -1933,7 +1933,7 @@ char NativeFunction0::MarshallAndDispatch_140a2f310(int* arSelf /* name src: FO4
     typedef unsigned char (*Fn)(unsigned long long, unsigned, unsigned long long);
     // +0x50 is past the header's last named member (_docString ends at 0x50), so it is read raw
     Fn fn = (Fn)this->stub;  // src: GUESS (low)
-    unsigned long long addr = ((unsigned long long (*)(int* a, unsigned long long b))sub_140a2efd0)(arSelf, arVM);  // src: GUESS (medium)
+    unsigned long long addr = ((unsigned long long (*)(int* a, unsigned long long b))BSScript_TypeTraits_IngredientItem_ExtractFromVariable)(arSelf, arVM);  // src: GUESS (medium)
     if (addr) {
         VarGuard_140a2f310 guard;  // src: GUESS (medium)
         u64 header = 0;  // src: GUESS (medium)

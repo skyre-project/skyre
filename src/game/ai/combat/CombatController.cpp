@@ -25,7 +25,7 @@
 #include "types/CombatAreaStandard.h"
 #include "placeholder_slots.h"
 extern "C" bool CombatGroup_IsTarget_18c50(char* self, void* key);  // 140818c50
-extern "C" void sub_1408ddef0(void* self, BGSSaveGameBuffer*);
+extern "C" void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(void* self, BGSSaveGameBuffer*);  // 1408ddef0
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" long long sub_1408562e0(void*);
 extern "C" float sub_140856110(void*);
@@ -133,7 +133,7 @@ struct Struct_1408d0ed0_tls_6a0 {
 static_assert(sizeof(Struct_1408d0ed0_tls_6a0) == 0x160, "Struct_1408d0ed0_tls_6a0 layout");
 }
 extern "C" __declspec(thread) char* tls_6a0;
-extern "C" unsigned int sub_1406d9250(char* obj /* src: GUESS (low) */);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* obj /* src: GUESS (low) */);  // 1406d9250
 namespace {
 struct HandlePair {
     unsigned int handle;
@@ -270,7 +270,7 @@ static_assert(sizeof(Struct_1405614a0_self) == 0xE0, "Struct_1405614a0_self layo
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
-extern "C" void sub_1405651c0(HighProcessData* a1, char** a2, char** a3, int a4);
+extern "C" void ScriptEventSourceHolder_SendCombatEvent(HighProcessData* a1, char** a2, char** a3, int a4);  // 1405651c0
 extern "C" long long Actor_GetCombatState(void* a1);  // 1406c90b0
 extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, CombatController* param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
 extern "C" unsigned long long CombatGroup_IncrementAttackerCount(char* a1, Actor* a2);  // 140819800
@@ -486,7 +486,7 @@ bool CombatController::IsCurrentTargetInvalid() {
         refGuard.ptr = target;
     }
 
-    return sub_1406d9250(target) == 0;
+    return Actor_GetCurrentVoiceState(target) == 0;
 }
 
 // sub_140560f60  name: CombatController::ActivatedReference  // src: FO4_PDB (?ActivatedReference@CombatController@@QEAAXPEAVTESObjectREFR@@PEAVTESBoundObject@@H_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 4.4 above the next one)
@@ -510,9 +510,9 @@ Struct_140560f80* CombatController::TargetChanged() {
     return (Struct_140560f80*)owner;  // src: GUESS (low)
 }
 
-// sub_140561310  name: CombatController::fk03_HasNonZeroCountAt0xD8  // src: GUESS (confidence: low) (null-checks *a1, returns whether the uint at offset 0xD8 is nonzero; purpose unclear)
+// sub_140561310  name: CombatController::IsSearching  // src: GUESS (confidence: high) (returns whether the combat group's search count is above zero; stands next to IsFleeing)
 // sub_140561310: returns true if *a1 is non-null and *(unsigned*)(*a1 + 0xD8) > 0
-bool CombatController::fk03_HasNonZeroCountAt0xD8() {
+bool CombatController::IsSearching() {
     SKD_FN(140561310);
     Struct_140561310_p* p = (Struct_140561310_p*)this->combatGroup;
     if (p)
@@ -523,7 +523,6 @@ bool CombatController::fk03_HasNonZeroCountAt0xD8() {
 // sub_140561330  name: CombatController::CheckTargetValidity  // src: GUESS (confidence: low) (resolves two handles via BSPointerHandle::get, sets a1+0x41 flag on failure, called from UpdateComba)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140561330: checks quest/alias condition on target and reference handles
-// sub_1406cb9d0  name: Character::IsMeleeAttackState  // src: COMMUNITY (CrashLogger; the code agrees: attack state 1 to 5, the melee states)
 // sub_1406cb9d0  name: Character::IsMeleeAttackState  // src: COMMUNITY (CrashLogger; the code agrees: attack state 1 to 5, the melee states)
 bool CombatController::CheckTargetValidity() {
     SKD_FN(140561330);
@@ -664,7 +663,7 @@ void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) 
 
                 int playerArg = Actor_GetCombatState(curTarget);  // src: GUESS (low) passed to sub_1405651c0
                 HighProcessData* manager = (HighProcessData*)(ScriptEventSourceHolder::GetSingleton());  // src: GUESS (medium) ScriptEventSourceHolder singleton
-                sub_1405651c0(manager, &targetPtrGuard.p, &otherPtrGuard.p, playerArg);
+                ScriptEventSourceHolder_SendCombatEvent(manager, &targetPtrGuard.p, &otherPtrGuard.p, playerArg);
             }
         }
 
@@ -673,11 +672,11 @@ void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) 
     }
 }
 
-// sub_140561970  name: CombatController::RemoveTargetSelector  // src: FO4_PDB (?RemoveTargetSelector@CombatController@@QEAAXPEAVCombatTargetSelector@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.7, 3.4 above the next one)
+// sub_140561970  name: CombatController::RemoveTargetSelector  // src: GUESS (confidence: high) (removes the given selector from the selector array and clears the current selector if it was that one)
 // sub_140561970: remove pointer a2 from the pointer array at this+0xA0 (count at +0xB0) via sub_140ce0980,
 // then clear the cached pointer at +0xC0 if it equals a2.
 // Not typed with types/Actor.h: its layout at +0xA0/+0xB0/+0xC0 does not match these accesses.
-long long CombatController::RemoveTargetSelector(long long target /* src: GUESS (medium) */) {
+long long CombatController::RemoveTargetSelector_61970(long long target /* src: GUESS (medium) */) {
     SKD_FN(140561970);
     Struct_140561970_self* self /* src: GUESS (high) */ = (Struct_140561970_self*)this;
     unsigned elemCount = self->unkB0;  // src: GUESS (medium) element count

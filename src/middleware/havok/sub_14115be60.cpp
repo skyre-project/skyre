@@ -1,8 +1,9 @@
-// name: hkKdTreeCpuBroadphase::castRayBundle  // src: GUESS (confidence: low) (fills a hkKdTreeCpuBroadphaseBundleCastCollector and casts a bundle of up to 4 rays through a kd-tree)
+// name: hkTreeRayCastJobUtil::castRayBundleKdTree  // src: LE_MAP (matched by reading the code, confidence: high: casts a bundle of rays through the k-d tree with a collector)
 // sub_14115be60: casts a bundle of up to four rays through a kd-tree. Copies the rays and their current hits into a local query,
 // runs the cast with a bundle cast collector, writes the hits back and hands the hit fractions out through the collector.
 #include <cstddef>
 #include <xmmintrin.h>
+#include "global_names.h"
 
 namespace {
 // one ray of the bundle, laid out like hkpWorldRayCastInput; src: SHAPE (0x30 stride, enable byte at +0x20, filter info at +0x24)
@@ -101,7 +102,7 @@ static __forceinline void CopyHit(Struct_14115be60_hit* to, const Struct_14115be
 }  // namespace
 
 extern "C" void hkKdTreeCpuBroadphaseBundleCastCollector_ctor(Struct_14115be60_collector* self);  // 141166360
-extern "C" void sub_14115bc40(Struct_14115be60_bundle* bundle, __m128* boundsA, __m128* boundsB);
+extern "C" void TransposeRayBundle(Struct_14115be60_bundle* bundle, __m128* boundsA, __m128* boundsB);  // 14115bc40
 extern "C" void sub_1411655d0(char* result, void* kdTree, __m128* boundsA, __m128* boundsB,
                               Struct_14115be60_collector* collector, int mode);
 extern "C" void hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions(Struct_14115be60_collector* self, float* fractions);  // 141166a60
@@ -158,9 +159,9 @@ extern "C" void sub_14115be60(void* kdTree /* src: GUESS (high) */, Struct_14115
     collector.unk90[2] = bundle->unkF0[2];
     collector.unk90[3] = bundle->unkF0[3];
 
-    sub_14115bc40(bundle, query.boundsA, query.boundsB);
+    TransposeRayBundle(bundle, query.boundsA, query.boundsB);
     char castResult;  // hkBool returned through a hidden pointer, unused
-    sub_1411655d0(&castResult, kdTree, query.boundsA, query.boundsB, &collector, DAT_1420d2f18[bundle->count]);
+    sub_1411655d0(&castResult, kdTree, query.boundsA, query.boundsB, &collector, kActiveRayMaskByCount[bundle->count]);
 
     for (int i = 0; i < bundle->count; ++i) {
         CopyHit(bundle->hitOutputs[i], &query.hitStorage[i]);

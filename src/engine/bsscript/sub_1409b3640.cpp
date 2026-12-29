@@ -76,7 +76,7 @@ extern "C" unsigned DAT_14369a278;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" long long sub_1409b5d90(char* a1, int a2, void** a3);
+extern "C" long long SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(char* a1, int a2, void** a3);  // 1409b5d90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 struct BSStringPool__Entry;
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
@@ -102,7 +102,7 @@ extern "C" unsigned sub_1409b3640(Struct_1409b3640_self* self /* src: GUESS (med
     BSRecursiveLock_Lock((unsigned*)lockWord, 0);
     void* args[3];  // src: GUESS (low)
     args[0] = 0;
-    sub_1409b5d90((char*)self, kind, &args[0]);
+    SkyrimScript_FragmentSystem_GetOrCreateSceneFragments((char*)self, kind, &args[0]);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     volatile Struct_1409b3640_newObj* newObj = (Struct_1409b3640_newObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)

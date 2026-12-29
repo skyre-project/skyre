@@ -1,4 +1,4 @@
-// name: Actor_GetCachedFixedStringSlot  // src: GUESS (confidence: low) (lazily fills 11 BSFixedString slots from FixedStrings singleton offsets, returns indexed slot)
+// name: WeaponUtils::GetWeaponBoneName  // src: GUESS (confidence: high) (table from animationType to weaponSword, weaponDagger, weaponBow bone names; callers look up that node)
 // sub_1402887e0 -- lazily-initialised table of 11 handle slots (8 bytes each) filled from
 // the singleton returned by sub_1401544f0; returns the address of slot idx (clamped to the
 // last slot when idx > 10).

@@ -6,7 +6,7 @@
 #include "ui_slots.h"
 #include "ui_text.h"
 #include "global_names.h"  // global names
-extern "C" void sub_1415e7770(char* obj /* src: GUESS (medium) */, unsigned char value /* src: GUESS (medium) */);
+extern "C" void UI_element_SetVisible(char* obj /* src: GUESS (medium) */, unsigned char value /* src: GUESS (medium) */);  // 1415e7770
 namespace {
 
 struct Size {
@@ -15,7 +15,7 @@ struct Size {
 };
 
 }
-extern "C" void MeasureTextExtent(void* fonts, Size* size, const char* text, float width, const void* style);
+extern "C" void MeasureTextExtent(void* fonts, Size* size, const char* text, float width, const void* style);  // 141182970
 extern "C" void* DAT_14369ade0;
 // the menu's fonts
 namespace {
@@ -49,7 +49,7 @@ long long UI_listEntry__OnSale::SetAlpha(float x /* src: GUESS (medium) */) {
 
     UI_image* obj68 = this->unk68;  // src: GUESS (medium)
     void (*setter68)(char*, unsigned char) = *(void (**)(char*, unsigned char))(*(char**)obj68 + 0x28);  // src: GUESS (medium)
-    if (setter68 == sub_1415e7770)
+    if (setter68 == UI_element_SetVisible)
         *(char*)&obj68->visible = this->unk78;
     else
         setter68((char*)obj68, this->unk78);
@@ -57,7 +57,7 @@ long long UI_listEntry__OnSale::SetAlpha(float x /* src: GUESS (medium) */) {
     UI_Text* obj60 = this->unk60;  // src: GUESS (medium)
     long long ret = *(long long*)obj60;  // src: GUESS (low)
     void (*setter60)(char*, unsigned char) = *(void (**)(char*, unsigned char))(*(char**)obj60 + 0x28);  // src: GUESS (medium)
-    if (setter60 == sub_1415e7770)
+    if (setter60 == UI_element_SetVisible)
         *(char*)&obj60->visible = this->unk78;
     else
         ret = ((long long (*)(char*, unsigned char))setter60)((char*)obj60, this->unk78);

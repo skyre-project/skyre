@@ -1,4 +1,4 @@
-// name: BSScript::Stack::Release  // src: GUESS (confidence: low) (atomic decrement on self, on last ref tears down ScrapArray and frees block via ScrapHeap::Deallocat)
+// name: BSScript::Internal::ReadableTypeTable::ReleaseType  // src: GUESS (confidence: medium) (drops a reference on the table's type record; last one frees name, member array and scrap block)
 // sub_1414af1d0: refcounted release; on last ref tears down sub-objects and frees the block at self-8.
 #include <intrin.h>
 

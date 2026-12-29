@@ -13,10 +13,10 @@ struct Struct_1410d05d0_obj {
 };
 static_assert(sizeof(Struct_1410d05d0_obj) == 0x28, "Struct_1410d05d0_obj layout");
 }
-extern "C" int sub_1411040e0(HavokSerializeContext*, void*);
+extern "C" int bhkLimitedForceConstraintMotor_SaveBinary(HavokSerializeContext*, void*);  // 1411040e0
 
 extern "C" int sub_1410d05d0(Struct_1410d05d0_obj* obj /* src: GUESS (medium) */, HavokSerializeContext* ctx /* src: GUESS (medium) */) {
-    sub_1411040e0(ctx, obj);
+    bhkLimitedForceConstraintMotor_SaveBinary(ctx, obj);
     Struct_1410cfe30* stream = ctx->stream;  // src: GUESS (medium) stream pointer loaded from ctx+0x2a0
     int size;  // src: GUESS (medium) byte count passed by pointer to the stream call
     size = 4;

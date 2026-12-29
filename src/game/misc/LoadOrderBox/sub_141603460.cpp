@@ -77,8 +77,8 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* array);  // 140ce0ed0: gi
 extern "C" void Rec_ctor_e7ac0(Struct_141603460_version* copy, const Struct_141603460_version* version);  // 140ce7ac0: copy constructor
 extern "C" void FreeBlockAndNull_Member08(Struct_141603460_version* version);  // 140ce7b10: destructor
 extern "C" void DestroyElementVector(msvc::Vector<Struct_141603460_mod>* mods);  // 14011d100: destructor
-extern "C" void sub_1415c1cc0(unsigned int code, const char* event);  // DispatchUIEvent
-extern "C" Struct_141603460_mod* sub_1415e2970(const BSStringRaw* id);  // the menu's entry with this id
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const char* event);  // 1415c1cc0: DispatchUIEvent
+extern "C" Struct_141603460_mod* FindMarketplaceItem(const BSStringRaw* id);  // 1415e2970: the menu's entry with this id
 extern "C" Struct_141603460_row* LoadOrderEntry_CC_ctor(void* room, Struct_141603460_box* box);  // 141620590: the row of the base game
 extern "C" Struct_141603460_row* LoadOrderEntry_ctor_00de0(void* room, Struct_141603460_box* box, const Struct_141603460_mod* mod);  // 141600de0: of a mod that the menu does not know
 extern "C" Struct_141603460_row* LoadOrderEntry_ctor_01360(void* room, Struct_141603460_box* box, Struct_141603460_mod* item, BSStringRaw* id,
@@ -139,7 +139,7 @@ __forceinline void AddBaseGame(Struct_141603460_box* box, Struct_141603460_view*
 __forceinline Struct_141603460_mod* FindItem(const BSStringRaw& id) {
     BSStringRaw copy;
     copy.Construct(id.data);
-    Struct_141603460_mod* item = sub_1415e2970(&copy);
+    Struct_141603460_mod* item = FindMarketplaceItem(&copy);
     copy.Free();
     return item;
 }
@@ -186,7 +186,7 @@ __forceinline void SelectFirst(Struct_141603460_box* box) {
     if ((int)box->unk80.size > 0) {
         box->unk58 = 0;
         box->unk80.items[0]->unk98 = true;
-        sub_1415c1cc0(3, "UIMenuFocus");
+        SendMarketplaceEvent_c1cc0(3, "UIMenuFocus");
     }
 }
 

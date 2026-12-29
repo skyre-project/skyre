@@ -1,4 +1,4 @@
-// name: BSTArray<FffTriDiffMorphS,BSTArrayHeapAllocator>::Clear  // src: FO4_PDB (?Clear@?$BSTArray@UFffTriDiffMorphS@@VBSTArrayHeapAllocator@@@@QEAAX_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 14.7, 3.2 above the next one)
+// name: BSTArray<FffTriDiffMorphS,BSTArrayHeapAllocator>::Clear  // src: GUESS (confidence: medium) (destroys the 0x38-byte elements, each a name and an array, then frees the buffer if asked)
 // sub_14042c4a0 -- tear down an array of 0x38-byte elements (sub-array at +0x10 each), optionally free the storage, zero the count
 
 namespace {

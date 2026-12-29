@@ -57,7 +57,7 @@ struct ScrapArray {
 extern "C" NavMeshSearchSLPoint* NavMeshSearchSLPoint_ctor(void* a1, float* a2, void* a3, void* a4);  // 1404f1170
 extern "C" void NavMeshSearchSLPoint_dtor(void** a);  // 1404f1230
 extern "C" unsigned char NavMeshSearchSLPoint_BuildPathToSafeStraightLine(char* a1, long long a2, long long a3, long long a4, long long a5);  // 1404f13f0
-extern "C" unsigned sub_1404fae40(char* a1, float* a2, void* a3);
+extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(char* a1, float* a2, void* a3);  // 1404fae40
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(...);  // 140ce0ca0
@@ -238,11 +238,11 @@ extern "C" unsigned char sub_140504230(float** query /* src: GUESS (medium) */, 
 
                         Struct_141204a20* out1 = (Struct_141204a20*)outPath->unk00;
                         unsigned long long navHandleA = BSNavmesh_QNavmeshInfo(loc1.mesh);
-                        sub_1404fae40((char*)out1, startPoint, (void*)navHandleA);
+                        BSPathingSolution_AddVirtualPathingNode((char*)out1, startPoint, (void*)navHandleA);
 
                         Struct_141204a20* out2 = (Struct_141204a20*)outPath->unk00;
                         unsigned long long navHandleB = BSNavmesh_QNavmeshInfo((char*)mesh);
-                        sub_1404fae40((char*)out2, center, (void*)navHandleB);
+                        BSPathingSolution_AddVirtualPathingNode((char*)out2, center, (void*)navHandleB);
 
                         BSPathingSolution_SetLoadedVirtualNodeIndices((char*)outPath->unk00, nullptr, (char*)1);
 

@@ -1,4 +1,4 @@
-// name: BSGameSound::FlushSoundQueue  // src: GUESS (confidence: low) (pops nodes from self+0 until empty, releases refs, frees each 0x40-byte node, restores flag at self+)
+// name: SoundMessageStack::Clear  // src: LE_MAP (matched by reading the code, confidence: high: turns bottomless off, pops and deletes all messages, restores it; follows Push and Pop in LE map)
 #include "types/Struct_140cd50a0.h"
 #include <intrin.h>
 #include "types/NiRefObject.h"

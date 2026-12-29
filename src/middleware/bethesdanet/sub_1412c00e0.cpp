@@ -54,8 +54,8 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(char* a);  // 140ce0f30
 extern "C" void BSTArray_CopyTo_AtOffset_0x48(char* a, char* out);  // 1412610e0
 extern "C" bool sub_1412cc340(void* obj, const char* name);
-extern "C" void sub_141261050(char* self, const char* name);
-extern "C" void sub_1412b1d10(const char* msg);
+extern "C" void BSPlatform_ContentQueryParams_AddCategory(char* self, const char* name);  // 141261050
+extern "C" void BSPlatform_LogWarning_Stripped(const char* msg);  // 1412b1d10
 
 extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* a1, Struct_1412c00e0_a2* a2, Struct_1412c00e0_a3* a3) {
     void* v18[2];
@@ -90,7 +90,7 @@ extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* a1, Struct_1412c00e0
                 base = (char*)v18[0];
                 char* t = str_Empty_19;
                 if (*(void**)(base + 0x10 * i)) t = *(char**)(base + 0x10 * i);
-                sub_141261050((char*)a3, t);
+                BSPlatform_ContentQueryParams_AddCategory((char*)a3, t);
                 ++cnt;
             }
             ++i;
@@ -99,7 +99,7 @@ extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* a1, Struct_1412c00e0
         if (cnt) {
             ok = 1;
         } else {
-            sub_1412b1d10("ERROR: CategorySearch: None of the categories passed as search parameters were found to be valid");
+            BSPlatform_LogWarning_Stripped("ERROR: CategorySearch: None of the categories passed as search parameters were found to be valid");
             ok = 0;
             n = v19[0];
         }

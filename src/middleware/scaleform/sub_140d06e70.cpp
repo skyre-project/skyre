@@ -44,7 +44,7 @@ extern "C" void GEvent_dtor(void* p);  // 140d749c0
 
 extern "C" void sub_140d06e70(GFxResourceLib__ResourceSlot* self) {
     Struct_140d06e70_v1* unk10 = (Struct_140d06e70_v1*)self->pLib;
-    *(void**)self = DAT_141a27a08;
+    *(void**)self = GFxResourceLib_ResourceSlot_vftable;
     EnterCriticalSection((LPCRITICAL_SECTION)&unk10->unk18);
     if (self->State) {
         if (self->pResource)

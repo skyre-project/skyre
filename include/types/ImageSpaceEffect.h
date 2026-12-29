@@ -63,7 +63,7 @@ struct ImageSpaceEffect {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ImageSpaceEffect* Construct();           // sub_141553950
     SKD_METHOD void ApplyEffectTextures(unsigned int slot /* src: GUESS (medium) */);         // sub_141553cb0
-    SKD_METHOD long long SetTableCapacity(unsigned n);  // sub_141553df0
+    SKD_METHOD long long SetEffectCount(unsigned n);  // sub_141553df0
     SKD_METHOD __int64 SetEffect(unsigned int slot /* src: GUESS (medium) */, __int64 effect /* src: GUESS (low) */, ImageSpaceShaderParam* effectParam /* src: GUESS (low) */, unsigned int value /* src: GUESS (low) */);     // sub_141554150
     SKD_METHOD void SetEffectTexture(unsigned int index /* src: GUESS (medium) */, char* entry /* src: GUESS (medium) */, unsigned int arg /* src: GUESS (low) */); // sub_141554640
     SKD_METHOD ImageSpaceEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141554d20

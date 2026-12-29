@@ -1,4 +1,4 @@
-// name: BSTArrayBase::ClearAndDeallocate  // src: GUESS (confidence: low) (loops over 0x18-byte entries freeing owned sub-objects, then deallocates the buffer via MemoryManage)
+// name: BSTHashMap<unsigned int,ItemChange *>::~BSTHashMap  // src: GUESS (confidence: medium) (frees a table with 0x18-byte entries; the enchantedItems map of StoreEnchantedItemsVisitor)
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names

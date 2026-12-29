@@ -327,8 +327,8 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void ClearCountedElementArray(char* self /* src: GUESS (low) */);  // 1404d2f40
 extern "C" long long ReleaseRefCountedArrayEntries_d2d60(void** owner /* src: GUESS (low) */);  // 1404d2d60
-extern "C" void sub_1404d1b00(char* owner /* src: GUESS (low) */, void* cb /* src: GUESS (low) */, char flag /* src: GUESS (low) */);
-extern "C" void sub_1404d1bf0(char* owner /* src: GUESS (low) */, void* cb /* src: GUESS (low) */, char flag /* src: GUESS (low) */);
+extern "C" void BSTScatterTableBase_KillTable_d1b00(char* owner /* src: GUESS (low) */, void* cb /* src: GUESS (low) */, char flag /* src: GUESS (low) */);  // 1404d1b00
+extern "C" void BSTScatterTableBase_KillTable_d1bf0(char* owner /* src: GUESS (low) */, void* cb /* src: GUESS (low) */, char flag /* src: GUESS (low) */);  // 1404d1bf0
 extern "C" void EmptyFunction_d45a0();  // 1404d45a0
 extern "C" void EmptyFunction_d45b0();  // 1404d45b0
 namespace {
@@ -347,7 +347,7 @@ extern "C" char DAT_1418dbc10[];
 extern "C" char DAT_1418e4b78[];
 extern "C" void ClearSlotArray(char* a1, bool a2);  // 14053c880
 extern "C" void sub_14053cea0(char* self) noexcept;
-extern "C" void sub_14053dfa0(char* a1, __int64 a2);
+extern "C" void BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(char* a1, __int64 a2);  // 14053dfa0
 extern "C" char vtbl_1418e8928[];
 extern "C" char vtbl_1418e8940[];
 extern "C" BGSStoryTeller* DAT_1421a36e8;
@@ -409,7 +409,7 @@ struct QuestStageSink : BaseSink {
         this->vftable = vtbl_1418e8940;
         ClearSlotArray((char*)&this->unkA8, false);
         char* mgr = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) script event source holder manager
-        sub_14053dfa0(mgr + 0xAA8, (__int64)this);
+        BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(mgr + 0xAA8, (__int64)this);
     }
 };
 }
@@ -525,7 +525,7 @@ extern "C" void* DAT_143204b30;
 extern "C" MenuControls* DAT_1431dfd78;
 extern "C" void MenuControls_UnregisterHandler(void* menuControls /* src: GUESS (medium) MenuControls the sink is registered with */, void* handler /* src: GUESS (low) handler being unregistered */);  // 14095f580
 extern "C" void BSTEventSource_UnregisterSink_45140(void* holder /* src: GUESS (low) global holder object */, void* sink /* src: GUESS (low) sink being removed */);  // 140645140
-extern "C" void sub_1405ebbd0(void* manager /* src: GUESS (low) manager singleton */, void* item /* src: GUESS (low) item slot inside the sink */);
+extern "C" void BSTEventSource_MenuModeChangeEvent_UnregisterSink(void* manager /* src: GUESS (low) manager singleton */, void* item /* src: GUESS (low) item slot inside the sink */);  // 1405ebbd0
 namespace {
 __forceinline void release_slot(void** slot) {
     void* obj = *slot;  // src: GUESS (medium) held ref being released
@@ -926,18 +926,18 @@ void** BSTEventSink::Destruct_1404c8fd0() {
     arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk1F0);
     arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk1D8);
     ClearCountedElementArray((char*)((Struct_1404c8fd0_this*)this)->unk1B0);
-    sub_1404d1b00((char*)((Struct_1404c8fd0_this*)this)->unk168, (void*)EmptyFunction_d45a0, 1);
-    sub_1404d1b00((char*)((Struct_1404c8fd0_this*)this)->unk138, (void*)EmptyFunction_d45a0, 1);
+    BSTScatterTableBase_KillTable_d1b00((char*)((Struct_1404c8fd0_this*)this)->unk168, (void*)EmptyFunction_d45a0, 1);
+    BSTScatterTableBase_KillTable_d1b00((char*)((Struct_1404c8fd0_this*)this)->unk138, (void*)EmptyFunction_d45a0, 1);
     arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk118);
     arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk100);
     arrDtor((char*)((Struct_1404c8fd0_this*)this)->unkE8);
-    sub_1404d1bf0((char*)((Struct_1404c8fd0_this*)this)->unkC0, (void*)EmptyFunction_d45b0, 1);
+    BSTScatterTableBase_KillTable_d1bf0((char*)((Struct_1404c8fd0_this*)this)->unkC0, (void*)EmptyFunction_d45b0, 1);
     arrDtor((char*)((Struct_1404c8fd0_this*)this)->unkA0);
     arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk88);
     ReleaseRefCountedArrayEntries_d2d60(&((Struct_1404c8fd0_this*)this)->unk70);
     arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk58);
     arrDtor((char*)((Struct_1404c8fd0_this*)this)->unk40);
-    sub_1404d1b00((char*)((Struct_1404c8fd0_this*)this)->unk18, (void*)EmptyFunction_d45a0, 1);
+    BSTScatterTableBase_KillTable_d1b00((char*)((Struct_1404c8fd0_this*)this)->unk18, (void*)EmptyFunction_d45a0, 1);
     *(void**)this = vtbl_1418dbc10;
     NavMeshObstacleManager_pInstance = 0;
     return (void**)vtbl_1418dbc10;
@@ -1895,7 +1895,7 @@ void** BSTEventSink::Destruct_14095ee10() {
         ((Struct_14095ee10_this*)this)->unk40 = 0;
     }
     if (UI_pInstance)
-        sub_1405ebbd0(((Struct_14095ee10_DAT_14219e5c0*)UI_pInstance)->unk60, &((Struct_14095ee10_this*)this)->unk08);
+        BSTEventSource_MenuModeChangeEvent_UnregisterSink(((Struct_14095ee10_DAT_14219e5c0*)UI_pInstance)->unk60, &((Struct_14095ee10_this*)this)->unk08);
     BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, this);
     if (((Struct_14095ee10_this*)this)->unk30) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_14095ee10_this*)this)->unk30));

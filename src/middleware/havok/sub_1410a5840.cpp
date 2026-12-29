@@ -20,7 +20,7 @@ extern "C" char DAT_141a8b0a0[];
 extern "C" char DAT_1419f5f40[];
 extern "C" char DAT_141866678[];
 extern "C" char DAT_141820b98[];
-extern "C" void sub_140b59560(void*, void*);
+extern "C" void hkpWorld_removeWorldDeletionListener(void*, void*);  // 140b59560
 
 extern "C" void** sub_1410a5840(hkpSuspendInactiveAgentsUtil* p) {
     (*(void**)p) = hkpSuspendInactiveAgentsUtil_vftable;
@@ -28,7 +28,7 @@ extern "C" void** sub_1410a5840(hkpSuspendInactiveAgentsUtil* p) {
     ((Struct_1410a5840_p*)p)->unk18 = hkpSuspendInactiveAgentsUtil_vftable_18;
     hkpWorld* v2 = p->world;
     if (v2) {
-        sub_140b59560(v2, &((Struct_1410a5840_p*)p)->unk18);
+        hkpWorld_removeWorldDeletionListener(v2, &((Struct_1410a5840_p*)p)->unk18);
         p->world = 0;
     }
     ((Struct_1410a5840_p*)p)->unk18 = hkpWorldDeletionListener_vftable;

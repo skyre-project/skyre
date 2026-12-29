@@ -1,4 +1,4 @@
-// name: BSGraphics::SetViewportSize  // src: GUESS (confidence: low) (writes two floats into a global BSGraphics block then notifies; caller is RefreshCameraViewport)
+// name: BSGraphics::State::SetViewDepthRange  // src: GUESS (confidence: medium) (stores near and far viewport depth in the camera view data, then has the renderer set min/max depth)
 // sub_14101d5d0: read-modify-write of a 0x250-byte global block: copy to a local, patch two floats
 // at +0x240/+0x244, copy back, then notify via sub_141009ab0(&DAT_143331f40).
 #include "skd_ints.h"

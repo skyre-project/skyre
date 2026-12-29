@@ -3,7 +3,7 @@
 #include "types/_nested.h"
 #include <windows.h>
 
-extern "C" void sub_140bebc80(void* p);  // LoadedAnimation::Release
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(void* p);  // 140bebc80: LoadedAnimation::Release
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0: BSTArrayBase::FreeBuffer
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -15,7 +15,7 @@ extern "C" long long sub_140beafd0(clib::BSTArray<void>* self /* src: GUESS (low
         if (*count) {
             unsigned long long remaining = *count;  // src: GUESS (medium) loop counter
             do {
-                sub_140bebc80(*elements);
+                BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(*elements);
                 elements++;
                 --remaining;
             } while (remaining);

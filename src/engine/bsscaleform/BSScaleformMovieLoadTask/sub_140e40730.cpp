@@ -1,4 +1,4 @@
-// name: BSTArrayBase::GetClampedIterator  // src: GUESS (confidence: low) (builds {container, index} pair from lookup, clamps index using size at +8)
+// name: GRangeDataArray::GetIteratorByNearestIndex  // src: GUESS (confidence: medium) (finds the range for a position and clamps the iterator index to first or last element)
 // sub_140e40730 -- build a clamped iterator {container, index} for container `c` from a lookup key: index = sub_140e3e770(c, key),
 // clamped into [0, count-1] using the container's size at +8.
 #include "types/IntervalRangeArray.h"

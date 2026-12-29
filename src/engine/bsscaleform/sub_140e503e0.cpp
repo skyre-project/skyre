@@ -17,7 +17,7 @@ struct Struct_140e503e0_table {
     void* unk20;                        // 20
 };
 }
-extern "C" void sub_140d4fb80(void* self);
+extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
 extern "C" int* BSTHashMap_InsertOrReplace(void* newTableRef /* src: GUESS (medium) */, void* heap /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, unsigned long long val /* src: GUESS (medium) */);  // 140e46f60
 extern "C" float crt_logf(float);  // 1415a993c
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -55,7 +55,7 @@ extern "C" unsigned long long* sub_140e503e0(GFxHashTableRef* tableRef /* src: G
                     BSTHashMap_InsertOrReplace(&newTable, heap, (char*)table + offset + 0x18, ((Struct_140e503e0_table*)((char*)table + offset))->unk18);
                     Struct_140d4fb80* entryValue = *(Struct_140d4fb80**)&((Struct_140e503e0_table*)((char*)table + offset))->unk20;  // src: GUESS (low) owned pointer [retyped entryValue -> Struct_140d4fb80: GUESS (confidence: low), read off the code]
                     if (entryValue)
-                        sub_140d4fb80(entryValue);
+                        GFxFontHandle_Release(entryValue);
                     ((Struct_140e503e0_table*)((char*)table + offset))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
                 }
                 offset += 0x18;
@@ -75,7 +75,7 @@ extern "C" unsigned long long* sub_140e503e0(GFxHashTableRef* tableRef /* src: G
                 if (((Struct_140e503e0_table*)((char*)table + offset))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
                     Struct_140d4fb80* entryValue = *(Struct_140d4fb80**)&((Struct_140e503e0_table*)((char*)table + offset))->unk20;  // src: GUESS (low) owned pointer
                     if (entryValue)
-                        sub_140d4fb80(entryValue);
+                        GFxFontHandle_Release(entryValue);
                     ((Struct_140e503e0_table*)((char*)table + offset))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
                 }
                 offset += 0x18;

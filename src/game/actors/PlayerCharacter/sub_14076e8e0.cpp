@@ -1,4 +1,4 @@
-// name: PlayerCharacter_GetCrimeGoldTable  // src: GUESS (confidence: low) (thread-safe guarded static init of DAT_143244fb0 table, atexit teardown, returns table address, all )
+// name: Bounty::GetEventSource  // src: GUESS (confidence: high) (static event source; SetCrimeGoldValue sends faction with old and new gold, BountyToMiscStatHandler registers on it)
 // Thread-safe lazy init of the static record table at DAT_143244fb0 (three pointer/value pairs); returns its address.
 #include <intrin.h>
 #include "global_names.h"  // global names

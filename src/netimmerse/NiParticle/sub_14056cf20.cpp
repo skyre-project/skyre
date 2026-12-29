@@ -20,7 +20,7 @@ struct ScrapArray {
 };
 }  // namespace
 
-extern "C" float* CombatUtilities_CalculateMovementAngle(void* out, void* a2, void* dir);  // 1405691d0
+extern "C" float* CombatUtilities_GetCapsuleSupportPoint(void* out, void* a2, void* dir);  // 1405691d0
 extern "C" char GJKDoSimplex(void* a1, void* a2);  // 1405695b0
 extern "C" float* GetMinkowskiSupportDifference(void* out, void* a1, void* a2, void* dir);  // 14056aa80
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -113,7 +113,7 @@ extern "C" bool sub_14056cf20(float* shapeA /* src: GUESS (medium) */, float* sh
     unsigned int iter = 0;  // src: GUESS (high) loop counter, capped at 20
 
     while (iter < 0x14) {
-        CombatUtilities_CalculateMovementAngle(tmpPt, shapeA, dir);
+        CombatUtilities_GetCapsuleSupportPoint(tmpPt, shapeA, dir);
         float ptZ = -dirZ;  // src: GUESS (low) negated direction
         float ptY = -dirY;  // src: GUESS (low) negated direction
         float ptX = -dirX;  // src: GUESS (low) negated direction

@@ -1,4 +1,4 @@
-// name: CollectNodeStatistics  // src: GUESS (confidence: low) (recursive node-tree walk accumulating counters into a 16-dword block, with a final sub_1401a8610 cal)
+// name: BGSSceneInfo::CollectObjectData  // src: GUESS (confidence: medium) (walks a node tree recursively and sums geometry, triangle, particle, light and decal counts)
 // sub_1402143a0: recursively accumulate scene/reference statistics for a node tree into a 16-dword
 // counter block (statsOverride, or ctx+8 when statsOverride is null). node is the node (vtable slot +0x18 yields the base
 // object, 0x38 yields the model-ish child), forceRecurse forces recursion even for marker-type bases,
@@ -130,7 +130,7 @@ static_assert(sizeof(Struct_1402143a0_base) == 0x128, "Struct_1402143a0_base lay
 extern "C" BSDismemberSkinInstance* NiDynamicCast(long long table, long long obj);  // 1402163f0
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" unsigned char sub_1402e56b0(void* a);
+extern "C" unsigned char TESObjectREFR_HasTimeControllers(void* a);  // 1402e56b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int sub_140215c20(long long arg);
 extern "C" BSLight* ShadowSceneNode_FindLightRecord(long long arg, void* light);  // 14150f710
@@ -283,7 +283,7 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
         TESObject* markerObj = (TESObject*)extra->unk40;
         if (!markerObj || !markerObj->IsMarker()) {
             ++*stats;
-            if (sub_1402e56b0(node)) {
+            if (TESObjectREFR_HasTimeControllers(node)) {
                 ++stats[2];
                 Struct_1402143a0_v21* listHead = (Struct_1402143a0_v21*)&g_TESForm_InitializeWithItems_data;
                 int* probeNode = &g_TESForm_InitializeWithItems_data;

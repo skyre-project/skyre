@@ -1,4 +1,4 @@
-// name: BSSimpleList::Destroy  // src: GUESS (confidence: low) (recursively frees child nodes at self+8, optionally frees 0x10-byte self; a list-node teardown)
+// name: BSSimpleList<SayOnceTopicInfos *>::~BSSimpleList  // src: GUESS (confidence: medium) (frees following 0x10-byte nodes and clears item; used by the once-a-day topic info extra data)
 // Recursive linked-list teardown of child nodes at self+8; frees self (0x10 bytes) when a2 bit0 is set.
 #include "types/SayTopicOnceADayNode.h"
 

@@ -127,7 +127,7 @@ extern "C" void sub_140bdc7c0(void* self);
 extern "C" void BSTScrapHashMap_Entry0xA8_dtor(void* self);  // 140bd8370
 extern "C" void BSTScrapHashMap_Entry0x48_dtor(void* self);  // 140bd8410
 extern "C" void BSTScrapHashMap_Entry0x18_dtor_d84b0(void* self);  // 140bd84b0
-extern "C" void sub_140541200(void* self);
+extern "C" void BSTScrapHashMap_BSFixedString_BSTTuple_float_bool_dtor(void* self);  // 140541200
 extern "C" void BSTScrapHashMap_Entry0x50_dtor(void* self);  // 140bd8150
 extern "C" void BSScrapArray_Record0x28_dtor(void* self);  // 140bd7d50
 extern "C" void BSTScrapHashMap_Entry0x28_dtor_d82b0(void* self);  // 140bd82b0
@@ -640,14 +640,14 @@ extern "C" char sub_140bd1690(BShkbAnimationGraph* self, AnimationStreamLoadGame
     BSTScrapHashMap_Entry0xA8_dtor(R(0x88));
     BSTScrapHashMap_Entry0x48_dtor(R(0xb8));
     BSTScrapHashMap_Entry0x18_dtor_d84b0(R(0x290));
-    sub_140541200(R(0x220));
+    BSTScrapHashMap_BSFixedString_BSTTuple_float_bool_dtor(R(0x220));
     BSTScrapHashMap_Entry0x50_dtor(R(0xe8));
-    sub_140541200(R(0x2c8));
+    BSTScrapHashMap_BSFixedString_BSTTuple_float_bool_dtor(R(0x2c8));
     BSScrapArray_Record0x28_dtor(R(-0x30));
     BSTScrapHashMap_Entry0x18_dtor_d84b0(R(0x250));
     BSFixedString_Release(SP(0x38));
-    sub_140541200(R(0x2f8));
-    sub_140541200(R(0x328));
+    BSTScrapHashMap_BSFixedString_BSTTuple_float_bool_dtor(R(0x2f8));
+    BSTScrapHashMap_BSFixedString_BSTTuple_float_bool_dtor(R(0x328));
     BSTScrapHashMap_Entry0x28_dtor_d82b0(R(0x118));
 
     core1_tlsAllocTag = savedTag;

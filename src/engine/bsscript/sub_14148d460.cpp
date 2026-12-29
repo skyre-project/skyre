@@ -27,7 +27,7 @@ struct Struct_14148d460_node {
 static_assert(sizeof(Struct_14148d460_node) == 0x20, "Struct_14148d460_node layout");
 }
 
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
 extern "C" unsigned char sub_14148d460(clib::BSTScatterTable* self /* src: GUESS (medium) */, u64* keyPtr /* src: GUESS (medium) */, Struct_14148d460_out* out /* src: GUESS (medium) */) {
@@ -51,7 +51,7 @@ extern "C" unsigned char sub_14148d460(clib::BSTScatterTable* self /* src: GUESS
                         if (newRef)
                             _InterlockedIncrement(newRef);
                         *(volatile long**)&out->unk08 = newRef;
-                        sub_140630200((int*)oldRef);
+                        BSScript_BoundScript_DecRef((int*)oldRef);
                     }
                 } else {
                     *(volatile long**)&out->unk08 = newRef;
@@ -61,7 +61,7 @@ extern "C" unsigned char sub_14148d460(clib::BSTScatterTable* self /* src: GUESS
                 }
             } else {
                 if (out->unk00 == 1)
-                    sub_140630200(out->unk08);
+                    BSScript_BoundScript_DecRef(out->unk08);
                 out->unk08 = node->unk10;
             }
             out->unk00 = node->unk08;

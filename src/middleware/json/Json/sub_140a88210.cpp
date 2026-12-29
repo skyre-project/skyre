@@ -6,6 +6,7 @@
 #include <string.h>
 #include <intrin.h>
 #include <new>
+#include "global_names.h"
 
 typedef unsigned long long u64;
 
@@ -127,7 +128,7 @@ struct BuiltStyledStreamWriter {
 __forceinline char* getSetting(long long** settings, const char* beg, const char* end) {
     char* v = (char*)Json_Value_find(settings, beg, end);
     if (!v)
-        v = DAT_14325a7f0;
+        v = Json_Value_nullRef;
     return v;
 }
 

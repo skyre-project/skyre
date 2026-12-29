@@ -2,10 +2,10 @@
 #include "types/BSTEventSource.h"
 #include "types/BSTEventSink.h"
 // sub_1407c2d80: calls sub_1407c35d0(a1), then tail-calls sub_1407c36c0(result, a1).
-extern "C" BSTEventSource* sub_1407c35d0(void);
+extern "C" BSTEventSource* Trespass_QEventSource(void);  // 1407c35d0
 extern "C" long long sub_1407c36c0(BSTEventSource* a1, BSTEventSink* a2);
 
 extern "C" long long sub_1407c2d80(BSTEventSink* obj /* src: GUESS (low) */) {
-    BSTEventSource* helperResult = sub_1407c35d0();  // src: GUESS (medium)
+    BSTEventSource* helperResult = Trespass_QEventSource();  // src: GUESS (medium)
     return sub_1407c36c0(helperResult, obj);
 }

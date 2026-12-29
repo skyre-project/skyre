@@ -57,7 +57,7 @@ struct Opaque_14045e1f0_manager;
 
 extern "C" char DAT_1418c9438[];
 extern "C" char DAT_1418c6910[];
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(char* self, unsigned long long* keyPtr);  // 14045d070
 extern "C" void BGSPackageDataPointerTemplate_dtor_54360(void* self);  // 140454360
 extern "C" char vtbl_1417f8c68[];
@@ -106,7 +106,7 @@ void** BGSProcedureAcquireExecState::Destruct() {
     char* execState = (char*)this->activateExecState;  // src: GUESS (medium)
     if (execState) {
         unsigned long long execKey = (*(unsigned long long (**)(void*))(*(char**)execState + 0x28))(execState);  // src: GUESS (medium)
-        Opaque_14045e1f0_manager* manager = (Opaque_14045e1f0_manager*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_14045e1f0_manager* manager = (Opaque_14045e1f0_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         char* handler = (char*)BSTScatterTable_Lookup_5d070((char*)manager, (unsigned long long*)execKey);  // src: GUESS (medium)
         if (handler)
             (*(void (**)(void*, void*))(*(char**)handler + 0x10))(handler, execState);

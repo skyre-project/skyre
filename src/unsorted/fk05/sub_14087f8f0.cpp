@@ -1,4 +1,4 @@
-// name: CheckAttackLineOfSight  // src: GUESS (confidence: low) (resolves two TLS-cached handles, tests the second for IsAttacking, then runs a position-based LOS ch)
+// name: CombatBehaviorContextBlock::CheckStopBlocking  // src: GUESS (confidence: high) (true once the target no longer attacks within its strike angle; the block nodes then ascend)
 // sub_14087f8f0: checks line-of-sight / interaction state between the two TLS- cached script refs (+0x6A0)
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiRefObject.h"

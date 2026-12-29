@@ -32,7 +32,7 @@ extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long lon
 extern "C" __declspec(noreturn) void std_vector_Xlength_17d90();
 extern "C" void* std_vector_BSString_Change_array(void* self, void* newBlock, unsigned long long newSize, unsigned long long newCapacity);  // 140117db0
 extern "C" void std_Uninitialized_move_17e80(void* self, const void* first, const void* last, void* to);  // 140117e80
-extern "C" void* sub_140117f20(void* self, void* first, void* last, void* dest);
+extern "C" void* std_Uninitialized_copy(void* self, void* first, void* last, void* dest);  // 140117f20
 extern "C" void* sub_14058ea20(void* self, void* firstNode, void* lastNode, void* dest);
 
 extern "C" char DAT_141b58020;  // the shared empty string (Hex-Rays: Default)
@@ -55,7 +55,7 @@ __forceinline void FreeRange(Struct_14058e7e0_string* first, Struct_14058e7e0_st
 
 __forceinline Struct_14058e7e0_string* MoveRange(Struct_14058e7e0_string* first, Struct_14058e7e0_string* last,
                                                  Struct_14058e7e0_string* dest, Struct_14058e7e0_vector* self) {
-    return (Struct_14058e7e0_string*)sub_140117f20(self, first, last, dest);
+    return (Struct_14058e7e0_string*)std_Uninitialized_copy(self, first, last, dest);
 }
 
 }  // namespace
@@ -124,8 +124,8 @@ extern "C" void* sub_14058e7e0(Struct_14058e7e0_vector* self /* src: GUESS (high
     if (singleAtEnd) {
         std_Uninitialized_move_17e80(self, self->begin, self->finish, block);
     } else {
-        sub_140117f20(self, self->begin, place, block);
-        sub_140117f20(self, place, self->finish, block + (count + index));
+        std_Uninitialized_copy(self, self->begin, place, block);
+        std_Uninitialized_copy(self, place, self->finish, block + (count + index));
     }
     return std_vector_BSString_Change_array(self, block, newSize, newCapacity);
 }

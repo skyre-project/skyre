@@ -18,9 +18,9 @@ extern "C" void std_vector_dtor_0a340(void* p);  // 14130a340
 
 extern "C" void* sub_141482960(void* a1, char a2) {
     Struct_14147db50* self = (Struct_14147db50*)a1;
-    self->unk00 = DAT_141b20af0;
-    self->unk18 = DAT_141b20b40;
-    self->unk120 = DAT_141b20b50;
+    self->unk00 = bnet_SecureSocket_ConnectOp_vftable;
+    self->unk18 = bnet_SecureSocket_ConnectOp_vftable_for_IJobCollection;
+    self->unk120 = bnet_SecureSocket_ConnectOp_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk120);
     void (*f)(void*) = *(void (**)(void*))(&self->unk248);
     if (f)
@@ -35,10 +35,10 @@ extern "C" void* sub_141482960(void* a1, char a2) {
         self->unk178 = 0;
         self->unk180 = 0;
     }
-    self->unk120 = DAT_141ae8920;
+    self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = DAT_141ae63e8;
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     if (a2 & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x258);

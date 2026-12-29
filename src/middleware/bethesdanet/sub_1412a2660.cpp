@@ -1,4 +1,4 @@
-// name: bnet::Mods::Bundle::`scalar deleting destructor'  // src: GUESS (confidence: low) (release three owned pointers at +0x1c0/+0xa0/+0x8 (via global free fn), optional sub_1415a743c(this,0x900) on flag bit 0; returns this)
+// name: bnet::Catalog::BundlePreviewBundleItem::~BundlePreviewBundleItem  // src: GUESS (confidence: medium) (destroys a 0x900 item of the list bundle_items: three texts and two vectors, then frees it on flag 1)
 // sub_1412a2660: release three owned pointers at +0x1c0/+0xa0/+0x8 (via global free fn), optional sub_1415a743c(this,0x900) on flag bit 0; returns this.
 #include "global_names.h"  // global names
 

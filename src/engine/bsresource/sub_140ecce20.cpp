@@ -126,29 +126,29 @@ extern "C" bool sub_140ecce20(Struct_140ecce20_dst* dst /* src: GUESS (medium) *
                 parentEntry->unk04 = key[1];
                 parentEntry->unk08 = key[2];
                 // copy the upper half of src into the new node
-                sub_140ecc140(dst, 0, src, midNext, negMid + 0x31);
+                BSResource_BPlusTree_CopyEntries(dst, 0, src, midNext, negMid + 0x31);
                 dst->unk258 = child;
             } else {
                 unsigned rel = slot - midNext;  // src: GUESS (medium)
                 idx = rel - 1;
                 crt_memcpy_s_0c240(parentEntry, 0xc, (char*)&((Struct_140ecce20_src_el*)src)[(unsigned long long)midNext], 0xc);
                 dst->unk258 = ((void**)((Struct_140ecce20_src_h*)src)->unk258)[(unsigned long long)(mid + 2)];
-                sub_140ecc140(dst, 0, src, mid + 2, rel - 1);
+                BSResource_BPlusTree_CopyEntries(dst, 0, src, mid + 2, rel - 1);
                 ((Struct_140ecce20_dst_el*)dst)[idx].unk00 = key[0];
                 *(unsigned*)&((Struct_140ecce20_unk04_el*)(((Struct_140ecce20_dst_2*)dst)->unk04))[idx].unk00 = key[1];
                 *(unsigned*)&((Struct_140ecce20_unk08_el*)(((Struct_140ecce20_dst_2*)dst)->unk08))[idx].unk00 = key[2];
                 ((void**)(&dst->unk258))[(unsigned long long)rel] = child;
-                sub_140ecc140(dst, rel, src, slot, 0x32 - slot);
+                BSResource_BPlusTree_CopyEntries(dst, rel, src, slot, 0x32 - slot);
             }
             goto done;
         }
-        sub_140ecc140(dst, 0, src, midNext, negMid + 0x31);
+        BSResource_BPlusTree_CopyEntries(dst, 0, src, midNext, negMid + 0x31);
         dst->unk258 = ((void**)((Struct_140ecce20_src_h*)src)->unk258)[(unsigned long long)midNext];
         {
             Opaque_140ecce20_srcMid* srcMid = (Opaque_140ecce20_srcMid*)&((Struct_140ecce20_src_el*)src)[(unsigned long long)mid];  // src: GUESS (medium)
             cp12((char*)parentEntry, (char*)srcMid);
         }
-        sub_140ecca80(src, idx, mid);
+        BSResource_BPlusTree_ShiftEntriesUp(src, idx, mid);
         *(unsigned*)&((Struct_140ecce20_src_el*)src)[idx].unk00 = key[0];
         *(unsigned*)&((Struct_140ecce20_src_el*)src)[idx].unk04 = key[1];
         *(unsigned*)&((Struct_140ecce20_src_el*)src)[idx].unk08 = key[2];

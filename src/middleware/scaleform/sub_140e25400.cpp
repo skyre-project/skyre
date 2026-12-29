@@ -2,10 +2,11 @@
 #include "types/GFxMeshSet.h"
 #include "types/GFxShapeBase.h"
 #include "types/GFxShapeBase.h"
+#include "global_names.h"
 extern "C" char DAT_141a3e628[];
 extern "C" void GFxMeshCache_AddShapeToKillList(void* obj, void* self);  // 140df1ac0
 extern "C" void sub_140e25400(GFxShapeBase* p) {
-    *(void**)p = DAT_141a3e628;
+    *(void**)p = GFxShapeBase_vftable;
     void* a = p->unk20;
     if (a)
         GFxMeshCache_AddShapeToKillList(a, p);

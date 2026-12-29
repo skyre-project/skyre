@@ -45,7 +45,7 @@ extern "C" char DAT_141b5be00[];
 extern "C" char DAT_141839e64[];
 extern "C" char DAT_1417ed6a0[];
 extern "C" char DAT_141814590[];
-extern "C" long long sub_1403f67b0(void*);
+extern "C" long long BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(void*);  // 1403f67b0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141823fe8[];
 
@@ -115,7 +115,7 @@ void bhkWindListener::Update(float dt /* src: GUESS (medium) */) {
 // hkpEntityListener scalar deleting destructor: base dtor, set vtable, optional delete (size 0x18).
 bhkWindListener* bhkWindListener::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14105db60);
-    sub_1403f67b0((char*)this + 0x10);  // base-class destructor on the embedded base at +0x10 (src: GUESS (low))
+    BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor((char*)this + 0x10);  // base-class destructor on the embedded base at +0x10 (src: GUESS (low))
     *((void**)this) = hkpEntityListener_vftable;  // reset vtable to this class's table
     if (flags & 1)  // bit 0 set: free the 0x18-byte object after destruction
         operator_delete_sized(this, 0x18);

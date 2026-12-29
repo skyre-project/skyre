@@ -90,7 +90,7 @@ struct Struct_1405510d0_elem {
 };
 static_assert(sizeof(Struct_1405510d0_elem) == 0x10, "Struct_1405510d0_elem layout");
 }
-extern "C" int sub_140544ab0(long long a2, long long elem);
+extern "C" int AnimationSetDataSingleton_AppendGraphAnimations(long long a2, long long elem);  // 140544ab0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -451,10 +451,10 @@ struct Struct_140bc1a80_self {
 };
 static_assert(sizeof(Struct_140bc1a80_self) == 0x58, "Struct_140bc1a80_self layout");
 }
-extern "C" __int64 BShkbAnimationGraph_SetVariables(void* elem, void* ctx);
+extern "C" __int64 BShkbAnimationGraph_SetVariables(void* elem, void* ctx);  // 140bcf570
 struct IAllocatorFunctor_140bc3410;
-extern "C" int FindIndexByKey(void* a1, void* a2, void* a3);
-extern "C" void BSTArray_ReleaseRange(void* a1, unsigned int a2, unsigned int a3);
+extern "C" int FindIndexByKey(void* a1, void* a2, void* a3);  // 140bc30d0
+extern "C" void BSTArray_ReleaseRange(void* a1, unsigned int a2, unsigned int a3);  // 140bc3fb0
 extern "C" void* vtbl_1417e16e8[];
 extern "C" char DAT_14326737c[];
 struct IAllocatorFunctor_140bc3410 {
@@ -525,11 +525,11 @@ struct ArrayScrap {
 
 }
 
-// sub_140544260  name: SpinLockedArray::ForEach  // src: GUESS (confidence: low) (iterates count-at-+0x50 array under recursive spin lock at +0xa0 with callback, TLS tag set and rest)
+// sub_140544260  name: BSAnimationGraphManager::ForEachAnimationGraph  // src: GUESS (confidence: medium) (same locked loop over graphs with the visitor 140544ab0 and its context built in)
 // sub_140544260 -- apply sub_140544ab0(a2, element) to every element of the container's array (count +0x50, storage inline at
 // +0x48 or pointed to by it depending on the sign of +0x40) while it keeps returning 1, holding the recursive spin lock at +0xa0
 // and with the thread allocation tag set to 0x3a for the duration. Returns the previous tag value.
-unsigned BSAnimationGraphManager::ForEach_140544260(long long ctx /* src: GUESS (low) */) {
+unsigned BSAnimationGraphManager::ForEachAnimationGraph_44260(long long ctx /* src: GUESS (low) */) {
     SKD_FN(140544260);
     TagScope scope(0x3a);  // src: GUESS (medium)
     // lock words at +0xa0: [0] = owner thread id, [1] = recursion count
@@ -562,7 +562,7 @@ unsigned BSAnimationGraphManager::ForEach_140544260(long long ctx /* src: GUESS 
         if (r != 1) break;
         long long base = (long long)(&this->graphs.data);  // src: GUESS (medium)
         if ((*(int*)&this->graphs.capacity) >= 0) base = ((long long)this->graphs.data);
-        r = sub_140544ab0(ctx, base + 8ll * j);
+        r = AnimationSetDataSingleton_AppendGraphAnimations(ctx, base + 8ll * j);
     }
     _mm_lfence();
     if ((unsigned)l[0] == GetCurrentThreadId()) {

@@ -45,7 +45,7 @@ struct Frame {
     __forceinline ~Frame();
 };
 }
-extern "C" void* sub_140614490(void*, const char*, int);
+extern "C" void* BGSSaveLoadFileEntry_ctor(void*, const char*, int);  // 140614490
 extern "C" void BGSSaveLoadHeader_LoadHeaderData(BSSaveDataSystemUtilityFile*, BGSSaveLoadFileEntry*);  // 14061ee40
 extern "C" void BGSSaveLoadFileEntry_PopulateFileEntryData(BGSSaveLoadFileEntry*);  // 1406149f0
 extern "C" void BGSSaveLoadManager_DestroyMembers(void*);  // 140614570
@@ -65,7 +65,7 @@ extern "C" int DAT_141908e38;
 extern "C" int DAT_141a41404;
 
 namespace {
-__forceinline Frame::Frame() { sub_140614490(hdr, str_Empty_19, 0); }
+__forceinline Frame::Frame() { BGSSaveLoadFileEntry_ctor(hdr, str_Empty_19, 0); }
 __forceinline Frame::~Frame() { BGSSaveLoadManager_DestroyMembers(hdr); }
 }
 

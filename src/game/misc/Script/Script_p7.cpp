@@ -206,7 +206,7 @@ struct Node;
 extern "C" unsigned int TESForm_SetInitialized(TESForm* a, void* b);  // 1401e60b0
 extern "C" void Script_CopyVariableList(void*, void*, Script*);  // 1403444c0
 extern "C" void Script_CopyRecordList(void*, void*, Script*);  // 140344620
-extern "C" long long sub_140346560(Script* a);
+extern "C" long long Script_ClearRefObjects(Script* a);  // 140346560
 extern "C" long long* ScriptRunManager_Instance(void*, void*, void*);  // 140386ea0
 extern "C" bool ScriptRunManager_Run(Struct_140386f20*, Script*, TESForm*, ScriptLocals*, void*, bool, bool, bool, float);
 extern "C" char Script_Run(Script* a1, TESForm* a2, long long a3, long long a4, char a5);  // 140343960
@@ -569,7 +569,7 @@ static_assert(sizeof(Struct_140373110_blurInstance) == 0x28, "Struct_140373110_b
 }
 struct RefObj;
 struct Obj;
-extern "C" void sub_1402a33f0(ImageSpaceModifierInstanceDOF* obj);
+extern "C" void ImageSpaceModifierInstance_Stop(ImageSpaceModifierInstanceDOF* obj);  // 1402a33f0
 extern "C" Obj* ImageSpaceModifierInstanceRB_Trigger_a5020(float a1, float a2, float a3, float a4, float a5, int* a6, float a7);  // 1402a5020
 extern "C" void* DAT_1431dff70;
 extern "C" std::ostream* std_write_82b80(std::ostream* stream, const char* text);  // 140382b80
@@ -624,8 +624,8 @@ extern "C" void* vtbl_141840150[];
 extern "C" void* vtbl_141840240[];
 extern "C" void* vtbl_1418402a0[];
 extern "C" void* vtbl_141840380[];
-extern "C" bool sub_1409e1f40(SkyrimVM* vm, long long handle, void* seconds);
-extern "C" bool sub_1409e2080(SkyrimVM* vm, void* handle, void* hours);
+extern "C" bool SkyrimVM_GetUpdateInterval(SkyrimVM* vm, long long handle, void* seconds);  // 1409e1f40
+extern "C" bool SkyrimVM_GetUpdateGameTimeInterval(SkyrimVM* vm, void* handle, void* hours);  // 1409e2080
 extern "C" void sub_1402e6a70(void* reference, void* functor);
 extern "C" void MagicTarget_VisitEffects(MagicTarget* target, void* visitor);  // 1405d2ed0
 extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void* functor);  // 141496d90
@@ -681,9 +681,9 @@ __forceinline unsigned long long HandleOf(BSScript__IVirtualMachine* vm, TESObje
 
 __forceinline void PrintUpdates(unsigned long long handle) {
     float interval = 0.0f;
-    if (sub_1409e1f40(GameVM_pInstance, handle, &interval))
+    if (SkyrimVM_GetUpdateInterval(GameVM_pInstance, handle, &interval))
         g_pConsoleLog->PrintLine("\tRegistered for update every %.2f seconds", interval);
-    if (sub_1409e2080(GameVM_pInstance, (void*)handle, &interval))
+    if (SkyrimVM_GetUpdateGameTimeInterval(GameVM_pInstance, (void*)handle, &interval))
         g_pConsoleLog->PrintLine("\tRegistered for game-time update every %.2f hours", interval);
 }
 }
@@ -695,7 +695,7 @@ extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(TESObjectREFR* referenc
 extern "C" void TESObjectREFR_SetLinkedRef_ExtraList(TESObjectREFR* reference, TESObjectREFR* target, long long keyword);  // 140302060
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" unsigned int* TESObjectREFR_DropItemsAroundRef(void* handle, TESObjectREFR* at, TESForm* base, int count, int unk5, int unk6, float unk7, unsigned char unk8);  // 140362ab0
-extern "C" void sub_14173c080();
+extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 // destroys the default objects
 namespace {
 const int kDefaultObjects = 372;
@@ -716,7 +716,7 @@ namespace {
 __forceinline TESForm* DefaultObject(int index) {
     InitStaticOnce(&Papyrus_ObjectReference_Say_guard, [] {
         BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-        crt_atexit(sub_14173c080);
+        crt_atexit(DestroyDefaultObjectManagerAtExit);
     });
     return g_BGSDefaultObjectManager.objectInit[index] ? g_BGSDefaultObjectManager.objects[index] : nullptr;
 }
@@ -810,7 +810,7 @@ struct RefPtr {
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
-extern "C" void sub_1403c14a0(TESNPC* key);
+extern "C" void TESNPC_ClearHead(TESNPC* key);  // 1403c14a0
 extern "C" long long TESNPC_InitHead(TESNPC* self, RefObj_1403782e0** pp, void* arg);  // 1403c3b70
 extern "C" void BSFaceGenNiNode_ResetFaceBaseMorphData(char* a1);  // 14043a310
 extern "C" const char* BSFaceGenKeyframeMultiple_GetExpressionName(unsigned int idx);  // 14043aca0
@@ -1427,7 +1427,7 @@ unsigned int Script::CopyResultScript(Script* apScriptToCopy /* name src: FO4_PD
     *(unsigned int*)&this->header.isQuestScript = *(unsigned int*)&apScriptToCopy->header.isQuestScript;
     this->header.variableCount = 0;
     this->SetCompileData(this->header.dataSize, apScriptToCopy->data);
-    sub_140346560(this);
+    Script_ClearRefObjects(this);
     Script_CopyVariableList(&apScriptToCopy->refObjects, &this->refObjects, this);
     this->ClearVariables();
     Script_CopyRecordList(&apScriptToCopy->variables, &this->variables, this);
@@ -2356,7 +2356,7 @@ char Script::SetGlobalRadialBlur(SCRIPT_PARAMETER* apParameters /* name src: FO4
     SKD_FN(140373110);
     float blurParams[7];  // src: GUESS (medium) radial blur values, indices 0-4 parsed, 5-6 defaults
     if (Script_SetGlobalRadialBlur_pmod) {
-        sub_1402a33f0((ImageSpaceModifierInstanceDOF*)Script_SetGlobalRadialBlur_pmod);
+        ImageSpaceModifierInstance_Stop((ImageSpaceModifierInstanceDOF*)Script_SetGlobalRadialBlur_pmod);
         Script_SetGlobalRadialBlur_pmod = 0;
     }
     if (((bool (*)(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...))Script_ParseParameters)((char*)apParameters, (char*)apCompiledParams, auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, &blurParams[4], &blurParams[3], &blurParams[2], &blurParams[1], &blurParams[0])) {
@@ -2624,7 +2624,7 @@ char Script::ModifyFaceGen(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB *
                 }
             }
             sub_14071fe60((char*)refProcess);
-            sub_1403c14a0(cell);
+            TESNPC_ClearHead(cell);
             RefPtr ref60;  // src: GUESS (low) - ref-counted temp
             Temp70 tmp70;  // src: GUESS (low) - temp holder
             TESNPC_InitHead(cell, &ref60.p, &tmp70);

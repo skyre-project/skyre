@@ -60,8 +60,8 @@ static_assert(sizeof(Struct_140508b40_node) == 0x10, "Struct_140508b40_node layo
 extern "C" char DAT_1420b3328[];
 
 extern "C" void* BSResource_EntryDB_GetOrCreateEntry_074e0(void* self, const void* key);  // 1405074e0
-extern "C" long long* sub_14050a3c0(void* self, const void* key, void* sentinel);
-extern "C" char* sub_140ec7ef0(void* self);
+extern "C" long long* BSResource_EntryDB_BGSBtoDB_DBTraits_FindEntrySlot(void* self, const void* key, void* sentinel);  // 14050a3c0
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void* self);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void*);
 extern "C" bool BSResource_BPlusTree_Cursor_RefreshEntry(BPlusTreeCursorState* self, void* key, void* out);  // 140ec8700
 extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState* a1, void* entry, void* out, void* status);  // 140ec87d0
@@ -71,7 +71,7 @@ namespace {
 // what sub_140ec8700 / sub_140ec87d0 work on (retail rsp0-0xe0)
 struct Guard16 {
     alignas(8) char buf[0xc0];
-    Guard16() { sub_140ec7ef0(buf); }
+    Guard16() { BSResource_ScopedGlobalRef_ctor(buf); }
     ~Guard16() { sub_140ec7f60(buf); }
 };
 static_assert(sizeof(Guard16) == 0xc0, "retail size");
@@ -103,7 +103,7 @@ extern "C" bool sub_140508b40(Struct_140508b40_self* self /* src: GUESS (medium)
                 Sleep(0);
             }
         }
-        long long* slot = sub_14050a3c0(table, key, g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode);  // src: GUESS (medium)
+        long long* slot = BSResource_EntryDB_BGSBtoDB_DBTraits_FindEntrySlot(table, key, g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode);  // src: GUESS (medium)
         if (slot) {
             Struct_140508b40_node* node = (Struct_140508b40_node*)*slot;  // src: GUESS (medium)
             if (node) {

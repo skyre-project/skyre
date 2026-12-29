@@ -3,6 +3,7 @@
 #include "gfx_hash.h"
 #include "gfx_object.h"
 #include "types/GFxFontData.h"
+#include "global_names.h"
 
 extern "C" const void* DAT_141a3df30[];  // vtable of GFxFontData
 extern "C" const void* DAT_141a3de90[];  // and of GFxFont
@@ -31,6 +32,6 @@ extern "C" void sub_140e18110(GFxFontData* self) {
     gfx::Free(self->Glyphs);
 
     gfx::ReleaseLocal(self->pTextureGlyphData);
-    self->__vftable = DAT_141a3de90;
+    self->__vftable = GFxFont_vftable;
     GRefCountImplCore_dtor_f3100(self);
 }

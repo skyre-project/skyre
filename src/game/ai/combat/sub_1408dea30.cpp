@@ -38,12 +38,12 @@ static_assert(sizeof(Struct_1408dea30_self) == 0x78, "Struct_1408dea30_self layo
 
 struct ScrapArray;
 
-extern "C" Struct_140650a90* sub_1404d45c0(void);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
-extern "C" unsigned int sub_1411f3580(void* a, void* b, void* c, void* d, void* e);
+extern "C" unsigned int BSPathManager_GetRayCastPath(void* a, void* b, void* c, void* d, void* e);  // 1411f3580
 extern "C" char BSTArray_CopyTo_f3240(void* a, void* b);  // 1404f3240
 
 namespace {
@@ -68,8 +68,8 @@ extern "C" bool sub_1408dea30(Struct_1408dea30_self* self) {
         Struct_1408dea30_owner* owner = (Struct_1408dea30_owner*)self->unk00;  // src: GUESS (medium)
         if (owner)
             _InterlockedIncrement((volatile long*)&owner->unk08);
-        Struct_140650a90* factory = sub_1404d45c0();  // src: GUESS (low)
-        self->unk68 = sub_1411f3580(factory, &owner, &self->unk08, &self->unk38, &loc);
+        Struct_140650a90* factory = BSPathManager_GetSingleton();  // src: GUESS (low)
+        self->unk68 = BSPathManager_GetRayCastPath(factory, &owner, &self->unk08, &self->unk38, &loc);
         Struct_1408dea30_ownerBase* ownerBase = (Struct_1408dea30_ownerBase*)owner;  // src: GUESS (low)
         if (owner && _InterlockedExchangeAdd((volatile long*)&ownerBase->unk08, -1) == 1)
             ((PolymorphicObject*)ownerBase)->DeletingDtor(1);

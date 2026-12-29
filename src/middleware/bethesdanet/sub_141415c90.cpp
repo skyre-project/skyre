@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(size_t);
-extern "C" void** sub_1412fad10(void** a1, char a2);
+extern "C" void** bnet_SystemModel_dtor(void** a1, char a2);  // 1412fad10
 extern "C" void* bnet_TransferEntry_TransferEntry_Move(char* a1, char* a2);  // 141416050
 extern "C" __int64* std_Uninitialized_value_construct_bnet_TransferEntry(__int64 a1, __int64* a2, __int64 a3);  // 141416240
 extern "C" char* std_vector_Change_array_16f50(char* a1, char* a2, __int64 a3, __int64 a4);  // 141416f50
@@ -60,7 +60,7 @@ extern "C" void sub_141415c90(ElemB0** a1, size_t a2, __int64 a3) {
         ElemB0* new_last = first + a2;
         for (ElemB0* p = new_last; p != last; ++p) {
             if (p) {
-                sub_1412fad10((void**)p, 0);
+                bnet_SystemModel_dtor((void**)p, 0);
             }
         }
         a1[1] = new_last;

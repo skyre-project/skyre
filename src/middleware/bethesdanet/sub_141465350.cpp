@@ -9,7 +9,7 @@ extern "C" void sub_14145cfa0(bnet::PointerCallable* temporary);  // deletes wha
 
 extern "C" bnet::OwnedPointer* sub_141465350(const bnet::PointerCallable* self, bnet::OwnedPointer* result) {
     bnet::PointerCallable* copy = (bnet::PointerCallable*)g_bnet_ModDetails_dtor_pItem(sizeof(bnet::PointerCallable));
-    copy->vtbl = DAT_141b1d878;
+    copy->vtbl = bnet_std_Functional_IsFrameHeaderComplete_vftable;
     copy->target = self->target;
     result->object = copy;
     result->deleter = bnet_DeleteObject_5d000;

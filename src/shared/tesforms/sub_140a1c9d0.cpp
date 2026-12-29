@@ -11,7 +11,7 @@ struct BGSArtObject;
 struct TESEffectShader;
 struct TESObjectREFR;
 struct ProcessLists;
-extern "C" int sub_140785420(ProcessLists* vm, TESObjectREFR* obj, BGSArtObject* p);
+extern "C" int ProcessLists_FinishModelEffect(ProcessLists* vm, TESObjectREFR* obj, BGSArtObject* p);  // 140785420
 extern "C" int ProcessLists_FinishShaderEffect(ProcessLists* vm, TESObjectREFR* obj, TESEffectShader* p);  // 140785310
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" char DAT_14199c5d0[];
@@ -26,7 +26,7 @@ extern "C" int sub_140a1c9d0(BSScript__Internal__VirtualMachine* self /* src: GU
     TESEffectShader* second = effectData->data.effectShader;  // src: GUESS (low)
     int firstResult;  // src: GUESS (medium) (only set when first is non-null)
     if (first)
-        firstResult = sub_140785420(ProcessLists_pInstance, target, first);  // src: GUESS (low)
+        firstResult = ProcessLists_FinishModelEffect(ProcessLists_pInstance, target, first);  // src: GUESS (low)
     if (second)
         return ProcessLists_FinishShaderEffect(ProcessLists_pInstance, target, second);
     return firstResult;  // src: GUESS (low)

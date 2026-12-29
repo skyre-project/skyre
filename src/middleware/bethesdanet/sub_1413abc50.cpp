@@ -26,7 +26,7 @@ constexpr int kResponseSlot = 5;
 
 extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0: AcquireSRWLockExclusive
 extern "C" void bnet_SharedMutex_unlock(void* lock) throw(...);  // 141382250: ReleaseSRWLockExclusive
-extern "C" void sub_141425170(void* responses, int slot, void* error, const void* text) throw(...);
+extern "C" void bnet_SetStepResult_25170(void* responses, int slot, void* error, const void* text) throw(...);  // 141425170
 
 namespace {
 
@@ -46,6 +46,6 @@ struct LockGuard {
 
 extern "C" void sub_1413abc50(Session* session, const Answer* answer) throw(...) {
     LockGuard guard(&session->lock);
-    sub_141425170(session->responses, kResponseSlot, answer->error, &answer->text);
+    bnet_SetStepResult_25170(session->responses, kResponseSlot, answer->error, &answer->text);
     session->nextTime = session->interval + session->nextTime;
 }

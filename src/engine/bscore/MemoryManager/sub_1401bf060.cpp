@@ -41,7 +41,7 @@ extern "C" void TES_SetNavMeshInfoMap(TES* world, void* navMeshInfoMap);  // 140
 extern "C" void TESIdleManager_DestroyRootIdleArrays(void* idleForms);  // 1403b88c0: TESIdleForm::ClearChildIdles
 extern "C" void TESIdleManager_DestroyRootIdleArrayForms(void* idleForms);  // 1403b8b50: TESIdleForm::ClearAnimationRecords
 extern "C" void BGSCameraPathManager_DestroyRootPathArrayForms(void* cameraPathManager);  // 1403181f0
-extern "C" void sub_14014d460();
+extern "C" void EffectSettingCollection_DestroyEffectSettings();  // 14014d460
 extern "C" void ActorValue_FreeActorValues(void* actorValues);  // 140445370: deletes the actor value forms
 extern "C" void BGSStoryManager_ClearData(void* storyManager);  // 140534d30
 extern "C" void sub_14027a6b0();
@@ -411,7 +411,7 @@ extern "C" bool sub_1401bf060(TESDataHandler* self) {
     else
         TESIdleManager_DestroyRootIdleArrays(TESIdleManager_pInstance);
     BGSCameraPathManager_DestroyRootPathArrayForms(pCameraPathManager);
-    sub_14014d460();
+    EffectSettingCollection_DestroyEffectSettings();
     ActorValue_FreeActorValues(g_ActorValueList_ctor_pTable);
     BGSStoryManager_ClearData(BGSStoryEventManager_pInstance);
     sub_14027a6b0();

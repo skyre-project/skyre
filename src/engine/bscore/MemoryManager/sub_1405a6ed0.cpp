@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1405a6ed0_vtable) == 0xC, "Struct_1405a6ed0_vtable l
 }
 
 extern "C" unsigned int ReadBigEndianUInt16(MemoryManager* jpeg /* src: GUESS (medium) */);  // 1405a3060
-extern "C" long long sub_1405a7260(void* jpeg /* src: GUESS (medium) */);
+extern "C" long long stbi_refill_buffer_a7260(void* jpeg /* src: GUESS (medium) */);  // 1405a7260
 extern "C" const char* DAT_143211020;
 
 namespace {
@@ -38,7 +38,7 @@ static __forceinline uint8_t get8(char* s /* src: GUESS (medium) */) {
         return *p;
     }
     if (*(int*)(s + 0x30) != 0) {
-        sub_1405a7260(s);
+        stbi_refill_buffer_a7260(s);
         p = *(uint8_t**)(s + 0xb8);
         *(uint8_t**)(s + 0xb8) = p + 1;
         return *p;

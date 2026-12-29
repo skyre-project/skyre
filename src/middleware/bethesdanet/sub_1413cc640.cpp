@@ -66,7 +66,7 @@ void* FixedString_FixedString_Format_9deb0(void* a1, const char* a2, ...);
 void* bnet_Request_AddAgentHeader_ccc10(char* a1);
 void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);
 void bnet_Request_AddStandardHeaders(void* req);
-void sub_1413d45f0(void* a1, void* a2);
+void bnet_Request_AddMaskedResponseField(void* a1, void* a2);
 void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);
 char* bnet_Url_ctor(char* self, const char* s);
 void bnet_Url_AppendPath(char* self, const char* s);
@@ -142,8 +142,8 @@ extern "C" void* sub_1413cc640(Struct_1413cc640_a1* a1, SP* a2, int64_t a3, uint
     }
 
     *reinterpret_cast<void***>(a1) = vtbl_141b09f20;
-    sub_1413d45f0(a1, "buid");
-    sub_1413d45f0(a1, "email");
+    bnet_Request_AddMaskedResponseField(a1, "buid");
+    bnet_Request_AddMaskedResponseField(a1, "email");
     bnet_Request_AddStandardHeaders(a1);
 
     SP sp = {nullptr, nullptr};

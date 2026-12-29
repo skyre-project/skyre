@@ -1,4 +1,4 @@
-// name: scePad_SendStartReports  // src: GUESS (confidence: low) (for a connected device sends the first one or two output reports)
+// name: scePad_SendStartReports  // src: GUESS (confidence: medium) (writes an empty report, then one with the record's three colour bytes, to a connected pad)
 // sub_140ea4520: if the connection (a1) is in state 1, emit a 0x20-byte packet {0x105} and, when a1+0xc is set,
 // a second one {0x205, 3 bytes copied from a1+0x23b0} through sub_140ea6580(a1->id, pkt, 0x20)
 

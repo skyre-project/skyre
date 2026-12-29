@@ -107,7 +107,7 @@ extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count); 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(...);  // 1415a743c
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" long long sub_1415e3c30(unsigned long long key);
+extern "C" long long RecordCache_GetTexture(unsigned long long key);  // 1415e3c30
 extern "C" void MemoryStats_FormatSize(void* out, float kb, float mb, float gb, float tb, unsigned bytes);  // 1415ec8c0
 extern "C" void UI_Text_SetText(char* self, Str* s);  // 1415f5400
 extern "C" void UIComponent_SetLabelText(char* self, const char* s);  // 1415f54c0
@@ -261,7 +261,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     }
     this->unk78 = bar2;
 
-    UIImageTextureSlot* bar2Src = (UIImageTextureSlot*)sub_1415e3c30(((Struct_141601360_unkA0*)this->unkA0)->unk100);  // src: GUESS (medium) rect source
+    UIImageTextureSlot* bar2Src = (UIImageTextureSlot*)RecordCache_GetTexture(((Struct_141601360_unkA0*)this->unkA0)->unk100);  // src: GUESS (medium) rect source
     UI_image* bar2Cur = this->unk78;  // src: GUESS (medium) second bar
     bar2Cur->unkB0 = bar2Src;
     float barH = 50.0f;  // src: GUESS (medium) bar height

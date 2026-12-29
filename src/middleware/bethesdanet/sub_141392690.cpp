@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::AsyncTask::`scalar deleting destructor'_141392690  // src: GUESS (confidence: medium) (sets the vtable 141afd3e0, destroys the object and by the flag frees 0x40 bytes; class from vtable of the task base class)
 // sub_141392690: scalar deleting dtor; resets vtables, calls cleanup fn at +0x30, frees (size 0x40) if flags&1.
 
@@ -17,12 +18,12 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_141392690(Struct_141392690_p* p, char a2) {
     try {
-        *(void**)p = DAT_141b006c0;
+        *(void**)p = bnet_BaseCallbackJob_Job_vftable;
         void (*fn)(void*) = *(void (**)(void*))(&p->unk30);
         if (fn)
             fn(p->unk28);
         p->unk28 = nullptr;
-        *(void**)p = DAT_141afd3e0;
+        *(void**)p = bnet_Job_vftable;
         if (a2 & 1)
             ((void (*)(void*, unsigned))operator_delete_sized)(p, 0x40);
     } catch (...) {

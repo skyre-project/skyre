@@ -10,7 +10,7 @@ extern "C" void* bnet_DeleteObject_1a4d0(void* self);  // 14131a4d0
 extern "C" void* sub_14131b370(void* a1, void** out /* src: GUESS (medium) */) {
     char* memory = (char*)g_bnet_ModDetails_dtor_pItem(0x458);
     bnet_AuthInfo_ctor_1a7e0(memory, a1);
-    *(void**)memory = DAT_141aea368;
+    *(void**)memory = bnet_SteamExternalAuthInfo_vftable;
     *out = memory;
     out[1] = (void*)bnet_DeleteObject_1a4d0;
     return out;

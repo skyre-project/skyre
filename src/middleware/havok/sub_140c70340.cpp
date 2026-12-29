@@ -66,7 +66,7 @@ extern "C" int SeenObjects_getIndex(void* objectIds, const DataObject* object); 
 extern "C" void Context_writeObjectMembers(Context* self, const DataObject* object, Ostream* stream);  // 140c72500: Context::writeObject  src: GUESS (medium)
 extern "C" void Context_writeArray(Context* self, const DataArray* array, Ostream* stream);  // 140c71ce0: Context::writeArray
 extern "C" void PadText(Context* self);  // 140c71500: the indent one step deeper (PadText)
-extern "C" void sub_140c71490(Context* self);  // the indent one step back (CutOffTail)
+extern "C" void hkXmlTagfileWriter_Indenter_pop(Context* self);  // 140c71490: the indent one step back (CutOffTail)
 extern "C" void hkOstream_printf(Ostream* stream, const char* format, ...);  // 140aaf360: hkOstream::printf
 extern "C" void hkOstream_write_af340(Ostream* stream, const char* text, int length);  // 140aaf340: hkOstream::write  src: GUESS (high)
 
@@ -129,7 +129,7 @@ extern "C" void sub_140c70340(Context* self /* src: GUESS (high) */, const Value
             hkRefPtr_Release(&object);
             hkOstream_printf(stream, "\n%s</struct>", self->indent);
         }
-        sub_140c71490(self);
+        hkXmlTagfileWriter_Indenter_pop(self);
         hkOstream_printf(stream, "\n%s", self->indent);
         hkDataArray_dtor(&array);
         break;
@@ -154,7 +154,7 @@ extern "C" void sub_140c70340(Context* self /* src: GUESS (high) */, const Value
         DataArray array;
         Context_writeArray(self, hkDataObject_Value_asArray(value, &array), stream);
         hkDataArray_dtor(&array);
-        sub_140c71490(self);
+        hkXmlTagfileWriter_Indenter_pop(self);
         hkOstream_printf(stream, "\n%s", self->indent);
         break;
     }

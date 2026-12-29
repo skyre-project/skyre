@@ -1,4 +1,4 @@
-// name: CompareNameAndReleaseString  // src: GUESS (confidence: low) (stricmp of a1+0x80 string vs *a2, frees *a2 via MemoryManager, nulls it, returns match)
+// name: MarketplaceItem::HasID  // src: GUESS (confidence: medium) (compares the string at +0x80 with a by-value ID ignoring case; callers pass the shown marketplace item)
 // Tells whether the object has the given name, without regard to case. The name is passed by value, so this function
 // also destroys it.
 #include "bs_string_raw.h"

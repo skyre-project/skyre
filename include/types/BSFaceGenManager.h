@@ -47,7 +47,7 @@ struct BSFaceGenManager {
     SKD_METHOD void QueueHeadParts(TESNPC* npc, unsigned int priority, QueuedHead* parent); // sub_140433ab0
     SKD_METHOD bool CreateFaceGenHead(void* self__p, BSFaceGenNiNode* ctx /* src: GUESS (low) */, TESNPC* state /* src: GUESS (low) */); // sub_140432b90
     SKD_METHOD void PrepareHeadForShaders(void* self__p, BSFaceGenNiNode* b /* src: GUESS (medium) */, TESNPC* c /* src: GUESS (medium) */); // sub_140433050
-    SKD_METHOD long long ApplyCharGenMorphToHead_1404329a0(BSFaceGenNiNode* ownerRef /* src: GUESS (low) */, TESNPC* target /* src: GUESS (medium) */, void* extra__p, float scale /* src: GUESS (low) */); // sub_1404329a0
+    SKD_METHOD long long ApplyCharGenMorphToHead_329a0(BSFaceGenNiNode* ownerRef /* src: GUESS (low) */, TESNPC* target /* src: GUESS (medium) */, void* extra__p, float scale /* src: GUESS (low) */); // sub_1404329a0
 };
 
 static_assert(sizeof(BSFaceGenManager) == 0x68, "BSFaceGenManager layout");

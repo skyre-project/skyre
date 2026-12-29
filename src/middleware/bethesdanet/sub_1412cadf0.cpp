@@ -30,7 +30,7 @@ extern "C" void* bnet_CallbackParams_ctor_c8320(void* buf, unsigned long long a)
 extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long a);  // 1412b4840
 extern "C" void BSUserContentCollection_ctor_74f70(void* p);  // 141274f70
 extern "C" void BSPlatform_BSUserCollection_assign(void* p, void* q);  // 1412755e0
-extern "C" void sub_141275170(void* p);
+extern "C" void BSPlatform_BSUserContentCollection_dtor(void* p);  // 141275170
 extern "C" void std_Xbad_function_call();  // 1415a6bb3
 extern "C" void* RTDynamicCast_a97da(void* p, long, void* a, void* b, int);  // 1415a97da
 extern "C" char DAT_14217baf8[];
@@ -40,7 +40,7 @@ namespace {
 struct CtxBuf {
     char d[416];
     CtxBuf() { BSUserContentCollection_ctor_74f70(this); }
-    ~CtxBuf() { sub_141275170(this); }
+    ~CtxBuf() { BSPlatform_BSUserContentCollection_dtor(this); }
 };
 }
 
@@ -54,7 +54,7 @@ extern "C" unsigned long long sub_1412cadf0(unsigned long long unusedArg /* src:
     ((void (*)(unsigned long long, unsigned long long, void*))BSPlatform_LogOperationResult_Stripped)(unk00, unk18, (char*)&callbackParams->unk20);
     void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find(unk00);
     if (asyncRequestMap) {
-        Struct_1412cadf0_v8* typedRequest = (Struct_1412cadf0_v8*)RTDynamicCast_a97da(asyncRequestMap, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_142189c10, 0);
+        Struct_1412cadf0_v8* typedRequest = (Struct_1412cadf0_v8*)RTDynamicCast_a97da(asyncRequestMap, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_BSUserContentCollection_TypeDescriptor, 0);
         if (typedRequest && typedRequest->unk80) {
             int status = BSPlatform_GetBNetResultFromError(unk18);
             CtxBuf ctxBuf;

@@ -24,7 +24,7 @@ extern "C" float DAT_1420d30d8;
 extern "C" unsigned int DAT_14369a278;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" void* DAT_143210e30;
-extern "C" char* sub_141172c40(void* g, int a, int b, float c, float d, float e, int f);
+extern "C" char* BSInputEventPool_AddMouseEvent(void* g, int a, int b, float c, float d, float e, int f);  // 141172c40
 extern "C" long long UIMessageQueue_AddScaleformEvent(void* self, void* arg);  // 14116eca0
 
 namespace {
@@ -77,7 +77,7 @@ extern "C" Struct_140352f10* sub_14117a340(MenuCursorState* state /* src: GUESS 
         // Tag the thread slot while queuing the UI message, restored on scope exit.
         TagScope ts;
         InterfaceStrings* base = g_pInterfaceStrings;  // src: GUESS (low)
-        void* record = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 1, 0, state->cursorX, state->cursorY, 0.0f, 0);  // src: GUESS (low)
+        void* record = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, state->cursorX, state->cursorY, 0.0f, 0);  // src: GUESS (low)
         queueResult = UIMessageQueue_AddScaleformEvent(&base->cursorMenu, record);  // src: GUESS (low)
     }
     return (Struct_140352f10*)queueResult;  // src: GUESS (low)

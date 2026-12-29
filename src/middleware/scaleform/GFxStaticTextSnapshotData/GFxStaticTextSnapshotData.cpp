@@ -111,7 +111,7 @@ struct GlyphIterator : GFxTextLineBuffer__GlyphIterator {
     }
     __forceinline ~GlyphIterator() {
         if (pImage) ReleaseCounted(pImage);
-        if (pFontHandle) sub_140d4fb80((gfx::FontHandle*)pFontHandle);
+        if (pFontHandle) GFxFontHandle_Release((gfx::FontHandle*)pFontHandle);
     }
 
     __forceinline bool IsFinished() const { return !pGlyphs || pGlyphs >= pEndGlyphs; }

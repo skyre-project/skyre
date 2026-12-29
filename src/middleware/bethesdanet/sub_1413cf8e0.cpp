@@ -4,8 +4,8 @@
 
 using Item = bnet::Item<0x760>;
 
-extern "C" void sub_1413cf970(Item* item);  // the item's destructor
+extern "C" void bnet_Entitlements_CombinedItem_dtor(Item* item);  // 1413cf970: the item's destructor
 
 extern "C" void sub_1413cf8e0(bnet::Vector<Item>* self) {
-    bnet::DestroyVector(self, sub_1413cf970);
+    bnet::DestroyVector(self, bnet_Entitlements_CombinedItem_dtor);
 }

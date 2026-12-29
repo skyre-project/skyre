@@ -138,7 +138,7 @@ extern "C" char* DAT_1431eeb80;
 extern "C" long long BGSTerrainNode_UnloadDataRecurse(void* a1, unsigned a2);  // 1405188b0
 extern "C" void BGSTerrainNode_UnloadData(char* a1, unsigned char a2);  // 1405186a0
 extern "C" void sub_14051c170(void* p);
-extern "C" void sub_140506dd0(void* p);
+extern "C" void BGSBtoDB_ReleaseEntry(void* p);  // 140506dd0
 extern "C" unsigned BGSBtoDB_Request(void* a1, Struct_140510210* a2, int a3, unsigned short a4, unsigned short a5);  // 140504da0
 extern "C" void BSResource_EntryQueue_Push(char* base, char* val, unsigned param3);  // 140509820
 extern "C" void BSResource_ReleaseEntry_09980(char* p);  // 140509980
@@ -183,7 +183,7 @@ struct QueuedUpgrade : QueuedUpdate {  // BGSQueuedObjectUpgrade
     void* handles[4];
     bool isLoading[4];
     __forceinline explicit QueuedUpgrade(BGSTerrainNode* itsNode) : QueuedUpdate(vtbl_1418e30f8) {
-        EHVectorConstructorIterator(handles, sizeof(void*), 4, sub_14051c170, sub_140506dd0);
+        EHVectorConstructorIterator(handles, sizeof(void*), 4, sub_14051c170, BGSBtoDB_ReleaseEntry);
         SetNode(itsNode);
     }
 };

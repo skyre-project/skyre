@@ -97,14 +97,14 @@ extern "C" int BSResource_OpenFileAtLocation(const char* path, void* out, int a,
 extern "C" void BSResource_RegisterLocation_cd6d0(void* mgr, void* key, void* out);  // 140ecd6d0
 extern "C" void GFxLogBase_LogError_FromSubobject(void* sink, const char* fmt, ...);  // 140d4c270
 extern "C" void GString_ctor_fc860(void* dst, void* src);  // 140cfc860
-extern "C" void sub_141177120(void* tbl, void* obj, unsigned n, unsigned x);
+extern "C" void BSResource_EntryQueue_Push_77120(void* tbl, void* obj, unsigned n, unsigned x);  // 141177120
 extern "C" char DAT_141a9a998[];
 extern "C" void GRefCountImplCore_dtor_f3100(void** a) throw(...);  // 140cf3100
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 #pragma pack(push, 1)
 #pragma pack(pop)
-extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);
-extern "C" void BSResource_FlushDeferredQueue(void*, unsigned char) throw(...);
+extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);  // 140ecd760
+extern "C" void BSResource_FlushDeferredQueue(void*, unsigned char) throw(...);  // 141176780
 // 141176780
 namespace {
 struct TagScope_141174580 {
@@ -118,7 +118,7 @@ struct TagScope_141174580 {
 }
 // Opaque_1411745e0_registrySlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411745e0_registrySlot;
-extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int, void*);
+extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int, void*);  // 140ece880
 extern "C" int DAT_14333bd04;
 extern "C" int DAT_14333bcf4;
 extern "C" int DAT_14369a278;
@@ -241,7 +241,7 @@ LABEL_15:
                 }
                 cur = _InterlockedCompareExchange((volatile long*)&heldEntry->unk0C, 0x40000000, 0x30000001);
             } while (cur != 0x30000001u);
-            sub_141177120(&mgr->unk1F8, cacheEntry, mgr->unk228 + 1, observed);
+            BSResource_EntryQueue_Push_77120(&mgr->unk1F8, cacheEntry, mgr->unk228 + 1, observed);
         }
     }
 LABEL_20:

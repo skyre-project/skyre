@@ -1,4 +1,4 @@
-// name: BSTArray<OptWarpToMessage,BSTArrayHeapAllocator>::ConstructDefaultItems  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSTArray<OptWarpToMessage,BSTArrayHeapAllocator>::ConstructDefaultItems: constructs so many elements of 0x40 bytes, a pathing location and an angle, from an index on; the resizing of such arrays calls it)
+// name: BSTArray<OptWarpToMessage,BSScrapArrayAllocator>::ConstructDefaultItems  // src: GUESS (confidence: medium) (reads its data at +8, where the scrap allocator keeps it; 14079aad0 is the heap one)
 // sub_14079aa40 -- reset `n` 0x40-byte records of the table at self+8 starting at `start`: each record
 // gets its base sub-object constructed (sub_1411b65c0) and three float defaults at +0x30/+0x34/+0x38 plus a
 // zero dword at +0x3c.

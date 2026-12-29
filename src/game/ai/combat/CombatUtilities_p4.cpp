@@ -27,16 +27,16 @@ struct Struct_1408669a0_lhsRes {
     float unk04;  // 04
 };
 }
-extern "C" void BSFixedString_Release(void* self);
-extern "C" char* BSTArrayBase_ctor(char* self);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);
-extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void*);
-extern "C" char sub_140547910(void*, void*, unsigned, void*);
-extern "C" float AnimationSystemUtils_GetAnimationEndTime(void*);
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);  // 140ce0a20
+extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void*);  // 140547760
+extern "C" char AnimationSystemUtils_GetClipInfoFromEvent_47910(void*, void*, unsigned, void*);  // 140547910
+extern "C" float AnimationSystemUtils_GetAnimationEndTime(void*);  // 140548290
 extern "C" extern "C" long long AnimationSystemUtils_GetAnimationDataAtTime(void*, float, float*, void*);  // 140547cf0
 extern "C" extern char vtbl_1417efb40[];
 extern "C" extern char vtbl_1417e1408[];
@@ -73,7 +73,7 @@ struct ScrapArr {
     }
 };
 }
-extern "C" float Actor_GetCachedScaledBoundExtent(Actor*);
+extern "C" float Actor_GetCachedScaledBoundExtent(Actor*);  // 1406859f0
 
 // sub_1408669a0  name: CombatUtilities::GetAttackerTargetExtents  // src: LE_MAP (?GetAttackerTargetExtents@CombatUtilities@@SAMPAVTESObjectREFR@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static

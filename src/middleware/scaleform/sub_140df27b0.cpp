@@ -20,7 +20,7 @@ extern "C" bool sub_140df27b0(Struct_140df27b0_owner* owner /* src: GUESS (high)
     if (!owner->unk08)
         return false;
     if (id < 0x55)
-        return DAT_1420ce060[id] != nullptr;
+        return GFx_SWF_TagLoaderTable[id] != nullptr;
     const unsigned int slot = id - 0x3E8;
     if (slot <= 9)
         return g_GFx_ApplyAlphaBleed_data[slot] != nullptr;

@@ -17,10 +17,10 @@ extern "C" void sub_140e13a00(GVClass_141a3dc40* self) {
     self->unk18 = DAT_141a3dc58;
     if (unk20) {
         CloseHandle((HANDLE)unk20->unk00);
-        unk20->unk10 = DAT_141a2d350;
+        unk20->unk10 = GAcquireInterface_vftable;
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         obj->vtbl->Free(obj, unk20);
     }
-    self->unk18 = DAT_141a2d350;
+    self->unk18 = GAcquireInterface_vftable;
     GWaitable_dtor((void**)self);
 }

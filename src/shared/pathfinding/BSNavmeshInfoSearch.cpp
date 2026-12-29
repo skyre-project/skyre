@@ -273,7 +273,7 @@ typedef bool (*VcallStatus)(void*, void*);
 typedef bool (*VcallStatus3)(void*, void*, void*);
 }
 extern "C" void sub_1411c9610(void*, void*);
-extern "C" char sub_1411c9c90(void*);
+extern "C" char AStarSearch_BuildPathStep(void*);  // 1411c9c90
 extern "C" void sub_1411c8c10(void*, void*, void*, void*);
 extern "C" void* BSTaskletManager_QInstance();  // 140ec3870
 extern "C" char DAT_141abcd58[];
@@ -499,7 +499,7 @@ bool BSNavmeshInfoSearch::Pathfind(PathingLockData* lockData /* src: GUESS (high
     if (!search->startNode) search->startNode = node;
     BSTaskletManager* const tasklets = (BSTaskletManager*)BSTaskletManager_QInstance();
     search->isRunningInTasklet = (char)tasklets->IsTaskletThread(GetCurrentThreadId()) != 0;
-    search->Run(search->isRunningInTasklet, [&] { return sub_1411c9c90(search) != 0; });
+    search->Run(search->isRunningInTasklet, [&] { return AStarSearch_BuildPathStep(search) != 0; });
     const char* const nodes = path + 0x20;
     if (search->End()) sub_1411c8c10(search, search->End(), path, (void*)nodes);  // the way back to the start
     return search->lastSearchedNode != nullptr;
@@ -517,13 +517,13 @@ BSNavmeshInfoSearch* BSNavmeshInfoSearch::DeletingDtor(unsigned int deleteFlags 
     return this;  // src: GUESS (low)
 }
 
-// sub_1411c9c90  name: BSTimedEventQueue::AdvanceToNextEvent  // src: GUESS (confidence: low) (bucketed 20-slot sorted lists keyed by start/end time, pops first non-empty bucket into current node)
+// sub_1411c9c90  name: AStarSearch<BSNavmeshInfo const *,BSTSmartPointer<BSPathingDoor,BSTSmartPointerIntrusiveRefCount>,22>::BuildPathStep  // src: GUESS (confidence: high) (goal test, neighbours into cost buckets, next cheapest node; BSNavmeshInfoSearch's own instance in the LE map)
 // sub_1411c9c90 -- bucketed priority-list "pop next": if self->vfunc[2](self, current) says the current node is done,
 // make it the head and return true. Otherwise gather candidates via self->vfunc[1](self, current, &array) (array at
 // +0x130), unlink each from its list, clamp its start time to the current node's, relink it into the sorted bucket
 // list (20 buckets at +0x78, bucket index = 19*t/period (+0x70)), and track the earliest-ending head (+0x118). Finally
 // pop the first non-empty bucket into +0x120; returns true iff nothing is left.
-bool BSNavmeshInfoSearch::AdvanceToNextEvent() {
+bool BSNavmeshInfoSearch::BuildPathStep() {
     SKD_FN(1411c9c90);
     if (this->IsGoalNode(*(void**)&this->lastSearchedNode)) {
         *(void**)&this->bestNodeSoFar = *(void**)&this->lastSearchedNode;

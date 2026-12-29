@@ -1,4 +1,4 @@
-// name: GetEscapeStateSingleton  // src: GUESS (confidence: low) (thread-safe static getter building a 3-pair object; only caller is SetEscaping)
+// name: JailEscape::GetEventSource  // src: GUESS (confidence: high) (static event source notified by SetEscaping; the JailEscape stat incrementer registers on it)
 // sub_14076eca0 -- function-local static getter for the 3-pair object at 143244f50 (pairs built by
 // sub_140ce0cb0 / sub_140ce0970), under the MSVC thread-safe-static guard 143244fa8.
 #include <new>

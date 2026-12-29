@@ -287,7 +287,7 @@ extern "C" void hkpWorldAgentUtil_removeAgentAndItsToiEvents(char* self);  // 14
 extern "C" void hkJobQueue_addJob_f9010(char* self, int a2, long long a3, long long a4);  // 140bf9010
 extern "C" unsigned int sub_140bf9080(char* a);
 extern "C" void hkJobQueue_setMasterThreadFinishingFlags(void* self, int a2, long long a3, long long a4);  // 140bf9090
-extern "C" void sub_140c03d90(PairArr* added, PairArr* removed);
+extern "C" void hkpTypedBroadPhaseDispatcher_removeDuplicates(PairArr* added, PairArr* removed);  // 140c03d90
 extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* a1, __int64 a2, __int64 a3);  // 140c05d80
 extern "C" char* hkAgentNnMachine_FindAgent(char* a1, char* a2);  // 140c07010
 extern "C" void hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock(char* a1, void* a2, void* a3, char* a4);  // 1410dbcb0
@@ -352,7 +352,7 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* a1, char* a2, char* a3) {
 
         PairArr* removed = (PairArr*)&a1->unkE0;
         PairArr* added = (PairArr*)&a1->unkA8;
-        sub_140c03d90(added, removed);
+        hkpTypedBroadPhaseDispatcher_removeDuplicates(added, removed);
 
         LogTimer("StsortPairs");
         NormalizeAndSortPairArray(added);

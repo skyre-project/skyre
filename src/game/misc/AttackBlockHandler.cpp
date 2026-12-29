@@ -130,7 +130,7 @@ extern "C" void sub_140751460(void*, float);
 // Opaque_1407b1260_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407b1260_context;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" void* sub_1407b4740();
+extern "C" void* SpellAttack_QEventSource();  // 1407b4740
 extern "C" long long BSTEventSource_SendEvent_b4500(void* self, void* p);  // 1407b4500
 namespace {
 // Struct_1407b20d0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -600,7 +600,7 @@ long long AttackBlockHandler::CastSpell(MagicCaster* caster /* src: GUESS (high)
         stateIdx = 2;
     g_pPlayer->AddPlayerAction(stateIdx, 0);
     SpellItem* ptrCopy = castObj;  // src: GUESS (low)
-    Opaque_1407b1260_context* manager = (Opaque_1407b1260_context*)sub_1407b4740();  // src: GUESS (low)
+    Opaque_1407b1260_context* manager = (Opaque_1407b1260_context*)SpellAttack_QEventSource();  // src: GUESS (low)
     long long ret = BSTEventSource_SendEvent_b4500(manager, &ptrCopy);  // src: GUESS (low)
     // drop the reference taken on refObj; destroy it when the count reaches zero
     if (refObj) {

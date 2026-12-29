@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 extern "C" void* GetActorAvoiderSingleton();  // 14121dc80
 extern "C" void BSTScatterTable_InsertOrAssign_a3560(void* table, void* key, void** creatorRef, char* flag);  // 1407a3560
-extern "C" void sub_141220170(char mode, void* key);
+extern "C" void MovementAgent_RegisterSaveType(char mode, void* key);  // 141220170
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -34,7 +34,7 @@ extern "C" int sub_1400f34f0() {
         char flag;
         BSTScatterTable_InsertOrAssign_a3560(MovementControllerAI_LoadSet_static_data_4, key, &ref, &flag);
         DAT_143350b30 = (void*)AutoRegisterMovementAgentCreator_MovementAgentActorAvoider_vftable;
-        sub_141220170(0xb, key);
+        MovementAgent_RegisterSaveType(0xb, key);
         goto done;
     init:
         crt_Init_thread_header(&MovementControllerAI_LoadSet_guard_2);

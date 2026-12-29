@@ -1,4 +1,4 @@
-// name: ReleaseRefCountedPtr  // src: GUESS (confidence: low) (atomically decrements refcount at +0x28, then calls a virtual release on the owned sub-object at zer)
+// name: NiPointer<TESObjectREFR>::~NiPointer  // src: GUESS (confidence: medium) (drops one reference of the held reference object and deletes it at zero)
 #include "types/BSHandleRefObject.h"
 #include "types/Struct_14017bca0.h"
 #include "types/TESObjectREFR.h"

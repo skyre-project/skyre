@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14064a270_slot) == 0x70, "Struct_14064a270_slot layo
 extern "C" char DAT_141900228[];
 extern "C" const char DAT_141b58020[];
 extern "C" void BSPlatformManager_ProcessHandleRequestThunk();  // 140649de0
-extern "C" void sub_14064ade0(void* p, char b);
+extern "C" void BSPlatform_ClearUserContentEntries(void* p, char b);  // 14064ade0
 extern "C" long long FileStreamRequests_Start(void* name, void* functor);  // 1405fe750
 extern "C" void std_Xbad_function_call();  // 1415a6bb3
 
@@ -41,7 +41,7 @@ extern "C" unsigned int sub_14064a270(Struct_140648d70* self, unsigned long long
                 long long handle = FileStreamRequests_Start((void*)callbackName, functor);  // src: GUESS (medium)
                 slot->unk60 = handle;
                 if (handle == -1LL && self->unk80) {
-                    sub_14064ade0(&self->unkD8, true);
+                    BSPlatform_ClearUserContentEntries(&self->unkD8, true);
                     void* sink = self->unk80;  // src: GUESS (medium)
                     int secondArg = 2;  // src: GUESS (low)
                     int firstArg = 4;  // src: GUESS (low)
@@ -57,7 +57,7 @@ extern "C" unsigned int sub_14064a270(Struct_140648d70* self, unsigned long long
         } while (slotIndex < slotCount);
     }
     if (self->unk80) {
-        sub_14064ade0(&self->unkD8, true);
+        BSPlatform_ClearUserContentEntries(&self->unkD8, true);
         void* sink = self->unk80;  // src: GUESS (medium)
         int secondArg = 0;  // src: GUESS (low)
         int firstArg = 0;  // src: GUESS (low)

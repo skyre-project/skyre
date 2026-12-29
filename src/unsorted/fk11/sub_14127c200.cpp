@@ -145,7 +145,7 @@ extern "C" long long bnet_FixedVector_push_back_74a60(long long* a1, long long* 
 extern "C" void std_vector_unsigned_int64_assign(Vec64* self, const uint64_t* r_first, const uint64_t* r_last);  // 1412807c0
 extern "C" void std_vector_uint64_t_Emplace_reallocate_80980(void* self, void* pos, void* val);  // 141280980
 extern "C" void std_vector_Emplace_reallocate_80ce0(void* self, void* pos, void* val);  // 141280ce0
-extern "C" void sub_141281300(void* a1);
+extern "C" void bnet_Mods_SearchParams_ctor(void* a1);  // 141281300
 extern "C" void bnet_SearchParams_dtor(void* a1);  // 141282420
 extern "C" char* bnet_Optional_value_84170(char* a1);  // 141284170
 extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
@@ -163,7 +163,7 @@ extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned 
 extern "C" unsigned long long sub_1412b4b20();
 extern "C" void sub_1412b71c0();
 extern "C" unsigned int sub_1412e28b0();
-extern "C" long long sub_1412e6950(long long a1, long long a2, long long a3, char** a4);
+extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long a2, long long a3, char** a4);  // 1412e6950
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t size);  // 1415a97ec
 
 namespace {
@@ -181,7 +181,7 @@ struct StdFuncGuard {
 
 struct ReqObj {
     char data[0x680];
-    __forceinline ReqObj() { sub_141281300(data); }
+    __forceinline ReqObj() { bnet_Mods_SearchParams_ctor(data); }
     __forceinline ~ReqObj() { bnet_SearchParams_dtor(data); }
 };
 
@@ -281,14 +281,14 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
                 fv.v.count = new_cnt;
                 ++cur;
             } else {
-                if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(uint32_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+                if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(uint32_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                         bnet_Logger_Log_bnet_BdkMemoryLogT(
                             (void*)3,
                             "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
                             "FixedVector size exceeded original capacity, memory will be allocated");
                     }
-                    if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                    if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                         bnet_ReportLog_bdk_memory(
                             (void*)3,
                             "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
@@ -377,7 +377,7 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
 
     u64* ctx_ptr = ((uint64_t* (*)())sub_1412b71c0)();
     ResultObj res;
-    sub_1412e6950((long long)&res, *ctx_ptr, (long long)req_base, (char**)cb_buf);
+    bnet_Mods_SearchPlayerContent((long long)&res, *ctx_ptr, (long long)req_base, (char**)cb_buf);
 
     void (*fn1)(uint64_t) = *(void (**)(uint64_t))(cb_buf + 0x88);
     if (fn1)

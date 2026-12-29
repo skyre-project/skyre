@@ -317,7 +317,7 @@ extern "C" int PackageLocation_GetLocType(char* a);  // 1404a3480
 extern "C" bool PackageLocation_IsRefAtLocationTrigger(void* sel, void* ref, void* other, bool* out);  // 1404a4de0
 extern "C" unsigned int PackageLocation_GetRadius(PackageLocation* a);  // 1404a55e0
 extern "C" bool Actor_HasEditorLocation(char* a);  // 1406768c0
-extern "C" float* sub_140725330(void* a);
+extern "C" float* AIProcess_GetFurnitureEntryPosition(void* a);  // 140725330
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_1417f6ba8;
 extern "C" float DAT_141b5be8c;
@@ -350,7 +350,7 @@ struct RefGuard {
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, long long* out);  // 14017ed00
 extern "C" char* TESPackage_GetSecondLocationCell(char* rec, char* actor);  // 14049aa90
-extern "C" int sub_14049e750(TESPackage* a);
+extern "C" int TESPackage_GetSecondLocationRadius(TESPackage* a);  // 14049e750
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* a, unsigned* out);  // 140725300
 namespace {
 __forceinline RefGuard GetFurnitureRef(void* pm, unsigned* outH) {
@@ -890,7 +890,7 @@ unsigned int TESPackage::IsActorAtLocation(Actor* actor /* src: GUESS (high) */,
             if (targetObj) {
                 if (TESObjectREFR_IsFurniture_ffa40((char*)targetObj) && targetObj->data.objectReference && actor->currentProcess) {
                     if ((int)actor->Actor::GetProcessLevel() == 0) {
-                        float* posPtr = sub_140725330(actor->currentProcess);  // src: GUESS (low)
+                        float* posPtr = AIProcess_GetFurnitureEntryPosition(actor->currentProcess);  // src: GUESS (low)
                         targetPos.x = posPtr[0];
                         targetPos.y = posPtr[1];
                         targetPos.z = posPtr[2];
@@ -1025,7 +1025,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor* actor /* src: GUESS (medium) */,
     if (PackageLocation_IsRefAtLocationTrigger(locRef, subject, actor, &out))
         return out;
 
-    int r = sub_14049e750(this);  // src: GUESS (low)
+    int r = TESPackage_GetSecondLocationRadius(this);  // src: GUESS (low)
     unsigned int checkFurn = furnitureCheck;
     if (r > 0)
         checkFurn = 0;
@@ -1045,7 +1045,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor* actor /* src: GUESS (medium) */,
         if (target) {
             if (TESObjectREFR_IsFurniture_ffa40((char*)target) && actor->currentProcess) {
                 if (!(int)subject->Actor::GetProcessLevel()) {
-                    float* p = sub_140725330(subject->currentProcess);
+                    float* p = AIProcess_GetFurnitureEntryPosition(subject->currentProcess);
                     pos[0] = p[0];
                     pos[1] = p[1];
                     pos[2] = p[2];
@@ -1191,7 +1191,7 @@ bool TESPackage::IsActorAtRefTarget(Actor* actor /* src: GUESS (high) */, int ra
 
             if (TESObjectREFR_IsFurniture_ffa40((char*)targetRef) && actor->currentProcess) {
                 if (!(unsigned int)actor->Actor::GetProcessLevel()) {
-                    float* handPos = sub_140725330(actor->currentProcess);  // src: GUESS (low)
+                    float* handPos = AIProcess_GetFurnitureEntryPosition(actor->currentProcess);  // src: GUESS (low)
                     pos.x = handPos[0];
                     pos.y = handPos[1];
                     pos.z = handPos[2];
@@ -1956,7 +1956,7 @@ unsigned int TESPackage::GetSearchLocationRadius(Actor* arg) {
     if (this->GetPackageSearchLocation() == (long long)this->packLoc) {
         return this->GetLocationRadius(arg);
     }
-    return ((unsigned int (*)(TESPackage*, void*))sub_14049e750)(this, arg);
+    return ((unsigned int (*)(TESPackage*, void*))TESPackage_GetSecondLocationRadius)(this, arg);
 }
 
 // sub_140496a80  name: TESPackage::CreatePackage  // src: COMMONLIB (CommonLibSSE-po3)
@@ -2032,9 +2032,9 @@ unsigned long long* TESPackage::CreatePackage(unsigned packType /* src: GUESS (m
     return (unsigned long long*)result;
 }
 
-// sub_1404973e0  name: TESPackage::SetLifeStateFlagBit  // src: GUESS (confidence: low) (sets or clears bit 0x4000 at +0x20; only caller is Actor::SetLifeState, so the name is a guess)
+// sub_1404973e0  name: TESPackage::SetScriptPackage  // src: LE_MAP (matched by reading the code, confidence: high: sets bit 0x4000 of the package flags; follows IsScriptPackage as in LE map; caller tests that, then clears)
 // sub_1404973e0: sets or clears bit 14 of the 32-bit flags field at +0x20
-void TESPackage::SetLifeStateFlagBit(bool set) {
+void TESPackage::SetScriptPackage(bool set) {
     SKD_FN(1404973e0);
     unsigned int* flags = (unsigned int*)&this->packData;
     if (set)
@@ -2056,9 +2056,9 @@ uint8_t TESPackage::GetDialogueDoNotControlTarget_97710() {
     return 0;
 }
 
-// sub_14049e750  name: TESPackage::GetPackageSecondLocation  // src: FO4_PDB (?GetPackageSecondLocation@TESPackage@@QEAAPEAVPackageLocation@@XZ, best candidate within its source file (tools: small pool), confidence: low: score 6.5, 6.3 above the next one)
+// sub_14049e750  name: TESPackage::GetSecondLocationRadius  // src: LE_MAP (matched by reading the code, confidence: high: returns PackageLocation::GetRadius of the package's second location; LE map and FO4 PDB name)
 // sub_14049e750: dispatches to sub_1404a55e0 on a sub-object selected by byte at +0x24
-unsigned TESPackage::GetPackageSecondLocation() {
+unsigned TESPackage::GetSecondLocationRadius() {
     SKD_FN(14049e750);
     Struct_14049e750_p* p = (Struct_14049e750_p*)this->data;
     if (!p)

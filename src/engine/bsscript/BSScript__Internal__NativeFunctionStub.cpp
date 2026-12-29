@@ -14,7 +14,7 @@ struct Struct_Holder_cap_el {
 struct BSScript__ErrorLogger;
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" void** sub_1414aa440();
+extern "C" void** BSScript_GetEmptyParamInfo();  // 1414aa440
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
@@ -41,7 +41,7 @@ long long BSScript__Internal__NativeFunctionStub::GetParamInfo(unsigned int inde
     char** entry;  // src: GUESS (medium)
     // Out-of-range index falls back to a default entry.
     if (index >= this->descTableParamCount)
-        entry = (char**)sub_1414aa440();
+        entry = (char**)BSScript_GetEmptyParamInfo();
     else
         entry = (char**)&((Struct_Holder_cap_el*)this->descTable)[(unsigned long long)index];
     // Copies the entry's string into dest (BSFixedString::operator=).
@@ -106,7 +106,7 @@ unsigned int BSScript__Internal__NativeFunctionStub::GetSlot(unsigned int idx /*
         if (idx < this->descTableTotalEntries)
             slot = (char**)((char*)this->descTable + ((unsigned long long)idx << 4));
         else
-            slot = (char**)sub_1414aa440();
+            slot = (char**)BSScript_GetEmptyParamInfo();
     } else {
         slot = (char**)GetEmptyUserEvent();
     }

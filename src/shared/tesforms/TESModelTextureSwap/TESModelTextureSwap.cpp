@@ -98,7 +98,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420dbaf0[];
 extern "C" void* sub_1401edc30(char* p);
-extern "C" void sub_1401edd70(char* p);
+extern "C" void TESModelTextureSwap_AlternateTexture_dtor(char* p);  // 1401edd70
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srctype, void* targettype, int isReference);  // 1415a97da
 namespace {
 struct TagScope {
@@ -121,7 +121,7 @@ struct AlternateTexture {
         sub_1401edc30((char*)this);
     }
     __forceinline ~AlternateTexture() {
-        sub_1401edd70((char*)this);
+        TESModelTextureSwap_AlternateTexture_dtor((char*)this);
     }
 
     static __forceinline void* operator new[](size_t count) {
@@ -324,7 +324,7 @@ long long TESModelTextureSwap::ClearTexSwapList() {
     if (elementData) {
         // element count is stored 8 bytes before the element data
         char* allocBase = elementData - 8;  // src: GUESS (medium)
-        CRT_EHVectorDestructorIterator(elementData, 0x18, *(unsigned long long*)allocBase, (void (*)(void*))sub_1401edd70);
+        CRT_EHVectorDestructorIterator(elementData, 0x18, *(unsigned long long*)allocBase, (void (*)(void*))TESModelTextureSwap_AlternateTexture_dtor);
         operator_delete_array_sized(allocBase, 0x18ULL * *(unsigned long long*)allocBase + 8);
         this->alternateTextures = 0;
     }

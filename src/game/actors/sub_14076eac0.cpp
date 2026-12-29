@@ -1,4 +1,4 @@
-// name: GetFineRecordTable  // src: GUESS (confidence: low) (thread-safe function-local static init with atexit destructor, only caller is PayFine, returns stati)
+// name: FinePaid::GetEventSource  // src: GUESS (confidence: high) (static event source; PayFine sends the crime gold, FinesPaidToMiscStatHandler registers on it)
 // Thread-safe lazy init of the static record table at DAT_143244e90 (three pointer/value pairs); returns its address.
 #include <intrin.h>
 #include "global_names.h"  // global names

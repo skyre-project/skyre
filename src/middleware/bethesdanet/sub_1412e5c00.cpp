@@ -52,10 +52,10 @@ extern "C" void* sub_1412e5c00(void* object /* src: GUESS (low) */, unsigned int
         if (p16.fn) p16.fn(p16.obj);
         return object;
     }
-    if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 4)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_ResultFromCoreError_int) <= 4)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkInternal) <= 4)
             bnet_Log_BDK_Internal((void*)(unsigned long long)4, "Invalid Language.");
-        if (bnet_Logger_GoesToReport(4, g_bnet_ResultFromCoreError_int))
+        if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkInternal))
             bnet_ReportLog_bdk_internal((void*)(unsigned long long)4, "Invalid Language.");
     }
     void* r = (*(void* (**)(void*, void*))(*(char**)callback + 0x18))(callback, &p14);

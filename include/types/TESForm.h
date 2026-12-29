@@ -275,7 +275,7 @@ struct TESForm : public BaseFormComponent {
     SKD_METHOD void* SetFile(TESFile* apFile /* name src: FO4_PDB */); // sub_1401e5b30
     SKD_METHOD void LoadVMData(TESFile* form);          // sub_1401e6640
     SKD_METHOD void AddCompileIndex(TESFile* ctx /* src: GUESS (medium) */); // sub_1401e6d00
-    SKD_METHOD unsigned int GetFullNameID();            // sub_1401e8420
+    SKD_METHOD unsigned int GetFullNameLength();            // sub_1401e8420
     SKD_METHOD unsigned long long ResolveFormIDValue(TESFile* ctx /* src: GUESS (low) */); // sub_1402c3b80
     SKD_METHOD void ForEachSubObject();                 // sub_1402cb270
     SKD_METHOD bool IsLiveAndNotBeyondRange(char flag); // sub_1402d42f0
@@ -302,7 +302,7 @@ struct TESForm : public BaseFormComponent {
     SKD_METHOD void RemoveFromDataStructures(bool force /* src: GUESS (medium) */); // sub_1401e5d60
     SKD_METHOD TESForm* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_1401e7910
     SKD_METHOD __int64 ReleaseRootHandleAndChildren(Opaque_140310d90_a2* visitor /* src: GUESS (low) */, unsigned char skipGlobalScan /* src: GUESS (low) */); // sub_140310d90
-    SKD_METHOD unsigned ClassifyFormFlags(unsigned flags /* src: GUESS (high) */); // sub_1406204c0
+    SKD_METHOD unsigned GetInitialDataType(unsigned flags /* src: GUESS (high) */); // sub_1406204c0
     SKD_METHOD bool PointerArrayEquals(TESForm* rhs /* src: GUESS (high) */); // sub_14018d680
     static SKD_METHOD void ShutdownFormTables();        // sub_140199580
     SKD_METHOD TESObjectARMO* FindBestArmorInList(TESNPC* scoreContext /* src: GUESS (low) */, int valueFilter /* src: GUESS (low) */); // sub_1401e0ea0
@@ -337,14 +337,14 @@ struct TESForm : public BaseFormComponent {
     SKD_METHOD void InitializeDataAllComponents();      // sub_1401e35d0
     SKD_METHOD void ClearDataAllComponents();           // sub_1401e36e0
     SKD_METHOD TESForm* CreateDuplicateForm_1401e51a0(void* unused__p, void* map__p);           // sub_1401e51a0
-    SKD_METHOD char* GetOpenCloseData();                // sub_1401d93c0
+    SKD_METHOD char* GetAsOpenCloseForm();                // sub_1401d93c0
     SKD_METHOD void SetInPlaceableWater(unsigned char set /* src: GUESS (medium) */); // sub_1401e5f90
     SKD_METHOD void SetPlayerKnows(bool enable);        // sub_1401e6150
     SKD_METHOD void SetFormFlag100000(bool on);         // sub_1401e62f0
     SKD_METHOD void SetDisabled(bool enable /* src: GUESS (high) */);          // sub_1401e6480
     SKD_METHOD void SetFlag40000(bool on);              // sub_1402e4920
     SKD_METHOD void SetFlagBit19(bool enable /* src: GUESS (high) */); // sub_1403b0090
-    SKD_METHOD TESForm* CreateEnchantmentObject(bool useAlt /* src: GUESS (low) */); // sub_140640050
+    SKD_METHOD TESForm* CreateNewEnchantment(bool useAlt /* src: GUESS (low) */); // sub_140640050
     SKD_METHOD unsigned AddItem_1406bce30(unsigned long long* value /* src: GUESS (low) */); // sub_1406bce30
     SKD_METHOD void MakeUniqueEditorID(char* outBuf /* src: GUESS (medium) */, unsigned int outCap /* src: GUESS (medium) */, bool forceDuplicateTag /* src: GUESS (medium) */);     // sub_1401e53c0
     SKD_METHOD BGSBipedObjectForm* GetBipedModel();     // sub_1401d21c0
@@ -373,7 +373,7 @@ struct TESForm : public BaseFormComponent {
     static __declspec(noinline) TESForm* GetFormByNumericID(unsigned key /* src: GUESS (high) */); // sub_1401e5860
     SKD_METHOD long long GetNumModelSlots();            // sub_1401aa120
     SKD_METHOD void* GetDescription();                  // sub_1401d8a50
-    SKD_METHOD void SetHandlePendingFlag(bool enable /* src: GUESS (medium) */); // sub_1401e5ee0
+    SKD_METHOD void SetNeedToChangeProcess(bool enable /* src: GUESS (medium) */); // sub_1401e5ee0
     SKD_METHOD unsigned SetPersistentFlag(bool set);    // sub_1401e6450
     SKD_METHOD void SetFlag0x2000(bool set);            // sub_1401e64f0
     SKD_METHOD unsigned int SetMaster(char* b);         // sub_1401e6050

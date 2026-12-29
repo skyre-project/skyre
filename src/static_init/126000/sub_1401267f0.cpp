@@ -20,14 +20,14 @@ static_assert(sizeof(Struct_1401267f0_self) == 0x30, "Struct_1401267f0_self layo
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_1415d4d00(void** slot);
+extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
 extern "C" void sub_1401267f0(Struct_1401267f0_self* self) {
     void* p = self->unk18;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(p, false);
-    sub_1415d4d00((void**)&self->unk28);
+    ReleaseMenuTexture((void**)&self->unk28);
     void* q = self->unk08;
     if (q) {
         if (MemoryManager_Instance_uiinitFence != 2)

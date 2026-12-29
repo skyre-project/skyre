@@ -4,10 +4,10 @@
 #include "types/BSTEventSource.h"
 struct BSTEventSink;
 struct BSTEventSource;
-extern "C" char* sub_14031c080(void* a);
+extern "C" char* DefaultObjectsReadyEvent_QEventSource(void* a);  // 14031c080
 extern "C" void sub_14031c350(BSTEventSource* a, BSTEventSink* b);
 
 extern "C" void sub_14031b800(BSTEventSink* form /* src: GUESS (low) */) {
-    BSTEventSource* handle = (BSTEventSource*)sub_14031c080(form);  // src: GUESS (low)
+    BSTEventSource* handle = (BSTEventSource*)DefaultObjectsReadyEvent_QEventSource(form);  // src: GUESS (low)
     sub_14031c350(handle, form);
 }

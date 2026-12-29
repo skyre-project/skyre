@@ -162,7 +162,7 @@ extern "C" void* GetGlobal_37410();  // 141537410
 extern "C" char DAT_1420d683a;
 extern "C" int DAT_1420cfc98;
 extern "C" char DAT_1436939f0[];
-extern "C" int sub_1415613c0(BSSimpleListNode* node, void** listHead);
+extern "C" int BSBatchRenderer_ReturnPassListNodeToPool(BSSimpleListNode* node, void** listHead);  // 1415613c0
 
 namespace {
 // Shader techniques are numbered; the accumulator draws ranges of them.
@@ -203,7 +203,7 @@ __forceinline void ClearActivePasses(BSBatchRenderer* renderer) {
     for (Node* node = (Node*)renderer->activePassIndexList.unk00; node;) {
         Node* const next = node->next;
         node->next = nullptr;
-        sub_1415613c0((BSSimpleListNode*)renderer->activePassIndexList.unk00, (void**)g_BSBatchRenderer_GeometryGroup_Render_data);
+        BSBatchRenderer_ReturnPassListNodeToPool((BSSimpleListNode*)renderer->activePassIndexList.unk00, (void**)g_BSBatchRenderer_GeometryGroup_Render_data);
         renderer->activePassIndexList.unk00 = next;
         node = next;
     }
@@ -887,7 +887,7 @@ long long BSShaderAccumulator::ResetAccumulator() {
             void** nextLink = (void**)&node->unk08;  // src: GUESS (medium)
             node = (Struct_141520cb0_node*)*nextLink;
             *nextLink = 0;
-            sub_1415613c0((BSSimpleListNode*)renderer->activePassIndexList.unk00, (void**)g_BSBatchRenderer_GeometryGroup_Render_data);
+            BSBatchRenderer_ReturnPassListNodeToPool((BSSimpleListNode*)renderer->activePassIndexList.unk00, (void**)g_BSBatchRenderer_GeometryGroup_Render_data);
             renderer->activePassIndexList.unk00 = node;
         }
         *(unsigned*)&renderer->instanceRenderer = 0;

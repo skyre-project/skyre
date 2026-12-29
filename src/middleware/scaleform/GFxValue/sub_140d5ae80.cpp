@@ -33,7 +33,7 @@ extern "C" void* sub_140d5ae80(GFxSpriteDef* p) {
     g = GMemory_pGlobalHeap;
     g->vtbl->Free(g, p->Playlist);
     GHashSetBase_dtor_5aa30(&p->NamedFrames);
-    void* vt = DAT_141a2b938;
+    void* vt = GFxResource_vftable;
     *(void**)p = vt;
     return vt;
 }

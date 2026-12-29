@@ -15,8 +15,8 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long bnet_StringLength(const char* a1);  // 14128eb90
 extern "C" void FixedString_Append_d24d0(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412d24d0
 extern "C" void FixedString_Append_d26e0(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412d26e0
-extern "C" void* sub_14133df30(void* a1);
-extern "C" void sub_14133df90(void** self);
+extern "C" void* bnet_Md5_ctor(void* a1);  // 14133df30
+extern "C" void bnet_Md5_dtor(void** self);  // 14133df90
 extern "C" unsigned long long bnet_Md5_Finish(long long* a1, int a2);  // 14133dff0
 extern "C" void md5_process_Thunk();  // 14133e170
 
@@ -47,14 +47,14 @@ struct OutputRecord {
 };
 
 __forceinline void LogNullFixedStringWarning() {
-    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(
                 (void*)3,
                 "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                 "Appending FixedString with nullptr");
         }
-        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
             bnet_ReportLog_bdk_memory(
                 (void*)3,
                 "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
@@ -108,11 +108,11 @@ struct HashContext {
     char strInline[0x48];
 
     __forceinline HashContext() {
-        sub_14133df30(this);
+        bnet_Md5_ctor(this);
     }
 
     __forceinline ~HashContext() {
-        sub_14133df90((void**)this);
+        bnet_Md5_dtor((void**)this);
     }
 
     __forceinline const char* c_str() const {

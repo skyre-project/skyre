@@ -32,13 +32,13 @@ static_assert(sizeof(Struct_141105da0_a2) == 0x38, "Struct_141105da0_a2 layout")
 }
 extern "C" char DAT_1420bce08[];
 extern "C" void* DAT_14325a898;
-extern "C" char* sub_141104fb0(char* self, char* p);
+extern "C" char* hkbBehaviorClient_getCharacterStateById(char* self, char* p);  // 141104fb0
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
 
 extern "C" void** sub_141105da0(Struct_141105da0_a1* a1, Struct_141105da0_a2* a2) {
-    Struct_141105150* v5 = (Struct_141105150*)sub_141104fb0((char*)a1, a2->unk10);
+    Struct_141105150* v5 = (Struct_141105150*)hkbBehaviorClient_getCharacterStateById((char*)a1, a2->unk10);
     void** result = 0;
     if (v5) {
         int v6 = 0;

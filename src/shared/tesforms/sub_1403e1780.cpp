@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1403e1780_listHead) == 0x10, "Struct_1403e1780_listH
 extern "C" unsigned char sub_1403e24c0(void* headSlots /* src: GUESS (low) */);
 extern "C" void TESCondition_dtor(void* list /* src: GUESS (low) */);  // 1404a6810
 extern "C" void operator_delete_sized(void* memory /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (medium) */);  // 1415a743c
-extern "C" void* sub_140385470(void** node /* src: GUESS (low) */, void* (*allocFn)(void*, unsigned long long)/* src: GUESS (low) */, unsigned long long arg3 /* src: GUESS (low) */);
+extern "C" void* BSSimpleList_TESQuestStageItem_RemoveAll(void** node /* src: GUESS (low) */, void* (*allocFn)(void*, unsigned long long)/* src: GUESS (low) */, unsigned long long arg3 /* src: GUESS (low) */);  // 140385470
 
 extern "C" void sub_1403e1780(Struct_1403e1780_self* self /* src: GUESS (medium) */) {
     Struct_1403e1780_listHead* listHead = (Struct_1403e1780_listHead*)&self->unk08;  // src: GUESS (medium)
@@ -41,7 +41,7 @@ extern "C" void sub_1403e1780(Struct_1403e1780_self* self /* src: GUESS (medium)
                 listHead->unk08 = nextNode->unk08;
                 listHead->unk00 = nextNode->unk00;
                 nextNode->unk08 = 0;
-                sub_140385470((void**)nextNode, 0, 0);
+                BSSimpleList_TESQuestStageItem_RemoveAll((void**)nextNode, 0, 0);
                 operator_delete_sized(nextNode, 0x10);
             } else {
                 listHead->unk00 = 0;

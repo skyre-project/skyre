@@ -113,7 +113,7 @@ extern "C" unsigned* BGSChangeFlags_GetUnrevertibleChanges(unsigned* a1, unsigne
 extern "C" void* BGSSaveLoadChangesMap_ctor(void* a1);  // 140613000
 extern "C" unsigned* BGSSaveLoadChangesMap_GetChangeFlags(char* self, unsigned* out, unsigned key);  // 140613330
 extern "C" void BGSSaveLoadChangesMap_SetChangeFlags(char* self, unsigned key, unsigned a3);  // 1406136a0
-extern "C" void sub_1406137b0(char* self, int key, void* a3);
+extern "C" void BGSSaveLoadChangesMap_SetChanges(char* self, int key, void* a3);  // 1406137b0
 extern "C" char BGSSaveLoadChangesMap_RemoveChanges(char* self, int key);  // 140613850
 extern "C" void SaveGameWarning(const char* fmt, ...);  // 140614100
 extern "C" int NiBinaryStream_Read(NiBinaryStream* a1, char* a2, long long a3);  // 140614170
@@ -134,12 +134,12 @@ extern "C" void BGSSaveLoadGlobalData_InitGlobalDataRange(unsigned int a1, unsig
 extern "C" void BGSSaveLoadGlobalData_FinishLoadGlobalData(unsigned int a1, unsigned int a2);  // 14061caa0
 extern "C" void BGSSaveLoadGlobalData_RevertGlobalData_1ce50(unsigned char a1);  // 14061ce50
 extern "C" char* BGSSaveLoadHistory_ctor(void* a1);  // 14061f740
-extern "C" long long sub_14061f7c0(void* a1);
+extern "C" long long BGSSaveLoadHistory_dtor(void* a1);  // 14061f7c0
 extern "C" void FreeArrayElements(void* a1, bool a2);  // 14061f8c0
-extern "C" int sub_14061f980(void* a1, const char* a2, ...);
+extern "C" int BGSSaveLoadHistory_AddNote(void* a1, const char* a2, ...);  // 14061f980
 extern "C" void BGSSaveLoadHistory_Load(void* a1, char* a2);  // 14061fc60
 extern "C" unsigned int BGSSaveLoadHistory_AddHistory(void* a1, void* a2);  // 14061fe80
-extern "C" void sub_14061fef0(void* a1, void* a2);
+extern "C" void BGSSaveLoadHistory_Swap(void* a1, void* a2);  // 14061fef0
 extern "C" long long sub_140621060(char* a1, char* a2, unsigned a3);
 extern "C" int BGSSaveLoadManager_GetVersionInfo(long long a1, char* a2, unsigned int a3);  // 140623470
 extern "C" void BGSSaveLoadManager_StartLoadGame(long long a1, unsigned int a2);  // 140627680
@@ -153,7 +153,7 @@ extern "C" void BGSLoadFormBuffer_LoadDataFromFile(char* a1, NiBinaryStream* a2)
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(void* self);  // 140637850
 extern "C" void BGSUnloadedFormBuffer_Load(void** a1, void* a2);  // 14063a8b0
-extern "C" long long sub_140667130(long long* a1);
+extern "C" long long TaskQueueInterface_RunQueuedTasks(long long* a1);  // 140667130
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" unsigned char TESDataHandler_CompareActivePluginsToSaved(void* a1, void* a2);  // 140a69c40
@@ -186,7 +186,7 @@ struct TagScope {
 struct Log {  // retail 0x18 bytes (rsp+0xe0, rsp+0xf8)
     char b[0x18];
     __forceinline Log() { BGSSaveLoadHistory_ctor(b); }
-    __forceinline ~Log() { sub_14061f7c0(b); }
+    __forceinline ~Log() { BGSSaveLoadHistory_dtor(b); }
 };
 // BSTArray<BSFixedString> of the plugin names that are not installed (retail rsp+0x60: data, capacity; size +0x10)
 struct StrArray {
@@ -249,7 +249,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
     TagScope tag(0x5b);
     Log log1;
     char* logs = (char*)&saveGame->history;
-    sub_14061fef0(logs, log1.b);
+    BGSSaveLoadHistory_Swap(logs, log1.b);
     char name[0x110];  // retail rsp+0x200
     char path[0x150];  // retail rsp+0x310
     {
@@ -258,7 +258,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
         BGSSaveLoadManager_GetFullFileName(BSWin32SaveDataSystemUtility::GetSingleton(), n, name);
     }
     BGSSaveLoadManager_GetVersionInfo(pSaveLoadManager, path, 0x104);
-    sub_14061f980(logs, "***Loading game: %s (%s)", name, path);
+    BGSSaveLoadHistory_AddNote(logs, "***Loading game: %s (%s)", name, path);
     char* state = (char*)&saveGame->currentMinorVersion;
     NiBinaryStream_Read(saveFile, state, 1);
     saveGame->hasPluginMismatch = 0;
@@ -279,7 +279,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
             }
         }
         if (fail) {
-            sub_14061fef0(logs, log1.b);
+            BGSSaveLoadHistory_Swap(logs, log1.b);
             *state = 0xff;
             return 0;
         }
@@ -307,7 +307,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
     BGSSaveLoadGame_LoadPluginList_14f40((char*)&saveGame->formIDMap, saveFile);
     BGSSaveLoadGame_LoadPluginList_14f40((char*)&saveGame->worldspaceFormIDMap, saveFile);
     Log log2;
-    sub_14061fef0(logs, log2.b);
+    BGSSaveLoadHistory_Swap(logs, log2.b);
     BGSSaveLoadHistory_Load(logs, (char*)saveFile);
     BGSSaveLoadHistory_AddHistory(logs, log2.b);
     FreeArrayElements(log2.b, true);
@@ -404,7 +404,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
     BGSSaveLoadGame_RevertCurrentChanges((char*)saveGame, (char*)newMap, tables.b);
     BGSSaveLoadFormIDMap_ClearMaps(tables.b, 1);
     ShadowSceneNode_ProcessQueuedRemovals(g_pMainShadowSceneNode, nullptr);
-    sub_140667130(TaskQueueInterface_pInstance);
+    TaskQueueInterface_RunQueuedTasks(TaskQueueInterface_pInstance);
     Seek((char*)saveFile, hdr[3], kInt32_0);
     BGSSaveLoadGlobalData_LoadGlobalData_1c1a0(saveFile, hdr[7]);
     *((char*)&g_pTESDataHandler->dontRemoveIDs) = 0;
@@ -454,7 +454,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
                 } val;  // retail rsp+0x48 / rsp+0x50
                 val.flags = rec->unk18;
                 val.data = data;
-                sub_1406137b0((char*)saveGame->changesMap, id, &val);
+                BGSSaveLoadChangesMap_SetChanges((char*)saveGame->changesMap, id, &val);
             }
         }
         if (freeIt) {
@@ -479,7 +479,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
     BGSSaveLoadGlobalData_LoadGlobalData_1c1a0(saveFile, hdr[8]);
     BGSSaveLoadGlobalData_FinishLoadGlobalData(0x3e8, 0x3ee);
     saveGame->currentMinorVersion = 0xff;
-    sub_14061f980(logs, "---Finished loading game: %s", name);
+    BGSSaveLoadHistory_AddNote(logs, "---Finished loading game: %s", name);
     saveGame->globalFlags &= 0xfffffffc;
     return 1;
 }

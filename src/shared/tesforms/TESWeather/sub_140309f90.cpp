@@ -1,4 +1,4 @@
-// name: ClearLinkedList  // src: GUESS (confidence: low) (walks head[1] chain, unlinks each node, calls visitor or deletes, nulls head; shared helper)
+// name: BSSimpleList<WeatherEntry *>::RemoveAll  // src: GUESS (confidence: medium) (unlinks every node, optional callback with argument per item, clears head; used on weather lists)
 // Unlinks and tears down a singly linked node list at a1[1]; calls a2(node, ctx) per node or recursively frees when a2 is null.
 #include "types/Struct_140307d00.h"
 #include <stddef.h>

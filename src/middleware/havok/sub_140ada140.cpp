@@ -67,7 +67,7 @@ extern "C" void** hkbGeneratorOutput_hkbGeneratorOutput_ForSkeleton(void** self,
 extern "C" int hkbBehaviorGraph_getNumAttributes(hkbBehaviorGraph* a);  // 140acd730
 extern "C" void hkbBehaviorGraph_generate(hkbBehaviorGraph* a, char* b, char* c, int d, float e, bool f);  // 140acd1d0
 extern "C" void hkbWorld_applySceneModifiers(char* a, char* b, char* c, float d, int e);  // 140adafb0
-extern "C" unsigned long long sub_140adb1f0(char* a, char* b, char* c, float d, int e);
+extern "C" unsigned long long hkbWorld_copyPoseToCharacters(char* a, char* b, char* c, float d, int e);  // 140adb1f0
 extern "C" unsigned long long hkMemoryAllocator_SizedHeaderFree(unsigned long long a, unsigned long long b);  // 140aa3a70
 extern "C" void hkbCharacter_deactivate(hkbCharacter* a);  // 140ad7b10
 extern "C" unsigned long DAT_14325a844;
@@ -117,7 +117,7 @@ extern "C" unsigned long long sub_140ada140(Struct_140ada140_a1* self, hkbCharac
             hkbRagdollDriver_preGenerate(ragdollDriver);
         hkbBehaviorGraph_generate(behaviorGraph, buffer, (char*)&v22, 0, 0.0f, false);
         hkbWorld_applySceneModifiers((char*)self, buffer, (char*)&v22, 0.0f, 1);
-        result = (Struct_140ada140_result*)sub_140adb1f0((char*)self, buffer, (char*)&v22, deltaTime, 1);
+        result = (Struct_140ada140_result*)hkbWorld_copyPoseToCharacters((char*)self, buffer, (char*)&v22, deltaTime, 1);
         if (ownsOutput) {
             unsigned long long v19 = v22;
             hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

@@ -26,7 +26,7 @@ struct Opaque_1411693c0_sub;
 extern "C" void sub_14116f0e0(void* a);
 extern "C" long RefCountImpl_AddRef(void* a);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* a);  // 140cf3250
-extern "C" void sub_140ce3e00(void* a);
+extern "C" void BSTimer_dtor(void* a);  // 140ce3e00
 extern "C" void sub_14116c880(char* a);
 extern "C" void sub_14116c400(char* a);
 extern "C" void sub_14116c550(char* a);
@@ -75,7 +75,7 @@ extern "C" long long sub_1411693c0(Struct_1411693c0* self /* src: GUESS (medium)
         } while ((char*)entry < entryEnd && !entry->unk18);
     }
     g_UIManager_ctor_pMenuCursorState = 0;
-    sub_140ce3e00(&self->UITimer[0]);
+    BSTimer_dtor(&self->UITimer[0]);
     sub_14116c880((char*)&self->unk130[0]);
     sub_14116c400((char*)&self->unk110);
     sub_14116c550((char*)&self->unkB8[0]);

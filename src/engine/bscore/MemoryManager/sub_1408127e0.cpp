@@ -51,7 +51,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void BSCRC32_CRC_4Bytes(void* out /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */);  // 140ce2570: CRC32Calculator::Hash32
 extern "C" void BSReadWriteLock_LockForWrite(void* lock /* src: GUESS (low) */);  // 140ce32d0: BSReadWriteLock::LockForWrite
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock /* src: GUESS (low) */);  // 140ce3520: BSReadWriteLock::UnlockForWrite
-extern "C" void* sub_140811630(void* p /* src: GUESS (low) */, const void* q /* src: GUESS (low) */);  // AllocationRecord::AllocationRecord
+extern "C" void* CombatCoverReservation_ctor(void* p /* src: GUESS (low) */, const void* q /* src: GUESS (low) */);  // 140811630: AllocationRecord::AllocationRecord
 extern "C" bool CombatCoverReservation_ReserveCover(char* a /* src: GUESS (low) */, char* b /* src: GUESS (low) */);  // 140811d10: TryInsertTargetIntoRangeSlot
 extern "C" void BSTHashMap_Insert_12900(clib::BSTScatterTableBody* self /* src: GUESS (low) */, unsigned* key /* src: GUESS (low) */, char** a /* src: GUESS (low) */, void** b /* src: GUESS (low) */);  // 140812900: BSTHashMap::Insert
 
@@ -90,7 +90,7 @@ extern "C" bool sub_1408127e0(clib::BSTScatterTable* self /* src: GUESS (medium)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     hashOrAlloc = (Struct_140811630*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);
     if (hashOrAlloc)
-        found = (char*)sub_140811630(hashOrAlloc, &request->unk10);
+        found = (char*)CombatCoverReservation_ctor(hashOrAlloc, &request->unk10);
     else
         found = 0;
     Struct_140811630* foundCopy = (Struct_140811630*)found;  // src: GUESS (low)

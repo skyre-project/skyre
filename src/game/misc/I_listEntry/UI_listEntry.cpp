@@ -632,9 +632,9 @@ Struct_141624510* UI_listEntry::GetField58() {
     return this->unk58;
 }
 
-// sub_141622de0  name: UI_listEntry::fk04_HitTestBounds  // src: GUESS (confidence: low) (tests point against 2D min/max bounds plus x>20 threshold, writes self and self+0x50 into out on hit)
+// sub_141622de0  name: UI_listEntry::HitTest  // src: GUESS (confidence: high) (point against the entry's rectangle, writes entry and its id to the hit record; called from the lists' HitTest)
 // sub_141622de0: 2D bounds and threshold check populating hit result
-bool UI_listEntry::fk04_HitTestBounds(const float* pt, void* out__p) {
+bool UI_listEntry::HitTest(const float* pt, void* out__p) {
     SKD_FN(141622de0);
     Struct_141622de0_out* out = (Struct_141622de0_out*)out__p;
     float x = pt[0];
@@ -648,7 +648,7 @@ bool UI_listEntry::fk04_HitTestBounds(const float* pt, void* out__p) {
     return true;
 }
 
-// sub_141624330  name: UI_listEntry::SetValue  // src: GUESS (confidence: low) (sets float@+0xA8 and int@+0x9C, clears cached ptr@+0xD8 on change, then calls vslot 0x40)
+// sub_141624330  name: UI_listEntry::SetupText  // src: GUESS (confidence: medium) (sets a text child's string, font size, rectangle and one more layout value, dropping its cached text on change)
 // sub_141624330: update float@+0xA8 / int@+0x9C with cached-ptr reset, then vcall slot 0x40.
 long long UI_listEntry::SetValue(UI_Text* self /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, int newFloatVal /* src: GUESS (low) */, void* srcKey__p, int newIntVal /* src: GUESS (low) */) {
     SKD_FN(141624330);

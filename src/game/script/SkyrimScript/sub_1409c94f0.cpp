@@ -1,4 +1,4 @@
-// name: SkyrimScript_WriteRecordTable  // src: GUESS (confidence: low) (loops 0x18-byte records, writes flag and two 32-bit fields through stream, byteswaps for big-endian)
+// name: SkyrimScript::QuestCallbackMgr::SaveWaitingScripts  // src: GUESS (confidence: medium) (writes each waiting record's flag and two numbers to the storage; all callers belong to QuestCallbackMgr::SaveGame)
 // sub_1409c94f0: walk a table of 0x18-byte records (count at +0x10), writing each record's fields
 // (byte flag, two 32-bit values; byte-swapped when the stream is big-endian) through the stream at a2+8.
 // The write loop is guarded by a refcounted global (DAT_1421a36e0+0x210) that must match the record's +0xC

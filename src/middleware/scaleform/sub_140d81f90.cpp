@@ -1,4 +1,4 @@
-// name: GArrayDataBase<GFxResource*>::Reserve_140d81f90  // src: GUESS (confidence: low) (allocates, moves or frees the block of 8-byte elements for a new capacity)
+// name: GArrayDataBase<GPtr<GFxMovieDefImpl>>::Reserve  // src: GUESS (confidence: medium) (capacity change for 8-byte items; callers copy the ImportSourceMovies array into it)
 // Resize/free 8-byte element array via allocator at DAT_143275ae0.
 #include "types/GMemoryHeap.h"
 #include <stdint.h>

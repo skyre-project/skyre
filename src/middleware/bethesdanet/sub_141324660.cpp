@@ -10,7 +10,7 @@ struct TaskList;  // the library's, only its address is passed on
 struct AccountId;  // only passed on
 
 extern "C" Operation* bnet_MakeOperation_AndQueueCallback_1f2c0(Operation* result, long long error, bnet::OwnedPointer* callback);  // 14131f2c0: an operation that has failed already
-extern "C" void* sub_1413b6370(void* memory, const AccountId* account, void* unk, TaskList** list, bnet::OwnedPointer* callback);  // the constructor
+extern "C" void* bnet_Account_RetrieveTask_ctor(void* memory, const AccountId* account, void* unk, TaskList** list, bnet::OwnedPointer* callback);  // 1413b6370: the constructor
 extern "C" void bnet_DeleteObject_1d7f0(void* task);  // 14131d7f0: deletes it
 extern "C" void bnet_Client_QueueTask_1ef70(bnet::user_request::Service* service, Operation* result, bnet::OwnedPointer* task);  // 14131ef70: queues the task
 extern "C" void* DAT_143358f98;  // what the lookup finds for a user without a session
@@ -28,13 +28,13 @@ extern "C" Operation* sub_141324660(Operation* result, unsigned long long user, 
     ((bnet::Callback<bnet::OwnedPointer>*)callback.object)->params.userData = (void*)user;
     msvc::SharedPointer session;
     bnet_UserRegistry_Find(&session, user);
-    if (DAT_143358f98 == session.object) {
+    if (g_bnet_Account_NoSession == session.object) {
         bnet_MakeOperation_AndQueueCallback_1f2c0(result, bnet::user_request::kNoSession, &callback);
     } else {
         auto* list = (TaskList*)((char*)bnet_GetGlobalContext()->service + kTaskListOffset);
         void* const memory = g_bnet_ModDetails_dtor_pItem(kTaskSize);
         bnet::TemporaryPointer task;
-        task.object = sub_1413b6370(memory, account, nullptr, &list, &callback);
+        task.object = bnet_Account_RetrieveTask_ctor(memory, account, nullptr, &list, &callback);
         task.deleter = bnet_DeleteObject_1d7f0;
         bnet_Client_QueueTask_1ef70(bnet_GetGlobalContext()->service, result, &task);
     }

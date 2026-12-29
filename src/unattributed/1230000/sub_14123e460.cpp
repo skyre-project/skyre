@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_14123e460_record) == 0x8, "Struct_14123e460_record l
 
 // Opaque_14123e460_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14123e460_owner;
-extern "C" int sub_14123d240(BSPathSmootherPOVSearch* a1, unsigned long long a2, float a3, void* a4, void* a5);
-extern "C" void sub_14123e2a0(void* a1, void* a2);
+extern "C" int AStarSearch_GetOrCreateAStarNode(BSPathSmootherPOVSearch* a1, unsigned long long a2, float a3, void* a4, void* a5);  // 14123d240
+extern "C" void AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(void* a1, void* a2);  // 14123e2a0
 
 extern "C" long long sub_14123e460(BSPathSmootherPOVSearch* self /* src: GUESS (medium) */, unsigned long long id /* src: GUESS (low) */, Opaque_14123e460_owner* owner /* src: GUESS (low) */, float scale /* src: GUESS (low) */, float recordValue /* src: GUESS (low) */) {
     void* key[2];  // src: GUESS (medium) pair passed to dispatcher
@@ -26,14 +26,14 @@ extern "C" long long sub_14123e460(BSPathSmootherPOVSearch* self /* src: GUESS (
     key[0] = &self->nodeHeap;
     record = 0;
     outRecord = 0;
-    status = sub_14123d240(self, id, scale, key, &outRecord);
+    status = AStarSearch_GetOrCreateAStarNode(self, id, scale, key, &outRecord);
     if (status) {
         if (status == 1)
             record = (Struct_14123e460_record*)outRecord;
     } else {
         record = (Struct_14123e460_record*)outRecord;
         record->unk04 = recordValue;
-        sub_14123e2a0(&self->searchQueueMaxFitness, record);  // src: GUESS (low)
+        AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(&self->searchQueueMaxFitness, record);  // src: GUESS (low)
     }
     // link as head of list if slot is empty
     if (!self->startAStarNode)

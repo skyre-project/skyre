@@ -1,4 +1,4 @@
-// name: MenuItemList::AddUniqueRemoveFromSecond  // src: GUESS (confidence: low) (locks self+0x48, adds item to array if absent, then removes it from second array)
+// name: BSTEventSource<BSGamerProfileEvent>::RegisterSink  // src: LE_MAP (matched by reading the code, confidence: high: adds a sink once under the lock; every caller passes its BSGamerProfileEvent sink; LE map method name)
 // Lock-guarded pointer-list find/remove on two arrays (sub_1405b9800).
 #include "array_element.h"
 #include "types/BSTEventSink.h"

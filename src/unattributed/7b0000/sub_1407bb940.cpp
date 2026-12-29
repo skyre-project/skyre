@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1407bb940_elem) == 0x18, "Struct_1407bb940_elem layo
 struct Opaque_1407bb940_arr;
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
-extern "C" void sub_1407bb900(void* arr, int idx, unsigned int cnt);
+extern "C" void BSTArray_ConstructDefaultItems_bb900(void* arr, int idx, unsigned int cnt);  // 1407bb900
 
 // Array header layout: +0x0 data pointer, +0x8 capacity, +0x10 element count.
 extern "C" bool sub_1407bb940(Opaque_1407bb940_arr* arr, unsigned newCount /* src: GUESS (medium) */) {
@@ -50,7 +50,7 @@ extern "C" bool sub_1407bb940(Opaque_1407bb940_arr* arr, unsigned newCount /* sr
             ok = BSTArrayHeapAllocator_Allocate(arr, newCount, 0x24);
         if (!ok)
             return false;
-        sub_1407bb900(arr, self->unk10, want - self->unk10);
+        BSTArray_ConstructDefaultItems_bb900(arr, self->unk10, want - self->unk10);
         goto done;
     }
     if (newCount < count)

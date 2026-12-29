@@ -108,9 +108,9 @@ struct RequestCallback : Callback<OwnedPointer> {
 
 // All the names that the library knows if this is one of them, else only this one.
 __forceinline NameList GetNames(const char* const* name) {
-    for (const char* const& known : DAT_141afe630)
+    for (const char* const& known : kNotificationSystemNames)
         if (strcmp(*name, known) == 0)
-            return {DAT_141afe630, kSystemCount};
+            return {kNotificationSystemNames, kSystemCount};
     return {name, 1};
 }
 }

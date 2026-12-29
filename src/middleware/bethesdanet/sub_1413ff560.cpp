@@ -48,10 +48,10 @@ extern "C" void sub_1413ff560(char* a1, Struct_1413ff560_a2* a2, char* out /* sr
     }
     FixedText512_Format(object, "%s: \"%s\" not found in JSON", "ConvertCuratedListBundleData", "data");
     *(unsigned long long*)out = 0x1000000010001ULL;
-    if (bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1))
+    if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1))
         return;
-    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_ResultFromCoreError_int) <= 1)
+    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkInternal) <= 1)
         bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", "ConvertCuratedListBundleData", "data");
-    if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+    if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
         bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", "ConvertCuratedListBundleData", "data");
 }

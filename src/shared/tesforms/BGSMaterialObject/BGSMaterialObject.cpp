@@ -53,7 +53,7 @@ struct Struct_140321200_arr {
 static_assert(sizeof(Struct_140321200_arr) == 0x18, "Struct_140321200_arr layout");
 }
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
-extern "C" void sub_140321e60(clib::BSTArray<void>* arr, bool freeHolder);
+extern "C" void BSTArray_Clear(clib::BSTArray<void>* arr, bool freeHolder);  // 140321e60
 extern "C" void BSMaterialObject_dtor_34110(void* a1);  // 141534110
 namespace {
 struct RefObj {
@@ -83,7 +83,7 @@ struct FileArray {
     char data[0x10];
     char size[0x8];
     __forceinline ~FileArray() {
-        sub_140321e60((clib::BSTArray<void>*)data, true);
+        BSTArray_Clear((clib::BSTArray<void>*)data, true);
         BSTArrayBase_dtor_e0ca0(size);
         BSTArrayHeapAllocator_dtor(data);
     }
@@ -101,7 +101,7 @@ struct BGSMaterialObject_1403210b0 : BaseTESForm, BaseTESModel, BaseBSMaterialOb
         unsigned old = *slot;
         *slot = 0x65;
 
-        sub_140321e60((clib::BSTArray<void>*)((char*)this + 0xA0), true);
+        BSTArray_Clear((clib::BSTArray<void>*)((char*)this + 0xA0), true);
 
         RefObj** ptrs = *(RefObj***)((char*)this + 0x88);
         if (ptrs) {
@@ -211,7 +211,7 @@ struct RefObj_140321560 {
 };
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t n, const char* src);
 extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t n, const char* src);
-extern "C" int BSModelDB_Demand_c92c0(const char* a1, void* out, const void* a3);
+extern "C" int BSModelDB_Demand_c92c0(const char* a1, void* out, const void* a3);  // 140fc92c0
 // 140ce0a20
 namespace {
 struct TagScope_140321560 {
@@ -270,7 +270,7 @@ void BGSMaterialObject::ClearData() {
     unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (high) thread-local alloc tag slot
     unsigned saved = *tag;  // src: GUESS (medium) previous tag, restored at exit
     *tag = 0x65;
-    sub_140321e60(&this->fileData, true);
+    BSTArray_Clear(&this->fileData, true);
     Struct_140321200_arr* arr = (Struct_140321200_arr*)&this->properties;  // src: GUESS (medium) pointer array field
     volatile long** refs = (volatile long**)arr->unk00;  // src: GUESS (medium) array of refcounted pointers
     if (refs) {
@@ -377,7 +377,7 @@ BGSMaterialObject* BGSMaterialObject::DeletingDtor(unsigned int flags /* src: GU
     unsigned int* tag = (unsigned int*)(((char**)__readgsqword(0x58))[(unsigned long long)g_tls_index] + 0x768);  // src: GUESS (low) TLS slot flag
     unsigned int saved = *tag;  // src: GUESS (low) previous TLS flag value
     *tag = 0x65;
-    sub_140321e60(&base->fileData, true);  // src: GUESS (low)
+    BSTArray_Clear(&base->fileData, true);  // src: GUESS (low)
     void** holder = (void**)this->properties.data;  // src: GUESS (low)
     if (holder) {
         unsigned int count = this->properties.size;  // src: GUESS (medium) holder array size
@@ -396,7 +396,7 @@ BGSMaterialObject* BGSMaterialObject::DeletingDtor(unsigned int flags /* src: GU
         this->properties.size = 0;
     }
     *tag = saved;
-    sub_140321e60(&base->fileData, true);  // src: GUESS (low)
+    BSTArray_Clear(&base->fileData, true);  // src: GUESS (low)
     BSTArrayBase_dtor_e0ca0(&base->fileData.size);
     BSTArrayHeapAllocator_dtor(&base->fileData);
     modelBase->Destruct();

@@ -74,11 +74,11 @@ static __forceinline bool NeedsCertificate(int environment) { return environment
 // Calls write(log) and write(report); the arguments of the text are only made if it is wanted.
 template <class Write>
 static __forceinline void LogEngine(int level, Write write) {
-    if (bnet_Logger_IsMuted(DAT_143351354, level))
+    if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, level))
         return;
-    if (bnet::IsLogged(DAT_143351354, level))
+    if (bnet::IsLogged(g_bnet_LogCategory_BdkEngineState, level))
         write(bnet_Log_BDK_Engine_State);
-    if (bnet_Logger_GoesToReport(level, DAT_143351354))
+    if (bnet_Logger_GoesToReport(level, g_bnet_LogCategory_BdkEngineState))
         write(bnet_ReportLog_bdk_engine_state);
 }
 
@@ -220,7 +220,7 @@ extern "C" StartResult sub_1412fe2d0(Engine* self, LibraryStartInfo* info) {
     if (_InterlockedCompareExchange8(&self->isStarting, 1, 0) != 0)
         return StartResult::kAlreadyStarted;
 
-    bnet::Log(DAT_143351354, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, kInformation, "BDK Starting");
+    bnet::Log(g_bnet_LogCategory_BdkEngineState, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, kInformation, "BDK Starting");
     bnet::MoveFunctional(&self->callable, &info->callable, bnet_OwnedPointer_assign_59920);
     EntryMap entries;
     TakeSettings(self, info, &entries);

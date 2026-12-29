@@ -23,7 +23,7 @@ extern "C" long long sub_140e0ae20(GFxLoadProcess* owner /* src: GUESS (medium) 
         *(unsigned long long*)&pool->pCurrent += 0x10;
         pool->BytesLeft = freeSize - 0x10;
     }
-    obj->unk00 = GASExecuteTag_vftable;
+    obj->unk00 = GFxSetBackgroundColor_vftable;
     GFxSetBackgroundColor_Read(obj, owner);
     return BSScaleform_AppendArrayElement(owner, obj);
 }

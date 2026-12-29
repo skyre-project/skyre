@@ -24,7 +24,7 @@ static_assert(offsetof(Result, userData) == 0x238, "Result layout");
 extern "C" void FixedString_FixedString_Move_86720(bnet::FixedString<512>* self, const bnet::FixedString<512>* other);  // 141386720: copy or move constructor
 extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0: locks for writing
 extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250: unlocks
-extern "C" void sub_141425170(void* stateMachine, int event, long long error, const bnet::FixedString<512>* message);
+extern "C" void bnet_SetStepResult_25170(void* stateMachine, int event, long long error, const bnet::FixedString<512>* message);  // 141425170
 
 struct Argument : Result {
     __forceinline explicit Argument(const Result* other) {
@@ -55,6 +55,6 @@ extern "C" void sub_1413aa670(const bnet::PointerCallable* self, const Result* r
     Argument argument(result);
     Operation* operation = (Operation*)self->target;
     ScopedLock lock(operation->lock);
-    sub_141425170(operation->stateMachine, kStepFinished, argument.error, &argument.message);
+    bnet_SetStepResult_25170(operation->stateMachine, kStepFinished, argument.error, &argument.message);
     operation->progress += operation->stepWeight;
 }

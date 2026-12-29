@@ -48,8 +48,8 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void* sub_140d40290(Struct_140d40290_self_2* self) {
     *(void**)self = DAT_141a2abc0;
     if ((signed char)((char*)self)[8] >= 0) {
-        *(void**)self = DAT_141a28d18;
-        return DAT_141a28d18;
+        *(void**)self = GASExecuteTag_vftable;
+        return GASExecuteTag_vftable;
     }
     Struct_140d40290_v2* object = (Struct_140d40290_v2*)*(void***)self->unk09;
     if (object) {
@@ -72,9 +72,9 @@ extern "C" void* sub_140d40290(Struct_140d40290_self_2* self) {
         mgr2->vtbl->Free(mgr2, object->unk00);
         GMemoryHeap* mgr3 = GMemory_pGlobalHeap;
         mgr3->vtbl->Free(mgr3, object);
-        *(void**)self = DAT_141a28d18;
-        return DAT_141a28d18;
+        *(void**)self = GASExecuteTag_vftable;
+        return GASExecuteTag_vftable;
     }
-    *(void**)self = DAT_141a28d18;
-    return DAT_141a28d18;
+    *(void**)self = GASExecuteTag_vftable;
+    return GASExecuteTag_vftable;
 }

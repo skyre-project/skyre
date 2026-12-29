@@ -1,4 +1,4 @@
-// name: BSTScatterTable_AddEntryOrDeferLink  // src: GUESS (confidence: low) (allocates a node, then either links it under a spin lock or inserts via InsertUnique)
+// name: BSShaderPackageManager::LoadPixelShader  // src: GUESS (confidence: high) (creates one pixel shader from the stream, puts it in the table or the locked pending list)
 // Reconstructs sub_141562db0: allocates and inserts an entry into a table or updates a locked head pointer.
 #include "types/Struct_141562af0.h"
 #include "types/BSIStream.h"

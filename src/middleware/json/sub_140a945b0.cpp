@@ -2,6 +2,7 @@
 // Writes a value as text, objects with a member in each line.
 #include <string.h>
 #include "jsoncpp_value.h"
+#include "global_names.h"
 
 namespace {
 struct Writer {
@@ -74,7 +75,7 @@ __forceinline void WriteMembers(Writer* self, const Json::Value* value, const ms
     for (const msvc::String* name = names.first;;) {
         const Json::Value* child = Json_Value_find(value, name->Data(), name->Data() + name->size);
         if (!child)
-            child = DAT_14325a7f0;
+            child = Json_Value_nullRef;
         Json_StyledStreamWriter_writeCommentBeforeValue(self, child);
         Json_StyledStreamWriter_writeWithIndent(self, Json_valueToQuotedString(&text, name->Data()));
         text.Tidy();

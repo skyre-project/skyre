@@ -57,8 +57,8 @@ extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject
 extern "C" int hkpRigidBody_getCinfo(void* a, void* b);  // 140b4cbd0
 extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(const void* a);  // 140b4d460
 extern "C" float bhkRigidBody_GetInverseMass(hkpMotion* a);  // 140b4f4b0
-extern "C" float sub_14105ca70(bhkRefObject* a);
-extern "C" float sub_14105ca20(bhkRefObject* a);
+extern "C" float bhkRigidBody_GethkMaxLinearVelocity(bhkRefObject* a);  // 14105ca70
+extern "C" float bhkRigidBody_GetMaxAngularVelocity(bhkRefObject* a);  // 14105ca20
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14105a8a0(bhkRefObject* self, HavokCachedTransform* dest /* src: GUESS (medium) */) {
@@ -85,8 +85,8 @@ extern "C" void sub_14105a8a0(bhkRefObject* self, HavokCachedTransform* dest /* 
         if (!refObjNow)
             subObj = 0;
         if (subObj) {
-            dest->scaleX = sub_14105ca70(self);
-            dest->scaleY = sub_14105ca20(self);
+            dest->scaleX = bhkRigidBody_GethkMaxLinearVelocity(self);
+            dest->scaleY = bhkRigidBody_GetMaxAngularVelocity(self);
         }
     }
 }

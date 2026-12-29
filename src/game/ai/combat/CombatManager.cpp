@@ -545,10 +545,10 @@ namespace {
 struct Opaque_140853c70_nullVal;
 struct Map;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void* sub_1406ba3b0(void* a1);
-extern "C" __int64 sub_1406ba450(char* a1);
-extern "C" void* sub_1406ba500(char* a1);
-extern "C" __int64 sub_1406ba980(char* a1);
+extern "C" void* BSScrapArray_dtor_ba3b0(void* a1);  // 1406ba3b0
+extern "C" __int64 BSScrapArray_dtor_ba450(char* a1);  // 1406ba450
+extern "C" void* BSScrapArray_dtor_ba500(char* a1);  // 1406ba500
+extern "C" __int64 BSTScatterTableBase_dtor(char* a1);  // 1406ba980
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" void AITimeStamp_LoadGame(float* a1, BGSLoadGameBuffer* a2);  // 140736ff0
 extern "C" void* CombatGroup_ctor(void* self, int id);  // 1408180a0
@@ -574,7 +574,7 @@ struct MapObj1 {
         BSTArrayBase_ctor(inner);
     }
     __forceinline ~MapObj1() {
-        sub_1406ba3b0(this);
+        BSScrapArray_dtor_ba3b0(this);
     }
 };
 
@@ -589,7 +589,7 @@ struct MapObj2 {
         BSTArrayBase_ctor(inner);
     }
     __forceinline ~MapObj2() {
-        sub_1406ba450((char*)this);
+        BSScrapArray_dtor_ba450((char*)this);
     }
 };
 
@@ -604,7 +604,7 @@ struct MapObj3 {
         BSTArrayBase_ctor(inner);
     }
     __forceinline ~MapObj3() {
-        sub_1406ba500((char*)this);
+        BSScrapArray_dtor_ba500((char*)this);
     }
 };
 
@@ -637,7 +637,7 @@ struct Inner42 {
         f20 = 0;
     }
     __forceinline ~Inner42() {
-        sub_1406ba980((char*)this);
+        BSTScatterTableBase_dtor((char*)this);
     }
 };
 #pragma pack(pop)
@@ -1861,9 +1861,9 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
   AITimer_SaveGame((float*)&record->combatMusicStopTimer, saveBuf);
   AITimer_SaveGame((float*)&record->combatMusicUpdateTimer, saveBuf);
   *slot698 = 0;
-  ((long long (*)(void* a1))sub_1406ba980)(q + 8);
+  ((long long (*)(void* a1))BSTScatterTableBase_dtor)(q + 8);
   *slot690 = 0;
-  ((void* (*)(void* a1))sub_1406ba500)(sc.arrC);
-  ((void* (*)(void* a1))sub_1406ba450)(sc.arrB);
-  return ((long long (*)(void* a1))sub_1406ba3b0)(sc.arrA);
+  ((void* (*)(void* a1))BSScrapArray_dtor_ba500)(sc.arrC);
+  ((void* (*)(void* a1))BSScrapArray_dtor_ba450)(sc.arrB);
+  return ((long long (*)(void* a1))BSScrapArray_dtor_ba3b0)(sc.arrA);
 }

@@ -65,7 +65,7 @@ struct SubscriptionFunctor {
 
 }  // namespace
 
-extern "C" void sub_141397730(Subscription* self, long long error, const char* message);  // ends the operation with an error
+extern "C" void bnet_NotificationUser_OnConnectFailed(Subscription* self, long long error, const char* message);  // 141397730: ends the operation with an error
 extern "C" size_t bnet_StringLength(const char* text);  // 14128eb90: strlen
 extern "C" int bnet_MemCompare(const char* first, const char* second, size_t length);  // 14128ec60: strncmp
 extern "C" msvc::SharedPointer* WeakPtr_Lock_13320(void* weak, msvc::SharedPointer* result);  // 141413320: weak_ptr::lock
@@ -74,7 +74,7 @@ extern "C" SessionData* bnet_Session_GetNotifications(void* session);  // 141308
 extern "C" bnet::AsyncOperationProxy* bnet_MakeSocketTerminatedError(SessionData* self, bnet::AsyncOperationProxy* result, long long* unk, bnet::MessageCallback* callback);  // 1413977f0: fails: no socket
 extern "C" bnet::AsyncOperationProxy* bnet_Connection_SendFrame(void* socket, bnet::AsyncOperationProxy* result, unsigned short systemId, unsigned short unkD8,
                                                                 long long unkE0, TextView* topic, long long* unk, bnet::MessageCallback* callback);  // subscribe; the topic is passed by value
-extern "C" bnet::AsyncOperationProxy* sub_14139ab10(void* socket, bnet::AsyncOperationProxy* result, unsigned short systemId, unsigned short unkD8,
+extern "C" bnet::AsyncOperationProxy* bnet_Connection_SendMessage(void* socket, bnet::AsyncOperationProxy* result, unsigned short systemId, unsigned short unkD8,
                                                     TextView* topic, long long* unk, bnet::MessageCallback* callback);  // unsubscribe; the topic is passed by value
 extern "C" bnet::AsyncOperationProxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(bnet::AsyncOperationProxy* self);  // 1412ed570: an operation without a number
 extern "C" void std_shared_ptr_dtor_84e80(bnet::LinkNode* self);  // 141284e80: destructor
@@ -101,7 +101,7 @@ __forceinline void BuildCallback(bnet::MessageCallback* callback, Subscription* 
     bnet::SetEmpty(&callback->params.message);
     callback->params.userData = nullptr;
     callback->hasAnswer = false;
-    callback->vtbl = DAT_141ae7b00;
+    callback->vtbl = bnet_Callback_void_t_Message_vftable;
 }
 
 __forceinline TextView TopicOf(const Subscription* self) {
@@ -130,7 +130,7 @@ __forceinline const System* FindSystem(const Subscription* self, const SystemLis
 
 __forceinline void Subscribe(Subscription* self, void* session, unsigned short systemId) {
     bnet::MessageCallback callback;
-    BuildCallback(&callback, self, DAT_141b00b78, DestroyObject_98760);
+    BuildCallback(&callback, self, bnet_std_Functional_SubscribeSent_vftable, DestroyObject_98760);
     TextView topic = TopicOf(self);
     alignas(16) long long unk = 0;  // 16-aligned, as retail passes it
     const long long unkE0 = self->unkE0;
@@ -161,7 +161,7 @@ __forceinline void Subscribe(Subscription* self, void* session, unsigned short s
 
 __forceinline void Unsubscribe(Subscription* self, void* session, unsigned short systemId) {
     bnet::MessageCallback callback;
-    BuildCallback(&callback, self, DAT_141b00bb8, bnet_std_detail_FunctionImpl_DestroyInBuffer_98780);
+    BuildCallback(&callback, self, bnet_std_Functional_UnsubscribeSent_vftable, bnet_std_detail_FunctionImpl_DestroyInBuffer_98780);
     TextView topic = TopicOf(self);
     long long unk = 0;
     const unsigned short unkD8 = self->unkD8;
@@ -173,7 +173,7 @@ __forceinline void Unsubscribe(Subscription* self, void* session, unsigned short
         Release(&socket);
     } else {
         TextView topicCopy = topic;
-        sub_14139ab10(socket.object, &operation, systemId, unkD8, &topicCopy, &unk, &callback);
+        bnet_Connection_SendMessage(socket.object, &operation, systemId, unkD8, &topicCopy, &unk, &callback);
         if (socket.count)
             SharedPtrControlBlock_Decref(socket.count);
     }
@@ -185,14 +185,14 @@ __forceinline void Unsubscribe(Subscription* self, void* session, unsigned short
 
 extern "C" void sub_141397de0(Subscription* self, Result* result) {
     if (result->error) {
-        sub_141397730(self, result->error, result->response.serverMessage.text);
+        bnet_NotificationUser_OnConnectFailed(self, result->error, result->response.serverMessage.text);
         return;
     }
     const SystemList* systems = (const SystemList*)result->answer.object;
     const System* system = FindSystem(self, systems);
     if (system == EndOf(systems)) {
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "JSON response error in UserData: System \"%s\" not found", self->system.Get());
-        sub_141397730(self, 0x1000000010001, "System not found in system id fetch request");
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "JSON response error in UserData: System \"%s\" not found", self->system.Get());
+        bnet_NotificationUser_OnConnectFailed(self, 0x1000000010001, "System not found in system id fetch request");
         return;
     }
     const unsigned short systemId = system->id;

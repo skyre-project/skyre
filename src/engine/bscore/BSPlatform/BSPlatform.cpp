@@ -5,7 +5,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-extern "C" long long BSPlatform_PopulateMarketplaceContent();
+extern "C" long long BSPlatform_PopulateMarketplaceContent();  // 140595b40
 struct MarketplaceContent;
 struct MarketplaceContentEntry;
 // Opaque_1415bde20_arg4: an object the code only passes on; src: SHAPE (class not known)
@@ -36,38 +36,38 @@ struct Rec;
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1421a36f8;
 extern "C" void* DAT_1417c8ed8;
-extern "C" unsigned int sub_140a694a0(void* mgr, void* out);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);
-extern "C" void BSString_Clear(void* a);
-extern "C" void FreeBlockAndNull(void* pp);
-extern "C" long long* BSString_Assign_0d190(void* a, const char* b);
-extern "C" bool BSPlatform_ContentId_IsEmpty(const void* rec);
-extern "C" void BSPlatform_ContentId_dtor(void* self);
-extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);
-extern "C" void sub_140588950(void* a, void* b);
+extern "C" unsigned int GetInstalledContentList(void* mgr, void* out);  // 140a694a0
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" void BSString_Clear(void* a);  // 14010c3b0
+extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
+extern "C" long long* BSString_Assign_0d190(void* a, const char* b);  // 14010d190
+extern "C" bool BSPlatform_ContentId_IsEmpty(const void* rec);  // 14125b030
+extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
+extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);  // 14125b1d0
+extern "C" void GetContentIdPath(void* a, void* b);  // 140588950
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, Opaque_1415bde20_arg3* p3, Opaque_1415bde20_arg4* p4);
 extern "C" bool sub_14057fb10();
 extern "C" const char* sub_140a68c40(void* mgr, const char* p);
 extern "C" unsigned int* sub_140a68e60(void* mgr, void* p, void* q);
-extern "C" long long* BSStringT_Assign(MarketplaceContentEntry* self, const char* p);
-extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);
-extern "C" void MarketplaceContent_SetFileRecord(void* a1, void* a2);
-extern "C" void sub_1415bd7c0(MarketplaceContentEntry* a, unsigned long long b);
+extern "C" long long* BSStringT_Assign(MarketplaceContentEntry* self, const char* p);  // 1415bda60
+extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
+extern "C" void MarketplaceContent_SetFileRecord(void* a1, void* a2);  // 1415bd960
+extern "C" void MarketplaceContentEntry_SetSize(MarketplaceContentEntry* a, unsigned long long b);  // 1415bd7c0
 extern "C" void sub_1415bd850(void* a, unsigned char b);
 extern "C" void sub_1415bd860(void* a, unsigned char b);
-extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
-extern "C" void operator_delete_sized(void* p);
-extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);
-extern "C" char* vector_Emplace_reallocate_1de30(void* v, MarketplaceContent* where, MarketplaceContent* val);
-extern "C" char* sub_14011e4b0(MarketplaceContent* self, const char* src);
-extern "C" void BSFixedString_Release(void* self);
-extern "C" void FreeBlockAndNull_Member08(void* a);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* p);
-extern "C" long long BSTArrayHeapAllocator_dtor(void* p);
+extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
+extern "C" void operator_delete_sized(void* p);  // 1415a743c
+extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
+extern "C" char* vector_Emplace_reallocate_1de30(void* v, MarketplaceContent* where, MarketplaceContent* val);  // 14011de30
+extern "C" char* MarketplaceContent_ctor(MarketplaceContent* self, const char* src);  // 14011e4b0
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
+extern "C" long long BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
 // 140ce0f30
 namespace {
 struct BS {
@@ -135,7 +135,7 @@ long long BSPlatform::PopulateMarketplaceContent() {
     BSTArrayHeapAllocator_ctor(objs);
     BSTArrayBase_ctor(&count);
     memset(recs, 0, sizeof(recs));
-    sub_140a694a0(g_Main_Init_ptr, objs);
+    GetInstalledContentList(g_Main_Init_ptr, objs);
     i = 0;
     if (count) {
         do {
@@ -148,7 +148,7 @@ long long BSPlatform::PopulateMarketplaceContent() {
                 tmpStr.n = 0;
                 BSString_Clear(&tmpStr);
                 fillKey(&k, (char*)r);
-                sub_140588950(&k, &tmpStr);
+                GetContentIdPath(&k, &tmpStr);
                 keyStr.p = nullptr;
                 keyStr.n = 0;
                 {
@@ -171,7 +171,7 @@ long long BSPlatform::PopulateMarketplaceContent() {
                     MarketplaceContent_SetFileRecord(obj, fileRecord);
                 }
                 BSString_Assign_0d190(obj + 0x60, (const char*)r->unk78);
-                sub_1415bd7c0((MarketplaceContentEntry*)obj, r->unk48);
+                MarketplaceContentEntry_SetSize((MarketplaceContentEntry*)obj, r->unk48);
                 sub_1415bd850(obj, r->unk81);
                 unsigned char enabled = (r->unk80 == 0 || r->unk81 != 0) ? 0 : 1;
                 sub_1415bd860(obj, enabled);
@@ -183,7 +183,7 @@ long long BSPlatform::PopulateMarketplaceContent() {
                 if (recs[2] == recs[1]) {
                     vector_Emplace_reallocate_1de30(recs, (MarketplaceContent*)recs[1], (MarketplaceContent*)obj);
                 } else {
-                    sub_14011e4b0((MarketplaceContent*)recs[1], obj);
+                    MarketplaceContent_ctor((MarketplaceContent*)recs[1], obj);
                     recs[1] = (char*)recs[1] + 0x170;
                 }
                 MarketplaceContent_dtor_bdb80((MarketplaceContent*)obj);
@@ -196,7 +196,7 @@ long long BSPlatform::PopulateMarketplaceContent() {
     memset(ptrs, 0, sizeof(ptrs));
     ptrArg = (unsigned long long)recs;
     vector_void_ptr_Emplace_reallocate(ptrs, nullptr, &ptrArg);
-    sub_1415bb460(0x35, ptrs, 0);
+    BSPlatform_DispatchListenerEvent(0x35, ptrs, 0);
     Opaque_140595b40_oldPtrs* oldPtrs = (Opaque_140595b40_oldPtrs*)ptrs[0];  // src: GUESS (medium)
     if (oldPtrs) {
         void* q = oldPtrs;

@@ -22,7 +22,7 @@ extern "C" double DAT_141839ea8;
 extern "C" char DAT_141971bc8[];
 
 extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
-extern "C" unsigned int sub_1406d9250(char* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 extern "C" long long ActorEquipManager_ToggleEquipSpell(char* a1, char* a2, TESBoundObject* a3, char* a4);  // 1406dd410
 extern "C" unsigned long long ActorEquipManager_ToggleEquipShout(char* a1, char* a2, TESBoundObject* a3);  // 1406dd510
 extern "C" void ActorEquipManager_ToggleEquipItem(void* a, void* b, char* c, long long d, bool e);  // 1406dd100
@@ -69,7 +69,7 @@ extern "C" long long sub_14092df60(FavoritesMenu* self, long long a2) {
                 if (t == 0x16) {
                     ActorEquipManager_ToggleEquipSpell((char*)ActorEquipManager_pInstance, (char*)g_pPlayer, boundObject, (char*)a2);
                 } else if (t == 0x77) {
-                    if (!sub_1406d9250((char*)g_pPlayer))
+                    if (!Actor_GetCurrentVoiceState((char*)g_pPlayer))
                         ActorEquipManager_ToggleEquipShout((char*)ActorEquipManager_pInstance, (char*)g_pPlayer, boundObject);
                 } else {
                     ActorEquipManager_ToggleEquipItem(ActorEquipManager_pInstance, g_pPlayer, ((char**)data)[k + 1], a2, true);

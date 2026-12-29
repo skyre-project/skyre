@@ -62,15 +62,15 @@ __forceinline bool IsSuccess(int result) {
 }  // namespace
 
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* text);  // 14125ac30: ContentData from a text
-extern "C" long long sub_140586cf0(MarketplaceContentRecord* content);  // brings the content's marketplace record up to date
+extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord* content);  // 140586cf0: brings the content's marketplace record up to date
 extern "C" void* NamedEntry_SetBundleContents(void* bundle, void* content);  // 140589170: adds the content to the bundle's record
 extern "C" unsigned char InstalledContent_HasEntry(void* installed, void* content);  // 1406081b0: whether it is installed; takes the content by value
-extern "C" MarketplaceContent* sub_1405869a0(void* content);  // the content's marketplace record
-extern "C" int* sub_140a68d70(void* versions, void* result, void* content);  // the installed version; takes the content by value
+extern "C" MarketplaceContent* FindMarketplaceContent(void* content);  // 1405869a0: the content's marketplace record
+extern "C" int* GetInstalledContentVersion(void* versions, void* result, void* content);  // 140a68d70: the installed version; takes the content by value
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* other);  // 140ce7ac0: copy constructor
 extern "C" void FreeBlockAndNull_Member08(void* self);  // 140ce7b10: destructor
 extern "C" bool sub_140ce82f0(const VersionText* installed, const VersionText* newest);  // installed is the same or newer
-extern "C" void* sub_1405890b0(void* content, unsigned char installed, unsigned char current);  // tells the content's record
+extern "C" void* SetMarketplaceContentInstalled(void* content, unsigned char installed, unsigned char current);  // 1405890b0: tells the content's record
 
 namespace {
 
@@ -96,23 +96,23 @@ extern "C" bool sub_140593c60(void* self, SharedEvent* event) {
     bool allCurrent = true;
     for (unsigned i = 0; i < answer->contents.size; ++i) {
         UserContent* content = &answer->contents.data[i];
-        sub_140586cf0((MarketplaceContentRecord*)content);
+        MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)content);
         NamedEntry_SetBundleContents(&bundle, content);
         ContentData id;
         CopyContent(&id, &content->unk0D0);
         ContentData argument;
         CopyContent(&argument, &id);
         if (InstalledContent_HasEntry(g_pInstalledContent, &argument)) {
-            MarketplaceRecord* record = (MarketplaceRecord*)sub_1405869a0(&id);
+            MarketplaceRecord* record = (MarketplaceRecord*)FindMarketplaceContent(&id);
             ContentData versionArgument;
             CopyContent(&versionArgument, &id);
             VersionText installed;
-            sub_140a68d70(g_Main_Init_ptr, &installed, &versionArgument);
+            GetInstalledContentVersion(g_Main_Init_ptr, &installed, &versionArgument);
             VersionText newest;
             Rec_ctor_e7ac0(&newest, &record->newest);
             const bool current = sub_140ce82f0(&installed, &newest);
             FreeBlockAndNull_Member08(&newest);
-            sub_1405890b0(&id, true, current);
+            SetMarketplaceContentInstalled(&id, true, current);
             if (!current)
                 allCurrent = false;
             FreeBlockAndNull_Member08(&installed);
@@ -121,7 +121,7 @@ extern "C" bool sub_140593c60(void* self, SharedEvent* event) {
         }
         BSPlatform_ContentId_dtor(&id);
     }
-    sub_1405890b0(&bundle, allInstalled, allCurrent);
+    SetMarketplaceContentInstalled(&bundle, allInstalled, allCurrent);
     BSPlatform_ContentId_dtor(&bundle);
     platform::Release(event);
     return true;

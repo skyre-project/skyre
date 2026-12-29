@@ -28,7 +28,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" long long sub_1405f5190(void* mgr, unsigned int id, const void* out, const void* str);
+extern "C" long long BNETRequester_SearchContentList(void* mgr, unsigned int id, const void* out, const void* str);  // 1405f5190
 extern "C" char DAT_1418f15b0[];
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1432049c0;
@@ -99,7 +99,7 @@ MarketplaceBundleContent* MarketplaceBundleContent::Construct_14058d1c0(void* sr
     BSString_Set_0d710(&labelStr, labelCand, 0);
     if (labelData)
         fallback = labelData;
-    sub_1405f5190(g_pRequester, 0xdd, entries, fallback);
+    BNETRequester_SearchContentList(g_pRequester, 0xdd, entries, fallback);
     BSPlatform_ContentId_dtor(&rec);
     char* it = (char*)entries->unk00;  // src: GUESS (medium)
     if (entries->unk00) {

@@ -19,7 +19,7 @@ extern "C" void GFxTextFormat_dtor(void*);  // 140d403b0
 extern "C" short* GFxTextParagraph_TextBuffer_CreatePosition(void*, BSScaleformResourceTable*, unsigned long long, long long);  // 140e3df90
 extern "C" void GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange(void*, unsigned long long, long long);  // 140e3e690
 extern "C" int* GFxTextAllocator_AllocateTextFormat(BSScaleformResourceTable*, long long);  // 140dfe290
-extern "C" void sub_140e45670(void*, void*);
+extern "C" void GRangeDataArray_SetRange(void*, void*);  // 140e45670
 namespace {
 static __forceinline short* At(u64* v, u64 idx) {
     if (v[0] == 0) return 0;
@@ -53,7 +53,7 @@ extern "C" void sub_140e3ca90(u64* self, BSScaleformResourceTable* pallocator /*
             if (keyObj != 0) *keyObj = *keyObj + 1;
             loc.a = count;
             loc.c = keyObj;
-            sub_140e45670(self + 4, &loc);
+            GRangeDataArray_SetRange(self + 4, &loc);
             int* locKey = loc.c;  // src: GUESS (low)
             if (locKey != 0) {
                 *locKey = *locKey - 1;

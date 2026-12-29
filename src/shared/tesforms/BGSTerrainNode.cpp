@@ -1496,7 +1496,6 @@ long long BGSTerrainNode::GetNodeForPoint(long long aPoint /* name src: FO4_PDB 
 // sub_140518fa0  name: BGSTerrainNode::UpdateBlockVisibility  // src: LE_MAP (?UpdateBlockVisibility@BGSTerrainNode@@QAEXXZ, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140518fa0: updates cell grass/object visibility states across grid sub-cells
 // sub_14051a6c0  name: GetNumSegments  // src: COMMUNITY (CrashLogger; the code agrees: returns segment count used to bound segment loop)
-// sub_14051a6c0  name: GetNumSegments  // src: COMMUNITY (CrashLogger; the code agrees: returns segment count used to bound segment loop)
 void BGSTerrainNode::UpdateBlockVisibility() {
     SKD_FN(140518fa0);
     Struct_140517800* self /* src: GUESS (low) */ = (Struct_140517800*)this;

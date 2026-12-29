@@ -1,4 +1,4 @@
-// name: GFxImageResourceInfo::`scalar deleting destructor'  // src: GUESS (confidence: low) (sets the vtable 141a3cca8, drops the image it holds, destroys the base and frees the object by the flags)
+// name: GFxTextureGlyph::`scalar deleting destructor'  // src: GUESS (confidence: medium) (sets the vtable 141a3cca8, the one of the empty texture glyph)
 // sub_140e0e7d0: deleting-style dtor; sets vptr, releases +0x18 member, base dtor, then virtual release or sized free.
 #include "types/GMemoryHeap.h"
 #include "types/GVClass_141a3cca8.h"
@@ -12,7 +12,7 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GVClass_141a3cca8* sub_140e0e7d0(GVClass_141a3cca8* self, char flags) {
-    *(void**)self = DAT_141a3cca8;
+    *(void**)self = GFxTextureGlyph_vftable;
     if (self->unk10 == 0) {
         Opaque_140e0e7d0_v4* unk18 = (Opaque_140e0e7d0_v4*)(self->unk18);
         if (unk18)

@@ -19,12 +19,12 @@ extern "C" void SessionTokenRequest_ctor(void* self, void* s, int zero, long lon
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
 
 extern "C" void* sub_141413ff0(Struct_141413ff0_self* self, void* a2, long long a3) {
     SessionTokenRequest_ctor(self, str_refreshSession, 0, a3, 0x10);
     self->unk00 = DAT_141b11150;
-    sub_1413d4330((long long)self, str_sessionToken);
+    bnet_Request_AddMaskedField_d4330((long long)self, str_sessionToken);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_sessionToken, a2);
     JsonWriter_EndObject((Q*)&self->unk21FB8);

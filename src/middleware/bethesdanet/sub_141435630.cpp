@@ -33,7 +33,7 @@ extern "C" long long DAT_1433513f0;
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
-extern "C" __int64 sub_141305380(__int64 a1);
+extern "C" __int64 bnet_UserRegistry_FindKey(__int64 a1);  // 141305380
 extern "C" const char* bnet_Session_GetText_Locked_08c10(char* a1);  // 141308c10
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" void bnet_Request_AddAgentHeader_4a520(void* req);  // 14134a520
@@ -41,10 +41,10 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
 extern "C" void JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
-extern "C" void** sub_1413056d0(void* a, void* out);
+extern "C" void** std_shared_ptr_shared_ptr_FromAt8(void* a, void* out);  // 1413056d0
 extern "C" void** std_shared_ptr_shared_ptr_FromAt18(void* a, void* out);  // 141305a30
 
 namespace {
@@ -74,7 +74,7 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
     const wchar_t* v19 = L"application/json";
 
     bnet_Request_ctor_d39a0(object, 0x10, str_logout, 1, 0, 1);
-    self->unk00 = DAT_141af2038;
+    self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
     self->unk23028 = pay[0];
     self->unk23030 = pay[1];
@@ -84,9 +84,9 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
     bnet_Request_AddAgentHeader_4a520(self);
     bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&v19);
     self->unk00 = DAT_141b16378;
-    sub_1413d4330((long long)self, str_sessionToken);
-    void** operationCopy = sub_1413056d0(src, &r1);
-    unsigned long long key = sub_141305380((long long)*operationCopy);
+    bnet_Request_AddMaskedField_d4330((long long)self, str_sessionToken);
+    void** operationCopy = std_shared_ptr_shared_ptr_FromAt8(src, &r1);
+    unsigned long long key = bnet_UserRegistry_FindKey((long long)*operationCopy);
     sub_1413d70e0((char*)self, key);
     ReleaseCB(r1.rc);
     bnet_Request_AddStandardHeaders(self);
@@ -100,7 +100,7 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     ReleaseCB(src[4]);
     ReleaseCB(src[2]);
-    *(char**)out = DAT_141ae7a98;
-    _InterlockedExchangeAdd64(&DAT_1433513f0, -1);
+    *(char**)out = bnet_Operation_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, -1);
     return object;
 }

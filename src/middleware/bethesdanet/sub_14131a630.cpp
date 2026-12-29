@@ -8,6 +8,6 @@ extern "C" char DAT_141aea368[];
 extern "C" void* sub_14131a630(void* a1) {
     void** v2 = (void**)g_bnet_ModDetails_dtor_pItem(0x458);
     bnet_AuthInfo_ctor_1a7e0(v2, a1);
-    *v2 = DAT_141aea368;
+    *v2 = bnet_SteamExternalAuthInfo_vftable;
     return v2;
 }

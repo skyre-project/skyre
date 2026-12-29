@@ -39,7 +39,7 @@ struct Struct_141010ba0_entry {
 static_assert(sizeof(Struct_141010ba0_entry) == 0x18, "Struct_141010ba0_entry layout");
 }
 
-extern "C" void sub_141015100(void* slot);
+extern "C" void BSGraphics_CollectGPUTimerResults(void* slot);  // 141015100
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" char DAT_143334780[];
 extern "C" unsigned DAT_143331a84;
@@ -47,7 +47,7 @@ extern "C" unsigned DAT_143331a84;
 // Looks up key *a2 in one of six rotating hash tables and returns the size of its value span via *a3.
 extern "C" char sub_141010ba0(Opaque_141010ba0_a1* a1 /* src: GUESS (low) */, unsigned long long* key /* src: GUESS (medium) */, u64* outSize /* src: GUESS (medium) */) {
     Struct_141010ba0_table* table = (Struct_141010ba0_table*)(g_RegisterStaticObjectArrayInit_data + 0x50 * ((g_BSGraphics_SubmitAndAdvanceRingSlot_index + 1) % 6u));  // src: GUESS (medium)
-    sub_141015100(table);
+    BSGraphics_CollectGPUTimerResults(table);
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
     unsigned long long bucketTable = table->unk48;  // src: GUESS (medium)

@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_14059e7e0_vtbl) == 0x18, "Struct_14059e7e0_vtbl layo
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void* sub_14059e280(void* a1);
+extern "C" void* SynchronizedQueue_GetThreadInterface_9e280(void* a1);  // 14059e280
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" MemoryManager DAT_14369a810;
@@ -97,7 +97,7 @@ struct LockGuard {
 
 extern "C" void sub_14059e7e0(Struct_14059e7e0_self* self /* src: GUESS (medium) */, u64* payload /* src: GUESS (medium) */) {
     LockGuard guard((volatile unsigned long*)&self->unk34);  // src: GUESS (medium)
-    ThreadRecord* rec = (ThreadRecord*)sub_14059e280(self);  // src: GUESS (medium)
+    ThreadRecord* rec = (ThreadRecord*)SynchronizedQueue_GetThreadInterface_9e280(self);  // src: GUESS (medium)
 
     // Tag the TLS slot while pushing so the allocator can see this path.
     unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)

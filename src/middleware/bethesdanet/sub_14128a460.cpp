@@ -2,7 +2,7 @@
 // std::_Uninitialized_move for 64-byte elements
 #include <stdint.h>
 
-extern "C" unsigned long long sub_1412883d0(void* a1, void* a2, void* a3);
+extern "C" unsigned long long BSPlatform_Vccs_BundlePreviewInfo_Item_ctor(void* a1, void* a2, void* a3);  // 1412883d0
 
 namespace {
 struct Backout64 {
@@ -16,7 +16,7 @@ struct Backout64 {
 extern "C" void* sub_14128a460(void* alloc, char* first, char* last, char* dest) {
     Backout64 guard{dest, dest, alloc};
     for (; first != last; first += 0x40) {
-        sub_1412883d0(alloc, guard.last, first);
+        BSPlatform_Vccs_BundlePreviewInfo_Item_ctor(alloc, guard.last, first);
         guard.last += 0x40;
     }
     return guard.last;

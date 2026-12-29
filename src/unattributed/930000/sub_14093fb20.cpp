@@ -12,7 +12,7 @@ struct Struct_14093fb20_self {
 };
 static_assert(sizeof(Struct_14093fb20_self) == 0xF0, "Struct_14093fb20_self layout");
 }
-extern "C" void sub_14093f8d0(void* self, unsigned int edx, unsigned int r8);  // ReleaseEntryRange
+extern "C" void BSTSmallArray_LoadedInventoryModel_7_DestroyItems(void* self, unsigned int edx, unsigned int r8);  // 14093f8d0: ReleaseEntryRange
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
 
 extern "C" void sub_14093fb20(Struct_14093fb20_self* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
@@ -23,11 +23,11 @@ extern "C" void sub_14093fb20(Struct_14093fb20_self* self /* src: GUESS (medium)
         if (self->unk00 >= 0)
             dataBase = *(void**)dataBase;
         if (dataBase) {
-            sub_14093f8d0(self, 0, elemCount);
+            BSTSmallArray_LoadedInventoryModel_7_DestroyItems(self, 0, elemCount);
             self->unkE8 = 0;
         }
     } else {
-        sub_14093f8d0(self, index, count);
+        BSTSmallArray_LoadedInventoryModel_7_DestroyItems(self, index, count);
         int shiftCount = (int)self->unkE8 - (int)index - (int)count;  // src: GUESS (low)
         if (self->unk00 >= 0)
             dataBase = *(void**)dataBase;

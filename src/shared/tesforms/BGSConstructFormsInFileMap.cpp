@@ -38,16 +38,16 @@ struct Struct_1401fa0b0_mem {
 };
 static_assert(sizeof(Struct_1401fa0b0_mem) == 0x38, "Struct_1401fa0b0_mem layout");
 }
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
-extern "C" long long BGSConstructFormsMap_AddForm(char* a1, TESForm* a2, int a3, int a4);
-extern "C" void BGSConstructFormsInFileMap_AddCellForm(char* a1, TESObjectCELL* a2, char* a3, int a4, int a5);
-extern "C" long long sub_1401fa670(char* a1, char* a2, unsigned a3, unsigned a4, long long a5, int a6, int a7);
-extern "C" char BSTScatterTable_Insert_fcf80(char* a1, unsigned* a2, unsigned long long* a3);
-extern "C" void GetLocationCellOrWorld(TESForm* a1, void** a2, void** a3);
-extern "C" unsigned int TESObjectCELL_GetDataX(char* a);
-extern "C" unsigned int TESObjectCELL_GetDataY(char* a);
-extern "C" void NavMesh_GetParentCell(char* a);
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
+extern "C" long long BGSConstructFormsMap_AddForm(char* a1, TESForm* a2, int a3, int a4);  // 1401f8d60
+extern "C" void BGSConstructFormsInFileMap_AddCellForm(char* a1, TESObjectCELL* a2, char* a3, int a4, int a5);  // 1401fa3f0
+extern "C" long long BGSConstructFormsInFileMap_AddCellForm_fa670(char* a1, char* a2, unsigned a3, unsigned a4, long long a5, int a6, int a7);  // 1401fa670
+extern "C" char BSTScatterTable_Insert_fcf80(char* a1, unsigned* a2, unsigned long long* a3);  // 1401fcf80
+extern "C" void GetLocationCellOrWorld(TESForm* a1, void** a2, void** a3);  // 140224a90
+extern "C" unsigned int TESObjectCELL_GetDataX(char* a);  // 1402bc620
+extern "C" unsigned int TESObjectCELL_GetDataY(char* a);  // 1402bc640
+extern "C" void NavMesh_GetParentCell(char* a);  // 1404b9050
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" float DAT_141b5be28;
 extern "C" unsigned int DAT_142078220[];
 extern "C" char DAT_142079200[];
@@ -73,9 +73,9 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420791f0[];
 extern "C" char DAT_1420791f4[];
-extern "C" long long BGSConstructCellBlocksMap_AddCellForm(void* a1, TESObjectCELL* a2, Actor* a3, int a4, int a5);
-extern "C" char BSTHashMap_InsertOrUpdate_fcad0(char* a1, unsigned int* a2, unsigned long long* a3);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" long long BGSConstructCellBlocksMap_AddCellForm(void* a1, TESObjectCELL* a2, Actor* a3, int a4, int a5);  // 1401f96b0
+extern "C" char BSTHashMap_InsertOrUpdate_fcad0(char* a1, unsigned int* a2, unsigned long long* a3);  // 1401fcad0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140ce2570
 namespace {
 
@@ -180,7 +180,7 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* form /* src: GUESS (high) */, 
             }
             int cy = (int)fy >> 12;  // src: GUESS (medium) (cell grid y, 4096-unit cells)
 
-            sub_1401fa670((char*)this, (char*)cell, cx, cy, (long long)form, 0, depth);
+            BGSConstructFormsInFileMap_AddCellForm_fa670((char*)this, (char*)cell, cx, cy, (long long)form, 0, depth);
             return;
         }
 
@@ -198,7 +198,7 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* form /* src: GUESS (high) */, 
                 if (ws) {
                     unsigned int cy = TESObjectCELL_GetDataY((char*)land);  // src: GUESS (low)
                     unsigned int cx = TESObjectCELL_GetDataX((char*)land);  // src: GUESS (low)
-                    sub_1401fa670((char*)this, ws, cx, cy, (long long)form, 0, depth);
+                    BGSConstructFormsInFileMap_AddCellForm_fa670((char*)this, ws, cx, cy, (long long)form, 0, depth);
                     return;
                 }
             }

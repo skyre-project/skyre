@@ -155,7 +155,7 @@ struct BSGeometry : public NiAVObject {
     uint32_t pad154;                          // 154  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void UpdateDismemberPartitionVisibility(TESRace* other /* src: GUESS (medium) form whose +0x130 value is compared */, unsigned char flag /* src: GUESS (low) set/clear selector */); // sub_1403cc770
+    SKD_METHOD void HideHeadPartGeometry(TESRace* other /* src: GUESS (medium) form whose +0x130 value is compared */, unsigned char flag /* src: GUESS (low) set/clear selector */); // sub_1403cc770
     SKD_METHOD BSGeometry* Construct_140efc4b0();       // sub_140efc4b0
     SKD_METHOD void Destruct();                         // sub_140efc5d0
     SKD_METHOD long long SetSelectiveUpdateFlags_140efc680(bool* selectiveUpdate /* src: GUESS (high) */, char selectiveUpdateTransforms /* src: GUESS (high) */, char* rigid /* src: GUESS (high) */); // sub_140efc680

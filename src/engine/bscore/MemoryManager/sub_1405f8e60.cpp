@@ -47,11 +47,11 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" char* sub_1405ac9f0(void* self, const void* src);
+extern "C" char* BSTArray_BSString_ctor(void* self, const void* src);  // 1405ac9f0
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void sub_1405f7ea0(void* self, void* ref);
+extern "C" void BNETRequester_QueueResponse(void* self, void* ref);  // 1405f7ea0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
@@ -91,7 +91,7 @@ extern "C" void sub_1405f8e60(Struct_1405f8e60_self* self /* src: GUESS (medium)
         response->unk28 = requestType;
         response->unk38 = 0;
         response->unk40 = 0;
-        sub_1405ac9f0(&response->unk48, srcRef);
+        BSTArray_BSString_ctor(&response->unk48, srcRef);
     } else {
         response = 0;
     }
@@ -110,5 +110,5 @@ extern "C" void sub_1405f8e60(Struct_1405f8e60_self* self /* src: GUESS (medium)
     }
     refPair[0] = refPtr;
     refPair[1] = response;
-    sub_1405f7ea0(&self->unk48, refPair);
+    BNETRequester_QueueResponse(&self->unk48, refPair);
 }

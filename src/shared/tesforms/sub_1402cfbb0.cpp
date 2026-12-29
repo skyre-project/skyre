@@ -81,7 +81,7 @@ extern "C" long long DAT_14219e5e8;
 extern "C" long long DAT_1431df250;
 extern "C" long long DAT_1431df240;
 extern "C" long long DAT_1431df258;
-extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" void ModelLoader_QueueReference(void* param_1, TESObjectREFR* param_2, unsigned int param_3, char param_4);  // 140195c90
 extern "C" bool sub_1402d42f0(TESForm* obj, char flag);
 extern "C" bool TESObjectREFR_HasTemp3D(TESObjectREFR* a);  // 1402e4a20
@@ -137,7 +137,7 @@ extern "C" long long sub_1402cfbb0(Struct_1402cfbb0_container* container /* src:
                 if (((TESObjectREFR*)entry)->Get3D2() &&
                     !TESObjectREFR_HasTemp3D((TESObjectREFR*)hold.p)) {
                     if (!sub_1402d42f0((TESForm*)hold.p, *(char*)ctxData->unk00))
-                        sub_14017fcd0((TESObjectREFR*)hold.p, 0, false);
+                        TESObjectREFR_TrySet3D((TESObjectREFR*)hold.p, 0, false);
                     goto LABEL_34;
                 }
                 entry = (Struct_1402cfbb0_entry*)hold.p;

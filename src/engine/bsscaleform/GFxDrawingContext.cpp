@@ -85,9 +85,9 @@ struct Struct_140e074e0_a1 {
 static_assert(sizeof(Struct_140e074e0_a1) == 0x20, "Struct_140e074e0_a1 layout");
 }
 
-// sub_140e06d70  name: GFxDrawingContext::ForwardPendingSubObjectUpdate  // src: GUESS (confidence: low) (checks count at +0x50 and forwards sub-object +0x18 and parent-derived fields to sub_140e29220)
+// sub_140e06d70  name: GFxDrawingContext::PackPath  // src: GUESS (confidence: medium) (if the path packer has edges, calls GFxPathPacker::Pack into the shape's path arrays)
 // sub_140e06d70: forwards sub-object at +0x18 and fields of *(+0x10) to sub_140e29220 when count at +0x50 is non-zero.
-void GFxDrawingContext::ForwardPendingSubObjectUpdate() {
+void GFxDrawingContext::PackPath() {
     SKD_FN(140e06d70);
     Struct_140e06d70* object /* src: GUESS (low) */ = (Struct_140e06d70*)this;
     Struct_140e06d70_v1* unk10 = (Struct_140e06d70_v1*)object->unk10;
@@ -96,10 +96,10 @@ void GFxDrawingContext::ForwardPendingSubObjectUpdate() {
         GFxPathPacker_Pack(unk18, &unk10->unk40, &unk10->unk58);
 }
 
-// sub_140e06f20  name: GFxDrawingContext::DispatchPendingCommand  // src: GUESS (confidence: low) (builds a 0x58-byte arg block from two vectors, then forwards to sub_140e271e0 only when the held obj)
+// sub_140e06f20  name: GFxDrawingContext::Display  // src: GUESS (confidence: high) (acquires the path, then calls the shape's Display with matrix, colour transform and blend mode)
 // locals: src: GUESS (confidence: low) (named from their use)
 // sub_140e06f20: init-and-dispatch helper; builds a 0x58-byte arg block and forwards to sub_140e271e0 when a1->0x10 has a pending object.
-char GFxDrawingContext::DispatchPendingCommand(Struct_140e323a0* arg /* src: GUESS (low) */, void* a3__p, void* a4__p, int a5 /* src: GUESS (low) */, unsigned char displayFlags /* src: GUESS (low) */) {
+char GFxDrawingContext::Display(Struct_140e323a0* arg /* src: GUESS (low) */, void* a3__p, void* a4__p, int a5 /* src: GUESS (low) */, unsigned char displayFlags /* src: GUESS (low) */) {
     SKD_FN(140e06f20);
     Struct_140e06ae0* self /* src: GUESS (high) */ = (Struct_140e06ae0*)this;
     __m128i* source /* src: GUESS (low) */ = (__m128i*)a3__p;

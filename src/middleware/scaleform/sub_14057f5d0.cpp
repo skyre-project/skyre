@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_14057f5d0_v10) == 0x50, "Struct_14057f5d0_v10 layout
 extern "C" const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(unsigned id);  // 1412580f0
 extern "C" unsigned GetShownMenuErrorCode(unsigned id);  // 140992350
 extern "C" void BSString_Set_0d710(void* buf, const char* s, int n);  // 14010d710
-extern "C" void sub_14060f790();
+extern "C" void BNetLogin_LogOut();  // 14060f790
 extern "C" void* MessageBoxData_ctor_821b0(void* obj);  // 1405821b0
 extern "C" void BSTArray_AppendStringSlot(void* dst, const char* src);  // 1401447d0
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
@@ -87,7 +87,7 @@ extern "C" void sub_14057f5d0(char* a1, unsigned a2) {
     BSString_Set_0d710(&buf, BSPlatform_BSBethesdaPlatform_GetBNetResultString(GetShownMenuErrorCode(a2)), 0);
     if (a1[0x48])
         return;
-    sub_14060f790();
+    BNetLogin_LogOut();
     Struct_14057f5d0_v10* v10 = (Struct_14057f5d0_v10*)new MsgObj;
     // BSString::Set(v10 + 0x10, "$CreateAcct_BNET_CANNOT_CONNECT", 31)
     const char* lit = "$CreateAcct_BNET_CANNOT_CONNECT";

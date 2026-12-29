@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_14062c500_DAT_143223e60) == 0x2B1, "Struct_14062c500
 }
 extern "C" char DAT_14190b0c8[];
 extern "C" char DAT_1418eec28[];
-extern "C" void sub_14062a160(void* a1, void* a2);
-extern "C" void* sub_14062b950(void* self, void** a2, int a3, bool a4, bool a5);
+extern "C" void BGSSaveLoadManager_Thread_RequestTask(void* a1, void* a2);  // 14062a160
+extern "C" void* bgs_saveload_LoadRequest_ctor(void* self, void** a2, int a3, bool a4, bool a5);  // 14062b950
 extern "C" unsigned char sub_140a69f30(char* a1, char* a2);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -64,7 +64,7 @@ struct TaskObj {
     static void operator delete(void*, size_t) noexcept {}
 
     __forceinline TaskObj(void** a2, int a3, bool a4, bool a5) {
-        sub_14062b950(this, a2, a3, a4, a5);
+        bgs_saveload_LoadRequest_ctor(this, a2, a3, a4, a5);
     }
 };
 
@@ -171,7 +171,7 @@ void LoadGameDifferentLoadOrderCallBack::Run(uint8_t flag /* src: GUESS (low) */
             void* queue = q + 0x3b8;  // src: GUESS (low)
             (*(void (**)(void*, TaskPtr*))(*(char**)queue + 8))(queue, &sp);
         } else {
-            sub_14062a160(q + 0x2f8, &sp);
+            BGSSaveLoadManager_Thread_RequestTask(q + 0x2f8, &sp);
         }
     } else {
         ((Struct_14062c500_DAT_143223e60*)pSaveLoadManager)->unk2B0 = 1;
@@ -184,7 +184,7 @@ void LoadGameDifferentLoadOrderCallBack::Run(uint8_t flag /* src: GUESS (low) */
             void* queue = q + 0x3b8;  // src: GUESS (low)
             (*(void (**)(void*, TaskPtr*))(*(char**)queue + 8))(queue, &sp);
         } else {
-            sub_14062a160(q + 0x2f8, &sp);
+            BGSSaveLoadManager_Thread_RequestTask(q + 0x2f8, &sp);
         }
     }
 }

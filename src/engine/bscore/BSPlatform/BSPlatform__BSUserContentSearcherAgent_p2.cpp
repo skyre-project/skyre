@@ -13,17 +13,17 @@ struct MemoryManager;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(void* self);  // 141252f90
-extern "C" void* sub_141281300(void* a1);
+extern "C" void* bnet_Mods_SearchParams_ctor(void* a1);  // 141281300
 extern "C" void bnet_SearchParams_dtor(void* a1);  // 141282420
 extern "C" void* bnet_Optional_value_841e0(void* a1);  // 1412841e0
 extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, void* b);  // 1412b2ab0
 extern "C" void sub_1412b71c0();
-extern "C" long long sub_1412e6950(void* a1, long long a2, void* a3, void* a4);
+extern "C" long long bnet_Mods_SearchPlayerContent(void* a1, long long a2, void* a3, void* a4);  // 1412e6950
 extern "C" void* BSPlatform_BSAsyncRequest_ctor_34960(void* self, void* a2, void* src);  // 141334960
 extern "C" void DestroyObject_3b7b0(void*** a);  // 14133b7b0
-extern "C" long long sub_14133d920(void* a1);
+extern "C" long long bnet_Mods_SearchParams_SetDefaults(void* a1);  // 14133d920
 extern "C" void* vtbl_141ad18c8[];
 extern "C" void* vtbl_141aefce0[];
 extern "C" MemoryManager DAT_14369a810;
@@ -53,7 +53,7 @@ struct RequestObj {
     uint16_t f358;
     char pad35a[0x326];
 
-    RequestObj() { sub_141281300(this); }
+    RequestObj() { bnet_Mods_SearchParams_ctor(this); }
     ~RequestObj() { bnet_SearchParams_dtor(this); }
 };
 
@@ -110,7 +110,7 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132b5d0(
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(this->bethesdaPlatform)) {
         RequestObj req;  // src: GUESS (medium) (request payload for the search)
-        sub_14133d920(&req);
+        bnet_Mods_SearchParams_SetDefaults(&req);
 
         if (*((uint8_t*)&req.f358 + 1)) {
             *(uint8_t*)bnet_Optional_value_841e0(&req.f358) = 1;
@@ -152,7 +152,7 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132b5d0(
 
         s64* ctx = ((long long* (*)())sub_1412b71c0)();  // src: GUESS (low) (service context singleton)
         ResponseTuple resp;  // src: GUESS (medium) (response tuple, handle at +8)
-        sub_1412e6950(&resp, *ctx, &req, &cb.vptr);
+        bnet_Mods_SearchPlayerContent(&resp, *ctx, &req, &cb.vptr);
 
         if (cb.sub_dtor) {
             cb.sub_dtor(cb.sub_ptr);

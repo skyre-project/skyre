@@ -38,7 +38,7 @@ extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" unsigned long long sub_140ce3e00(char* self /* src: GUESS (medium) */);
+extern "C" unsigned long long BSTimer_dtor(char* self /* src: GUESS (medium) */);  // 140ce3e00
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" unsigned long long sub_140ce3b10(Struct_140ce3b10_self* self /* src: GUESS (medium) */, int newCount /* src: GUESS (low) */) {
@@ -46,7 +46,7 @@ extern "C" unsigned long long sub_140ce3b10(Struct_140ce3b10_self* self /* src: 
     if ((int)ret != newCount) {
         ret = (unsigned)(newCount - 3);
         if ((unsigned)ret > 0xFB)
-            return sub_140ce3e00((char*)self);
+            return BSTimer_dtor((char*)self);
         bool wasEmpty = self->unk00 == 0;  // src: GUESS (medium) (buffer pointer at +0x0 is null)
         self->unk38 = newCount;
         if (wasEmpty) {

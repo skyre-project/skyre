@@ -50,8 +50,8 @@ extern "C" char* ZeroInit_0x78(void* a);  // 141218830
 #include "global_names.h"  // global names
 extern "C" void EmptyDtor(void*);  // 141218890
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" char sub_1412365f0(void* a, void* b);
-extern "C" void* sub_141236cd0(void);
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorWorld_BuildSelectionData(void* a, void* b);  // 1412365f0
+extern "C" void* BSTSingletonImplicit_QInstance_36cd0(void);  // 141236cd0
 extern "C" unsigned int sub_141218bc0(void* a, void* b, void* c, void* d);
 extern "C" long long DAT_143350a00;
 
@@ -106,9 +106,9 @@ extern "C" unsigned char sub_141235440(Struct_141235440_self* self /* src: GUESS
         stackVecC = _mm_setzero_si128();
         stackQword = 0;
         stackFlag = 0;
-        if (sub_1412365f0(self, queryRecord)) {
+        if (MovementSelectIdleUtils_LargeDeltaIdleSelectorWorld_BuildSelectionData(self, queryRecord)) {
             char* matcherVtbl = *matcher;  // src: GUESS (medium) matcher vtable pointer
-            Opaque_141234f40_cdata* visitorState = (Opaque_141234f40_cdata*)sub_141236cd0();  // src: GUESS (low) thread-local AI instance
+            Opaque_141234f40_cdata* visitorState = (Opaque_141234f40_cdata*)BSTSingletonImplicit_QInstance_36cd0();  // src: GUESS (low) thread-local AI instance
             if ((*(unsigned char (**)(char**, char*, void*, char*))(matcherVtbl + 8))(matcher, queryRecord, visitorState, pathBuf)) {
                 sub_141218bc0(matchGuard.d, pathBuf, self->unk10, self->unk08);
                 success = 1;

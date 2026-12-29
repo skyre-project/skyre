@@ -6,7 +6,7 @@
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 
-extern "C" unsigned int sub_1404c0480(void* a1, void* a2);
+extern "C" unsigned int BSTArray_BSNavmeshEdgeExtraInfo_Add(void* a1, void* a2);  // 1404c0480
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
@@ -123,7 +123,7 @@ extern "C" bool sub_1404bf410(const Arr* src /* src: GUESS (high) */, Arr* dst /
                     d->b = p->b;
                     d->c = p->c;
                 } else {
-                    sub_1404c0480(dst, p);
+                    BSTArray_BSNavmeshEdgeExtraInfo_Add(dst, p);
                 }
                 ++p;
             } while (p != end);

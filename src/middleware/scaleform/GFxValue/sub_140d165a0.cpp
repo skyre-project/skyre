@@ -10,8 +10,8 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GASFunctionCtorFunction* sub_140d165a0(GASFunctionCtorFunction* self, char flags) {
-    *(void**)self = DAT_141a28428;
-    self->objectInterfaceVtable = DAT_141a284b0;
+    *(void**)self = GASFunctionObject_vftable;
+    self->objectInterfaceVtable = GASFunctionObject_vftable_GASObjectInterface;
     GASObject_dtor((char*)self);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1412a5bf0_self) == 0x18, "Struct_1412a5bf0_self layo
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
-extern "C" unsigned char sub_1412904a0(void* p);
+extern "C" unsigned char bnet_Account_IsLoggedIn(void* p);  // 1412904a0
 extern "C" void* BSPlatform_Entitlements_List(void* self, void* f);  // 1412a5cf0
 extern "C" void* DAT_1433516e0;
 extern "C" char DAT_141ad8708[];
@@ -59,7 +59,7 @@ extern "C" unsigned sub_1412a5bf0(void* a1, void* a2) {
         self->unk10 = 0;
     }
     char* ga = *(char**)a1;
-    if (!ga || !ga[0xa] || !sub_1412904a0(DAT_1433516e0)) {
+    if (!ga || !ga[0xa] || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         return 5;
     }
     CbFunctor f;

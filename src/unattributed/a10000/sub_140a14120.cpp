@@ -9,7 +9,7 @@
 // Opaque_140a14120_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a14120_unused2;
 
-extern "C" unsigned int sub_1409d9990(SkyrimVM* a, void* b);
+extern "C" unsigned int SkyrimVM_UnregisterForUpdateGameTime(SkyrimVM* a, void* b);  // 1409d9990
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 // Fetches a child object via vtable slot 0x168, then queries it with id 0x8b.
@@ -17,5 +17,5 @@ extern "C" unsigned int sub_140a14120(BSScript__Internal__VirtualMachine* self /
     void* subObj = self->GetObjectHandlePolicy1();  // src: GUESS (low)
     SkyrimVM* globalObj = GameVM_pInstance;  // src: GUESS (medium)
     void* tailArg = (*(void* (**)(void*, int, void*))(*(char**)subObj + 0x20))(subObj, 0x8b, aliasObject);  // src: GUESS (low)
-    return sub_1409d9990(globalObj, tailArg);
+    return SkyrimVM_UnregisterForUpdateGameTime(globalObj, tailArg);
 }

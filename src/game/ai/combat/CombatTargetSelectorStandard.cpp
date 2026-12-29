@@ -75,7 +75,7 @@ extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 14
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df628[];
 extern "C" unsigned DAT_14219e55c;
-extern "C" void sub_140561970(void*, void*) throw(...);
+extern "C" void CombatController_RemoveTargetSelector(void*, void*) throw(...);  // 140561970
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*) throw(...);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_141955910[];
@@ -202,7 +202,7 @@ struct SelectorDtor : SelectorRefBase {
     ~SelectorDtor() {
         vtbl = CombatTargetSelector_vftable;
         if (controller)
-            sub_140561970(controller, this);
+            CombatController_RemoveTargetSelector(controller, this);
     }
 };
 // the class's operator delete

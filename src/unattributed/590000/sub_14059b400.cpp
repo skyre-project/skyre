@@ -6,7 +6,7 @@
 #include <stdint.h>
 struct MarketplaceContent;
 
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
 namespace {
@@ -19,7 +19,7 @@ struct CleanupGuard {
 extern "C" bool sub_14059b400(char* self /* src: GUESS (medium) */) {
     bool result = false;  // src: GUESS (medium)
     CleanupGuard guard = {self};  // src: GUESS (low)
-    MarketplaceContent* queried = sub_1405869a0(self);  // src: GUESS (medium)
+    MarketplaceContent* queried = FindMarketplaceContent(self);  // src: GUESS (medium)
     if (queried && !queried->vf5()) {
         Struct_14059b400* vtbl = (Struct_14059b400*)*(char**)queried;  // src: GUESS (medium)
         unsigned char flag;  // src: GUESS (low)

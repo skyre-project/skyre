@@ -44,12 +44,12 @@ extern "C" void GiftMenu_PopulateFilteredItemList(ItemList* list, InventoryChang
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* array);  // 140ce0ed0
 extern "C" bool GFxValue_ObjectInterface_RemoveElements(void* objectInterface, void* array, unsigned int first, int count);  // 140cf6f40
 extern "C" bool GFxValue_ObjectInterface_PushBack(void* objectInterface, void* array, const clib::GFxValue* value);  // 140cf6ab0
-extern "C" void sub_140903340(Items* items, const bool* order, unsigned int first, unsigned int last);
+extern "C" void ItemList_SortItemsByName(Items* items, const bool* order, unsigned int first, unsigned int last);  // 140903340
 extern "C" void ItemList_QuickSort(Items* items, const bool* order, unsigned int first, unsigned int last);  // 140903200
-extern "C" void sub_1409030c0(Items* items, const bool* order, unsigned int first, unsigned int last);
+extern "C" void ItemList_SortItemsByValue(Items* items, const bool* order, unsigned int first, unsigned int last);  // 1409030c0
 extern "C" void ItemList_CalcItemWeight(const bool* order, Item* item);  // 1409401d0
 extern "C" void ItemList_CalcItemValue(const bool* order, Item* item);  // 140940240
-extern "C" Struct_14090f760* sub_14090f790(Struct_14090f760* self, unsigned int* handle, unsigned int* otherHandle);
+extern "C" Struct_14090f760* DisableHeavyItemsFunc_ctor(Struct_14090f760* self, unsigned int* handle, unsigned int* otherHandle);  // 14090f790
 extern "C" int ItemList_SetEntryEnabled(Struct_14090f760* self, Item* item);  // 14090f870
 extern "C" void GFxValue_ctor_75550(clib::GFxValue* value);  // 140575550
 extern "C" void GFxValue_Release(clib::GFxValue* value);  // 140575960
@@ -104,7 +104,7 @@ __forceinline void SortItems(ItemList* list, bool order, Prepare prepare, Sort s
 // Shows which items the receiver can't carry.
 __forceinline void MarkItems(ItemList* list) {
     Struct_14090f760 carrying;  // src: GUESS (medium)
-    sub_14090f790(&carrying, &GiftMenu_hSourceRef, &GiftMenu_hDestRef);
+    DisableHeavyItemsFunc_ctor(&carrying, &GiftMenu_hSourceRef, &GiftMenu_hDestRef);
     if (list->updatePending) return;
     Item** end = End<Item*>(list->items);  // src: GUESS (high)
     for (Item** item = Begin<Item*>(list->items); item != end; ++item) {
@@ -123,11 +123,11 @@ void GiftMenu::UpdateItemList() {
     switch (sortType) {
     case 0:
     case 1:
-    case 2: SortItems(this->itemList, sortType != 2, [](const bool*, Item*) {}, sub_140903340); break;
+    case 2: SortItems(this->itemList, sortType != 2, [](const bool*, Item*) {}, ItemList_SortItemsByName); break;
     case 3:
     case 4: SortItems(this->itemList, sortType != 4, ItemList_CalcItemWeight, ItemList_QuickSort); break;
     case 5:
-    case 6: SortItems(this->itemList, sortType != 6, ItemList_CalcItemValue, sub_1409030c0); break;
+    case 6: SortItems(this->itemList, sortType != 6, ItemList_CalcItemValue, ItemList_SortItemsByValue); break;
     }
     MarkItems(this->itemList);
 

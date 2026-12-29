@@ -58,7 +58,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* self, const char* text, unsigned int flags);  // 140639b90
 // Sets this->+8 to a new value, first releasing the old object via vtable calls and a lookup (sub_14045d070).
 typedef unsigned long long u64;
-extern "C" void* sub_14045adc0(void) throw(...);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void) throw(...);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_141b58020[];
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key) throw(...);  // 140ce25f0
@@ -144,7 +144,7 @@ void BGSProcedureTreeOneChildExecState::SetChildState(unsigned long long apChild
             IProcedureTreeExecState* current = this->childState;  // src: GUESS (medium)
             if (current) {
                 Opaque_14048b140_keyPtr* keyPtr = (Opaque_14048b140_keyPtr*)((void* (*)(char*))(*(IProcedureTreeExecState_vtbl**)current)->QType)((char*)current);  // src: GUESS (low)
-                Opaque_14048b140_manager* manager = (Opaque_14048b140_manager*)sub_14045adc0();  // src: GUESS (low)
+                Opaque_14048b140_manager* manager = (Opaque_14048b140_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
                 u64 lookupResult = BSTScatterTable_Lookup_5d070((char*)manager, (u64*)keyPtr);  // src: GUESS (low)
                 BSTDerivedCreator* released = (BSTDerivedCreator*)lookupResult;  // src: GUESS (low)
                 if (released) {
@@ -182,7 +182,7 @@ void BGSProcedureTreeOneChildExecState::LoadGame(BGSLoadGameBuffer* buf /* src: 
     KeyGuard typeName;
     typeName.k = 0;
     buf->LoadStringA_140637c30(&typeName.k);
-    Struct_14048b260_owner* map = (Struct_14048b260_owner*)sub_14045adc0();
+    Struct_14048b260_owner* map = (Struct_14048b260_owner*)BGSProcedureTreeExecStateFactory_QInstance();
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, typeName.k);
     HNode* entries = (HNode*)map->unk1820;

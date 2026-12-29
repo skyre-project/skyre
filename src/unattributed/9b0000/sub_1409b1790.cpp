@@ -1,4 +1,4 @@
-// name: GetReferenceByFormID  // src: GUESS (confidence: low) (looks up form by key, checks it is a reference, fetches refcounted handle via vtable, returns out-va)
+// name: SkyrimScript::GetEventSource  // src: GUESS (confidence: high) (form id to reference to its animation graph manager's first event source; AnimationCallbacks registers its sink on it)
 // Looks up an object by key, fetches a refcounted handle via vtable, and returns the out-value of sub_140765930 on success, else 0.
 #include "types/NiRefObject.h"
 #include "types/IAnimationGraphManagerHolder.h"
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1409b1790_obj) == 0x40, "Struct_1409b1790_obj layout
 }
 
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
-extern "C" bool sub_140765930(void* self /* src: GUESS (low) */, unsigned int idx /* src: GUESS (low) */, void* out /* src: GUESS (low) */);
+extern "C" bool GetAnimationGraphEventSource(void* self /* src: GUESS (low) */, unsigned int idx /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 140765930
 
 namespace {
 struct RefGuard {
@@ -47,7 +47,7 @@ extern "C" BSTEventSource* sub_1409b1790(unsigned key /* src: GUESS (medium) */)
         g.p = 0;
         void** vt = (void**)obj->unk38;  // src: GUESS (medium)
         ((IAnimationGraphManagerHolder*)&obj->unk38)->GetAnimationGraphManagerImpl((void*)&g.p);  // class: RECORDED (receiver seen in the original game)
-        found = sub_140765930(&g.p, 0, &result);
+        found = GetAnimationGraphEventSource(&g.p, 0, &result);
     }
     return (BSTEventSource*)(found ? result : 0);
 }

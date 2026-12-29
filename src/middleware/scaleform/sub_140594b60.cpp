@@ -60,7 +60,7 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, cons
 extern "C" int crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c240
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void BSTArray_BSString_dtor(void* self);  // 140144690
-extern "C" long long sub_1405f4d20(void* self, unsigned requestId, unsigned state, const void* argument, const void* request);
+extern "C" long long BNETRequester_StartRequestWithArgument(void* self, unsigned requestId, unsigned state, const void* argument, const void* request);  // 1405f4d20
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_Deallocate_de6a0(char* mm, void* p, bool aligned);  // 140cde6a0
 extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
@@ -147,7 +147,7 @@ extern "C" void sub_140594b60(Opaque_140594b60_producer* self /* src: GUESS (hig
     Struct_140594b60_callback callback;
     callback.function = BSPlatform_BSBethesdaPlatform_CallFirstProvider;
     callback.unk08 = 0;
-    sub_1405f4d20(g_pRequester, 4, 4, &request, &callback);
+    BNETRequester_StartRequestWithArgument(g_pRequester, 4, 4, &request, &callback);
 
     BSTArray_BSString_dtor(request.unk48);
     FreeBlockAndNull(&request.unk38.data);

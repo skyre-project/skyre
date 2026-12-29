@@ -37,7 +37,7 @@ extern "C" char* sub_140b329d0(hkResourceContainer* node, hkStringBuf* out) {
     v9 = 1;
     v11 = 0;
     char* v6 = (*(char* (**)(void*, char**))v5->unk20)(node, &v8);
-    hkStringBuf_add((char*)out, DAT_1419bb100);
+    hkStringBuf_add((char*)out, str_Slash_2);
     char* result = hkStringBuf_add((char*)out, v6);
     v9 = 0;
     if (v10 >= 0)

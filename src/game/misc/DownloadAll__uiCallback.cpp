@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_143220818[];
-extern "C" long long sub_140605bc0(void* a, void* b, void* c);
+extern "C" long long DownloadAll_SetCallbacks(void* a, void* b, void* c);  // 140605bc0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418eec28[];
 
@@ -14,7 +14,7 @@ extern "C" char DAT_1418eec28[];
 // sub_140607170: clears g->+0x88, optionally calls obj->vfunc[+0x10] with flags/params from g, then tail-calls sub_140605bc0.
 long long DownloadAll__uiCallback::FinishDownloadAll(char confirmed /* src: GUESS (low) */) {
     SKD_FN(140607170);
-    Struct_140605670* g = (Struct_140605670*)(*(char**)g_InitSingletonObject_ptr);  // src: GUESS (medium)
+    Struct_140605670* g = (Struct_140605670*)(*(char**)g_pDownloadAll);  // src: GUESS (medium)
     int flags;  // src: GUESS (medium)
     int savedVal;  // src: GUESS (low)
     int callFlags;  // src: GUESS (medium)
@@ -55,7 +55,7 @@ long long DownloadAll__uiCallback::FinishDownloadAll(char confirmed /* src: GUES
     }
     recordTail = 0;
     callTail = 0;
-    return sub_140605bc0(g, callRecord, saveRecord);
+    return DownloadAll_SetCallbacks(g, callRecord, saveRecord);
 }
 
 // sub_1406072c0  name: DownloadAll::uiCallback::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IMessageBoxCallback; 17 of 17 other sourced functions in this slot have the name)

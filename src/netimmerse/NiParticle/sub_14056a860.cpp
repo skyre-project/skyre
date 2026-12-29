@@ -1,14 +1,14 @@
 // name: ComputeParticleEmitterOffset  // src: GUESS (confidence: low) (normalizes dir, offsets candidate by scale, returns delta minus candidate; purpose unclear)
 #include <intrin.h>
 
-extern "C" void CombatUtilities_CalculateMovementAngle(float* a, float* b, float* c);  // 1405691d0
+extern "C" void CombatUtilities_GetCapsuleSupportPoint(float* a, float* b, float* c);  // 1405691d0
 
 extern "C" float* sub_14056a860(float* out /* src: GUESS (medium) */,
                                 float* pos /* src: GUESS (low) */,
                                 float* xform /* src: GUESS (low) */,
                                 float* dir /* src: GUESS (medium) */) {
     float delta[3];  // src: GUESS (medium) result of sub_1405691d0(delta, pos, dir)
-    CombatUtilities_CalculateMovementAngle(delta, pos, dir);
+    CombatUtilities_GetCapsuleSupportPoint(delta, pos, dir);
     float negX = -dir[0];  // src: GUESS (medium) negated direction x
     float negY = -dir[1];  // src: GUESS (medium) negated direction y
     float negZ = -dir[2];  // src: GUESS (medium) negated direction z

@@ -62,7 +62,7 @@ extern "C" void FixedString_39_Append(bnet::FixedString<40>* self, const char* t
 extern "C" void std_vector_dtor_6e430(bnet::FixedString<40>* self);  // 14126e430: destructor
 extern "C" void* Operation_ctor(void* self, msvc::SharedPointer* session, void* const* unk50, const bnet::MessageCallback* callback);  // 1414359b0: constructor; takes the session over
 extern "C" void bnet_DeleteObject_8be50(void* step);  // 14138be50: deletes it
-extern "C" void sub_141382d60(const void** self, bnet::OwnedPointer* step);  // AddStep; takes the step over
+extern "C" void bnet_TaskList_AddTask(const void** self, bnet::OwnedPointer* step);  // 141382d60: AddStep; takes the step over
 extern "C" void* bnet_Operation_Operation_Copy(bnet::SharedOperation* self, const bnet::SharedOperation* other);  // 14130c790: copy constructor
 extern "C" void* bnet_Session_LogoutRequest_ctor(void* self, bnet::SharedOperation* session, bnet::OwnedPointer* callback);  // 141435630: constructor of the /logout request
 extern "C" void bnet_DeleteRequest_b3020(void* request);  // 1413b3020: deletes it
@@ -102,7 +102,7 @@ static __forceinline void* NewClearSession(msvc::SharedPointer* session) {
     callback.callable = {};
     bnet::ClearResult(&callback.params);
     callback.hasAnswer = false;
-    callback.vtbl = DAT_141ae7b00;
+    callback.vtbl = bnet_Callback_void_t_Message_vftable;
     void* const unk50 = nullptr;
     msvc::SharedPointer handed = *session;
     *session = {};
@@ -114,7 +114,7 @@ static __forceinline void AddClearSession(SessionOperation* self, const bnet::Sh
     bnet::OwnedPointer step;
     step.object = NewClearSession(&borrowed.shared);
     step.deleter = bnet_DeleteObject_8be50;
-    sub_141382d60(&self->secondVtbl, &step);
+    bnet_TaskList_AddTask(&self->secondVtbl, &step);
 }
 
 static __forceinline void AddLogout(SessionOperation* self, const bnet::SharedOperation* session) {
@@ -125,7 +125,7 @@ static __forceinline void AddLogout(SessionOperation* self, const bnet::SharedOp
     alignas(bnet::SharedOperation) char copy[sizeof(bnet::SharedOperation)];  // the request destroys it
     bnet_Operation_Operation_Copy((bnet::SharedOperation*)copy, session);
     void* request = bnet_Session_LogoutRequest_ctor(memory, (bnet::SharedOperation*)copy, &callback);
-    bnet::AddRequest(request, bnet_DeleteRequest_b3020, [self](bnet::OwnedPointer* step) { sub_141382d60(&self->secondVtbl, step); });
+    bnet::AddRequest(request, bnet_DeleteRequest_b3020, [self](bnet::OwnedPointer* step) { bnet_TaskList_AddTask(&self->secondVtbl, step); });
 }
 
 static __forceinline void ReportLogout(const bnet::SharedOperation* session, const char* text) {

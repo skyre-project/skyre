@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140a14030_subObj) == 0x8, "Struct_140a14030_subObj l
 // Opaque_140a14030_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a14030_unused;
 
-extern "C" void* sub_1409da280(SkyrimVM* a, void* b);
+extern "C" void* SkyrimVM_UnregisterForSleep(SkyrimVM* a, void* b);  // 1409da280
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 typedef void* (*Fn1)(void*);
@@ -35,5 +35,5 @@ extern "C" void* sub_140a14030(BSScript__Internal__VirtualMachine* self /* src: 
     Struct_140a14030_subObj* subObj = (Struct_140a14030_subObj*)((Fn1)(*(const BSScript__Internal__VirtualMachine_vtbl**)self)->GetObjectHandlePolicy1)(self);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
     SkyrimVM* globalVal = GameVM_pInstance;  // src: GUESS (medium)
     void* result = (*(Fn3*)(subObj->unk00)->unk20)(subObj, 0x8b, arg);  // src: GUESS (low)
-    return sub_1409da280(globalVal, result);
+    return SkyrimVM_UnregisterForSleep(globalVal, result);
 }

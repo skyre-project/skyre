@@ -1,4 +1,4 @@
-// name: BSTArray::~BSTArray  // src: GUESS (confidence: low) (destructor loops over elements releasing NiPointers, frees buffer, zeroes count, then runs base dtor)
+// name: BSScrapArray::~BSScrapArray  // src: GUESS (confidence: high) (Releases each counted pointer, frees through the scrap array allocator, zeroes the size, then base destructor)
 // sub_1404c3790 -- array owner dtor: release each NiPointer (refcount +8, vf0(p,1)), free storage, count=0; then base-subobject (+0x18) dtor
 #include "ni_ref_inc_dec.h"
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0

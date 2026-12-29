@@ -36,12 +36,12 @@ struct Struct_14066d870_counters {
 };
 static_assert(sizeof(Struct_14066d870_counters) == 0x10, "Struct_14066d870_counters layout");
 }
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
-extern "C" void BSFixedString_Release(void*);
-extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
-extern "C" bool MiscStatManager_QueryStat(const void* self, void* out);
-extern "C" int sub_14024a230(void* self, int delta);
-extern "C" void ScriptEventSourceHolder_DispatchNamedEvent(void* self);
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+extern "C" void BSFixedString_Release(void*);  // 140eb1100
+extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
+extern "C" bool MiscStatManager_QueryStat(const void* self, void* out);  // 14024a450
+extern "C" int MiscStatManager_ModVal(void* self, int delta);  // 14024a230
+extern "C" void ScriptEventSourceHolder_DispatchNamedEvent(void* self);  // 14024a380
 extern "C" char DAT_1431a5298[];
 extern "C" char DAT_1431a5290[];
 
@@ -74,7 +74,7 @@ BSEventNotifyControl BountyToMiscStatHandler::ProcessEvent(void* counters__p) {
             }
         }
         if (MiscStatManager_QueryStat(lock, &foundCount))
-            sub_14024a230(lock, counters->unk08 - foundCount);
+            MiscStatManager_ModVal(lock, counters->unk08 - foundCount);
         int limit = counters->unk08;  // src: GUESS (low)
         if (limit > foundCount) {
             ScriptEventSourceHolder_DispatchNamedEvent(lock);
@@ -85,10 +85,10 @@ BSEventNotifyControl BountyToMiscStatHandler::ProcessEvent(void* counters__p) {
             MiscStatManager_QueryStat(TESTrackedEvents_strLargestBounty, &keyHash);
             int limit2 = counters->unk08;  // src: GUESS (low)
             if (limit2 > (int)keyHash) {
-                sub_14024a230(TESTrackedEvents_strLargestBounty, limit2 - (int)keyHash);
+                MiscStatManager_ModVal(TESTrackedEvents_strLargestBounty, limit2 - (int)keyHash);
                 limit2 = counters->unk08;
             }
-            sub_14024a230(TESTrackedEvents_strTotalBounty, limit2 - counters->unk0C);
+            MiscStatManager_ModVal(TESTrackedEvents_strTotalBounty, limit2 - counters->unk0C);
         }
         BSFixedString_Release(lock);
     }

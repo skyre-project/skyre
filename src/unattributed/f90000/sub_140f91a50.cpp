@@ -1,4 +1,4 @@
-// name: InitZeroedVec4  // src: GUESS (confidence: low) (zeroes four floats at this+4 via callee, returns this; looks like init/ctor)
+// name: NiLinRotKey::NiLinRotKey  // src: GUESS (confidence: high) (zeroes the quaternion after the time of a 0x14 key; element constructor in NiLinRotKey::CreateArray)
 // sub_140f91a50: calls sub_140ef8a30(this+4, 0,0,0,0) and returns this.
 
 namespace {

@@ -1,6 +1,7 @@
 // name: scePadSetTiltCorrectionState  // src: FO4_PDB (scePadSetTiltCorrectionState, obj ?, exact hash of the masked bytes, unique on both sides)
 // Switches the tilt correction of a DualShock 4 controller's orientation on or off.
 #include "sce_pad_status.h"
+#include "global_names.h"
 
 extern "C" int crt_libpadGetMotionFilter(int handle, unsigned* flags);  // 140ea4b80: reads the controller's settings
 extern "C" int crt_libpadSetMotionFilter(int handle, unsigned flags);  // 140ea4be0: writes them
@@ -17,7 +18,7 @@ static __forceinline int SetTiltCorrectionFlag(int handle, bool isOn) {
 }
 
 extern "C" int sub_140e7bdd0(int handle, bool isOn) {
-    if (!DAT_1432768f6)
+    if (!g_bScePadInitialized)
         return kScePadNotInitialized;
     if (libpadGiantLock() != 0)
         return kScePadFatal;

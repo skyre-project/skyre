@@ -1,4 +1,4 @@
-// name: BSScript::Internal::VirtualMachine::GetObjectByHandle  // src: GUESS (confidence: low) (resolves objId via lookup vfuncs into a Variant result, binds and releases the object; no caller nam)
+// name: BSScript::TypeTraits<TESObjectREFR *>::CreateVarFromValue  // src: GUESS (confidence: high) (finds or creates the bound object for form type 0x3d, binds it, stores it in the result variable)
 // sub_140a535d0 -- resolve the object for key objId through the lookup service lookup: query lookup (vfunc +0x50, id 0x3D)
 // for a counted selector, validate/translate it, fetch the matching record into a temp, optionally register it
 // with lookup's registry (vfunc +0x178 -> sub_141489b40), then push {selector, 0} / the record into the result

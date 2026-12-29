@@ -1,4 +1,4 @@
-// name: [thunk]:bnet::Task::PostToDispatcher`adjustor{24}'  // src: GUESS (confidence: low) (adjustor thunk (this-0x18): fetch the owner's dispatcher (vslot 9), invoke its vslot 3 with the (ptr, deleter) holder, then run the holder's deleter and clear it)
+// name: bnet::TaskList::AddTask  // src: GUESS (confidence: medium) (slot 0 of the interface at +0x18; operations hand their HTTP tasks over with it)
 // sub_141382d60 -- adjustor thunk (this-0x18): fetch the owner's dispatcher (vslot 9), invoke its
 // vslot 3 with the (ptr, deleter) holder, then run the holder's deleter and clear it.
 #include "mem_tag_scope_field64.h"

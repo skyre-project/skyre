@@ -59,13 +59,13 @@ extern "C" char* DAT_1420c5a40;
 extern "C" void (*DAT_142079500)();
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" bool BSResource_EntryCache_FindOrCreateEntry(void* self, void* id, void* out, bool create);  // 140bc80a0
-extern "C" void sub_140bc8620(void* base, void* p2, unsigned int p3);
-extern "C" unsigned int sub_140bc8d50(void* mgr, const char* name, void* req, void* last, int prio, const void* data);
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
+extern "C" unsigned int BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(void* mgr, const char* name, void* req, void* last, int prio, const void* data);  // 140bc8d50
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char* BSResource_PrepareName(void* dst, unsigned long long size, const char* a, const void* b);  // 140ecdeb0
 extern "C" void* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
-extern "C" void sub_140bc7470(BSQueuedResourceCollection* self, void* out, bool b, void* p);
+extern "C" void BSQueuedResourceCollection_Add(BSQueuedResourceCollection* self, void* out, bool b, void* p);  // 140bc7470
 extern "C" void BSResource_DecRefAndRelease(void* p);  // 140bc8780
 namespace {
 struct TagScope {
@@ -87,7 +87,7 @@ namespace {
 extern "C" volatile long DAT_14331f578;
 extern "C" volatile long DAT_14331f57c;
 struct BShkbHkxDB__QueuedHandles;
-extern "C" long long BShkbHkxDB_QueuedHandles_dtor(BShkbHkxDB__QueuedHandles* a1, char a2);
+extern "C" long long BShkbHkxDB_QueuedHandles_dtor(BShkbHkxDB__QueuedHandles* a1, char a2);  // 140bc6f40
 
 // sub_140bc5560  name: BShkbHkxDB::QueuedHandles::QueuedHandles  // src: FO4_PDB (order: between 140bc4f00 and 140bc5a40; position, no other candidate close, 2 direct neighbours paired; FO4 size 116, here 120)
 // sub_140bc5560: BShkbHkxDB::QueuedHandles ctor (BSQueuedResourceCollection base, sub-object at +0x80)
@@ -148,7 +148,7 @@ void BShkbHkxDB__QueuedHandles::ResolveAndReleaseFile(char* path /* src: GUESS (
         status = 1;
         req = 0;
         if (BSResource_EntryCache_FindOrCreateEntry(mgr, idPtr, &req, create)) {
-            status = sub_140bc8d50(mgr, fullPath, req, &resolvedRef, 0, &rd);
+            status = BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(mgr, fullPath, req, &resolvedRef, 0, &rd);
             if (status == 6)
                 BSResource_IEntryDB_QRequestQueuedCB_instance();
             resolved = (Struct_140bc5800_resolved*)resolvedRef;
@@ -164,11 +164,11 @@ void BShkbHkxDB__QueuedHandles::ResolveAndReleaseFile(char* path /* src: GUESS (
                 goto LABEL_15;
             }
             char** pathStr = (char**)BSFixedString_ctor_b0f90(&mgr, path);  // src: GUESS (low) (string built from path)
-            sub_140bc7470(this, &resolvedRef, true, pathStr);
+            BSQueuedResourceCollection_Add(this, &resolvedRef, true, pathStr);
             BSFixedString_Release(&mgr);
         } else {
             char** pathStr = (char**)BSFixedString_ctor_b0f90(&tmpPath, path);  // src: GUESS (low) (string built from path)
-            sub_140bc7470(this, &resolvedRef, false, pathStr);
+            BSQueuedResourceCollection_Add(this, &resolvedRef, false, pathStr);
             BSFixedString_Release(&tmpPath);
         }
         resolved = (Struct_140bc5800_resolved*)resolvedRef;
@@ -189,7 +189,7 @@ LABEL_15:
             }
             refCount = _InterlockedCompareExchange((volatile long*)&resolved->unk0C, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
-        sub_140bc8620(&base->unk1F8, (void*)resolvedRef, base->unk228 + 1);
+        BSResource_EntryQueue_Push_c8620(&base->unk1F8, (void*)resolvedRef, base->unk228 + 1);
     }
 }
 

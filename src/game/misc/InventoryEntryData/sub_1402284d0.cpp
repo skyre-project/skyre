@@ -34,7 +34,7 @@ extern "C" void ExtraDataList_SetCount(void* o, unsigned int sz);  // 140160760
 extern "C" long long* ExtraDataList_dtor_c6f30(void* o, unsigned int x);  // 1401c6f30
 extern "C" void ExtraDataList_dtor_57470(void* o);  // 140157470
 extern "C" void operator_delete_sized(void* o, unsigned long long sz);  // 1415a743c
-extern "C" void sub_140240a90(void* head, void* val, void*, void*);
+extern "C" void BSSimpleList_AddTail(void* head, void* val, void*, void*);  // 140240a90
 
 extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low) */, BaseExtraList* incomingExtra /* src: GUESS (medium) */) {
     if (incomingExtra == nullptr) {
@@ -134,5 +134,5 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
             return;
         }
     }
-    sub_140240a90(listHolder->unk08, &valCopy, 0, 0);  // src: GUESS (low)
+    BSSimpleList_AddTail(listHolder->unk08, &valCopy, 0, 0);  // src: GUESS (low)
 }

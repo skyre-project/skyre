@@ -26,23 +26,23 @@ struct Struct_1414e3890_ctx {
 };
 static_assert(sizeof(Struct_1414e3890_ctx) == 0x18, "Struct_1414e3890_ctx layout");
 }
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
-extern "C" void BSFixedString_Release(void* self);
-extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
-extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self, void* a, unsigned int kind);
-extern "C" long long BSScript_PropertyTypeInfo_GetGetFunction(void* a1, void* a2);
-extern "C" char* BSScript_ParameterArray_Init(void* a);
-extern "C" void* BSScript_Internal_VDescTable_ctor(void* a1, unsigned short a2, unsigned short a3);
-extern "C" void BSScript_Internal_VDescTable_RemoveTable(void* a1);
-extern "C" long long sub_1414dd140(void* a1, void* a2);
-extern "C" bool BSScript_LinkerProcessor_FunctionSignaturesMatch(BSScript__LinkerProcessor* a1, void* a2, void* a3);
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
+extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self, void* a, unsigned int kind);  // 141499d90
+extern "C" long long BSScript_PropertyTypeInfo_GetGetFunction(void* a1, void* a2);  // 1414d6740
+extern "C" char* BSScript_ParameterArray_Init(void* a);  // 1414dcfd0
+extern "C" void* BSScript_Internal_VDescTable_ctor(void* a1, unsigned short a2, unsigned short a3);  // 1414dcff0
+extern "C" void BSScript_Internal_VDescTable_RemoveTable(void* a1);  // 1414dd0d0
+extern "C" long long BSScript_Internal_VDescTable_Adopt(void* a1, void* a2);  // 1414dd140
+extern "C" bool BSScript_LinkerProcessor_FunctionSignaturesMatch(BSScript__LinkerProcessor* a1, void* a2, void* a3);  // 1414e1900
 extern "C" void* sub_1414e2c80(void* a1);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void BSFixedString_Release_On_c0ab0();
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" void BSFixedString_Release_On_c0ab0();  // 1417c0ab0
 extern "C" void* vtbl_141b26c08[];
 extern "C" void* vtbl_141b2d150[];
 extern "C" char* DAT_1433d3b68;
@@ -117,7 +117,7 @@ __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src:
             stub.unk41 = 0;
             stub.unk44 = desc.unk24;
             BSFixedString_ctor_b1040(&stub.docString, &desc.docString);
-            sub_1414dd140(stub.params, desc.params);
+            BSScript_Internal_VDescTable_Adopt(stub.params, desc.params);
 
             long long funcPtr = 0;  // src: GUESS (medium) refcounted function object
             BSScript_PropertyTypeInfo_GetGetFunction(prop, &funcPtr);
@@ -169,7 +169,7 @@ __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src:
             BSScript_Internal_VDescTable_ctor(tmpParams, 1, 0);
             BSFixedString_assign_b11e0((char**)tmpParams[0], &g_strarg1);
             ((uint64_t*)tmpParams[0])[1] = prop->unk10;
-            sub_1414dd140(desc.params, tmpParams);
+            BSScript_Internal_VDescTable_Adopt(desc.params, tmpParams);
 
             NativeFunctionStub stub;  // src: GUESS (medium) stub for form check
             stub.refCount = 0;
@@ -183,7 +183,7 @@ __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src:
             stub.unk41 = 0;
             stub.unk44 = desc.unk24;
             BSFixedString_ctor_b1040(&stub.docString, &desc.docString);
-            sub_1414dd140(stub.params, desc.params);
+            BSScript_Internal_VDescTable_Adopt(stub.params, desc.params);
 
             long long funcPtr = 0;  // src: GUESS (medium) refcounted function object
             BSScript_PropertyTypeInfo_GetGetFunction(prop, &funcPtr);

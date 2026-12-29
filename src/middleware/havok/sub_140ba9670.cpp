@@ -74,7 +74,7 @@ extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned 
 extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
 extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
 extern "C" RefObj* hkpSerializedAgentNnEntry_ctor(void* mem);  // 140baae60
-extern "C" int sub_140ba9a60(void* a1, unsigned long long a2, unsigned long long a3, RefObj* a4);
+extern "C" int hkpSaveContactPointsUtil_serializeCollisionEntry(void* a1, unsigned long long a2, unsigned long long a3, RefObj* a4);  // 140ba9a60
 extern "C" long long hkpPhysicsSystemWithContacts_addContact(void* a1, char* a2);  // 140ba66a0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
@@ -120,7 +120,7 @@ extern "C" void sub_140ba9670(Opaque_140ba9670_a1* a1, char** a2, int a3, Opaque
                         Struct_140ba9670_mem* mem = (Struct_140ba9670_mem*)alloc->blockAlloc(0x170);
                         mem->unk08 = 0x170;
                         RefObj* obj = hkpSerializedAgentNnEntry_ctor(mem);
-                        if (!sub_140ba9a60(a1, *(unsigned long long*)(base + offset), ctx_10->unkC8, obj)) {
+                        if (!hkpSaveContactPointsUtil_serializeCollisionEntry(a1, *(unsigned long long*)(base + offset), ctx_10->unkC8, obj)) {
                             hkpPhysicsSystemWithContacts_addContact(a4, (char*)obj);
                         }
                         hkReferencedObject_RemoveReference(obj);

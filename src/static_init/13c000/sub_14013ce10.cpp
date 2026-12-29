@@ -23,7 +23,7 @@ static_assert(sizeof(Record) == 0x58, "record size");
 }  // namespace
 
 extern "C" void* std_vector_T8_ctor(void* self, const void* other);  // 14013edd0: copy constructor of the vector
-extern "C" void sub_14013c6e0(Record* first, Record* last);          // destroys a range of records
+extern "C" void UI_MarkdownText_DestroyRecordRange(Record* first, Record* last);  // 14013c6e0: destroys a range of records
 
 extern "C" void sub_14013ce10(void* self, const Record* first, const Record* last, Record* to) {
     for (const Record* from = first; from != last; ++from, ++to) {
@@ -40,5 +40,5 @@ extern "C" void sub_14013ce10(void* self, const Record* first, const Record* las
         to->unk48 = from->unk48;
         to->unk50 = from->unk50;
     }
-    sub_14013c6e0(to, to);
+    UI_MarkdownText_DestroyRecordRange(to, to);
 }

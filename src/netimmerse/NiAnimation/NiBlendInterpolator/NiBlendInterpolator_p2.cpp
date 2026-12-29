@@ -38,7 +38,7 @@ extern "C" void NiInterpolator_LoadBinary();  // 140f6cbb0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void EHVectorConstructorIterator(void* p, unsigned long long elemSize, unsigned long long count,
                                             void (*ctor)(void*), void (*dtor)(void*));
-extern "C" void sub_140f5d440(void*);
+extern "C" void NiBlendInterpolator_InterpArrayItem_ctor(void*);  // 140f5d440
 extern "C" void NiPointer_DecRefAndRelease(void*);  // 140f5d460
 extern "C" NiObject* NiStream_ResolveLinkID(NiStream* a2);  // 140ee5310
 extern "C" MemoryManager DAT_14369a810;
@@ -89,7 +89,7 @@ void* NiBlendInterpolator::LoadBinary(BSStream* stream /* src: GUESS (medium) */
     if (block) {
         *block = count;
         entries = (char*)(block + 1);
-        EHVectorConstructorIterator(entries, 0x20, count, sub_140f5d440, NiPointer_DecRefAndRelease);
+        EHVectorConstructorIterator(entries, 0x20, count, NiBlendInterpolator_InterpArrayItem_ctor, NiPointer_DecRefAndRelease);
     }
     this->interpArray = entries;
     rd((char*)stream, &this->weightThreshold, 4);

@@ -1,6 +1,7 @@
 // name: bnet::EngineStream::~EngineStream  // src: GUESS (confidence: low) (scalar deleting destructor: an array of two items at +f8, then the stream)
 // Destroys the object; bit 0 of flags: also frees it.
 #include <stddef.h>
+#include "global_names.h"
 
 struct Buffer {
     char bytes[0x40];
@@ -20,7 +21,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* items, size_t size, size_t 
 
 extern "C" EngineStream* sub_1412faca0(EngineStream* self, unsigned flags) {
     CRT_EHVectorDestructorIterator(self->buffers, sizeof(Buffer), 2, bnet_JobShard_dtor_f9f20);
-    self->vtbl = DAT_141ae63e8;
+    self->vtbl = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor(self);
     if (flags & 1)
         operator_delete_sized(self, sizeof(EngineStream));

@@ -39,7 +39,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" float sub_14068c020(Actor* actor);
+extern "C" float Actor_GetCachedDPS(Actor* actor);  // 14068c020
 extern "C" void* HitData_ctor_ef7d0(void* rec);  // 1407ef7d0
 extern "C" void HitData_InitializeHitData_f01a0(HitData* rec, TESObjectREFR* attacker, TESObjectREFR* target, float power);  // 1407f01a0
 extern "C" void HitData_ctor_ef9e0(void* rec);  // 1407ef9e0
@@ -96,7 +96,7 @@ void CombatBehaviorAttackLow::Update() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&target_handle, &target_ref);
         target = target_ref;
     }
-    float power = sub_14068c020(attacker);  // src: GUESS (medium)
+    float power = Actor_GetCachedDPS(attacker);  // src: GUESS (medium)
     float chance = target->IsFleeing() ? fCombatLowFleeingTargetHitPercent : fCombatLowTargetHitPercent;  // src: GUESS (medium)
     if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);

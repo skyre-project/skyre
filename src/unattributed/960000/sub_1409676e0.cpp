@@ -1,4 +1,4 @@
-// name: GetStaticVectorTable  // src: GUESS (confidence: low) (thread-safe guarded init builds three ctor/array pairs, registers atexit dtor, returns static table)
+// name: RaceSexMenuEvent::GetNameChangedEventSource  // src: GUESS (confidence: medium) (static event source; ChangeName sends to it and BGSSaveLoadManager's NameChangedEvent sink registers there)
 // Magic-static accessor: constructs a table of three (vector-ctor, array) pairs plus counters at 0x143258590; registers atexit dtor.
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) int boot_tls2a08;

@@ -27,7 +27,7 @@ struct Struct_140e3b030_cursor {
 };
 static_assert(sizeof(Struct_140e3b030_cursor) == 0x48, "Struct_140e3b030_cursor layout");
 }
-extern "C" unsigned long long* sub_140e40730(IntervalRangeArray* c, void* out, void* key);
+extern "C" unsigned long long* GRangeDataArray_GetIteratorByNearestIndex(IntervalRangeArray* c, void* out, void* key);  // 140e40730
 
 // sub_140e3b030  name: Scaleform::Render::Text::Paragraph::FormatRunIterator::FormatRunIterator  // src: FO4_PDB (??0FormatRunIterator@Paragraph@Text@Render@Scaleform@@QEAA@AEBV?$RangeDataArray@V?$Ptr@VTextFormat@Text@Render@Scaleform@@@Scaleform@@V?$ArrayLH@V?$RangeData@V?$Ptr@VTextFormat@Text@Render@Scaleform@@@Scaleform@@@Scaleform@@$01UArrayDefaultPolicy@2@@2@@4@AEBVTextBuffer@1234@_K@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 2.4 above the next one)
 // sub_140e3b030: initialize range cursor via sub_140e40730 and clamp against key a4
@@ -39,7 +39,7 @@ uint64_t* Scaleform__Render__Text__Paragraph__FormatRunIterator::FormatRunIterat
     cursor->unk10 = 0;
     cursor->unk18 = 0;
     cursor->unk20 = (uint64_t)buffer;
-    sub_140e40730(buffer, &cursor->unk28, (void*)key);  // BSTArrayBase::GetClampedIterator (known name)
+    GRangeDataArray_GetIteratorByNearestIndex(buffer, &cursor->unk28, (void*)key);  // BSTArrayBase::GetClampedIterator (known name)
     cursor->unk38 = extra;
     cursor->unk40 = 0;
     int64_t idx = cursor->unk30;  // src: GUESS (medium)

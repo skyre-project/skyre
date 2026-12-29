@@ -25,7 +25,7 @@ static_assert(offsetof(Struct_1415cebc0_entry, flag60) == 0x60, "flag60 offset")
 static_assert(offsetof(Struct_1415cebc0_entry, extra) == 0x64, "extra offset");
 }  // namespace
 
-extern "C" void* sub_1415cffd0(int a, void* b, int c, unsigned int d);
+extern "C" void* RequestMarketplaceCategoryItems(int a, void* b, int c, unsigned int d);  // 1415cffd0
 extern "C" unsigned int DAT_14369adc0;  // number of entries in the table
 extern "C" void* DAT_14369adb0;  // pointer to the array of entry pointers
 
@@ -67,5 +67,5 @@ extern "C" void* sub_1415cebc0(int kind /* src: GUESS (high) */, long long** own
     void* data = entry;
     if (entry->capacity >= 0x10)
         data = entry->heapData;
-    return sub_1415cffd0(entry->kind, data, 0, entry->extra);
+    return RequestMarketplaceCategoryItems(entry->kind, data, 0, entry->extra);
 }

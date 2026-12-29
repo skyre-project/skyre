@@ -82,7 +82,7 @@ extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" void GFxValue_ctor_fcc30(void* self, void* p);  // 140cfcc30
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" void sub_140d4fb80(int* self);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" void GFxTextFormat_InitByDefaultValues(char* self);  // 140dff030
 extern "C" void GFxTextParagraphFormat_InitByDefaultValues(char* self);  // 140dff170
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(void* self, void* src);  // 140e45180
@@ -196,7 +196,7 @@ extern "C" GFxDrawTextImpl* sub_14117f660(GFxDrawTextImpl* self, BSTask* task) {
     GFxTextParagraphFormat_FreeTabStops((char*)&o2);
 
     if (o.v20)
-        sub_140d4fb80((int*)o.v20);
+        GFxFontHandle_Release((int*)o.v20);
     if (o.v19)
         GRefCountNTSImpl_Release((void*)o.v19);
 

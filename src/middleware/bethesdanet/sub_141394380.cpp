@@ -133,7 +133,7 @@ extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0: AcquireSRWLock
 extern "C" void bnet_SharedMutex_lock_shared(void* lock);  // 141382200: AcquireSRWLockShared
 extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250: ReleaseSRWLockExclusive
 extern "C" void bnet_SharedMutex_unlock_shared(void* lock);  // 141382260: ReleaseSRWLockShared
-extern "C" void sub_141390450(bnet::AsyncOperation* self);  // constructor
+extern "C" void bnet_Subscription_ctor(bnet::AsyncOperation* self);  // 141390450: constructor
 extern "C" bnet::AsyncOperationProxy* bnet_AsyncOperationProxy_ctor_ed4b0(bnet::AsyncOperationProxy* self, bnet::AsyncOperation* operation);  // 1412ed4b0: constructor
 extern "C" bnet::AsyncOperationProxy* bnet_AsyncOperationProxy_ctor_b3440(bnet::AsyncOperationProxy* self, bnet::AsyncOperationProxy* other);  // 1412b3440: move constructor
 extern "C" void std_shared_ptr_dtor_84e80(bnet::LinkNode* self);  // 141284e80: destructor
@@ -141,7 +141,7 @@ extern "C" void bnet_DeleteObject_8bdd0(void* operation);  // 14138bdd0: deletes
 extern "C" void bnet_DeleteObject_8be50(void* operation);  // 14138be50: deletes a FailedOperation (the posted task)
 extern "C" void bnet_DeleteConnection_8bf50(void* socket);  // 14138bf50: deletes a socket
 extern "C" msvc::SharedPointer* bnet_unknown_GetShared(const Address* self, msvc::SharedPointer* result);  // 141305a60: a copy of the shared pointer at +18
-extern "C" msvc::SharedPointer* sub_141305700(const Address* self, msvc::SharedPointer* result);  // a copy of the shared pointer at +08
+extern "C" msvc::SharedPointer* bnet_SharedOperation_GetUser(const Address* self, msvc::SharedPointer* result);  // 141305700: a copy of the shared pointer at +08
 extern "C" void* bnet_BethesdaNetClientHandle_Make_Forward(void* self, SocketOptions* options, Executor* executor, long long* unk, bnet::MessageCallback* callback);  // 14141d320: socket constructor
 extern "C" void DestroyObject_98770(void* functor);  // 141398770: destroys the socket lambda in its buffer
 extern "C" void bnet_std_detail_FunctionImpl_DestroyInBuffer_98730(void* functor);  // 141398730: destroys the connect lambda in its buffer
@@ -190,17 +190,17 @@ __forceinline bnet::AsyncOperationProxy* FailAtOnce(bnet::AsyncOperationProxy* r
     FailedOperation* operation = (FailedOperation*)g_bnet_ModDetails_dtor_pItem(sizeof(FailedOperation));
     operation->error = 0;
     operation->unk10 = 0;
-    operation->vtbl = DAT_141b006c0;
+    operation->vtbl = bnet_BaseCallbackJob_Job_vftable;
     operation->unk18 = 0;
     operation->unk20 = *unk1;
     callback->vtbl->CopyTo(callback, &operation->callback);
     bnet_SharedMutex_ctor(&operation->lock);
     operation->vtbl = DAT_141b00700;
-    sub_141390450(&operation->async);
-    operation->vtbl = DAT_141b00740;
-    operation->async.vtbl = DAT_141b00780;
+    bnet_Subscription_ctor(&operation->async);
+    operation->vtbl = bnet_FailedOperation_vftable;
+    operation->async.vtbl = bnet_FailedOperation_vftable_for_Observable;
 
-    bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Notifications product ID not configured");
+    bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Notifications product ID not configured");
     ((const FailedOperationVtbl*)operation->vtbl)->SetError(operation, 0x2000000000003);
 
     void* id = operation->async.id;
@@ -251,7 +251,7 @@ __forceinline void ReplaceSocket(Connection* self, const Address* address, Setti
     callback.callable.object = functor;
     callback.callable.deleter = DestroyObject_98770;
     ClearResult(&callback);
-    callback.vtbl = DAT_141ae7b00;
+    callback.vtbl = bnet_Callback_void_t_Message_vftable;
     void* socket = bnet_BethesdaNetClientHandle_Make_Forward(memory, &options, executor, &unk, &callback);
     if (callback.params.message.first) {
         bnet::Free(callback.params.message.first);
@@ -286,7 +286,7 @@ extern "C" bnet::AsyncOperationProxy* sub_141394380(Connection* self, bnet::Asyn
     msvc::SharedPointer connection;
     LockSelf(&connection, self);
     msvc::SharedPointer sessionTemp;
-    msvc::SharedPointer* session = sub_141305700(address, &sessionTemp);
+    msvc::SharedPointer* session = bnet_SharedOperation_GetUser(address, &sessionTemp);
     ConnectLambda lambda;
     bnet::CopyShared(&lambda.session, session);
     lambda.connection.object = nullptr;
@@ -304,7 +304,7 @@ extern "C" bnet::AsyncOperationProxy* sub_141394380(Connection* self, bnet::Asyn
     ConnectLambda movedAgain;
     movedAgain.MoveFrom(&moved);
     bnet::MessageCallback callback;
-    callback.vtbl = DAT_141ae7ae8;
+    callback.vtbl = bnet_detail_CallbackImpl_1_void_t_Message_vftable;
     ConnectFunctor* functor = (ConnectFunctor*)callback.callableBuffer;
     functor->lambda.MoveFrom(&movedAgain);
     functor->vtbl = DAT_141b00c78;
@@ -312,7 +312,7 @@ extern "C" bnet::AsyncOperationProxy* sub_141394380(Connection* self, bnet::Asyn
     callback.callable.deleter = bnet_std_detail_FunctionImpl_DestroyInBuffer_98730;
     sub_141391370(&movedAgain);
     ClearResult(&callback);
-    callback.vtbl = DAT_141ae7b00;
+    callback.vtbl = bnet_Callback_void_t_Message_vftable;
     bnet_BethesdaNetClient_Connect(self->socket.object, result, address, settings, unk1, &callback);
     bnet_Callback_dtor_03d50(&callback);
     sub_141391370(&moved);

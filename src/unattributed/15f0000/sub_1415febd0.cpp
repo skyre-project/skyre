@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1415febd0_vftable_2) == 0xC0, "Struct_1415febd0_vfta
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c1cc0_extraArg;
 
-extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 extern "C" char vtbl_141b59cc8[];
 
 namespace {
@@ -125,7 +125,7 @@ extern "C" void sub_1415febd0(UIMenu* self) {
         UIColumn* focusCol = self->colsBegin[newIdx];  // src: GUESS (medium) (column receiving focus)
         (*(void(__fastcall**)(UIColumn*, bool))((Struct_1415febd0_vftable*)focusCol->vftable)->unkC0)(focusCol, true);
 
-        sub_1415c1cc0(3, "UIMenuFocus", nullptr, nullptr);
+        SendMarketplaceEvent_c1cc0(3, "UIMenuFocus", nullptr, nullptr);
 
         float step = self->stepSize;  // src: GUESS (medium) (scroll step per column)
         float total = (float)(unsigned int)self->totalCols;  // src: GUESS (low) (total column count as float)

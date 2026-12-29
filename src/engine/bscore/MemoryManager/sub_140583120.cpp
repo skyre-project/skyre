@@ -20,7 +20,7 @@ struct Struct_140583120_obj {
 static_assert(sizeof(Struct_140583120_obj) == 0x40, "Struct_140583120_obj layout");
 }
 
-extern "C" bool sub_140591b80(int);
+extern "C" bool BSPlatform_IsErrorResult(int);  // 140591b80
 extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int, void*, unsigned int, bool);  // 140587640
 extern "C" void sub_1405838b0(void*, const char*, void*);
 extern "C" void* DAT_143210e40;
@@ -47,7 +47,7 @@ extern "C" bool sub_140583120(void** ctrlHandle /* src: GUESS (high) */) {
     CtrlRelease g;  // src: GUESS (medium) (scope guard releasing the control block)
     g.a = ctrlHandle;
     Struct_140583120_obj* obj = (Struct_140583120_obj*)*ctrlHandle;  // src: GUESS (medium) (object pointer from handle)
-    bool result = sub_140591b80(obj->unk18) == 0;  // src: GUESS (medium)
+    bool result = BSPlatform_IsErrorResult(obj->unk18) == 0;  // src: GUESS (medium)
     if (obj->unk18 == 0x1D)
         result = true;
     unsigned int id = obj->unk24;  // src: GUESS (medium) (lookup key)

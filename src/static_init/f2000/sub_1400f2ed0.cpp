@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1400f2ed0_base) == 0x2A0C, "Struct_1400f2ed0_base la
 extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
 extern "C" void BSTHashMap_Insert_d54e0(void* a, void* b, void* c, void* d);  // 1411d54e0
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
-extern "C" __int64 sub_141220970(char a1, __int64 a2);
+extern "C" __int64 MovementArbiter_RegisterSaveType(char a1, __int64 a2);  // 141220970
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -73,7 +73,7 @@ extern "C" int sub_1400f2ed0(void) {
         v4 = (void**)&DAT_143350ae8;
         BSTHashMap_Insert_d54e0(MovementControllerAI_LoadSet_static_data_3, v0, &v4, &v3);
         DAT_143350ae8 = (void*)AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_vftable;
-        sub_141220970(3, (__int64)v0);
+        MovementArbiter_RegisterSaveType(3, (__int64)v0);
     } catch (...) {
         throw;
     }

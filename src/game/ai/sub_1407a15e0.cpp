@@ -1,4 +1,4 @@
-// name: AIEntryList::AddEntry  // src: GUESS (confidence: low) (builds a two-string temporary with flags=8 and registers it into self+0x110 via sub_1407a20d0)
+// name: MovementControllerActiveSetDescription::AddAgent  // src: LE_MAP (matched by reading the code, confidence: high: agent type, state name and buffer appended to the agent array of set descriptions)
 // sub_1407a15e0: build temporary entry (flags=8) and register at +0x110
 #include <stdint.h>
 
@@ -16,7 +16,7 @@ struct Opaque_1407a15e0_extra;
 
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" unsigned int sub_1407a20d0(void* a1, void* a2);
+extern "C" unsigned int BSTArray_Add_a20d0(void* a1, void* a2);  // 1407a20d0
 
 namespace {
 struct StrHolder {
@@ -48,5 +48,5 @@ extern "C" void sub_1407a15e0(Struct_1407a15e0_self* self /* src: GUESS (medium)
                               Opaque_1407a15e0_extra* extra /* src: GUESS (low) */) {
     // Entry is a temporary; its string holders are released when it goes out of scope.
     Entry e(first, second, (void*)extra);
-    sub_1407a20d0(&self->unk110, &e.s1.data);
+    BSTArray_Add_a20d0(&self->unk110, &e.s1.data);
 }

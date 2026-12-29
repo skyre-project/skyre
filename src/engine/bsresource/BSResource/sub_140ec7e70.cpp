@@ -1,4 +1,4 @@
-// name: BSResource::ScopedTableAccess::ScopedTableAccess  // src: GUESS (confidence: low) (constructor taking a lock guard on a global, zeroes 0xb0-byte body, stores guarded object at +0xb8)
+// name: BSResource::ScopedTableAccess::ScopedTableAccess  // src: GUESS (confidence: medium) (takes the write lock of the global archive index and sets up an empty tree cursor for the scope)
 // sub_140ec7e70 -- ctor: takes a lock/ref guard on the global at DAT_14331b4c0 (guard ctor sub_140ed7870,
 // guard dtor sub_140ed78a0 runs only on unwind), zeroes the 0xb0-byte body at +8, runs its array
 // initialiser sub_140ec9bc0, and remembers the guarded object at +0xb8.

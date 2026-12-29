@@ -127,7 +127,7 @@ extern "C" void TESWorldSpace_ReleaseLowResMaxHeightData(void*);  // 140312140
 extern "C" int TES_FreeExteriorBuffer(TES* self, bool b, void* cell);  // 1401ab800
 extern "C" bool TESObjectCELL_IsReferenceListLocked(void* o);  // 1402c9600
 extern "C" void BSTextureDB_PurgeUnusedTextures(int v);  // 140fd6590
-extern "C" void sub_140291f50(void* p);
+extern "C" void BGSLargeRefData_DemoteAllLargeRefs(void* p);  // 140291f50
 extern "C" long long TESWorldSpace_GetPortalGraph(void* cell);  // 14030f610
 extern "C" void sub_1402caf00(TESObjectCELL* a, long long b);
 extern "C" void TESObjectCELL_AttachToPortalGraph(TESObjectCELL* a);  // 1402bd290
@@ -200,7 +200,7 @@ extern "C" void TESObjectCELL_AttachModels(TESObjectCELL* obj, unsigned char fla
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* obj);  // 1402bee00
 extern "C" void* TESObjectCELL_UpdateManagedNodeTransforms(TESObjectCELL* self);  // 1402ba5d0
 extern "C" void* GridCellArray_UpdateManagedNodeTransforms(GridCellArray* self);  // 140227810
-extern "C" float sub_1402ad340(TESObjectLAND* self);
+extern "C" float TESObjectLAND_GetFadeAmount(TESObjectLAND* self);  // 1402ad340
 namespace {
 // Struct_1401a45c0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a45c0_target {
@@ -369,7 +369,7 @@ extern "C" void bhkWorld_IncRefCount(void* p);  // 14104df50
 extern "C" void sub_14104e020(void* p);
 extern "C" void bhkWorld_EndDeferredOperation(bhkWorld* obj, bool flag);  // 14104e030
 extern "C" void bhkWorld_StopBatchingAdds(bhkWorld* obj, char flag);  // 14104df60
-extern "C" void sub_140516b80(void);
+extern "C" void BGSTerrainManager_ShowLOD(void);  // 140516b80
 extern "C" void BGSTerrainChunk_AttachWater_On(void);  // 140516bc0
 extern "C" long long TESWorldSpace_AttachPortalGraph(void* p);  // 14030fc40
 extern "C" long long TESWorldSpace_DetachPortalGraph(void* p);  // 14030fca0
@@ -556,7 +556,7 @@ void TES::SetWorldSpace(TESWorldSpace* cell /* src: GUESS (medium) */, char rese
         }
         TESWorldSpace* oldCellPtr = this->worldSpace;  // src: GUESS (medium) (previous current cell)
         if (oldCellPtr) {
-            sub_140291f50(&oldCellPtr->largeRefData);
+            BGSLargeRefData_DemoteAllLargeRefs(&oldCellPtr->largeRefData);
             TESWorldSpace* oldCellReload = this->worldSpace;  // src: GUESS (low) (re-read of previous cell)
             if (oldCellReload) oldSkyCell = (long long)oldCellReload->GetSkyCell();
         }
@@ -1276,7 +1276,7 @@ bool TES::IsCellLandPartiallyLoaded(int hi /* src: GUESS (low) */, unsigned shor
     if (!cell) return false;
     TESObjectLAND* land = cell->GetLand();  // cell -> land (TESObjectCELL::GetLand) (src: GUESS (low))
     if (!land) return false;
-    return sub_1402ad340(land) < 1.0f;  // src: GUESS (low)
+    return TESObjectLAND_GetFadeAmount(land) < 1.0f;  // src: GUESS (low)
 }
 
 // sub_1401a45c0  name: TES::LoadGridCellIfInBounds  // src: GUESS (confidence: low) (forwards to ExteriorGridLoader::TES_LoadGridCell)
@@ -1697,7 +1697,7 @@ void TES::CullGridCells(unsigned char flag /* src: GUESS (medium) */) {
         if (flag != 0) {
             BGSTerrainChunk_AttachWater_On();
         } else {
-            sub_140516b80();
+            BGSTerrainManager_ShowLOD();
         }
     } else {
         if (flag != 0) {
@@ -1705,7 +1705,7 @@ void TES::CullGridCells(unsigned char flag /* src: GUESS (medium) */) {
             BGSTerrainChunk_AttachWater_On();
         } else {
             bhkWorld_StopBatchingAdds((bhkWorld*)*ExteriorCellSingleton_pInstance, 0);
-            sub_140516b80();
+            BGSTerrainManager_ShowLOD();
         }
     }
     if (self->worldSpace != nullptr) {

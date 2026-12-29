@@ -47,14 +47,14 @@ extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" char DAT_14331c670[];
 extern "C" void* vtbl_1417efb40;
 extern "C" void* vtbl_1417e1408;
-extern "C" void sub_14173c080(void);
+extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" BaseExtraList* ExtraDataList_ctor(char* self);  // 140157420
 extern "C" void ExtraDataList_SetOwnership(char* self, TESForm* p);  // 14015fda0
 extern "C" BGSPickupPutdownSounds* GetPickupSoundFromForm(TESBoundObject* a1);  // 1401db800
-extern "C" void sub_1401e64c0(TESObjectREFR* a1, bool a2);
+extern "C" void TESForm_SetEmpty(TESObjectREFR* a1, bool a2);  // 1401e64c0
 extern "C" void TESLeveledList_CalculateCurrentFormList(long long* param_1, unsigned short param_2, unsigned short param_3, long long param_4, int param_5, unsigned char param_6);  // 1401e90f0
-extern "C" void sub_1401eec60(NiObject* a1, void* a2);
+extern "C" void BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(NiObject* a1, void* a2);  // 1401eec60
 extern "C" void BSTEventSource_Event_SendEvent_eef20(void* a1, void* a2);  // 1401eef20
 extern "C" void* TESHarvestedEvent_GetEventSource(void);  // 1401ef160
 extern "C" void InventoryChanges_AddObjectsToReference(void* a1, void* a2, bool a3);  // 14023bee0
@@ -138,7 +138,7 @@ __forceinline char* SoundOfHarvest(TESProduceForm* produce) {
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
             BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-            crt_atexit(sub_14173c080);
+            crt_atexit(DestroyDefaultObjectManagerAtExit);
             crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
     }
@@ -194,7 +194,7 @@ __forceinline void ShowAsHarvested(TESObjectREFR* plant) {
     NiSwitchNode* const states = root->children.freeIdx ? *(NiSwitchNode**)root->children.data : nullptr;
     bool harvested = (plant->formFlags & kHarvested) != 0;
     if (!states || (char*)states->GetRTTI() != NiSwitchNode_ms_RTTI) {
-        sub_1401eec60(root, &harvested);
+        BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(root, &harvested);
         return;
     }
     if (states->children.size == 2) {
@@ -241,7 +241,7 @@ bool TESProduceForm::HandleActivate(TESObjectREFR* plant /* src: GUESS (high) */
 
     const unsigned kChangedHarvested = 1 << 21;
     plant->AddChange(kChangedHarvested);
-    sub_1401e64c0(plant, true);
+    TESForm_SetEmpty(plant, true);
     ShowAsHarvested(plant);
     return true;
 }

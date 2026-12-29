@@ -55,9 +55,9 @@ extern char vtbl_1417df548[];  // BaseFormComponent::vftable
 extern int DAT_1421a3804;
 extern long long DAT_1421a3808;
 extern long long DAT_1421a3c60;
-void sub_1401e7540(void*);
+void BSTHashMap_unsigned_int_TESForm_dtor(void*);
 void BSTScatterTableKernel_NoOpFunctor_e7cd0(void*, void*);
-void sub_1401e7600(void*);
+void BSTHashMap_BSFixedString_TESForm_dtor(void*);
 void BSFixedString_Release(void*);
 void operator_delete_sized(void*, unsigned);  // sized operator delete
 }
@@ -255,7 +255,7 @@ extern "C" void TESForm_SetDestroyed(TESObjectREFR* ref, bool b);  // 1401e6520
 extern "C" void BGSDestructibleObjectForm_FindModelSwapNodes(TESForm* self, void* node, void* outArr);  // 1401d4fe0
 extern "C" char sub_1402f5930(void* ref);
 extern "C" void TESObjectREFR_SetUnderwater(TESObjectREFR* ref, bool b);  // 1402f5950
-extern "C" void sub_14017fcd0(TESObjectREFR* ref, void*, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* ref, void*, bool b);  // 14017fcd0
 extern "C" void ExtraDataList_SetModelSwap(void* list, void* model, void* base);  // 14016fab0
 extern "C" void ExtraDataList_RemoveSavedHavokData(void* list);  // 1401701b0
 extern "C" void bhkWorld_Activate(BSFadeNode* node, int a, bool b, int c);  // 14104cd50
@@ -275,7 +275,7 @@ extern "C" int BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(TESForm* se
 extern "C" float BSRandom_Float(float lo, float hi);  // 1401d6e40
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* idPtr, void* outSmartPtr);  // 14017ed00
 extern "C" Struct_1401d36e0* Explosion_SpawnExplosion(void* spawnInfo);  // 1407e42b0
-extern "C" float sub_140261290(void* p);
+extern "C" float BGSExplosion_GetOuterRadius(void* p);  // 140261290
 extern "C" float sub_1401d5de0(TESForm* self, unsigned char pct, float a, float b, void** outNode);
 extern "C" void CombatThreatMap_AddThreat_64710(void* p, TESObjectREFR* ref, Struct_140864710* node, float f);
 extern "C" void CombatThreatMap_RemoveThreat(void* p, TESForm* ref);  // 140864490
@@ -436,7 +436,7 @@ void* TESForm::Destruct() {
             core7_tlsAllocTag = 0x65;
             long long singletonA = TESForm_pAllForms;  // src: GUESS (medium)
             if (singletonA != 0) {
-                sub_1401e7540((void*)(singletonA + 8));
+                BSTHashMap_unsigned_int_TESForm_dtor((void*)(singletonA + 8));
                 operator_delete_sized((void*)singletonA, 0x30);
                 TESForm_pAllForms = 0;
             }
@@ -462,7 +462,7 @@ void* TESForm::Destruct() {
                 }
                 singletonB->unk0C = 0;
                 singletonB->unk10 = 0;
-                sub_1401e7600((void*)((long long)singletonB + 8));
+                BSTHashMap_BSFixedString_TESForm_dtor((void*)((long long)singletonB + 8));
                 operator_delete_sized(singletonB, 0x30);
                 TESForm_pAllFormsByEditorID = 0;
             }
@@ -637,9 +637,9 @@ TESForm* TESForm::CreateDuplicateForm_1401e51a0(void* unused__p, void* map__p) {
     return clone;
 }
 
-// sub_1401d93c0  name: TESForm::GetOpenCloseData  // src: GUESS (confidence: low) (switches on form type; returns per-type sub-object at +0x88 or +0xB0; caller handles open/close anim)
+// sub_1401d93c0  name: BGSOpenCloseForm::GetAsOpenCloseForm  // src: LE_MAP (matched by reading the code, confidence: high: returns the open-close part of activator, door or container form; LE map and FO4 PDB name)
 // sub_1401d93c0: for form types 0x18/0x1D return the sub-object at +0x88, for 0x1C the one at +0xB0, else null.
-char* TESForm::GetOpenCloseData() {
+char* TESForm::GetAsOpenCloseForm() {
     SKD_FN(1401d93c0);
     if (this) {
         switch (this->formType) {
@@ -729,9 +729,9 @@ void TESForm::SetFlagBit19(bool enable /* src: GUESS (high) */) {
         this->formFlags = flags & ~0x80000u;
 }
 
-// sub_140640050  name: TESForm::CreateEnchantmentObject  // src: GUESS (confidence: low) (allocates 0xC0 object, looks up form by index, registers with parent and data handler; callers are e)
+// sub_140640050  name: MagicItemCreationHelpers::CreateNewEnchantment  // src: GUESS (confidence: medium) (builds 0xC0 enchantment from effect array, sibling of CreateNewPotion; passed to FindOrCreateCreatedObject for weapon and armor)
 // Allocates and initializes a 0xC0 quest/scene object, registering it with the parent and global manager.
-TESForm* TESForm::CreateEnchantmentObject(bool useAlt /* src: GUESS (low) */) {
+TESForm* TESForm::CreateNewEnchantment(bool useAlt /* src: GUESS (low) */) {
     SKD_FN(140640050);
     BGSExplosion* obj = (BGSExplosion*)((new AllocatedObj()));  // src: GUESS (high) new AllocatedObj result
     TESForm* form = BGSDefaultObjectManager_GetDefaultObject(((unsigned int)useAlt ^ 1u) + 0xC6);  // src: GUESS (medium) looked-up form by index
@@ -779,8 +779,8 @@ unsigned TESForm::AddItem_1406bce30(u64* value /* src: GUESS (low) */) {
     return idx;  // src: GUESS (low)
 }
 
-// sub_1401e5ee0  name: TESForm::SetHandlePendingFlag  // src: GUESS (confidence: low) (sets or clears bit 0x20000 at +0x10; caller ProcessPendingHandles suggests a handle-state flag)
-void TESForm::SetHandlePendingFlag(bool enable /* src: GUESS (medium) */) {
+// sub_1401e5ee0  name: TESForm::SetNeedToChangeProcess  // src: LE_MAP (matched by reading the code, confidence: high: sets formFlags 0x20000, used by the process change list; same place in LE map's flag setter order)
+void TESForm::SetNeedToChangeProcess(bool enable /* src: GUESS (medium) */) {
     SKD_FN(1401e5ee0);
     void* self = (void*)this;
     uint32_t* flags = reinterpret_cast<uint32_t*>((uint32_t*)&((TESForm*)self)->formFlags);  // src: GUESS (medium)

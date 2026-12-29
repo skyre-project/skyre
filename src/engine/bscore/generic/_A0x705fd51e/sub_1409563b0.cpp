@@ -49,8 +49,8 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" long long MagicItemList_GetSelectedItem(void* a1);  // 140956c10
 extern "C" int TESShout_GetHighestKnownVariation(TESShout* a1);  // 140387da0
 extern "C" int TESShout_GetHighestVariation(TESShout* a1);  // 140387e20
-extern "C" long long sub_14073e720();
-extern "C" long long sub_14073e690(char a1);
+extern "C" long long ShoutMastered_NotifyOfShoutMastered();  // 14073e720
+extern "C" long long WordUnlocked_NotifyOfWordUnlocked(char a1);  // 14073e690
 extern "C" void TESForm_SetUnlockedFlag(void* p, bool b);  // 1401e6190
 extern "C" long long MagicItemList_Update_Impl(void* a, TESObjectREFR* b);  // 140956ef0
 extern "C" void GFxValue_ctor_75550(void* p);  // 140575550
@@ -111,7 +111,7 @@ extern "C" long long sub_1409563b0(SpendSoulCallback* self /* src: GUESS (medium
                             }
                             if (unlocked == (unsigned int)TESShout_GetHighestVariation((TESShout*)shout)) {
                                 UIUtils_PlayMenuSound_920a0(str_UIShoutLearnAll);
-                                sub_14073e720();
+                                ShoutMastered_NotifyOfShoutMastered();
                             } else {
                                 UIUtils_PlayMenuSound_920a0(str_UIShoutLearnSingle);
                             }
@@ -123,7 +123,7 @@ extern "C" long long sub_1409563b0(SpendSoulCallback* self /* src: GUESS (medium
                             ArrGuard guard(args.buf);  // src: GUESS (medium)
                             args.count = 1;
                             FxValue_AssignAndInvokeCall(owner->uiMovie, str_DragonSoulSpent, (Provider*)&args, (void*)GFxValue_ctor_75550);
-                            sub_14073e690(unlocked == 0);
+                            WordUnlocked_NotifyOfWordUnlocked(unlocked == 0);
                             MagicItemList_Update_Impl(owner->itemList, (TESObjectREFR*)g_pPlayer);
                             return result;
                         }

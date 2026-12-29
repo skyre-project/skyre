@@ -1392,7 +1392,7 @@ struct Struct_1404f01e0;
 extern "C" float* CombatNavmeshSearchT_UpdateOrAddNode(AStarSearch* self, long long key, CombatNavSearchSource* src, float prio, float extra);  // 1404e9880
 extern "C" float CombatPathingSearchPolicyStandard_CalculateCost(CombatNavmeshSearchParams* self, char* segStart, Struct_1404e9880* segEnd);  // 1408e3fc0
 extern "C" void CombatNavmeshSearch_SetupSearch(CombatNavmeshSearchT* self);  // 1408e1ff0
-extern "C" char sub_1404e8bd0(CombatNavmeshSearch* self, NavmeshPathResult* arg2, Struct_1404f01e0* arg3, char flag);
+extern "C" char AStarSearch_BuildPath(CombatNavmeshSearch* self, NavmeshPathResult* arg2, Struct_1404f01e0* arg3, char flag);  // 1404e8bd0
 extern "C" void CombatNavmeshSearchT_FlattenHitList(long long param_1, long long param_2, long long param_3, long long param_4);  // 1404e8990
 extern "C" unsigned BSTScrapArray_Push_e9760(char* self, char* e);  // 1404e9760
 extern "C" int CombatPathingGoalPolicyFindTargetLocation_GetClassType(void*);  // 1408610a0
@@ -1770,7 +1770,7 @@ struct FunctorGuard {
 
 }
 extern "C" bool CombatPathingGoalPolicyFindTargetLocation_IsGoal(void* self, unsigned short* p);  // 14085d150
-extern "C" void sub_14089c980(void* p);
+extern "C" void CombatPathingSearchPolicyFlank_dtor(void* p);  // 14089c980
 extern "C" void CombatPathingSearchPolicyFlank_Setup(char* a1, void* a2);  // 14089b040
 extern "C" void dtor_14089c3b0(void*);
 extern "C" void dtor_14089c3d0(void*);
@@ -1845,7 +1845,7 @@ extern "C" unsigned int CombatPathingGoalPolicyFindHideCover_StaticInit(void*); 
 extern "C" bool sub_140814fc0(unsigned short* a1, int64_t a2);
 extern "C" char DAT_14195e060[];
 extern "C" char DAT_14195dff8[];
-extern "C" int sub_1408c2230();
+extern "C" int CombatPathingGoalPolicyExitWater_GetClassType();  // 1408c2230
 extern "C" int CombatPathingGoalPolicyReturnToCombatArea_GetClassType();  // 1408c22c0
 extern "C" char DAT_1419629a8[];
 extern "C" char DAT_141962a50[];
@@ -1925,7 +1925,7 @@ unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFindTargetLocat
     stateChanged = 0;
     this->RebuildPathSegments();
     if (((CombatPathingRequest*)(*(char**)&this->request))->StartSearch((CombatNavmeshSearch*)this)) {
-        stateChanged = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, (unsigned char)(*(unsigned char*)((char*)this->request + 0xba) & 1));
+        stateChanged = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, (unsigned char)(*(unsigned char*)((char*)this->request + 0xba) & 1));
         if (stateChanged) goto L6;
         if (this->alternateGoalNode) {
             CombatNavmeshSearchT_FlattenHitList((long long)this, this->alternateGoalNode, (long long)(&this->nodeArray), (long long)(&this->linkArray));
@@ -2523,7 +2523,7 @@ unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyRetreat() {
         this->RebuildPathSegments();
         searchDriver = (char*)self->request;
         if ((*(unsigned char (**)(void*, long long))(*(char**)searchDriver + 0x40))(searchDriver, (long long)this)) {
-            handled = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)((long long)this + 0x170), (Struct_1404f01e0*)((long long)this + 0x190),
+            handled = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)((long long)this + 0x170), (Struct_1404f01e0*)((long long)this + 0x190),
                                     ((Struct_14088c2d0_unk168*)self->request)->unkBA & 1);
             if (!handled) {
                 CombatNavmeshSearchCandidate* pending = (CombatNavmeshSearchCandidate*)self->alternateGoalNode;  // src: GUESS (low)
@@ -2561,7 +2561,7 @@ unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyStandard() {
     moved = 0;
     this->RebuildPathSegments();
     if (((CombatPathingRequest*)(*(void**)&this->request))->StartSearch((CombatNavmeshSearch*)this)) {
-        moved = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)(&this->nodeArray), (Struct_1404f01e0*)(&this->linkArray), *(char*)((char*)this->request + 0xBA) & 1);
+        moved = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)(&this->nodeArray), (Struct_1404f01e0*)(&this->linkArray), *(char*)((char*)this->request + 0xBA) & 1);
         if (moved)
             goto LABEL_6;
         navData = (CombatNavmeshSearchCandidate*)this->alternateGoalNode;
@@ -2675,7 +2675,7 @@ unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFindAttackLocat
         handled = 0;
         this->RebuildPathSegments();
         if (((CombatPathingRequest*)this->request)->StartSearch((CombatNavmeshSearch*)this)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            handled = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, (unsigned char)(*(char*)&((BSPathingRequest*)this->request)->searchParameters.flags & 1));
+            handled = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, (unsigned char)(*(char*)&((BSPathingRequest*)this->request)->searchParameters.flags & 1));
             if (!handled) {
                 CombatNavmeshSearchCandidate* target = (CombatNavmeshSearchCandidate*)this->alternateGoalNode;  // src: GUESS (low) (pointer read at +0x1d0, then passed on)
                 if (target) {
@@ -3104,7 +3104,7 @@ unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFlankDistant() 
         this->RebuildPathSegments();
         void* stateObj = (void*)this->request;  // src: GUESS (low) (object at this+0x168, vtable-checked)
         if (((CombatPathingRequest*)stateObj)->StartSearch((CombatNavmeshSearch*)this)) {
-            stepFailed = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray,
+            stepFailed = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray,
                                        (unsigned char)(*(unsigned char*)((char*)this->request + 0xBA) & 1));
             if (!stepFailed) {
                 CombatNavmeshSearchCandidate* handler = (CombatNavmeshSearchCandidate*)this->alternateGoalNode;  // src: GUESS (low) (pointer at this+0x1D0, non-null check)
@@ -3252,7 +3252,7 @@ unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFlank() {
     this->RebuildPathSegments();
     target = (CombatPathingRequestGeneric*)*(char**)&this->request;
     if (!target->StartSearch((CombatNavmeshSearch*)this)) goto L21;
-    result = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, *(unsigned char*)((char*)this->request + 0xba) & 1);
+    result = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, *(unsigned char*)((char*)this->request + 0xba) & 1);
     if (!result) {
         link = (CombatNavmeshSearchCandidate*)this->alternateGoalNode;
         if (!link) goto L21;
@@ -3626,7 +3626,7 @@ bool CombatNavmeshSearchT::IsGoalNode(Opaque_140896bd0_request* request /* src: 
 // sub_140896c40  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@)
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicyFlank(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140896c40);
-    sub_14089c980(((Struct_140896c40_this*)this)->unk220);
+    CombatPathingSearchPolicyFlank_dtor(((Struct_140896c40_this*)this)->unk220);
     // +0x218 holds a refcounted object; drop one ref and release it when the count hits zero.
     NiRefObject* refCountA = (NiRefObject*)((Struct_140896c40_this*)this)->unk218;  // src: GUESS (medium)
     if (refCountA && _InterlockedExchangeAdd((volatile long*)&refCountA->_refCount, -1) == 1)
@@ -3729,7 +3729,7 @@ unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFlee() {
         this->RebuildPathSegments();  // RebuildPathSegments
         void* searchHelper = (void*)self->request;  // src: GUESS (low)
         if ((*(unsigned char (**)(void*, void*))(*(char**)searchHelper + 0x40))(searchHelper, self)) {
-            result = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)((long long)this + 0x170), (Struct_1404f01e0*)((long long)this + 0x190),
+            result = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)((long long)this + 0x170), (Struct_1404f01e0*)((long long)this + 0x190),
                                    (unsigned char)(((Struct_14088c2d0_unk168*)self->request)->unkBA & 1));  // ProcessNextSearch
             if (!result) {
                 CombatNavmeshSearchCandidate* pending = (CombatNavmeshSearchCandidate*)self->alternateGoalNode;  // src: GUESS (low)
@@ -4167,7 +4167,7 @@ bool CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFindHideCover() {
         succeeded = 0;
         this->RebuildPathSegments();
         if (((CombatPathingRequest*)(*(char**)&this->request))->StartSearch((CombatNavmeshSearch*)this)) {
-            succeeded = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray,
+            succeeded = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray,
                                       (unsigned char)((((char*)this->request)[0xba]) & 1));
             if (succeeded) {
             LABEL_6:
@@ -4664,7 +4664,7 @@ unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyExitWater() {
         Struct_14088c2d0_unk168* obj;  // src: GUESS (medium)
         obj = (Struct_14088c2d0_unk168*)*(char**)&this->request;
         if ((*(unsigned char (**)(void*, char*))(*(char**)obj + 0x40))(obj, (char*)this)) {
-            stateChanged = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, (obj->unkBA & 1) != 0);
+            stateChanged = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, (obj->unkBA & 1) != 0);
             if (stateChanged)
                 goto L6;
             {
@@ -4715,7 +4715,7 @@ L15: {
 void* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyExitWater(int exitWaterId /* src: GUESS (medium) */) {
     SKD_FN(1408be130);
     // Id must match the callee's current exit-water id before any sub-object is returned.
-    if ((int)sub_1408c2230() != exitWaterId)
+    if ((int)CombatPathingGoalPolicyExitWater_GetClassType() != exitWaterId)
         return 0;
     char* exitWaterSubobject = (char*)((Struct_140889b60_this*)this)->unk1E8;  // src: GUESS (medium) (sub-object at +0x1E8)
     if (!this)
@@ -4841,7 +4841,7 @@ unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicyReturnToCombatA
     result = 0;
     this->RebuildPathSegments();
     if ((*(unsigned char (**)(void*, void*))(*(char**)this->request + 0x40))((void*)this->request, this)) {
-        result = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, *(unsigned char*)((char*)this->request + 0xba) & 1);
+        result = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, *(unsigned char*)((char*)this->request + 0xba) & 1);
         if (result)
             goto LABEL_6;
         {
@@ -5090,7 +5090,7 @@ unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicySearchWander() 
         unsigned char handled = 0;  // src: GUESS (medium) set when the sub-step consumed the update
         this->RebuildPathSegments();
         if (((CombatPathingRequest*)(*(void**)&this->request))->StartSearch((CombatNavmeshSearch*)this)) {
-            handled = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray,
+            handled = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray,
                                     (unsigned char)(*(unsigned char*)((char*)this->request + 0xba) & 1));
             if (!handled) {
                 CombatNavmeshSearchCandidate* handler = (CombatNavmeshSearchCandidate*)this->alternateGoalNode;  // src: GUESS (medium) follow-up handler object
@@ -5267,7 +5267,7 @@ unsigned int CombatNavmeshSearchT::Search_CombatPathingGoalPolicySearch() {
         updated = 0;
         this->RebuildPathSegments();
         if (((CombatPathingRequest*)(*(void**)&this->request))->StartSearch((CombatNavmeshSearch*)this)) {
-            updated = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)(&this->nodeArray), (Struct_1404f01e0*)(&this->linkArray),
+            updated = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)(&this->nodeArray), (Struct_1404f01e0*)(&this->linkArray),
                                     (unsigned char)(*(unsigned char*)&((BSPathingRequest*)this->request)->searchParameters.flags & 1));
             if (!updated) {
                 CombatNavmeshSearchCandidate* pending = (CombatNavmeshSearchCandidate*)this->alternateGoalNode;  // src: GUESS (medium) (pending work pointer, non-null means work to do)
@@ -5739,7 +5739,7 @@ bool CombatNavmeshSearchT::Search_CombatPathingGoalPolicyFindCover() {
         bool found = false;
         this->RebuildPathSegments();
         if (CallCheck(request, kCanUsePath, this)) {
-            found = sub_1404e8bd0((CombatNavmeshSearch*)this, path, (Struct_1404f01e0*)&this->linkArray, request->searchParameters.flags & 1);
+            found = AStarSearch_BuildPath((CombatNavmeshSearch*)this, path, (Struct_1404f01e0*)&this->linkArray, request->searchParameters.flags & 1);
             if (!found && this->alternateGoalNode) {
                 // no path to the goal: take the one to the best node so far
                 CombatNavmeshSearchT_FlattenHitList((long long)this, this->alternateGoalNode, (long long)path, (long long)&this->linkArray);
@@ -5969,7 +5969,7 @@ unsigned int CombatNavmeshSearchT::Search(long long updateCtx /* src: GUESS (low
     ((void (*)(char* self, long long a2, int a3))CombatNavmeshSearch_SetupSearch)((char*)this, updateCtx, dt);
     ai = (char*)this->request;
     if (((CombatPathingRequest*)ai)->StartSearch((CombatNavmeshSearch*)this)) {
-        result = sub_1404e8bd0((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, (*(unsigned char*)((char*)this->request + 0xba) & 1) != 0);
+        result = AStarSearch_BuildPath((CombatNavmeshSearch*)this, (NavmeshPathResult*)&this->nodeArray, (Struct_1404f01e0*)&this->linkArray, (*(unsigned char*)((char*)this->request + 0xba) & 1) != 0);
         if (result) goto L6;
         navPath = (CombatNavmeshSearchCandidate*)this->alternateGoalNode;
         if (navPath) {

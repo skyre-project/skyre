@@ -43,14 +43,14 @@ extern "C" void TaskQueueInterface_QueueDeleteActiveEffect(void* disp, ActiveEff
 extern "C" void* sub_1405be9a0(void* self, unsigned flags);
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" unsigned long long hkpWorldObject_GetProperty_668a0(int key, hkpWorldObject* obj);  // 1410668a0
-extern "C" void sub_1406c3be0(char* self, unsigned long long item);
+extern "C" void BSTEventSource_UnregisterSink_c3be0(char* self, unsigned long long item);  // 1406c3be0
 extern "C" void bhkCharacterController_SetNiObject(bhkCharacterController* self, BSFadeNode* arg);  // 141064ae0
 extern "C" void ActorPackage_NullOut(char* self);  // 1406e0300
 extern "C" void BSSimpleList_Clear_7f6b0(void* list, void* cb, void* arg);  // 14017f6b0
 extern "C" void ReleaseRefCountedBuffer(void* self);  // 140222700
 extern "C" void HitData_ctor_ef9e0(void* self);  // 1407ef9e0
 extern "C" void MiddleHighUtil_ClearPerks(MiddleHighProcessData* self);  // 140733f00
-extern "C" void sub_1407338f0(MiddleHighProcessData* self);
+extern "C" void MiddleHighUtil_ClearAnimationSets(MiddleHighProcessData* self);  // 1407338f0
 extern "C" void ReturnObjectArrayToPool(char* self, char flag);  // 1406bd610
 extern "C" void BSTArray_Destroy_34e10(char* t);  // 140734e10
 extern "C" void LinkedList_ClearNodes(void* self);  // 14017b860
@@ -141,7 +141,7 @@ struct Struct_140733f00_entry {
 };
 static_assert(sizeof(Struct_140733f00_entry) == 0x18, "Struct_140733f00_entry layout");
 }
-extern "C" void sub_140734db0(void*);
+extern "C" void BSTArray_dtor_34db0(void*);  // 140734db0
 extern "C" void CRT_EHVectorDestructorIterator(void*, unsigned long long, unsigned long long, void*);  // 1415a7e5c
 
 namespace middle_high_end {
@@ -246,7 +246,7 @@ __forceinline void LeaveWorld(MiddleHighProcessData* process) {
         const unsigned long long owner = hkpWorldObject_GetProperty_668a0(kActorProperty, process->charController->GetBodyImpl());
         const int kSink = 0xD8;         // of the events of the character's body; src: GUESS (medium)
         if (owner)
-            sub_1406c3be0((char*)&process->charController->sinks, owner + kSink);
+            BSTEventSource_UnregisterSink_c3be0((char*)&process->charController->sinks, owner + kSink);
         bhkCharacterController_SetNiObject(process->charController, nullptr);
     }
     Reset(process->charController);
@@ -276,10 +276,10 @@ extern "C" int DAT_14369ac98;
 extern "C" clib::NiPoint3 DAT_14331c458;
 extern "C" unsigned int DAT_14219e55c;
 extern "C" char vtbl_1417e16e8[];
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 struct ActorPackage;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* sub_1406e01a0(void* self);
 // 1406e0300
 namespace middle_high {
@@ -368,7 +368,7 @@ void MiddleHighProcessData::Destruct() {
         operator_delete_sized(this->lastHitData, sizeof(HitData));
     }
     this->faceNodeSkinned = nullptr;
-    sub_1407338f0(this);
+    MiddleHighUtil_ClearAnimationSets(this);
     MiddleHighUtil_ClearPerks(this);
 
     if (this->projectileClones) ReleaseRefCountedBuffer(this->projectileClones);
@@ -392,12 +392,12 @@ void MiddleHighProcessData::Destruct() {
     sub_140735010((char*)this);
 }
 
-// sub_1407338f0  name: MiddleHighUtil::ClearAnimationSets  // src: LE_MAP (?ClearAnimationSets@MiddleHighUtil@@YAXAAUMiddleHighProcessData@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 2.3 above the next one)
+// sub_1407338f0  name: MiddleHighUtil::ClearAnimationSets  // src: GUESS (confidence: medium) (hands all subGraphHandles to the animation file manager, frees each entry's files, resets the left-hand equip types)
 // locals: src: GUESS (confidence: low) (named from their use)
 // sub_1407338f0: under the object's spin lock (+0x1e8), drain the 0x20-byte-stride entry table at +0x1b8
 // (count +0x1c8): collect entries into a scrap array and hand it to DAT_1431e0b30, then drop each entry's
 // intrusive refs (queueing zero-ref objects on the deferred-delete queue), reset state, unlock.
-void MiddleHighProcessData::ResetEntryTable() {
+void MiddleHighProcessData::ClearAnimationSets() {
     SKD_FN(1407338f0);
     unsigned* lock = (unsigned*)&this->lock;  // src: GUESS (high)
     BSRecursiveLock_Lock(lock, 0);
@@ -567,7 +567,7 @@ void MiddleHighProcessData::ReleaseEntryTable() {
     } while (remaining != 0);
     if (table != 0) {
       // EH vector destructor over the block, then sized free
-      CRT_EHVectorDestructorIterator(table, 0x18, 0x5c, (void*)sub_140734db0);
+      CRT_EHVectorDestructorIterator(table, 0x18, 0x5c, (void*)BSTArray_dtor_34db0);
       operator_delete_sized(table, 0x8a0);
     }
     this->perkData = 0;

@@ -4,7 +4,7 @@
 struct Opaque_1405fa040_extra;
 struct Opaque_1405fa040_source;
 extern "C" void BSStringRecord_InitEmpty(void* out) throw(...);  // 1405fbe40: BSStringRecord::InitEmpty
-extern "C" unsigned char sub_1405f7950(void* a, void* b, void* c) throw(...);  // NodeTable_FindAndRemoveByKey
+extern "C" unsigned char BNETRequestList_Take(void* a, void* b, void* c) throw(...);  // 1405f7950: NodeTable_FindAndRemoveByKey
 extern "C" void BNETRequester_HandleStringRequestResponse(void* obj, int a, void* key, void* a3) throw(...);  // 1405f8660: BNETRequester::HandleStringRequestResponse
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0: FreeBlockAndNull
 extern "C" char* DAT_1432049c0;
@@ -28,6 +28,6 @@ struct LookupRecord_1405fa040 {
 // body: MUDCRAB (unmapped/support/Obj5fa040.cpp)
 extern "C" void sub_1405fa040(int ctx /* src: GUESS (low) */, Opaque_1405fa040_source* source /* src: GUESS (low) */, Opaque_1405fa040_extra* extra /* src: GUESS (low) */) throw(...) {
     LookupRecord_1405fa040 lookupRecord;  // src: GUESS (medium)
-    if (sub_1405f7950(g_pRequester + 8, source, &lookupRecord))
+    if (BNETRequestList_Take(g_pRequester + 8, source, &lookupRecord))
         BNETRequester_HandleStringRequestResponse(g_pRequester, ctx, &lookupRecord, extra);
 }

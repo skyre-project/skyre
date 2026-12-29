@@ -43,7 +43,7 @@ extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESOb
 extern "C" void ProcessLists_AddReferenceUnique(ProcessLists*, void*, int);  // 14077a790
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR*);  // 1402e4ac0
 extern "C" long long TESForm_SetInGameFormFlags(TESForm*, unsigned short, bool);  // 1401e6b60
-extern "C" void sub_14017fcd0(TESObjectREFR*, void*, bool);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR*, void*, bool);  // 14017fcd0
 extern "C" char* AIProcess_GetTarget(AIProcess*, void*);  // 1406e9700
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
 extern "C" void Actor_StopMoving(Actor*, float);  // 1406a6050
@@ -95,7 +95,7 @@ extern "C" bool sub_140688740(Actor* self, bool* changed, bool deferred, bool fl
                 *changed = true;
             else
                 TESForm_SetInGameFormFlags(self, true, true);
-            sub_14017fcd0(self, 0, 0);
+            TESObjectREFR_TrySet3D(self, 0, 0);
             self->SetDelete(true);
             return false;
         }

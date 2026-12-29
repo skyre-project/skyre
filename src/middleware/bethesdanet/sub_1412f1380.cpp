@@ -30,7 +30,7 @@ struct Out {
 }
 
 extern "C" unsigned char bnet_Library_IsRunning();  // 1412fce70
-extern "C" void* sub_1412f11d0(void* a1, unsigned long long a2, void* a3);
+extern "C" void* bnet_MakeFailedOperation(void* a1, unsigned long long a2, void* a3);  // 1412f11d0
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" void* bnet_DeleteObject_ede90(void* p);  // 1412ede90
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
@@ -82,14 +82,14 @@ extern "C" void* sub_1412f1380(void* a1, unsigned long long a2, long long a3, vo
     if (!ok) {
         UniquePtr u;
         void* r = (*(void* (**)(void*, UniquePtr*))(vtbl + 0x18))(a4, &u);
-        sub_1412f11d0(a1, 0x1000000000006ULL, r);
+        bnet_MakeFailedOperation(a1, 0x1000000000006ULL, r);
     } else {
         UniquePtr u;
         (*(void* (**)(void*, UniquePtr*))(vtbl + 0x18))(a4, &u);
         ((Struct_1412f1380_p*)u.p)->unk4C0 = a2;
         SharedOut sh(a2);
         if (DAT_1433565b0 == sh.o.ptr) {
-            sub_1412f11d0(a1, 0x3000000000000ULL, &u);
+            bnet_MakeFailedOperation(a1, 0x3000000000000ULL, &u);
         } else {
             void** mem = (void**)g_bnet_ModDetails_dtor_pItem(0x23040);
             __m128i copy = _mm_setzero_si128();

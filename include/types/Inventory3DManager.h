@@ -91,7 +91,7 @@ struct Inventory3DManager : public BSTSingletonSDM, public MenuEventHandler {
     SKD_METHOD float GetModelScale();                   // sub_14093e430
     SKD_METHOD __int64 UnloadModel(void* req__p);       // sub_14093eb20
     SKD_METHOD void SetupItemForDisplay(TESForm* item /* src: GUESS (low) */, BaseExtraList* target /* src: GUESS (low) */); // sub_14093ec80
-    SKD_METHOD unsigned SetModelScreenPosition(const unsigned* triple /* src: GUESS (medium) */, float scalar /* src: GUESS (medium) */); // sub_14093e4f0
+    SKD_METHOD unsigned SetModelScreenPosition_3e4f0(const unsigned* triple /* src: GUESS (medium) */, float scalar /* src: GUESS (medium) */); // sub_14093e4f0
     SKD_METHOD TESForm* GetBoundObj(TESForm* obj /* src: GUESS (medium) */); // sub_14093e6b0
 };
 

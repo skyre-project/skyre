@@ -161,7 +161,7 @@ static_assert(sizeof(Struct_140e48ee0_entryArray) == 0x10, "Struct_140e48ee0_ent
 }
 namespace {
 }
-extern "C" char sub_140e06f20(void* a1, void* a2, void* a3, const void* a4, int a5, unsigned char a6);
+extern "C" char GFxDrawingContext_Display(void* a1, void* a2, void* a3, const void* a4, int a5, unsigned char a6);  // 140e06f20
 extern "C" unsigned int GFxTextLineBuffer_GetVScrollOffsetInTwips(const void* a1);  // 140e332c0
 extern "C" void Scaleform_Render_Text_DocView_Format(void* self);  // 140e4b740
 extern "C" bool sub_140e763a0(void* a1, void* a2, void* a3, void* a4, unsigned long long a5, float a6, float a7);
@@ -190,7 +190,7 @@ static_assert(sizeof(Struct_140e49d30_req) == 0x18, "Struct_140e49d30_req layout
 }
 extern "C" char DAT_141b58020[];
 extern "C" bool GFxTextFormat_IsFontSame(GFxTextFormatRecord*, GFxTextFormatRecord*);  // 140dff9b0
-extern "C" void sub_140d4fb80(void*);
+extern "C" void GFxFontHandle_Release(void*);  // 140d4fb80
 extern "C" char* GFxTextFormat_GetFontList(GFxTextFormatRecord*);  // 140dfebb0
 extern "C" unsigned long long GFxFontManager_CreateFontHandle(void*, unsigned long long, unsigned, unsigned char, void*);  // 140dfb120
 extern "C" unsigned long long sub_140dfc2e0(void*);
@@ -487,13 +487,13 @@ extern "C" void GFxTextLineBuffer_SetFirstVisibleLine(TextLines* lines, unsigned
 extern "C" int sub_140e33260(TextLines* lines);
 extern "C" void Scaleform_Render_Text_LineBuffer_Scale(TextLines* lines, float scale);  // 140e33b60
 extern "C" void* GFxTextLineBuffer_Line_GetFormatData(TextLine* line);  // 140e331c0
-extern "C" void sub_140e32fc0(void* allocator, TextLine* line);
+extern "C" void GFxTextLineBuffer_TextLineAllocator_FreeLine(void* allocator, TextLine* line);  // 140e32fc0
 extern "C" uint64_t GetWideStringLength_40870(Paragraph* paragraph);  // 140e40870
 extern "C" uint64_t sub_140e53a20(TextEditor* editor, uint64_t position);
 extern "C" void Scaleform_Render_Text_ParagraphFormatter_Format(ParagraphFormatter* formatter, Paragraph* paragraph);  // 140e4a3c0
 extern "C" void Scaleform_Render_Text_GFxLineCursor_ctor(void* textFormat);  // 140e472c0
 extern "C" void GFxLineCursor_dtor(void* textFormat);  // 140e47730
-extern "C" void sub_140e476a0(void** table);
+extern "C" void DestroyEntryTable(void** table);  // 140e476a0
 // releases a reference
 namespace {
 
@@ -1265,7 +1265,7 @@ char Scaleform__Render__Text__DocView::CreateVisibleTextLayout(Struct_140e48ee0*
 
     Struct_140e48ee0_child* child = (Struct_140e48ee0_child*)self->lineBuffer;  // src: GUESS (medium)
     if (child && (child->unk90 || child->unkA8)) {
-        return sub_140e06f20(&self->unk38, ctx3, ctx4, ctx5, 0, 0);
+        return GFxDrawingContext_Display(&self->unk38, ctx3, ctx4, ctx5, 0, 0);
     }
     return (char)(uintptr_t)child;
 }
@@ -1295,7 +1295,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
             if (v != 0) {
                 int* r = (int*)*v;
                 if (r) ++*r;
-                if (*cached != 0) sub_140d4fb80((Struct_140d4fb80*)(*cached));  // src: GUESS (low)
+                if (*cached != 0) GFxFontHandle_Release((Struct_140d4fb80*)(*cached));  // src: GUESS (low)
                 *cached = *v;
                 goto done;
             }
@@ -1315,7 +1315,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                     unsigned long long* pp = (unsigned long long*)GFxTextFormat_GetFontList(rec);
                     v = GFxFontManager_CreateFontHandle(ctx, (*pp & ~3ull) + 0xc, ((formatFlags & 2) | (contextFlags & 0x20)) >> 1 | ((formatFlags & 1) * 2),
                                                         ~(unsigned char)(fl >> 0xc) & 1, 0);
-                    if (*cached != 0) sub_140d4fb80((Struct_140d4fb80*)(*cached));  // src: GUESS (low)
+                    if (*cached != 0) GFxFontHandle_Release((Struct_140d4fb80*)(*cached));  // src: GUESS (low)
                     *cached = v;
                 }
                 if (v == 0) {
@@ -1351,11 +1351,11 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                                                           (char*)((*fontListRef & ~3ull) + 0xc), (char*)((res & ~3ull) + 0xc), msg);
                         ((Struct_140e49d30*)this)->unk1C8 |= 0x10;
                         relStr(res);
-                        if (lv != nullptr) sub_140d4fb80(lv);
+                        if (lv != nullptr) GFxFontHandle_Release(lv);
                         sub_140cfd1d0((GStringBuffer*)sink.buf);
                     }
                     v = sub_140dfc2e0(ctx);
-                    if (*cached != 0) sub_140d4fb80((Struct_140d4fb80*)(*cached));  // src: GUESS (low)
+                    if (*cached != 0) GFxFontHandle_Release((Struct_140d4fb80*)(*cached));  // src: GUESS (low)
                     *cached = v;
                 }
             } else {
@@ -1365,11 +1365,11 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                     ++*fontObject;
                     out = (int*)rec->unk30;
                     if (out) {
-                        sub_140d4fb80(out);
+                        GFxFontHandle_Release(out);
                         if (out) ++*out;
                     }
                 }
-                if (*cached != 0) sub_140d4fb80((Struct_140d4fb80*)(*cached));  // src: GUESS (low)
+                if (*cached != 0) GFxFontHandle_Release((Struct_140d4fb80*)(*cached));  // src: GUESS (low)
                 *cached = (unsigned long long)out;
             }
             GFxHashTableRef* mo = (GFxHashTableRef*)req->unk00;
@@ -1385,7 +1385,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                         ent[0] = key;
                         int* r = (int*)*cached;  // src: GUESS (low)
                         if (r) ++*r;
-                        if (((Struct_140e49d30_ret*)ent)->unk08 != 0) sub_140d4fb80((Struct_140d4fb80*)((Struct_140e49d30_ret*)ent)->unk08);
+                        if (((Struct_140e49d30_ret*)ent)->unk08 != 0) GFxFontHandle_Release((Struct_140d4fb80*)((Struct_140e49d30_ret*)ent)->unk08);
                         ((Struct_140e49d30_ret*)ent)->unk08 = *cached;
                         goto done;
                     }
@@ -1488,15 +1488,15 @@ void Scaleform__Render__Text__DocView::Format() {
         ((TextDocView*)this)->runtimeFlags |= TextDocView::kBitmapFontUsed;
 
     if (formatter.temporaryLine)
-        sub_140e32fc0(formatter.view->lineAllocator, formatter.temporaryLine);
+        GFxTextLineBuffer_TextLineAllocator_FreeLine(formatter.view->lineAllocator, formatter.temporaryLine);
     if (formatter.unk6C8)
-        sub_140d4fb80(formatter.unk6C8);
+        GFxFontHandle_Release(formatter.unk6C8);
     GFxLineCursor_dtor(formatter.unk380);
     GFxLineCursor_dtor(formatter.unk270);
     GFxLineCursor_dtor(formatter.unk160);
     if (formatter.unk158)
-        sub_140d4fb80(formatter.unk158);
-    sub_140e476a0(&formatter.tableData);
+        GFxFontHandle_Release(formatter.unk158);
+    DestroyEntryTable(&formatter.tableData);
     GFxLineCursor_dtor(formatter.textFormat);
 }
 
@@ -1597,7 +1597,7 @@ bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* bounds /* src: G
         if (glyphIt.obj2)
             GRefCountNTSImpl_Release(glyphIt.obj2);
         if (glyphIt.obj1)
-            sub_140d4fb80(glyphIt.obj1);
+            GFxFontHandle_Release(glyphIt.obj1);
     }
 
     return res;
@@ -1683,7 +1683,7 @@ uint64_t Scaleform__Render__Text__DocView::GetCharIndexAtPoint(float px /* src: 
     if (it.ref88)
         GRefCountNTSImpl_Release(it.ref88);
     if (it.ref80)
-        sub_140d4fb80(it.ref80);
+        GFxFontHandle_Release(it.ref80);
 
     return result;
 }
@@ -1737,7 +1737,7 @@ unsigned long long Scaleform__Render__Text__DocView::GetCursorPosInLineByOffset(
     if (scan.f1)
         GRefCountNTSImpl_Release((void*)scan.f1);
     if (scan.f0)
-        sub_140d4fb80((int*)scan.f0);
+        GFxFontHandle_Release((int*)scan.f0);
     return total;  // src: GUESS (low)
 }
 
@@ -1820,7 +1820,7 @@ unsigned char Scaleform__Render__Text__DocView::GetExactCharBoundaries(float* re
         rect[1] = top + ly;
         rect[3] = bottom + ly;
         if (it.ref88) GRefCountNTSImpl_Release(it.ref88);
-        if (it.ref80) sub_140d4fb80(it.ref80);
+        if (it.ref80) GFxFontHandle_Release(it.ref80);
         return result;
     }
 
@@ -1863,7 +1863,7 @@ unsigned char Scaleform__Render__Text__DocView::GetExactCharBoundaries(float* re
 
 done:
     if (it.ref88) GRefCountNTSImpl_Release(it.ref88);
-    if (it.ref80) sub_140d4fb80(it.ref80);
+    if (it.ref80) GFxFontHandle_Release(it.ref80);
     return result;
 }
 
@@ -2012,7 +2012,7 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
                         }
                     }
                     if (fmt.p70)
-                        ((void (*)(int* self))sub_140d4fb80)(fmt.p70);
+                        ((void (*)(int* self))GFxFontHandle_Release)(fmt.p70);
                     if (fmt.p68)
                         GRefCountNTSImpl_Release(fmt.p68);
                     char* strBNode = (char*)(fmt.strB & ~3ULL);
@@ -2042,7 +2042,7 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
     if (glyphIt.p28)
         GRefCountNTSImpl_Release(glyphIt.p28);
     if (glyphIt.p20)
-        ((void (*)(int* self))sub_140d4fb80)(glyphIt.p20);
+        ((void (*)(int* self))GFxFontHandle_Release)(glyphIt.p20);
 
     return (bool)(result);
 }

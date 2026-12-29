@@ -22,9 +22,9 @@ extern "C" void (*DAT_143356370)(void*);
 extern "C" char DAT_141aea358[];
 
 extern "C" void* sub_14131abb0(Struct_14131abb0_p* p) {
-    void* result = DAT_141aea358;
+    void* result = bnet_ExternalAuthInfo_vftable;
     try {
-        p->unk00 = DAT_141aea358;
+        p->unk00 = bnet_ExternalAuthInfo_vftable;
         void* v3 = p->unk430;
         if (v3) {
             if (g_bnet_ModDetails_dtor_pItem) {

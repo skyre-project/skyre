@@ -2,6 +2,7 @@
 // sub_141421560: ctor-like init of object at +0x0/+0x18/+0x178 vtables, releases +0x1c0/+0x1a8, optional delete (flag bit0).
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141421560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -36,9 +37,9 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 
 extern "C" void* sub_141421560(Struct_141421560_self* self, char a2) {
-    self->unk00 = DAT_141b131e0;
-    self->unk18 = DAT_141b13230;
-    self->unk178 = DAT_141b13240;
+    self->unk00 = bnet_RetryRequestTask_vftable;
+    self->unk18 = bnet_RetryRequestTask_vftable_for_IJobCollection;
+    self->unk178 = bnet_RetryRequestTask_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk178);
     void (*fn)(void*) = *(void (**)(void*))(&self->unk1C8);
     if (fn)
@@ -47,10 +48,10 @@ extern "C" void* sub_141421560(Struct_141421560_self* self, char a2) {
     volatile long* rc = *(volatile long**)&self->unk1A8;
     if (rc && _InterlockedExchangeAdd(rc + 3, -1) == 1)
         (*(void (**)(volatile long*))(*(char**)rc + 8))(rc);
-    self->unk178 = DAT_141ae8920;
+    self->unk178 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk178);
     CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    self->unkE8 = DAT_141ae63e8;
+    self->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     if (a2 & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x1d0);

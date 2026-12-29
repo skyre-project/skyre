@@ -12,7 +12,7 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 
 extern "C" void* sub_1413598f0(Struct_14134dc00* self, int a2, void* a3, int a4, void* a5, unsigned char a6, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
-    self->unk00 = DAT_141af5188;
+    self->unk00 = bnet_Mods_GetCuratedListRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = ((void**)a5)[0];
     self->unk23030 = ((void**)a5)[1];

@@ -25,9 +25,9 @@ struct IAllocatorFunctor {
     void* alloc;
 };
 
-extern "C" void sub_1407a15e0(void* a1, void* a2, void* a3, void* a4);
-extern "C" unsigned sub_1407a2010(unsigned* a1, char* a2);
-extern "C" unsigned sub_1407a20d0(unsigned* a1, void* const* a2);
+extern "C" void MovementControllerActiveSetDescription_AddAgent(void* a1, void* a2, void* a3, void* a4);  // 1407a15e0
+extern "C" unsigned BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
 extern "C" void* MovementHandlerAgentPlayerControls_GetAgentType_a3f10(void);  // 1407a3f10
 extern "C" void* MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0(void);  // 1407a56f0
 extern "C" void* MovementTweenerAgentAnimationDriven_GetAgentType_aad00(void);  // 1407aad00
@@ -126,7 +126,7 @@ __forceinline void add_entry_0(unsigned* self, ScratchSlot& slot, void* k0, void
     BSFixedString_ctor_b1040(&slot.entry.s1, (void* const*)k1);
     slot.entry.data = data;
     slot.entry.size = sz;
-    sub_1407a2010(self, (char*)&slot);
+    BSTArray_Add_a2010(self, (char*)&slot);
     BSFixedString_Release(&slot.entry.s1);
     BSFixedString_Release(&slot.entry.s0);
 }
@@ -136,7 +136,7 @@ __forceinline void add_entry_1(unsigned* sub, ScratchSlot& slot, void* k0, void*
     BSFixedString_ctor_b1040(&slot.entry.s1, (void* const*)k1);
     slot.entry.data = data;
     slot.entry.size = sz;
-    sub_1407a20d0(sub, &slot.entry.s0);
+    BSTArray_Add_a20d0(sub, &slot.entry.s0);
     BSFixedString_Release(&slot.entry.s1);
     BSFixedString_Release(&slot.entry.s0);
 }
@@ -202,7 +202,7 @@ extern "C" unsigned* sub_14079d610(unsigned* self /* src: GUESS (high) */) {
 
     void* stateName = MovementStateTweener_GetUntweenedStateName();  // src: GUESS (confidence: medium)
     void* agentType = MovementHandlerAgentPlayerControls_GetAgentType_a3f10();  // src: GUESS (confidence: medium)
-    sub_1407a15e0(self, agentType, stateName, buf620);
+    MovementControllerActiveSetDescription_AddAgent(self, agentType, stateName, buf620);
 
     void* stateName2 = MovementStateTweener_GetUntweenedStateName();  // src: GUESS (confidence: medium)
     void* agentType2 = MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0();  // src: GUESS (confidence: medium)

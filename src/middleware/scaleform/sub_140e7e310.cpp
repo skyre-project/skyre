@@ -2,6 +2,7 @@
 // sub_140e7e310: encodes path contours into a paged byte stream and deduplicates segments/glyphs via hash tables
 #include "types/Struct_140e7e310.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140e7e310_unk20_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -243,7 +244,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* a1, char a2) {
                         --rem;
                         uint8_t b0 = rPages[readPos >> 12][readPos & 0xFFF];
                         tmpBuf[0] = b0;
-                        uint32_t extra = DAT_141a3df20[b0 & 0xF];
+                        uint32_t extra = GFxPathDataDecoder_EdgeSizes[b0 & 0xF];
                         uint8_t* dst = &tmpBuf[1];
                         if (extra != 0) {
                             uint64_t cnt = extra;

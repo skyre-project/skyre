@@ -21,7 +21,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // Refcounted-member teardown: set vtable, release +0x10 block (delete CS + two vcalls), tail-call base dtor.
 extern "C" void sub_140d74ab0(GWaitable* a) {
     Struct_140d74900* v1 = (Struct_140d74900*)(*(void**)&a->pHandlers);
-    *(void**)a = DAT_141a2d3a8;
+    *(void**)a = GWaitable_vftable;
     if (v1 && _InterlockedExchangeAdd((volatile long*)v1, -1) == 1) {
         GLock_dtor(((Struct_140d74ab0_v1*)v1)->unk20);  // retail: lea rcx,[rbx+0x20] (ours passed `a` itself)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v1->unk08);

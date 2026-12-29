@@ -27,7 +27,7 @@ extern "C" __declspec(dllimport) int __stdcall GetAddrInfoW(const wchar_t* node,
 extern "C" const WideText* bnet_Uri_GetHost_Wide(WideText* result, const WideText* url);  // 1413dbe10: the host of an address
 extern "C" void FixedString_Append_84710(bnet::WideString<256>* self, const wchar_t* text, size_t length);  // 141384710: Append
 extern "C" long long ErrorFromWinSock(int error);  // 1413e3200: the library's number for a Winsock error
-extern "C" void sub_14147b5e0(Operation* self, long long error, const char* what);  // keeps the message
+extern "C" void ConnectOperation_Fail(Operation* self, long long error, const char* what);  // 14147b5e0: keeps the message
 extern "C" void sub_14147a200(AddressInfo* first);  // frees the list
 
 extern "C" AddressList* sub_14147b410(Operation* self, AddressList* result, const WideText* url, const wchar_t* service) {
@@ -51,7 +51,7 @@ extern "C" AddressList* sub_14147b410(Operation* self, AddressList* result, cons
     AddressInfo* first;
     const int error = GetAddrInfoW(node.Get(), hasService ? service : nullptr, &hints, &first);
     if (error != 0) {
-        sub_14147b5e0(self, ErrorFromWinSock(error), "Get Address Info");
+        ConnectOperation_Fail(self, ErrorFromWinSock(error), "Get Address Info");
         first = nullptr;
     }
     result->deleter = sub_14147a200;

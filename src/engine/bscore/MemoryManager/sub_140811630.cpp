@@ -1,4 +1,4 @@
-// name: MemoryManager::AllocationRecord::AllocationRecord  // src: GUESS (confidence: low) (copy-constructor shape: copies 0x58 bytes field by field, then constructs sub-objects at +0x58 and +)
+// name: CombatCoverReservation::CombatCoverReservation  // src: GUESS (confidence: high) (copies the cover data and makes an empty array; the new object goes straight to CombatCoverReservation::ReserveCover)
 // Copy-constructs a 0x58-byte record from src, then constructs sub-objects at +0x58 and +0x68.
 #include "types/Struct_140811630.h"
 #include <windows.h>

@@ -1,4 +1,4 @@
-// name: BSPlatform_AppendStringPairEntry  // src: GUESS (confidence: low) (reserves a 0x28-byte BSTArray slot via ReserveSlot, then fills two BSStr fields from rec)
+// name: BSTArray<BSPlatform::ContentId>::push_back  // src: GUESS (confidence: high) (reserves a 0x28-byte slot and copy-constructs a ContentId with both strings into it, returns the index)
 // Allocates a 0x28-byte slot in the BSTArray at self, fills it from rec (two BSStr fields), returns index or -1.
 #include "types/Struct_1405869a0.h"
 #include "types/_nested.h"

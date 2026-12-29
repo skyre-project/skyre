@@ -10,14 +10,14 @@ static_assert(offsetof(ScaleformDatabase, requests) == 0x168 && sizeof(resource:
 
 extern "C" int sub_141176d30(ScaleformDatabase* self, resource::Entry* entry, char* name, resource::LoadRequest* request, unsigned int stage);  // loads the file
 extern "C" void BSResource_RingEnqueue(void* requestPool, resource::LoadRequest* request);  // 141176010: RequestPool::GiveBack
-extern "C" void sub_141177120(char* retired, resource::Entry* entry, unsigned int index);  // keeps the entry until no thread can look at it
+extern "C" void BSResource_EntryQueue_Push_77120(char* retired, resource::Entry* entry, unsigned int index);  // 141177120: keeps the entry until no thread can look at it
 
 extern "C" void sub_141176eb0(ScaleformDatabase* self, resource::Entry* entry /* src: GUESS (high) */) {
     resource::HandleRequest(
         self, entry,
         [=](resource::LoadRequest* request, unsigned int stage) { return sub_141176d30(self, entry, request->name.data, request, stage); },
         [=](resource::LoadRequest* request) { BSResource_RingEnqueue(&self->requests, request); },
-        [=] { sub_141177120(self->retired, entry, self->retiredIndex + 1); },
+        [=] { BSResource_EntryQueue_Push_77120(self->retired, entry, self->retiredIndex + 1); },
         [](resource::LoadRequest* request) {
             BSFixedString_Release(&request->name);
             BSFixedString_Release(&request->folder);

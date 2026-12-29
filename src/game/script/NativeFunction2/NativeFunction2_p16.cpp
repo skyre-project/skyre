@@ -82,7 +82,7 @@ struct VarTmp {
 };
 }
 extern "C" unsigned long long* BSScript_TypeTraits_TESForm_CreateVarFromValue_291d0(unsigned long long* result /* src: GUESS (low) */, TESForm* value /* src: GUESS (low) */, void* vm /* src: GUESS (low) */);  // 140a291d0
-extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned idx, unsigned tag, void* extra);
+extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned idx, unsigned tag, void* extra);  // 1409fdfd0
 namespace {
 struct OutGuard {
     unsigned long long d[3];
@@ -335,8 +335,8 @@ char NativeFunction2::MarshallAndDispatch_ScrollItem(int* slotRef /* src: GUESS 
     BSScript__StackFrame* store = (BSScript__StackFrame*)store__p;
     SKD_FN(140a323e0);
     unsigned slotTag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)store->parent, (unsigned long long)(store));  // src: GUESS (medium)
-    unsigned long long argA = sub_1409fdfd0((unsigned long long*)store, 0, slotTag, ctx);  // src: GUESS (medium)
-    unsigned long long argB = sub_1409fdfd0((unsigned long long*)store, 1, slotTag, ctx);  // src: GUESS (medium)
+    unsigned long long argA = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)store, 0, slotTag, ctx);  // src: GUESS (medium)
+    unsigned long long argB = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)store, 1, slotTag, ctx);  // src: GUESS (medium)
     FnV13 callback = (FnV13)this->stub;  // src: GUESS (medium)
     int kind = *slotRef;  // src: GUESS (medium)
     if ((unsigned)*slotRef >= 0x10) {
@@ -385,7 +385,7 @@ char NativeFunction2::TryEvaluateBinaryOp(int* obj /* src: GUESS (medium) */, un
     BSScript__StackFrame* values = (BSScript__StackFrame*)values__p;
     SKD_FN(140a33c30);
     unsigned int tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)values->parent, (unsigned long long)(values));  // src: GUESS (medium)
-    fn_get4 get4 = (fn_get4)sub_1409fdfd0;  // src: GUESS (medium) (cast adds the 4th argument the extern omits)
+    fn_get4 get4 = (fn_get4)BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame;  // src: GUESS (medium) (cast adds the 4th argument the extern omits)
     unsigned long long first = get4((unsigned long long*)values, 0, tag, key);  // src: GUESS (low)
     unsigned long long second = get4((unsigned long long*)values, 1, tag, key);  // src: GUESS (low)
     fn_cb callback = (fn_cb)this->stub;  // src: GUESS (medium)

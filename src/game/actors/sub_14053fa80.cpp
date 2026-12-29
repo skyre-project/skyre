@@ -51,7 +51,7 @@ struct Struct_14053fa80_indexObj {
 };
 static_assert(sizeof(Struct_14053fa80_indexObj) == 0x50, "Struct_14053fa80_indexObj layout");
 }
-extern "C" bool sub_1405414f0(void*, void*, void*);
+extern "C" bool BSTHashMapBase_GetAt(void*, void*, void*);  // 1405414f0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  // 140ce25f0
 extern "C" void BSTArray_BSFixedString_dtor(void*);  // 1401c6510
 extern "C" void BSTArray_dtor_40f60(void*);  // 140540f60
@@ -77,7 +77,7 @@ extern "C" unsigned long long sub_14053fa80(AnimationClipDataSingleton* self, vo
     IdxRef indexRef;  // src: GUESS (medium) holds the temporary strong ref
     indexRef.p = 0;
     unsigned hash[2];  // src: GUESS (medium) 64-bit hash of key
-    if (sub_1405414f0(&self->clipGeneratorData, name, &indexRef.p) != 0) {
+    if (BSTHashMapBase_GetAt(&self->clipGeneratorData, name, &indexRef.p) != 0) {
         Struct_14053fa80_indexObj* indexObj = (Struct_14053fa80_indexObj*)indexRef.p;  // src: GUESS (medium) index object owning the table
         BSCRC32_CRC_8Bytes(hash, *key);
         if (indexObj->unk30 != nullptr) {

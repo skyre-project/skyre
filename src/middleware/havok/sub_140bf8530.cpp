@@ -87,7 +87,7 @@ extern "C" Struct_140bf8530* sub_140bf8530(Struct_140bf8530* a1, Struct_140bf853
     a1->unk41C = 0x80000000;
     a1->unk410 = 0;
     a1->unk418 = 0;
-    TlsSetValue(DAT_14326fbc8, nullptr);
+    TlsSetValue(hkThreadNumber, nullptr);
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tv->heap;
     Struct_140bf8530_v6* v6 = (Struct_140bf8530_v6*)mm->blockAlloc(0x2B0);

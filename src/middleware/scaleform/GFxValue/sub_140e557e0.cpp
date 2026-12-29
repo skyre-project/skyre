@@ -20,11 +20,11 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void** sub_140e557e0(Struct_140e557e0_a1* self) {
     Opaque_140e557e0_v1* unk18 = (Opaque_140e557e0_v1*)(self->unk18);
-    self->unk00 = DAT_141a3f960;
+    self->unk00 = GFxCSSFileLoaderAndParserImpl_vftable;
     if (unk18) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         obj->vtbl->Free(obj, unk18);
     }
-    self->unk00 = DAT_141a3f538;
+    self->unk00 = GFxASCSSFileLoader_vftable;
     return GRefCountImplCore_dtor_f3100((void**)self);
 }

@@ -70,7 +70,7 @@ unsigned BSDynamicTriShape_Unlock(void* dynamicShape);
 struct MemoryManager;
 void* MemoryManager_func_0b9b0(void);
 ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-void sub_141018b60(char* src, char* dst, int count);
+void BSGraphics_CopyVec4ArrayToVec3Array(char* src, char* dst, int count);
 }
 
 namespace {
@@ -249,7 +249,7 @@ extern "C" void sub_140601320(Struct_140601320_self* self /* src: GUESS (high) *
                 char* src = BSDynamicTriShape_LockDynamicData_fd6e0(shape);
                 ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0((MemoryManager*)MemoryManager_func_0b9b0(), 0);
                 float* local = (float*)heap->Allocate((uint64_t)vertexCount * 12, 8);
-                sub_141018b60(src, (char*)local, vertexCount);
+                BSGraphics_CopyVec4ArrayToVec3Array(src, (char*)local, vertexCount);
                 BSDynamicTriShape_Unlock(shape);
 
                 ScrapArray order;

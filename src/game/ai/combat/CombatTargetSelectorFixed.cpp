@@ -24,7 +24,7 @@ struct Opaque_140861d50_ownedObj;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" bool CombatGroup_CheckTargetValid(void* a, void* b);  // 14081cce0
 extern "C" char DAT_141955910[];
-extern "C" long long sub_140561970(void*, void*) throw(...);
+extern "C" long long CombatController_RemoveTargetSelector(void*, void*) throw(...);  // 140561970
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*) throw(...);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 struct TESObjectREFR;
@@ -116,7 +116,7 @@ struct SelectorDtor : SelectorRefBase {
     ~SelectorDtor() {
         vtbl = CombatTargetSelector_vftable;
         if (controller)
-            sub_140561970(controller, this);
+            CombatController_RemoveTargetSelector(controller, this);
     }
 };
 // the class's operator delete

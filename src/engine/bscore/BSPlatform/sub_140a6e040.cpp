@@ -1,4 +1,4 @@
-// name: BSPlatform::FindFirstMatchingString  // src: GUESS (confidence: low) (linear scan of string table at this+0x50, returns first entry passing predicate sub_14060ba90, else )
+// name: GetContentPluginFileName  // src: GUESS (confidence: medium) (returns the first name in the entry's file list with a plugin extension, else empty; used to sort entries)
 // Linear search of a string-pointer table (this+0x50, count at this+0x60); returns first entry accepted by sub_14060ba90, else &Default.
 #include "types/Struct_140a6de20.h"
 #include "global_names.h"  // global names

@@ -10,6 +10,7 @@
 #include "types/Struct_140d17a90.h"
 #include "types/GASCFunctionObject.h"
 #include "types/GVClass_141a2e6c8.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d86330_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -131,8 +132,8 @@ extern "C" GASFunctionRef* sub_140d86330(GASFunctionRef* functionRef, Struct_140
     if (pthis) {
         Struct_140d86330_v8* prototype = (Struct_140d86330_v8*)GASGlobalContext_GetPrototype((char*)object, 1);
         GASObject_ctor_10ff0(pthis, (void**)&stringContext);
-        pthis->unk00 = DAT_141a2e370;
-        pthis->unk20 = DAT_141a2e3e0;
+        pthis->unk00 = GASMovieClipLoader_vftable;
+        pthis->unk20 = GASMovieClipLoader_vftable_GASObjectInterface;
         pthis->unk68 = 0;
         if (pthis->unk30 == 0) {
             unsigned char buffer[0x20];
@@ -153,9 +154,9 @@ extern "C" GASFunctionRef* sub_140d86330(GASFunctionRef* functionRef, Struct_140
         pthis->unk90 = 0;
         pthis->unk98 = 0;
         pthis->unkA8 = 0;
-        pthis->unk00 = DAT_141a2e488;
-        pthis->unk20 = DAT_141a2e4f8;
-        pthis->unk70 = DAT_141a2e5a0;
+        pthis->unk00 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable;
+        pthis->unk20 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_20;
+        pthis->unk70 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_70;
         GASObject_SetConstMemberRaw((char*)&pthis->unk70, (char*)pthis, (long long**)&stringContext, functionRef);
         ((unsigned char*)&flags)[0] = 1;
         pthis->unk00 = DAT_141a2e5a8;

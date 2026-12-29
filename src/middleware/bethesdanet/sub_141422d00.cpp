@@ -37,7 +37,7 @@ extern "C" RequestHandle* sub_141422d00(RequestHandle* result, unsigned long lon
     Owner player;
     bnet_UserRegistry_Find(&player, handle);
     if (player.object == DAT_14335a1c0) {
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 4, "Expected to have valid player handle");
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 4, "Expected to have valid player handle");
         result->object = nullptr;
         result->deleter = nullptr;
         result->state = 0;

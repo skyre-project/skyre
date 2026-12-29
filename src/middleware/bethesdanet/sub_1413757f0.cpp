@@ -59,7 +59,7 @@ static __forceinline void LogFileTooBig(const Request* self) {
 static __forceinline void CountBytes(Request* self, DWORD bytes) {
     size_t fileSize = self->fileSize;
     self->receivedBytes += bytes;
-    if (fileSize == DAT_141afbde8)
+    if (fileSize == kUnknownFileSize)
         return;
     if (self->bytesLeft < bytes) {
         LogFileTooBig(self);
@@ -80,7 +80,7 @@ static __forceinline void AskForMore(Request* self) {
 }
 
 static __forceinline void OnEndOfFile(Request* self) {
-    if (self->fileSize == DAT_141afbde8) {
+    if (self->fileSize == kUnknownFileSize) {
         self->bytesLeft = self->receivedBytes;
     } else if (self->bytesLeft > 0) {
         sub_141375460(self, kFileTooShort);

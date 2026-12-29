@@ -24,7 +24,7 @@ extern "C" char DAT_141a9a998[];
 
 extern "C" void** sub_140df1450(GFxMeshCacheManager* meshCacheManager) {
     GFxMeshCacheManager* self = meshCacheManager;
-    (*(void**)self) = DAT_141a3bc70;
+    (*(void**)self) = GFxMeshCacheManager_vftable;
     void* renEventHandler = self->pRenEventHandler;
     if (renEventHandler) {
         ListNode_Remove(renEventHandler);

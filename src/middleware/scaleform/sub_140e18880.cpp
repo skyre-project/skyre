@@ -8,7 +8,7 @@ extern "C" char DAT_141a3de90[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140e18880(GVClass_141a3de90* a1 /* src: EXE (the objects of vtable 141a3de90 this stores) */, char a2) {
-    a1->__vftable = DAT_141a3de90;
+    a1->__vftable = GFxFont_vftable;
     GRefCountImplCore_dtor_f3100((void**)a1);
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {

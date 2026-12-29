@@ -33,10 +33,10 @@ extern "C" void bnet_Request_ctor_d3800(void* self, void* p1, unsigned short p2,
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* unused, void** src);  // 141349740
 extern "C" void bnet_Request_AddHeaders(void* self, void* p);  // 1413d3d60
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
-extern "C" void sub_1413d41d0(void* self, void* p);
-extern "C" void sub_1413d45f0(void* self, void* p);
-extern "C" void sub_1413d4490(void* self, void* p);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField(void* self, void* p);  // 1413d41d0
+extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* p);  // 1413d45f0
+extern "C" void bnet_AddMaskedField(void* self, void* p);  // 1413d4490
 
 extern "C" void* sub_141376c50(Struct_14134dc00* self, Struct_141376c50_a2* object /* src: GUESS (low) */, void** a3) {
     try {
@@ -44,7 +44,7 @@ extern "C" void* sub_141376c50(Struct_14134dc00* self, Struct_141376c50_a2* obje
                                object->unk20810 != 0 || object->unk209F8 != 0;
         bnet_Request_ctor_d3800(self, object->unk08, object->unk10, object->unk18,
                                 object->unk00, false, hasLargeHeaders, true);
-        self->unk00 = DAT_141af2038;
+        self->unk00 = bnet_HttpRequest_void_t_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
         self->unk23028 = a3[0];
         self->unk23030 = a3[1];
@@ -56,13 +56,13 @@ extern "C" void* sub_141376c50(Struct_14134dc00* self, Struct_141376c50_a2* obje
         self->unk00 = DAT_141afba30;
         bnet_Request_AddHeaders(self, &object->unk20);
         for (char* i = (char*)&object->unk20448; i < (char*)&object->unk20448 + 0x30 * object->unk20440; i += 0x30)
-            sub_1413d4330((long long)self, i + 0x10);
+            bnet_Request_AddMaskedField_d4330((long long)self, i + 0x10);
         for (char* j = (char*)&object->unk20630; j < (char*)&object->unk20630 + 0x30 * object->unk20628; j += 0x30)
-            sub_1413d41d0(self, j + 0x10);
+            bnet_Request_AddMaskedField(self, j + 0x10);
         for (char* k = (char*)&object->unk20818; k < (char*)&object->unk20818 + 0x30 * object->unk20810; k += 0x30)
-            sub_1413d45f0(self, k + 0x10);
+            bnet_Request_AddMaskedResponseField(self, k + 0x10);
         for (char* m = (char*)&object->unk20A00; m < (char*)&object->unk20A00 + 0x30 * object->unk209F8; m += 0x30)
-            sub_1413d4490(self, m + 0x10);
+            bnet_AddMaskedField(self, m + 0x10);
         return self;
     } catch (...) {
         throw;

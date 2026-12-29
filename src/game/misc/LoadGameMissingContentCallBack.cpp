@@ -55,8 +55,8 @@ extern "C" long long BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Cre
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
-extern "C" void* sub_14062b950(void* self, void* p, unsigned n, bool a, bool b);
-extern "C" void sub_14062a160(void* self, void** out);
+extern "C" void* bgs_saveload_LoadRequest_ctor(void* self, void* p, unsigned n, bool a, bool b);  // 14062b950
+extern "C" void BGSSaveLoadManager_Thread_RequestTask(void* self, void** out);  // 14062a160
 extern "C" void Journal_SystemTab_BackOutFromLoadGame();  // 1409a77c0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
@@ -95,13 +95,13 @@ void LoadGameMissingContentCallBack::Run(char mode /* src: GUESS (medium) */) {
         bgs__saveload__LoadRequest* alloc = (bgs__saveload__LoadRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) [retyped alloc -> bgs__saveload__LoadRequest: GUESS (confidence: medium), read off the code]
         allocSlot = alloc;
         if (alloc)
-            alloc = (bgs__saveload__LoadRequest*)sub_14062b950(alloc, &this->unk10, this->unk18, true, false);
+            alloc = (bgs__saveload__LoadRequest*)bgs_saveload_LoadRequest_ctor(alloc, &this->unk10, this->unk18, true, false);
         loadRequest = alloc;
         if (loadRequest) {
             _InterlockedIncrement((volatile long*)((Struct_14062cd70_v7*)loadRequest)->unk08);
         }
         if (((Struct_14062cd70_v7*)loadRequest)->unk0C >= 0) {
-            sub_14062a160(&pSaveLoadManager->saveLoadThread, &loadRequest);
+            BGSSaveLoadManager_Thread_RequestTask(&pSaveLoadManager->saveLoadThread, &loadRequest);
         } else {
             char* handler = (char*)((Struct_14062cd70_DAT_143223e60*)pSaveLoadManager)->unk3B8;  // src: GUESS (low)
             (*(void (**)(void*, void**))(*(char**)handler + 8))(handler, &loadRequest);

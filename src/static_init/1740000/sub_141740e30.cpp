@@ -1,4 +1,4 @@
-// name: ReleaseStaticHolderAndShutdown  // src: GUESS (confidence: low) (qword gate releases holder via ed0 and clears DAT_..37f8, then calls ca0 and f30 teardown; looks lik)
+// name: DestroyFileArrayRegistry  // src: GUESS (confidence: medium) (frees the static array in which TESFileArray interns its lists; teardown of its static initialiser)
 // sub_141740e30: conditional holder release (qword gate), then ca0/f30 teardown calls
 #include <windows.h>
 #include "global_names.h"  // global names

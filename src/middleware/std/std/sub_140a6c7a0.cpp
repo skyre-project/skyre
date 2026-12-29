@@ -34,8 +34,8 @@ struct Rec {
 }
 
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
-extern "C" void* sub_140a6b3e0(void* a, void* b);
-extern "C" long long sub_140a6a940(void* a);
+extern "C" void* FindInstalledContent(void* a, void* b);  // 140a6b3e0
+extern "C" long long RefreshActivePlugins(void* a);  // 140a6a940
 
 extern "C" void sub_140a6c7a0(Struct_140a6c7a0_a1* a1, int* a2, void* a3, Struct_140a6c7a0_a4* a4) {
     if (!*a2) {
@@ -43,10 +43,10 @@ extern "C" void sub_140a6c7a0(Struct_140a6c7a0_a1* a1, int* a2, void* a3, Struct
             unsigned long long off = 0x2A8ULL * i;
             Rec tmp;
             BSPlatform_ContentId_ContentId_Copy(&tmp, (const Rec*)(*(char**)a4 + off + 0xD0));
-            Struct_140a6c7a0_v* v = (Struct_140a6c7a0_v*)sub_140a6b3e0(a1->unk08, &tmp);
+            Struct_140a6c7a0_v* v = (Struct_140a6c7a0_v*)FindInstalledContent(a1->unk08, &tmp);
             if (v)
                 *(char*)&v->unkAC = *(char*)(*(char**)a4 + off + 0x112);
         }
     }
-    sub_140a6a940(a1->unk08);
+    RefreshActivePlugins(a1->unk08);
 }

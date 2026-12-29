@@ -1,4 +1,4 @@
-// name: BSTScatterTable::Init  // src: GUESS (confidence: low) (pow2 capacity>=16 at table+0xC, heap alloc of 24-byte entries, zeroed first qword per entry, called )
+// name: BSTScrapHashMap<BGSSkillPerkTreeNode *,bool>::BSTScrapHashMap  // src: GUESS (confidence: medium) (allocates at least 16 entries of 0x18 bytes from the thread's scrap heap; perk tree visitors construct it)
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
 #include <windows.h>

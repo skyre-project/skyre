@@ -1,4 +1,4 @@
-// name: Actor_GetKillStaticsSingleton  // src: GUESS (confidence: low) (thread-safe static guard lazily constructs T at fixed address and returns it; caller Actor_ReportKil)
+// name: MurderCrime::GetEventSource  // src: GUESS (confidence: high) (static event source notified by MurderAlarm for the player; the MurderCrime stat incrementer registers on it)
 // sub_1406c1080 -- function-local static getter for the 3-pair object at 1432431b0 (pairs built by
 // sub_140ce0cb0 / sub_140ce0970), under the MSVC thread-safe-static guard 143243208.
 #include <new>

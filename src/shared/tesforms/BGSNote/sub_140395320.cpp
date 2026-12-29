@@ -1,4 +1,4 @@
-// name: BGSNote::FreeNodeList  // src: GUESS (confidence: low) (recursively frees 0x10-byte list nodes from a1[1], nulls head a1[0]; called from destructor)
+// name: BSSimpleList<TESQuest *>::~BSSimpleList  // src: GUESS (confidence: medium) (deletes the chain behind the head without callback, itself called before each node is freed; BGSNote quests)
 // sub_140395320: recursively frees the linked list hanging off a1[1] (node size 0x10), then clears a1[0].
 
 namespace {

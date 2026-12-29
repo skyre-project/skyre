@@ -126,23 +126,23 @@ static_assert(sizeof(Struct_14050d9c0_node) == 0x20, "Struct_14050d9c0_node layo
 }
 extern "C" char DAT_1418e1f38[];
 extern "C" long long DAT_1431f4e38;
-extern "C" void sub_14050e210(unsigned long long pool, unsigned long long obj);
+extern "C" void BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(unsigned long long pool, unsigned long long obj);  // 14050e210
 extern "C" void BSResource_IEntryDB_dtor_cd4c0(void** self);  // 140ecd4c0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BSResourceDeferredQueue_Flush(void* self, char flag);  // 14050e550
 extern "C" void DerivedObj_dtor(void* self);  // 14050d5f0
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
-extern "C" char* sub_140ec7e70(char* self);
+extern "C" char* BSResource_ScopedTableAccess_ctor(char* self);  // 140ec7e70
 extern "C" void sub_140ec7ee0(char* self);
 extern "C" void BSResource_Table_FindOrCreateRecord(char* record /* src: GUESS (low) */, void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */) throw(...);  // 140ec83d0
-extern "C" void** sub_140515810(char* table /* src: GUESS (low) */, void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */) throw(...);
+extern "C" void** BSResource_EntryDB_BGSBtrDB_DBTraits_FindEntrySlot(char* table /* src: GUESS (low) */, void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */) throw(...);  // 140515810
 extern "C" void BSTScatterTable_Compact(char* table /* src: GUESS (low) */) throw(...);  // 140514fd0
 extern "C" char DAT_1420b3360[];
 namespace {
 // the 192-byte lookup buffer of AddEntryLocked; its constructor and destructor bracket the calls that use it
 struct Guard_140514d10 {
     char buf[192];
-    Guard_140514d10() { sub_140ec7e70(buf); }
+    Guard_140514d10() { BSResource_ScopedTableAccess_ctor(buf); }
     ~Guard_140514d10() { sub_140ec7ee0(buf); }
 };
 }
@@ -153,7 +153,7 @@ extern "C" void sub_140bc7f40(void* self, char flag);
 extern "C" void QueueManager_dtor(void* self);  // 140bc6660
 extern "C" char DAT_141a696d0[];
 extern "C" long long DAT_14219dee8;
-extern "C" void sub_14020b8d0(unsigned long long pool, unsigned long long obj);
+extern "C" void BSResource_EntryDB_FreeLoadRequest(unsigned long long pool, unsigned long long obj);  // 14020b8d0
 extern "C" void sub_140fcb2f0(void* self, char flag);
 extern "C" void BSTaskPool_dtor(void* self);  // 140fca770
 
@@ -204,7 +204,7 @@ void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (lo
                 break;
             Opaque_14050d9c0_payload* payload = (Opaque_14050d9c0_payload*)node->unk10;  // src: GUESS (medium)
             node->unk10 = 0;
-            sub_14050e210((unsigned long long)&base->unk238, (unsigned long long)payload);  // src: GUESS (low)
+            BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest((unsigned long long)&base->unk238, (unsigned long long)payload);  // src: GUESS (low)
             unsigned flags = node->unk0C;  // src: GUESS (medium)
             unsigned flagsOld;  // src: GUESS (medium)
             // CAS-update the node's flags word
@@ -261,7 +261,7 @@ long long EntryDB::AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* 
     // the lock word lives at slot + 0x1C
     EntryLock_140514d10 lock{(volatile long*)&slot->unk1C};
     lock.Acquire();
-    void** entry = sub_140515810((char*)slot, recordKey, g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry);  // src: GUESS (low)
+    void** entry = BSResource_EntryDB_BGSBtrDB_DBTraits_FindEntrySlot((char*)slot, recordKey, g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry);  // src: GUESS (low)
     if (entry && (void*)g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry != *entry) {
         *entry = g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry;
         ++slot->unk0C;
@@ -385,7 +385,7 @@ void* EntryDB::DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) 
             Opaque_140fcaaf0_payload* payload = (Opaque_140fcaaf0_payload*)node->unk10;  // src: GUESS (medium) payload handed to pool
             node->unk10 = 0;
             // Hand the payload back to the pool at +0x238 (known as BSResource_ReturnPoolSlot).
-            sub_14020b8d0((unsigned long long)&base->unk238, (unsigned long long)payload);  // src: GUESS (low)
+            BSResource_EntryDB_FreeLoadRequest((unsigned long long)&base->unk238, (unsigned long long)payload);  // src: GUESS (low)
             unsigned flagWord = node->unk0C;  // src: GUESS (medium) state word
             unsigned prevFlags;  // src: GUESS (medium) value seen before CAS
             do {

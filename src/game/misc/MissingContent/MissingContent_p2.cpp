@@ -115,8 +115,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void operator_delete_sized(void* p, size_t n);  // 1415a743c
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void sub_1415c1c10(unsigned code);
-extern "C" void sub_1415e7770(char* a, unsigned char b);
+extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
+extern "C" void UI_element_SetVisible(char* a, unsigned char b);  // 1415e7770
 extern "C" Text* UI_Text_ctor_f4e80(Text* self, UI_element* parent, Str_141621fb0* src, void*, const float* rect);  // 1415f4e80
 extern "C" void UIComponent_SetLabelText(UI_Text* self, const char* s);  // 1415f54c0
 extern "C" void MissingContent_PopulateList();  // 141621a00
@@ -371,7 +371,7 @@ no_tex:
     }
     headerText = this->unk70;
     void (*fn28)(char*, uint8_t) = *(void (**)(char*, uint8_t))(*(char**)headerText + 0x28);
-    if ((void*)fn28 == (void*)&sub_1415e7770) {
+    if ((void*)fn28 == (void*)&UI_element_SetVisible) {
         headerText->visible = 1;
     } else {
         fn28((char*)headerText, 1);
@@ -404,7 +404,7 @@ no_tex:
     }
     listText = this->unk78;
     fn28 = *(void (**)(char*, uint8_t))(*(char**)listText + 0x28);
-    if ((void*)fn28 == (void*)&sub_1415e7770) {
+    if ((void*)fn28 == (void*)&UI_element_SetVisible) {
         listText->visible = 1;
     } else {
         fn28((char*)listText, 1);
@@ -454,6 +454,6 @@ no_tex:
         SharedPtrControlBlock_Decref(old108);
     }
 
-    sub_1415c1c10(0x40);
+    SendMarketplaceEvent(0x40);
     UI_Text_SetText(this->unk78, (Str*)&this->unk98);
 }

@@ -15,7 +15,7 @@ struct Struct_140d2ba50_self {
 };
 static_assert(sizeof(Struct_140d2ba50_self) == 0x20, "Struct_140d2ba50_self layout");
 }
-extern "C" void sub_140d1ad40(void* ctx, const char* fmt, void* args, void* extra);
+extern "C" void G_Format(void* ctx, const char* fmt, void* args, void* extra);  // 140d1ad40
 
 extern "C" void sub_140d2ba50(Struct_140d2ba50_self* a1, const char* pfmt /* src: GUESS (medium) */, ...) {
     Struct_140d2ba50_self* self = a1;
@@ -53,7 +53,7 @@ extern "C" void sub_140d2ba50(Struct_140d2ba50_self* a1, const char* pfmt /* src
             bufferSize = 0x100;
             formatArgs[1] = curIndex;
             (void)formatBuffer;
-            sub_140d1ad40(&formatContext, "{0} : {1}\n", formatArgs, &self->unk18);
+            G_Format(&formatContext, "{0} : {1}\n", formatArgs, &self->unk18);
             unk08 = self->unk08;
             copy = messageBuffer;
         } else {

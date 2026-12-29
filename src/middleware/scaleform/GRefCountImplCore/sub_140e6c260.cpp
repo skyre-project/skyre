@@ -32,8 +32,8 @@ extern "C" char DAT_141a3fc98[];
 
 extern "C" void* sub_140e6c260(Struct_140e6c260_a1* a1, volatile Struct_140e6c260_a2* a2) {
     a1->unk00 = GRefCountImplCore_vftable;
-    a1->unk00 = DAT_141a3fc60;
-    a1->unk10 = DAT_141a3fc98;
+    a1->unk00 = GImageInfoBaseImpl_vftable;
+    a1->unk10 = GImageInfoBaseImpl_vftable_GTexture_ChangeHandler;
     a1->unk08 = 1;
     if (a2)
         _InterlockedExchangeAdd((volatile long*)a2->unk08, 1);

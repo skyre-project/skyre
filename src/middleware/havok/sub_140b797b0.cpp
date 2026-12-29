@@ -2,6 +2,7 @@
 // sub_140b797b0: the angle by which frame B is turned about axis `axis` of frame A: the other two axes of B measured
 // against the first of the other two axes of A, put into atan2.
 #include "havok_simd.h"
+#include "global_names.h"
 
 using namespace hksimd;
 
@@ -19,8 +20,8 @@ static_assert(sizeof(Struct_140b797b0_frames) == 0xB0, "Struct_140b797b0_frames 
 }
 
 extern "C" float sub_140b797b0(int axis /* src: GUESS (high) */, const Struct_140b797b0_frames* frames /* src: GUESS (medium) */) {
-    const int next = DAT_1420c4658[axis + 1];
-    const int afterNext = DAT_1420c4658[axis + 2];
+    const int next = kAxisModulo3[axis + 1];
+    const int afterNext = kAxisModulo3[axis + 2];
     const __m128 reference = frames->axesA[next];
     const float y = Dot3(frames->axesB[afterNext], reference);
     const float x = Dot3(frames->axesB[next], reference);

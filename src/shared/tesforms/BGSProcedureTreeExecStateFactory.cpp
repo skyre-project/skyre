@@ -26,8 +26,8 @@ struct Struct_14045ab50_entry {
     void* unk10;                        // 10
 };
 }
-extern "C" void* sub_14045adc0(void);
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
+extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 
 // sub_14045ab50  name: BGSProcedureTreeExecStateFactory::DestroySafe  // src: FO4_PDB (?DestroySafe@BGSProcedureTreeExecStateFactory@@SAXPEAVIProcedureTreeExecState@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 10.3)
 // static
@@ -35,7 +35,7 @@ void BGSProcedureTreeExecStateFactory::DestroySafe(BGSTypedItem* self) {
     SKD_FN(14045ab50);
     if (!self) return;
     u64* key = (u64*)((void* (*)(void*))(*(const BGSTypedItem_vtbl**)self)->vf5)(self);  // src: GUESS (medium)
-    Struct_14045ab50_manager* manager = (Struct_14045ab50_manager*)sub_14045adc0();  // src: GUESS (medium) (singleton map owner)
+    Struct_14045ab50_manager* manager = (Struct_14045ab50_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (singleton map owner)
     unsigned keyHash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&keyHash, *key);
     char* bucketArray = (char*)manager->unk1820;  // src: GUESS (medium)

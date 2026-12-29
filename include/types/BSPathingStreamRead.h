@@ -63,7 +63,7 @@ struct BSPathingStreamRead {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSPathingStreamRead* DeletingDtor(unsigned int flags /* src: GUESS (low) */);  // sub_1404c1d80
-    SKD_METHOD bool LoadRecordArray(void** arr__p);     // sub_14079af60
+    SKD_METHOD bool ReadOptWarpToMessages(void** arr__p);     // sub_14079af60
     SKD_METHOD char Read_b8ac0(void** slot /* src: GUESS (medium) */); // sub_1411b8ac0
     SKD_METHOD char sub_1411eb1f0(Struct_1411c6f70* scrapArr__p); // sub_1411eb1f0
     SKD_METHOD char sub_1411eb040(void** outPtr /* src: GUESS (medium) */); // sub_1411eb040

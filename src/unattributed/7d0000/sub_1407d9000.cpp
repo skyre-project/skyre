@@ -1,4 +1,4 @@
-// name: ClearEntryRange  // src: GUESS (confidence: low) (loops over count 0x28-byte entries from an indexed base, releasing and nulling refcounted pointers)
+// name: AnimationObjects::DestroyEntries  // src: GUESS (confidence: medium) (For count 0x28-byte entries detaches the node from the scene and drops both references, before callers remove them)
 #include "types/ShadowSceneNode.h"
 #include "polymorphic_object.h"
 #include "types/NiAVObject.h"

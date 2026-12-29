@@ -33,7 +33,7 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" char DAT_1418eef38[];  // vtable of the callback
 extern "C" void BNetAccountMenu_OnLoginAnswer(int event, void* data);  // 14057c510
-extern "C" bool sub_140992430(unsigned error);  // is it an error of the login?
+extern "C" bool IsLoginError(unsigned error);  // 140992430: is it an error of the login?
 extern "C" void BNetAccountMenu_OnLoginFailedByType(unsigned error);  // 14057c1b0: shows the login screen again
 extern "C" void BNetAccountMenu_OnLoginError(unsigned error);  // 14057bcb0: shows that the request has failed
 extern "C" void BNetAccountMenu_LogIn(const char* name, const char* password);  // 14057c360: logs in
@@ -41,7 +41,7 @@ extern "C" void BNetLogin_Start(bethesda::Callback* callback, void* context);  /
 
 extern "C" void sub_14057d090(unsigned error, long long /*operation*/, int documentId) {
     if (error) {
-        if (sub_140992430(error))
+        if (IsLoginError(error))
             BNetAccountMenu_OnLoginFailedByType(error);
         else
             BNetAccountMenu_OnLoginError(error);

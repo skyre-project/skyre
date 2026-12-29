@@ -1,4 +1,4 @@
-// name: BSTHashMap::Clear  // src: GUESS (confidence: low) (walks a backing array of owned nodes, deletes each, then frees the array when freeMem is set)
+// name: BSTScatterTableBase<TESFile *,BGSConstructFormsInFileMap *>::ClearEachImpl  // src: GUESS (confidence: medium) (deletes 0x48-byte per-file maps with cell blocks and worldspaces parts; called by the all-files destructor)
 // clears a container of owned nodes (each with sub-tables), optionally freeing the backing array
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
@@ -72,11 +72,11 @@ struct Opaque_1401fc8b0_extra;
 // Opaque_1401fc8b0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401fc8b0_unused;
 
-extern "C" void sub_1401fc700(void* p, void* out, bool f);
+extern "C" void BSTScatterTableBase_ClearEachImpl(void* p, void* out, bool f);  // 1401fc700
 extern "C" void TESFormPtrArray_Clear(void* p);  // 1401fd5b0
 extern "C" void TESFormArray_Free(void* p);  // 1401fd4f0
-extern "C" void sub_1401fd730(void* p);
-extern "C" void sub_1401fc460(void* p, bool f);
+extern "C" void BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(void* p);  // 1401fd730
+extern "C" void BSContainer_ClearHashMap(void* p, bool f);  // 1401fc460
 extern "C" void operator_delete_sized(void* p, unsigned sz);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -95,7 +95,7 @@ struct NodeB {
 };
 struct NodeV {
     char d[0x48];
-    ~NodeV() { sub_1401fd730(d + 8); }
+    ~NodeV() { BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(d + 8); }
     static void operator delete(void* p, size_t s) noexcept { operator_delete_sized(p, s); }
 };
 
@@ -123,10 +123,10 @@ extern "C" void sub_1401fc8b0(clib::BSTScatterTableBody* self, Opaque_1401fc8b0_
             if (*entry) {
                 NodeV* nodeV = (NodeV*)entry[-1];  // src: GUESS (medium)
                 if (nodeV) {
-                    sub_1401fc460(nodeV, true);  // src: GUESS (low)
+                    BSContainer_ClearHashMap(nodeV, true);  // src: GUESS (low)
                     NodeA* subA = (NodeA*)((Struct_1401fc8b0_nodeV*)nodeV)->unk30;  // src: GUESS (medium)
                     if (subA) {
-                        sub_1401fc700(((Struct_1401fc8b0_subA*)subA)->unk08, &extra, true);  // src: GUESS (low)
+                        BSTScatterTableBase_ClearEachImpl(((Struct_1401fc8b0_subA*)subA)->unk08, &extra, true);  // src: GUESS (low)
                         delete subA;  // src: GUESS (low)
                     }
                     NodeB* subB = (NodeB*)((Struct_1401fc8b0_nodeV*)nodeV)->unk38;  // src: GUESS (medium)
@@ -141,7 +141,7 @@ extern "C" void sub_1401fc8b0(clib::BSTScatterTableBody* self, Opaque_1401fc8b0_
                                     if (*subEntry) {
                                         NodeA* subNodeA = (NodeA*)subEntry[-1];  // src: GUESS (medium)
                                         if (subNodeA) {
-                                            sub_1401fc700(((Struct_1401fc8b0_subA*)subNodeA)->unk08, &extra, true);  // src: GUESS (low)
+                                            BSTScatterTableBase_ClearEachImpl(((Struct_1401fc8b0_subA*)subNodeA)->unk08, &extra, true);  // src: GUESS (low)
                                             delete subNodeA;  // src: GUESS (low)
                                         }
                                         *subEntry = 0;

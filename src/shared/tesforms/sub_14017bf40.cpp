@@ -1,4 +1,4 @@
-// name: ExtraRunOncePacks::PackageListNode::~PackageListNode  // src: GUESS (confidence: low) (scalar deleting dtor for 0x10-byte chain node; caller is ExtraRunOncePacks dtor; class name is a gue)
+// name: BSSimpleList<RunOncePackage *>::~BSSimpleList  // src: GUESS (confidence: medium) (frees following 0x10-byte nodes, clears item, optional delete; ExtraRunOncePacks list)
 // sub_14017bf40 -- scalar-deleting destructor of a 0x10-byte singly linked node (next at +8):
 // iteratively unlink and destroy the chain (recursively on each head), clear the node and free
 // it (sized, 0x10) when bit 0 of the flags is set. Returns this.

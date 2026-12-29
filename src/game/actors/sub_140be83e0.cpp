@@ -7,7 +7,7 @@ struct ScrapArray;
 extern "C" char* BSTArrayBase_ctor(void* storage /* src: GUESS (low) */);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (medium) */);  // 140ce11f0
-extern "C" bool sub_140bea4f0(AnimationStreamLoadGame* key /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, void* flag /* src: GUESS (low) */);
+extern "C" bool AnimationFileManagerSingleton_LoadAnimationIDs(AnimationStreamLoadGame* key /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, void* flag /* src: GUESS (low) */);  // 140bea4f0
 
 namespace {
 struct Scrap {
@@ -34,7 +34,7 @@ extern "C" __int64 sub_140be83e0(__int64 key /* src: GUESS (low) */) {
     buf.hi = 0;
     buf.n = 0;
     unsigned char flag = 0;  // src: GUESS (low) out-flag passed to sub_140bea4f0
-    unsigned char result = sub_140bea4f0((AnimationStreamLoadGame*)key, &buf, &flag);  // src: GUESS (medium) byte result
+    unsigned char result = AnimationFileManagerSingleton_LoadAnimationIDs((AnimationStreamLoadGame*)key, &buf, &flag);  // src: GUESS (medium) byte result
     if (buf.hi) {
         BSScrapArrayAllocator_Deallocate(&buf);
         *(int*)scrap.d = 0;

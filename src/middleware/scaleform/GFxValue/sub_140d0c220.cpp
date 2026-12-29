@@ -69,7 +69,7 @@ extern "C" GASValueProperty* sub_140d0c220(GASValueProperty* a1, char a2) {
         }
     }
     a1->GetterMethod_LocalFrame = 0;
-    *(void**)a1 = DAT_141a27c18;
+    *(void**)a1 = GRefCountBaseGC_323_vftable;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);

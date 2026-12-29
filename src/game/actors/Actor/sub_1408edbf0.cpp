@@ -14,11 +14,11 @@ struct Opaque_1408da190_param_2;
 
 extern "C" void* CombatPositionFinderArgs_ctor(void* p, const void* a);  // 1408db320
 extern "C" void CombatPath_SetSpeed_d95e0(void* obj, int a);  // 1408d95e0
-extern "C" void sub_1404f6700(void* p);
+extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* p);  // 1404f6700
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void CombatPath_BuildRequest(void* param_1, void* param_2, void* param_3, void* param_4);
+extern "C" void CombatPath_BuildRequest(void* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" MemoryManager DAT_14369a810;
@@ -56,6 +56,6 @@ extern "C" int* sub_1408edbf0(long long initArg /* src: GUESS (low) */,
         newObj = nullptr;
     ((void (*)(void*))CombatPath_BuildRequest)(newObj);  // ActorCombat::AttachMovementController
     CombatPath_SetSpeed_d95e0(newObj, setting);  // src: GUESS (low)
-    sub_1404f6700(buf);
+    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(buf);
     return newObj;  // src: GUESS (low)
 }

@@ -34,7 +34,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" long long BSPlatform_BSBethesdaPlatform_Account_QuickCreate(char* a1, char* a2, char* a3);  // 1412538c0
 extern "C" char* BSPlatform_BSBNetAccountInfo_ctor(char* a1);  // 14125be30
-extern "C" void sub_14125bef0(char* a1, unsigned int a2);
+extern "C" void QuickAccountReq_AddLegalDocument(char* a1, unsigned int a2);  // 14125bef0
 
 extern "C" void* vtbl_1418efac8[];
 extern "C" char* DAT_1431e0138;
@@ -100,7 +100,7 @@ extern "C" void sub_14057db00(Struct_14057db00_gfxVal* gfxVal, char optIn) {
     acc.optIn = optIn;
 
     for (unsigned int i = 0; i < g_LoginMenu_loginMenu_Call_BSTArrayBase; ++i) {
-        sub_14125bef0((char*)&acc, ((Struct_g_StaticInit_ScopedSetup_BSTArrayHeapAllocator_el*)g_StaticInit_ScopedSetup_BSTArrayHeapAllocator)[(uint64_t)i].unk00);
+        QuickAccountReq_AddLegalDocument((char*)&acc, ((Struct_g_StaticInit_ScopedSetup_BSTArrayHeapAllocator_el*)g_StaticInit_ScopedSetup_BSTArrayHeapAllocator)[(uint64_t)i].unk00);
     }
 
     uint64_t fn[8];

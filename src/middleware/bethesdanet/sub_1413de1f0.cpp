@@ -164,7 +164,7 @@ extern "C" long long sub_1413de1f0(
     void* a3,
     unsigned char a4,
     void** a5) {
-    const wchar_t* verb = DAT_1420d61a0[a1->unk3B0];
+    const wchar_t* verb = g_HttpMethodNames[a1->unk3B0];
     void* hConnect = a2->unk08;
     unsigned long dwFlags = ((unsigned long)a4 << 8) | (a2->unk10 != 0 ? 0x800000u : 0u);
     const wchar_t* objName = (*(const wchar_t* (**)(char*))(*(unsigned long long*)a1 + 0x70))((char*)a1);
@@ -260,14 +260,14 @@ extern "C" long long sub_1413de1f0(
         if (sep) {
             unsigned long long sepLen = wcslen16((const unsigned short*)sep);
             FixedString_Append_dde60((long long*)&hdrStr, (const unsigned short*)sep, sepLen);
-        } else if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+        } else if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(
                     (void*)3,
                     "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                     "Appending FixedString with nullptr");
             }
-            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                 bnet_ReportLog_bdk_memory(
                     (void*)3,
                     "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",

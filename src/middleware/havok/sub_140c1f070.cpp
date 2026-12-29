@@ -172,10 +172,10 @@ extern "C" void hkBallSocketConstraintBuildJacobian(void* atom, void* ctx, __m12
 extern "C" void buildLinearJacobian_23430(void* in, void* ctx, uint8_t** out);  // 140c23430
 extern "C" void buildLinearJacobian_235f0(void* in, void* ctx, uint8_t** out, float a4);  // 140c235f0
 extern "C" void sub_140c238a0(void* in, void* ctx, uint8_t** out);
-extern "C" void sub_140c23a40(void* in, void* ctx, uint8_t** out);
+extern "C" void hk1dAngularBilateralConstraintBuildJacobian(void* in, void* ctx, uint8_t** out);  // 140c23a40
 extern "C" void hkBilateralConstraintBuildJacobian(void* in, void* ctx, uint8_t** out);  // 140c23b50
 extern "C" void sub_140c23d10(void* in, void* ctx, uint8_t** out);
-extern "C" void sub_140c23e50(void* in, void* ctx, uint8_t** out);
+extern "C" void hk1dLinearFrictionBuildJacobian(void* in, void* ctx, uint8_t** out);  // 140c23e50
 extern "C" void sub_140c24300(__m128* a, __m128* b, uint8_t** out);
 extern "C" void CommandBuffer_EmitVec4IntEntry(__m128* a, int b, uint8_t** out);  // 140c24340
 extern "C" void sub_140c24370(__m128* a, __m128* b, uint8_t** out);
@@ -621,7 +621,7 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
                 in.v[1] = B[U8(p, 3)];
                 in.f20 = F32(p, 4);
                 in.rt = ctx.rt;
-                sub_140c23e50(&in, &ctx, out);
+                hk1dLinearFrictionBuildJacobian(&in, &ctx, out);
             } else {
                 EmitNop(out, 1);
             }
@@ -672,10 +672,10 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
             in.v[0] = A[i];
             in.v[2] = AtOff(B, o1);
             in.v[1] = AtOff(B, o2);
-            sub_140c23a40(&in, &ctx, out);
+            hk1dAngularBilateralConstraintBuildJacobian(&in, &ctx, out);
             in.v[1] = _mm_xor_ps(_mm_set1_ps(-0.0f), AtOff(B, o1));
             in.v[2] = AtOff(B, o2);
-            sub_140c23a40(&in, &ctx, out);
+            hk1dAngularBilateralConstraintBuildJacobian(&in, &ctx, out);
             p += 4;
             Advance(ctx, 0x10);
             break;
@@ -691,10 +691,10 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
                 in.v[0] = A[i];
                 in.v[2] = AtOff(B, o1);
                 in.v[1] = AtOff(B, o2);
-                sub_140c23a40(&in, &ctx, out);
+                hk1dAngularBilateralConstraintBuildJacobian(&in, &ctx, out);
                 in.v[1] = _mm_xor_ps(AtOff(B, o1), _mm_set1_ps(-0.0f));
                 in.v[2] = AtOff(B, o2);
-                sub_140c23a40(&in, &ctx, out);
+                hk1dAngularBilateralConstraintBuildJacobian(&in, &ctx, out);
             } else {
                 int first = U8(p, 2);
                 if (first < first + (int)*pn) {
@@ -704,7 +704,7 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
                         in.v[1] = AtOff(A, Tb(k));
                         in.v[0] = AtOff(A, Tb(k + 1));
                         in.v[2] = AtOff(B, Tb(k + 2));
-                        sub_140c23a40(&in, &ctx, out);
+                        hk1dAngularBilateralConstraintBuildJacobian(&in, &ctx, out);
                         ++k;
                     } while (k < (int)*pn + (int)U8(p, 2));
                 }

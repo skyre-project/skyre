@@ -5,6 +5,7 @@
 #include "types/GASObject.h"
 #include "types/GVClass_141a3af00.h"
 #include "types/GASBitmapFilterObject.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140de5500_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,8 +36,8 @@ extern "C" GASObject* sub_140de5500(GASColorMatrixFilterCtorFunction* a1, GASEnv
     GVClass_141a3af00* p = (GVClass_141a3af00*)r;
     if (r) {
         GASBitmapFilterObject_ctor(r, a2, 6, 0);
-        *(void**)p = DAT_141a3af00;
-        p->unk20 = DAT_141a3af48;
+        *(void**)p = GASColorMatrixFilterObject_vftable;
+        p->unk20 = GASColorMatrixFilterObject_vftable_GASObjectInterface;
         return (GASObject*)r;
     }
     return (GASObject*)r;

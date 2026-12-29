@@ -1,4 +1,4 @@
-// name: `anonymous namespace'::Writer::writeString  // src: GUESS (confidence: low) (the closest library function by callees, constants and strings (score 0.333))
+// name: hkBinaryTagfileWriter::Writer::writeString  // src: GUESS (confidence: high) (writes a string once with length and bytes, later as a negative index)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Table key lookup/insert on a1+0x20 with index bookkeeping at a1+0x28.
 #include <stdint.h>

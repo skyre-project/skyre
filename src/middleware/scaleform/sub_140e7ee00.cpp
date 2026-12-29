@@ -1,6 +1,7 @@
 // name: GFxConstShapeNoStyles::IsEqualPath_140e7ee00  // src: GUESS (confidence: medium) (compares the packed edges of two paths, whose data is in pages of 1000 bytes)
 // Says whether two paths have the same edges.
 #include <stddef.h>
+#include "global_names.h"
 
 extern "C" const unsigned char DAT_141a3df20[16];  // how many bytes follow the first one of an edge; its lowest four bits tell the kind
 
@@ -25,7 +26,7 @@ struct PackedEdge {
     __forceinline unsigned Read(const PathData& data, unsigned position) {
         constexpr unsigned kKindMask = 0xF;
         bytes[0] = data[position];
-        const unsigned numMore = DAT_141a3df20[bytes[0] & kKindMask];
+        const unsigned numMore = GFxPathDataDecoder_EdgeSizes[bytes[0] & kKindMask];
         for (unsigned i = 1; i <= numMore; ++i)
             bytes[i] = data[position + i];
         return numMore + 1;

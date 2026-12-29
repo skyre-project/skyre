@@ -89,7 +89,7 @@ extern "C" float sub_141151db0(Struct_141151db0_caster* self /* src: GUESS (high
 
     alignas(16) __m128 hitPoint = _mm_add_ps(_mm_mul_ps(direction, _mm_set1_ps(t)), origin);
     if (!hkGeometryProcessing_checkPointInsideTriangle(&hitPoint, &triangle->vertex0->position, &triangle->vertex1->position,
-                                                       &triangle->vertex2->position, DAT_1419e3fa0))
+                                                       &triangle->vertex2->position, kNegFloatEpsilon))
         return self->hitT;
 
     self->hitT = t;

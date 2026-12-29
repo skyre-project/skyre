@@ -388,7 +388,7 @@ extern "C" long long BSShaderAccumulator_RenderBatches_1ef40(BSShaderAccumulator
 extern "C" char DAT_1433d4b20[];
 extern "C" void NiAccumulator_FinishAccumulating(char* a);  // 140f1ede0
 extern "C" int sub_1410106f0(void* a, void* b, int c, bool d);
-extern "C" void sub_1415613c0(void*, void*);
+extern "C" void BSBatchRenderer_ReturnPassListNodeToPool(void*, void*);  // 1415613c0
 extern "C" long long sub_14155ee00(BSBatchRenderer*);
 extern "C" char DAT_1436939f0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -943,7 +943,7 @@ long long BSShaderAccumulator::RenderFirstPersonView_End(bool forced /* src: GUE
             void** linkNext = (void**)&entry->unk08;  // src: GUESS (medium) (next link at +8)
             entry = (Struct_1415212d0_entry*)*linkNext;
             *linkNext = 0;
-            sub_1415613c0(renderer->activePassIndexList.unk00, g_BSBatchRenderer_GeometryGroup_Render_data);
+            BSBatchRenderer_ReturnPassListNodeToPool(renderer->activePassIndexList.unk00, g_BSBatchRenderer_GeometryGroup_Render_data);
             renderer->activePassIndexList.unk00 = entry;
         }
         *(int*)&renderer->instanceRenderer = 0;  // 4-byte store to the low half of instanceRenderer, kept as is

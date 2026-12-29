@@ -106,7 +106,7 @@ extern "C" unsigned int BSMapBase_unsigned_int_unsigned_int_KeyToHashIndex(char*
 extern "C" void BSScrapMap_unsigned_int_unsigned_int_NewItem(char* a);  // 140996040
 extern "C" void BSMapBase_unsigned_int_unsigned_int_SetValue(char* a, char* b, char* c, char* d);  // 140996110
 extern "C" void MapMarker_SetMarkerDescription(void* a1, char* a2, unsigned int a3, void* a4);  // 140999d20
-extern "C" unsigned sub_14099a3b0(char* a1);
+extern "C" unsigned MapMenuMarker_GetFrame(char* a1);  // 14099a3b0
 extern "C" char IsMarkerOfActiveQuest(char* a1, char* a2);  // 14099a4f0
 extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
@@ -286,7 +286,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
             if (count != 0) {
                 do {
                     Struct_140994c20_elem* elem = (Struct_140994c20_elem*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)j];
-                    if (sub_14099a3b0((char*)elem) == 0x3D) {
+                    if (MapMenuMarker_GetFrame((char*)elem) == 0x3D) {
                         unsigned int key = elem->unk08;
                         unsigned int bucket = (*(unsigned int(__fastcall**)(ScrapMap*, unsigned int))((Struct_140994c20_vftable*)map.vftable)->unk08)(&map, key);
                         ScrapMapNode* node = map.buckets[bucket];

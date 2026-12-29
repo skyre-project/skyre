@@ -34,8 +34,8 @@ struct Struct_1405a9a70_ctx {
 static_assert(sizeof(Struct_1405a9a70_ctx) == 0x10, "Struct_1405a9a70_ctx layout");
 }
 
-extern "C" bool sub_140591b80(int);
-extern "C" long long sub_140586cf0(MarketplaceContentRecord*);
+extern "C" bool BSPlatform_IsErrorResult(int);  // 140591b80
+extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord*);  // 140586cf0
 extern "C" long long BNETRequester_StartRequest_f4ee0(void*, unsigned int, const void*, bool);  // 1405f4ee0
 extern "C" void BNETRequester_SetRequestText(void*, long long, const char*);  // 1405f5fe0
 extern "C" char DAT_141b58020[];
@@ -56,13 +56,13 @@ struct RelGuard {
 }
 
 extern "C" char sub_1405a9a70(Struct_1405a9a70_ctx* ctx /* src: GUESS (low) */) {
-    if (sub_140591b80(ctx->unk00->unk18)) {
+    if (BSPlatform_IsErrorResult(ctx->unk00->unk18)) {
         { RelGuard g{(volatile long*)ctx->unk08}; }  // src: GUESS (low)
         return 0;
     }
     for (unsigned int i = 0; i < ctx->unk00->unk48; ++i) {  // src: GUESS (high)
         MarketplaceContentRecord* elem = (MarketplaceContentRecord*)(ctx->unk00->unk38 + 0x2a8 * i);  // src: GUESS (medium)
-        sub_140586cf0(elem);  // ResolveMarketplaceContent
+        MarketplaceContent_AddOrUpdate(elem);  // ResolveMarketplaceContent
         const char* name = str_Empty_19;  // src: GUESS (medium)
         if (elem->unkE8)
             name = (const char*)elem->unkE8;

@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140616990_DAT_143230778) == 0xB68, "Struct_140616990
 }
 extern "C" void TESActorBaseData_SetFlagBit(char* self, unsigned int p2, char p3, char p4);  // 1401dd2c0
 extern "C" int NiBinaryStream_Read(NiBinaryStream* a1, long long a2, long long a3);  // 140614170
-extern "C" Struct_140629280* sub_140614490(char* a1, const char* a2, int a3);
+extern "C" Struct_140629280* BGSSaveLoadFileEntry_ctor(char* a1, const char* a2, int a3);  // 140614490
 extern "C" void BGSSaveLoadManager_DestroyMembers(char* a1);  // 140614570
 extern "C" void BGSSaveLoadFileEntry_PopulateFileEntryData(char** a1);  // 1406149f0
 extern "C" void BGSSaveLoadHeader_LoadHeaderData(BSSaveDataSystemUtilityFile* a1, char* a2);  // 14061ee40
@@ -68,7 +68,7 @@ struct SaveHeader {
     char pad70[0x8];  // ctor sub_140614490 writes to +0x74 (retail object 0x78, room 0x80)
 
     __forceinline SaveHeader() {
-        sub_140614490((char*)this, str_Empty_19, 0);
+        BGSSaveLoadFileEntry_ctor((char*)this, str_Empty_19, 0);
     }
     __forceinline ~SaveHeader() {
         BGSSaveLoadManager_DestroyMembers((char*)this);

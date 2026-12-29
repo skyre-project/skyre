@@ -1,4 +1,4 @@
-// name: CombatSearchContext::CombatSearchContext  // src: GUESS (confidence: low) (copy-constructor shape: copies two refcounted ptrs with AddRef, rebuilds a sized zeroed table, copie)
+// name: CombatPathingSearchPolicyFlank::CombatPathingSearchPolicyFlank  // src: GUESS (confidence: high) (copies fields, two counted references and the hash map from another flank policy)
 // sub_14089c4b0: copy-construct record from a2 (2 refcounted ptrs, sized zeroed table, +0x50 field)
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -73,7 +73,7 @@ extern "C" MemoryManager DAT_14369a810;
 
 // MemoryManager::GetThreadScrapHeap (known name, comment only)
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" long long sub_14089c090(void* self, void* arg);
+extern "C" long long BSTHashMapBase_ForEach(void* self, void* arg);  // 14089c090
 
 extern "C" char* sub_14089c4b0(Struct_14089c4b0_dst* dst /* src: GUESS (medium) */, Struct_14089c4b0_other* other /* src: GUESS (medium) */) {
     _mm_storeu_si128((__m128i*)dst, _mm_loadu_si128((const __m128i*)other));
@@ -129,7 +129,7 @@ extern "C" char* sub_14089c4b0(Struct_14089c4b0_dst* dst /* src: GUESS (medium) 
         }
     }
     iterState = (__int64)tableBase;
-    sub_14089c090(&other->unk20, &iterState);
+    BSTHashMapBase_ForEach(&other->unk20, &iterState);
     dst->unk50 = other->unk50;
     return (char*)dst;  // src: GUESS (low)
 }

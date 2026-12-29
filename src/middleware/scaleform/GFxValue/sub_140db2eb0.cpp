@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASStringProto::GASStringProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASStringProto)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db2eb0: object init; sets vtables, retains/releases refs at +0x30/+0x68, calls init helpers, returns self.
@@ -111,8 +112,8 @@ extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /
     unsigned char buffer[32];
     unsigned char flags;
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = DAT_141a33310;
-    self->unk20 = DAT_141a33358;
+    self->unk00 = GASStringObject_vftable;
+    self->unk20 = GASStringObject_vftable_GASObjectInterface;
     Struct_140db2eb0_v8* unk68 = (Struct_140db2eb0_v8*)((Struct_140db2eb0_stringContext*)(*stringContext))->unk10;
     self->unk68 = unk68;
     ++unk68->unk10;
@@ -142,9 +143,9 @@ extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /
     self->unk90 = 0;
     self->unk98 = 0;
     self->unkA8 = 0;
-    self->unk00 = DAT_141a33400;
-    self->unk20 = DAT_141a33448;
-    self->unk70 = DAT_141a334f0;
+    self->unk00 = GASPrototype_GASStringObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASStringObject_GASEnvironment_vftable_20;
+    self->unk70 = GASPrototype_GASStringObject_GASEnvironment_vftable_70;
     GASObject_SetConstMemberRaw((char*)&self->unk70, (char*)self, (long long**)stringContext, constructor);
     self->unk00 = DAT_141a334f8;
     self->unk20 = DAT_141a33540;

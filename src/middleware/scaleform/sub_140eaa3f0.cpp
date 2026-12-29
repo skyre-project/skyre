@@ -2,6 +2,7 @@
 // Closes the file if it is open, drops the file name and, if the flags ask for it, frees the object's memory.
 #include <errno.h>
 #include "gfx_object.h"
+#include "global_names.h"
 
 namespace {
 enum FileError {  // GFileConstants
@@ -39,7 +40,7 @@ static __forceinline int LastFileError() {
 
 extern "C" StdioFile* sub_140eaa3f0(StdioFile* self, unsigned flags) {
     const bool isOpen = self->isOpen;
-    self->vtbl = DAT_141a41320;
+    self->vtbl = GFILEFile_vftable;
     if (isOpen) {
         if (fclose_a98b2(self->file) == 0) {
             self->isOpen = false;

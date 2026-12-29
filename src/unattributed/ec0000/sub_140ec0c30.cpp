@@ -3,7 +3,7 @@
 #include "types/Struct_14060a920.h"
 #include "global_names.h"  // global names
 extern "C" bool sub_140ec0cd0(char*);
-extern "C" unsigned int sub_140ec0d80(const void*);
+extern "C" unsigned int BSSystemDir_MakeDir(const void*);  // 140ec0d80
 extern "C" char DAT_141a42cf8;
 extern "C" bool sub_140ec0c30(const char* path /* src: GUESS (high) */) {
     char buf[0x110];  // src: GUESS (medium) path component being built
@@ -18,7 +18,7 @@ extern "C" bool sub_140ec0c30(const char* path /* src: GUESS (high) */) {
             // end of a component: validate the prefix, then store the platform separator
             write->unk00 = 0;
             ok = sub_140ec0cd0(buf);
-            if (!ok && ((char*)write)[-1] != ':') status = sub_140ec0d80(buf);
+            if (!ok && ((char*)write)[-1] != ':') status = BSSystemDir_MakeDir(buf);
             if (status == 0 || status == 3)
                 ok = true;
             else

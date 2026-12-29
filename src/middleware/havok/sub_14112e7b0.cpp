@@ -1,4 +1,4 @@
-// name: hkpMoppNodeState_DeriveChild  // src: GUESS (confidence: low) (copies the parent's state, works the offsets out again and calls sub_14112f150 and sub_14112ee00)
+// name: hkpMoppAssemblerNodeInfo::hkpMoppAssemblerNodeInfo  // src: GUESS (confidence: high) (builds a node info from the parent's info, a tree node and the code info)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14112e7b0: copy 0x44-byte header, rebuild delta table, init via sub_14112f150/sub_14112ee00.
 #include <intrin.h>

@@ -1,4 +1,4 @@
-// name: BSTEventSource::ProcessListeners  // src: GUESS (confidence: low) (applies deferred add/remove queues, walks main listener set calling vtable+8 with visitArg, spin-loc)
+// name: BSTEventSource<CellAttachDetachEvent>::Notify  // src: GUESS (confidence: high) (sends event to every sink with deferred add and remove; source in TES, event holds cell and type)
 // sub_1402d49e0 - listener set dispatch: apply deferred adds, call each live listener, apply deferred removes (under a spin lock)
 extern "C" char vtbl_1417e16e8[];
 #include <intrin.h>

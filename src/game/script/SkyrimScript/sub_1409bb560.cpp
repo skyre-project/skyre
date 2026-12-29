@@ -28,7 +28,7 @@ extern "C" long long sub_1409bb560(short key /* src: GUESS (medium) */, unsigned
     TESObjectREFR* refBytes = ref;  // src: GUESS (low)
     if (!ref)
         return 0;
-    if (!ref->GetCalcLevel())  // src: GUESS (low)
+    if (!ref->GetContainer())  // src: GUESS (low)
         return 0;
     InventoryChanges* inventory = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)refBytes);  // src: GUESS (low)
     if (!inventory)

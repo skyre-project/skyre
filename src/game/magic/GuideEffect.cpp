@@ -139,7 +139,7 @@ struct SearchData {
 };
 
 }
-extern "C" bool sub_1405c8c10(unsigned* h, long long* pp);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_c8c10(unsigned* h, long long* pp);  // 1405c8c10
 extern "C" void Hazard_Kill(char* self);  // 1407edef0
 namespace {
 struct RefGuard_1405c8160 {
@@ -301,7 +301,7 @@ struct AllocFuncScope {
 struct Actor;
 struct MagicTarget;
 struct Obj;
-extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);
+extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);  // 1405d26e0
 extern "C" void* DAT_1431df300;
 extern "C" char DAT_1418f7bf0[];
 struct MemoryManager;
@@ -313,8 +313,8 @@ struct Struct_1405c8d30_subobj {
 };
 static_assert(sizeof(Struct_1405c8d30_subobj) == 0x18, "Struct_1405c8d30_subobj layout");
 }
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct TagScope {
@@ -416,7 +416,7 @@ void GuideEffect::Finish() {
         do {
             RefGuard_1405c8160 g;
             unsigned* arr = (unsigned*)this->hazards.data;
-            sub_1405c8c10(&arr[i], (long long*)&g.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_c8c10(&arr[i], (long long*)&g.p);
             if (g.p) {
                 Hazard_Kill(g.p);
             }

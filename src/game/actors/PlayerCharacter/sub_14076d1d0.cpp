@@ -1,4 +1,4 @@
-// name: BSDeferredSet::ForEachVisit  // src: GUESS (confidence: low) (merges pending-add list, visits entries via vfunc[1] skipping pending-removes under a recursive lock)
+// name: BSTEventSource<WeaponAttack::Event>::Notify  // src: GUESS (confidence: medium) (locked sink loop with pending adds and removals; both callers pass the weapon attack event source)
 // sub_14076d1d0 - dispatch a visit over a set with deferred add/remove lists.
 // Under a recursive lock (+0x48) the entries pending add (+0x18/+0x28) are merged into the main
 // array (+0x00/+0x10) first, then each main entry not in the pending-remove list (+0x30/+0x40) has

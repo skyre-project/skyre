@@ -51,14 +51,14 @@ struct Buf {
         if (s) {
             unsigned long long n = bnet_StringLength(s);
             FixedString_39_Append(this, s, n);
-        } else if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+        } else if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(
                     (void*)3,
                     "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                     "Appending FixedString with nullptr");
             }
-            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                 bnet_ReportLog_bdk_memory(
                     (void*)3,
                     "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
@@ -87,7 +87,7 @@ extern "C" unsigned int sub_1413161b0(const char* a1) {
 
     CountryEntry* base = DAT_143358048;
     CountryEntry* first = base;
-    int64_t total = DAT_143358040;
+    int64_t total = g_bnet_CountryCodeTable;
     int64_t count = (total << 4) >> 4;
     if (count > 0) {
         do {
@@ -99,23 +99,23 @@ extern "C" unsigned int sub_1413161b0(const char* a1) {
                 count += -1 - half;
             }
         } while (count > 0);
-        total = DAT_143358040;
+        total = g_bnet_CountryCodeTable;
     }
 
     if (first != base + total) {
         int cmp = CompareStrings_8ec10(key, first->name);
-        total = DAT_143358040;
+        total = g_bnet_CountryCodeTable;
         if (cmp < 0) {
             first = base + total;
         }
     }
 
     if (first == base + total || (result = first->id) == 0) {
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 3)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 3) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 3) {
                 bnet_Log_BDK_Internal((void*)3, "CountryStringToEnum: Unknown Country: %s", a1);
             }
-            if (bnet_Logger_GoesToReport(3, g_bnet_ResultFromCoreError_int)) {
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkInternal)) {
                 bnet_ReportLog_bdk_internal((void*)3, "CountryStringToEnum: Unknown Country: %s", a1);
             }
         }

@@ -34,12 +34,12 @@ extern "C" void sub_1412ddef0(Struct_1412ddef0_a1* a1, const wchar_t* a2, unsign
             if (cap || newLen > 0xFCF) {
                 std_vector_wchar_t_resize((unsigned long long*)a1, newLen + 1);
                 if (!cap) {
-                    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+                    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
                             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3,
                                                                "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                                                "FixedString size exceeded original capacity, memory will be allocated");
-                        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+                        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
                             bnet_ReportLog_bdk_memory((void*)3,
                                                       "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                                       "FixedString size exceeded original capacity, memory will be allocated");
@@ -61,12 +61,12 @@ extern "C" void sub_1412ddef0(Struct_1412ddef0_a1* a1, const wchar_t* a2, unsign
                 *(unsigned short*)((char*)a1 + 2 * ((unsigned long long*)a1)[3] + 0x20) = 0;
             }
         }
-    } else if (a3 && !bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+    } else if (a3 && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3,
                                                "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                                "Appending FixedString with nullptr");
-        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory((void*)3,
                                       "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                       "Appending FixedString with nullptr");

@@ -108,7 +108,7 @@ extern "C" void sub_14118ae70(GVClass_141ab7768* a1, Struct_14118ae70_a2* a2, co
         void* ctx = a1->unk498;
         mapDataOrFactor = kVec4_1;
         unsigned int idx = (blendIdx < 0xF) ? blendIdx : 0;
-        void* blendState = ((void**)(((Struct_14118ae70_a1*)a1)->unk418))[DAT_141aafc58[idx]];
+        void* blendState = ((void**)(((Struct_14118ae70_a1*)a1)->unk418))[kBlendModeToBlendStateIndex[idx]];
         ((void (*)(void*, void*, __m128*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->OMSetBlendState)(ctx, blendState, &mapDataOrFactor, 0xFFFFFFFF);
     }
 
@@ -220,7 +220,7 @@ extern "C" void sub_14118ae70(GVClass_141ab7768* a1, Struct_14118ae70_a2* a2, co
         void* ctx = a1->unk498;
         mapDataOrFactor = kVec4_1;
         unsigned int idx = (endBlendIdx < 0xF) ? endBlendIdx : 0;
-        void* blendState = ((void**)(((Struct_14118ae70_a1*)a1)->unk3D8))[DAT_141aafc58[idx]];
+        void* blendState = ((void**)(((Struct_14118ae70_a1*)a1)->unk3D8))[kBlendModeToBlendStateIndex[idx]];
         ((void (*)(void*, void*, __m128*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->OMSetBlendState)(ctx, blendState, &mapDataOrFactor, 0xFFFFFFFF);
     }
 

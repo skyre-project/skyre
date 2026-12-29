@@ -594,7 +594,7 @@ struct Visitor {
 };
 }
 
-// sub_140547c60  name: TryGetHandleFlag  // src: GUESS (confidence: low) (vtable slot 2 fills a refcounted handle, a callee writes a flag into a record, result returned)
+// sub_140547c60  name: IAnimationGraphManagerHolder::RemoveQueuedEvent  // src: GUESS (confidence: medium) (visits all graphs with BShkbAnimationGraph::RemoveQueuedEvent for the event name; callers remove get-up events)
 // sub_140547c60 -- r = 0; if (this->vf2(&h)) { rec{a, 0}; sub_140549d10(h,&rec); r = rec.flag; } release h (vf0, rc+8); return r
 unsigned char IAnimationGraphManagerHolder::sub_140547c60(void* a /* src: GUESS (low) forwarded into the record */) {
     SKD_FN(140547c60);
@@ -1218,10 +1218,10 @@ unsigned char IAnimationGraphManagerHolder::SetAnimationGraphTargets_140553e10(v
     return result;
 }
 
-// sub_140554060  name: IAnimationGraphManagerHolder::ResolveAnimationGraphManagerHandle  // src: GUESS (confidence: low) (resolves a handle by visiting entries under a TLS-tagged lock, then commits via vtable slots)
+// sub_140554060  name: IAnimationGraphManagerHolder::SetAnimationGraphManager  // src: GUESS (confidence: medium) (wraps SetAnimationGraphManagerImpl and PostChangeAnimationManager, takes old ragdoll out of its world when cleared; ClearAnimationGraphManager passes null)
 // sub_140554060 -- resolve the ref in *a2 (via vslot 0x10 getter when empty), visit its entries under a reentrant lock
 // with the TLS tag 0x3A scoped, then commit via vslot 0x18/0x68.
-bool IAnimationGraphManagerHolder::ResolveAnimationGraphManagerHandle(s64* handle /* src: GUESS (medium) */) {
+bool IAnimationGraphManagerHolder::SetAnimationGraphManager(s64* handle /* src: GUESS (medium) */) {
     SKD_FN(140554060);
     Ref held;  // src: GUESS (medium)
     CallSlot<void>(&IAnimationGraphManagerHolder_vtbl::GetAnimationGraphManagerImpl, this, &held.p);  // class: GUESS (confidence: medium) (read, not recorded)

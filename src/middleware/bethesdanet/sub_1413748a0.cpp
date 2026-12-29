@@ -133,8 +133,8 @@ extern "C" void** sub_1413748a0(void** a1, long long a2, void* a3, void* a4) {
                 if (ch == 0x7B || ch == 0x7D || (idx <= 0x3Eu && _bittest64((const __int64*)&mask, idx))) {
                     FixedString_2047_Append((long long*)&pathStr, (long long)"%", 1);
                     intptr_t raw = *p;
-                    FixedString_2047_Append((long long*)&pathStr, (long long)(DAT_1420d5048 + ((uint8_t)raw >> 4)), 1);
-                    appendPtr = DAT_1420d5048 + (raw & 0xF);
+                    FixedString_2047_Append((long long*)&pathStr, (long long)(g_pszHexDigitsUpper + ((uint8_t)raw >> 4)), 1);
+                    appendPtr = g_pszHexDigitsUpper + (raw & 0xF);
                 } else {
                     appendPtr = p;
                 }

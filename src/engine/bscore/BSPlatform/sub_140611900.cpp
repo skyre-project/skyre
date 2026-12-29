@@ -3,7 +3,7 @@
 #include "types/_nested.h"
 #include <windows.h>
 
-extern "C" void sub_140603ce0(void* elem);
+extern "C" void DestroyContentIdWithVersion(void* elem);  // 140603ce0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -16,7 +16,7 @@ extern "C" void sub_140611900(clib::BSTArray<void>* self) {
             if (*count) {
                 unsigned remaining = *count;  // src: GUESS (high) loop counter
                 do {
-                    sub_140603ce0(elem);
+                    DestroyContentIdWithVersion(elem);
                     elem += 0x40;
                     remaining--;
                 } while (remaining);

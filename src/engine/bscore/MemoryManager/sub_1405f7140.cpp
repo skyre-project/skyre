@@ -1,4 +1,4 @@
-// name: MemoryManager::DispatchLocked  // src: GUESS (confidence: low) (takes a critical section at +0x10, forwards id, a, b, this to a helper, bumps counter at +0x38)
+// name: BNETRequestList::Add  // src: GUESS (confidence: medium) (under the list's lock appends a pending request with id, name and operation and counts it)
 // sub_1405f7140 -- under the object's critical section (+0x10): run the dispatch helper with
 // (id, arg1, arg2, this) and bump the dispatch counter (+0x38).
 #include "mem_tag_scope_field64.h"
@@ -24,7 +24,7 @@ struct Opaque_1405f7140_a;
 struct Opaque_1405f7140_b;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-extern "C" void sub_1405fcf60(unsigned int id, Opaque_1405f7140_a* a, Opaque_1405f7140_b* b, Struct_1405f7140_self* self) throw(...);
+extern "C" void BNETRequestList_AppendRequest(unsigned int id, Opaque_1405f7140_a* a, Opaque_1405f7140_b* b, Struct_1405f7140_self* self) throw(...);  // 1405fcf60
 
 namespace {
 // Guard_1405f7140: holds the object's critical section for the scope; the lock is released on every exit
@@ -39,6 +39,6 @@ struct Guard_1405f7140 {
 // body: MUDCRAB (unmapped/support/FreeFunction_5f7140.cpp)
 extern "C" void sub_1405f7140(Struct_1405f7140_self* self, unsigned id, Opaque_1405f7140_a* a, Opaque_1405f7140_b* b) throw(...) {
     Guard_1405f7140 guard(&self->unk10);
-    sub_1405fcf60(id, a, b, self);
+    BNETRequestList_AppendRequest(id, a, b, self);
     ++self->unk38;
 }

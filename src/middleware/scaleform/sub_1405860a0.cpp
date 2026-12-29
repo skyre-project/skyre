@@ -15,8 +15,8 @@ static_assert(offsetof(ValueEvent, value) == 0x38, "ValueEvent layout");
 
 extern "C" long long DAT_143210e78;  // src: GUESS (confidence: medium) (the last number of a kind 0x160 event)
 
-extern "C" bool sub_140591b80(int result);  // true for the results that count as failure
-extern "C" void sub_140586370(long long value);
+extern "C" bool BSPlatform_IsErrorResult(int result);  // 140591b80: true for the results that count as failure
+extern "C" void SetMarketplaceBalance(long long value);  // 140586370
 
 extern "C" bool sub_1405860a0(platform::SharedEvent* event /* src: GUESS (high) */) {
     bool handled = true;  // src: GUESS (high)
@@ -24,9 +24,9 @@ extern "C" bool sub_1405860a0(platform::SharedEvent* event /* src: GUESS (high) 
     case 0x15F:
         platform::Pass(event, [&](platform::SharedEvent* copy) {
             const ValueEvent* answer = static_cast<const ValueEvent*>(copy->object);  // src: GUESS (high)
-            handled = !sub_140591b80(answer->result);
+            handled = !BSPlatform_IsErrorResult(answer->result);
             if (answer->result == 0)
-                sub_140586370(answer->value);
+                SetMarketplaceBalance(answer->value);
             platform::Release(copy);
         });
         break;
@@ -37,7 +37,7 @@ extern "C" bool sub_1405860a0(platform::SharedEvent* event /* src: GUESS (high) 
                 const long long value = answer->value;  // src: GUESS (high)
                 if (value != g_Marketplace_HandleBalanceCommand_qword) {
                     g_Marketplace_HandleBalanceCommand_qword = value;
-                    sub_140586370(value);
+                    SetMarketplaceBalance(value);
                 }
             }
             platform::Release(copy);

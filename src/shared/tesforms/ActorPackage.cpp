@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_1406e0b40_v8) == 0x8, "Struct_1406e0b40_v8 layout");
 extern "C" void TESPackage_CalculateProcedureType(long long* param_1, long long param_2);  // 14049c530
 extern "C" unsigned int BGSSaveLoadGame_GetChangedFormID(char* a1, unsigned long long a2);  // 1406180b0
 extern "C" char* sub_1406e13b0(char* a, char* b, char* c);
-extern "C" int sub_140779d70(unsigned a);
+extern "C" int TESPackage_GetProcedureCountForType(unsigned a);  // 140779d70
 namespace {
 // Struct_1406e0c90_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e0c90_self_2 {
@@ -228,7 +228,7 @@ int ActorPackage::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
             TESPackage_CalculateProcedureType((long long*)(*(void**)&packageSelf->package), 0);
             currentPackage = (Struct_1406e0b40_q*)packageSelf->package;
         }
-        r = sub_140779d70(currentPackage->unkD8);
+        r = TESPackage_GetProcedureCountForType(currentPackage->unkD8);
         if (packageSelf->currentProcedureIndex >= r) {
             r = r - 1;
             packageSelf->currentProcedureIndex = r;

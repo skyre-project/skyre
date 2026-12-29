@@ -189,11 +189,11 @@ extern "C" void sub_1413938b0(Struct_1413938b0_request* request /* src: GUESS (m
             Struct_1413938b0_text* formatted = (Struct_1413938b0_text*)FixedString_FixedString_Format_8d960(&text, str_NotificationSystemNotFoundInThe, RequestName(request));
             const char* message = TextCStr(formatted);
             void* notifier = bnet_Session_GetNotifications(request->session);
-            bnet_NotificationUser_NotifyError(notifier, DAT_141b134a0, 0xFFFF, 0x1000000010001ull, message);
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+            bnet_NotificationUser_NotifyError(notifier, kInternalNotificationSystem, 0xFFFF, 0x1000000010001ull, message);
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
                     bnet_Log_BDK_Internal(1, str_JSONResponseErrorInUserData, message);
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                     bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorInUserData, message);
             }
             TextFree(text);

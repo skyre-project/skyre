@@ -69,7 +69,7 @@ extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" unsigned long long* GASValueProperty_delete_27890(void* a1, unsigned long long* a2, char** a3);  // 140d27890
-extern "C" void* sub_140d48630(void* a1, int a2);
+extern "C" void* GFxMovieRoot_GetLevelMovie(void* a1, int a2);  // 140d48630
 extern "C" char GASAsBroadcaster_BroadcastMessage(void* a1, void* a2, void* a3, int a4, int a5);  // 140db8f50
 
 namespace {
@@ -108,7 +108,7 @@ extern "C" void sub_140dbf3e0(
 
     void* mgr = a1->pMovieRoot;
     if (mgr) {
-        void* ctx = sub_140d48630(mgr, 0);
+        void* ctx = GFxMovieRoot_GetLevelMovie(mgr, 0);
         if (ctx) {
             Struct_140dbf3e0_rsi* rsi = (Struct_140dbf3e0_rsi*)(*(char* (**)(void*))(*(char**)ctx + 0xE0))(ctx);
             if (rsi) {

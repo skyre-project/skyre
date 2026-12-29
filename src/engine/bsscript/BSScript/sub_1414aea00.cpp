@@ -1,10 +1,10 @@
-// name: BSTHashMap_LookupRefcounted  // src: GUESS (confidence: low) (hashes a u64 key, walks a chained bucket list, and on hit swaps a refcounted value into *out)
+// name: BSScript::Internal::ReadableTypeTable::FindType  // src: GUESS (confidence: medium) (hash lookup by type name in the saved type table, gives the counted type record)
 #include "types/_nested.h"
 #include <intrin.h>
 #include "skd_ints.h"
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-extern "C" void sub_1414af1d0(void* p);
+extern "C" void BSScript_Internal_ReadableTypeTable_ReleaseType(void* p);  // 1414af1d0
 
 namespace {
 struct HNode {
@@ -36,7 +36,7 @@ extern "C" bool sub_1414aea00(clib::BSTScatterTable* self, u64* key, volatile lo
                 if (value)
                     _InterlockedIncrement(value);
                 *out = value;
-                sub_1414af1d0((void*)prevValue);
+                BSScript_Internal_ReadableTypeTable_ReleaseType((void*)prevValue);
             }
             return true;
         }

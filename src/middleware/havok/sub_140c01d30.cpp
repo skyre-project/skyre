@@ -14,8 +14,8 @@ alignas(16) static const float kC8[4] = {196608.0f, 196608.0f, 196608.0f, 196608
 extern "C" __m128 sub_140c01d30() {
     s64 v0 = 0x17;
     float v1 = *(float*)kFloat_10;
-    float v2 = *(float*)DAT_141a0d850;
-    float c11 = *(float*)DAT_141a0d850;
+    float v2 = *(float*)kFloat_11;
+    float c11 = *(float*)kFloat_11;
     float half = *(float*)kFloat_0p5_copy3;
     __m128 c7 = _mm_load_ps((const float*)kVec4_Zero_copy2);
     __m128 c6 = _mm_load_ps((const float*)kVec4_1);

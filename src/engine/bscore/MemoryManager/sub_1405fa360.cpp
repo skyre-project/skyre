@@ -7,7 +7,7 @@ extern "C" char* DAT_1432049c0;
 
 extern "C" void* BSStringRecord_InitEmpty(void* out);  // 1405fbe40
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" bool sub_1405f7950(void* obj, void* key, void* out);
+extern "C" bool BNETRequestList_Take(void* obj, void* key, void* out);  // 1405f7950
 extern "C" void sub_1405f8e60(void* self /* src: GUESS (medium) */, int slot /* src: GUESS (low) */, void* record /* src: GUESS (medium) */, void* target /* src: GUESS (low) */);
 
 namespace {
@@ -34,6 +34,6 @@ extern "C" void sub_1405fa360(int slot /* src: GUESS (low) */, __int64 key /* sr
     RelA& recordName = o.v8;  // src: GUESS (low)
     RelB& recordValue = o.v9;  // src: GUESS (low)
     BSStringRecord_InitEmpty(&o);  // BSStringRecord::InitEmpty
-    if (sub_1405f7950(g_pRequester + 8, (void*)key, &o))  // NodeTable_FindAndRemoveByKey
+    if (BNETRequestList_Take(g_pRequester + 8, (void*)key, &o))  // NodeTable_FindAndRemoveByKey
         sub_1405f8e60(g_pRequester, slot, &o, (void*)target);  // QueueStringListRequest
 }

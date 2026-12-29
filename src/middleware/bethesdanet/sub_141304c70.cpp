@@ -62,7 +62,7 @@ extern "C" long long* sub_141304c70(Struct_141304c70_a1* self /* src: GUESS (med
     unsigned int f = 0;
     try {
         newTask = (Struct_141304c70_v4*)g_bnet_ModDetails_dtor_pItem(0x2C0);
-        newTask->unk00 = DAT_141ae7ae8;
+        newTask->unk00 = bnet_detail_CallbackImpl_1_void_t_Message_vftable;
         char* unk08 = self->unk08;
         if (unk08) {
             movedPair = (*(VFn*)(*(char**)unk08 + 0x10))(unk08, &pb, (char*)&newTask->unk18, 0x60, 0);
@@ -98,7 +98,7 @@ extern "C" long long* sub_141304c70(Struct_141304c70_a1* self /* src: GUESS (med
     newTask->unk2B8 = 0;
     newTask->unk78 = self->unk78;
     newTask->unk2B0 = self->unk2B0;
-    newTask->unk00 = DAT_141ae7b00;
+    newTask->unk00 = bnet_Callback_void_t_Message_vftable;
     *out = (long long)newTask;
     out[1] = (long long)(void*)bnet_DeleteObject_029b0;
     return out;

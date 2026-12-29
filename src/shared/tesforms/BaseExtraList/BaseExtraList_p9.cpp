@@ -119,7 +119,7 @@ static_assert(sizeof(Struct_14016b220_obj) == 0x28, "Struct_14016b220_obj layout
 extern "C" char DAT_1420770a4[];
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, long long*);  // 14017ebe0
 extern "C" void* TESObjectREFR_ResolveEnableState(void*, long long, void*);  // 14017e9b0
-extern "C" void sub_14017bba0(void*);
+extern "C" void BSTStaticHashMap_BSPointerHandle_TESObjectREFR_bool_256_dtor(void*);  // 14017bba0
 extern "C" void ExtraDataList_SetPortalLinkedRefData(void*, void*);  // 14016be60
 namespace {
 // Struct_14016b520_alloc: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -240,7 +240,7 @@ struct Table {
         ((Struct_14016b1b0_Table_b*)b)->unk10 = g_ExtraDataList_data;
         ((Struct_14016b1b0_Table_b*)b)->unk1018 = 0;
     }
-    ~Table() { sub_14017bba0(this); }
+    ~Table() { BSTStaticHashMap_BSPointerHandle_TESObjectREFR_bool_256_dtor(this); }
 };
 }
 namespace {
@@ -329,7 +329,7 @@ struct Struct_14016eaf0_node {
 };
 static_assert(sizeof(Struct_14016eaf0_node) == 0x10, "Struct_14016eaf0_node layout");
 }
-extern "C" long long sub_140701340(long long);
+extern "C" long long AIProcess_GetCrimeReaction(long long);  // 140701340
 extern "C" void AIProcess_SetCrimeReaction(long long, char*);  // 140701320
 extern "C" void BSPointerHandleManager_GetHandle(void*, TESObjectREFR*);  // 14017e4b0
 extern "C" void Crime_RemoveActorKnowList(long long, unsigned*);  // 1407b72f0
@@ -472,7 +472,7 @@ extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
 extern "C" void* ExtraDataList_GetWaterCurrentActionArray(BaseExtraList* a1, bool flag, unsigned int n);  // 140174330
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void* p, unsigned int a, unsigned int b);  // 140fcc8a0
-extern "C" void* sub_140fcb7c0(float* v, void* p);
+extern "C" void* BSCurrent_Velocities_SetVel(float* v, void* p);  // 140fcb7c0
 extern "C" void* BSCurrent_ActionArray_Add_cc5a0(Struct_1402edbb0* p, void* out, float* v);  // 140fcc5a0
 namespace {
 // Struct_1401742a0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1001,7 +1001,7 @@ void* BaseExtraList::ProcessVec3AgainstDefaultBuffer(float* vec /* src: GUESS (m
     vec4[2] = vec[2];
     vec4[3] = 0.0f;
     if (sub)
-        return sub_140fcb7c0(vec4, sub->unk10);
+        return BSCurrent_Velocities_SetVel(vec4, sub->unk10);
     unsigned long long zeroPair[2] = {0, 0};  // src: GUESS (low)
     return BSCurrent_ActionArray_Add_cc5a0(bufCopy, zeroPair, vec4);
 }

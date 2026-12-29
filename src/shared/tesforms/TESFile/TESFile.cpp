@@ -115,7 +115,7 @@ extern "C" unsigned TESFile_LoadTESInfo(char* self /* src: GUESS (medium) */, ch
 extern "C" bool TESFile_IsHigherVersionThanSupported(TESFile* self /* src: GUESS (medium) */);  // 1401cb8e0
 extern "C" bool TESFile_SetDependenciesChecked(TESFile*);  // 1401cc550
 extern "C" char* DAT_14219ded8;
-extern "C" void sub_1401bdb30(char* param_1, TESFile* param_2) throw(...);
+extern "C" void TESDataHandler_AddCompiledFile(char* param_1, TESFile* param_2) throw(...);  // 1401bdb30
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -742,7 +742,7 @@ L4:
 tail:
     // flag 4 at +0x438 requests the follow-up callback
     if (((char*)this)[0x438] & 4)
-        sub_1401bdb30((char*)(*(void**)&g_pTESDataHandler), this);
+        TESDataHandler_AddCompiledFile((char*)(*(void**)&g_pTESDataHandler), this);
 }
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -771,7 +771,7 @@ void TESFile::StartGroup(int flags /* src: GUESS (low) */) {
     if (!FileListContains1401cc840((TESDataHandler*)g_pTESDataHandler, this))
         ListInsertAt((char*)&((TESDataHandler*)g_pTESDataHandler)->files, (char*)this, flags, 0, 0);
     if (*(unsigned char*)&this->recordFlags & 4)
-        sub_1401bdb30((char*)g_pTESDataHandler, this);
+        TESDataHandler_AddCompiledFile((char*)g_pTESDataHandler, this);
 }
 
 // sub_1401cd400  name: TESFile::SeekNextForm  // src: COMMONLIB (CommonLibSSE-po3)

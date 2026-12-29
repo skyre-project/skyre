@@ -1,4 +1,4 @@
-// name: BSGameDataSystemUtility::IsNameRegistered  // src: GUESS (confidence: low) (case-insensitive table scan with BSFixedString fallback returning a boolean; exact purpose unclear)
+// name: BSGameDataSystemUtility::IsCCFile  // src: FO4_PDB (matched by reading the code, confidence: high: name starts with a registered prefix or is in the registered list; FO4 PDB name beside IsDLCMasterFile)
 #include <string.h>
 #include "skd_ints.h"
 

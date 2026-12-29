@@ -63,8 +63,8 @@ extern "C" bool BSTArray_BSString_assign(void* src, void* dst);  // 14010e100
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" unsigned long long sub_1415e2cc0(void* s);
-extern "C" void sub_1415c1930(unsigned int id, void* p);
+extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* s);  // 1415e2cc0
+extern "C" void SendMarketplaceItemEvent(unsigned int id, void* p);  // 1415c1930
 extern "C" void nullsub_391();
 
 extern "C" void sub_1415e2370(Opaque_1415e2370_ctx* ctx /* src: GUESS (low) */, char**** keyRef /* src: GUESS (low) */, int flag /* src: GUESS (low) */) {
@@ -74,7 +74,7 @@ extern "C" void sub_1415e2370(Opaque_1415e2370_ctx* ctx /* src: GUESS (low) */, 
         const char* key = name ? name : str_Empty_19;  // src: GUESS (medium)
         BSStr lookupKey = {nullptr, 0};  // src: GUESS (medium)
         BSString_Set_0d710(&lookupKey, key, 0);
-        Struct_1415e2370_entry* entry = (Struct_1415e2370_entry*)sub_1415e2cc0(&lookupKey);  // src: GUESS (medium)
+        Struct_1415e2370_entry* entry = (Struct_1415e2370_entry*)FindMarketplaceItem_e2cc0(&lookupKey);  // src: GUESS (medium)
         if (entry) {
             // one BSScrapArray (retail rsp+0x48): {cap, data, n} with the size at +0x18
             struct {
@@ -123,8 +123,8 @@ extern "C" void sub_1415e2370(Opaque_1415e2370_ctx* ctx /* src: GUESS (low) */, 
                         const char* key2 = bstrData ? (const char*)bstrData : str_Empty_19;  // src: GUESS (medium)
                         Opaque_1415e2370_oldData* oldData = (Opaque_1415e2370_oldData*)bstrData;  // src: GUESS (medium)
                         BSString_Set_0d710(&lookupKey, key2, 0);
-                        Struct_1415cad60* handle = (Struct_1415cad60*)sub_1415e2cc0(&lookupKey);  // src: GUESS (medium)
-                        sub_1415c1930(0x27u, handle);
+                        Struct_1415cad60* handle = (Struct_1415cad60*)FindMarketplaceItem_e2cc0(&lookupKey);  // src: GUESS (medium)
+                        SendMarketplaceItemEvent(0x27u, handle);
                         if (oldData) {
                             if (MemoryManager_Instance_uiinitFence != 2)
                                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

@@ -128,7 +128,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* Projectile_dtor_f8e30(void* self);  // 1407f8e30
-extern "C" void sub_1402e7640(void* self /* src: GUESS (medium) */, void* target /* src: GUESS (low) */, bool flagClear /* src: GUESS (medium) */);
+extern "C" void TESObjectREFR_SetLightNodesOn(void* self /* src: GUESS (medium) */, void* target /* src: GUESS (low) */, bool flagClear /* src: GUESS (medium) */);  // 1402e7640
 namespace {
 struct Obj {
     void** vtbl;
@@ -333,7 +333,7 @@ void GrenadeProjectile::Process3D() {
     SKD_FN(1407ebb30);
     bool flagClear = ((this->flags & 0x200) == 0);  // src: GUESS (medium)
     NiAVObject* node = this->Get3D2();  // src: GUESS (low)
-    sub_1402e7640(this, node, flagClear);
+    TESObjectREFR_SetLightNodesOn(this, node, flagClear);
 }
 
 // sub_1407ebb80  name: GrenadeProjectile::UpdateImpl  // src: COMMONLIB (vtable slot 0xab: void UpdateImpl(float a_delta) override)

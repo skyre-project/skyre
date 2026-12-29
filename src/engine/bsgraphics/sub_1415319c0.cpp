@@ -27,7 +27,7 @@ extern "C" unsigned int DAT_143435f40;
 extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* obj, unsigned int a, int b, int c);  // 14100f850
 extern "C" unsigned int BSGraphics_State_FlushDeferredState(char b);  // 141010de0
 extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* obj, const void* data, unsigned int n);  // 141010570
-extern "C" void sub_14100f6e0(void* obj, unsigned int a, void* b);
+extern "C" void BSGraphics_Renderer_CSSetBufferUAV(void* obj, unsigned int a, void* b);  // 14100f6e0
 extern "C" void BSGraphics_Renderer_CSSetBufferSRV(void* obj, unsigned int a, void* b);  // 14100f7a0
 extern "C" void BSGraphics_State_SetShaderResourceSlot(BSGraphics__State* obj, unsigned int a, void* b);  // 14100f720
 extern "C" int BSGraphics_Renderer_CSSetStructuredBufferUAV(void* obj, unsigned int a, unsigned int b);  // 14100f660
@@ -41,7 +41,7 @@ extern "C" int sub_1415319c0(Struct_1415319c0_ctx* self /* src: GUESS (medium) *
     for (passIndex = 1; passIndex < ctx->unk38; passIndex += 2) {
         g_BSGraphics_VolumetricLightingNoiseBlur_int = passIndex;
         BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, g_BSGraphics_float, 0x14);
-        sub_14100f6e0(BSGraphics_gRenderer, 0, (void*)ctx->unk70);
+        BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, (void*)ctx->unk70);
         BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 0, (void*)ctx->unk68);
         (*(int (**)(void*, unsigned int, unsigned int, unsigned int, int))(*(char**)ctx->unk58 + 0x10))(
             ctx->unk58, 0,
@@ -52,7 +52,7 @@ extern "C" int sub_1415319c0(Struct_1415319c0_ctx* self /* src: GUESS (medium) *
         g_BSGraphics_VolumetricLightingNoiseBlur_int = passIndex + 1;
         BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, g_BSGraphics_float, 0x14);
         BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 0, (void*)ctx->unk70);
-        sub_14100f6e0(BSGraphics_gRenderer, 0, (void*)ctx->unk68);
+        BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, (void*)ctx->unk68);
         (*(int (**)(void*, unsigned int, unsigned int, unsigned int, int))(*(char**)ctx->unk58 + 0x10))(
             ctx->unk58, 0,
             ctx->unk30 >> 5,

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d16250: object init -- zero fields, set vtables, call sub-initializers, conditional 13360 call when a5 != 0.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d16250_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -44,9 +45,9 @@ extern "C" char* sub_140d16250(Struct_140d16250_a1* self, long long** stringCont
     self->unk88 = 0;
     self->unk90 = 0;
     self->unkA0 = 0;
-    self->unk00 = DAT_141a28148;
-    self->unk20 = DAT_141a28190;
-    self->unk68 = DAT_141a28238;
+    self->unk00 = GASPrototype_GASObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASObject_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASObject_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, stringContext, constructor);
     bool skipInit = initFuncs == 0;
     self->unk00 = DAT_141a287b8;

@@ -201,7 +201,7 @@ extern char* DAT_14219dee8;
 void BSQueuedResourceCollection_ProcessRequest(void* q, void* entry);
 void BSQueuedResourceCollection_ProcessDeferredJobs(void* q, int v);
 }
-extern "C" void sub_14019aa30(void* p);
+extern "C" void BSTArray_dtor_9aa30(void* p);  // 14019aa30
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" void sub_14019b540(void* p);
 struct BSStringPool__Entry;
@@ -216,14 +216,14 @@ extern "C" void* DAT_1431e1180;
 extern "C" char* DAT_1432045f0;
 extern "C" long BSQueuedResourceCollection_FinishJob(char* a1, char* a2);  // 140546ee0
 extern "C" void BShkbHkxDB_QueuedHandles_Clear(void* p);  // 140bc5f70
-extern "C" void sub_140fd6f30(void* a);
+extern "C" void BSQueuedResourceCollection_DestroyEntryArray(void* a);  // 140fd6f30
 extern "C" void ReleasePooledNodeRef(char* node);  // 14024dc20
 extern "C" unsigned BSResource_FinishJob(char* a1, char* a2);  // 140508860
 extern "C" char* DAT_1431a4fb0;
 struct IAllocatorFunctor;
 extern "C" void* vtbl_1417ff7a0;
 extern "C" void* vtbl_1417e1408;
-extern "C" void sub_140bc8620(char* base, long long p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 namespace {
@@ -251,7 +251,7 @@ struct RefPtr {
             unsigned witness = _InterlockedCompareExchange((long*)&obj->refCount, 0x40000000L, refCount);  // src: GUESS (medium) -- value seen by CAS
             refCount = witness;
             if (witness == expected) {
-                sub_140bc8620((char*)&((Struct_RefPtr_manager*)manager)->unk1F8[0], (long long)obj, ((Struct_RefPtr_manager*)manager)->unk228 + 1);
+                BSResource_EntryQueue_Push_c8620((char*)&((Struct_RefPtr_manager*)manager)->unk1F8[0], (long long)obj, ((Struct_RefPtr_manager*)manager)->unk228 + 1);
                 return;
             }
         }
@@ -347,7 +347,7 @@ void BSQueuedResourceCollection::Run() {
 // sub_14019bb30: teardown of object at +0x58/+0x38 subobjects, conditional free (size 0x308) on flag bit 0; returns this.
 BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_14019bb30(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14019bb30);
-    sub_14019aa30(&this->entryCapacity);  // src: GUESS (low)
+    BSTArray_dtor_9aa30(&this->entryCapacity);  // src: GUESS (low)
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // src: GUESS (low)
     QueuedFile_dtor_c79a0((QueuedFile*)this);  // src: GUESS (low)
     if (flags & 1)
@@ -678,7 +678,7 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_140bc6af0(u
 // sub_140fd7600: tear down sub-objects at +0x58, +0x38, base; optionally free self (size 0x88); returns self.
 BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_140fd7600(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140fd7600);
-    sub_140fd6f30(&this->entryCapacity);  // src: GUESS (low)
+    BSQueuedResourceCollection_DestroyEntryArray(&this->entryCapacity);  // src: GUESS (low)
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // sub-object at +0x38
     QueuedFile_dtor_c79a0((QueuedFile*)this);  // src: GUESS (low)
     if (flags & 1)
@@ -753,10 +753,10 @@ long long BSQueuedResourceCollection::FlushResources() {
     return (long long)retVal;  // src: GUESS (low)
 }
 
-// sub_140bc7470  name: BSQueuedResourceCollection::AppendRefNameEntry  // src: GUESS (confidence: low) (moves a ref into a 16-byte BSTArray slot at this+0x58 with a copied string, then optionally bumps th)
+// sub_140bc7470  name: BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>,2>::Add  // src: FO4_PDB (matched by reading the code, confidence: high: moves handle and name into the pair array and counts it busy; FO4 PDB signature fits exactly)
 // sub_140bc7470 -- move the ref *a2 into a new 16-byte slot of the BSTArray at this+0x58 (value = copy of a4's string),
 // then drop the ref and optionally bump the counter at this+0x50.
-void BSQueuedResourceCollection::AppendRefNameEntry(Struct_140bc6940** refHandle /* src: GUESS (medium) */, bool bumpCounter /* src: GUESS (medium) */, void* const* strSrc /* src: GUESS (medium) */) {
+void BSQueuedResourceCollection::Add(Struct_140bc6940** refHandle /* src: GUESS (medium) */, bool bumpCounter /* src: GUESS (medium) */, void* const* strSrc /* src: GUESS (medium) */) {
     SKD_FN(140bc7470);
     if ((*refHandle)) {
         {

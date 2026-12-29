@@ -29,7 +29,7 @@ extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self);  // 140f
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl sub_14019a080(void* p);
 extern "C" void __cdecl ReleaseRefObject_9ae90(void* p);  // 14019ae90
-extern "C" void __cdecl sub_14017b050(void* p);
+extern "C" void __cdecl NiPointer_ctor_7b050(void* p);  // 14017b050
 extern "C" void __cdecl ReleaseRefCountedPtr_473f0(void* p);  // 1401473f0
 extern "C" char DAT_1417ef048[];
 extern "C" char DAT_1417ef0e8[];
@@ -38,7 +38,7 @@ extern "C" char DAT_1417ef108[];
 #include "global_names.h"  // global names
 extern "C" char DAT_1417ef1a8[];
 struct QueuedFile;
-extern "C" void sub_14019aa30(void* self);
+extern "C" void BSTArray_dtor_9aa30(void* self);  // 14019aa30
 extern "C" void BSResource_IEntryDB_PostFlushNotify_dtor(void** slot /* src: GUESS (medium) */);  // 140ecd3f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, size_t size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -50,7 +50,7 @@ extern "C" void TESModelDB_Request(TESModel*, void*, long long, void*);  // 1401
 extern "C" void BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" unsigned BSTArrayBase_AddUninitialized(long long, void*, unsigned, int);  // 140ce0a20
-extern "C" void sub_14019d710(long long, long long, int);
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(long long, long long, int);  // 14019d710
 extern "C" long long DAT_14219dee8;
 extern "C" char vtbl_1417efb18[];
 extern "C" char vtbl_1417e1408[];
@@ -66,7 +66,7 @@ static __forceinline void releaseHandle(long long obj, long long g) {
         }
         int got = _InterlockedCompareExchange((long*)(obj + 0xc), 0x40000000, 0x30000001);
         if (got == 0x30000001) {
-            sub_14019d710(g + 0x1f8, obj, *(int*)(g + 0x228) + 1);
+            BSResource_EntryDB_QueueReleasedEntry(g + 0x1f8, obj, *(int*)(g + 0x228) + 1);
             return;
         }
         v = got;
@@ -75,7 +75,7 @@ static __forceinline void releaseHandle(long long obj, long long g) {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(long long, void*);  // 14017ebe0
 extern "C" long long DAT_1431df300;
 extern "C" long long* BipedAnim_CloneHelmet(void*, long long, long long*, unsigned long long);  // 14021bde0
-extern "C" void sub_14021bab0(void*, unsigned long long, void*);
+extern "C" void BipedAnim_LoadPartFaceGenModel(void*, unsigned long long, void*);  // 14021bab0
 extern "C" void BSHandleRefObject_DecRefHandle(long long);  // 14019c490
 static __forceinline void nirefDec(long long* p) {
     long prev = _InterlockedExchangeAdd((long*)(p + 1), -1);
@@ -105,7 +105,7 @@ QueuedHelmet* QueuedHelmet::Construct(volatile signed __int32** sharedRef /* src
         _InterlockedIncrement((long volatile*)*sharedRef);
     // two sub-collections of 42 entries, 8 bytes each
     EHVectorConstructorIterator(&this->unk310[0], 8, 0x2A, sub_14019a080, ReleaseRefObject_9ae90);
-    EHVectorConstructorIterator(&this->clonedPartNodes[0], 8, 0x2A, sub_14017b050, ReleaseRefCountedPtr_473f0);
+    EHVectorConstructorIterator(&this->clonedPartNodes[0], 8, 0x2A, NiPointer_ctor_7b050, ReleaseRefCountedPtr_473f0);
     this->actorHandle = 0;
     // copy a value from the shared object's +0x2770 field when it is present
     if (*sharedRef)
@@ -128,7 +128,7 @@ void* QueuedHelmet::Destruct() {
         refObj->Destruct();
         operator_delete_sized(refObj, 0x2778);
     }
-    sub_14019aa30(&this->resourceArrayCapacity);
+    BSTArray_dtor_9aa30(&this->resourceArrayCapacity);
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->postFlushNotifyVtable);
     return QueuedFile_dtor_c79a0((QueuedFile*)this);
 }
@@ -271,7 +271,7 @@ void QueuedHelmet::DoOnCollectionFinished() {
                             long long* fallbackRef = 0;
                             long long slotBase = slotRefs[-0x2a];
                             if (slotBase == 0) {
-                                sub_14021bab0(self_->bipedAnim, slotIdx, &fallbackRef);
+                                BipedAnim_LoadPartFaceGenModel(self_->bipedAnim, slotIdx, &fallbackRef);
                             } else {
                                 _InterlockedExchangeAdd((long*)(slotBase + 1), 1);
                                 fallbackRef = (long long*)slotBase;
@@ -325,7 +325,7 @@ QueuedHelmet* QueuedHelmet::DeletingDtor(unsigned int freeFlag /* src: GUESS (me
         ((BipedAnim*)refCounted)->Destruct();
         operator_delete_sized((void*)refCounted, 0x2778);
     }
-    sub_14019aa30(&this->resourceArrayCapacity);
+    BSTArray_dtor_9aa30(&this->resourceArrayCapacity);
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->postFlushNotifyVtable);
     QueuedFile_dtor_c79a0((QueuedFile*)this);
     // delete-flag bit set: sized free of the whole object

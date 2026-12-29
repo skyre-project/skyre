@@ -24,10 +24,10 @@ extern "C" char DAT_143356368[];
 
 extern "C" void** sub_141258710(void** self, void** functionPtr /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, unsigned long long a4) {
     if (a4 < 0x10) {
-        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 0)
                 bnet_Logger_Log_bnet_BdkMemoryLogT(0, str_bnetStdFunctionalAllocation, 0x10u);
-            if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
+            if (bnet_Logger_GoesToReport(0, g_bnet_LogCategory_BdkMemory))
                 bnet_ReportLog_bdk_memory(0, str_bnetStdFunctionalAllocation, 0x10u);
         }
         void** copy = (void**)((void* (*)(size_t))(*(void**)g_bnet_ModDetails_dtor_pItem))(0x10);

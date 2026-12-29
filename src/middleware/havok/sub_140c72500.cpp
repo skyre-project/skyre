@@ -56,10 +56,10 @@ extern "C" void sub_140c72500(ArrData* a1, char* a2, Opaque_140c72500_a3* a3) {
                     const char* name = sub_140c5aea0(a2, idx);
                     hkOstream_printf(a3, str_nameSize, indentStr, kind, name, count);
                     Context_writeValue(a1, v10, a3);
-                    hkOstream_printf(a3, str_141a190d8, kind);
+                    hkOstream_printf(a3, str_ClosingTagFormat, kind);
                     hkDataArray_dtor((char*)&v11);
                 } else {
-                    const char* kind = DAT_1420c8b60[(int)hkDataObject_Value_getType(v10)];
+                    const char* kind = g_hkDataObjectTypeNames[(int)hkDataObject_Value_getType(v10)];
                     if (hkDataObject_Value_getType(v10) == 0xA && !hkDataObject_Value_asString((char*)v10)) {
                         const char* indentStr = a1->data;
                         const char* name = sub_140c5aea0(a2, idx);
@@ -69,7 +69,7 @@ extern "C" void sub_140c72500(ArrData* a1, char* a2, Opaque_140c72500_a3* a3) {
                         const char* name = sub_140c5aea0(a2, idx);
                         hkOstream_printf(a3, str_name_3, indentStr, kind, name);
                         Context_writeValue(a1, v10, a3);
-                        hkOstream_printf(a3, str_141a190d8, kind);
+                        hkOstream_printf(a3, str_ClosingTagFormat, kind);
                     }
                 }
             }

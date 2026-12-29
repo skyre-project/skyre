@@ -294,8 +294,8 @@ void bhkBvTreeShape::AddOrReleaseReference(char addRef /* src: GUESS (medium) */
     bhkShape_AdjustRefCount((char*)this, (char*)(uintptr_t)(unsigned char)addRef);
 }
 
-// sub_14108a330  name: bhkBvTreeShape::GetContainer  // src: GUESS (confidence: low) (Forwards to a base query, then calls a virtual on the referenced hkReferencedObject, subtracts 0x20 )
-long long bhkBvTreeShape::GetContainer(Struct_14108a330* outData /* src: GUESS (low) */) {
+// sub_14108a330  name: bhkBvTreeShape::CopyCinfo  // src: GUESS (confidence: high) (fills the shape cinfo, then the wrapped container's owner into cinfo+8; LE map has this override)
+long long bhkBvTreeShape::CopyCinfo(Struct_14108a330* outData /* src: GUESS (low) */) {
     SKD_FN(14108a330);
     bhkRefObject* self = (bhkRefObject*)this;
     long long ownerAddr = bhkShape_GetCinfo(self, outData);  // src: GUESS (low)

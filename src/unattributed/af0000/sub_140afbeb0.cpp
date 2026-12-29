@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140afbeb0_tls) == 0x60, "Struct_140afbeb0_tls layout
 }
 
 extern "C" char* hkpSphereShape_ctor(char* self, float radius);  // 140b3a8f0
-extern "C" void* sub_140b3b520(void* self);
+extern "C" void* hkpCollidable_BoundingVolumeData_ctor(void* self);  // 140b3b520
 extern "C" void hkpWorld_getClosestPoints(hkpWorld* self, void* collidable, void* castInput, void* collector);  // 140b5a190
 
 extern "C" float DAT_1417e2820;
@@ -112,7 +112,7 @@ extern "C" void sub_140afbeb0(hkpWorld* self /* src: GUESS (medium) */,
     *(uint16_t*)&collidable.m_broadPhaseType = 0x7F00u;
     collidable.m_objectQualityType = 0xFFu;
     collidable.m_collisionFilterInfo = 0;
-    sub_140b3b520(collidable.m_boundingVolumeData);
+    hkpCollidable_BoundingVolumeData_ctor(collidable.m_boundingVolumeData);
     collidable.m_allowedPenetrationDepth = kFloat_Neg1;
     collidable.m_forceCollideOntoPpu = 8;
     collidable.m_shapeSizeOnSpu = 0;

@@ -41,7 +41,7 @@ extern "C" void sub_14129ed60(void* self, Params* params) {
     unsigned long long operation = moved->operationId;
     BSPlatform_LogOperationResult_Stripped(operation, error, &moved->response);
     if (AsyncRequestBase* base = BSPlatform_BSAsyncRequestMap_Find(operation)) {
-        if (AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_14217bb30, 0))
+        if (AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_char_const_ptr_TypeDescriptor, 0))
             Finish(request, BSPlatform_GetBNetResultFromError(error), operation, (const CuratedList*)moved->answer.object);
         BSPlatform_BSAsyncRequestMap_Remove(operation);
     }

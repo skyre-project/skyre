@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140e46f60_newSlot) == 0x28, "Struct_140e46f60_newSlo
 }
 
 extern "C" unsigned long long BSScatterTable_GrowIfNeeded(void*, void*);  // 140e48890
-extern "C" void sub_140d4fb80(void* self /* src: GUESS (medium) */);
+extern "C" void GFxFontHandle_Release(void* self /* src: GUESS (medium) */);  // 140d4fb80
 
 #define QW(p, off) (*(unsigned long long*)((char*)(p) + (off)))
 
@@ -71,7 +71,7 @@ extern "C" int* sub_140e46f60(s64* map /* src: GUESS (medium) */, long long key 
             ++*newObj;
         void* prevObj = slot->unk20;  // src: GUESS (medium)
         if (prevObj)
-            sub_140d4fb80(prevObj);
+            GFxFontHandle_Release(prevObj);
         int* result = (int*)value->unk08;  // src: GUESS (medium)
         slot->unk20 = result;
         slot->unk10 = probe;
@@ -99,7 +99,7 @@ extern "C" int* sub_140e46f60(s64* map /* src: GUESS (medium) */, long long key 
             ++*newObj;
         void* prevObj = slot->unk20;  // src: GUESS (medium)
         if (prevObj)
-            sub_140d4fb80(prevObj);
+            GFxFontHandle_Release(prevObj);
         int* result = (int*)value->unk08;  // src: GUESS (medium)
         slot->unk20 = result;
         slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;

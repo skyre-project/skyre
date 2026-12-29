@@ -19,7 +19,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" bool BSGameDataSystemUtility_IsPluginNameFiltered(const char* str);  // 14159a260
+extern "C" bool BSGameDataSystemUtility_IsDLCMasterOrCCFile(const char* str);  // 14159a260
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
@@ -93,7 +93,7 @@ extern "C" unsigned char sub_140a69c40(void* ctx /* src: GUESS (low) */, SavedAr
                 char* file = *(char**)((char*)dataHandler->compiledFileCollection.files.data + off);  // src: GUESS (medium) plugin entry
                 if (file) {
                     const char* name = file + 0x58;  // src: GUESS (medium) plugin filename
-                    if (strcmp(name, "Skyrim.esm") != 0 && !BSGameDataSystemUtility_IsPluginNameFiltered(name)) {
+                    if (strcmp(name, "Skyrim.esm") != 0 && !BSGameDataSystemUtility_IsDLCMasterOrCCFile(name)) {
                         unsigned int slot;  // src: GUESS (medium) index returned by allocator
                         {
                             HeapAllocFunctor func(&arr.data);
@@ -119,7 +119,7 @@ extern "C" unsigned char sub_140a69c40(void* ctx /* src: GUESS (low) */, SavedAr
                 char* file = *(char**)((char*)dataHandler->compiledFileCollection.smallFiles.data + off);  // src: GUESS (medium) plugin entry
                 if (file) {
                     const char* name = file + 0x58;  // src: GUESS (medium) plugin filename
-                    if (strcmp(name, "Skyrim.esm") != 0 && !BSGameDataSystemUtility_IsPluginNameFiltered(name)) {
+                    if (strcmp(name, "Skyrim.esm") != 0 && !BSGameDataSystemUtility_IsDLCMasterOrCCFile(name)) {
                         unsigned int slot;  // src: GUESS (medium) index returned by allocator
                         {
                             HeapAllocFunctor func(&arr.data);

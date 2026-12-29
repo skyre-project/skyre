@@ -1,4 +1,4 @@
-// name: DefaultAssembler::ComputeNodeDepth  // src: GUESS (confidence: low) (recursive walk over a two-child tree; returns a depth limit and marks nodes at +0x3E/+0x3F)
+// name: hkpMoppDefaultAssembler::preCalcScale  // src: LE_MAP (matched by reading the code, confidence: high: walks the tree and works out where the code has to be rescaled)
 // sub_14112d130: for a leaf, picks per axis the largest cell size that still fits the node, marks the axes, and returns the depth it needs;
 // for an inner node, recurses into both children and returns the smallest depth limit, marking children that must be split.
 #include <cstddef>
@@ -54,9 +54,9 @@ static_assert(sizeof(Struct_14112d130_state) == 0x60, "Struct_14112d130_state la
 }
 
 extern "C" unsigned int hkMath_hkFloatToInt(float value);  // 140aabd30
-extern "C" unsigned int sub_14112d3c0(Struct_14112d130_assembler* self, Struct_14112d130_state* parent, Struct_14112d130_state* state);
-extern "C" long long sub_14112d3f0(Struct_14112d130_assembler* self, Struct_14112d130_state* parent, Struct_14112d130_state* state, char* flag);
-extern "C" long long sub_14112e7b0(Struct_14112d130_state* out, Struct_14112d130_state* state, Struct_14112d130_node* child, unsigned char* info);
+extern "C" unsigned int hkpMoppDefaultAssembler_calcRescaleBits(Struct_14112d130_assembler* self, Struct_14112d130_state* parent, Struct_14112d130_state* state);  // 14112d3c0
+extern "C" long long hkpMoppDefaultAssembler_recalcRescale(Struct_14112d130_assembler* self, Struct_14112d130_state* parent, Struct_14112d130_state* state, char* flag);  // 14112d3f0
+extern "C" long long hkpMoppAssemblerNodeInfo_ctor(Struct_14112d130_state* out, Struct_14112d130_state* state, Struct_14112d130_node* child, unsigned char* info);  // 14112e7b0
 
 extern "C" float DAT_141820e24;  // 0.9
 
@@ -91,12 +91,12 @@ extern "C" int sub_14112d130(Struct_14112d130_assembler* self /* src: GUESS (hig
     }
 
     if (!node->unk3D && state->unk00 < self->unk34) {
-        if ((int)sub_14112d3c0(self, parent, state) > 2)
+        if ((int)hkpMoppDefaultAssembler_calcRescaleBits(self, parent, state) > 2)
             node->unk3E = 1;
     }
     if (node->unk3E == 1) {
         char flag = 0;
-        sub_14112d3f0(self, parent, state, &flag);
+        hkpMoppDefaultAssembler_recalcRescale(self, parent, state, &flag);
     }
 
     Struct_14112d130_node* children[2] = {node->unk80, node->unk88};
@@ -107,7 +107,7 @@ extern "C" int sub_14112d130(Struct_14112d130_assembler* self /* src: GUESS (hig
         if (!child)
             continue;
         Struct_14112d130_state childState;
-        sub_14112e7b0(&childState, state, child, self->unk50);
+        hkpMoppAssemblerNodeInfo_ctor(&childState, state, child, self->unk50);
         results[i] = sub_14112d130(self, child, state, &childState);
         minChildDepth = minChildDepth < childState.unk08 ? minChildDepth : childState.unk08;
     }

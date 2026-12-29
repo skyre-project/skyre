@@ -129,8 +129,8 @@ static __forceinline bool test_bit1(unsigned v) {
     return ((unsigned char)(v >> 1) & 1) != 0;
 }
 }
-extern "C" void sub_140419db0(clib::BSSimpleList<void*>* self, void (*cb)(void*, void*), void* arg) throw(...);
-extern "C" void sub_1405bea30(void*, int);
+extern "C" void BSSimpleList_void_RemoveAll(clib::BSSimpleList<void*>* self, void (*cb)(void*, void*), void* arg) throw(...);  // 140419db0
+extern "C" void BSSimpleList_DeletingDtor(void*, int);  // 1405bea30
 extern "C" void operator_delete_sized(void*, u64) noexcept;  // 1415a743c
 extern "C" char vtbl_1418f5d20[];
 // (anon)::StopHitEffectsVisitor
@@ -143,7 +143,7 @@ struct Node {
 struct Effect_1405bac30 {
     void* a;
     void* b;
-    __forceinline ~Effect_1405bac30() { sub_140419db0((clib::BSSimpleList<void*>*)this, 0, 0); }
+    __forceinline ~Effect_1405bac30() { BSSimpleList_void_RemoveAll((clib::BSSimpleList<void*>*)this, 0, 0); }
     static __forceinline void operator delete(void* p) { operator_delete_sized(p, 0x10); }
 };
 
@@ -631,7 +631,7 @@ void ActiveEffect::StopHitEffects() {
         while (Node* n = list->next) {
             Node* nx = n->next;
             n->next = 0;
-            if (list->next) sub_1405bea30(list->next, 1);
+            if (list->next) BSSimpleList_DeletingDtor(list->next, 1);
             list->next = nx;
         }
         list->item = 0;
@@ -912,7 +912,7 @@ __int64 ActiveEffect::InRange() {
                         *nextLink = 0;
                         hitRef = hitList->next;
                         if (hitRef) {
-                            sub_140419db0((clib::BSSimpleList<void*>*)hitRef, nullptr, nullptr);
+                            BSSimpleList_void_RemoveAll((clib::BSSimpleList<void*>*)hitRef, nullptr, nullptr);
                             ((void (*)(char*, unsigned))operator_delete_sized)((char*)hitRef, 0x10);
                         }
                     }

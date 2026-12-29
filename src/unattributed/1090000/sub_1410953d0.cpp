@@ -13,7 +13,7 @@ struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_1410a0d10(void* self, void* owner, unsigned int a, bool b, int c);
+extern "C" void* HavokThread_ctor(void* self, void* owner, unsigned int a, bool b, int c);  // 1410a0d10
 extern "C" void HavokThread_dtor(void* self);  // 1410a0ea0
 extern "C" char sub_141095730(void* map, void* key, void* handle, void* out);
 
@@ -43,7 +43,7 @@ struct Obj {
     static void operator delete(void* p) noexcept {
         operator_delete_sized(p, 0x258);
     }
-    __forceinline Obj(int a) { sub_1410a0d10(this, g_strBSThread, a, true, 3); }
+    __forceinline Obj(int a) { HavokThread_ctor(this, g_strBSThread, a, true, 3); }
 };
 
 struct Handle {

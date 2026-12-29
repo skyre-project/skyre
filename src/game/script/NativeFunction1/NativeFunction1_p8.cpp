@@ -57,7 +57,7 @@ extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, v
 struct Variant_140a589c0;
 extern "C" long long BSScript_TypeTraits_BGSKeyword_GetFromStackFrame(void* self, int edx, unsigned r8d);  // 140a188c0
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* self);  // 140a56b20
-extern "C" void sub_140a535d0(void* out, TESObjectREFR* v, void* a);
+extern "C" void BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_535d0(void* out, TESObjectREFR* v, void* a);  // 140a535d0
 namespace {
 struct Holder {
     unsigned long long d[4];
@@ -158,7 +158,7 @@ namespace {
 // the script value of an object reference: built in place, released when the dispatch ends
 struct PackedReference {
     unsigned long long d[2];
-    PackedReference(TESObjectREFR* form, void* vm) { sub_140a535d0(this, form, vm); }
+    PackedReference(TESObjectREFR* form, void* vm) { BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_535d0(this, form, vm); }
     ~PackedReference() { BSScript_Variable_Cleanup((Variant_140a0f680*)this); }
 };
 }

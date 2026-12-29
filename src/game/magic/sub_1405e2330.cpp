@@ -20,7 +20,7 @@ extern "C" char DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
 extern "C" unsigned DAT_14369a278;
 
-extern "C" void sub_14020c650(void* node);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
 extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -62,6 +62,6 @@ extern "C" unsigned long long* sub_1405e2330(Struct_1405e2330_self* self /* src:
     }
 LABEL_6:
     *result = 0;
-    sub_14020c650(0);
+    BSModelDB_ReleaseEntry(0);
     return result;
 }

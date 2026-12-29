@@ -1,4 +1,4 @@
-// name: bnet::Client::AddEvent  // src: GUESS (confidence: low) (puts a number, an error and a text into a list, under the lock)
+// name: bnet::Client::AddEvent  // src: GUESS (confidence: medium) (under the lock adds number, error and text to the event list; callers report failed thread creation)
 // Remembers something that has happened until the client looks at its list.
 #include "bnet_inline_string.h"
 

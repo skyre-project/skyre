@@ -20,7 +20,7 @@ struct LevSpellEntryNode {
     int64_t next;                             // 08  std::int64_t  // src: GUESS (confidence: medium) +0x8 (old: unk08)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long* Destruct_140273280(unsigned flags); // sub_140273280
+    SKD_METHOD long long* dtor(unsigned flags); // sub_140273280
 };
 
 static_assert(sizeof(LevSpellEntryNode) == 0x10, "LevSpellEntryNode layout");

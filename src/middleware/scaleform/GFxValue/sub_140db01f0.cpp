@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASStageProto::GASStageProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASStageProto)
 // sub_140db01f0: object ctor - vtable setup, field zeroing, sub-init calls; returns this
 
@@ -49,9 +50,9 @@ extern "C" void* sub_140db01f0(Struct_140db01f0_a1* self, void** stringContext /
     self->unk88 = 0;
     self->unk90 = 0;
     self->unkA0 = 0;
-    self->unk00 = DAT_141a32d90;
-    self->unk20 = DAT_141a32dd8;
-    self->unk68 = DAT_141a32e80;
+    self->unk00 = GASPrototype_GASStageObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASStageObject_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASStageObject_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a32e88;

@@ -9,11 +9,11 @@ struct MarketplaceContent;
 struct Opaque_140599890_self;
 struct Rec;
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00: known: Rec_CopyConstruct
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);  // known: FindNamedEntry
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0: known: FindNamedEntry
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" long long MissingContent_BuildListFromSave(void* p);  // 140599550
-extern "C" long long sub_140597320(const void* self, unsigned int a, unsigned int b);
-extern "C" long long sub_1405971f0(void* p, int v);  // known: BSPlatform::SendEventAndCleanup
+extern "C" long long RequestContentDownload(const void* self, unsigned int a, unsigned int b);  // 140597320
+extern "C" long long NotifyContentInstallResult(void* p, int v);  // 1405971f0: known: BSPlatform::SendEventAndCleanup
 extern "C" void* sub_1405890f0(void* self, unsigned char b, unsigned char c);
 extern "C" unsigned int BNETRequester_HasRequest(void* p, long long v);  // 1405f3e70
 extern "C" void sub_140597590(void* p, long long v);
@@ -22,7 +22,7 @@ extern "C" void* DAT_1432049c0;
 extern "C" long long sub_140599890(Opaque_140599890_self* self /* src: GUESS (medium) */) {
     char buf[48];  // src: GUESS (medium) scratch record for sub_140584b00
     Rec* handle = (Rec*)BSPlatform_ContentId_ContentId_Copy(buf, self);  // src: GUESS (medium)
-    MarketplaceContent* obj = sub_1405869a0(handle);  // src: GUESS (medium)
+    MarketplaceContent* obj = FindMarketplaceContent(handle);  // src: GUESS (medium)
     s64 result;  // src: GUESS (medium) returned handle [retyped result -> s64: GUESS (confidence: low), read off the code]
     if (obj) {
         unsigned char flag = obj->vf5();  // src: GUESS (low) virtual predicate
@@ -35,11 +35,11 @@ extern "C" long long sub_140599890(Opaque_140599890_self* self /* src: GUESS (me
     } else {
         BSPlatform_ContentId_dtor(handle);
     }
-    result = sub_140597320(self, 0xFCu, 0x100u);
+    result = RequestContentDownload(self, 0xFCu, 0x100u);
     if (result == -1) {
         // failure path: report through the platform event helper
         Rec* dst = (Rec*)BSPlatform_ContentId_ContentId_Copy(buf, self);  // src: GUESS (low)
-        sub_1405971f0(dst, 0xFFFFFFF8);
+        NotifyContentInstallResult(dst, 0xFFFFFFF8);
     } else {
         sub_1405890f0(self, true, 0);
         if (BNETRequester_HasRequest(g_pRequester, result) == 0x100) {

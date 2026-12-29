@@ -36,16 +36,16 @@ struct MeshPath {
 extern "C" Manager* DAT_14219dee8;
 extern "C" bool DAT_14331f588;
 extern "C" void (*PTR_FUN_142079500)();
-extern "C" bool ReturnFalse_cdbb0();
-extern "C" const char* BSResource_PrepareName(char* buffer, int size, const char* name, const char* prefix);
-extern "C" ResourceId* BSResource_ID_ctor(ResourceId* id, const char* path);
-extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(void* entries, const ResourceId* id, Entry** entry, bool unk);
-extern "C" int sub_14020b970(void* entries, void* unk, Entry* entry, Model** model, const Arguments* arguments);
-extern "C" int MeshRequestQueue_QueueRequest(void* entries, void* unk, Entry* entry, Model** model, int unk5, const Arguments* arguments);
+extern "C" bool ReturnFalse_cdbb0();  // 140ecdbb0
+extern "C" const char* BSResource_PrepareName(char* buffer, int size, const char* name, const char* prefix);  // 140ecdeb0
+extern "C" ResourceId* BSResource_ID_ctor(ResourceId* id, const char* path);  // 140ed3e80
+extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(void* entries, const ResourceId* id, Entry** entry, bool unk);  // 14020bd20
+extern "C" int BSModelDB_DemandEntry(void* entries, void* unk, Entry* entry, Model** model, const Arguments* arguments);  // 14020b970
+extern "C" int MeshRequestQueue_QueueRequest(void* entries, void* unk, Entry* entry, Model** model, int unk5, const Arguments* arguments);  // 14020ca20
 extern "C" int sub_140fcaee0(void* entries, const char* path, const ResourceId* id, Model** model, bool unk, const Arguments* arguments);
 extern "C" int sub_140fcb6b0(void* entries, const char* path, const ResourceId* id, Model** model, bool unk, int unk6, const Arguments* arguments);
-extern "C" int BSQueuedResourceCollection_WaitForFormLoadState(Manager* manager, Model** model, bool unk);
-extern "C" void BSModelDB_Prepare(Model** model, const Arguments* arguments);
+extern "C" int BSQueuedResourceCollection_WaitForFormLoadState(Manager* manager, Model** model, bool unk);  // 14020cec0
+extern "C" void BSModelDB_Prepare(Model** model, const Arguments* arguments);  // 140fc9dd0
 // 140fc9dd0: BSModelDB::Prepare
 static __forceinline ResourceId Prepare(MeshPath* path, const char* name) {
     path->text = BSResource_PrepareName(path->buffer, kMaxPath, name, "meshes\\");
@@ -65,7 +65,7 @@ static __forceinline int LoadNow(const char* name, Model** model, const Argument
     } else {
         Entry* entry = nullptr;
         if (BSResource_EntryDB_GetOrCreateEntry_0bd20(entries, &id, &entry, false))
-            result = sub_14020b970(entries, nullptr, entry, model, arguments);
+            result = BSModelDB_DemandEntry(entries, nullptr, entry, model, arguments);
     }
     if (result == kSuccess)
         BSModelDB_Prepare(model, arguments);

@@ -61,7 +61,7 @@ extern "C" unsigned long long Json_Value_asUInt64(char* v);  // 140a80e40
 extern "C" char Json_Value_asBool(char* v);  // 140a80060
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" void* sub_140ce7930(void* self, int id, void* a3, void* a4);
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void ParseIntStringConfigValue(void* self, const char* s, void* a3, void* a4);  // 140ce7e80
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
@@ -83,7 +83,7 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" bool BSPlatform_ContentId_IsEmpty(void* key);  // 14125b030
 extern "C" long long sub_14125af80(char* a1, int a2, const char* a3);
 extern "C" char* BSPlatform_FindEntryByNameAndKey(char* a1, void* key);  // 140a6ff20
-extern "C" char* sub_140a6dbd0(char* a1, void* a2, void* a3, const char* a4, char* a5, void* a6, void* a7, unsigned char a8);
+extern "C" char* InitContentCatalogEntry(char* a1, void* a2, void* a3, const char* a4, char* a5, void* a6, void* a7, unsigned char a8);  // 140a6dbd0
 extern "C" void sub_140a70130(unsigned __int64* a1, unsigned int a2, unsigned int a3, __int64 a4);
 extern "C" void BSTArray_BSFixedString_dtor(char** self);  // 1401c6510
 extern "C" char BSTArray_BSFixedString_assign(void* a1, void* a2);  // 140581c10
@@ -208,7 +208,7 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* a1, char* a2, char* a3) {
         BSString_Set_0d710(&verStr, tmp.data ? tmp.data : Default, 0);
     }
     RecGuard ver;
-    sub_140ce7930(ver.d, 0, 0, 0);
+    BSPlatform_ContentVersion_ctor(ver.d, 0, 0, 0);
     ParseIntStringConfigValue(ver.d, verStr.data ? verStr.data : Default, 0, 0);
 
     BS title;
@@ -295,7 +295,7 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* a1, char* a2, char* a3) {
             KPod kc;
             kcopy(&kc, &key);
             char ent[0x80];
-            sub_140a6dbd0(ent, &kc, recCopy, title.data ? title.data : Default, (char*)&files, (void*)filesSize,
+            InitContentCatalogEntry(ent, &kc, recCopy, title.data ? title.data : Default, (char*)&files, (void*)filesSize,
                           (void*)st_mtime, ach);
             char* arr = (char*)&a1->unk118;
             {

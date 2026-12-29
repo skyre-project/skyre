@@ -2,6 +2,7 @@
 // sub_141303a90: ctor-like init of a timed object (vtables, interlocked counter, perf-counter timestamp at +0x30)
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141303a90_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -43,15 +44,15 @@ struct InitGuard {
 extern "C" void* sub_141303a90(void* self) {
     InitGuard g(self);
     Struct_141303a90_p* p = (Struct_141303a90_p*)g.p;
-    p->unk00 = DAT_141ae7aa8;
-    _InterlockedExchangeAdd64(&DAT_1433513f8, 1);
-    p->unk00 = DAT_141ae7ab0;
+    p->unk00 = bnet_Player_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_PlayerCount, 1);
+    p->unk00 = bnet_Player_vftable;
     bnet_SharedMutex_ctor(&p->unk08);
     p->unk10 = 0;
     p->unk18 = 0;
     p->unk20 = 0;
     p->unk28 = 0;
-    long long v2 = DAT_1420d5e40;
+    long long v2 = g_bnet_TelemetryPlayerTimeoutMs;
     long long freq = crt_Query_perf_frequency();
     long long counter = crt_Query_perf_counter();
     p->unk30 = 1000000 * v2 + 1000000000LL * (counter % freq) / freq + 1000000000LL * (counter / freq);

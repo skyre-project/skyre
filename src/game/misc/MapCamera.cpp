@@ -89,7 +89,7 @@ static_assert(sizeof(Struct_140997240_transitionState) == 0x10, "Struct_14099724
 struct Opaque_140996740_arg;
 extern "C" void TESCamera_ctor(TESCamera* self);  // 140558c80
 extern "C" void sub_140997130(void* p);
-extern "C" void sub_1409971a0(void* p);
+extern "C" void BSTSmartPointer_MapCameraStates_World_dtor(void* p);  // 1409971a0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" char DAT_141985f78[];
 extern "C" float DAT_1420ccb20;
@@ -479,7 +479,7 @@ MapCamera* MapCamera::Construct(IMapCameraCallbacks* callbacks /* src: GUESS (me
     this->worldSpace = 0;
     this->mapCameraCallbacks = callbacks;
     this->activeWorldStateIndex = 0;
-    EHVectorConstructorIterator(this->worldStates, 8, 2, (void(__cdecl*)(void*))sub_140997130, (void(__cdecl*)(void*))sub_1409971a0);
+    EHVectorConstructorIterator(this->worldStates, 8, 2, (void(__cdecl*)(void*))sub_140997130, (void(__cdecl*)(void*))BSTSmartPointer_MapCameraStates_World_dtor);
     this->exitState = 0;
     this->transitionState = 0;
     this->wasPlayerHidden = 0;
@@ -509,7 +509,7 @@ void MapCamera::Destruct_1409966a0() {
         MapCameraStates__Transition* exitState = (MapCameraStates__Transition*)this->exitState;  // src: GUESS (medium) [retyped exitState -> MapCameraStates__Transition: GUESS (confidence: medium), read off the code]
         if (exitState && _InterlockedExchangeAdd((volatile long*)&exitState->_refCount, neg) == 1)
             ((PolymorphicObject*)exitState)->DeletingDtor(1);
-        CRT_EHVectorDestructorIterator(this->worldStates, 8, 2, sub_1409971a0);
+        CRT_EHVectorDestructorIterator(this->worldStates, 8, 2, BSTSmartPointer_MapCameraStates_World_dtor);
         this->Destruct();
     } catch (...) {
         throw;
@@ -621,7 +621,7 @@ MapCamera* MapCamera::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
         ((PolymorphicObject*)exitState)->DeletingDtor(1);
 
     // CRT_EHVectorDestructorIterator: destroys the 2-element worldStates array.
-    CRT_EHVectorDestructorIterator(this->worldStates, 8, 2, sub_1409971a0);
+    CRT_EHVectorDestructorIterator(this->worldStates, 8, 2, BSTSmartPointer_MapCameraStates_World_dtor);
     this->Destruct();
     if (flags & 1)
         operator_delete_sized(this, 0x90);

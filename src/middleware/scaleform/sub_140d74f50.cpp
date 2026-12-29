@@ -25,11 +25,11 @@ extern "C" void GMutex_dtor(void*);  // 140e13a00
 extern "C" void GWaitable_dtor(void*);  // 140d74ab0
 
 extern "C" GVClass_141a2d400* sub_140d74f50(GVClass_141a2d400* self, char flags) {
-    *(void**)self = DAT_141a2d400;
-    self->unk18 = DAT_141a2d418;
+    *(void**)self = GSemaphore_vftable;
+    self->unk18 = GSemaphore_vftable_GAcquireInterface;
     GWaitConditionImpl_dtor(((Struct_140d74f50_self*)self)->unk50);
     GMutex_dtor(((Struct_140d74f50_self*)self)->unk28);
-    self->unk18 = DAT_141a2d350;
+    self->unk18 = GAcquireInterface_vftable;
     GWaitable_dtor(self);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

@@ -3,13 +3,13 @@
 #include "types/JobManager.h"
 #include <windows.h>
 #include <intrin.h>
-extern "C" long long sub_1404297f0(void* a1, void* a2, char a3);
-extern "C" long long BSResource_ClearEntryArray_2a470(void* a1);
-extern "C" long long sub_14042c840(void* a1, void* a2);
-extern "C" void BSResource_DAP_Deallocate(void* p);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void EmptyFunction_2b050(void*);
-extern "C" void EmptyFunction_2b220(void*);
+extern "C" long long BSResource_EntryDB_Clear(void* a1, void* a2, char a3);  // 1404297f0
+extern "C" long long BSResource_ClearEntryArray_2a470(void* a1);  // 14042a470
+extern "C" long long ModelDatabase_FreeLoadRequest(void* a1, void* a2);  // 14042c840
+extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void EmptyFunction_2b050(void*);  // 14042b050
+extern "C" void EmptyFunction_2b220(void*);  // 14042b220
 // 14042b220
 namespace {
 
@@ -31,7 +31,7 @@ struct Member08 {
     char data[0x38];
     __forceinline ~Member08() {
         char dummy;
-        sub_1404297f0(data, &dummy, 0);
+        BSResource_EntryDB_Clear(data, &dummy, 0);
         BSResource_ClearEntryArray_2a470(data);
     }
 };
@@ -93,7 +93,7 @@ struct JobManager_14042ab00 {
                     break;
                 unsigned long long p = node->payload;
                 node->payload = 0;
-                sub_14042c840(pool, (void*)p);
+                ModelDatabase_FreeLoadRequest(pool, (void*)p);
                 long st = node->state;
                 long prev;
                 do {
@@ -139,7 +139,7 @@ struct JobManager_14042ab00 {
                     break;
                 unsigned long long p = node->payload;
                 node->payload = 0;
-                sub_14042c840(pool, (void*)p);
+                ModelDatabase_FreeLoadRequest(pool, (void*)p);
                 long st = node->state;
                 long prev;
                 do {

@@ -74,11 +74,11 @@ extern "C" long long TESDataHandler_UpdateAutoCalcNPCs(void* a1);  // 1401b7260
 extern "C" void sub_14024a0e0();
 extern "C" void* ScreenSplatter_Init(void* a1);  // 14024c550
 extern "C" bhkCollisionFilter* CollisionLayerTable_Rebuild(void);  // 1403fd820
-extern "C" void sub_1404b8a50(void* a1, void* a2);
-extern "C" void sub_140663430(void* self, unsigned long long item);
+extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(void* a1, void* a2);  // 1404b8a50
+extern "C" void BSTEventSource_CellAttachDetachEvent_RegisterSink(void* self, unsigned long long item);  // 140663430
 extern "C" void sub_140663730(void* a1, BSTEventSink* a2);
-extern "C" void sub_1406638b0(void* a1, long long a2);
-extern "C" void sub_140663a30(void* a1, void* a2);
+extern "C" void BSTEventSource_TESSleepStartEvent_RegisterSink(void* a1, long long a2);  // 1406638b0
+extern "C" void BSTEventSource_TESSleepStopEvent_RegisterSink(void* a1, void* a2);  // 140663a30
 extern "C" void sub_140663bb0(void* self, void* a2);
 extern "C" void sub_140663d30(char* a1, void* a2);
 extern "C" void sub_14066ecb0();
@@ -92,27 +92,27 @@ extern "C" long long sub_14065d7a0() {
     {
         // tag 0x69: sink registrations on the event source holder
         TagScope scope1(0x69);  // src: GUESS (medium)
-        sub_1404b8a50(g_pPlayer + 0x390, g_MovementAvoidBoxEventAdapter);
-        sub_1404b8a50(g_pPlayer + 0x390, g_pGarbageCollector);
-        sub_1404b8a50(g_pPlayer + 0x390, appMain);
-        sub_1404b8a50(g_pPlayer + 0x390, MenuTopicManager_pInstance ? ((char*)&MenuTopicManager_pInstance->unk08) : nullptr);
-        sub_1404b8a50(g_pPlayer + 0x390, g_tes ? (g_tes + 0x68) : nullptr);
-        sub_1404b8a50(g_pPlayer + 0x390, g_PathManagerPositionPlayerAdapter);
+        BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_MovementAvoidBoxEventAdapter);
+        BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_pGarbageCollector);
+        BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, appMain);
+        BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, MenuTopicManager_pInstance ? ((char*)&MenuTopicManager_pInstance->unk08) : nullptr);
+        BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_tes ? (g_tes + 0x68) : nullptr);
+        BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_PathManagerPositionPlayerAdapter);
 
-        sub_1406638b0((char*)ScriptEventSourceHolder::GetSingleton() + 0xd68, (long long)g_PathManagerPositionPlayerAdapter_2);
-        sub_140663a30((char*)ScriptEventSourceHolder::GetSingleton() + 0xdc0, g_PathManagerPositionPlayerAdapter_3);
+        BSTEventSource_TESSleepStartEvent_RegisterSink((char*)ScriptEventSourceHolder::GetSingleton() + 0xd68, (long long)g_PathManagerPositionPlayerAdapter_2);
+        BSTEventSource_TESSleepStopEvent_RegisterSink((char*)ScriptEventSourceHolder::GetSingleton() + 0xdc0, g_PathManagerPositionPlayerAdapter_3);
         sub_140663bb0((char*)ScriptEventSourceHolder::GetSingleton() + 0x1130, g_PathManagerPositionPlayerAdapter_4);
         sub_140663d30((char*)ScriptEventSourceHolder::GetSingleton() + 0x1188, g_PathManagerPositionPlayerAdapter_5);
 
-        sub_1404b8a50(g_pPlayer + 0x390, g_CharacterCollisionMessagePlayerAdapter);
+        BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_CharacterCollisionMessagePlayerAdapter);
 
-        sub_1406638b0((char*)ScriptEventSourceHolder::GetSingleton() + 0xd68, (long long)g_PlayerSleepWaitMovementControllerAdapter);
-        sub_140663a30((char*)ScriptEventSourceHolder::GetSingleton() + 0xdc0, g_PlayerSleepWaitMovementControllerAdapter_2);
+        BSTEventSource_TESSleepStartEvent_RegisterSink((char*)ScriptEventSourceHolder::GetSingleton() + 0xd68, (long long)g_PlayerSleepWaitMovementControllerAdapter);
+        BSTEventSource_TESSleepStopEvent_RegisterSink((char*)ScriptEventSourceHolder::GetSingleton() + 0xdc0, g_PlayerSleepWaitMovementControllerAdapter_2);
         sub_140663bb0((char*)ScriptEventSourceHolder::GetSingleton() + 0x1130, g_PlayerSleepWaitMovementControllerAdapter_3);
         sub_140663d30((char*)ScriptEventSourceHolder::GetSingleton() + 0x1188, g_PlayerSleepWaitMovementControllerAdapter_4);
 
-        sub_1404b8a50(g_pPlayer + 0x390, g_PlayerSleepWaitMovementControllerAdapter_5);
-        sub_1404b8a50(g_pPlayer + 0x390, GameVM_pInstance ? (GameVM_pInstance + 0x1a0) : nullptr);
+        BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_PlayerSleepWaitMovementControllerAdapter_5);
+        BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, GameVM_pInstance ? (GameVM_pInstance + 0x1a0) : nullptr);
 
         sub_140663730((char*)ScriptEventSourceHolder::GetSingleton() + 0x8f0, (BSTEventSink*)g_DoorObstacleAdapter);
         // BSWin32SystemUtility::sinks sits at 0x08
@@ -121,9 +121,9 @@ extern "C" long long sub_14065d7a0() {
     {
         // tag 0x6a: UI/menu sink registrations
         TagScope scope2(0x6a);  // src: GUESS (medium)
-        sub_140663430(g_tes + 0x8, Pathing_pInstance ? (unsigned long long)(Pathing_pInstance + 0x20) : 0);
-        sub_140663430(g_tes + 0x8, StaticAvoidNodeManager_pInstance ? (unsigned long long)(StaticAvoidNodeManager_pInstance + 0x8) : 0);
-        sub_140663430(g_tes + 0x8, NavMeshObstacleManager_pInstance);
+        BSTEventSource_CellAttachDetachEvent_RegisterSink(g_tes + 0x8, Pathing_pInstance ? (unsigned long long)(Pathing_pInstance + 0x20) : 0);
+        BSTEventSource_CellAttachDetachEvent_RegisterSink(g_tes + 0x8, StaticAvoidNodeManager_pInstance ? (unsigned long long)(StaticAvoidNodeManager_pInstance + 0x8) : 0);
+        BSTEventSource_CellAttachDetachEvent_RegisterSink(g_tes + 0x8, NavMeshObstacleManager_pInstance);
     }
 
     CollisionLayerTable_Rebuild();

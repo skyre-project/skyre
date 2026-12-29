@@ -7,7 +7,7 @@
 struct NiTMap;
 struct TESObjectCELL;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
-extern "C" NiTMap* sub_1402cb160(const TESObjectCELL*);
+extern "C" NiTMap* TESObjectCELL_GetMultiboundRefMap(const TESObjectCELL*);  // 1402cb160
 extern "C" void* DAT_1431df240;
 extern "C" void* DAT_1431df250;
 namespace {
@@ -52,7 +52,7 @@ char* TESObjectCELL::GetMultiBoundNode(unsigned int* handle /* src: GUESS (high)
         (F_(void*, targetRef.p, 0x40) == pBoundMarker || F_(void*, targetRef.p, 0x40) == pRoomMarker)) {
         NiPtr heldRecord;  // src: GUESS (medium)
         u32 key = *handle;  // src: GUESS (medium)
-        char* recordMap = (char*)sub_1402cb160(this);  // src: GUESS (medium)
+        char* recordMap = (char*)TESObjectCELL_GetMultiboundRefMap(this);  // src: GUESS (medium)
         u32 hashArg = key;  // src: GUESS (low)
         u32 bucket = VF(recordMap, 8, u32(char*, u32*))(recordMap, &hashArg);  // src: GUESS (medium)
         for (Node* node = F_(Node**, recordMap, 0x10)[bucket]; node; node = node->next) {  // src: GUESS (high)

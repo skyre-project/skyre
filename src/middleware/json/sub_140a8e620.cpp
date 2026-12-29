@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "jsoncpp_value.h"
+#include "global_names.h"
 
 using namespace Json;
 
@@ -82,7 +83,7 @@ extern "C" Value* sub_140a8e620(Value* self, const char* name) {
 
     Node* added;
     {
-        const Member member(&key, DAT_14325a7f0);
+        const Member member(&key, Json_Value_nullRef);
         ObjectValues* map = self->map;
         Node* node = std_Tree_Buynode(map, &member);
         std_Tree_Insert_hint_7a180(map, &added, place, &node->key, node);

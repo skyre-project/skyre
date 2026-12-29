@@ -392,7 +392,7 @@ struct GFxMovieRoot {
     SKD_METHOD void SetPerspectiveFOV(float value /* src: GUESS (medium) */); // sub_140d52580
     SKD_METHOD void GFxMovieRoot_AppendNodeWithNewId(void* node__p); // sub_140d41fc0
     SKD_METHOD unsigned long long GetControllerFocusGroup(unsigned slot /* src: GUESS (high) */); // sub_140d48150
-    SKD_METHOD int64_t LookupValueByIntKey(int key /* src: GUESS (high) */); // sub_140d48630
+    SKD_METHOD int64_t GetLevelMovie(int key /* src: GUESS (high) */); // sub_140d48630
     SKD_METHOD unsigned int GetPlayState();             // sub_140d48a00
     SKD_METHOD long long DispatchRecordToChild();       // sub_140d4fb10
     SKD_METHOD long long SetPause(unsigned char enable /* src: GUESS (medium) */); // sub_140d52400

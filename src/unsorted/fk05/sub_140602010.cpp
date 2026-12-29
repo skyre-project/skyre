@@ -1,4 +1,4 @@
-// name: AddKeyedItemRecord  // src: GUESS (confidence: low) (finds container entry by key, else uses default array; appends a 0x38-byte item via sub_1406036b0)
+// name: VerletSimulation::AddCapsule  // src: GUESS (confidence: medium) (adds a radius and two end points to the cloth's collision list and returns its index)
 // sub_140602010: looks up entry by key (or uses default at +0x20 if null) and appends a 0x38-byte item record via sub_1406036b0
 #include "types/NiNode.h"
 #include <stdint.h>

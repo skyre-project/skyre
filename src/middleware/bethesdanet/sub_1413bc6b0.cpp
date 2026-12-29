@@ -132,15 +132,15 @@ extern "C" uint64_t* sub_1413bc6b0(uint64_t* a1, uint64_t* a2, Struct_1413bc6b0_
 
     if (bnet_HttpResponse_HasError((char*)a3)) {
         if (!err) {
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal(
                         (void*)1,
                         "Unexpected Session error, status: %04d, code: %05d",
                         a3->unk0C,
                         a3->unk10);
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal(
                         (void*)1,
                         "Unexpected Session error, status: %04d, code: %05d",
@@ -217,13 +217,13 @@ extern "C" uint64_t* sub_1413bc6b0(uint64_t* a1, uint64_t* a2, Struct_1413bc6b0_
         char* json = bnet_HttpResponse_GetJson((char*)a3);
         if (FindJsonMemberDefault(json, "platform.response", (char*)&respNode)) {
             (*(void (**)(uint64_t*, const char*))(*a1 + 0x30))(a1, "\"platform.response\" not found in Json");
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal(
                         (void*)1,
                         "JSON response error in SessionValidateRequest: \"platform.response\" not found");
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal(
                         (void*)1,
                         "JSON response error in SessionValidateRequest: \"platform.response\" not found");

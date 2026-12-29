@@ -72,10 +72,10 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
-extern "C" long long sub_140505920(char b);
-extern "C" void sub_140511630(bool b, long long x);
+extern "C" long long BGSDistantObjectBlock_SetMapMode(char b);  // 140505920
+extern "C" void BGSTerrainChunk_SetMapMode(bool b, long long x);  // 140511630
 extern "C" long long AppResourceCaching_Resume(void* p);  // 14063bf70
-extern "C" void sub_14173c080(void);
+extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 namespace {
 // Struct_1409a0600_flaggedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a0600_flaggedObj {
@@ -90,7 +90,7 @@ extern "C" char DAT_143258d20;
 extern "C" char DAT_143258d25;
 extern "C" char DAT_143258d22;
 extern "C" char DAT_1420b3369;
-extern "C" long long sub_1409a0ba0(char a1);
+extern "C" long long WorldCameraMode_ReturnWorldToNormal(char a1);  // 1409a0ba0
 extern "C" long long BGSTerrainChunk_AttachWater(char a1);  // 1405115e0
 struct NiAVObject;
 struct NiUpdateData;
@@ -185,7 +185,7 @@ __int64 WorldCameraMode::DoCameraMoveTransition(MapCameraStates__Transition* ctx
             crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
             if (Papyrus_ObjectReference_Say_guard == -1) {
                 BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(sub_14173c080);
+                crt_atexit(DestroyDefaultObjectManagerAtExit);
                 crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
             }
         }
@@ -206,8 +206,8 @@ __int64 WorldCameraMode::DoCameraMoveTransition(MapCameraStates__Transition* ctx
         mgr->flags |= 1u;
     }
     if (*(long long*)g_pRefObj_4 && *(long long*)g_pRefObj_5) {
-        sub_140511630(true, extra);
-        sub_140505920(true);
+        BGSTerrainChunk_SetMapMode(true, extra);
+        BGSDistantObjectBlock_SetMapMode(true);
     }
     return AppResourceCaching_Resume(mgr);
 }
@@ -222,14 +222,14 @@ void WorldCameraMode::UndoCameraMoveTransition() {
     if (g_WorldCameraMode_ReturnAllToNormal_flag_2) {
         (*(char*)&g_WorldCameraMode_ReturnAllToNormal_flag) = 1;
         if (!(*(char*)&g_MapMenu_ctor_flag))
-            sub_1409a0ba0(0);
+            WorldCameraMode_ReturnWorldToNormal(0);
         ((Struct_1409a0600_effects_data*)(*(char**)((*(char**)&(*(ImageSpaceManager**)&ImageSpaceManager_pInstance)->effects.data))))->unk08 = 0;
         (*(char*)&g_BGSTerrainManager_Update_flag) = 0;
         g_WorldCameraMode_DoImmediateTransition_flag = 1;
         if (g_WorldCameraMode_flag)
             BGSTerrainChunk_AttachWater(0);
-        ((long long (*)(char a1))sub_140511630)(0);
-        sub_140505920(0);
+        ((long long (*)(char a1))BGSTerrainChunk_SetMapMode)(0);
+        BGSDistantObjectBlock_SetMapMode(0);
         sky = (*(TES**)&g_tes)->sky;
         if (sky) {
             sky->PerformWeatherStateOp(1);

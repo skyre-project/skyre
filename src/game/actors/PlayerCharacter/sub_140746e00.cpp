@@ -38,7 +38,7 @@ extern "C" int DAT_14369ac98;
 
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" void sub_1401e6230(TESObjectREFR* self, bool a2);
+extern "C" void TESForm_SetFireOff(TESObjectREFR* self, bool a2);  // 1401e6230
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
 extern "C" void* TESObjectCELL_GetOwner(char* self);  // 1402be530
@@ -213,7 +213,7 @@ extern "C" unsigned int* sub_140746e00(PlayerCharacter* player /* src: GUESS (hi
             }
 
             if (dropItem->formType == 0x1F) {
-                sub_1401e6230(droppedRef, true);  // src: GUESS (low)
+                TESForm_SetFireOff(droppedRef, true);  // src: GUESS (low)
             }
 
             if (!g_pPlayer->IsDead(0)) {

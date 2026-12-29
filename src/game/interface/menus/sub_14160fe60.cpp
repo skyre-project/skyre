@@ -12,13 +12,13 @@ struct Struct_14160fe60_self {
 };
 static_assert(sizeof(Struct_14160fe60_self) == 0xC0, "Struct_14160fe60_self layout");
 }
-extern "C" void sub_1415c1c10(unsigned code /* src: GUESS (medium) */);
+extern "C" void SendMarketplaceEvent(unsigned code /* src: GUESS (medium) */);  // 1415c1c10
 
 extern "C" void sub_14160fe60(Struct_14160fe60_self* self /* src: GUESS (high) */) {
     if (self->unkB8) {
         self->unk58 = 1;
     } else {
-        sub_1415c1c10(0x1Cu);
+        SendMarketplaceEvent(0x1Cu);
         self->unk58 = 1;
     }
 }

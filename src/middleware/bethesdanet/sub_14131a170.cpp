@@ -1,6 +1,7 @@
 // name: bnet::AuthInfo::AuthInfo  // src: GUESS (confidence: medium) (constructor: the kind of account and the ticket)
 // Sign-in data of an account: its kind and the ticket; the second text stays empty.
 #include "bnet_fixed_string.h"
+#include "global_names.h"
 
 struct AuthInfo {
     const void* vtbl;                   // 000
@@ -14,7 +15,7 @@ extern "C" char DAT_141aea358[];  // vtable
 extern "C" void FixedString_Append_1af50(bnet::FixedString<1024>* self, const char* text);  // 14131af50: Append
 
 extern "C" AuthInfo* sub_14131a170(AuthInfo* self, int kind, const char* const* ticket) {
-    self->vtbl = DAT_141aea358;
+    self->vtbl = bnet_ExternalAuthInfo_vftable;
     self->kind = kind;
     const char* text = *ticket;
     bnet::SetEmpty((bnet::Vector<char>*)&self->ticket);

@@ -1,6 +1,7 @@
 // name: SetMessageOfTheDay  // src: GUESS (confidence: medium) (calls the menu's ActionScript function SetMotd, or keeps the text for later)
 // Shows the message of the day in the main menu. While the menu is not there yet, the text is kept in DAT_143211b38.
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 enum ValueType : unsigned {  // src: SCALEFORM_SDK (GFxValue)
@@ -42,13 +43,13 @@ extern "C" void* DAT_143211b30;
 extern "C" char DAT_143211b38[];  // a BSString
 
 extern "C" void sub_1406005e0(const char* message) {
-    const unsigned type = DAT_143211b28 & kTypeMask;
+    const unsigned type = g_MessageOfTheDay_Receiver_Type & kTypeMask;
     const bool isObject = type >= kObject && type <= kDisplayObject;
-    if (!isObject || !DAT_143211b18) {
-        BSString_Set_0d710(DAT_143211b38, message, 0);
+    if (!isObject || !g_MessageOfTheDay_pMovie) {
+        BSString_Set_0d710(g_MessageOfTheDay_Text, message, 0);
         return;
     }
     GfxValue text;
-    GFxMovieView_CreateString(DAT_143211b18, &text, message);
-    GFxValue_ObjectInterface_Invoke(DAT_143211b20, DAT_143211b30, nullptr, "SetMotd", &text, 1, (DAT_143211b28 & kTypeMask) == kDisplayObject);
+    GFxMovieView_CreateString(g_MessageOfTheDay_pMovie, &text, message);
+    GFxValue_ObjectInterface_Invoke(g_MessageOfTheDay_Receiver_pObjectInterface, g_MessageOfTheDay_Receiver_Value, nullptr, "SetMotd", &text, 1, (g_MessageOfTheDay_Receiver_Type & kTypeMask) == kDisplayObject);
 }

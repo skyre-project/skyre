@@ -50,7 +50,7 @@ struct NavMeshSearchFitSphere : public AStarSearch {
     SKD_METHOD bool GetNodeConnections(char* curNode /* src: GUESS (medium) */, unsigned int* resultList /* src: GUESS (medium) */); // sub_1404eae90
     SKD_METHOD unsigned int IsGoalNode(char* apNode /* name src: FO4_PDB */); // sub_1404eb2d0
     SKD_METHOD NavMeshSearchFitSphere* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 requests free) */);       // sub_1404ebed0
-    SKD_METHOD bool RebuildTimeBuckets();               // sub_1404ec7e0
+    SKD_METHOD bool BuildPathStep();               // sub_1404ec7e0
     SKD_METHOD void sub_1404eb4a0(void* node__p, clib::BSTArray<void>* elems20 /* src: GUESS (medium) */, clib::BSTArray<void>* elems8 /* src: GUESS (medium) */); // sub_1404eb4a0
     SKD_METHOD NavMeshSearchFitSphere* Construct_1404eb990(); // sub_1404eb990
     SKD_METHOD bool FindClosestLocationForSphere(void* loc__p, float radius, float maxDist, void* outLoc__p, void* user__p, bool flagA, bool flagB); // sub_1404eaa20

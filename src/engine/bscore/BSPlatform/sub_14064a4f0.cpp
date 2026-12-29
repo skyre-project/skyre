@@ -1,4 +1,4 @@
-// name: BSPlatform::Shutdown  // src: GUESS (confidence: low) (closes handle at +0xC8, releases ref slots at +0x40/+0x80/+0xC0, clears entry table at +0xD8)
+// name: CancelContentUpdates  // src: GUESS (confidence: medium) (cancels the running list request with code 0x33, cancels each entry's download, drops the callbacks and empties the list)
 // sub_14064a4f0: object teardown (release ref slots at +0x40/+0x80/+0xC0, clear entry table at +0xD8, reset +0xC8)
 #include "public_slots.h"
 #include "types/Struct_140648d70.h"
@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_14064a4f0_entry) == 0x80, "Struct_14064a4f0_entry la
 extern "C" char* DAT_1431e0138;
 extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(void* a, void* b);  // 141257f70
 extern "C" bool FileStreamRequests_Cancel(void* a);  // 1405fe6a0
-extern "C" long long sub_14064ade0(char* a, bool b);
+extern "C" long long BSPlatform_ClearUserContentEntries(char* a, bool b);  // 14064ade0
 
 extern "C" long long sub_14064a4f0(Struct_140648d70* self /* src: GUESS (high) */) {
     long long handle = self->unkC8;  // src: GUESS (medium) value at +0xC8
@@ -68,7 +68,7 @@ extern "C" long long sub_14064a4f0(Struct_140648d70* self /* src: GUESS (high) *
         }
     }
     self->unkD4 = 0;
-    result = sub_14064ade0((char*)&self->unkD8, true);
+    result = BSPlatform_ClearUserContentEntries((char*)&self->unkD8, true);
     char* ref80b = (char*)self->unk80;  // src: GUESS (medium) re-read of ref slot
     if (ref80b) {
         bool d = ref80b != slot48;  // src: GUESS (low) detach flag

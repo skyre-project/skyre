@@ -40,7 +40,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long* BSFixedString_ctor_b1090(long long* dst, long long* src);  // 140eb1090
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
-extern "C" bool BSGameDataSystemUtility_IsPluginNameFiltered(const char* str);  // 14159a260
+extern "C" bool BSGameDataSystemUtility_IsDLCMasterOrCCFile(const char* str);  // 14159a260
 extern "C" int crt_strcmp(const char* a0, const char* a1);  // 1415a990c
 
 extern "C" void* vtbl_1417e1408[];
@@ -140,7 +140,7 @@ extern "C" bool sub_1406197d0(BGSSaveLoadGame* savedTables /* src: GUESS (medium
             TempFixedStr tmpStr(pluginName);  // src: GUESS (low)
             PushFixedStrCopy(missingNormal, &tmpStr.data);
         }
-        if (!skipMissingCheck && crt_strcmp(pluginName, "Skyrim.esm") != 0 && !BSGameDataSystemUtility_IsPluginNameFiltered(pluginName)) {
+        if (!skipMissingCheck && crt_strcmp(pluginName, "Skyrim.esm") != 0 && !BSGameDataSystemUtility_IsDLCMasterOrCCFile(pluginName)) {
             PushFixedStrNew(extraMissing, pluginName);
         }
     }
@@ -160,7 +160,7 @@ extern "C" bool sub_1406197d0(BGSSaveLoadGame* savedTables /* src: GUESS (medium
                 TempFixedStr tmpStr(pluginName);  // src: GUESS (low)
                 PushFixedStrCopy(missingNormal, &tmpStr.data);
             }
-            if (!skipMissingCheck && crt_strcmp(pluginName, "Skyrim.esm") != 0 && !BSGameDataSystemUtility_IsPluginNameFiltered(pluginName)) {
+            if (!skipMissingCheck && crt_strcmp(pluginName, "Skyrim.esm") != 0 && !BSGameDataSystemUtility_IsDLCMasterOrCCFile(pluginName)) {
                 PushFixedStrNew(extraMissing, pluginName);
             }
         }

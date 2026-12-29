@@ -1,4 +1,4 @@
-// name: GlobalRecursiveLock_Release  // src: GUESS (confidence: medium) (compares owner thread id, decrements recursion count, clears owner at zero)
+// name: BGSDynamicPersistenceManager::RefPromoteAutoLock::~RefPromoteAutoLock  // src: GUESS (confidence: medium) (releases the lock that the object took)
 // sub_140205810 -- release the global recursive lock (owner tid DAT_1421a3e28, count DAT_1421a3e2c).
 #include "field_vcall_ref_extra_handle.h"
 #include "global_names.h"  // global names

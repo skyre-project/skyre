@@ -44,7 +44,7 @@ extern "C" int DAT_14369ac98;
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void sub_1405f7ea0(void* dst /* src: GUESS (low) */, void* srcPair /* src: GUESS (low) */);
+extern "C" void BNETRequester_QueueResponse(void* dst /* src: GUESS (low) */, void* srcPair /* src: GUESS (low) */);  // 1405f7ea0
 extern "C" unsigned long long* std_make_shared_BNETRequester_StreamRequestResponse(void* ret, const void* a2, const void* a3, const void* a4, const void* a5);  // 1405fb860
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
@@ -142,5 +142,5 @@ extern "C" void sub_1405f8950(Struct_1405f3c30* self /* src: GUESS (high) */, in
     }
     copy.ptr = sp.ptr;
     copy.rep = sp.rep;
-    sub_1405f7ea0(&self->unk48, &copy);
+    BNETRequester_QueueResponse(&self->unk48, &copy);
 }

@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_14041aab0_refCounted) == 0xC, "Struct_14041aab0_refC
 
 extern "C" char DAT_14186a0e0[];
 extern "C" void* DAT_1431e0dc8;
-extern "C" void sub_14020c650(char* node);
+extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" void* SkyObject_dtor_1a180(void* self);  // 14041a180
 namespace {
 struct RefObj {
@@ -114,7 +114,7 @@ void* Stars::Destruct() {
     Struct_140152b50* node = (Struct_140152b50*)hStars;  // src: GUESS (medium)
     if (node) {
         hStars = 0;
-        sub_14020c650((char*)node);
+        BSModelDB_ReleaseEntry((char*)node);
     }
     NiNode* refMemberAgain = this->stars;  // src: GUESS (medium)
     if (refMemberAgain && _InterlockedExchangeAdd(&*(volatile long*)&refMemberAgain->_refCount, -1) == 1)
@@ -143,7 +143,7 @@ __forceinline bool IsLoading(Stars* self) {
     char* const done = task;
     if (!done) return false;
     task = nullptr;
-    sub_14020c650(done);
+    BSModelDB_ReleaseEntry(done);
     return task != nullptr;
 }
 
@@ -270,7 +270,7 @@ long long Stars::LoadGeometry(char* name /* src: GUESS (medium) */) {
         Struct_140152b50* cachedNode = (Struct_140152b50*)hStars;  // src: GUESS (medium) previously cached global node
         if (cachedNode) {
             hStars = 0;
-            sub_14020c650((char*)cachedNode);
+            BSModelDB_ReleaseEntry((char*)cachedNode);
         }
         unsigned descriptor[3];  // src: GUESS (low) descriptor passed by pointer
         descriptor[0] = 0;
@@ -324,7 +324,7 @@ Stars* Stars::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     if (node) {
         hStars = 0;
         // ReleasePooledNodeRef (known name from call-site analysis)
-        sub_14020c650((char*)node);
+        BSModelDB_ReleaseEntry((char*)node);
     }
     NiNode* refCount2 = this->stars;  // src: GUESS (medium)
     if (refCount2 && _InterlockedExchangeAdd((volatile long*)refCount2 + 2, -1) == 1)

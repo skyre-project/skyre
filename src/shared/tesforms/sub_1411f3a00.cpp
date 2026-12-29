@@ -1,4 +1,4 @@
-// name: TESForm::WaitUntilStateReady  // src: GUESS (confidence: low) (takes a lock, spins with Sleep until the +0x28 state reaches 2, then releases the recursive lock; th)
+// name: BSPathManager::Pause  // src: LE_MAP (matched by reading the code, confidence: high: requests the pause, then waits until the state is paused; before saving; follows RequestPause; LE map)
 // sub_1411f3a00: under alloc tag 0x4e, lock the object's mutex (+0x40), spin-wait (Sleep backoff) until state (+0x28) == 2,
 // then release the recursive lock if owned by this thread.
 #include "types/Struct_1411f3000.h"

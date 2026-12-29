@@ -1,4 +1,4 @@
-// name: StaticObject_AtExitDtor  // src: GUESS (confidence: low) (atexit-registered destructor; sets vtable on static at DAT_14219d180, then calls base dtor sub_1401e)
+// name: DestroyDefaultObjectManagerAtExit  // src: GUESS (confidence: medium) (registered with atexit right after the static BGSDefaultObjectManager is constructed; runs its destructor)
 // sub_14173c080 -- atexit destructor of the static at DAT_14219d180: install vtable 0x141830808 (retail jumps to
 // the leaf dtor at 0x14031b890), then the base destructor sub_1401e3350. asm2cpp could not translate it: a leaf with no .pdata entry (not in functions_all.csv).
 #include "global_names.h"  // global names

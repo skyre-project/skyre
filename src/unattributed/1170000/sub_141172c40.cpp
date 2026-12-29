@@ -1,4 +1,4 @@
-// name: AppendFixedEntry16  // src: GUESS (confidence: low) (appends 0x18-byte entry to 16-slot array, count at +0xc, returns null when full)
+// name: BSInputEventPool::AddMouseEvent  // src: GUESS (confidence: high) (fills the next of 16 GFxMouseEvent slots with type, button, cursor position and wheel; returns it)
 // sub_141172c40: append a 0x18-byte entry to the fixed 16-slot array at this+0x2f0 (count at
 // this+0xc); returns the new entry, or null when full. Each field store re-reads the count, as retail.
 

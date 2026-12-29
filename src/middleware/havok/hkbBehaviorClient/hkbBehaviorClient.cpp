@@ -40,9 +40,9 @@ extern "C" long long hkbBehaviorClient_processSimulationState(void* self, void* 
 extern "C" void sub_141106a70(char* a1, char* a2);
 extern "C" void** hkbBehaviorClient_handleBehaviorEvents(char* a1, char* a2);
 
-// sub_141104fb0  name: hkbBehaviorClient::FindElemByKeyAtOffset70  // src: GUESS (confidence: low) (linear scan of array at +0x20 with count at +0x28, matching elem+0x70 to key)
+// sub_141104fb0  name: hkbBehaviorClient::getCharacterStateById  // src: GUESS (confidence: high) (searches the client's character states for the character id; the library declares exactly this)
 // sub_141104fb0: find entry in array at +0x20/+0x28 whose +0x70 field equals key
-void* hkbBehaviorClient::FindElemByKeyAtOffset70(void* key__p) {
+void* hkbBehaviorClient::getCharacterStateById(void* key__p) {
     SKD_FN(141104fb0);
     Container* self = (Container*)this;
     Opaque_141104fb0_key* key = (Opaque_141104fb0_key*)key__p;

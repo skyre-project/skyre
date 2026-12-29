@@ -44,7 +44,7 @@ struct UIMessageQueueNode;
 extern "C" int BSThreadStagesManager_SetThreadStage(unsigned int idx);  // 140ec1d30
 extern "C" void UI_ProcessMessages(void* p);  // 141169d20
 extern "C" void UI_AdvanceMenus(void* p);  // 14116aa10
-extern "C" void* sub_140992740();
+extern "C" void* GetConsoleCommandQueue();  // 140992740
 extern "C" UIMessageQueueNode* Console_ProcessConsoleCommandQueue(void* p);  // 1409928f0
 extern "C" char DAT_14219e5f6;
 extern "C" void* DAT_14219e5c0;
@@ -89,7 +89,7 @@ extern "C" unsigned long DAT_14369a278;
 extern "C" GarbageCollector* DAT_14219e5d0;
 extern "C" void GarbageCollector_Update(GarbageCollector*);  // 14064e8a0
 extern "C" void ProcessDeferredReleaseQueue(void);  // 140eec5f0
-extern "C" long long sub_1406e4a90(unsigned char);
+extern "C" long long TaskQueueInterface_SetThreadBit(unsigned char);  // 1406e4a90
 extern "C" long long DAT_1421a05a8;
 extern "C" void NavMeshObstacleManager_Update(__int64) throw(...);  // 1404c9e50
 // 1404c9e50
@@ -131,7 +131,7 @@ struct ThreadBitScope {
         while (_InterlockedCompareExchange(&g_JobListManager_index, old | bit, old) != old)
             old = g_JobListManager_index;
     }
-    ~ThreadBitScope() { ((void (*)(bool set))sub_1406e4a90)(wasSet); }
+    ~ThreadBitScope() { ((void (*)(bool set))TaskQueueInterface_SetThreadBit)(wasSet); }
 };
 }
 // sub_1406e5d20: thunk -- rcx = DAT_143230530 (a global object pointer), tail-jump to sub_14065a210 with the
@@ -258,7 +258,7 @@ struct ThreadBitScope_1406e6050 {
         while (_InterlockedCompareExchange(&g_JobListManager_index, old | bit, old) != old)
             old = g_JobListManager_index;
     }
-    ~ThreadBitScope_1406e6050() { ((void (*)(bool set))sub_1406e4a90)(wasSet); }
+    ~ThreadBitScope_1406e6050() { ((void (*)(bool set))TaskQueueInterface_SetThreadBit)(wasSet); }
 };
 
 }
@@ -342,7 +342,7 @@ int JobListManager::UIJob() {
     if (!TES_bLoadingMenuOpen) {
         UI_ProcessMessages(UI_pInstance);  // MenuManager::ProcessMessages
         UI_AdvanceMenus(UI_pInstance);  // BSTaskPool::Update
-        Struct_140992a70* setupObj = (Struct_140992a70*)sub_140992740();  // GetThreadLocalStaticInstance  // src: GUESS (low)
+        Struct_140992a70* setupObj = (Struct_140992a70*)GetConsoleCommandQueue();  // GetThreadLocalStaticInstance  // src: GUESS (low)
         Console_ProcessConsoleCommandQueue(setupObj);  // Script::FlushQueuedCommands
     }
     return BSThreadStagesManager_SetThreadStage(2);
@@ -410,7 +410,7 @@ long long JobListManager::Garbage() {
     GarbageCollector_Update(g_pGarbageCollector);
     ProcessDeferredReleaseQueue();
     BSThreadStagesManager_SetThreadStage(0x10);
-    return sub_1406e4a90(wasSet);
+    return TaskQueueInterface_SetThreadBit(wasSet);
 }
 
 // sub_1406e5ab0  name: JobListManager::PathUpdates  // src: FO4_PDB (matched by hand, confidence: high: text in the exe's job table; JobListManager::PathUpdates: the exe's job table gives this function the text "Path update")
@@ -552,7 +552,7 @@ __int64 JobListManager::ActorAnimation() {
     ((void (*)(void* obj /* src: GUESS (low) */))TaskGroupHandle_Wait)(task);
     ((void (*)(void* obj /* src: GUESS (low) */))sub_140ebb260)(task);
     ((int (*)(unsigned int idx /* src: GUESS (low) */))BSThreadStagesManager_SetThreadStage)(7);
-    return ((__int64 (*)(bool wasHeld /* src: GUESS (medium) */))sub_1406e4a90)(alreadyHeld);
+    return ((__int64 (*)(bool wasHeld /* src: GUESS (medium) */))TaskQueueInterface_SetThreadBit)(alreadyHeld);
 }
 
 // sub_1406e5280  name: JobListManager::PlayerAnimation  // src: GUESS (confidence: high) (the exe's job table gives this function the text "Player animation"; the class is Fallout 4's name for these jobs)
@@ -622,7 +622,7 @@ int JobListManager::RagdollPostPhysics() {
     TaskGroupHandle_Wait(task);
     sub_140ebb260(task);
     Actor_ProcessPendingImpulses(g_BGSAnimationSystemUtils_InitSDM_ptr);  // Actor::ProcessPendingImpulses (known name, comment only)
-    ((void (*)(bool a1))sub_1406e4a90)(wasLocked);
+    ((void (*)(bool a1))TaskQueueInterface_SetThreadBit)(wasLocked);
     return BSThreadStagesManager_SetThreadStage(0xF);
 }
 

@@ -32,13 +32,13 @@ struct Struct_141619b30_owner {
 };
 static_assert(sizeof(Struct_141619b30_owner) == 0x68, "Struct_141619b30_owner layout");
 }
-extern "C" void sub_1415f2070(UI_Button3* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* self, char flag);  // 1415f2070
 
 extern "C" long long sub_141619b30(Struct_141619b30_holder* holder /* src: GUESS (low) */, UI_Button3* component /* src: GUESS (low) */) {
     Struct_141619b30_owner* owner = holder->unk00;  // src: GUESS (medium)
     // init component once when the two fields at +0x58 and +0x60 match
     if (owner->unk58 == owner->unk60)
-        sub_1415f2070(component, 1);
+        UI_Button3_SetHighlighted(component, 1);
     component->vf9(holder->unk00);
     return (*(long long (**)(void*, void*, int, int, int))(owner->unk00)->unk78)(owner, component, 1, 1, 0xC);
 }

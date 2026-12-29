@@ -42,7 +42,7 @@ extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(char* a);  // 140c
 extern "C" long long BSPlatform_BSBethesdaPlatform_Account_QuickCreate(char* a1, char* a2, char* a3);  // 1412538c0
 extern "C" long long BSPlatform_BSBethesdaPlatform_AcceptLegalDocument(char* a1, unsigned int a2, char* a3);  // 141253e00
 extern "C" char* BSPlatform_BSBNetAccountInfo_ctor(char* a1);  // 14125be30
-extern "C" void sub_14125bef0(void* a1, unsigned int a2);
+extern "C" void QuickAccountReq_AddLegalDocument(void* a1, unsigned int a2);  // 14125bef0
 extern "C" char vtbl_1418efa58[];
 extern "C" char vtbl_1418efac8[];
 extern "C" UIMessageQueue* DAT_1421a05c0;
@@ -120,7 +120,7 @@ struct QuickAccountObj {
 }
 extern "C" void crt_global_delete(void* block, unsigned int size) throw(...);  // 141177a80
 extern "C" void GRefCountImplCore_dtor_f3100(void** a) throw(...);  // 140cf3100
-extern "C" void sub_14057c860() throw(...);
+extern "C" void LoginMenu_ResetState() throw(...);  // 14057c860
 extern "C" char DAT_1418ef3c0[];
 extern "C" char DAT_1418ef410[];
 extern "C" char DAT_1418ef260[];
@@ -128,7 +128,7 @@ extern "C" char DAT_1418ef430[];
 extern "C" char DAT_1418ef440[];
 extern "C" void* DAT_143204d18;
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" LoginMenu__loginMenu* LoginMenu_loginMenu_dtor_7b830(void** a1, char a2);
+extern "C" LoginMenu__loginMenu* LoginMenu_loginMenu_dtor_7b830(void** a1, char a2);  // 14057b830
 
 // sub_14057b4a0  name: LoginMenu::loginMenu::Call  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of GFxFunctionHandler; 3 of 3 other sourced functions in this slot have the name)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -221,7 +221,7 @@ void LoginMenu__loginMenu::HandleGFxFunction(Opaque_14057b4a0_params__p* params_
         BSString_Set_0d710(&qa.str0, *pStr, 0);
         qa.flag = flag;
         for (unsigned int i = 0; i < g_LoginMenu_loginMenu_Call_BSTArrayBase; ++i) {
-            sub_14125bef0(&qa, *(unsigned int*)(g_StaticInit_ScopedSetup_BSTArrayHeapAllocator + ((size_t)i << 6)));
+            QuickAccountReq_AddLegalDocument(&qa, *(unsigned int*)(g_StaticInit_ScopedSetup_BSTArrayHeapAllocator + ((size_t)i << 6)));
         }
         FuncObj fn;
         fn.vtbl = vtbl_1418efac8;
@@ -290,7 +290,7 @@ LoginMenu__loginMenu* LoginMenu__loginMenu::Destruct_14057b830(unsigned int flag
             (*(void (**)(void*))(*(char**)g_LoginMenu_loginMenu_dtor_7b830_ptr + 0x228))(g_LoginMenu_loginMenu_dtor_7b830_ptr);
         }
         g_LoginMenu_loginMenu_dtor_7b830_ptr = 0;
-        sub_14057c860();
+        LoginMenu_ResetState();
         this->__vftable_GFxFunctionHandler_ = GFxFunctionHandler_vftable;
     }
     if (flags & 1) {
@@ -319,7 +319,7 @@ void LoginMenu__loginMenu::Destruct_14057def0() {
         (*(void (**)(void*))(*(char**)g_LoginMenu_loginMenu_dtor_7b830_ptr + 0x228))(g_LoginMenu_loginMenu_dtor_7b830_ptr);
     }
     g_LoginMenu_loginMenu_dtor_7b830_ptr = 0;
-    sub_14057c860();
+    LoginMenu_ResetState();
     ((void**)this)[6] = GFxFunctionHandler_vftable;
     ((void (*)(void** subObj /* src: GUESS (low) */))GRefCountImplCore_dtor_f3100)((void**)this + 6);
     return this->Destruct();

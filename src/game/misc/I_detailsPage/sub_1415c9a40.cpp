@@ -7,8 +7,8 @@
 struct Opaque_1415c9a40_ctx;
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
-extern "C" bool sub_1401189f0(const void* lhs /* src: GUESS (low) */, void* rhs /* src: GUESS (low) */);  // CompareNameAndReleaseString
-extern "C" void sub_1415c6540(void* self);
+extern "C" bool MarketplaceItem_HasID(const void* lhs /* src: GUESS (low) */, void* rhs /* src: GUESS (low) */);  // 1401189f0: CompareNameAndReleaseString
+extern "C" void I_detailsPage_StartDownload(void* self);  // 1415c6540
 extern "C" char DAT_141b58020[];
 
 extern "C" void sub_1415c9a40(Struct_1415c6540* self /* src: GUESS (medium) */, Opaque_1415c9a40_ctx* ctx /* src: GUESS (low) */, char**** resolver /* src: GUESS (low) */, int force /* src: GUESS (low) */) {
@@ -23,7 +23,7 @@ extern "C" void sub_1415c9a40(Struct_1415c6540* self /* src: GUESS (medium) */, 
         if (***resolver)
             srcStr = ***resolver;
         BSString_Set_0d710(&nameBuf, srcStr, 0);
-        if (sub_1401189f0(self->unk68, &nameRef)) {
+        if (MarketplaceItem_HasID(self->unk68, &nameRef)) {
             long long scaled = *(long long*)((char*)self->unk68 + 0xb0) * 2;  // src: GUESS (low)
             float scaledF = scaled;  // src: GUESS (low)
             if (scaled < 0)
@@ -33,7 +33,7 @@ extern "C" void sub_1415c9a40(Struct_1415c6540* self /* src: GUESS (medium) */, 
             if (otherVal < 0)
                 otherF = otherF + 1.8446744e19f;
             if (scaledF < otherF) {
-                sub_1415c6540(self);
+                I_detailsPage_StartDownload(self);
                 self->unk20B = 0;
             }
         }

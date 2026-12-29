@@ -12,13 +12,13 @@ struct Struct_14148d0c0_state {
 };
 static_assert(sizeof(Struct_14148d0c0_state) == 0x10, "Struct_14148d0c0_state layout");
 }
-extern "C" void sub_140630200(void* self /* src: GUESS (medium) */);
+extern "C" void BSScript_BoundScript_DecRef(void* self /* src: GUESS (medium) */);  // 140630200
 
 extern "C" long long sub_14148d0c0(Struct_14148d0c0_state* state /* src: GUESS (low) */) {
     try {
         s64 ret;  // src: GUESS (medium) (uninitialised on the else path, as in the original)
         if (state->unk00 == 1)
-            sub_140630200(state->unk08);
+            BSScript_BoundScript_DecRef(state->unk08);
         return ret;  // src: GUESS (low)
     } catch (...) {
         throw;

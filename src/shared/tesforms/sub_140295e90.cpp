@@ -1,4 +1,4 @@
-// name: ReferenceHashTable::RemoveReference  // src: GUESS (confidence: low) (spin-locks self+0x30, hashes formID, unlinks matching chain node, bumps counters at +0x10/+0x34/+0x3)
+// name: LoadedReferenceMap::RemoveReference  // src: LE_MAP (matched by reading the code, confidence: high: locks, removes the reference's form ID, lowers count; LE map and FO4 PDB name)
 // sub_140295e90 -- under a spin lock (+0x30), remove obj's key (+0x14) from the hash table at +8 (chain-unlinking), bump counters.
 #include "types/Struct_140295d80.h"
 #include "types/TESObjectREFR.h"

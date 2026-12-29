@@ -1,4 +1,4 @@
-// name: HashTable_InsertEntry  // src: GUESS (confidence: low) (Scaleform-style open-addressing insert with 32-byte nodes, free-slot marker 0xFFFFFFFFFFFFFFFE, grow)
+// name: GHashSetBase::Add  // src: GUESS (confidence: medium) (grows the chained table when needed and puts in a pair of 8-byte key and string by its hash)
 // Scaleform hash table insert entry (32-byte nodes, pointer key + value copy/assign)
 #include "types/Struct_140deb840.h"
 #include "types/ScaleformHashSetTable.h"

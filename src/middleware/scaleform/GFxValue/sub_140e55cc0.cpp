@@ -13,7 +13,7 @@ struct Struct_140e55cc0_a1 {
 static_assert(sizeof(Struct_140e55cc0_a1) == 0xC8, "Struct_140e55cc0_a1 layout");
 }
 extern "C" void* GASObject_Finalize_GC(void*);  // 140d125c0
-extern "C" void sub_140e34760(void*);
+extern "C" void GFxTextStyleManager_dtor(void*);  // 140e34760
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140e55cc0(Struct_140e55cc0_a1* a1) {
@@ -22,6 +22,6 @@ extern "C" void* sub_140e55cc0(Struct_140e55cc0_a1* a1) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *v1);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->unkC0);
     }
-    sub_140e34760(&a1->unk68);
+    GFxTextStyleManager_dtor(&a1->unk68);
     return GASObject_Finalize_GC(a1);
 }

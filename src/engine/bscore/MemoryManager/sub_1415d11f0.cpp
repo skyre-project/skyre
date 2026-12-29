@@ -1,4 +1,4 @@
-// name: StringIntRecord_Ctor  // src: GUESS (confidence: low) (initializes an SSO-style string buffer capacity 0xf, size 0, copies the C string, zeroes fields, sto)
+// name: MarketplaceCategory::MarketplaceCategory  // src: GUESS (confidence: high) (sets name, key at +50 and request event at +64, empties both lists of a new category)
 // sub_1415d11f0 -- string-bearing record ctor: assign cstr then zero the rest
 #include "types/MemoryManager.h"
 

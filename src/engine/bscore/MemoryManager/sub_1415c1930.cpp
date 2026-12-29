@@ -1,4 +1,4 @@
-// name: SendMarketplaceEventWithName  // src: GUESS (confidence: low) (builds one-string vector from obj+0x80 name, fires registered handler with event id, frees vector; c)
+// name: SendMarketplaceItemEvent  // src: GUESS (confidence: medium) (sends an event code with the item's id text at +80 to the global marketplace event hook)
 // Marketplace event: build a one-element vector holding the object's name string (+0x80, or the
 // default empty string), pass it with the event id to the registered handler, then free the vector.
 #include "types/Struct_1415cad60.h"

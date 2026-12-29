@@ -243,7 +243,7 @@ struct ExtraDataList {
     SKD_METHOD void InitLoadGame(Struct_140178f70* refr /* src: GUESS (medium) */); // sub_140178f70
     SKD_METHOD void SetPortalLinkedRefData(long long portalRefData /* src: GUESS (medium) */); // sub_14016be60
     SKD_METHOD void RemoveExtraDataIfPresent();         // sub_14016df10
-    SKD_METHOD void RemoveExtraIfPresent_14016eca0();   // sub_14016eca0
+    SKD_METHOD void RemoveLevelItemExtra();   // sub_14016eca0
     __declspec(noinline) void SetSavedHavokData(long long* arBuffer /* name src: FO4_PDB */); // sub_14016ff90
     SKD_METHOD void SetAlphaCutoff(bool flag0 /* src: GUESS (low) */, bool flag1 /* src: GUESS (low) */);          // sub_140172580
     SKD_METHOD void ClearGrassHandleArray();            // sub_140173630

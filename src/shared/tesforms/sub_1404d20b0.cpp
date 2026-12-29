@@ -1,4 +1,4 @@
-// name: TESForm_RemoveRefEntry  // src: GUESS (confidence: low) (linear qword search for key, releases refcounted entry at +8, shifts array, decrements count)
+// name: RemoveFirstEqual  // src: GUESS (confidence: medium) (finds a pointer in an array, releases it, moves the tail down; sibling of RemoveFirstEqualFast FO4 PDB)
 #include "types/NiRefObject.h"
 #include <intrin.h>
 

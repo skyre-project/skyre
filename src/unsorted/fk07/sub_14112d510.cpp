@@ -1,4 +1,4 @@
-// name: MarkParentChainDirty  // src: GUESS (confidence: low) (walks the +0x00 link until null, setting byte +0x3D, stopping at already-set nodes)
+// name: hkpMoppDefaultAssembler::fixScale  // src: GUESS (confidence: high) (marks the node and its parents as fixed scale before the assembler emits their commands)
 // sub_14112d510: walks parent chain at +0x00 setting byte flag at +0x3D until null or already set
 struct Opaque_14112d510_a1;
 

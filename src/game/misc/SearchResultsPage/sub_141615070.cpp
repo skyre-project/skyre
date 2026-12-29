@@ -12,7 +12,7 @@ struct Struct_141615070_owner {
 static_assert(sizeof(Struct_141615070_owner) == 0x38, "Struct_141615070_owner layout");
 }
 
-extern "C" void sub_141612f70(InfiniteList* self, int v);
+extern "C" void InfiniteList_SetFocusedIndex(InfiniteList* self, int v);  // 141612f70
 
 extern "C" void sub_141615070(SearchResultsPage* self /* src: GUESS (high) */, int* request /* src: GUESS (low) */) {
     Struct_141615070_owner* owner = (Struct_141615070_owner*)*(char**)request;  // src: GUESS (low)
@@ -20,7 +20,7 @@ extern "C" void sub_141615070(SearchResultsPage* self /* src: GUESS (high) */, i
     InfiniteList* target = self->unk68;  // src: GUESS (medium)
     if ((char*)owner->unk30 != (char*)target) return;
     if (request[5] == 3) {
-        sub_141612f70(target, request[3]);  // UIGridMenu::SetFocusedIndex
+        InfiniteList_SetFocusedIndex(target, request[3]);  // UIGridMenu::SetFocusedIndex
         // Reload after the call: the callee may have replaced the entry.
         InfiniteList* current = self->unk68;  // src: GUESS (medium)
         long long index = current->unk70;  // src: GUESS (low)

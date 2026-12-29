@@ -1,4 +1,4 @@
-// name: InitFiveSubBuffersAndState  // src: GUESS (confidence: low) (zeroes five embedded 0x28-byte buffer sub-objects at fixed offsets, then clears trailing fields, ret)
+// name: bnet::Catalog::Category::Category  // src: GUESS (confidence: high) (empties the five strings and numbers of the 0x2F0 item of the category vector)
 // sub_14143d3b0: initializes a 0x2F0-byte structure containing five embedded buffer sub-objects and trailing state fields.
 #include <stdint.h>
 #include <intrin.h>

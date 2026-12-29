@@ -1,6 +1,7 @@
 // name: GASArrayObject::VisitMembers  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.720, 2 matched callees agree; declared void GASArrayObject::VisitMembers(GASStringContext *,GASObjectInterface::MemberVisitor *,unsigned int,GASObjectInterface const *)const)
 // Calls the visitor for every member of the array object: the ordinary ones, then the items under their indexes as names.
 #include "gfx_local.h"
+#include "global_names.h"
 
 namespace {
 struct MemberVisitor {  // GASObjectInterface::MemberVisitor
@@ -46,7 +47,7 @@ struct IndexText {
         GLongFormatter_GetResult(&formatter, &text);
     }
     __forceinline ~IndexText() {
-        formatter.sinkVtbl = DAT_141a279a8;
+        formatter.sinkVtbl = vftable_GString_InitStruct;
         sub_140d70770(&formatter);
     }
 };

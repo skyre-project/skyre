@@ -8,7 +8,7 @@ struct Record {
 };
 
 extern "C" void fk11_VecElem0x900_EmplaceReallocate(bnet::Vector<Record>* self, Record* where);  // 141450ad0: the same with a new, larger block
-extern "C" void sub_141452b10(Record* self);  // Record::Record
+extern "C" void bnet_Catalog_BundleItem_ctor(Record* self);  // 141452b10: Record::Record
 
 extern "C" void sub_1414523a0(bnet::Vector<Record>* vector) {
     Record* record = vector->last;
@@ -17,6 +17,6 @@ extern "C" void sub_1414523a0(bnet::Vector<Record>* vector) {
         return;
     }
     memset(record, 0, sizeof(*record));
-    sub_141452b10(record);
+    bnet_Catalog_BundleItem_ctor(record);
     ++vector->last;
 }

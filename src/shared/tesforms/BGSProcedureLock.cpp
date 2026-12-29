@@ -56,7 +56,7 @@ extern "C" void BGSVisitProceduresInitActorLocation_SetInitialLocation(char* a1,
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam(void* a1, unsigned a2, void* a3);  // 14045c380
 extern "C" long long BGSProcedureLockUnlockExecState_Process(void* holder /* src: GUESS (low) */, void* event /* src: GUESS (low) */);  // 140476fd0
 typedef unsigned long long u64;
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec898[];
 extern "C" void** BGSProcedureLock_delete(BGSProcedureLock*, char flags /* src: GUESS (medium) */);  // 140477900
@@ -140,7 +140,7 @@ long long BGSProcedureLock::Process(Struct_140476b10* arContext /* name src: FO4
 // sub_140476b90  name: BGSProcedureLock::CreateExecState  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of IProcedure; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
 unsigned long long BGSProcedureLock::CreateExecState_140476b90() {
     SKD_FN(140476b90);
-    Opaque_140476b90_mgr* mgr = (Opaque_140476b90_mgr*)sub_14045adc0();  // src: GUESS (low)
+    Opaque_140476b90_mgr* mgr = (Opaque_140476b90_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
     u64 handle = BSTScatterTable_Lookup_5d070((char*)mgr, (u64*)BGSTypedItem_BGSProcedureLockUnlockExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low)
     char* obj = (char*)handle;  // src: GUESS (medium)
     if (obj)

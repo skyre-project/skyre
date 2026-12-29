@@ -36,10 +36,10 @@ extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, vo
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(void* self);  // 14125d0f0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* dst, const void* src);  // 140584ba0
-extern "C" long long sub_140586cf0(MarketplaceContentRecord* self);
-extern "C" void sub_140588950(void* a, void* b);
+extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord* self);  // 140586cf0
+extern "C" void GetContentIdPath(void* a, void* b);  // 140588950
 extern "C" void _invalid_parameter_noinfo_noreturn();
 
 extern "C" void sub_1405ad6a0(Rec* srcRec /* src: GUESS (medium) */, int doRecords /* src: GUESS (low) */, Opaque_1405ad6a0_unusedArg* unusedArg /* src: GUESS (low) */, Struct_1405ad6a0_container* container /* src: GUESS (medium) */) {
@@ -63,7 +63,7 @@ extern "C" void sub_1405ad6a0(Rec* srcRec /* src: GUESS (medium) */, int doRecor
                 do {
                     BSPlatform_BSUserContent_ctor_84ba0(contentBuf, elem);  // src: GUESS (low)
                     contentBuf[0x105] = 1;
-                    sub_140586cf0((MarketplaceContentRecord*)contentBuf);
+                    MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)contentBuf);
                     BSPlatform_BSUserContent_dtor_5d0f0(contentBuf);
                     elem += 0x2A8;
                 } while (elem != end);
@@ -75,13 +75,13 @@ extern "C" void sub_1405ad6a0(Rec* srcRec /* src: GUESS (medium) */, int doRecor
     scratch.n = 0;
     BSString_Clear(&scratch);
     Rec* rec = (Rec*)BSPlatform_ContentId_ContentId_Copy(recBuf, srcRec);  // src: GUESS (low)
-    sub_140588950(rec, &scratch);  // src: GUESS (low)
+    GetContentIdPath(rec, &scratch);  // src: GUESS (low)
     ptrVec.b = 0;
     ptrVec.cap = 0;
     ptrVec.e = 0;
     vecRef = (Opaque_1405ad6a0_vecRef*)&scratch;
     vector_void_ptr_Emplace_reallocate(&ptrVec, nullptr, &vecRef);
-    sub_1415bb460(0x40, &ptrVec, status);
+    BSPlatform_DispatchListenerEvent(0x40, &ptrVec, status);
     void** buf = ptrVec.b;  // src: GUESS (low)
     if (buf) {
         unsigned long long count = ((unsigned long long)((char*)ptrVec.e - (char*)buf) >> 3);  // src: GUESS (medium)

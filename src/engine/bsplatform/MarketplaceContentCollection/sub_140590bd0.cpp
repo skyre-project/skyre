@@ -8,7 +8,7 @@ struct PtrVec;
 
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" void sub_140590bd0(s64 key /* src: GUESS (low) */) {
@@ -26,7 +26,7 @@ extern "C" void sub_140590bd0(s64 key /* src: GUESS (low) */) {
     try {
         vector_void_ptr_Emplace_reallocate(&vec, nullptr, &val);
         // BSPlatform::DispatchListenerEvent (known name, comment only)
-        sub_1415bb460(0x3B, &vec, 0);
+        BSPlatform_DispatchListenerEvent(0x3B, &vec, 0);
         long long first = vec.b;  // src: GUESS (medium) first element of the vector
         if (first) {
             long long block = first;  // src: GUESS (medium) block to free

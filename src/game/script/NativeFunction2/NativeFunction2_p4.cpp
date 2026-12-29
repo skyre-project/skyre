@@ -14,7 +14,7 @@ struct Variant {
 };
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag);
+extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag);  // 1409fdfd0
 extern "C" __int64 BSScript_TypeTraits_TESForm_ExtractFromVariable(unsigned* a1);  // 140a391c0
 extern "C" void* BSScript_Variable_AsStringReference(void* v);  // 141490600
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
@@ -51,7 +51,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_140a39c00(unsigned* handle /* 
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a39c00);
     unsigned int tag = BSScript_Stack_GetPageForFrame(frame->parent, frame);  // src: GUESS (medium)
-    unsigned long long arg0 = sub_1409fdfd0((unsigned long long*)frame, 0, tag);  // src: GUESS (medium)
+    unsigned long long arg0 = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 0, tag);  // src: GUESS (medium)
     void* text;  // src: GUESS (medium)
     if (frame->size > 1u) {
         Variant* v = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, tag);  // src: GUESS (medium)

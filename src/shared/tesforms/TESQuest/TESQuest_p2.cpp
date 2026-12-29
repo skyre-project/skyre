@@ -30,8 +30,8 @@ struct Struct_1403d4fa0_arr {
 static_assert(sizeof(Struct_1403d4fa0_arr) == 0x14, "Struct_1403d4fa0_arr layout");
 }
 struct IAllocatorFunctor;
-extern "C" void* sub_1402057e0(void* guard);
-extern "C" unsigned long GlobalRecursiveLock_Release(void* guard);  // 140205810
+extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* guard);  // 1402057e0
+extern "C" unsigned long BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(void* guard);  // 140205810
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
@@ -42,7 +42,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" bool BSTScatterTable_u32_u32_insert_or_assign(char* t, unsigned* key, unsigned* value, void* scratch);  // 140297930
 extern "C" bool BSTScatterTable_int_int_InsertOrAssign(char* map, unsigned* key, unsigned* value, void* scratch);  // 140293160
 extern "C" void BGSQuestInstanceText_UpdateValueForAlias(void* a1, void* a2, TESQuest* a3);  // 140399ad0
-extern "C" long long sub_1403db930(char* a1, void* scratch);
+extern "C" long long BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach(char* a1, void* scratch);  // 1403db930
 extern "C" char BGSScene_RestartActiveActionForAlias(BGSScene* self, unsigned key);  // 1403a8830
 extern "C" unsigned DAT_14219e55c;
 extern "C" BGSDynamicPersistenceManager* DAT_14219e5b8;
@@ -59,8 +59,8 @@ struct AllocFunctor {
 
 struct GlobalLock {
     char pad;
-    __forceinline GlobalLock() { sub_1402057e0(&pad); }
-    __forceinline ~GlobalLock() { GlobalRecursiveLock_Release(&pad); }
+    __forceinline GlobalLock() { BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(&pad); }
+    __forceinline ~GlobalLock() { BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(&pad); }
 };
 
 struct WriteLockScope {
@@ -177,7 +177,7 @@ void TESQuest::ForceRefIntoAlias(unsigned stage, TESForm* ref) {
             long long a = this->FindAliasByID(this->currentInstanceID);
             if (a) {
                 BGSQuestInstanceText_UpdateValueForAlias((void*)a, q, this);
-                sub_1403db930((char*)&this->aliases, scratch);
+                BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach((char*)&this->aliases, scratch);
             }
         }
 

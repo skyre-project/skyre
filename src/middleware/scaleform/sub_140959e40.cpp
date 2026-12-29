@@ -9,14 +9,14 @@ struct Struct_140573d00_ret {
 };
 }
 extern "C" void sub_1406004d0(void);
-extern "C" long long sub_1406003c0();
+extern "C" long long GetBethesdaPlatformState();  // 1406003c0
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" __int64 MainMenu_OpenCreationClubMenu(void);  // 140959b90
 extern "C" __int64 MainMenu_ShowLoadingNetworkMessage(void);  // 14095da80
 
 extern "C" __int64 sub_140959e40(void) {
     sub_1406004d0();
-    int v = sub_1406003c0();
+    int v = GetBethesdaPlatformState();
     unsigned char b = ((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F;
     if (!b || v == 1)
         return MainMenu_ShowLoadingNetworkMessage();

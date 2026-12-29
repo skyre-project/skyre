@@ -299,7 +299,7 @@ extern int DAT_14369ac98;
 
 FixedStrings* FixedStrings_GetSingleton(void);
 bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);
-void sub_14021bab0(char* self, int idx, void* a3);
+void BipedAnim_LoadPartFaceGenModel(char* self, int idx, void* a3);
 void BipedAnim_HideShowSkinParts(char* self, void* child, void* prop, int idx, char flag);
 unsigned long long BSVisit_TraverseScenegraphObjects_1e7a0(long long* p, void* q);
 unsigned DoAdjustSkinComplexion_call(int* a1, void* a2);
@@ -359,7 +359,7 @@ void* sub_14021d170(
         if (!curObj) {
             Struct_14021d170_slot* slot = (Struct_14021d170_slot*)((Struct_14021d170_a1_el*)biped)[idx].unk20;
             if (slot && (slot->unk23 & 1) != 0) {
-                sub_14021bab0((char*)biped, idx, &spObj);
+                BipedAnim_LoadPartFaceGenModel((char*)biped, idx, &spObj);
             }
         }
 

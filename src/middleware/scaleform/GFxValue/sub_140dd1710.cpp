@@ -3,6 +3,7 @@
 // sub_140dd1710: init object (vtables, sub-object), then per-entry table loop calling vfunc +0x50 with refcounted pool string.
 #include "types/GVClass_141a387c0.h"
 #include "types/GASCFunctionObject.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dd1710_DAT_141a38350: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -56,7 +57,7 @@ extern "C" void** sub_140dd1710(GVClass_141a387c0* self, long long* stringContex
     self->objectInterfaceVtable = DAT_141a38850;
     GASAsBroadcaster_InitializeInstance_b95c0(stringContext, &self->objectInterfaceVtable);
     GASNameFunction_AddConstMembers(&self->objectInterfaceVtable, stringContext, (long long*)DAT_141a382e0, 7);
-    const char* v4 = *(const char**)DAT_141a38350;
+    const char* v4 = *(const char**)GASImeCtorFunction_GASNumberConstTable;
     if (v4) {
         size_t offset = 0;
         do {
@@ -66,7 +67,7 @@ extern "C" void** sub_140dd1710(GVClass_141a387c0* self, long long* stringContex
             v12_ff_t& v12 = *reinterpret_cast<v12_ff_t*>(v12_ff + 0x0);
             unsigned char propertyFlags = 7;
             Struct_140dd1710_v15* constStringNode;
-            ((Struct_140dd1710_v12*)v12)->unk08 = ((Struct_140dd1710_DAT_141a38350*)((char*)DAT_141a38350 + offset))->unk08;
+            ((Struct_140dd1710_v12*)v12)->unk08 = ((Struct_140dd1710_DAT_141a38350*)((char*)GASImeCtorFunction_GASNumberConstTable + offset))->unk08;
             Struct_140dd1710_v8* globalContext = (Struct_140dd1710_v8*)*(char**)stringContext;
             v12[0] = 4;
             do {
@@ -81,7 +82,7 @@ extern "C" void** sub_140dd1710(GVClass_141a387c0* self, long long* stringContex
                 GASStringNode_ReleaseNode((struct Obj*)constStringNode);
             GASValue_dtor(v12);
             offset += 16;
-            v4 = *(const char**)(DAT_141a38350 + offset);
+            v4 = *(const char**)(GASImeCtorFunction_GASNumberConstTable + offset);
         } while (v4);
     }
     return (void**)self;

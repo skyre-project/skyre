@@ -13,13 +13,13 @@ static_assert(sizeof(Struct_14051d510_slot) == 0x8, "Struct_14051d510_slot layou
 struct Opaque_14051d510_buf;
 
 struct Buf24;
-extern "C" void sub_14051cf40(void* pp);
+extern "C" void BGSTerrainVisibilityData_dtor(void* pp);  // 14051cf40
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_14051d510(Struct_14051d510_slot* slot /* src: GUESS (medium) */) {
     Opaque_14051d510_buf* buf = (Opaque_14051d510_buf*)slot->unk00;  // src: GUESS (medium)
     if (buf) {
-        sub_14051cf40(buf);
+        BGSTerrainVisibilityData_dtor(buf);
         operator_delete_sized(buf, 8u);
         slot->unk00 = 0;
     } else {

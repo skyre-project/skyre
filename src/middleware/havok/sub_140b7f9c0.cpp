@@ -156,7 +156,7 @@ extern "C" void hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpe
 extern "C" void hkpRigidBody_setPosition_4cef0(hkpRigidBody* a1, void* a2, void* a3);  // 140b4cef0
 extern "C" long long hkpRigidBody_applyPointImpulse(char* self, long long a2, long long a3);  // 140b80980
 extern "C" void hkpWorld_activateRegion(char* a1, char* a2);  // 140b56b50
-extern "C" void sub_140b4b0c0(char* self);
+extern "C" void hkpEntity_deactivate(char* self);  // 140b4b0c0
 extern "C" void* hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate(char* a1, void* a2, unsigned char a3);  // 140b71d00
 extern "C" long long* hkpWorld_addAction(char* self, void* o);  // 140b55c00
 extern "C" void hkReferencedObject_unlockAll();  // 140aa2b50
@@ -398,7 +398,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                 p0->Activate();
                 break;
             case 0x23:
-                if ((char*)p0->world == world) sub_140b4b0c0((char*)p0);
+                if ((char*)p0->world == world) hkpEntity_deactivate((char*)p0);
                 break;
             case 0x24:
                 hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate((char*)p0, p1, *(unsigned char*)&e->unk18);

@@ -445,11 +445,11 @@ extern "C" unsigned char DAT_1420b06b8;
 extern "C" bool BSSoundHandle_IsValid(void* self);  // 140cc9730
 extern "C" bool BSSoundHandle_Stop(void* self);  // 140cc96a0
 extern "C" bool BSSoundHandle_NonForwardingRelease(void* self);  // 140cc9dd0
-extern "C" void sub_140273420(void* self, void* a, Opaque_140273420_arg* b);
-extern "C" long long* sub_140273280(LevSpellEntryNode* self, unsigned flags);
+extern "C" void BSSimpleList_SpellItem_RemoveAll(void* self, void* a, Opaque_140273420_arg* b);
+extern "C" long long* BSSimpleList_SpellItem_dtor(LevSpellEntryNode* self, unsigned flags);  // 140273280
 extern "C" void MuzzleFlash_Reset(void* self);  // 1407f5a50
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void sub_14020c650(void* node);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
@@ -549,11 +549,11 @@ __forceinline void FreeSpellList(SpellList*& list) {
         first->item = nullptr;
     };
     removeAll(list, [](SpellList* node) {
-        sub_140273420(node, nullptr, nullptr);
+        BSSimpleList_SpellItem_RemoveAll(node, nullptr, nullptr);
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(node, sizeof(SpellList));
     });
     if (SpellList* const last = list) {
-        removeAll(last, [](SpellList* node) { sub_140273280((LevSpellEntryNode*)node, 1); });
+        removeAll(last, [](SpellList* node) { BSSimpleList_SpellItem_dtor((LevSpellEntryNode*)node, 1); });
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(last, sizeof(SpellList));
     }
     list = nullptr;
@@ -653,10 +653,10 @@ void HighProcessData::ValidateTrackTargetHandles() {
         this->RefreshHeadTrackTarget();
 }
 
-// sub_1405651c0  name: HighProcessData::PostHandlePairRequest  // src: GUESS (confidence: low) (builds a refcounted {handleA, handleB, flags} request and forwards it to a subobject at self+0x2C0)
+// sub_1405651c0  name: ScriptEventSourceHolder::SendCombatEvent  // src: GUESS (confidence: high) (fills actor, target actor and combat state and sends them through the holder's combat event source at 2C0)
 // sub_1405651c0: take two refcounted handles (refcount at +0x28, release via vtable slot 1 of the +0x20 subobject
 // when the low 10 bits hit zero), pass a local {ref,ref,int} request to sub_140564b70 on a1+0x2C0, release both.
-void HighProcessData::PostHandlePairRequest(void* handleA__p, void* handleB__p, int flags /* src: GUESS (low) */) {
+void HighProcessData::SendCombatEvent(void* handleA__p, void* handleB__p, int flags /* src: GUESS (low) */) {
     SKD_FN(1405651c0);
     Struct_1405651c0_handleA* handleA /* src: GUESS (medium) */ = (Struct_1405651c0_handleA*)handleA__p;
     Struct_1405651c0_handleA* handleB /* src: GUESS (medium) */ = (Struct_1405651c0_handleA*)handleB__p;
@@ -1034,7 +1034,7 @@ void HighProcessData::Destruct() {
     if (BSFaceGenManager_pInstance && bUseFaceGenPreprocessedHeads_General && headModel) {
         void* const model = headModel;
         headModel = nullptr;
-        sub_14020c650(model);
+        BSModelDB_ReleaseEntry(model);
     }
     *(uint64_t*)&this->sandboxLocation = 0;
 
@@ -1045,7 +1045,7 @@ void HighProcessData::Destruct() {
     Release((NiRefObject*)this->detectionListener);
     ((void (*)(void* p))BSResource_EntryRelease)(this->lipSynchAnimHandle);
     Release((NiRefObject*)this->healthBarNode);
-    sub_14020c650(headModel);
+    BSModelDB_ReleaseEntry(headModel);
     if (this->greetTopic) Release(this->greetTopic);
     CRT_EHVectorDestructorIterator(this->soundHandles, sizeof(this->soundHandles[0]), 2, (void*)EmptyFunction_eacd0);
     Release((NiRefObject*)this->attackData);

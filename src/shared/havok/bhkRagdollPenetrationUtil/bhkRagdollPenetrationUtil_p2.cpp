@@ -540,7 +540,7 @@ extern "C" void hkReferencedObject_RemoveReference(long long);  // 140aa2770
 extern "C" void bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(long long);  // 1410616b0
 extern "C" void MemoryManager_FreeBlock_0ba70(long long, unsigned long long);  // 14010ba70
 extern "C" void BSTArray_AssignFromSpan(void*, long long);  // 141061060
-extern "C" void sub_141060370(bhkRagdollPenetrationUtil* self);
+extern "C" void bhkRagdollPenetrationUtil_ConstrainedSystem_ResetCollisionFilters(bhkRagdollPenetrationUtil* self);  // 141060370
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
 extern "C" char DAT_141867480[];
 extern "C" char DAT_141867490[];
@@ -1072,7 +1072,7 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
     if (systemCount != 0) {
         unsigned long long u = 0;  // src: GUESS (low)
         do {
-            sub_141060370((bhkRagdollPenetrationUtil*)((long long*)this->activeSystems.data)[u]);
+            bhkRagdollPenetrationUtil_ConstrainedSystem_ResetCollisionFilters((bhkRagdollPenetrationUtil*)((long long*)this->activeSystems.data)[u]);
             u = (unsigned)((int)u + 1);
         } while ((unsigned)u < this->activeSystems.size);
     }
@@ -1109,7 +1109,7 @@ void bhkRagdollPenetrationUtil::Update() {
                 ((bhkSerializable*)obj)->RemoveFromCurrentWorld();
                 list = (char**)this->activeSystems.data;
             }
-            sub_141060370((bhkRagdollPenetrationUtil*)list[i]);
+            bhkRagdollPenetrationUtil_ConstrainedSystem_ResetCollisionFilters((bhkRagdollPenetrationUtil*)list[i]);
         }
         this->Clear();
         (*(unsigned long long*)&this->group) = 0;
@@ -1359,7 +1359,7 @@ void bhkRagdollPenetrationUtil::Update() {
             }
         } else if (prevFlag) {
             hkaDetectRagdollPenetration_ResetBoneStates(entryState->unk18);
-            sub_141060370((bhkRagdollPenetrationUtil*)((char**)this->activeSystems.data)[i]);
+            bhkRagdollPenetrationUtil_ConstrainedSystem_ResetCollisionFilters((bhkRagdollPenetrationUtil*)((char**)this->activeSystems.data)[i]);
         }
 
         FreePoseBuf(pose);

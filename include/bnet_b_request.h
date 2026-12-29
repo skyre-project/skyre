@@ -17,7 +17,7 @@ extern "C" void bnet_Request_AddHeader_49740(bnet::Request* self, const wchar_t*
 extern "C" void bnet_Request_AddStandardHeaders(bnet::Request* self);  // 1413d4000
 extern "C" void sub_1413d4070(bnet::Request* self);
 extern "C" void bnet_Request_AddHeader_d4050(bnet::Request* self, const char* contentType);  // 1413d4050
-extern "C" void sub_1413d45f0(bnet::Request* self, const char* name);                              // a field that must not appear in the log
+extern "C" void bnet_Request_AddMaskedResponseField(bnet::Request* self, const char* name);  // 1413d45f0: a field that must not appear in the log
 extern "C" void bnet_Request_AddSessionToken(bnet::Request* self, msvc::SharedPointer* session, bool flag);  // 1413d48b0: takes over the share
 
 namespace bnet {

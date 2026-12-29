@@ -21,7 +21,7 @@ extern "C" void RefCountImpl_Release(char* self);  // 140cf3250
 
 extern "C" void sub_140d7bec0(GFxMovieDefImpl__BindTaskData* self) {
     GFxLoadUpdateSync* unkE0 = self->pBindUpdate;
-    *(char**)self = DAT_141a2de60;
+    *(char**)self = GFxMovieDefImpl_BindTaskData_vftable;
     GMutex_Lock((char*)&unkE0->Mutex);
     GFxResourceBinding_Destroy((char*)&self->ResourceBinding_pHeap);
     GMutex_Unlock((char*)&unkE0->Mutex);

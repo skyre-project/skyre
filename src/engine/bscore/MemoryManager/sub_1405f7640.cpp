@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1405f7640_self) == 0x3C, "Struct_1405f7640_self layo
 }
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" char sub_1405fd110(int a1, const char* a2, void* a3, void* a4, void* a5);
+extern "C" char BNETRequestList_CancelRequest(int a1, const char* a2, void* a3, void* a4, void* a5);  // 1405fd110
 
 namespace {
 struct TempHolder {
@@ -45,7 +45,7 @@ extern "C" bool sub_1405f7640(Struct_1405f7640_self* self /* src: GUESS (medium)
         CsLock lock((LPCRITICAL_SECTION)&self->unk10);
         --self->unk38;
         // helper (sub_1405fd110, likely UnlinkNodeByKeyAndName) gets the object and the node at self+8
-        res = sub_1405fd110(flags, name, self, &tmp.tag, &self->unk08) != 0;
+        res = BNETRequestList_CancelRequest(flags, name, self, &tmp.tag, &self->unk08) != 0;
     }
     return res;
 }

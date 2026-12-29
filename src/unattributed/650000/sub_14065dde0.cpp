@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 extern "C" void EmptyFunction_6f660();  // 14066f660
 extern "C" void AppResourceCaching_Enable(unsigned char);  // 14063be60
-extern "C" void* sub_14063bef0(void*);
+extern "C" void* AppResourceCaching_RegisterNameList(void*);  // 14063bef0
 extern "C" unsigned char DAT_1420b5908;
 extern "C" void* DAT_1420b5938;
 extern "C" void* DAT_1420b5950;
@@ -16,6 +16,6 @@ extern "C" void* sub_14065dde0() {
         flag = bEnableFileCaching_General;
     }
     AppResourceCaching_Enable(flag);
-    sub_14063bef0(sEssentialFileCacheList_General);
-    return sub_14063bef0(sUnessentialFileCacheList_General);
+    AppResourceCaching_RegisterNameList(sEssentialFileCacheList_General);
+    return AppResourceCaching_RegisterNameList(sUnessentialFileCacheList_General);
 }

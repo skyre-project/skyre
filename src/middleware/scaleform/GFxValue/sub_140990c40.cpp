@@ -1,4 +1,4 @@
-// name: UISaveLoadManager_IsSavingEnabled  // src: GUESS (confidence: low) (asks the save data system utility; the save and load commands and CONTINUE use it)
+// name: UISaveLoadManager::PerformSaveValidityChecks  // src: GUESS (confidence: medium) (asks the save data utility and returns whether to go on; start button, save and load call it)
 #include "types/BSWin32SaveDataSystemUtility.h"
 extern "C" bool sub_14159aca0(void*** a);
 

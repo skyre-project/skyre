@@ -86,11 +86,11 @@ extern "C" void sub_14140a910(void* a1, void* a2, void* a3, uint64_t* a4, Struct
     if (err != 0) {
         SetConversionError((char*)a5, a2);
         *a4 = 0x1000000010002ULL;
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                 bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&a5->unk10);
             }
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                 bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&a5->unk10);
             }
         }
@@ -127,11 +127,11 @@ extern "C" void sub_14140a910(void* a1, void* a2, void* a3, uint64_t* a4, Struct
             (*(void (**)(void*, UniqueVal*))(*(uintptr_t*)a3 + 0x58))(a3, &val);
         } else {
             *((uint64_t*)a3 + 3) = err_code;
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response type mismatch error in CustomDataValue");
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response type mismatch error in CustomDataValue");
                 }
             }

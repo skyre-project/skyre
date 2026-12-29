@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1412e2510_v13) == 0x1A78, "Struct_1412e2510_v13 layo
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" long long bnet_MakeOperation_AndQueueCallback_da8c0(long long a1, long long a2, long long* a3);  // 1412da8c0
 extern "C" void* bnet_FixedVector_FixedVector_Copy_6be60(void* a1, void* a2);  // 14126be60
-extern "C" long long sub_1412e9ed0(unsigned long long* a1);
+extern "C" long long bnet_Mods_ValidateHardwarePlatforms(unsigned long long* a1);  // 1412e9ed0
 extern "C" void* bnet_ListCuratedRequest_ctor(void* a1, unsigned int a2, __int64 a3, const wchar_t* a4);  // 141359b30
 extern "C" void* bnet_DeleteObject_d7280(void* p);  // 1412d7280
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
@@ -65,7 +65,7 @@ extern "C" long long sub_1412e2510(long long a1, __int64 a2, VTableObj* object /
     } else {
         char storage[104];
         unsigned long long* copy = (unsigned long long*)bnet_FixedVector_FixedVector_Copy_6be60(storage, (void*)(a2 + 8));
-        long long v8 = sub_1412e9ed0(copy);
+        long long v8 = bnet_Mods_ValidateHardwarePlatforms(copy);
         if (v8) {
             Pending pending;
             long long* v9 = object->vtbl->get_pending(object, &pending);

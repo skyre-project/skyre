@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Notifications::Subscribe  // src: GUESS (confidence: low) (forwards a2 through bnet::Notifications::MakeListSystemRequest using singleton+0x1a70+0xccf0 and a stack descriptor {&off_141AFE630, 8}; returns a2)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413951a0: forwards a2 through sub_14141b470 using singleton+0x1a70+0xccf0 and a stack descriptor {&off_141AFE630, 8}; returns a2.
@@ -18,7 +19,7 @@ extern "C" unsigned long long sub_1413951a0(unsigned long long* a1, unsigned lon
     Struct_1413951a0_base* base = (Struct_1413951a0_base*)bnet_GetGlobalContext();
     unsigned long long r8 = *a1;
     void* systems[2];
-    systems[0] = DAT_141afe630;
+    systems[0] = kNotificationSystemNames;
     systems[1] = (void*)8;
     unsigned long long obj = base->unk1A70 + 0xccf0;
     unsigned long long emptyOptions = 0;

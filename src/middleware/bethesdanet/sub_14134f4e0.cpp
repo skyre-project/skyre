@@ -1,4 +1,4 @@
-// name: bnet::ContentDetails::ContentDetails  // src: GUESS (confidence: medium) (the first part of the answer about one mod; 1413500f0 makes one)
+// name: bnet::Mods::ContentBase::ContentBase  // src: GUESS (confidence: medium) (constructor of the record that ConvertContentBase fills)
 // Constructs the description of a mod: all texts and lists are empty.
 #include <string.h>
 

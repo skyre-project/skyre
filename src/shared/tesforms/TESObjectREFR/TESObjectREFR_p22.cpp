@@ -210,7 +210,7 @@ static_assert(sizeof(Struct_1402e87e0_srcBytes) == 0xA8, "Struct_1402e87e0_srcBy
 extern "C" void bhkUtilFunctions_SetLayer(void* obj /* src: GUESS (low) */, unsigned int flag /* src: GUESS (low) */);  // 141053280
 extern "C" void TESObjectCELL_AttachReference3D(TESObjectCELL* owner /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (low) */, int flag /* src: GUESS (low) */);  // 1402d77d0
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* a /* src: GUESS (low) */, BSFadeNode* b /* src: GUESS (low) */);  // 1414e7f80
-extern "C" void sub_14017fcd0(TESObjectREFR* obj /* src: GUESS (low) */, void*, bool b /* src: GUESS (low) */);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* obj /* src: GUESS (low) */, void*, bool b /* src: GUESS (low) */);  // 14017fcd0
 extern "C" void TESObjectREFR_Set3DSimple(TESObjectREFR* obj /* src: GUESS (low) */, NiAVObject* src /* src: GUESS (low) */);  // 1402eb8f0
 extern "C" bool bhkWorld_SetMotion(NiAVObject* obj /* src: GUESS (low) */, int value /* src: GUESS (low) */, unsigned char b /* src: GUESS (low) */, char force /* src: GUESS (low) */, unsigned char extra /* src: GUESS (low) */);  // 14104cb90
 extern "C" bool bhkWorld_Activate(NiAVObject* obj /* src: GUESS (low) */, unsigned char a /* src: GUESS (low) */, unsigned char b /* src: GUESS (low) */, char);  // 14104cd50
@@ -900,7 +900,7 @@ void TESObjectREFR::DropAddOn3DReplacement(long long* source /* src: GUESS (medi
     srcBytes->unk64 = source[0x13];
     srcBytes->unk68 = srcBytes->unk9C;
 
-    sub_14017fcd0(this, 0, 1);
+    TESObjectREFR_TrySet3D(this, 0, 1);
     TESObjectREFR_Set3DSimple(this, (NiAVObject*)source);
     handle->userData = this;
     TESObjectCELL_AttachReference3D(this->parentCell, this, 0);
@@ -1398,7 +1398,7 @@ int TESObjectREFR::SetSpawnContainer(int* containerHandle /* src: GUESS (medium)
     int handleValue;
     int nullHandle;
     int* p;
-    if (sourceRef && sourceRef->GetCalcLevel()) {
+    if (sourceRef && sourceRef->GetContainer()) {
         handleValue = *containerHandle;
         p = &handleValue;
     } else {
@@ -1557,9 +1557,9 @@ void* TESObjectREFR::GetEnableStateChildList() {
     return ExtraDataList_GetEnableStateChildren(a + 0x70);
 }
 
-// sub_1402e4a30  name: TESObjectREFR::SetFlag80000  // src: GUESS (confidence: low) (sets or clears bit 0x80000 of dword at +0x10; caller is Reference::FinishAttach)
+// sub_1402e4a30  name: TESObjectREFR::SetHasTemp3D  // src: GUESS (confidence: high) (sets the flag bit HasTemp3D reads; set after distant 3D is attached, cleared when it is replaced)
 // Sets or clears bit 19 (0x80000) of the flags dword at +0x10.
-void TESObjectREFR::SetFlag80000(bool set) {
+void TESObjectREFR::SetHasTemp3D(bool set) {
     SKD_FN(1402e4a30);
     uint32_t* flags = &this->formFlags;
     if (set) {

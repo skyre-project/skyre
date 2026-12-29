@@ -374,7 +374,7 @@ static_assert(sizeof(Struct_140f22820_paramsA) == 0x20, "Struct_140f22820_params
 }
 extern "C" void NiCollisionData_CreateOBB(NiCollisionData*, unsigned int);  // 140f23fd0
 extern "C" long long NiCollisionData_TestOBBCollisions(void*, float, void*, void*, void*, int, int);  // 140f24010
-extern "C" char sub_140f24da0(float, NiCollisionRecord*, void*, void*);
+extern "C" char NiCollisionUtils_TriToBndVolTestIntersect(float, NiCollisionRecord*, void*, void*);  // 140f24da0
 struct NiCollisionTarget;
 extern "C" void NiCollisionData_CreateWorldVertices(void*);  // 140f23900
 extern "C" long long sub_140f24aa0(float, void*, NiCollisionTarget*, void*);
@@ -1035,7 +1035,7 @@ unsigned char NiCollisionTraversals::Test_OBBvsABV(float fTime /* src: GUESS (me
         collided = NiCollisionData_TestOBBCollisions(bodyA, fTime, bodyB, paramsA->unk10, paramsB->unk10,  // src: GUESS (low)
                                                      paramsA->unk18, paramsB->unk18);
     } else {
-        collided = sub_140f24da0(fTime, refA, refB, fallbackArg);  // src: GUESS (low)
+        collided = NiCollisionUtils_TriToBndVolTestIntersect(fTime, refA, refB, fallbackArg);  // src: GUESS (low)
     }
     return collided;  // src: GUESS (low)
 }
@@ -1060,7 +1060,7 @@ __int64 NiCollisionTraversals::Test_TRIvsTRI(float scale /* src: GUESS (low) */,
 // static
 long long NiCollisionTraversals::Test_TRIvsABV(float fTime /* src: GUESS (medium) */, NiCollisionRecord* collisionRecord /* src: GUESS (low) */, long long queryHandle /* src: GUESS (low) */, Struct_140f20b20* volumeRecord /* src: GUESS (low) */) {
     SKD_FN(140f22980);
-    return (unsigned char)((unsigned char (*)(float, long long, long long, long long))sub_140f24da0)(fTime, (long long)collisionRecord, queryHandle, (long long)volumeRecord);
+    return (unsigned char)((unsigned char (*)(float, long long, long long, long long))NiCollisionUtils_TriToBndVolTestIntersect)(fTime, (long long)collisionRecord, queryHandle, (long long)volumeRecord);
 }
 
 // sub_140f229a0  name: NiCollisionTraversals::Test_ABVvsABV  // src: FO4_PDB (order: between 140f22980 and 140f22f30; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 101, here 95)

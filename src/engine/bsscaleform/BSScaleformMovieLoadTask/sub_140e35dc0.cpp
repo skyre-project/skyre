@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140e35dc0_args) == 0x10, "Struct_140e35dc0_args layo
 }
 
 extern "C" int G_towlower(int c);  // 140cfc3e0
-extern "C" long long sub_140e007d0(void* item, bool flag);
+extern "C" long long GFxTextFormat_SetKerning(void* item, bool flag);  // 140e007d0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e35dc0(Opaque_140e355a0_ctx* self /* src: GUESS (low) (unused parameter) */, Struct_140e35dc0_args* items /* src: GUESS (medium) (indexed as items[0]=list, items[1]=count) */, Struct_140e35dc0_args* args /* src: GUESS (medium) (args[0]=arg block, args[1]=count) */) {
@@ -105,13 +105,13 @@ extern "C" __int64 sub_140e35dc0(Opaque_140e355a0_ctx* self /* src: GUESS (low) 
                 LABEL_40:
                     if (!diffFalse && items->unk08) {
                         do
-                            result = sub_140e007d0(((void**)items->unk00)[itemIndex++], false);
+                            result = GFxTextFormat_SetKerning(((void**)items->unk00)[itemIndex++], false);
                         while (itemIndex < items->unk08);
                     }
                 }
             } else if (items->unk08) {
                 do
-                    result = sub_140e007d0(((void**)items->unk00)[itemIndex++], true);
+                    result = GFxTextFormat_SetKerning(((void**)items->unk00)[itemIndex++], true);
                 while (itemIndex < items->unk08);
             }
         }

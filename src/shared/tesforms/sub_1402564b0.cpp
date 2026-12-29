@@ -3,8 +3,8 @@
 
 // Opaque_1402564b0_a: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402564b0_a;
-extern "C" void sub_140256520(void* a, float x, float y, bool b, bool c);
+extern "C" void TESRegionNoiseFunction_GetValue(void* a, float x, float y, bool b, bool c);  // 140256520
 
 extern "C" void sub_1402564b0(Opaque_1402564b0_a* a, const float* xy /* src: GUESS (low) */, bool b, bool c) {
-    sub_140256520(a, xy[0], xy[1], b, c);
+    TESRegionNoiseFunction_GetValue(a, xy[0], xy[1], b, c);
 }

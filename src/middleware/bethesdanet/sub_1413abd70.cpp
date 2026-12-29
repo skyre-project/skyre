@@ -40,7 +40,7 @@ extern "C" unsigned char bnet_TokenUpgradeTask_HasUser(char* a1);  // 1413aa5e0
 extern "C" void bnet_unknown_GetShared(char* a1, void* out);  // 141305a60
 extern "C" void bnet_Session_SetTokenAndNumber_Locked(void* p, void* q, int one);  // 141309300
 extern "C" void sub_1413a96a0(char* a1);
-extern "C" void sub_1414250e0(char* a1, int zero, long long v, char* p);
+extern "C" void bnet_SetStepResult(char* a1, int zero, long long v, char* p);  // 1414250e0
 
 namespace {
 struct Ctrl {
@@ -86,7 +86,7 @@ extern "C" long long sub_1413abd70(Struct_1413abd70_a1* a1, Struct_1413abd70_a2*
         result = ((long long (*)(char*))((*(void***)v7)[2]))(v7);
         if (!result) {
             ((Struct_1413abd70_unk198*)a1->unk198)->unk90 = a2->unk7F8;
-            sub_1414250e0(a1->unk198 + 0x98, 0, a2->unk7F8, (char*)&a2->unk800);
+            bnet_SetStepResult(a1->unk198 + 0x98, 0, a2->unk7F8, (char*)&a2->unk800);
             return result;
         }
     }

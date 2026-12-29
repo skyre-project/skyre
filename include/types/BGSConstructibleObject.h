@@ -109,7 +109,7 @@ struct BGSConstructibleObject : public TESForm {
     SKD_METHOD char CanBeCreatedOnWorkbench(char* furnitureObject /* src: GUESS (medium) */, char checkConditions /* src: GUESS (medium) */); // sub_14025e3b0
     SKD_METHOD BGSConstructibleObject* DeletingDtor(unsigned int flag);       // sub_14025e7a0
     SKD_METHOD float GetCraftingCostScale();            // sub_140421be0
-    SKD_METHOD bool CheckRequirementsMet();             // sub_14025e420
+    SKD_METHOD bool PlayerHasRequiredItems();             // sub_14025e420
     SKD_METHOD char PlayerPassesConditions();           // sub_14025e600
     SKD_METHOD char Create();                           // sub_14025e4e0
 };

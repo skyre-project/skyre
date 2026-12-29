@@ -19,7 +19,7 @@ extern "C" char DAT_141af10c0[];
 
 extern "C" void* sub_1413427c0(Struct_1413427c0_a1* self, long long a2, unsigned short a3, void* a4, void* a5, void* callback /* src: GUESS (medium) */, char a7, char a8) {
     bnet_HttpTransportBase_ctor_dbad0(self, 2, a2, a3, a4, a7);
-    self->unk00 = DAT_141af1010;
+    self->unk00 = bnet_UploadChunkRequest_vftable;
     (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->unk21FC0);
     self->unk21FD0 = a5;
     if (a8)

@@ -23,7 +23,7 @@ struct Struct_14014dfe0_a2 {
 static_assert(sizeof(Struct_14014dfe0_a2) == 0x6C, "Struct_14014dfe0_a2 layout");
 }
 
-extern "C" unsigned char sub_140151480(void* a, unsigned int flags);
+extern "C" unsigned char MagicItem_HasEffect(void* a, unsigned int flags);  // 140151480
 extern "C" char DAT_142076030[];
 
 extern "C" bool sub_14014dfe0(Struct_14014dfe0_a1* object /* src: GUESS (low) */, Struct_14014dfe0_a2* target /* src: GUESS (medium) */) {
@@ -34,5 +34,5 @@ extern "C" bool sub_14014dfe0(Struct_14014dfe0_a1* object /* src: GUESS (low) */
         return true;
     if ((object->unk68 & 0x40000) == 0)
         return true;
-    return sub_140151480(target, 0x40000) == 0;
+    return MagicItem_HasEffect(target, 0x40000) == 0;
 }

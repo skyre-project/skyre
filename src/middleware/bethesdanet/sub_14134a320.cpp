@@ -1,6 +1,7 @@
 // name: bnet::Request::~Request_Simple  // src: GUESS (confidence: medium) (Dtor-style teardown: set vtable, optional callback on +0x23028, zero it, member dtor at +0x21fb8, tail-call base dtor)
 // Dtor-style teardown: set vtable, optional callback on +0x23028, zero it, member dtor at +0x21fb8, tail-call base dtor.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14134a320_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -26,7 +27,7 @@ struct MemberGuard {
 
 extern "C" void sub_14134a320(Struct_14134a320_self* self) {
     void (*fn)(void*);
-    *(void**)self = DAT_141af2038;
+    *(void**)self = bnet_HttpRequest_void_t_vftable;
     fn = *(void (**)(void*))self->unk23030;
     if (fn)
         fn(self->unk23028);

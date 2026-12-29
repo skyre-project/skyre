@@ -1,6 +1,7 @@
 // name: bnet::SecureSocket::SendTask::`scalar deleting destructor'  // src: GUESS (confidence: medium) (multi-vtable object dtor (member teardown, vtable resets, optional sized free))
 // sub_141482aa0: multi-vtable object dtor (member teardown, vtable resets, optional sized free)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141482aa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,9 +36,9 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
 extern "C" void* sub_141482aa0(Struct_141482aa0_self* self, int a2) {
-    *(void**)self = DAT_141b20ca8;
-    self->unk18 = DAT_141b20cf8;
-    self->unk120 = DAT_141b20d08;
+    *(void**)self = bnet_SecureSocket_ReceiveOp_vftable;
+    self->unk18 = bnet_SecureSocket_ReceiveOp_vftable_for_IJobCollection;
+    self->unk120 = bnet_SecureSocket_ReceiveOp_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk120);
     void (*f1)(void*) = *(void (**)(void*))(&self->unk1A8);
     if (f1)
@@ -47,10 +48,10 @@ extern "C" void* sub_141482aa0(Struct_141482aa0_self* self, int a2) {
     if (f2)
         f2(self->unk190);
     self->unk190 = nullptr;
-    self->unk120 = DAT_141ae8920;
+    self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = DAT_141ae63e8;
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     if (a2 & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x1b0);

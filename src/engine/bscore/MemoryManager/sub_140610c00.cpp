@@ -27,7 +27,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" long long sub_140610d20(void* a1, long long a2);
+extern "C" long long ClearPendingEntitlement(void* a1, long long a2);  // 140610d20
 
 namespace {
 struct BSStrGuard {
@@ -70,7 +70,7 @@ extern "C" void sub_140610c00(Struct_140610c00_self* self /* src: GUESS (low) */
     BSStrGuard strGuard(srcStr ? srcStr : fallback);  // src: GUESS (low)
     FuncGuard callback(self->unk68);  // src: GUESS (low)
 
-    sub_140610d20(self, 0);
+    ClearPendingEntitlement(self, 0);
 
     if (callback.impl) {
         // Pass the string and flag to the callback by pointer, as the callee expects.

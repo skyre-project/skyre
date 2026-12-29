@@ -268,7 +268,7 @@ extern "C" void EffectItem_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140148
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char BGSSaveLoadGame_ClearChanges(char* self, int key);  // 140617030
 extern "C" void BGSSaveLoadGame_ClearForm(void* a1, char* a2);  // 140617df0
-extern "C" TESForm* sub_140640050(void* a1, bool a2);
+extern "C" TESForm* MagicItemCreationHelpers_CreateNewEnchantment(void* a1, bool a2);  // 140640050
 extern "C" unsigned sub_1406407e0(char* a1, void* a2, unsigned a3);
 extern "C" void BSTHashMap_Erase_41700(char* a1, void* a2);  // 140641700
 extern "C" bool BSTArray_EffectItem_BSTArrayHeapAllocator_SetSize(void* a1, unsigned a2);  // 1406417f0
@@ -424,7 +424,7 @@ struct Value {
     int pad;
 };
 }
-extern "C" bool BSTHashMap_Insert_40b30(Map* m, const unsigned* key, const Value* val);
+extern "C" bool BSTHashMap_Insert_40b30(Map* m, const unsigned* key, const Value* val);  // 140640b30
 // 140ce0f30
 namespace {
 struct ArrayAlloc_14063fcd0 {
@@ -894,7 +894,7 @@ void BGSCreatedObjectManager::LoadCreatedObject(BGSLoadGameBuffer* buf /* src: G
     }
 
     BGSSaveLoadGame_ClearChanges(pSaveLoadGame, key);
-    TESForm* created = sub_140640050(&arr, isPrimary);  // src: GUESS (medium) newly created form
+    TESForm* created = MagicItemCreationHelpers_CreateNewEnchantment(&arr, isPrimary);  // src: GUESS (medium) newly created form
     created->SetFormID((unsigned)key, true);
     sub_1406407e0(isPrimary ? (char*)&((Struct_14063e910*)this)->unk08 : (char*)&((Struct_14063e910*)this)->unk20, created, val);
 }

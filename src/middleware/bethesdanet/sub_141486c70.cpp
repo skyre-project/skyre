@@ -1,4 +1,4 @@
-// name: bnet::(unknown)::Send  // src: GUESS (confidence: low) (sub_141483510 calls it to send what is left in the socket's buffer; the message "Internal Socket Terminated" is the exe's)
+// name: bnet::SecureSocket::ReceiveMore  // src: GUESS (confidence: medium) (starts a receive of more encrypted bytes)
 // sub_141486c70: sends what is left in the buffer of a connection: once the socket has been closed the connection fails with
 // 0x2000000000013 ("Internal Socket Terminated"). Otherwise the bytes after the part already sent go to sub_14147b750 with a
 // callback (a lambda that knows the connection) and no runner, and the connection keeps the operation it gets.
@@ -6,6 +6,7 @@
 #include "bnet_fixed_string.h"
 #include "bnet_small_vector_ends.h"
 #include "bs_bnet_operation.h"
+#include "global_names.h"
 
 namespace {
 // Struct_141486c70_buffer: the bytes to send; src: SHAPE
@@ -63,7 +64,7 @@ extern "C" char DAT_141b21260[];  // FunctionImpl<...>::CopyableCallable<lambda>
 extern "C" bool sub_14147b3e0(Opaque_141486c70_socket* socket);  // closed
 extern "C" void bnet_SecureSocket_ReportError_Decrypt(Struct_141486c70_connection* self, long long error, const char* message);  // 141486650: the connection fails
 extern "C" void DestroyObject_86be0(void* callable);  // 141486be0: destroys the lambda in its buffer
-extern "C" bnet::AsyncOperationProxy* bnet_SocketOperation_StartSend(Opaque_141486c70_socket* socket, bnet::AsyncOperationProxy* result, Struct_141486c70_bytes bytes,
+extern "C" bnet::AsyncOperationProxy* bnet_SocketOperation_StartReceive_7b750(Opaque_141486c70_socket* socket, bnet::AsyncOperationProxy* result, Struct_141486c70_bytes bytes,
                                                                      Opaque_141486c70_runner** runner, Callback* callback);  // sends
 extern "C" void bnet_MoveListNode_Locked(bnet::AsyncOperationProxy* self, bnet::AsyncOperationProxy* other);  // 14129a080: move assignment
 extern "C" void std_shared_ptr_dtor_84e80(bnet::LinkNode* link);  // 141284e80: lets go of the operation
@@ -102,7 +103,7 @@ extern "C" void sub_141486c70(Struct_141486c70_connection* self /* src: GUESS (h
     alignas(16) Callback callback;  // src: GUESS (high)
     Struct_141486c70_lambda* lambda = (Struct_141486c70_lambda*)callback.callableBuffer;  // src: GUESS (high)
     lambda->connection = self;
-    lambda->vtbl = DAT_141b21260;
+    lambda->vtbl = bnet_std_Functional_SecureSocket_OnEncryptedReceived_vftable;
     callback.callable.object = lambda;
     callback.callable.deleter = DestroyObject_86be0;
     callback.params.operationId = ~0ull;
@@ -117,7 +118,7 @@ extern "C" void sub_141486c70(Struct_141486c70_connection* self /* src: GUESS (h
     callback.vtbl = vtbl_141b1cae8;
     Opaque_141486c70_runner* runner = nullptr;  // src: GUESS (high)
     alignas(16) bnet::AsyncOperationProxy operation;  // src: GUESS (high)
-    bnet_MoveListNode_Locked(&self->sending, bnet_SocketOperation_StartSend(self->socket, &operation, LeftToSend(self->buffer), &runner, &callback));
+    bnet_MoveListNode_Locked(&self->sending, bnet_SocketOperation_StartReceive_7b750(self->socket, &operation, LeftToSend(self->buffer), &runner, &callback));
     std_shared_ptr_dtor_84e80(&operation.link);
     Destroy(&callback);
 }

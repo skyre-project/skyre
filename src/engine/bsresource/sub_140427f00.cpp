@@ -30,10 +30,10 @@ static_assert(sizeof(Struct_140427f00_p) == 0x30, "Struct_140427f00_p layout");
 
 extern "C" void* BSResource_EntryDB_GetOrCreateEntry_2bbb0(void* tbl, const void* key);  // 14042bbb0
 extern "C" unsigned int BSResourceManager_AcquireResourceSlot(void* a1, void* a2, void* a3, void* out, void* a5);  // 14042cd50
-extern "C" unsigned sub_14042fe60(void* a1, void* name, void* entry, void* out, int one, void* a3);
+extern "C" unsigned BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry(void* a1, void* name, void* entry, void* out, int one, void* a3);  // 14042fe60
 extern "C" unsigned BSResource_WaitForEntryState(void* g, void* pp, int z);  // 1404306a0
-extern "C" void sub_14042f0b0(BSResourceEntryRecord* old);
-extern "C" void sub_14042ee60(void* tbl, void* ent, unsigned int n);
+extern "C" void BSFaceGenDB_TRI_TriData_Release(BSResourceEntryRecord* old);  // 14042f0b0
+extern "C" void BSResource_EntryQueue_Push_2ee60(void* tbl, void* ent, unsigned int n);  // 14042ee60
 extern "C" char* BSResource_PrepareName(void* dst, unsigned long long n, const char* src, const void* prefix);  // 140ecdeb0
 extern "C" char ReturnFalse_cdbb0();  // 140ecdbb0
 extern "C" void* BSResource_ID_ctor(void* tmp, const void* s);  // 140ed3e80
@@ -59,7 +59,7 @@ struct EntryRef {
                 }
                 v = _InterlockedCompareExchange((volatile long*)&((BSResourceEntry*)p)->refCount, 0x40000000, 0x30000001);
             } while (v != 0x30000001);
-            sub_14042ee60(g->unk1F8, p, g->unk228 + 1);
+            BSResource_EntryQueue_Push_2ee60(g->unk1F8, p, g->unk228 + 1);
         }
     }
 };
@@ -87,7 +87,7 @@ extern "C" unsigned sub_140427f00(char* Source, s64* outRef /* src: GUESS (mediu
             int status = 1;  // src: GUESS (medium)
             void* entry = BSResource_EntryDB_GetOrCreateEntry_2bbb0(g + 0x110, key);  // src: GUESS (medium)
             if (entry) {
-                status = sub_14042fe60(g + 0xD0, name, entry, &entryRef, 1, ctx);
+                status = BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry(g + 0xD0, name, entry, &entryRef, 1, ctx);
                 if (status == 6) BSResource_IEntryDB_QRequestQueuedCB_instance();
             }
             result = status;
@@ -102,7 +102,7 @@ extern "C" unsigned sub_140427f00(char* Source, s64* outRef /* src: GUESS (mediu
             if (newRef == (s64)oldRef) return result;
             if (newRef) _InterlockedIncrement((volatile long*)newRef);
             *outRef = newRef;
-            sub_14042f0b0(oldRef);
+            BSFaceGenDB_TRI_TriData_Release(oldRef);
             return result;
         }
     }
@@ -110,7 +110,7 @@ extern "C" unsigned sub_140427f00(char* Source, s64* outRef /* src: GUESS (mediu
         BSResourceEntryRecord* oldRef = (BSResourceEntryRecord*)(*outRef);  // src: GUESS (medium)
         if (!oldRef) return result;
         *outRef = 0;
-        sub_14042f0b0(oldRef);
+        BSFaceGenDB_TRI_TriData_Release(oldRef);
     }
     return result;
 }

@@ -17,9 +17,9 @@ extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GVClass_141a348a8* sub_140db8cf0(GVClass_141a348a8* self, char flags) {
-    *(void**)self = DAT_141a347b0;
-    self->unk20 = DAT_141a347f8;
-    self->unk68 = DAT_141a348a0;
+    *(void**)self = GASPrototype_GASAsBroadcaster_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASAsBroadcaster_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASAsBroadcaster_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor((Rec*)&self->unk68);
     GASObject_dtor((char*)self);
     if (flags & 1) {

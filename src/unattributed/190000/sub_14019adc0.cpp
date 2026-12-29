@@ -32,7 +32,7 @@ struct Struct_14019adc0_obj {
 static_assert(sizeof(Struct_14019adc0_obj) == 0x10, "Struct_14019adc0_obj layout");
 }
 extern "C" char DAT_14219dee8[];
-extern "C" void sub_14019d710(void* base, void* val, unsigned int queueIndex /* src: GUESS (low) */);
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(void* base, void* val, unsigned int queueIndex /* src: GUESS (low) */);  // 14019d710
 
 extern "C" void sub_14019adc0(char** objSlot /* src: GUESS (high) */) {
     Struct_14019adc0_obj* obj = (Struct_14019adc0_obj*)*objSlot;  // src: GUESS (medium) (object pointer loaded from the slot)
@@ -50,5 +50,5 @@ extern "C" void sub_14019adc0(char** objSlot /* src: GUESS (high) */) {
         cur = _InterlockedCompareExchange((volatile long*)&obj->unk0C, cur - 1, cur);
         if (cur == seen) return;
     }
-    sub_14019d710(((Struct_14019adc0_globals_2*)globals)->unk1F8, obj, globals->unk228 + 1);
+    BSResource_EntryDB_QueueReleasedEntry(((Struct_14019adc0_globals_2*)globals)->unk1F8, obj, globals->unk228 + 1);
 }

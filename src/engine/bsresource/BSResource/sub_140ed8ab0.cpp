@@ -106,7 +106,7 @@ const unsigned int kNoStream = 3;  // src: GUESS (medium) (the error before anyt
 
 extern "C" long long BSFixedString_length(const char* const* string);  // 140eb1380: BSFixedString::length
 extern "C" char BSResource_QPathSeparator();  // 140ed79c0: the path separator of the platform
-extern "C" unsigned int sub_140ec0d80(const char* path);  // makes a folder
+extern "C" unsigned int BSSystemDir_MakeDir(const char* path);  // 140ec0d80: makes a folder
 extern "C" unsigned int BSResource_CacheDrive_Task_CopyStreamASync(Task* task, Context* context, Stream** target, Source* source, File** file);  // 140ed9630: Task::CopyStreamASync
 extern "C" int BSResource_CacheDrive_Task_SetDestStreamSize(Stream** target, unsigned long long size);  // 140ed9b20: Task::SetDestStreamSize
 extern "C" unsigned int BSResource_CacheDrive_Task_CopyStreamData(Task* task, Context* context, Stream** target, Source* source, File** file);  // 140eda0f0: copies a stream
@@ -142,7 +142,7 @@ __forceinline void MakeFolders(const File* file) {
     for (; *in; ++in, ++out) {
         if (*in == '/' || *in == '\\') {
             *out = '\0';
-            sub_140ec0d80(path);
+            BSSystemDir_MakeDir(path);
             *out = separator;
         } else {
             *out = *in;

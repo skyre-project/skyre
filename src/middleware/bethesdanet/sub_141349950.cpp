@@ -76,20 +76,20 @@ extern "C" WOut* sub_141349950(WOut* out) {
     out->b = out->a;
     WBuf w;
     AppendConv(out, w, sub_1412fc9e0(bnet_GetLibrarySettings()));
-    AppendLit(out, DAT_141af2164);
+    AppendLit(out, str_wSemicolon);
     AppendConv(out, w, sub_1412fc9f0(bnet_GetLibrarySettings()));
-    AppendLit(out, DAT_141af2164);
+    AppendLit(out, str_wSemicolon);
     AppendConv(out, w, GetGlobal_90e90());
-    AppendLit(out, DAT_141af2164);
+    AppendLit(out, str_wSemicolon);
     AppendConv(out, w, GetGlobal_90ea0());
-    AppendLit(out, DAT_141af2164);
+    AppendLit(out, str_wSemicolon);
     AppendConv(out, w, bnet_GetPlatformNameOrUnknown(bnet_LibrarySettings_GetPlatform(bnet_GetLibrarySettings())));
     int extra = sub_1412fc960(bnet_GetLibrarySettings());
     if (extra) {
         AppendLit(out, DAT_141af2168);
         AppendConv(out, w, GetPlatformName_f75d0(extra));
     }
-    AppendLit(out, DAT_141af2164);
+    AppendLit(out, str_wSemicolon);
     FixedString_Append_4a850(out, GetGlobal_90ff0());
     return out;
 }

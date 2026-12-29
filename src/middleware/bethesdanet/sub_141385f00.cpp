@@ -3,6 +3,7 @@
 #include "bnet_shared_ptr.h"
 #include "bs_bnet_operation.h"
 #include "msvc_enable_shared.h"
+#include "global_names.h"
 
 struct Section {
     char bytes[0x40];  // begins with a critical section
@@ -46,22 +47,22 @@ extern "C" void CRT_EHVectorDestructorIterator(void* array, size_t size, size_t 
 extern "C" void sub_141385f00(Operation* self) {
     if (!self)
         return;
-    self->vtbl = DAT_141afdff0;
-    self->unk018 = DAT_141afe040;
-    self->unk178 = DAT_141afe050;
-    self->unk198 = DAT_141afe090;
+    self->vtbl = bnet_UserProcessor_vftable;
+    self->unk018 = bnet_UserProcessor_vftable_for_IJobCollection;
+    self->unk178 = bnet_UserProcessor_vftable_for_UserTimers;
+    self->unk198 = bnet_UserProcessor_vftable_for_CounterBase;
     sub_1413875b0(&self->unk178);
     std_shared_ptr_dtor_84e80(&self->unk1e0.link);
     std_shared_ptr_dtor_84e80(&self->unk1b8.link);
     msvc::RefCount* session = self->session.count;
     if (session && _InterlockedExchangeAdd(&session->weaks, -1) == 1)
         (*(const msvc::RefCountVtbl* const*)session)->deleteThis(session);
-    self->unk198 = DAT_141afdfe8;
-    _InterlockedExchangeAdd64(&DAT_143351408, -1);
-    self->unk178 = DAT_141afdf70;
+    self->unk198 = bnet_UserProcessor_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_UserProcessorCount, -1);
+    self->unk178 = bnet_UserTimers_Base_vftable;
     sub_1413875b0(&self->unk178);
     CRT_EHVectorDestructorIterator(self->unk0f8, sizeof(Section), 2, bnet_JobShard_dtor_f9f20);
-    self->unk0e8 = DAT_141ae63e8;
+    self->unk0e8 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor(self);
     bnet::Free(self);
 }

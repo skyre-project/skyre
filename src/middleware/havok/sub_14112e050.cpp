@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 extern "C" long long hkpMoppCodeGenerator_resize(char* self);  // 14112b220
-extern "C" void sub_14112e590(void* self, int val);
+extern "C" void hkpMoppDefaultAssembler_addJump(void* self, int val);  // 14112e590
 
 namespace {
 struct RevStream {
@@ -52,10 +52,10 @@ extern "C" void sub_14112e050(Compiler* self /* src: GUESS (medium) */, int a2, 
         }
         if (a3 - a2 == 1) {
             if (diff6 > 251) {
-                sub_14112e590(self, a6);
+                hkpMoppDefaultAssembler_addJump(self, a6);
                 a6 = self->stream->pos;
             }
-            sub_14112e590(self, a5);
+            hkpMoppDefaultAssembler_addJump(self, a5);
             self->WriteByte(self->stream->pos - a6);
             self->WriteByte(a2);
             op = a4 + 0x20;
@@ -65,10 +65,10 @@ extern "C" void sub_14112e050(Compiler* self /* src: GUESS (medium) */, int a2, 
     }
 
     if (diff6 > 251) {
-        sub_14112e590(self, a6);
+        hkpMoppDefaultAssembler_addJump(self, a6);
         a6 = self->stream->pos;
     }
-    sub_14112e590(self, a5);
+    hkpMoppDefaultAssembler_addJump(self, a5);
     self->WriteByte(self->stream->pos - a6);
     self->WriteByte(a2);
     self->WriteByte(a3);

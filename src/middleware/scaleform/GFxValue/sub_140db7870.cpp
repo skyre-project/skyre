@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASMathProto::GASMathProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASMathProto)
 // sub_140db7870: constructor-style init; sets vtables at +0/+0x20/+0x68, runs sub-inits, zeroes fields, returns this.
 
@@ -36,8 +37,8 @@ extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3
 
 extern "C" void* sub_140db7870(Struct_140db7870_a1* self, void** stringContext /* src: GUESS (medium) */, char* pprototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = DAT_141a341b8;
-    self->unk20 = DAT_141a34200;
+    self->unk00 = GASMath_vftable;
+    self->unk20 = GASMath_vftable_GASObjectInterface;
     GASObject_Set_proto(&self->unk20, (long long*)stringContext, pprototype);
     self->unk80 = 0;
     self->unk70 = 0;
@@ -46,9 +47,9 @@ extern "C" void* sub_140db7870(Struct_140db7870_a1* self, void** stringContext /
     self->unk88 = 0;
     self->unk90 = 0;
     self->unkA0 = 0;
-    self->unk00 = DAT_141a342a8;
-    self->unk20 = DAT_141a342f0;
-    self->unk68 = DAT_141a34398;
+    self->unk00 = GASPrototype_GASMath_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASMath_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASMath_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
     self->unk00 = DAT_141a343a0;
     self->unk20 = DAT_141a343e8;

@@ -9,7 +9,7 @@ struct Opaque_1411dae00_outState;
 
 extern "C" float* BSPathingSpline_ctor(void* p);  // 1411dc620
 extern "C" void BSPathingSpline_SetKeys(void* param_1, void* param_2, void* param_3, void* param_4, void* param_5);  // 140190410
-extern "C" bool sub_1411b5fa0(void* p, void* a2, float a3, float a4, char a5, void* a6, void* a7, float a8);
+extern "C" bool PathCurve_FindParameterAtDistance(void* p, void* a2, float a3, float a4, char a5, void* a6, void* a7, float a8);  // 1411b5fa0
 extern "C" char* BSPathingSolution_GetLastNode(MovementAgentPathFollowerStandard* a1);  // 1411dcbd0
 
 namespace {
@@ -50,7 +50,7 @@ extern "C" unsigned int sub_1411dae00(
                 nodes[(uint32_t)idx].tan,
                 &nodes[(uint32_t)(idx + 1)],
                 nodes[(uint32_t)(idx + 1)].tan);
-            bool done = sub_1411b5fa0(segment, outState, t - (float)idx, tolerance, forward, outParam, outPos, scale);
+            bool done = PathCurve_FindParameterAtDistance(segment, outState, t - (float)idx, tolerance, forward, outParam, outPos, scale);
             while (!done) {
                 if (!inRange)
                     return (bool)(inRange);
@@ -64,7 +64,7 @@ extern "C" unsigned int sub_1411dae00(
                         nodes[(uint32_t)idx].tan,
                         &nodes[(uint32_t)(idx + 1)],
                         nodes[(uint32_t)(idx + 1)].tan);
-                    done = sub_1411b5fa0(segment, outState, 0.0f, tolerance, forward, outParam, outPos, scale);
+                    done = PathCurve_FindParameterAtDistance(segment, outState, 0.0f, tolerance, forward, outParam, outPos, scale);
                 } else {
                     *outParam = lastF;
                     uint32_t* endPos = (uint32_t*)BSPathingSolution_GetLastNode(self);  // src: GUESS (medium)
@@ -103,7 +103,7 @@ extern "C" unsigned int sub_1411dae00(
                 nodes[(uint32_t)idx].tan,
                 &nodes[(uint32_t)(idx + 1)],
                 nodes[(uint32_t)(idx + 1)].tan);
-            bool done = sub_1411b5fa0(segment, outState, t - (float)idx, tolerance, false, outParam, outPos, scale);
+            bool done = PathCurve_FindParameterAtDistance(segment, outState, t - (float)idx, tolerance, false, outParam, outPos, scale);
             while (!done) {
                 int prev = idx;  // src: GUESS (medium)
                 if (!inRange)
@@ -118,7 +118,7 @@ extern "C" unsigned int sub_1411dae00(
                         nodes[(uint32_t)idx].tan,
                         &nodes[(uint32_t)prev],
                         nodes[(uint32_t)prev].tan);
-                    done = sub_1411b5fa0(segment, outState, 1.0f, tolerance, false, outParam, outPos, scale);
+                    done = PathCurve_FindParameterAtDistance(segment, outState, 1.0f, tolerance, false, outParam, outPos, scale);
                 } else {
                     *outParam = 0.0f;
                     uint32_t* firstPos = nullptr;  // src: GUESS (medium)

@@ -71,7 +71,7 @@ extern "C" char* hkDataClass_getParent(char** a1, char* a2);  // 140c5b420
 extern "C" int sub_140c5b490(char* a);
 extern "C" long long hkDataClass_getAllDeclaredMemberInfo(void** a1, void** a2);  // 140c5b4c0
 extern "C" __int64 Writer_writeInt(__int64 a1, __int64 a2);  // 140c6d4a0
-extern "C" long long sub_140c6d840(char* a1, long long a2, __int64 aw3);
+extern "C" long long hkBinaryTagfileWriter_Writer_writeString(char* a1, long long a2, __int64 aw3);  // 140c6d840
 
 namespace {
 struct HkMemberInfo {
@@ -152,7 +152,7 @@ extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, Struc
             hkDataClass_getAllDeclaredMemberInfo((void**)classDesc, (void**)&arr);
             hkOArchive_write8u(writerState, 4);
             char* name3 = hkDataClass_getName((char*)classDesc);
-            sub_140c6d840(writerState, (long long)name3, 0);
+            hkBinaryTagfileWriter_Writer_writeString(writerState, (long long)name3, 0);
             int ver = sub_140c5b410((char*)classDesc);
             Writer_writeInt((__int64)writerState, ver);
             Writer_writeInt((__int64)writerState, parentIdx);
@@ -163,7 +163,7 @@ extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, Struc
                 ptrdiff_t off = 0;
                 do {
                     HkMemberInfo* cur = (HkMemberInfo*)((char*)arr.data + off);
-                    sub_140c6d840(writerState, (long long)cur->name, 0);
+                    hkBinaryTagfileWriter_Writer_writeString(writerState, (long long)cur->name, 0);
                     Writer_writeInt((__int64)writerState, cur->flags);
                     if ((cur->flags & 0x20) != 0) {
                         Writer_writeInt((__int64)writerState, *(int*)((char*)arr.data + off + 0x20));
@@ -173,7 +173,7 @@ extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, Struc
                             char* subWrap = 0;
                             hkDataClass_ctor((char*)&subWrap, cur->subClass);
                             char* subName = hkDataClass_getName((char*)&subWrap);
-                            sub_140c6d840(writerState, (long long)subName, 0);
+                            hkBinaryTagfileWriter_Writer_writeString(writerState, (long long)subName, 0);
                             hkDataClass_dtor(&subWrap);
                         } else {
                             hkOArchive_write8u(writerState, 3);

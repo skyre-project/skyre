@@ -1,4 +1,4 @@
-// name: TlsSlotTable::ReleaseUnusedSlots  // src: GUESS (confidence: low) (rebuilds node list at +0x20, frees nodes absent from scratch copy, called from TlsSlotTable::Shutdow)
+// name: LockFreeQueue::FreeRetiredNodes  // src: GUESS (confidence: medium) (deletes retired nodes that no thread's hazard slot holds and keeps the others; passed to the pop)
 // sub_14019e980: cloned from sub_14059ee10 (same instruction shape; address references re-pointed by shapeclone.py)
 // flags: -Ot -EHs
 // sub_14019e980: rebuild a singly-linked node list (+0x20 head, +0x18 count) keeping only the

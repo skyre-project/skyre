@@ -23,7 +23,7 @@ extern "C" char DAT_1418370c8[];
 extern "C" char sub_1403318f0(TESObjectREFR* self /* src: GUESS (medium) */, BGSKeyword* keyword /* src: GUESS (low) */, Opaque_1403318f0_a3* a3 /* src: GUESS (low) */, double* outCount /* src: GUESS (medium) */) {
     // Count starts at 0; it is only raised if the base form resolves.
     *(unsigned long long*)outCount = 0;
-    if (self->GetCalcLevel()) {
+    if (self->GetContainer()) {
         if (self) {
             InventoryChanges* baseForm = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)self);  // src: GUESS (medium)
             if (baseForm)

@@ -45,7 +45,7 @@ extern "C" void AIProcess_SetMiddleHigh_AlwaysHit(char* a, char* b);  // 140727d
 extern "C" unsigned int DAT_1421a4280[];
 extern "C" __int64 BGSVisitProceduresInitActorLocation_SetInitialLocation(void* a, void* b);  // 1404964b0
 typedef uint64_t u64;
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" long long BGSProcedureTravelExecState_Init(void* a1, BGSAIWorldLocationRefRadius* a2);  // 1404884f0
 extern "C" void BGSProcedureTravelExecState_Process(long long a1, long long* a2, unsigned char a3);  // 140488530
@@ -181,7 +181,7 @@ void BGSProcedureUseWeapon::Process(long long* actionData /* src: GUESS (low) */
         long long rcx = (long long)slot->unk18;  // src: GUESS (low) (cached object at slot +0x18)
         if (!rcx) {
             long long newObj = 0;  // src: GUESS (medium) (new object created from factory)
-            Opaque_140491770_mgr* mgr = (Opaque_140491770_mgr*)sub_14045adc0();  // src: GUESS (medium) (manager singleton)
+            Opaque_140491770_mgr* mgr = (Opaque_140491770_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (manager singleton)
             u64 fac = BSTScatterTable_Lookup_5d070((char*)mgr, &BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) (factory looked up by key)
             if (fac) {
                 newObj = ((long long (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac);

@@ -8,7 +8,7 @@ struct Opaque_1406b71a0_first;
 
 // Opaque_1406b71a0_second: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406b71a0_second;
-extern "C" ListenerSet* sub_1406c0ea0(void*, void*, unsigned char);
+extern "C" ListenerSet* FactionRankChange_GetEventSource(void*, void*, unsigned char);  // 1406c0ea0
 extern "C" long long BSTEventSource_Event_SendEvent_bf6f0(void*, void*);  // 1406bf6f0
 
 extern "C" long long sub_1406b71a0(Opaque_1406b71a0_first* first /* src: GUESS (low) */, Opaque_1406b71a0_second* second /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
@@ -20,6 +20,6 @@ extern "C" long long sub_1406b71a0(Opaque_1406b71a0_first* first /* src: GUESS (
     frame.first = first;
     frame.second = second;
     frame.flag = flag;
-    Opaque_1406b71a0_result* result = (Opaque_1406b71a0_result*)(sub_1406c0ea0(first, second, flag));  // src: GUESS (medium) intermediate returned by callee
+    Opaque_1406b71a0_result* result = (Opaque_1406b71a0_result*)(FactionRankChange_GetEventSource(first, second, flag));  // src: GUESS (medium) intermediate returned by callee
     return BSTEventSource_Event_SendEvent_bf6f0(result, &frame);
 }

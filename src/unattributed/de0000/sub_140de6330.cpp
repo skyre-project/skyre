@@ -25,10 +25,10 @@ struct Struct_140de6330_node {
 };
 static_assert(sizeof(Struct_140de6330_node) == 0x40, "Struct_140de6330_node layout");
 }
-extern "C" long long sub_140debb00(void* visitor /* src: GUESS (low) */, void* nodeData /* src: GUESS (low) */, unsigned int depth /* src: GUESS (low) */, void* userData /* src: GUESS (low) */);
+extern "C" long long GFxAmpViewStats_UpdateStats(void* visitor /* src: GUESS (low) */, void* nodeData /* src: GUESS (low) */, unsigned int depth /* src: GUESS (low) */, void* userData /* src: GUESS (low) */);  // 140debb00
 extern "C" long long sub_140de6330(Struct_140de6330_node* node /* src: GUESS (medium) */, Struct_140de6330_ctx* ctx /* src: GUESS (low) */);
 extern "C" long long sub_140de6330(Struct_140de6330_node* node /* src: GUESS (low) */, Struct_140de6330_ctx* ctx /* src: GUESS (low) */) {
-    long long ret = sub_140debb00(ctx->unk08, node->unk10,  // src: GUESS (low) visit result
+    long long ret = GFxAmpViewStats_UpdateStats(ctx->unk08, node->unk10,  // src: GUESS (low) visit result
                                   node->unk20 - node->unk18,
                                   ctx->unk00);
     u64 idx;  // src: GUESS (medium) child loop index

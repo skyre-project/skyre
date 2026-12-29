@@ -304,7 +304,7 @@ extern "C" void* Actor_GetCurrentTarget(Actor*, void*);  // 14067f470
 extern "C" long long TESPackage_GetLocationWorld(TESPackage*, Actor*);  // 140499cf0
 extern "C" void* TESPackage_GetPackageSecondLocation(void*);  // 140497530
 extern "C" char PackageLocation_IsRefAtLocationTrigger(void*, long long, void*, bool*);  // 1404a4de0
-extern "C" int sub_14049e750(TESPackage*);
+extern "C" int TESPackage_GetSecondLocationRadius(TESPackage*);  // 14049e750
 extern "C" float TESObjectREFR_GetModelBoundSize(long long);  // 1402eeba0
 extern "C" const float DAT_1420a0280;
 namespace {
@@ -1082,7 +1082,7 @@ bool TESPackage::IsTargetAtSecondLocation(Actor* targetHandle /* src: GUESS (low
             } else {
                 float range = radius;  // src: GUESS (medium)
                 if (!(radius >= 0.0f)) {
-                    int count = sub_14049e750(this);  // src: GUESS (low)
+                    int count = TESPackage_GetSecondLocationRadius(this);  // src: GUESS (low)
                     if (count == 0 && delegate) {
                         Actor* fallback = (Actor*)this->GetSecondLocationReference(targetHandle);  // src: GUESS (low)
                         if (fallback) count = TESObjectREFR_GetModelBoundSize((long long)fallback);

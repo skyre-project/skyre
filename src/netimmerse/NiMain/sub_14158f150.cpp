@@ -1,4 +1,4 @@
-// name: NiAVObject_SubmitTriangleBuffers  // src: GUESS (confidence: low) (builds and submits the triangle buffers of an object, optionally with a renderer refresh; NiAVObject::SetAppCulled calls it)
+// name: BSNiTriShapeConstructor::Flush  // src: GUESS (confidence: medium) (writes out the collected triangles and starts over)
 #include "types/NiRefObject.h"
 #include "types/Struct_14158ed40.h"
 #include <intrin.h>
@@ -26,11 +26,11 @@ static_assert(sizeof(Struct_14158f150_oldCache) == 0xC, "Struct_14158f150_oldCac
 // Opaque_141573600_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141573600_self;
 // sub_14158f150: resolve a[0x100] service object, call its 0x138 vfunc, and swap the refcounted cache at +0x128.
-extern "C" unsigned long long sub_14158f1e0(void* obj);
+extern "C" unsigned long long BSNiTriShapeConstructor_CreateGeometry(void* obj);  // 14158f1e0
 extern "C" void* DAT_14331d7c0;
 
 extern "C" void* sub_14158f150(Opaque_141573600_self* owner /* src: GUESS (medium) */, char refresh /* src: GUESS (low) */) {
-    Struct_14158ed40* ret = (Struct_14158ed40*)sub_14158f1e0(owner);  // src: GUESS (medium)
+    Struct_14158ed40* ret = (Struct_14158ed40*)BSNiTriShapeConstructor_CreateGeometry(owner);  // src: GUESS (medium)
     Struct_14158ed40* resolved = ret;  // src: GUESS (medium)
     if (ret && refresh) {
         Struct_14158f150_service* service = (Struct_14158f150_service*)(*(void* (**)(void*, bool))(*(char**)IRendererResourceManager_pInstance + 0x100))(IRendererResourceManager_pInstance, true);  // src: GUESS (medium)

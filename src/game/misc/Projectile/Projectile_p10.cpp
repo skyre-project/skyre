@@ -304,7 +304,7 @@ extern "C" void* vtbl_1417e34c8[];
 extern "C" void sub_140803c30(char* a);
 extern "C" QueuedFile* QueuedFile_ctor(QueuedFile*, unsigned char, QueuedReference*);  // 140fc7900
 extern "C" char** BSAutoQueuedResourceCollection_arrow_52160(void*);  // 140152160
-extern "C" void sub_1401d1790(TESModelDB__TESQueuedHandles*, TESModel*, void*);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(TESModelDB__TESQueuedHandles*, TESModel*, void*);  // 1401d1790
 extern "C" int BSModelDB_Request(const char*, void*, void*, unsigned int);  // 140fc8e80
 extern "C" void QueuedFile_QueueMe(void*);  // 140fc7a60
 // 140fc7a60: BSAutoQueuedResourceCollection::EnsureInitialized
@@ -750,7 +750,7 @@ void Projectile::RequestArt() {
     job->unk90 = (void*)sub_140803c30;
     Struct_140803a10_base* base = (Struct_140803a10_base*)(*(char**)&this->data.objectReference);
     Request modelRequest = {0, 3, 0x1010001};
-    sub_1401d1790((TESModelDB__TESQueuedHandles*)*BSAutoQueuedResourceCollection_arrow_52160(&coll), (TESModel*)(base ? (char*)&base->unk40 : 0), &modelRequest);
+    TESModelDB_TESQueuedHandles_AddRequest((TESModelDB__TESQueuedHandles*)*BSAutoQueuedResourceCollection_arrow_52160(&coll), (TESModel*)(base ? (char*)&base->unk40 : 0), &modelRequest);
     if (((unsigned char)(((Struct_Projectile_data_objectReference*)(*(char**)&this->data.objectReference))->unk80 >> 3) & 1) && BSFixedString_length(((char*)this->data.objectReference) + 0x110)) {
         Struct_140803a10_g* g = (Struct_140803a10_g*)(((char*)this->data.objectReference) + 0x108);
         Request behaviorRequest = {0, 3, 0x1010001};

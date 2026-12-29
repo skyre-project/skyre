@@ -73,7 +73,7 @@ extern "C" void* sub_14139f530(void* a1v, Handle* a2, long long* a3, unsigned ch
       num.cap = 0;
       num.flag = 0;
       num.pad = 0;
-      long long* s = FixedString_FixedString_Format_9deb0(&num, DAT_141af4438, *(unsigned long long*)it);
+      long long* s = FixedString_FixedString_Format_9deb0(&num, str_FormatLlu, *(unsigned long long*)it);
       const char* text = (const char*)s[0];
       if (s[2] == s[0]) text = (const char*)(s + 4);
       CALL(bnet_Url_AppendParameter(&url, str_currencyId, text));

@@ -52,7 +52,7 @@ static __forceinline AuthScheme FindScheme(const char* name) {
         if (bnet_StrICmp(name, known.name) == 0)
             return known.scheme;
     }
-    bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kWarning, "AuthSchemeStringToEnum: Unknown AuthScheme: %s", name);
+    bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kWarning, "AuthSchemeStringToEnum: Unknown AuthScheme: %s", name);
     return kBethesda;
 }
 

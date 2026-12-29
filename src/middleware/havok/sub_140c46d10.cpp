@@ -11,5 +11,5 @@ extern "C" void sub_140c46d10(havok::VectorN* self, int size) {
     const int numUsedLanes = size & 3;
     if (numUsedLanes == 0) return;
     __m128& last = self->elements[self->NumVectors() - 1];
-    last = _mm_and_ps(last, hkVector4Comparison_s_maskFromBits[DAT_141a12c48[numUsedLanes]]);
+    last = _mm_and_ps(last, hkVector4Comparison_s_maskFromBits[kLastRowMaskByUsedLanes[numUsedLanes]]);
 }

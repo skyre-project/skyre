@@ -13,7 +13,7 @@ extern "C" char DAT_141a2ad58[];
 extern "C" GFxLoadVarsTask* sub_140d3e480(GFxLoadVarsTask* self, void* pls, void* level0Path, void* url) {
     self->ThisTaskId = 0x20001;
     *(void* volatile*)&self->unk00 = GRefCountImplCore_vftable;
-    *(void* volatile*)&self->unk00 = DAT_141a2aa40;
+    *(void* volatile*)&self->unk00 = GFxTask_vftable;
     self->RefCount = 1;
     *(void* volatile*)&self->unk00 = DAT_141a2ad58;
     self->CurrentState = 0;

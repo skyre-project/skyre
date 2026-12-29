@@ -5,7 +5,7 @@
 
 extern "C" char* ReturnArgument_02c20(char* a);  // 141402c20
 extern "C" void sub_141404650(char* a, char* b);
-extern "C" void sub_1413f8540(char* a, char* b, char* c, char* d);
+extern "C" void std_Uninitialized_move(char* a, char* b, char* c, char* d);  // 1413f8540
 extern "C" void std_Destroy_range_0xAC78(char* a, char* b, char* c);  // 1413f42c0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
@@ -16,7 +16,7 @@ extern "C" char* sub_141403290(long long* a1, long long a2) {
     char* newBuffer = ((char* (*)(long long))g_bnet_ModDetails_dtor_pItem)(byteCount);
     char* newBegin = newBuffer;
     try {
-        sub_1413f8540((char*)a1[0], (char*)a1[1], newBuffer, (char*)a1);
+        std_Uninitialized_move((char*)a1[0], (char*)a1[1], newBuffer, (char*)a1);
     } catch (...) {
         char* oldAllocator = ReturnArgument_02c20((char*)a1);
         sub_141404650(oldAllocator, newBuffer);

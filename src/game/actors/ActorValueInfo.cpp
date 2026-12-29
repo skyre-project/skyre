@@ -160,8 +160,8 @@ struct ActorValueInfo_140445700 : VBases {
     }
 };
 }
-extern "C" unsigned sub_140446550(BGSSkillPerkTreeNode* self, Struct_140446550* walker) throw(...);
-extern "C" char* sub_1404469c0(clib::BSTScatterTable* table) throw(...);
+extern "C" unsigned BGSSkillPerkTreeNode_ForEachNode_CollectPerkTreeNodesFunctor(BGSSkillPerkTreeNode* self, Struct_140446550* walker) throw(...);
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(clib::BSTScatterTable* table) throw(...);  // 1404469c0
 extern "C" long long ActorValueInfo_FreeEntryArray(void* self) throw(...);  // 140446b20
 extern "C" char* BSTArrayBase_ctor(char* self) throw(...);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0() throw(...);  // 140ce0ca0
@@ -180,7 +180,7 @@ struct VisitorBase {
     void* vtbl;
     char subObj[0x28];
     __forceinline VisitorBase() {
-        sub_1404469c0((clib::BSTScatterTable*)this);
+        BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((clib::BSTScatterTable*)this);
     }
     __forceinline ~VisitorBase() {
         ActorValueInfo_FreeEntryArray(subObj);
@@ -314,7 +314,7 @@ void* ActorValueInfo::Destruct() {
     // Visit the collection at slot 0x23 and release each element.
     if (((void**)this)[0x23]) {
         CollectorVisitor visitor;
-        sub_140446550((BGSSkillPerkTreeNode*)((void**)this)[0x23], (Struct_140446550*)&visitor);
+        BGSSkillPerkTreeNode_ForEachNode_CollectPerkTreeNodesFunctor((BGSSkillPerkTreeNode*)((void**)this)[0x23], (Struct_140446550*)&visitor);
         unsigned int count = visitor.size;
         for (unsigned int i = 0; i < count; ++i) {
             void* elem = visitor.data[i];
@@ -354,10 +354,10 @@ long long ActorValueInfo::ClearData_140445b30() {
     typedef unsigned int v9_ff_t[6];
     v9_ff_t& counts = v6_ff.counts;  // src: GUESS (low) counts[0] is the entry count
     if (this->perkTree) {
-        sub_1404469c0((clib::BSTScatterTable*)scatterTable);
+        BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((clib::BSTScatterTable*)scatterTable);
         BSTArrayHeapAllocator_ctor((char*)entryArray);
         BSTArrayBase_ctor((char*)counts);
-        sub_140446550(this->perkTree, (Struct_140446550*)scatterTable);
+        BGSSkillPerkTreeNode_ForEachNode_CollectPerkTreeNodesFunctor(this->perkTree, (Struct_140446550*)scatterTable);
         unsigned long long idx = 0;  // src: GUESS (medium) loop index over entryArray
         unsigned int count = counts[0];  // src: GUESS (medium) loop bound from counts[0]
         for (; (unsigned int)idx < count; idx = (unsigned int)(idx + 1)) {
@@ -414,10 +414,10 @@ unsigned int ActorValueInfo::InitItemImpl_140445ca0() {
             v6_ff_t& nodeFirst = v4_ff.v6;
             typedef int v7_ff_t;
             v7_ff_t& nodeSecond = v4_ff.v7;
-            sub_1404469c0((clib::BSTScatterTable*)visitorBuffer);
+            BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((clib::BSTScatterTable*)visitorBuffer);
             ((Struct_140445ca0_v8_ff*)&v8_ff)->unk30 = this;  // the visitor's skill form (retail [rsp+0x90] = visitorBuffer+0x30)
             this->perkTree->TraverseTree((Struct_1404466b0*)visitorBuffer);
-            sub_1404469c0((clib::BSTScatterTable*)nodeBuffer);
+            BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((clib::BSTScatterTable*)nodeBuffer);
             nodeFirst = 0xFFFF;
             nodeSecond = 0xFFFF;
             this->perkTree->VisitNodeRecursive((Struct_140446460*)nodeBuffer);
@@ -592,7 +592,7 @@ struct ActorValueInfoDtor_140446cb0 {
         }
         if (info->perkTree) {
             CollectorVisitor visitor;
-            sub_140446550(info->perkTree, (Struct_140446550*)&visitor);  // ActorValueInfo::WalkDependencyGraph
+            BGSSkillPerkTreeNode_ForEachNode_CollectPerkTreeNodesFunctor(info->perkTree, (Struct_140446550*)&visitor);  // ActorValueInfo::WalkDependencyGraph
             for (unsigned int i = 0; i < visitor.size; ++i) {
                 PolymorphicObject* entry = (PolymorphicObject*)visitor.data[i];
                 if (entry)

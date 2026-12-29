@@ -242,7 +242,7 @@ static_assert(sizeof(Struct_140877980_base) == 0x8, "Struct_140877980_base layou
 }
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
-extern "C" void sub_140875cb0(void* self, BGSLoadGameBuffer* stream);
+extern "C" void CombatAcquireItem_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140875cb0
 struct BGSSaveGameBuffer;
 struct CombatTargetSaveRecord;
 struct VObj;
@@ -525,7 +525,7 @@ void CombatBehaviorAcquireItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* 
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }
-    sub_140875cb0(base + 8, apLoadGameBuffer);
+    CombatAcquireItem_LoadGame(base + 8, apLoadGameBuffer);
     AITimer_LoadGame(base + 0x28, apLoadGameBuffer);
     AITimer_LoadGame(base + 0x20, apLoadGameBuffer);
 }

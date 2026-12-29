@@ -3,6 +3,7 @@
 // sub_140db95c0: null-check a2, register via sub_140d1d920, vtable-dispatch allocation/callback with scratch guard, release refcount on v5.
 #include "types/GVClass_141a2c670.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140db95c0_stringContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -30,7 +31,7 @@ extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aba0(char* a, char* b);  // 1
 extern "C" char sub_140db95c0(long long* stringContext /* src: GUESS (medium) */, long long* pobj /* src: GUESS (medium) */) {
     if (!pobj)
         return 0;
-    GASNameFunction_AddConstMembers((void**)pobj, stringContext, (long long*)DAT_141a34660, 1);
+    GASNameFunction_AddConstMembers((void**)pobj, stringContext, (long long*)GASAsBroadcaster_FunctionTable, 1);
     char* obj = ((Struct_140db95c0_stringContext*)(*stringContext))->unk520;
     char* arrayMemory = (*(char* (**)(void*, unsigned int, int))(*(char**)obj + 0x50))(obj, 0x98, 0);
     GVClass_141a2c670* arrayObject;

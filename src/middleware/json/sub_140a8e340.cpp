@@ -13,6 +13,7 @@ extern "C" long long* std_write_82b80(long long* os, const char* s);  // 140382b
 #include <stdlib.h>
 #include <string.h>
 #include "types/JsonNode.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140a8e340_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -186,7 +187,7 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* a1, const char* a2, const ch
     }
 
     // Not found: value_type(actualKey, Value::null) inserted at the hint.
-    char* nullValue = DAT_14325a7f0;
+    char* nullValue = Json_Value_nullRef;
     struct {
         CZString key;
         char value[0x30];

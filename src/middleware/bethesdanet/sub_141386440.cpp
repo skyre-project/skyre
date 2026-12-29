@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141386440_t) == 0xC, "Struct_141386440_t layout");
 }
 
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" void* bnet_SessionOperation_ctor(void* obj, void* pair);  // 141386490
+extern "C" void* bnet_UserProcessor_ctor_86490(void* obj, void* pair);  // 141386490
 
 struct PairTmp {
     void* a;
@@ -32,5 +32,5 @@ extern "C" void* sub_141386440(void** a1) {
     }
     v.b = a1[1];
     v.a = a1[0];
-    return bnet_SessionOperation_ctor(obj, &v);
+    return bnet_UserProcessor_ctor_86490(obj, &v);
 }

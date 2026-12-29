@@ -4,6 +4,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASSelection.h"
 #include <windows.h>
+#include "global_names.h"
 extern "C" char DAT_141a36760[];
 extern "C" char DAT_141a367a8[];
 extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
@@ -11,8 +12,8 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 
 extern "C" void** sub_140dc3c70(GASSelection* self, GASEnvironment* environment) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
-    ((void**)self)[0] = DAT_141a36760;
-    self->unk20 = DAT_141a367a8;
+    ((void**)self)[0] = GASSelection_vftable;
+    self->unk20 = GASSelection_vftable_GASObjectInterface;
     unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x15);
     char* vp = (char*)self->unk20;
     (*(void (**)(void*, char*, unsigned long long))(vp + 0x68))(&self->unk20, (char*)&environment->StringContext_pContext, prototype);

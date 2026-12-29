@@ -52,7 +52,7 @@ extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" void sub_1409b9000(void* p);
+extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* p);  // 1409b9000
 
 namespace {
 struct LockRel {
@@ -103,7 +103,7 @@ extern "C" long long sub_1409b4f30(Struct_1409b4dd0* self /* src: GUESS (medium)
                 if (refCount) {
                     entry = node->unk08;
                     _InterlockedIncrement(refCount);
-                    sub_1409b9000(0);
+                    BSTSmartPointerIntrusiveRefCount_Release_b9000(0);
                     value = (Struct_1409b4f30_value*)entry->unk10;
                     lockPtr = lockGuard.p;
                     if (value) {
@@ -126,6 +126,6 @@ LABEL_10:
     else
         fallbackSrc = (char**)GetEmptyUserEvent();
     BSFixedString_assign_b11e0(fallbackOut, fallbackSrc);
-    sub_1409b9000(entry);
+    BSTSmartPointerIntrusiveRefCount_Release_b9000(entry);
     return found;  // src: GUESS (low)
 }

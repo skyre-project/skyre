@@ -18,7 +18,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140d7d5b0(Struct_140d7d5b0_self* self, char flags) {
     GFxShapeWithStyles_dtor(&self->unk20);
-    self->unk00 = DAT_141a2b938;
+    self->unk00 = GFxResource_vftable;
     if (flags & 1) {
         if (!(flags & 4)) {
             GMemoryHeap* mm = GMemory_pGlobalHeap;

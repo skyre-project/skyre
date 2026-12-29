@@ -6,11 +6,11 @@ struct Opaque_140ce17e0_second;
 // Opaque_140ce17e0_first: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce17e0_first;
 
-extern "C" void*** sub_140ce1760();
+extern "C" void*** BSCoreMessage_QInstance();  // 140ce1760
 
 // Varargs are captured with va_start but never read; the callee takes no arguments.
 extern "C" void*** sub_140ce17e0(Opaque_140ce17e0_first* first /* src: GUESS (low) */, Opaque_140ce17e0_second* second /* src: GUESS (low) */, ...) {
     va_list ap;
     va_start(ap, second);
-    return sub_140ce1760();
+    return BSCoreMessage_QInstance();
 }

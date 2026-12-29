@@ -4,7 +4,7 @@
 extern "C" void std_Partition_by_median_guess_unchecked_bnet_JsonNode(void** out2, void* first, void* last, unsigned char pred);  // 141473c20
 extern "C" void* std_Insertion_sort_unchecked_bnet_JsonNode(void* first, void* last, unsigned char pred);  // 141473810
 extern "C" void std_Pop_heap_hole_by_index_bnet_JsonNode(void* first, long long hole, long long n, void* val, unsigned char pred);  // 1414746a0
-extern "C" void sub_141343410(void* p);
+extern "C" void bnet_JsonNode_ClearChildren(void* p);  // 141343410
 
 namespace {
 struct Elem {
@@ -15,7 +15,7 @@ struct Elem {
 // Move-out temp; the sub-object at q[4] needs its destructor routine run on scope exit.
 struct Tmp {
     Elem e;
-    ~Tmp() { sub_141343410(&e.q[4]); }
+    ~Tmp() { bnet_JsonNode_ClearChildren(&e.q[4]); }
 };
 
 __forceinline void moveTo(Tmp& t, Elem& s) {

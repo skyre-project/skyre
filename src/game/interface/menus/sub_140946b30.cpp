@@ -1,4 +1,4 @@
-// name: GetThreadSafeSingleton  // src: GUESS (confidence: low) (guarded magic-static init, returns global at DAT_143257e90, registers atexit teardown)
+// name: SoulGemsUsed::QEventSource  // src: LE_MAP (matched by reading the code, confidence: high: static event source fired after recharging with a soul gem; LE map has it in InventoryMenu)
 // sub_140946b30: thread-safe magic-static accessor for the three-pair global at DAT_143257e90 (qword handle +
 // dword state, x3, then a qword and a byte, guard at DAT_143257ee8); registers the teardown thunk
 // sub_1417a7190 with atexit. Same shape as sub_140905840 for a sibling singleton.

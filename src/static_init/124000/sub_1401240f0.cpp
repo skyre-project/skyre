@@ -23,15 +23,15 @@ static_assert(sizeof(Struct_1401240f0_a1) == 0x48, "Struct_1401240f0_a1 layout")
 struct Str { union { char* p; char buf[16]; }; size_t size; size_t cap; };
 struct Node { char links[0x20]; Str key; };
 
-extern "C" void sub_140124460(void* a1, Node** out, Str* key);
-extern "C" Node* sub_140125820(void* a1, Str* a2, Node** out);
+extern "C" void std_Tree_lower_bound(void* a1, Node** out, Str* key);  // 140124460
+extern "C" Node* std_Tree_Buynode_25820(void* a1, Str* a2, Node** out);  // 140125820
 extern "C" Node** std_Tree_Emplace_hint_unique(void* a1, Node** out, Node* where, Str* key, Node* nn);  // 140125880
 extern "C" int crt_memcmp(const void* a, const void* b, size_t n);  // 1415a9804
 extern "C" Node* DAT_14369ae40;
 
 // map find-or-insert by string key: returns value slot (node+0x40)
 extern "C" size_t* sub_1401240f0(Struct_1401240f0_a1* a1, Str* a2) {
-    sub_140124460(a1, (Node**)&a1, a2);
+    std_Tree_lower_bound(a1, (Node**)&a1, a2);
     Node* n = (Node*)a1;
     if (n == g_pMapNode)
         goto insert;
@@ -53,7 +53,7 @@ extern "C" size_t* sub_1401240f0(Struct_1401240f0_a1* a1, Str* a2) {
 insert:
     a1 = (Struct_1401240f0_a1*)a2;
     {
-        Node* nn = sub_140125820(0, a2, (Node**)&a1);
+        Node* nn = std_Tree_Buynode_25820(0, a2, (Node**)&a1);
         std_Tree_Emplace_hint_unique(0, (Node**)&a1, n, &nn->key, nn);  // src: GUESS (confidence: low) (read off the code: member Node)
     }
     return (size_t*)&a1->unk40;

@@ -1,4 +1,4 @@
-// name: GetCodedResultList  // src: GUESS (confidence: low) (zero-inits local vector, calls optional global hook with code, &vec, then frees vector; callers are )
+// name: SendMarketplaceEvent  // src: GUESS (confidence: medium) (calls the global marketplace event hook with a code and an empty argument vector)
 // sub_1415c1c10 -- dispatcher (sibling of sub_1415c1cc0): zero-inits a local 3-word vector,
 // forwards (code, &vec) to the optional global hook DAT_14369ae98, then frees the vector
 // (MSVC big-block aware deallocate: blocks >= 0x1000 bytes carry the real pointer before them).

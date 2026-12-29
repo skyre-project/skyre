@@ -18,7 +18,7 @@ struct Struct_14042e7c0_cur {
 static_assert(sizeof(Struct_14042e7c0_cur) == 0x18, "Struct_14042e7c0_cur layout");
 }
 
-extern "C" unsigned int sub_14042e280(void* a1, void* a2, const char* a3, void* a4, void* out);
+extern "C" unsigned int BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_OpenEntryStream(void* a1, void* a2, const char* a3, void* a4, void* out);  // 14042e280
 extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* slot, void* newv, void* expected);  // 140151e20
 extern "C" void BSFaceGenDB_TRI_DBTraits_Create(void* a1, const char* name, void* a3, void* out);  // 140427a20
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -42,7 +42,7 @@ extern "C" unsigned int sub_14042e7c0(Struct_14042cd50* self /* src: GUESS (low)
     acquired = 0;
     if (flags == 0x10000000) {
         // Fast path: resolve the entry directly without taking the holder refcount.
-        status = sub_14042e280(self, holder, (const char*)nameIn, self->unk160, (void**)&acquired);  // src: GUESS (low)
+        status = BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_OpenEntryStream(self, holder, (const char*)nameIn, self->unk160, (void**)&acquired);  // src: GUESS (low)
     } else {
         // Take a reference on the holder's object (+0x10 refcount, 0x1000 per ref) before acquiring the slot.
         cur = (Struct_14042e7c0_cur*)holder->unk20;

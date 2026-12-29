@@ -140,12 +140,12 @@ extern "C" void sub_1407416b0(char* a1);
 extern "C" void ItemList_ClearItems(char* a1);  // 140904f70
 extern "C" void* ItemList_GetSelectedEntry(ItemList* a1);  // 140905370
 extern "C" bool Inventory3DManager_ToggleItemZoom(char* a1);  // 14093e2a0
-extern "C" bool sub_140940f50(void* a1);
+extern "C" bool InventoryListUtils_CanFavorite(void* a1);  // 140940f50
 extern "C" bool ItemMenu_InvokeSelectCategory(void* a1, double a2);  // 140942370
-extern "C" double sub_140942450(void* a1);
+extern "C" double GetItemCategoryIndex(void* a1);  // 140942450
 extern "C" void InventoryMenu_SetCategoriesList(char* a1);  // 140945050
 extern "C" void InventoryMenu_RestoreSavedIndices(char* a1);  // 140945e20
-extern "C" void* sub_140947110(char* a1, void** a2);
+extern "C" void* ItemCard_ctor(char* a1, void** a2);  // 140947110
 extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* a1, void** a2);  // 140966cc0
 extern "C" void TutorialMenu_OpenTutorialMenu(int a1);  // 140987240
 extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
@@ -317,7 +317,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         *(char**)&this->itemList = (char*)listData;
 
         Opaque_140942b80_v9* cardStorage = (Opaque_140942b80_v9*)MemoryManager_Allocate_0b9f0(0x40);
-        void* newCard = cardStorage ? sub_140947110((char*)cardStorage, &this->uiMovie) : nullptr;
+        void* newCard = cardStorage ? ItemCard_ctor((char*)cardStorage, &this->uiMovie) : nullptr;
         *(void**)&this->itemCard = newCard;
 
         MenuItemEntry* barStorage = (MenuItemEntry*)MemoryManager_Allocate_0b9f0(0x18);
@@ -408,7 +408,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         if (eventKey == (void*)uis->yButton.data) {
             InventoryEntryData* selectedEntry = (InventoryEntryData*)ItemList_GetSelectedEntry(this->itemList);
             if (selectedEntry) {
-                if (sub_140940f50(selectedEntry->object)) {
+                if (InventoryListUtils_CanFavorite(selectedEntry->object)) {
                     InventoryChanges* playerChanges = (InventoryChanges*)TESObjectREFR_GetInventoryChanges(g_pPlayer);
                     Opaque_140228c60_found* favoriteExtra = (Opaque_140228c60_found*)selectedEntry->GetFavoriteExtraList();
                     if (selectedEntry->GetFavoriteExtraList()) {
@@ -549,7 +549,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         Struct_140942b80_v35* uiMessageInfo = (Struct_140942b80_v35*)*(char**)&msg->data;
         if (!uiMessageInfo)
             break;
-        double userEventIndex = sub_140942450(&uiMessageInfo->unk10);
+        double userEventIndex = GetItemCategoryIndex(&uiMessageInfo->unk10);
         unsigned char isHandled = 1;
         if (userEventIndex != kDouble_Neg1) {
             isHandled = ItemMenu_InvokeSelectCategory(&this->root, userEventIndex - kDouble_10);

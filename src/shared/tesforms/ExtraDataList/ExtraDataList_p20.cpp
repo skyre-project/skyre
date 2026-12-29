@@ -141,7 +141,7 @@ extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0: write-l
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520: write-lock leave
 extern "C" void TESFileChunkBuffer_ctor(void* reader, void* file);  // 1401ceac0: buffer reader ctor
 extern "C" void TESFileChunkBuffer_dtor(void* reader);  // 1401cec10: buffer reader dtor
-extern "C" void sub_1401cec70(void* reader, void* vec3);  // reader: read a 12-byte vector
+extern "C" void TESFileChunkBuffer_ReadPoint3(void* reader, void* vec3);  // 1401cec70: reader: read a 12-byte vector
 extern "C" extern "C" void MemoryManager_AutoScrapBuffer_ctor(void** buf, unsigned long long, unsigned long long);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void** buf);  // 140cddfd0
 extern "C" void TESForm_AddCompileIndex(void* idPtr, ...);  // 1401e6d00: remap a saved form id
@@ -205,7 +205,7 @@ extern "C" void ExtraDataList_SetHealthPercent(void* list, float v);  // 140170c
 extern "C" extern "C" void ExtraDataList_SetMultiBoundRef(char* list, long long val);  // 14016a640
 extern "C" void ExtraDataList_SetLinkedRef(void* list, unsigned long long a, unsigned long long b);  // 1401675c0
 extern "C" extern "C" void ExtraDataList_SetLocationRefType(char* list, long long val);  // 140166d20
-extern "C" void sub_140170980(void* list, unsigned v);  // 140166d20
+extern "C" void ExtraDataList_SetActionFlag(void* list, unsigned v);  // 140170980: 140166d20
 extern "C" void ExtraDataList_SetHealth(void* list, float v);  // 140160630
 extern "C" void ExtraDataList_SetCount(void* list, short v);  // 140160760
 extern "C" void ExtraDataList_SetWaterType(void* list, unsigned v);  // 1401669d0
@@ -351,7 +351,7 @@ struct Struct_140165ad0_found {
 };
 static_assert(sizeof(Struct_140165ad0_found) == 0x20, "Struct_140165ad0_found layout");
 }
-extern "C" void sub_14017f180(char* self, unsigned* a, int b, Opaque_14017f180_callbackArg* c);
+extern "C" void BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(char* self, unsigned* a, int b, Opaque_14017f180_callbackArg* c);
 // 140ce3520
 namespace {
 extern "C" __declspec(thread) unsigned g_tlsTag;
@@ -978,7 +978,7 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
             id = t;
             r.cur = r.cur + 1;
         }
-        sub_1401cec70(&r, &vec);
+        TESFileChunkBuffer_ReadPoint3(&r, &vec);
         unsigned* nx = r.cur + 1;
         if ((char*)nx <= end) {
             vec.rot = *r.cur;
@@ -1301,7 +1301,7 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
     }
     case 0x54434158: {  // 'XACT'
         READ32(v);
-        sub_140170980(((char*)this), v);
+        ExtraDataList_SetActionFlag(((char*)this), v);
         break;
     }
     case 0x544c4858: {  // 'XHLT'
@@ -1635,7 +1635,7 @@ void ExtraDataList::RemoveEnableStateChild(unsigned* requestFlags /* src: GUESS 
     if (*requestFlags) {
         Struct_140165ad0_found* found = (Struct_140165ad0_found*)((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)(self, 0x37);  // src: GUESS (medium)
         if (found) {
-            sub_14017f180((char*)&found->unk10, requestFlags, 0, 0);
+            BSSimpleList_BSPointerHandle_TESObjectREFR_Remove((char*)&found->unk10, requestFlags, 0, 0);
             if (!found->unk18 && !found->unk10) {
                 ExtraDataList_RemoveExtra(self, found, true);
             }
@@ -1669,7 +1669,7 @@ void ExtraDataList::RemoveDroppedItem(long long handleRef /* src: GUESS (low) */
     if (handleObj) {
         Struct_1401664d0_entry* entry = (Struct_1401664d0_entry*)((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)(self, 0x39);  // src: GUESS (low)
         if (entry) {
-            ((void (*)(char* a, void* b, int c, Opaque_14017f180_callbackArg* d))sub_14017f180)((char*)&entry->unk10, (void*)handleRef, 0, 0);
+            ((void (*)(char* a, void* b, int c, Opaque_14017f180_callbackArg* d))BSSimpleList_BSPointerHandle_TESObjectREFR_Remove)((char*)&entry->unk10, (void*)handleRef, 0, 0);
             if (!entry->unk18 && !entry->unk10)
                 ExtraDataList_RemoveExtra(self, entry, true);
         }
@@ -1745,7 +1745,7 @@ long long ExtraDataList::RemoveRoomLinkedPortalRef(long long extra /* src: GUESS
     if (found) {
         long long target = (long long)found->data;  // src: GUESS (medium)
         if (target)
-            ret = ((long long (*)(long long, long long, unsigned long long, unsigned long long))sub_14017f180)(target, extra, 0, 0);  // src: GUESS (low)
+            ret = ((long long (*)(long long, long long, unsigned long long, unsigned long long))BSSimpleList_BSPointerHandle_TESObjectREFR_Remove)(target, extra, 0, 0);  // src: GUESS (low)
     }
     return ret;  // src: GUESS (low)
 }

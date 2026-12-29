@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140582b90_DAT_143210e40) == 0x10, "Struct_140582b90_
 // Opaque_140582850_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140582850_entry;
 extern "C" char DAT_143210e40[];
-extern "C" bool sub_140583570(const void* elem, const char* a1);
+extern "C" bool BSString_EqualsNoCase(const void* elem, const char* a1);  // 140583570
 
 extern "C" void* sub_140582b90(void* key /* src: GUESS (low) */) {
     void** cur = *(void***)g_StaticVector_Destroy_vector;  // src: GUESS (medium) iterator over the array
@@ -23,7 +23,7 @@ extern "C" void* sub_140582b90(void* key /* src: GUESS (low) */) {
         return 0;
     while (1) {
         found = (Opaque_140582850_entry*)*cur;
-        if (sub_140583570(*cur, (const char*)key))
+        if (BSString_EqualsNoCase(*cur, (const char*)key))
             break;
         if (++cur == (void**)((Struct_140582b90_DAT_143210e40*)g_StaticVector_Destroy_vector)->unk08)
             return 0;

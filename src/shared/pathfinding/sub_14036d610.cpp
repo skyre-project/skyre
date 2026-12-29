@@ -1,4 +1,4 @@
-// name: PathingRequest::~PathingRequest  // src: GUESS (confidence: low) (dtor releasing refcounted array at +0x28 and freeing two BSTArray buffers; owner class is a guess)
+// name: BSScrapNavmeshInfoPath::~BSScrapNavmeshInfoPath  // src: GUESS (confidence: high) (always paired with BSScrapNavmeshInfoPath's constructor; releases the doors and both scrap arrays)
 // sub_14036d610 -- dtor of an object holding two BSTArrays: releases every NiPointer-like element of the array at
 // +0x28 (count at +0x38; refcount at obj+8, vtable slot 0 deleting-dtor on last release), frees both buffers and
 // destroys the array members.

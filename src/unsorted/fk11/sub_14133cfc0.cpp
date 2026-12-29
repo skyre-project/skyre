@@ -74,7 +74,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 extern "C" BSPlatform__BSUserContent* BSPlatform_BSUserContent_ctor_5cf90(BSPlatform__BSUserContent* a1, void* a2, int aw3, int aw4);  // 14125cf90
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(void* self);  // 14125d0f0
 extern "C" bool bnet_IsForThisPlatform(const void* a1);  // 1412b4760
-extern "C" char sub_14125d340(void* self);
+extern "C" char BSPlatform_BSUserContent_IsDownloaded(void* self);  // 14125d340
 extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* dst, const void* src);  // 140584ba0
 
 struct IAllocatorFunctor {
@@ -145,7 +145,7 @@ extern "C" bool sub_14133cfc0(Struct_14133cfc0_a1* target /* src: GUESS (low) */
                 StrView sv_copy = sv;
                 if (bnet_IsForThisPlatform(&sv_copy)) {
                     ScopedUserContent temp((char*)cur);
-                    if (sub_14125d340(&temp.uc)) {
+                    if (BSPlatform_BSUserContent_IsDownloaded(&temp.uc)) {
                         Struct_14133cfc0_arr* arr = (Struct_14133cfc0_arr*)&target->unk6C8;
                         unsigned idx;
                         {

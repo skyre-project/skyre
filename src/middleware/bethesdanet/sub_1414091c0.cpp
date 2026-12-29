@@ -20,6 +20,6 @@ extern "C" char* sub_1414091c0() {
     Struct_1414091c0_v0* v0 = (Struct_1414091c0_v0*)g_bnet_ModDetails_dtor_pItem(0x18);
     sub_141458770((char*)v0, (char*)4);
     v0->unk10 = 0;
-    v0->unk00 = DAT_141b10618;
+    v0->unk00 = bnet_CustomData_UInt32Value_vftable;
     return (char*)v0;
 }

@@ -70,7 +70,7 @@ struct AnimationStreamLoadGame : public IAnimationStreamRead {
     SKD_METHOD char LoadData(void* arQuaternion /* name src: FO4_PDB */);           // sub_1407d9530
     SKD_METHOD char ReadImpl(char* arTransform /* name src: FO4_PDB */);       // sub_1407d9560
     SKD_METHOD char TryRegisterWithRegistry(void* reg__p); // sub_140553230
-    SKD_METHOD bool LoadRecordList(void* scrapArray__p, void* context__p); // sub_140bea4f0
+    SKD_METHOD bool LoadAnimationIDs(void* scrapArray__p, void* context__p); // sub_140bea4f0
     SKD_METHOD void sub_140bd58f0(clib::BSTScatterTable* map /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */); // sub_140bd58f0
 };
 

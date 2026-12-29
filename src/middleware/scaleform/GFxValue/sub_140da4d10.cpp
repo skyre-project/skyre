@@ -30,10 +30,10 @@ extern "C" void crt_global_delete();  // 141177a80
 
 // Constructs object at self (vtable setup, subobject init); flag bit0 triggers a virtual release, bit2 suppresses it.
 extern "C" GVClass_141a31360* sub_140da4d10(GVClass_141a31360* self, unsigned char flags) {
-    *(void**)self = DAT_141a31360;
-    self->unk20 = DAT_141a313a8;
+    *(void**)self = GASPrototype_GASColorTransformObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASColorTransformObject_vftable_20;
     Struct_140da4d10_r* r = (Struct_140da4d10_r*)((Struct_140da4d10_self*)self)->unk88;
-    r->unk00 = DAT_141a31450;
+    r->unk00 = GASPrototype_GASColorTransformObject_vftable_88;
     GASPrototypeBase_dtor((Rec*)r);
     GASObject_dtor((char*)self);
     if (flags & 1) {

@@ -240,7 +240,7 @@ extern "C" void NiMatrix3_FromEulerAnglesZXY(M3* out, float ax2, float ax3, floa
 extern "C" void bhkWorldObject_UpdateCFilter(bhkWorldObject* self);  // 141047ba0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
-extern "C" bool sub_1410542b0(unsigned int a1);
+extern "C" bool bhkUtilFunctions_GetMaterialIsStairs(unsigned int a1);  // 1410542b0
 extern "C" unsigned int bhkShape_func(void*** self, int idx);  // 141082f40
 extern "C" __int64 bhkRefObject_SetTransform(char* a1, void* a2);  // 1410873f0
 extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
@@ -419,6 +419,7 @@ unsigned long MovementAvoidBoxManager::Update() {
 
 // sub_1412110c0  name: MovementAvoidBoxManager::CheckAvoidBox  // src: FO4_PDB (?CheckAvoidBox@MovementAvoidBoxManager@@AEAA_NAEBVMovementAvoidBoxQuery@@AEAVResult@MovementAvoidBoxResultSignal@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_1412110c0: updates phantom shape/transform, queries hkpWorld body pairs, and resolves hit reference
+// sub_1410542b0  name: bhkUtilFunctions::GetMaterialIsStairs  // src: GUESS (confidence: high) (Asks the registered callback whether a material ID is stairs; used by stairs helper and avoid box test)
 char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */, void* hitResult__p) {
     SKD_FN(1412110c0);
     Struct_141210f20* self /* src: GUESS (low) */ = (Struct_141210f20*)this;
@@ -514,7 +515,7 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
                             unsigned int info = (key != 0xFFFFFFFFu)  // src: GUESS (low)
                                                     ? bhkShape_func((void***)shape, key)
                                                     : shape->materialID;
-                            if (blocked || !sub_1410542b0(info)) {
+                            if (blocked || !bhkUtilFunctions_GetMaterialIsStairs(info)) {
                                 blocked = true;
                             }
                         }

@@ -17,7 +17,7 @@ extern "C" void GFxLoadStates_delete_40be0(void* p, int f);  // 140d40be0
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GFxLoadQueueEntryMT_LoadXML* sub_140d40f50(GFxLoadQueueEntryMT_LoadXML* self, char flags) {
-    *(void**)self = DAT_141a2ada0;
+    *(void**)self = GFxLoadQueueEntryMT_LoadXML_vftable;
     Opaque_140d40f50_v4* loadStates = (Opaque_140d40f50_v4*)(self->pLoadStates);
     if (loadStates)
         RefCountImpl_Release(loadStates);
@@ -25,7 +25,7 @@ extern "C" GFxLoadQueueEntryMT_LoadXML* sub_140d40f50(GFxLoadQueueEntryMT_LoadXM
     if (task)
         RefCountImpl_Release(task);
     Opaque_140d40f50_v6* queueEntry = (Opaque_140d40f50_v6*)(self->pQueueEntry);
-    *(void**)self = DAT_141a2ad10;
+    *(void**)self = GFxLoadQueueEntryMT_vftable;
     if (queueEntry)
         GFxLoadStates_delete_40be0(queueEntry, 1);
     if ((flags & 1) != 0) {

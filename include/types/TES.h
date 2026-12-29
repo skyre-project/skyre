@@ -288,7 +288,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     SKD_METHOD void ClearSimpleListItems();             // sub_1401a4900
     SKD_METHOD void* GetThreadLocalSingleton(void* context__p, TESWorldSpace* cached /* src: GUESS (medium) */); // sub_1401a71c0
     SKD_METHOD long long ClearPersistentRef3DInLoadedCells(); // sub_1401a7320
-    SKD_METHOD void QueueEventIfValid(TESForm* form /* src: GUESS (high) */);     // sub_1401a73c0
+    SKD_METHOD void PreloadInterior(TESForm* form /* src: GUESS (high) */);     // sub_1401a73c0
     SKD_METHOD long long CleanupTemporaryParticleCache(); // sub_1401a9160
     static SKD_METHOD unsigned int RangedNodeVisibilityChangedCB(void* node__p, unsigned char includeHidden /* src: GUESS (medium) */); // sub_1401aa050
     SKD_METHOD bool FindFormInSphere(void* form__p, float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (high) */, void* outPtr__p); // sub_1401aa650

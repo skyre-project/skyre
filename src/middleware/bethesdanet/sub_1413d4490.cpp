@@ -1,4 +1,4 @@
-// name: AddQuotedTag  // src: GUESS (confidence: low) (puts quotation marks around a text and adds it to a list of at most ten)
+// name: bnet_AddMaskedField  // src: GUESS (confidence: medium) (adds a quoted field name to the list of fields that are hidden in logs)
 // Adds a text in quotation marks to a request's list. The list has room for ten; what comes later is left out.
 #include "bnet_b_fixed_string.h"
 #include "bnet_callback.h"

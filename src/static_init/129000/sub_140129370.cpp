@@ -1,4 +1,4 @@
-// name: CreateMapNode  // src: GUESS (confidence: low) (allocates a node via sub_1401296c0, zeroes flag at +0x18 and value at +0x28, copies key from **c)
+// name: std::_Tree::_Buynode  // src: GUESS (confidence: medium) (makes a map node with colour, key and zero value; map insert functions link it in)
 #include <intrin.h>
 
 namespace {

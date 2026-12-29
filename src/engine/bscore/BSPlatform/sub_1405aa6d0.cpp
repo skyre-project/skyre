@@ -26,10 +26,10 @@ static_assert(sizeof(Struct_1405aa6d0_vtbl) == 0x10, "Struct_1405aa6d0_vtbl layo
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
-extern "C" bool sub_140591b80(int v);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
+extern "C" bool BSPlatform_IsErrorResult(int v);  // 140591b80
 extern "C" long long sub_1405f56d0(void* a, unsigned b, void* c, void* d, long long e);
-extern "C" long long ReleaseSharedControlBlock_75800(void* self);
+extern "C" long long ReleaseSharedControlBlock_75800(void* self);  // 140575800
 extern "C" void MarketplaceMenu_ShowError(void* self, unsigned int v);  // 14057f5d0
 extern "C" void BSPlatform_UpdateContentEntry(void* a, void* b);  // 14058d610
 extern "C" void _invalid_parameter_noinfo_noreturn();
@@ -38,7 +38,7 @@ extern "C" void* DAT_1432049c0;
 extern "C" void* DAT_143211180;
 
 extern "C" char sub_1405aa6d0(Struct_140575800* holder /* src: GUESS (medium) */) {
-    if (!holder->unk00 || sub_140591b80((holder->unk00->unk18))) {
+    if (!holder->unk00 || BSPlatform_IsErrorResult((holder->unk00->unk18))) {
         Struct_1405aa6d0_ctrl* ctrl = (Struct_1405aa6d0_ctrl*)holder->unk08;  // src: GUESS (medium) control block of the holder
         if (ctrl) {
             volatile long* refCount = (volatile long*)&ctrl->unk08;  // src: GUESS (medium) strong count at +8
@@ -76,7 +76,7 @@ extern "C" char sub_1405aa6d0(Struct_140575800* holder /* src: GUESS (medium) */
         unsigned long long begin = 0;  // src: GUESS (low) start of a pointer range
         unsigned long long range[2] = {0, 0};  // src: GUESS (low) begin/end pair
         unsigned flagMask = (state != 0x91) ? 0xfffffff8u : 0xfffffffcu;  // src: GUESS (low)
-        sub_1415bb460(0x3B, &begin, flagMask);
+        BSPlatform_DispatchListenerEvent(0x3B, &begin, flagMask);
         unsigned long long base = begin;  // src: GUESS (low)
         if (begin) {
             if ((unsigned long long)(8 * ((range[1] - begin) >> 3)) >= 0x1000) {

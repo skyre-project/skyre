@@ -87,7 +87,7 @@ extern "C" unsigned long long* sub_140d3e040(GFxLoadQueueEntryMT_LoadVars* self 
     ((unsigned long long*)self)[4] = (unsigned long long)ownerObj;
     ((unsigned long long*)self)[1] = 0;
     ((unsigned long long*)self)[2] = 0;
-    ((unsigned long long*)self)[0] = (unsigned long long)DAT_141a2ad70;
+    ((unsigned long long*)self)[0] = (unsigned long long)GFxLoadQueueEntryMT_LoadVars_vftable;
     ((unsigned long long*)self)[5] = 0;
     ((unsigned long long*)self)[6] = 0;
     MMAllocFn allocFn = *(MMAllocFn*)&((Struct_140d3e040_GMemory_pGlobalHeap*)(*(char**)GMemory_pGlobalHeap))->unk50[0];  // src: GUESS (medium)
@@ -121,7 +121,7 @@ extern "C" unsigned long long* sub_140d3e040(GFxLoadQueueEntryMT_LoadVars* self 
         Struct_140d3e040_obj48* obj48 = (Struct_140d3e040_obj48*)block48;  // src: GUESS (medium)
         void* prevSub = (void*)((unsigned long long*)self)[6];  // src: GUESS (medium)
         obj48->unk00 = GRefCountImplCore_vftable;
-        *(void* volatile*)&obj48->unk00 = (void*)DAT_141a2aa40;
+        *(void* volatile*)&obj48->unk00 = (void*)GFxTask_vftable;
         obj48->unk08 = 1;
         obj48->unk10 = 0x20001;
         obj48->unk00 = DAT_141a2ad58;

@@ -2,6 +2,7 @@
 // Makes the callback that stays with a request, from the one the caller gave. The request answers with up to four pieces of data, or
 // with a message.
 #include "bnet_b_callback_copy.h"
+#include "global_names.h"
 
 struct Piece {
     const void* data;                   // 00
@@ -31,7 +32,7 @@ extern "C" bnet::OwnedPointer* sub_141482dd0(const Callback* callback, bnet::Own
         result->error = 0;
         bnet::SetEmpty(&result->message);
     };
-    result->object = bnet::CopyCallback(callback, DAT_141b20c68, DAT_141b20c80, clear);
+    result->object = bnet::CopyCallback(callback, DAT_141b20c68, bnet_Callback_DecryptResult_vftable, clear);
     result->deleter = bnet_DeleteObject_7dde0;
     return result;
 }

@@ -9,6 +9,6 @@ extern "C" void* sub_14145e520(void** a1) {
     void* r = g_bnet_ModDetails_dtor_pItem(0x10);
     *(char**)r = DAT_141b1d9c0;
     ((void**)r)[1] = *a1;
-    *(char**)r = DAT_141b1d9e0;
+    *(char**)r = bnet_std_Functional_WebSocket_OnReceive_vftable;
     return r;
 }

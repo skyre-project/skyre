@@ -95,11 +95,11 @@ static_assert(sizeof(Struct_140593a00_refs) == 0x10, "Struct_140593a00_refs layo
 struct Rec;
 extern "C" char DAT_141b58020[];
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" Rec* sub_140ce7930(Rec* self, int id, void* a3, void* a4);
+extern "C" Rec* BSPlatform_ContentVersion_ctor(Rec* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" bool sub_140ce7d10(int* a1, int a2, char* a3);
-extern "C" bool sub_140ce8260(char* a, char* b);
+extern "C" bool IsVersionNewer(char* a, char* b);  // 140ce8260
 extern "C" unsigned BSTArray_AppendAndInitElement(char* a1, void* a2);  // 140585a50
 extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int id, char* p, unsigned int v, bool b);  // 140587640
 namespace {
@@ -122,7 +122,7 @@ struct Struct_140594480_pair {
 };
 static_assert(sizeof(Struct_140594480_pair) == 0x10, "Struct_140594480_pair layout");
 }
-extern "C" long long BSTreeClear(void);
+extern "C" long long BSTreeClear(void);  // 14058b0d0
 extern "C" long long DAT_143210e80;
 
 // sub_140591c70  name: ScanManagerEntriesForErrorCode  // src: GUESS (confidence: low) (iterates manager entries, filters by predicate, reads code at +0x18, excludes 0xBE/0x99, forwards to)
@@ -221,13 +221,13 @@ bool MarketplaceDataProducer::sub_140593a00(void* refs__p) {
         BSPlatform__BSUserContent* subobj = (BSPlatform__BSUserContent*)&obj->unk38;  // src: GUESS (low)
         char keyRec[24];  // src: GUESS (low)
         char otherRec[32];  // src: GUESS (low)
-        sub_140ce7930((Rec*)keyRec, 0, nullptr, nullptr);
+        BSPlatform_ContentVersion_ctor((Rec*)keyRec, 0, nullptr, nullptr);
         const char* keyStr = str_Empty_19;  // src: GUESS (low)
         if (obj->unk28)
             keyStr = (const char*)obj->unk28;
         sub_140ce7d10((int*)keyRec, obj->unk24, (char*)keyStr);
         Rec_ctor_e7ac0((Rec*)otherRec, (const Rec*)&subobj->version[0]);
-        bool matched = sub_140ce8260(otherRec, keyRec);  // src: GUESS (medium)
+        bool matched = IsVersionNewer(otherRec, keyRec);  // src: GUESS (medium)
         FreeBlockAndNull_Member08(otherRec);
         if (matched)
             BSTArray_AppendAndInitElement((char*)&this->unk18.data, subobj);
@@ -263,7 +263,7 @@ bool MarketplaceDataProducer::sub_140593a00(void* refs__p) {
     return isKnownType;  // src: GUESS (low)
 }
 
-// sub_140594480  name: ReleaseTaggedObjectHandle  // src: GUESS (confidence: low) (switch on type tag at obj+0x18 returns a flag, then decrements a shared refcount block pair[1] and f)
+// sub_140594480  name: MarketplaceDataProducer::HandleContentResult  // src: GUESS (confidence: medium) (HandleEvent passes it content events; notifies user content on result 0 and returns whether the result code is accepted)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140594480: type-tag flag lookup, optional sub_140587640 call for tag 0, then release of a3[1] refcount block.
 __int64 MarketplaceDataProducer::sub_140594480(unsigned int flags /* src: GUESS (low) */, void* pair__p, char flag /* src: GUESS (low) */) {

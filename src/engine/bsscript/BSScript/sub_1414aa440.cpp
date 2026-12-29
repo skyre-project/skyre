@@ -1,4 +1,4 @@
-// name: BSScript::Internal::GetStaticEmptyName  // src: GUESS (confidence: low) (thread-safe magic-static init of a global copied from a source object, dtor registered via atexit; t)
+// name: BSScript::GetEmptyParamInfo  // src: GUESS (confidence: medium) (static pair of empty name and null type, returned when a parameter index is out of range)
 // sub_1414aa440: thread-safe magic-static accessor for the 0x1433d38e8 object (init once, register dtor).
 #include <intrin.h>
 #include "global_names.h"  // global names

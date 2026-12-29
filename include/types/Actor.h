@@ -770,7 +770,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD bool HasOutfitItems(TESForm* obj /* src: GUESS (medium) */); // sub_1402e7fc0
     SKD_METHOD void AddWornOutfit(TESForm* form /* src: GUESS (high) */, char flag /* src: GUESS (medium) */); // sub_1402e8070
     SKD_METHOD unsigned char IsLimbGone(int arg /* src: GUESS (low) */); // sub_1402ef760
-    SKD_METHOD bool QueryNodeIntersection(char* query /* src: GUESS (low) */, float* outFirst /* src: GUESS (low) */, float* outSecond /* src: GUESS (low) */, float* outThird /* src: GUESS (low) */, float* outFourth /* src: GUESS (low) */, float* outFifth /* src: GUESS (low) */, float* outSixth /* src: GUESS (low) */, float* outSeventh /* src: GUESS (low) */, unsigned int nodeId /* src: GUESS (medium) */); // sub_1403b94e0
+    SKD_METHOD bool GetAnimationEndPoint(char* query /* src: GUESS (low) */, float* outFirst /* src: GUESS (low) */, float* outSecond /* src: GUESS (low) */, float* outThird /* src: GUESS (low) */, float* outFourth /* src: GUESS (low) */, float* outFifth /* src: GUESS (low) */, float* outSixth /* src: GUESS (low) */, float* outSeventh /* src: GUESS (low) */, unsigned int nodeId /* src: GUESS (medium) */); // sub_1403b94e0
     SKD_METHOD bool CollectMatchingRefs(char* owner /* src: GUESS (low) */, char* ctx /* src: GUESS (low) */, float* rangeFirst /* src: GUESS (low) */, Opaque_1403b96d0_a5* rangeSecond /* src: GUESS (low) */, Opaque_1403b96d0_a6* rangeThird /* src: GUESS (low) */, Opaque_1403b96d0_a7* rangeFourth /* src: GUESS (low) */, Opaque_1403b96d0_a8* rangeFifth /* src: GUESS (low) */, Opaque_1403b96d0_a9* rangeSixth /* src: GUESS (low) */, Opaque_1403b96d0_a10* rangeSeventh /* src: GUESS (low) */, unsigned int id /* src: GUESS (medium) */); // sub_1403b96d0
     SKD_METHOD unsigned char sub_1403b9a20(Struct_1403b9a20* list /* src: GUESS (medium) */, Struct_140547a50* animSink /* src: GUESS (low) */, unsigned animId /* src: GUESS (low) */); // sub_1403b9a20
     SKD_METHOD int GetActorDetectedTarget(Actor* defender /* src: GUESS (low) */, float attackerVal /* src: GUESS (low) */, float defenderVal /* src: GUESS (low) */, int skillTier /* src: GUESS (low) */, int hitCount /* src: GUESS (low) */, int baseValue /* src: GUESS (low) */, float threshold /* src: GUESS (low) */, int scalar /* src: GUESS (low) */, int levelPct /* src: GUESS (low) */, char noBonus /* src: GUESS (low) */, float weight /* src: GUESS (low) */, unsigned char rankA /* src: GUESS (low) */, unsigned char armorRank /* src: GUESS (low) */, float rawMult /* src: GUESS (low) */, unsigned char flagV /* src: GUESS (low) */, unsigned char isStaggered /* src: GUESS (low) */, int count /* src: GUESS (low) */, int bonusCount /* src: GUESS (low) */, char isPower /* src: GUESS (low) */, unsigned char enchantLevel /* src: GUESS (low) */, int kind /* src: GUESS (low) */, float* outDamage /* src: GUESS (low) */, float* outCost /* src: GUESS (low) */, float* outBonus /* src: GUESS (low) */); // sub_14041cd90
@@ -810,7 +810,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void SetActionComplete(long long set /* src: GUESS (low) */);           // sub_140687c90
     SKD_METHOD void SetCommandState(char isActive /* src: GUESS (medium) */);      // sub_140687cd0
     SKD_METHOD void GetMissedPacks(Struct_1406af9d0* outList__p);       // sub_140689050
-    SKD_METHOD unsigned char IsRecordUsableByRace(TESObjectWEAP* rec, char ignore); // sub_14068ac70
+    SKD_METHOD unsigned char CanUseWeapon(TESObjectWEAP* rec, char ignore); // sub_14068ac70
     SKD_METHOD bool CanAttackActor(Actor* other /* src: GUESS (high) */); // sub_14068c060
     SKD_METHOD void MoveHavok();                        // sub_14068f2e0
     SKD_METHOD unsigned* GetCollisionFilter(unsigned* out /* src: GUESS (high) (result is written through *out) */);     // sub_140690be0
@@ -1149,7 +1149,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD float GetSpeedMultiplier();              // sub_1401649e0
     SKD_METHOD TESBoundObject* FindBestWeapon(TESNPC* query /* src: GUESS (low) */); // sub_1401e0de0
     SKD_METHOD bool RelayTargetAccepts();               // sub_1402e6a40
-    SKD_METHOD int UpdateTargetNodeLinks(int* handle /* src: GUESS (medium) */, long long altHandle /* src: GUESS (low) */); // sub_140304cf0
+    SKD_METHOD int Add(int* handle /* src: GUESS (medium) */, long long altHandle /* src: GUESS (low) */); // sub_140304cf0
     SKD_METHOD void AddValue_8d330(int skipCheck /* src: GUESS (medium) */, unsigned char count /* src: GUESS (medium) */, float** values /* src: GUESS (medium) */, float* scale /* src: GUESS (medium) */); // sub_14038d330
     SKD_METHOD void MultiplyValue_8d3a0(int flag /* src: GUESS (low) */, unsigned char count /* src: GUESS (medium) */, float** entries /* src: GUESS (medium) */, float* scale /* src: GUESS (low) */); // sub_14038d3a0
     SKD_METHOD int CalculateWeaponDamageBonus(Actor* ctx /* src: GUESS (low) */, float baseValue /* src: GUESS (low) */, int scaleFlag /* src: GUESS (low) */, float threshold /* src: GUESS (low) */, int pct /* src: GUESS (low) */, int mult /* src: GUESS (low) */, char skipFalloff /* src: GUESS (low) */, int unk9 /* src: GUESS (low) */, int unk10 /* src: GUESS (low) */, int level /* src: GUESS (low) */, int count /* src: GUESS (low) */, char isHeavy /* src: GUESS (low) */); // sub_14041d230
@@ -1218,7 +1218,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void PutItemInReference(TESBoundObject* item /* src: GUESS (medium) */, BaseExtraList* unused /* src: GUESS (low) */, TESObjectREFR* src /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int filter /* src: GUESS (low) */); // sub_14068a6c0
     SKD_METHOD void ProcessExtraDataList(Character* context /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */); // sub_14068a930
     SKD_METHOD char* GetExtraDataByIndex(int index /* src: GUESS (low) */); // sub_14068aae0
-    SKD_METHOD unsigned int ResolveArrowAttachment(TESAmmo* extra /* src: GUESS (low) */); // sub_14068ab20
+    SKD_METHOD unsigned int GetAmmoCount(TESAmmo* extra /* src: GUESS (low) */); // sub_14068ab20
     SKD_METHOD long long GetRelatedObjectValue(int value /* src: GUESS (low) */); // sub_14068ab50
     SKD_METHOD void* GetBestWeapon(int arg /* src: GUESS (low) */);   // sub_14068ab80
     SKD_METHOD long long GetExtraDataValue_14068ac40(); // sub_14068ac40
@@ -1350,10 +1350,10 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD __int64 SyncMovementControllerState(MovementMessageMovementTypeChange* other /* src: GUESS (low) */); // sub_1406a95a0
     SKD_METHOD long long ProcessActionRequest(void* actionData__p); // sub_1406a9600
     SKD_METHOD unsigned int OnApproachDoor(void* source__p);             // sub_1406a9700
-    SKD_METHOD long long DispatchHandlerByTypeId(MovementMessageMovementTypeChange* obj /* src: GUESS (low) */); // sub_1406a98a0
+    SKD_METHOD long long HandleMovementMessage(MovementMessageMovementTypeChange* obj /* src: GUESS (low) */); // sub_1406a98a0
     SKD_METHOD void SendPlacementRequest(unsigned int* formId /* src: GUESS (low) */, float* pos /* src: GUESS (low) */, float* rot /* src: GUESS (low) */, float scaleX /* src: GUESS (low) */, float scaleY /* src: GUESS (low) */); // sub_1406a9c90
     SKD_METHOD void ClearKeepOffsetFromActor_a9dd0();          // sub_1406a9dd0
-    SKD_METHOD char HasDefaultKeywordOrRaceFlag();      // sub_1406ab930
+    SKD_METHOD char UsesHorseControls();      // sub_1406ab930
     SKD_METHOD bool QMountCanEnterCombat();             // sub_1406abaa0
     SKD_METHOD long long SetCart(int* id /* src: GUESS (medium) */); // sub_1406abc00
     SKD_METHOD char InitiateMountPackage(Actor* a2);    // sub_1406abe40
@@ -1385,9 +1385,9 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void* UpdateSceneGraph();                // sub_1406afef0
     SKD_METHOD void ApplyCriticalStage();               // sub_140693a00
     SKD_METHOD int GetDamageLocation(NiNode* candidate /* src: GUESS (medium) */);     // sub_1406972a0
-    SKD_METHOD char HasExcludedNodeInHierarchy(void* obj__p, NiNode* ctxC /* src: GUESS (low) */); // sub_140697330
+    SKD_METHOD char IsSkinnedToLimb_97330(void* obj__p, NiNode* ctxC /* src: GUESS (low) */); // sub_140697330
     SKD_METHOD void TriggerPain(bool sendUpdate /* src: GUESS (low) */, bool checkSpecial /* src: GUESS (low) */);            // sub_14069bc90
-    SKD_METHOD void* GetWeaponPosition(bool firstPerson /* src: GUESS (low) */);  // sub_1406c9fa0
+    SKD_METHOD void* GetWeaponPosition_c9fa0(bool firstPerson /* src: GUESS (low) */);  // sub_1406c9fa0
     SKD_METHOD void DoWeaponKillForce(Actor* mode /* src: GUESS (low) */, float strength /* src: GUESS (low) */, float impulseScale /* src: GUESS (low) */, float* dir /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */, bool useWorldDir /* src: GUESS (low) */, Struct_1404048e0* ctx /* src: GUESS (low) */); // sub_1406cecb0
     SKD_METHOD unsigned int UpdateFlag0x2000();                 // sub_1406aff70
     SKD_METHOD bool CanPlayAnimationGraphAction();      // sub_1406b13d0
@@ -1395,7 +1395,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD float GetUpdateTimeSinceLastUpdate();    // sub_1406b3c40
     SKD_METHOD double ComputeTargetDesirability(Actor* ref /* src: GUESS (medium) */);    // sub_1406b3d80
     SKD_METHOD bool ShouldRotateToTrack();              // sub_1406b4a30
-    SKD_METHOD void UpdateMovementController_1406b5240(); // sub_1406b5240
+    SKD_METHOD void UpdateMovementType(); // sub_1406b5240
     SKD_METHOD long long UpdateSprinting_1406b5520();       // sub_1406b5520
     SKD_METHOD void IntegrateFactionArrays(unsigned* arOutArray /* name src: FO4_PDB */); // sub_1406b5e60
     SKD_METHOD Actor* FindFirstActorInRangeOfPos(bool skipAux /* src: GUESS (medium) */); // sub_1406b5f30
@@ -1405,12 +1405,12 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD long long Repath();                      // sub_1406b6a90
     SKD_METHOD void StartFlightActionEntry();           // sub_1406b6cb0
     SKD_METHOD long long GetKillEventSinkResult(void* key__p); // sub_1406b7130
-    static SKD_METHOD __int64 GetOutByteValue();        // sub_1406b7230
+    static SKD_METHOD __int64 NotifyOfHorseTheft();        // sub_1406b7230
     SKD_METHOD void ProcessExtraDataList_1406b7260();   // sub_1406b7260
     SKD_METHOD void QueueWornItemModels();              // sub_1406b72c0
-    SKD_METHOD void* ResetRefCountedEntries();          // sub_1406ba3b0
+    SKD_METHOD void* dtor();          // sub_1406ba3b0
     SKD_METHOD long long ReleaseThreadState();          // sub_1406bae20
-    SKD_METHOD unsigned char GetFlagUnderReadLock();    // sub_1406bdf20
+    SKD_METHOD unsigned char HasInteraction();    // sub_1406bdf20
     SKD_METHOD bool IsBeingRidden();                    // sub_1406be200
     SKD_METHOD bool IsActorValueDamaged(unsigned int index /* src: GUESS (low) */);   // sub_1406c44f0
     SKD_METHOD void ApplyActorValueDelta(int idx, float t); // sub_1406c47f0
@@ -1438,7 +1438,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void InitLightingPropertyPtr(BSFadeNode* node /* src: GUESS (medium) */);  // sub_140672750
     SKD_METHOD bool CanFly();                           // sub_140673bb0
     SKD_METHOD char IsHorse();                          // sub_1406ab8e0
-    SKD_METHOD bool IsAttacking();                      // sub_1406cbab0
+    SKD_METHOD bool IsAttackReady();                      // sub_1406cbab0
     SKD_METHOD bool CanBash();                          // sub_1406cbb70
     SKD_METHOD char CanPerformVoiceAction(int mode /* src: GUESS (low) */); // sub_1406cbc60
     SKD_METHOD unsigned char GetFixedStringBoolFlag();  // sub_1406cbd70
@@ -1484,13 +1484,13 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD char CanTargetActor(Actor* B /* src: GUESS (low) */); // sub_14071db80
     SKD_METHOD void RetargetProcessHandle(Actor* actor /* src: GUESS (medium) */, unsigned* handle /* src: GUESS (medium) */); // sub_140720440
     SKD_METHOD long long AreCombatTargetsInCombatantFaction(); // sub_1406c8d50
-    SKD_METHOD bhkNiCollisionObject* LookupObjectByFormattedName(void* obj__p, const char* str /* src: GUESS (medium) */); // sub_140736190
+    SKD_METHOD bhkNiCollisionObject* GetObjectByName(void* obj__p, const char* str /* src: GUESS (medium) */); // sub_140736190
     SKD_METHOD void sub_1407416b0();                    // sub_1407416b0
     SKD_METHOD void UpdateLookAtBlend();                // sub_14074a1a0
     SKD_METHOD unsigned ClampMovementModeForMount(unsigned mode /* src: GUESS (medium) */); // sub_14075e1b0
-    static SKD_METHOD long long SendActorEvent();       // sub_1407624c0
+    static SKD_METHOD long long NotifyOfPoisonedWeapon();       // sub_1407624c0
     static SKD_METHOD long long UpdatePlayerMount();    // sub_140762a20
-    static SKD_METHOD void PositionFormAtTrackedReference(); // sub_140762c30
+    static SKD_METHOD void CancelDragonLanding(); // sub_140762c30
     static SKD_METHOD char FlushDeferredUpdate();       // sub_140762ec0
     static SKD_METHOD long long UpdateMountState();     // sub_140762f00
     static SKD_METHOD unsigned long long CheckMountRestrictions(); // sub_140762fb0
@@ -1506,7 +1506,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void AddUniqueToFormArray(int* val /* src: GUESS (medium) */); // sub_1407baad0
     SKD_METHOD char SetProcessValue(unsigned* valueRef /* src: GUESS (low) */, char withHandle /* src: GUESS (low) */); // sub_1407cf580
     SKD_METHOD bool CanSendInteractionStopEvent(void* actionTarget__p, Struct_140547a50* dispatchArg /* src: GUESS (low) */); // sub_1407d9cd0
-    SKD_METHOD unsigned CollectMatchingChildRecordIDs(Actor* key /* src: GUESS (medium) */, void* out__p); // sub_140852300
+    SKD_METHOD unsigned GetActorsTargeting(Actor* key /* src: GUESS (medium) */, void* out__p); // sub_140852300
     SKD_METHOD float GetAmmoSpeedMultiplier(BGSProjectile* item /* src: GUESS (low) */); // sub_140867610
     SKD_METHOD unsigned int TraceProjectilePath(BGSProjectile* a2, float a3, float* a4, float* a5, float* a6, void* a7__p, float* a8); // sub_1408683c0
     SKD_METHOD bool HasLineOfSight_1408689e0(Actor* target /* src: GUESS (medium) */, float* startOffset /* src: GUESS (medium) */, float* endOffset /* src: GUESS (medium) */, int layerParam /* src: GUESS (medium) */); // sub_1408689e0
@@ -1521,7 +1521,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void ReleaseEquippedHandle(unsigned int slot /* src: GUESS (low) */, long long* equippedHandle /* src: GUESS (medium) */); // sub_1402f63c0
     SKD_METHOD unsigned char MatchScrapName(TESIdleForm* source /* src: GUESS (medium) */, Struct_140547a50* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */); // sub_1403b98d0
     SKD_METHOD float GetScaledValue(float arg /* src: GUESS (low) */); // sub_140420a20
-    SKD_METHOD unsigned char InvokeOnProvidedObject(void* ctx__p, unsigned id /* src: GUESS (low) id forwarded to callee */, Struct_140547a50* extra /* src: GUESS (low) passed through to callee */); // sub_140547910
+    SKD_METHOD unsigned char GetClipInfoFromEvent(void* ctx__p, unsigned id /* src: GUESS (low) id forwarded to callee */, Struct_140547a50* extra /* src: GUESS (low) passed through to callee */); // sub_140547910
     SKD_METHOD unsigned char VisitActiveEffects();      // sub_1405d18b0
     SKD_METHOD unsigned int FightsInWater();                        // sub_140673b60
     SKD_METHOD bool IsFightingOrAlarmed();              // sub_1406744d0
@@ -1575,15 +1575,15 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD bool CanMove();                             // sub_1406878c0
     SKD_METHOD unsigned GetDesiredProcessLevel();       // sub_140688e40
     SKD_METHOD void AlertAccompanyToPackageChange(void*, void*, void*); // sub_14068bf00
-    SKD_METHOD float GetMovementSpeed_14068c020();      // sub_14068c020
+    SKD_METHOD float GetCachedDPS();      // sub_14068c020
     SKD_METHOD void** InitiatePickPocketWarning(TESObjectREFR* targetRef /* src: GUESS (low) */); // sub_140690940
     SKD_METHOD char CanActivate_140690b60();            // sub_140690b60
     SKD_METHOD long long SetProcessCachedFloat(float value /* src: GUESS (high) */); // sub_1406925f0
     SKD_METHOD long long RemoveEnemyFlagFromAllFactions(); // sub_14069d340
     SKD_METHOD unsigned SetInDialogueFlag(char on /* src: GUESS (medium) */); // sub_1406a02f0
     SKD_METHOD unsigned SetSpaceTransitionFlag(char on /* src: GUESS (medium) */); // sub_1406a0350
-    SKD_METHOD void SetFlag04000000(bool set /* src: GUESS (high) */); // sub_1406a0380
-    SKD_METHOD char IsRaceFlag0x200Set();               // sub_1406a03b0
+    SKD_METHOD void SetNotShowOnStealthMeter(bool set /* src: GUESS (high) */); // sub_1406a0380
+    SKD_METHOD char IsImmobile();               // sub_1406a03b0
     SKD_METHOD bool CanChildUseObject(TESObjectREFR* refr /* src: GUESS (medium) */); // sub_1406a03d0
     SKD_METHOD bool IsInSpecialMovementState();         // sub_1406a1120
     SKD_METHOD bool IsinDialogue();                     // sub_1406a15e0
@@ -1742,7 +1742,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void SetFlag6AndReset3D(bool enable);    // sub_140741980
     SKD_METHOD void SetMountedFlag(bool flag);          // sub_140756c10
     SKD_METHOD void DecrementCounterAndNotify();        // sub_140757ed0
-    SKD_METHOD void ResetMountGraphVariable(bool suppressCall /* src: GUESS (low) */); // sub_14075e0d0
+    SKD_METHOD void SetMountInjured(bool suppressCall /* src: GUESS (low) */); // sub_14075e0d0
     SKD_METHOD unsigned long long UpdateRagdollConstraints(); // sub_1407dc760
     SKD_METHOD bool IsAngryWithPlayer();                // sub_140690eb0
     SKD_METHOD unsigned char CalculateLOS_1409d19f0(TESObjectREFR* reference, bool* out /* src: GUESS (medium) */); // sub_1409d19f0

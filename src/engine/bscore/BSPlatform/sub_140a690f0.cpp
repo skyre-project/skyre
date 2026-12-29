@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_140a690f0_rec) == 0x28, "Struct_140a690f0_rec layout
 
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" Struct_140a690f0_entry* FindEntryByNameAndId(void* rec, void* list);  // 140a76d00
-extern "C" void sub_140a77390(Struct_140a690f0_entry* entry, int flag);
-extern "C" long long sub_140a6a940(void* self);
+extern "C" void SetContentEntryEnabled(Struct_140a690f0_entry* entry, int flag);  // 140a77390
+extern "C" long long RefreshActivePlugins(void* self);  // 140a6a940
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
 extern "C" int sub_140a690f0(Struct_140a690f0_self* self /* src: GUESS (medium) */, void* rec /* src: GUESS (medium) */,
@@ -43,9 +43,9 @@ extern "C" int sub_140a690f0(Struct_140a690f0_self* self /* src: GUESS (medium) 
     Struct_140a690f0_entry* entry = FindEntryByNameAndId(BSPlatform_ContentId_ContentId_Copy(&copy, rec), self->unk10);
     if (entry) {
         if (!entry->unkAA) {
-            sub_140a77390(entry, flag);
+            SetContentEntryEnabled(entry, flag);
             if (entry->unkA9 == flag) {
-                sub_140a6a940(self);
+                RefreshActivePlugins(self);
                 BSPlatform_ContentId_dtor(rec);
                 return 0;
             }

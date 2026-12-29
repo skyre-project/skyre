@@ -86,7 +86,7 @@ extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
 extern "C" void* bnet_Catalog_DeleteItemDetails_42e60(void* a1);  // 141442e60
-extern "C" void* sub_141443200(void* a1);
+extern "C" void* bnet_Catalog_ItemDetails_ctor(void* a1);  // 141443200
 extern "C" void JSONParser_EmitStringToken(void* a1, Struct_141443fe0* a2);
 extern "C" void CatalogItem_ParseFromJson(void* a1, void* a2, uint64_t* a3, void* a4, uint32_t a5);  // 141454ec0
 extern "C" void* crt_memset(void* a1, int Val, size_t Size);  // 1415a97f8
@@ -150,13 +150,13 @@ extern "C" void** sub_141443a50(Struct_141443a50_a1* handler /* src: GUESS (low)
             (*(void (**)(char*, const char*))(*(char**)handler + 0x30))(
                 (char*)handler,
                 "\"platform.response\" not found in Json");
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(uint32_t)g_bnet_ResultFromCoreError_int) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(uint32_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal(
                         (void*)1,
                         "JSON response error in GetItemRequest: \"platform.response\" not found");
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal(
                         (void*)1,
                         "JSON response error in GetItemRequest: \"platform.response\" not found");
@@ -166,7 +166,7 @@ extern "C" void** sub_141443a50(Struct_141443a50_a1* handler /* src: GUESS (low)
         } else {
             Opaque_141443a50_mem* mem = (Opaque_141443a50_mem*)g_bnet_ModDetails_dtor_pItem(0x1598);
             crt_memset(mem, 0, 0x1598);
-            void* item = sub_141443200(mem);
+            void* item = bnet_Catalog_ItemDetails_ctor(mem);
             ScopedPtr guard(item, &bnet_Catalog_DeleteItemDetails_42e60);
 
             ErrorBuffer errBuf;

@@ -88,17 +88,17 @@ struct Struct_1416141c0_anim {
 static_assert(sizeof(Struct_1416141c0_anim) == 0x18, "Struct_1416141c0_anim layout");
 }
 extern "C" char DAT_141b58f90[];
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 extern "C" void* sub_141612990(void* a);
-extern "C" unsigned long long sub_1415ee420(const void** items, int count, s64 extra, char flag);
+extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void** items, int count, s64 extra, char flag);  // 1415ee420
 extern "C" unsigned long long SearchResultsPage_SetFocusIndex(char* self, char* range, int focusIndex);  // 141613100
 extern "C" unsigned long long SearchResultsPage_MoveSelectionRight(SearchResultsPage* a);  // 141613ba0
 extern "C" unsigned long long UI_Button3_Activate(void* a);  // 1415f1da0
-extern "C" void sub_141612f70(void* obj, int v);
-extern "C" void sub_1415f2070(char* self /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */);
+extern "C" void InfiniteList_SetFocusedIndex(void* obj, int v);  // 141612f70
+extern "C" void UI_Button3_SetHighlighted(char* self /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */);  // 1415f2070
 extern "C" char DAT_141b59cc8[];
 extern "C" void* vtbl_141b59cc8[];
-extern "C" void sub_1415c1c10(unsigned code);
+extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
 extern "C" void UI_detailsPage_SetItem(void* a1, Struct_1415cad60* a2);
 extern "C" void** sub_141613980(char* a1);
 extern "C" void** sub_141613ab0(char* a1, long long a2);
@@ -157,8 +157,8 @@ extern "C" char* GFxDrawTextManager_TextParams_ctor(char* self);  // 141180760
 extern "C" void operator_delete_sized(void* p, size_t sz) noexcept;  // 1415a743c
 extern "C" void BSStringUtil_ToUpperUTF8(unsigned long long* src, unsigned long long* dst);  // 1415c09f0
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" int sub_1415d3220();
-extern "C" unsigned long long sub_1415d3280(char* a1);
+extern "C" int PopMenuViewport();  // 1415d3220
+extern "C" unsigned long long PushMenuViewport(char* a1);  // 1415d3280
 extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
 extern "C" void* UI_Text_assign(char* self, char* other);  // 1415f44e0
 extern "C" void sub_1415f4760(void* p);
@@ -294,7 +294,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);  // 1415e6ae0
 extern "C" char DAT_141b5c180[];
 struct GridContainer;
-extern "C" char AnimatedFloat_Update(void* p, float a2);
+extern "C" char AnimatedFloat_Update(void* p, float a2);  // 1415ed0f0
 extern "C" void sub_1416134c0(void* self, float delta, void* yOffset);
 extern "C" void* vtbl_141b59880[];
 extern "C" int DAT_1420db8a0[4];
@@ -351,10 +351,10 @@ struct Struct_141614ee0_s {
 };
 static_assert(sizeof(Struct_141614ee0_s) == 0x20, "Struct_141614ee0_s layout");
 }
-extern "C" void sub_1415e4c80(int a, int b, void* c);
-extern "C" long long sub_1415c2260(unsigned int a, unsigned int b, void* c);
-extern "C" void sub_141615970(SearchResultsPage* self, const char* p, void* q);
-extern "C" unsigned char* SearchResultsPage_UpdateSortLabel(void* self, unsigned a, unsigned b);
+extern "C" void SortContentList(int a, int b, void* c);  // 1415e4c80
+extern "C" long long GetSortedSearchResults(unsigned int a, unsigned int b, void* c);  // 1415c2260
+extern "C" void SearchResultsPage_SetItems(SearchResultsPage* self, const char* p, void* q);  // 141615970
+extern "C" unsigned char* SearchResultsPage_UpdateSortLabel(void* self, unsigned a, unsigned b);  // 141614e30
 extern "C" void* DAT_1417c8ed8;
 namespace {
 struct VecTmp {
@@ -379,14 +379,14 @@ unsigned long long SearchResultsPage::ProcessMenuEvent(unsigned int* event /* sr
             payload = (*(void* (**)(void*))(target->unk00)->unkE0)(target);
         } else {
             if (targetType != 9) {
-                sub_1415c1cc0(3, str_UIMenuOK, 0, 0);
+                SendMarketplaceEvent_c1cc0(3, str_UIMenuOK, 0, 0);
                 return 0;
             }
             payload = sub_141612990(target);
         }
         if (payload)
-            sub_1415ee420((const void**)this->unk60, 1, (s64)payload, 0);
-        sub_1415c1cc0(3, str_UIMenuOK, 0, 0);
+            UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 1, (s64)payload, 0);
+        SendMarketplaceEvent_c1cc0(3, str_UIMenuOK, 0, 0);
         return 0;
     }
     if ((unsigned int)ret == 0xE) {
@@ -420,7 +420,7 @@ void SearchResultsPage::HandleSelectionMessage(Struct_141613f90* msg /* src: GUE
         if (hdr) {
             InfiniteList* target = this->unk68;  // src: GUESS (medium)
             if ((char*)hdr->unk30 == (char*)target) {
-                sub_141612f70(target, msg->unk0C);
+                InfiniteList_SetFocusedIndex(target, msg->unk0C);
                 // re-read unk68: the call above may have changed it
                 InfiniteList* owner = this->unk68;  // src: GUESS (medium)
                 long long idx = owner->unk70;
@@ -464,7 +464,7 @@ char SearchResultsPage::HitTest(float* pt /* src: GUESS (medium) */, Struct_1416
                         if (*pt <= child->right && *pt >= child->left) {
                             float childY = pt[1];  // src: GUESS (medium)
                             if (childY <= child->bottom && childY >= child->top) {
-                                sub_1415f2070((char*)this->unkD0, 1);
+                                UI_Button3_SetHighlighted((char*)this->unkD0, 1);
                                 out->unk00 = child;
                                 out->unk14 = child->unk50;
                                 this->unkD8 = 1;
@@ -472,7 +472,7 @@ char SearchResultsPage::HitTest(float* pt /* src: GUESS (medium) */, Struct_1416
                             }
                         }
                     }
-                    sub_1415f2070((char*)this->unkD0, 0);
+                    UI_Button3_SetHighlighted((char*)this->unkD0, 0);
                 } else if (child->vf4(pt, out)) {
                     this->unkD8 = 1;
                     return 1;
@@ -518,8 +518,8 @@ void SearchResultsPage::ProcessInput(Struct_1416141c0* input /* src: GUESS (medi
             if (focusedItem) {
                 MenuPageHost* pageHost = this->unk60;
                 UI_detailsPage_SetItem(pageHost->detailsPage, focusedItem);
-                sub_1415ee420((const void**)this->unk60, 1, 0, 0);
-                sub_1415c1cc0(3u, "UIMenuOK", 0, 0);
+                UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 1, 0, 0);
+                SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
             }
         }
     }
@@ -527,8 +527,8 @@ void SearchResultsPage::ProcessInput(Struct_1416141c0* input /* src: GUESS (medi
     char cancelPressed = input->unk178;
     input->unk178 = 0;
     if (cancelPressed) {
-        sub_1415ee420((const void**)this->unk60, 0, 0, 1);
-        sub_1415c1cc0(3u, "UIMenuCancel", 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 0, 0, 1);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuCancel", 0, 0);
     }
 
     char upPressed = input->unk60;
@@ -630,43 +630,43 @@ void SearchResultsPage::ProcessInput(Struct_1416141c0* input /* src: GUESS (medi
     char okPressed = input->unkB0;
     input->unkB0 = 0;
     if (okPressed) {
-        sub_1415c1c10(0x4Bu);
-        sub_1415c1cc0(3u, "UIMenuOK", 0, 0);
+        SendMarketplaceEvent(0x4Bu);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
     }
 
     char v38 = input->unkC4;
     input->unkC4 = 0;
     if (v38) {
-        sub_1415ee420((const void**)this->unk60, 2, 0, 0);
-        sub_1415c1cc0(3u, "UIMenuOK", 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 2, 0, 0);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
     }
 
     char v39 = input->unk88;
     input->unk88 = 0;
     if (v39) {
-        sub_1415ee420((const void**)this->unk60, 5, 0, 0);
-        sub_1415c1cc0(3u, "UIMenuOK", 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 5, 0, 0);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
     }
 
     char v40 = input->unkD8;
     input->unkD8 = 0;
     if (v40) {
-        sub_1415ee420((const void**)this->unk60, 3, 0, 0);
-        sub_1415c1cc0(3u, "UIMenuOK", 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 3, 0, 0);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
     }
 
     char v41 = input->unk13C;
     input->unk13C = 0;
     if (v41 && !this->unkE9) {
-        sub_1415ee420((const void**)this->unk60, 6, 0, 0);
-        sub_1415c1cc0(3u, "UIMenuOK", 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 6, 0, 0);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
     }
 
     char v42 = input->unk114;
     input->unk114 = 0;
     if (v42) {
-        sub_1415ee420((const void**)this->unk60, 7, 0, 0);
-        sub_1415c1cc0(3u, "UIMenuOK", 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 7, 0, 0);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
     }
 
     for (; input->unk08 > 0; --input->unk08) {
@@ -715,10 +715,10 @@ void SearchResultsPage::Update() {
         (*(void (**)(UI_Text*))((Struct_141614680_vptr*)ref.vptr)->unk70)(&ref);
     }
     if (txt.pD8 && txt.b8) {
-        sub_1415d3280(txt.p20);
+        PushMenuViewport(txt.p20);
         GFxDrawTextManager_SetDisplayState();
         (*(void (**)(void*))(*(char**)txt.pD8 + 0x110))(txt.pD8);
-        sub_1415d3220();
+        PopMenuViewport();
     }
 
     void* objB0 = this->unkB0;
@@ -952,22 +952,22 @@ unsigned char* SearchResultsPage::SetSortCriteria(unsigned sortCriteria /* src: 
     resultsPage->unkC8 = sortCriteria;
     resultsPage->unkCC = sortOrder;
     if (((char*)resultsPage)[0x71]) {
-        sub_1415e4c80(sortCriteria, sortOrder, ((*(Struct_141614ee0_unk78**)&resultsPage->unk78))->unk20);
+        SortContentList(sortCriteria, sortOrder, ((*(Struct_141614ee0_unk78**)&resultsPage->unk78))->unk20);
         Struct_141614ee0_s* s = (Struct_141614ee0_s*)((*(char**)&resultsPage->unkA8) + 0x58);
         void* d = s;
         if (s->unk18 >= 0x10)
             d = *(void**)s;
-        sub_141615970((SearchResultsPage*)resultsPage, (const char*)d, ((*(Struct_141614ee0_unk78**)&resultsPage->unk78))->unk20);
+        SearchResultsPage_SetItems((SearchResultsPage*)resultsPage, (const char*)d, ((*(Struct_141614ee0_unk78**)&resultsPage->unk78))->unk20);
     } else {
         VecTmp v = {};
-        sub_1415c2260(sortCriteria, sortOrder, &v);
+        GetSortedSearchResults(sortCriteria, sortOrder, &v);
         ((char*)resultsPage)[0x71] = 0;
         {
             Struct_141614ee0_s* s = (Struct_141614ee0_s*)((*(char**)&resultsPage->unkA8) + 0x58);
             void* d = s;
             if (s->unk18 >= 0x10)
                 d = *(void**)s;
-            sub_141615970((SearchResultsPage*)resultsPage, (const char*)d, &v);
+            SearchResultsPage_SetItems((SearchResultsPage*)resultsPage, (const char*)d, &v);
         }
         char* rcx = v.p;
         if (v.p) {

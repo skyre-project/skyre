@@ -27,7 +27,7 @@ extern "C" void* sub_140eaa350(Struct_140eaa350_self* object /* src: GUESS (low)
     Struct_140eaa350_self* self = object;
     *(void* volatile*)&self->unk00 = GRefCountImplCore_vftable;
     self->unk08 = 1;
-    self->unk00 = DAT_141a41320;
+    self->unk00 = GFILEFile_vftable;
     GString_ctor_fc640(&self->unk10, (unsigned long long*)path);
     self->unk28 = a3;
     GFILEFile_init(object);

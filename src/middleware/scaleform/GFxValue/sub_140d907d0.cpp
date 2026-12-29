@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 extern "C" char DAT_141a2f730[];
 extern "C" char DAT_141a2f778[];
@@ -22,8 +23,8 @@ extern "C" GASTextFieldObject* sub_140d907d0(long long a1, GASEnvironment* a2) {
     GASTextFieldObject* r = (GASTextFieldObject*)(*(void* (**)(void*, int, int))(*(char**)mm + 0x50))(mm, 0x78, 0);
     if (r) {
         GASObject_ctor_10f50((void**)r, a2);
-        (*(void**)r) = DAT_141a2f730;
-        r->unk20 = DAT_141a2f778;
+        (*(void**)r) = GASTextFieldObject_vftable;
+        r->unk20 = GASTextFieldObject_vftable_GASObjectInterface;
         r->pTextField = 0;
         r->pIMECompositionStringStyles = 0;
         char* ref = (char*)GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 0xA);

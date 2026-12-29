@@ -211,13 +211,13 @@ void ImageSpaceEffect::ApplyEffectTextures(unsigned int slot /* src: GUESS (medi
         sub_141555120((char*)texture, 0);
 }
 
-// sub_141553df0  name: ImageSpaceManager::SetTableCapacity  // src: GUESS (confidence: low) (resizes four sparse tables at fixed offsets; called from ImageSpaceEffect Setup functions)
+// sub_141553df0  name: ImageSpaceEffect::SetEffectCount  // src: GUESS (confidence: medium) (resizes effects, effectParams, effectInputs and effectOutput together; Setup passes its number of passes)
 // sub_141553df0: set the capacity of four parallel sparse tables hanging off self to n (u16 each).
 // Each table is {data ptr at off-8, u16 capacity at off, u16 size at off+2, u16 live-count at off+4}; the
 // first three hold 8-byte slots (0x18, 0x30, 0x60), the fourth 4-byte slots (0x78). Shrinking clears
 // (and un-counts) the dropped non-null slots, then the data block is reallocated, copied and the new tail
 // zeroed; the old block is freed.
-long long ImageSpaceEffect::SetTableCapacity(unsigned n) {
+long long ImageSpaceEffect::SetEffectCount(unsigned n) {
     SKD_FN(141553df0);
     Resize<unsigned long long>((char*)this, n, offsetof(ImageSpaceEffect, effects.capacity));
     Resize<unsigned long long>((char*)this, n, offsetof(ImageSpaceEffect, effectParams.capacity));

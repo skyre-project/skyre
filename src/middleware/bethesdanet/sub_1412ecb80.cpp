@@ -136,18 +136,18 @@ extern "C" bool sub_1412ecb80(long long a1, const char* a2, Struct_1412ecb80_a3*
 
                     const char* lang = sLanguage_General;
                     const char* name;
-                    char** t = DAT_1433563a0;
+                    char** t = g_BSPlatform_LanguageTable;
                     unsigned long long k = 0;
                     for (;;) {
                         const char* s2 = *t ? *t : str_Empty_19;
                         if (_stricmp(lang, s2) == 0) {
-                            name = DAT_1433563a0[k * 3] ? DAT_1433563a0[k * 3] : str_Empty_19;
+                            name = g_BSPlatform_LanguageTable[k * 3] ? g_BSPlatform_LanguageTable[k * 3] : str_Empty_19;
                             break;
                         }
                         ++k;
                         t += 3;
-                        if ((char*)t >= DAT_143356568) {
-                            name = DAT_1433563a0[0] ? DAT_1433563a0[0] : str_Empty_19;
+                        if ((char*)t >= g_BSPlatform_Translations) {
+                            name = g_BSPlatform_LanguageTable[0] ? g_BSPlatform_LanguageTable[0] : str_Empty_19;
                             break;
                         }
                     }
@@ -202,11 +202,11 @@ extern "C" bool sub_1412ecb80(long long a1, const char* a2, Struct_1412ecb80_a3*
                             }
                             Functor f2;
                             f2.vt = vtbl_1417e16e8;
-                            f2.arr = DAT_143356568;
-                            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)DAT_143356578, &f2, DAT_143356570, 8);
+                            f2.arr = g_BSPlatform_Translations;
+                            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)g_BSPlatform_TranslationsSize, &f2, DAT_143356570, 8);
                             f2.vt = vtbl_1417e1408;
                             if (idx != 0xFFFFFFFFu)
-                                (*(char***)DAT_143356568)[idx] = (char*)obj;
+                                (*(char***)g_BSPlatform_Translations)[idx] = (char*)obj;
                         }
                     } else {
                         Json_Value_dtor(n68.b);

@@ -18,7 +18,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1418dea88[];
 extern "C" void BSNavmesh_GetCircumCenter2D(char* navmesh, unsigned short tri, float* outCentre);  // 1411e2620
-extern "C" void BSNavmesh_GetTriangleVertexPointers(char* navmesh, unsigned short tri, float** v0, float** v1, float** v2);  // 1411df890
+extern "C" void BSNavmesh_GetTriangleVertices(char* navmesh, unsigned short tri, float** v0, float** v1, float** v2);  // 1411df890
 extern "C" bool NavMeshSearchSLPoint_CheckPointOnGoalCircle(char* self, float* point, float* origin, char* navmesh, float* out);  // 1404f14a0
 namespace {
 // retail's inline ceil: cvttss2si, keep q when exact or out of range, else +1 for non-negative q
@@ -206,7 +206,7 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
         if (!(r > this->currentRequest->unkC0))
             return false;
         float *a, *b, *c;  // src: GUESS (medium) triangle vertex positions
-        BSNavmesh_GetTriangleVertexPointers((char*)navmesh, tri, &a, &b, &c);
+        BSNavmesh_GetTriangleVertices((char*)navmesh, tri, &a, &b, &c);
         float ny = this->rightUnitVector.y;  // src: GUESS (medium) line direction y
         float nx = this->rightUnitVector.x;  // src: GUESS (medium) line direction x
         float nz = this->rightUnitVector.z;  // src: GUESS (medium) line direction z

@@ -11,13 +11,13 @@
 #include "types/Struct_1402545b0.h"
 #include "global_names.h"  // global names
 extern "C" char vtbl_14180a0b8[];
-extern "C" void* sub_140254e90(void* a1);
+extern "C" void* BSSimpleList_TESRegionGrassObject_dtor(void* a1);  // 140254e90
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 struct ListNode {
     void* item;
     ListNode* next;
-    __forceinline ~ListNode() { sub_140254e90(this); }
+    __forceinline ~ListNode() { BSSimpleList_TESRegionGrassObject_dtor(this); }
     static void operator delete(void* p) noexcept { operator_delete_sized((__int64)p); }
 };
 struct TESRegionGrassObjectList_1402545e0 {
@@ -51,7 +51,7 @@ namespace {
 struct ListNode_140254f10 {
     void* item;
     ListNode_140254f10* next;
-    __forceinline ~ListNode_140254f10() { sub_140254e90(this); }
+    __forceinline ~ListNode_140254f10() { BSSimpleList_TESRegionGrassObject_dtor(this); }
     static void operator delete(void* p) noexcept { operator_delete_sized((__int64)p); }
 };
 struct TESRegionGrassObjectList_140254f10 {
@@ -102,10 +102,10 @@ static_assert(sizeof(Struct_1402547c0_list) == 0x20, "Struct_1402547c0_list layo
 extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 struct TESRegionGrassObjectList;
-extern "C" void* TESRegionGrassObjectList_Find(TESRegionGrassObjectList* self, int a, int b);
-extern "C" void sub_140254ff0(Struct_1402549f0* n, void*, unsigned long long);
+extern "C" void* TESRegionGrassObjectList_Find(TESRegionGrassObjectList* self, int a, int b);  // 140254c30
+extern "C" void BSSimpleList_TESRegionGrassObject_RemoveAll(Struct_1402549f0* n, void*, unsigned long long);  // 140254ff0
 // 1415a743c
 namespace {
 typedef void* (*VF1)(void*);
@@ -141,7 +141,7 @@ struct Struct_140254ce0_node {
 static_assert(sizeof(Struct_140254ce0_node) == 0x10, "Struct_140254ce0_node layout");
 }
 extern "C" char DAT_14180a0b8[];
-extern "C" bool BSSimpleList_PushBackUnique(void* self, void* obj);
+extern "C" bool BSSimpleList_PushBackUnique(void* self, void* obj);  // 1402546b0
 namespace {
 // Struct_140254de0_listHead: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140254de0_listHead {
@@ -279,7 +279,7 @@ char TESRegionGrassObjectList::RemoveTOL(char* handle /* src: GUESS (medium) */)
         if ((char*)cur != (char*)head) {
             prev->unk08 = cur->unk08;
             cur->unk08 = 0;
-            sub_140254ff0(cur, 0, 0);
+            BSSimpleList_TESRegionGrassObject_RemoveAll(cur, 0, 0);
             removed = cur;
             goto L18;
         }
@@ -287,7 +287,7 @@ char TESRegionGrassObjectList::RemoveTOL(char* handle /* src: GUESS (medium) */)
             list->next = first->unk08;
             *head = first->unk00;
             first->unk08 = 0;
-            sub_140254ff0(first, 0, 0);
+            BSSimpleList_TESRegionGrassObject_RemoveAll(first, 0, 0);
             removed = first;
         L18:
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(removed, 0x10);
@@ -315,7 +315,7 @@ void TESRegionGrassObjectList::Clear() {
                 self->next = node->unk08;
                 self->item = node->unk00;
                 node->unk08 = 0;
-                sub_140254ff0(node, 0, 0);
+                BSSimpleList_TESRegionGrassObject_RemoveAll(node, 0, 0);
                 ((void (*)(void* block, unsigned long long size))operator_delete_sized)(node, 0x10);
             } else {
                 self->item = 0;
@@ -474,7 +474,7 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
         if ((Struct_1402549f0_cur*)cur != listHead) {
             prev->unk08 = cur->unk08;
             cur->unk08 = 0;
-            ((void* (*)(Struct_1402549f0* firstKey, void* (*a2)(void*, unsigned long long), unsigned long long secondKey))sub_140254ff0)(cur, 0, 0);
+            ((void* (*)(Struct_1402549f0* firstKey, void* (*a2)(void*, unsigned long long), unsigned long long secondKey))BSSimpleList_TESRegionGrassObject_RemoveAll)(cur, 0, 0);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(cur, 0x10);
             goto L19;
         }
@@ -482,7 +482,7 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
             self->next = listFirst->unk08;
             listHead->unk00 = listFirst->unk00;
             listFirst->unk08 = 0;
-            ((void* (*)(Struct_1402549f0* firstKey, void* (*a2)(void*, unsigned long long), unsigned long long secondKey))sub_140254ff0)(listFirst, 0, 0);
+            ((void* (*)(Struct_1402549f0* firstKey, void* (*a2)(void*, unsigned long long), unsigned long long secondKey))BSSimpleList_TESRegionGrassObject_RemoveAll)(listFirst, 0, 0);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(listFirst, 0x10);
             goto L19;
         }

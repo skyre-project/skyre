@@ -28,7 +28,7 @@ constexpr size_t kReleaseRound = 0x30;  // there
 
 extern "C" char vtbl_141a9b4b0[];
 extern "C" char* DAT_14333bd10;  // the database of resources
-extern "C" void sub_141177120(void* releasedEntries, ResourceEntry* entry, unsigned round);  // remembers it to be deleted later
+extern "C" void BSResource_EntryQueue_Push_77120(void* releasedEntries, ResourceEntry* entry, unsigned round);  // 141177120: remembers it to be deleted later
 
 static __forceinline void ReleaseEntry(ResourceEntry* entry) {
     char* database = BSResource_EntryDB_ScaleformFil_pInstance;
@@ -39,7 +39,7 @@ static __forceinline void ReleaseEntry(ResourceEntry* entry) {
         if (seen == count) {
             if (isLast) {
                 char* releasedEntries = database + kReleasedEntries;
-                sub_141177120(releasedEntries, entry, *(unsigned*)(releasedEntries + kReleaseRound) + 1);
+                BSResource_EntryQueue_Push_77120(releasedEntries, entry, *(unsigned*)(releasedEntries + kReleaseRound) + 1);
             }
             return;
         }

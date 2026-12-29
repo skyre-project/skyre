@@ -1,4 +1,4 @@
-// name: IsIdAllowedForFk03  // src: GUESS (confidence: low) (switch returns false for 13 fixed IDs, true otherwise; no named callers or owner class)
+// name: BSPlatform::IsErrorResult  // src: GUESS (confidence: medium) (false for zero and twelve benign codes; callers skip their success action when it is true)
 // sub_140591b80: returns false for 13 specific IDs in [0, 0xAC] and true otherwise.
 
 extern "C" bool sub_140591b80(int id /* src: GUESS (medium) */) {

@@ -99,7 +99,7 @@ extern "C" unsigned long long sub_1412a60a0(char* a1, char* a2) {
         cb.vptr = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
 
         Blk blk;
-        sub_1412e9170(blk.buf, DAT_1433516e0, out.v11, &cb);
+        sub_1412e9170(blk.buf, g_BSPlatform_BNetUser, out.v11, &cb);
         if (cb.fn)
             cb.fn((void***)cb.obj);
         cb.obj = nullptr;

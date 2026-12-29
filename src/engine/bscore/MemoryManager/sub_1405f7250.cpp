@@ -1,4 +1,4 @@
-// name: MemoryManager::AllocateTracked  // src: GUESS (confidence: low) (locks self+0x10, calls allocator-like helper with key, bumps self+0x38 counter, writes value into re)
+// name: BNETRequestList::AddWithValue  // src: GUESS (confidence: medium) (as Add, then stores the caller's integer at +1C of the new request)
 // Locks a1+0x10, calls sub_1405fcf60, bumps a1+0x38, unlocks, then stores a5 into the result's +0x1c.
 #include "types/Struct_1405f7250.h"
 #include <windows.h>
@@ -19,7 +19,7 @@ struct Opaque_1405f7250_ctxA;
 // Opaque_1405f7250_ctxB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405f7250_ctxB;
 
-extern "C" void* sub_1405fcf60(int, const char*, void*, void*);
+extern "C" void* BNETRequestList_AppendRequest(int, const char*, void*, void*);  // 1405fcf60
 
 namespace {
 struct CsGuard {
@@ -38,7 +38,7 @@ extern "C" void sub_1405f7250(Struct_1405f7250_self* self /* src: GUESS (low) */
     {
         // Hold the object's lock across the call and the counter bump.
         CsGuard g(reinterpret_cast<CRITICAL_SECTION*>((char*)&self->unk10));
-        allocation = (Struct_1405f7250*)sub_1405fcf60(key, (const char*)ctxA, ctxB, self);
+        allocation = (Struct_1405f7250*)BNETRequestList_AppendRequest(key, (const char*)ctxA, ctxB, self);
         ++self->unk38;
     }
     if (allocation)

@@ -44,9 +44,9 @@ struct RangeIterator {  // GRangeDataArray<void*>::Iterator  // src: SCALEFORM_S
 };
 }  // namespace
 
-extern "C" long long sub_140d914f0(const gfx::ArrayData* ranges, long long index);  // FindNearestRangeIndex
+extern "C" long long GRangeDataArray_FindNearestRangeIndex(const gfx::ArrayData* ranges, long long index);  // 140d914f0: FindNearestRangeIndex
 extern "C" void GArrayBase_GArrayData_GRangeData_void_InsertAt(gfx::ArrayData* ranges, unsigned long long at, const Range* range);  // 140d94980: InsertAt
-extern "C" bool sub_140d94c20(const RangeIterator* iterator);  // Iterator::IsFinished
+extern "C" bool GRangeDataArray_Iterator_IsFinished(const RangeIterator* iterator);  // 140d94c20: Iterator::IsFinished
 extern "C" void GRangeDataArray_void_GArrayLH_Iterator_Remove(RangeIterator* iterator);  // 140d98dc0: Iterator::Remove
 extern "C" void GArrayData_GRangeData_GAllocatorLH_GArrayDefaultPolicy_Resize(gfx::ArrayData* ranges, unsigned long long size);  // 140d99230: Resize
 
@@ -77,7 +77,7 @@ extern "C" void sub_140d9c1b0(gfx::ArrayData* ranges /* src: SCALEFORM_SDK (Rang
         return;
     }
     const long long first = range->Index;
-    const long long found = sub_140d914f0(ranges, first);
+    const long long found = GRangeDataArray_FindNearestRangeIndex(ranges, first);
     RangeIterator it = {ranges, found < 0 ? 0 : ((unsigned long long)found < count ? found : (long long)count - 1)};
     RangeIterator inserted;  // where the range went
 
@@ -120,13 +120,13 @@ extern "C" void sub_140d9c1b0(gfx::ArrayData* ranges /* src: SCALEFORM_SDK (Rang
     it.Advance();
 
     // the ranges it covers go; the next one loses what it covers
-    if (!sub_140d94c20(&it)) {
+    if (!GRangeDataArray_Iterator_IsFinished(&it)) {
         do {
             const Range& next = it.Current();
             if (next.Index < range->Index || next.Last() > range->Last())
                 break;
             RemoveAt(ranges, it.Index);
-        } while (!sub_140d94c20(&it));
+        } while (!GRangeDataArray_Iterator_IsFinished(&it));
     }
     if (it.IsValid()) {
         Range& next = it.Current();

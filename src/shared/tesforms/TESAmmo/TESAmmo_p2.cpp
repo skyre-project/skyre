@@ -15,7 +15,7 @@ extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  /
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void sub_14173c080(void);
+extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 
 // sub_140269230  name: TESAmmo::GetDefaultKeyword  // src: COMMONLIB (vtable slot 0x5: [[nodiscard]] BGSKeyword* GetDefaultKeyword() const override)
 // sub_140269230: thread-safe static init guard (TLS-indexed), returns cached qword if flag set
@@ -26,7 +26,7 @@ long long TESAmmo::GetDefaultKeyword_140269230() {
         if (Papyrus_ObjectReference_Say_guard == -1) {
             try {
                 BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(sub_14173c080);
+                crt_atexit(DestroyDefaultObjectManagerAtExit);
                 crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
             } catch (...) {
                 throw;

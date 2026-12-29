@@ -157,7 +157,7 @@ extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, char** out);  // 1406a5bc0
 extern "C" void* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void* BSTArrayBase_ctor(void* a);  // 140ce0970
-extern "C" unsigned sub_140852300(char* self, char* key, void* out);
+extern "C" unsigned CombatManager_GetActorsTargeting(char* self, char* key, void* out);  // 140852300
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" int Actor_GetProcessLevel_af250(char* self);  // 1406af250
 extern "C" unsigned char Actor_IsInCombatantFaction(char* self);  // 1406c8d10
@@ -364,7 +364,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                 U32Arr arr;  // rbp-0x48
                 BSTArrayHeapAllocator_ctor(&arr);
                 BSTArrayBase_ctor(&arr.size);
-                if (sub_140852300(*(char**)pCombatManager, tact, &arr) && arr.size) {
+                if (CombatManager_GetActorsTargeting(*(char**)pCombatManager, tact, &arr) && arr.size) {
                     unsigned i = 0;
                     do {
                         char* r = 0;  // rbp+0x80

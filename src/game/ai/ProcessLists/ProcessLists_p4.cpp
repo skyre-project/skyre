@@ -147,11 +147,11 @@ extern "C" void ExtraDataList_RemoveExtraIfPresent(ExtraList* extraList);  // 14
 extern "C" bool TESObjectREFR_GetQuestObject(TESObjectREFR* reference);  // 1402e5a50
 extern "C" void TESObjectREFR_MarkAsDeleted(TESObjectREFR* reference);  // 1402f3980
 extern "C" int Actor_GetCurrentProcessType(Actor* actor);  // 140675520
-extern "C" void sub_1401e5ee0(TESForm* form, bool hasTempChange);
+extern "C" void TESForm_SetNeedToChangeProcess(TESForm* form, bool hasTempChange);  // 1401e5ee0
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int index);  // 1401e5ae0
 extern "C" bool TESObjectREFR_GetRefPersists(const TESForm* form);  // 1402e4ac0
-extern "C" bool sub_1406ea1a0(const AIProcess* process);
-extern "C" void sub_1406ea1c0(AIProcess* process, bool value);
+extern "C" bool AIProcess_IsAFollower(const AIProcess* process);  // 1406ea1a0
+extern "C" void AIProcess_SetFollower(AIProcess* process, bool value);  // 1406ea1c0
 extern "C" bool Actor_ChangeProcessLevel_88740(Actor* actor, bool* outOfProcess, bool deferred, bool flush);  // 140688740
 namespace {
 const unsigned int kDeleted = 0x20;
@@ -219,6 +219,7 @@ __forceinline void ClearInListFlag() {
         g_pActor->boolBits &= ~kInTempChangeList;
 }
 
+// sub_1406ea1a0  name: AIProcess::IsAFollower  // src: GUESS (confidence: high) (Tests bit 0x10 of lowProcessFlags, the follower flag; ProcessLists keeps such actors in their level)
 __forceinline void MoveToFittingLevel(ProcessLists* lists) {
     Actor* actor = g_pActor;
     if ((actor->formFlags & kDeleted) && !TESForm_GetFile(actor, -1) && !TESObjectREFR_GetRefPersists(g_pActor)) {
@@ -237,12 +238,12 @@ __forceinline void MoveToFittingLevel(ProcessLists* lists) {
         }
         return;
     }
-    if (actor->currentProcess && sub_1406ea1a0(actor->currentProcess)) {
+    if (actor->currentProcess && AIProcess_IsAFollower(actor->currentProcess)) {
         AIProcess* process = g_pActor->currentProcess;
         const TESPackage* package = process->currentPackage.package;
         const bool isFollowingOrEscorting = package && (package->packData.packType == 1 || package->packData.packType == 2);
         if (!isFollowingOrEscorting) {
-            sub_1406ea1c0(process, false);
+            AIProcess_SetFollower(process, false);
             EnterProcessLevel(lists);
         }
         return;
@@ -254,7 +255,7 @@ __forceinline void MoveToFittingLevel(ProcessLists* lists) {
             cell->RemoveReference(g_pActor);
         g_pGarbageCollector->Add(g_pActor, true);
     } else if (g_pActor && (g_pActor->formFlags & kHasTempChange)) {
-        sub_1401e5ee0(g_pActor, false);
+        TESForm_SetNeedToChangeProcess(g_pActor, false);
     }
 }
 
@@ -296,7 +297,7 @@ __forceinline bool UpdateEntry(ProcessLists* lists, unsigned int slot) {
     }
     if (!(actor->formFlags & kHasTempChange))
         return false;
-    sub_1401e5ee0(actor, false);
+    TESForm_SetNeedToChangeProcess(actor, false);
     BSTArrayBase_RemoveRange_7f2e0(&list, slot, 1);
     ClearInListFlag();
     MoveToFittingLevel(lists);
@@ -315,7 +316,7 @@ __forceinline void release_ref(TESObjectREFR* refObj /* src: GUESS (medium) */) 
 namespace {
 }
 extern "C" char* ExtraDataList_GetFollowerExtra(char* a);  // 140162d00
-extern "C" void sub_140162d10(long long a1);
+extern "C" void ExtraDataList_RemoveFollowerExtra(long long a1);  // 140162d10
 extern "C" void ExtraFollower_RemoveNonFollowers(ExtraFollower* param_1, Actor* param_2);  // 140180a90
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void* BSDoorHavokController_ReenableDoors();  // 140737d40
@@ -726,7 +727,7 @@ extern "C" void Crime_dtor(Tracker* self);  // 1407b6e80
 extern "C" void Crime_ClearActorKnowList(char* self);  // 1407b73d0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
 extern "C" bool Crime_ShouldCrimeBeRemoved(ActorAlarmRecord* self);  // 1407b7550
-extern "C" unsigned char sub_1407b7810(char* self);
+extern "C" unsigned char Crime_IsCrimeViolent(char* self);  // 1407b7810
 extern "C" const char* DAT_1420af9e0;
 extern "C" const char* DAT_1420af9f8;
 extern "C" char DAT_14192d5d8[];
@@ -1145,7 +1146,7 @@ void ProcessLists::ChangeProcessLevelTempList() {
             refhandle::ReferencePointer reference;
             BSPointerHandleManagerInterface_GetSmartPointer(&static_cast<const unsigned int*>(list.data)[slot], &reference);
             if (reference.object)
-                sub_1401e5ee0(reference.object, true);
+                TESForm_SetNeedToChangeProcess(reference.object, true);
         }
     }
     spinlock::Unlock(&TempChangeListLock);
@@ -1256,7 +1257,7 @@ __forceinline void HurryFollowers(PlayerCharacter* player) {
         }
     }
     if (!followers->actorFollowers.size)
-        sub_140162d10((long long)&g_pPlayer->extraList);
+        ExtraDataList_RemoveFollowerExtra((long long)&g_pPlayer->extraList);
 }
 
 // How long the actors further off may take in this frame: the less, the fewer frames there are in a second
@@ -1856,7 +1857,7 @@ char* ProcessLists::UpdateTheCrimeList() {
                         if (handleRef) {
                             long long vtblPtr = *handleRef;  // src: GUESS (low) // handle vtable
                             unsigned negCount = -entry->crimeGold;  // src: GUESS (low) // negated count
-                            unsigned char flagByte = sub_1407b7810((char*)entry);  // src: GUESS (low) // flags of entry
+                            unsigned char flagByte = Crime_IsCrimeViolent((char*)entry);  // src: GUESS (low) // flags of entry
                             ((void (*)(volatile long*, long long, unsigned char, unsigned int))((const Actor_vtbl*)vtblPtr)->RemoveCrimeGoldValue)((volatile long*)handleObj, (long long)entryTarget, flagByte, negCount);  // class: GUESS (confidence: medium) (read, not recorded)
                             lastTarget = (Struct_140782900_entryTarget*)entry->crimeFaction;
                             if (entry->actorHandles.size || entry->crimeType == 3)

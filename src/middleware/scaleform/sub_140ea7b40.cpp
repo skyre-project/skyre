@@ -76,7 +76,7 @@ static_assert(sizeof(Struct_140ea7b40_a1) == 0x30, "Struct_140ea7b40_a1 layout")
 
 extern "C" long long scePad_LockDeviceTable(void);  // 140ea49b0
 extern "C" void scePad_UnlockDeviceTable();  // 140ea49e0
-extern "C" bool sub_140ea4820(uint16_t a1, uint16_t a2);
+extern "C" bool scePad_IsWirelessAdaptor(uint16_t a1, uint16_t a2);  // 140ea4820
 extern "C" bool scePad_IsSupportedDevice(uint16_t a1, uint16_t a2, uint32_t a3);  // 140ea4850
 
 extern "C" char DAT_14327f870[];
@@ -102,7 +102,7 @@ extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* a1, const wchar_t* a2,
 
     do {
         if (*(uint64_t*)((char*)p - 0x22) != 0) {
-            if (sub_140ea4820(*(uint16_t*)((char*)p - 2), *(uint16_t*)p)) {
+            if (scePad_IsWirelessAdaptor(*(uint16_t*)((char*)p - 2), *(uint16_t*)p)) {
                 ++count1;
             } else if (scePad_IsSupportedDevice(*(uint16_t*)((char*)p - 2), *(uint16_t*)p, *(uint32_t*)p->unk02)) {
                 ++count2;
@@ -113,7 +113,7 @@ extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* a1, const wchar_t* a2,
 
     if ((count2 != 4 || a3 != 1) && (count1 != 4 || a3 != 0)) {
         int idx = 0;
-        Struct_140ea7b40_entry* entry = (Struct_140ea7b40_entry*)DAT_14327f870;
+        Struct_140ea7b40_entry* entry = (Struct_140ea7b40_entry*)g_PadDevices;
         while (true) {
             if (*(void**)entry == nullptr) {
                 size_t len = -1;
@@ -150,7 +150,7 @@ extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* a1, const wchar_t* a2,
             }
             ++idx;
             ++entry;
-            if ((char*)entry >= DAT_1432807b0)
+            if ((char*)entry >= g_PadDeviceThreads)
                 break;
         }
     }

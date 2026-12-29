@@ -14,8 +14,8 @@ struct Struct_14066de30_recordA {
 };
 static_assert(sizeof(Struct_14066de30_recordA) == 0x38, "Struct_14066de30_recordA layout");
 }
-extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);
-extern "C" int sub_14024a230(void* p, int v);
+extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
+extern "C" int MiscStatManager_ModVal(void* p, int v);  // 14024a230
 extern "C" char DAT_1431a5020[];
 extern "C" char DAT_1431a50c0[];
 extern "C" char DAT_1431a50c8[];
@@ -27,11 +27,11 @@ BSEventNotifyControl DaysPassedToMiscStatHandler::ProcessEvent(int* valuePtr /* 
     _A0x76ca921f__DaysPassedToMiscStatHandler* self /* src: GUESS (low) */ = (_A0x76ca921f__DaysPassedToMiscStatHandler*)this;
     TESForm* recordA = BGSDefaultObjectManager_GetDefaultObject(0xE4);  // src: GUESS (low) record for index 0xE4
     TESForm* recordB = BGSDefaultObjectManager_GetDefaultObject(0xE5);  // src: GUESS (low) record for index 0xE5
-    sub_14024a230(TESTrackedEvents_strDaysPassed, *valuePtr);
+    MiscStatManager_ModVal(TESTrackedEvents_strDaysPassed, *valuePtr);
     // +0x34 float has no header member yet, so it is read by offset
     if (recordA && ((Struct_14066de30_recordA*)recordA)->unk34 != 0.0f)
-        sub_14024a230(TESTrackedEvents_strVampireDays, *valuePtr);
+        MiscStatManager_ModVal(TESTrackedEvents_strVampireDays, *valuePtr);
     if (recordB && ((Struct_14066de30_recordA*)recordB)->unk34 != 0.0f)
-        sub_14024a230(TESTrackedEvents_strWerewolfDays, *valuePtr);
+        MiscStatManager_ModVal(TESTrackedEvents_strWerewolfDays, *valuePtr);
     return BSEventNotifyControl::kContinue;
 }

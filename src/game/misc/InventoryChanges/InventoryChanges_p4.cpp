@@ -98,7 +98,7 @@ __forceinline void pushFront(Node* list, void* obj) {
 void InventoryChanges::InitScripts() {
     SKD_FN(140232ac0);
     InventoryChanges* self = this;
-    Array* arr = self->owner ? (Array*)self->owner->GetCalcLevel() : nullptr;
+    Array* arr = self->owner ? (Array*)self->owner->GetContainer() : nullptr;
     unsigned long long n = arr->size;
     Entry** it = arr->data;
     if (n) {

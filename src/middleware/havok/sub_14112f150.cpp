@@ -29,15 +29,15 @@ static_assert(sizeof(Struct_14112f150_space) == 0x10, "Struct_14112f150_space la
 static_assert(offsetof(Struct_14112f150_space, scale) == 0xC, "Struct_14112f150_space scale");
 }
 
-extern "C" int sub_140aabde0(float value);  // hkMath::hkToIntFast
+extern "C" int hkMath_hkToIntFast(float value);  // 140aabde0: hkMath::hkToIntFast
 
 extern "C" int sub_14112f150(Struct_14112f150_out* out /* src: GUESS (medium) */,
                              const Struct_14112f150_source* source /* src: GUESS (medium) */,
                              const Struct_14112f150_space* space /* src: GUESS (medium) */) {
     int last = 0;
     for (long long axis = 0; axis < 3; ++axis) {
-        out->cells[axis * 2] = sub_140aabde0((source->bounds[axis * 2] - space->origin[axis]) * space->scale);
-        last = sub_140aabde0((source->bounds[axis * 2 + 1] - space->origin[axis]) * space->scale) + 1;
+        out->cells[axis * 2] = hkMath_hkToIntFast((source->bounds[axis * 2] - space->origin[axis]) * space->scale);
+        last = hkMath_hkToIntFast((source->bounds[axis * 2 + 1] - space->origin[axis]) * space->scale) + 1;
         out->cells[axis * 2 + 1] = last;
     }
     return last;

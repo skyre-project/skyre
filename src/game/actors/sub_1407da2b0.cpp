@@ -29,7 +29,7 @@ struct Opaque_1407da2b0_extraC;
 extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0: BSScrapArray::Clear
-extern "C" unsigned char sub_140543cd0(void*, BSAnimationGraphManager*, void*, void*);  // Actor::VisitWithScratchNameList
+extern "C" unsigned char AnimationSetDataSingleton_GetAnimationSet(void*, BSAnimationGraphManager*, void*, void*);  // 140543cd0: Actor::VisitWithScratchNameList
 extern "C" void* AnimationFileManagerSingleton_RequestAnimationSet_e75d0(void*, int, void*, int, void*, void*, void*, char);  // 140be75d0: ActorCallbackMap::AddCallbackEntry
 extern "C" void* DAT_1431e09f8;
 extern "C" void* DAT_1431e0b30;
@@ -62,7 +62,7 @@ extern "C" void* sub_1407da2b0(void* ctx /* src: GUESS (low) */, Actor* factory 
         void* r = 0;  // src: GUESS (medium)
         if (g_AnimationSetDataSingleton_ctor_ptr && g_pAnimationFileManagerSingleton) {
             Tmp t;  // src: GUESS (medium) -- temporary descriptor
-            sub_140543cd0(g_AnimationSetDataSingleton_ctor_ptr, obj, ctx, t.a);
+            AnimationSetDataSingleton_GetAnimationSet(g_AnimationSetDataSingleton_ctor_ptr, obj, ctx, t.a);
             r = AnimationFileManagerSingleton_RequestAnimationSet_e75d0(g_pAnimationFileManagerSingleton, kind, t.a, flags, extraA, extraB, extraC, flag);
         }
         res = r;

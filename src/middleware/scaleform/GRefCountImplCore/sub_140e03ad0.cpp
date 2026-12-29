@@ -17,8 +17,8 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
 extern "C" void** sub_140e03ad0(GFxLineStyle* self) {
     GFxFillStyle* complexFill = self->pComplexFill;
-    Opaque_140e03ad0_result** result = (Opaque_140e03ad0_result**)DAT_141a3c850;
-    ((void**)self)[0] = DAT_141a3c850;
+    Opaque_140e03ad0_result** result = (Opaque_140e03ad0_result**)GFxLineStyle_vftable;
+    ((void**)self)[0] = GFxLineStyle_vftable;
     if (complexFill) {
         if ((complexFill->Type & 0x10) != 0) {
             Opaque_140e03ad0_v3* unk08 = (Opaque_140e03ad0_v3*)(complexFill->RawColor);

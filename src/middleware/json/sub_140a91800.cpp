@@ -120,7 +120,7 @@ extern "C" void sub_140a91800(Writer* self, long long** value) {
         if ((self->child_end - self->child_begin) >> 5 != (ptrdiff_t)size) {
             _wassert(wstr_childValuesSizeSize, wstr_eSkyrim10Sdk10JsoncppSrcLibJsonJsoncpp, 0x131au);
         }
-        std_write_82b80((long long*)self->sout, str_141978588);
+        std_write_82b80((long long*)self->sout, str_SquareBracketOpen);
         if (self->indentation.size != 0) {
             std_write_82b80((long long*)self->sout, str_Space_4);
         }
@@ -139,7 +139,7 @@ extern "C" void sub_140a91800(Writer* self, long long** value) {
     }
 
     {
-        StdString openBracket(str_141978588, 1);
+        StdString openBracket(str_SquareBracketOpen, 1);
         if ((self->flags & 2) == 0 && self->indentation.size != 0) {
             std::ostream* os = (std::ostream*)std_write_78a60((long long*)self->sout, 0x0a);
             std_Insert_string(os, self->indentStr.c_str(), self->indentStr.size);

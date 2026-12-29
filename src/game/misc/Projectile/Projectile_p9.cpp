@@ -52,16 +52,16 @@ struct Struct_140802310_hitNode {
     void* unk18;  // 18
 };
 }
-extern "C" void BSFixedString_Release(void* self);
-extern "C" char* BSTArrayBase_ctor(char* self);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);
-extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void*);
-extern "C" char sub_140547910(void*, void*, unsigned, void*);
-extern "C" float AnimationSystemUtils_GetAnimationEndTime(void*);
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);  // 140ce0a20
+extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void*);  // 140547760
+extern "C" char AnimationSystemUtils_GetClipInfoFromEvent_47910(void*, void*, unsigned, void*);  // 140547910
+extern "C" float AnimationSystemUtils_GetAnimationEndTime(void*);  // 140548290
 extern "C" extern "C" long long AnimationSystemUtils_GetAnimationDataAtTime(void*, float, float*, void*);  // 140547cf0
 extern "C" extern char vtbl_1417efb40[];
 extern "C" extern char vtbl_1417e1408[];
@@ -98,11 +98,11 @@ struct ScrapArr {
     }
 };
 }
-extern "C" float TESHavokUtilities_ScaleGameplayImpulseForce(float x, bhkRefObject* a2, bool a3);
-extern "C" void hkpEntity_Activate(char* self);
-extern "C" void bhkWorld_LockForWrite(char* a);
-extern "C" void bhkWorld_UnlockForWrite(char* a);
-extern "C" bool IsDynamicMotionType(int* a1);
+extern "C" float TESHavokUtilities_ScaleGameplayImpulseForce(float x, bhkRefObject* a2, bool a3);  // 1404047c0
+extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
+extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
+extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
+extern "C" bool IsDynamicMotionType(int* a1);  // 14105a590
 extern "C" float DAT_1417fde5c;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be60;

@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1403dbcf0_item) == 0xB8, "Struct_1403dbcf0_item layo
 }
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" unsigned long long GridCellArray_Get(GridCellArray* a, void* b, void* c);  // 140227120
-extern "C" unsigned int sub_1403deaf0(ConditionEvalContext* a, TESForm* b);
+extern "C" unsigned int CheckRefAgainstConditionsFunc_operator(ConditionEvalContext* a, TESForm* b);  // 1403deaf0
 
 // sub_1403dbcf0  name: BSTArray<BGSScene *,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_d90fba811f1c37d739d2bbabb21152e7> >  // src: FO4_PDB (??$ConditionalRemove@V<lambda_d90fba811f1c37d739d2bbabb21152e7>@@@?$BSTArray@PEAVBGSScene@@VBSTArrayHeapAllocator@@@@QEAAXAEBV<lambda_d90fba811f1c37d739d2bbabb21152e7>@@_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 10.0, 3.8 above the next one)
 unsigned int GridArray::VisitMatchingItems(s64* ctxPtr /* src: GUESS (low) */, s64 target /* src: GUESS (medium) */) {
@@ -133,7 +133,7 @@ LABEL_9:
     while (cursor != cursorEnd) {
         if (result != 1)
             break;
-        result = sub_1403deaf0(ctxValue, (TESForm*)*cursor);
+        result = CheckRefAgainstConditionsFunc_operator(ctxValue, (TESForm*)*cursor);
         do
             cursor += 2;
         while ((unsigned long long)cursor < rangeEnd && !((Struct_1403dbcf0_cursor*)cursor)->unk08);

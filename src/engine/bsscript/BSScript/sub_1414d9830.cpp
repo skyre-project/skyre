@@ -94,7 +94,7 @@ void* BSFixedString_assign_b11e0(void* dst, const void* src);  // BSFixedString 
 void BSFixedString_Release(void* s);  // BSFixedString release
 void* BSScript_Internal_VDescTable_ctor(void* arr, unsigned n, unsigned extra);
 void* BSScript_ParameterArray_Init(void* arr);
-void* sub_1414dd140(void* dst, void* src);
+void* BSScript_Internal_VDescTable_Adopt(void* dst, void* src);
 void BSScript_Internal_VDescTable_RemoveTable(void* arr);
 void* BSScript_Internal_StackIndexMap_ctor(void* dst, void* src);
 void BSScript_Internal_StackIndexMap_dtor(void* arr);
@@ -190,7 +190,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s6
                 BSFixedString_assign_b11e0(&v42, scriptName);
                 BSFixedString_assign_b11e0(&stateCopy, stateName);
                 returnType = outVal[0];
-                sub_1414dd140(buffer, &params);
+                BSScript_Internal_VDescTable_Adopt(buffer, &params);
                 unk11 = self->unk11;
                 functionFlags = self->unk18;
                 BSFixedString_assign_b11e0(&docString, (void*)&self->docString[0]);
@@ -210,7 +210,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s6
                     *((unsigned char*)object->unk41) = 0;
                     *(int*)&((Struct_1414d9830_unk41*)object->unk41)->unk03 = functionFlags;
                     BSFixedString_ctor_b1040((Q*)object + 9, &docString);
-                    sub_1414dd140((int*)object + 0xC, buffer);
+                    BSScript_Internal_VDescTable_Adopt((int*)object + 0xC, buffer);
                 } else {
                     object = 0;
                 }
@@ -262,7 +262,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s6
                 BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk08[0], scriptNameRef);
                 BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk10[0], stateName);
                 *(Q*)((Struct_1414d9830_rec*)rec)->unk18 = outVal[0];
-                sub_1414dd140((char*)&((Struct_1414d9830_rec*)rec)->unk18[8], &params);
+                BSScript_Internal_VDescTable_Adopt((char*)&((Struct_1414d9830_rec*)rec)->unk18[8], &params);
                 BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk58[0], a2);
                 ((Struct_1414d9830_rec*)rec)->unk30 = self->unk11;
                 ((Struct_1414d9830_rec*)rec)->unk34 = self->unk14;

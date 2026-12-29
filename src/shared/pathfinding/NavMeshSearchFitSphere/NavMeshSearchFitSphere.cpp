@@ -192,16 +192,16 @@ struct ArraySlot {
 }
 extern "C" char* DAT_1431ec8d8;
 extern "C" char* DAT_143230778;
-extern "C" char* sub_1411b66b0(char* out, char* src);
+extern "C" char* BSPathingLocation_ctor(char* out, char* src);  // 1411b66b0
 extern "C" void BSPathingLocation_dtor_b6ab0(char* self);  // 1411b6ab0
 extern "C" float SumAvoidanceShapeWeights(char* self, char* ref);  // 1411fe8a0
 extern "C" bool NavMesh_IsSphereClear(char* self, char* ref, float f);  // 1411be010
 extern "C" bool CheckSphere_be080(char* self, char* ref, float f);  // 1411be080
-extern "C" bool sub_14075d8a0(char* self, char* ref, float* pos);
+extern "C" bool PlayerCharacter_IsValidMountLandingSpot(char* self, char* ref, float* pos);  // 14075d8a0
 namespace {
 struct Buf {
     float v[14];
-    Buf(char* src) { sub_1411b66b0((char*)v, src); }
+    Buf(char* src) { BSPathingLocation_ctor((char*)v, src); }
     ~Buf() { BSPathingLocation_dtor_b6ab0((char*)v); }
 };
 }
@@ -385,7 +385,7 @@ unsigned int NavMeshSearchFitSphere::IsGoalNode(char* apNode /* name src: FO4_PD
             center[0] = pos.v[0];
             center[1] = pos.v[1];
             center[2] = pos.v[2];
-            passes = sub_14075d8a0(g_pPlayer, 0, center);
+            passes = PlayerCharacter_IsValidMountLandingSpot(g_pPlayer, 0, center);
         }
     }
 done:
@@ -469,11 +469,11 @@ __forceinline SearchNode* TakeFirstNode(SearchNode** buckets) {
 
 }  // namespace
 
-// sub_1404ec7e0  name: AStarSearch<BSFastNavmeshTriLocation,void *,3>::BuildPathStep  // src: FO4_PDB (?BuildPathStep@?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA_NXZ, best candidate within its source file (tools: small pool), confidence: low: score 10.2, 4.5 above the next one)
+// sub_1404ec7e0  name: AStarSearch<BSFastNavmeshTriLocation,void *,3>::BuildPathStep  // src: LE_MAP (matched by reading the code, confidence: high: one search step of NavMeshSearchFitSphere, whose node type in LE map is this instance)
 // One step of an A* search: looks at the neighbours of the current node, files them by their estimated total cost and takes
 // the cheapest open node as the next one. Returns true when the search is over: the current node is the goal, or it is null
 // because no node is left.
-bool NavMeshSearchFitSphere::RebuildTimeBuckets() {
+bool NavMeshSearchFitSphere::BuildPathStep() {
     SKD_FN(1404ec7e0);
     NavMeshSearchFitSphere* state = this;
     const SearchVtbl* vtbl = *(const SearchVtbl**)this;

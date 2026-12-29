@@ -18,7 +18,7 @@ extern "C" TESActorBase* Actor_GetActorBase(Actor* a);  // 14069dcd0
 extern "C" void AIProcess_Update3DModel_Impl(AIProcess* param_1, void* param_2);  // 1406f6720
 extern "C" void AIProcess_Set3DUpdateFlag(AIProcess* a, void* b);  // 140724600
 extern "C" int sub_140972150(char** a1);
-extern "C" long long sub_1409723f0(long long a, void* b);
+extern "C" long long BSAnimationGraphManager_ForEachAnimationGraph_723f0(long long a, void* b);  // 1409723f0
 
 extern "C" long long sub_14096bd90() {
     TESForm* form = (TESForm*)Actor_GetActorBase(g_pPlayer);  // src: GUESS (medium)
@@ -30,7 +30,7 @@ extern "C" long long sub_14096bd90() {
     IAnimationGraphManagerHolder* subObj = &static_cast<IAnimationGraphManagerHolder&>(*(Actor*)actor);  // src: GUESS (low)
     long long result = ((long long (*)(void*, long long*))(*(const IAnimationGraphManagerHolder_vtbl**)subObj)->GetAnimationGraphManagerImpl)(subObj, (long long*)&outRef);
     if ((char)result)
-        result = sub_1409723f0((long long)outRef, (void*)sub_140972150);
+        result = BSAnimationGraphManager_ForEachAnimationGraph_723f0((long long)outRef, (void*)sub_140972150);
     BSAnimationGraphManager* obj = outRef;  // src: GUESS (low)
     if (outRef) {
         // release the reference; dispatch the final destroy when the count hits zero

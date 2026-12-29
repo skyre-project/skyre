@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSPlatform::BSAsyncRequestMap::Add  // src: GUESS (confidence: medium) (thread-safe registration into a global tree/map (DAT_1433516e8) keyed by the (a,b) pair, guarded by the critical section DAT_1433516f8)
 // sub_1412b2ab0 -- thread-safe registration into a global tree/map (DAT_1433516e8) keyed by the (a,b) pair, guarded by
 // the critical section DAT_1433516f8.  Rejects a == -1 or b == 0 (returns 0).  Inserts via sub_1412b2ff0 (alloc node) +
@@ -30,11 +31,11 @@ extern "C" unsigned char sub_1412b2ab0(long long a, unsigned long long b) {
     if (a != -1 && b != 0) {
         unsigned long long key[2];
         {
-            CsGuard g(DAT_1433516f8);
+            CsGuard g(g_BSAsyncRequestMap_Lock);
             key[0] = a;
             key[1] = b;
-            Struct_1412b2ab0_n* n = (Struct_1412b2ab0_n*)std_map_Buynode(DAT_1433516e8, key);
-            std_Tree_Insert_nohint_b32b0(DAT_1433516e8, key, 0, &n->unk20, n);
+            Struct_1412b2ab0_n* n = (Struct_1412b2ab0_n*)std_map_Buynode(g_BSAsyncRequestMap, key);
+            std_Tree_Insert_nohint_b32b0(g_BSAsyncRequestMap, key, 0, &n->unk20, n);
         }
         return key[1];
     }

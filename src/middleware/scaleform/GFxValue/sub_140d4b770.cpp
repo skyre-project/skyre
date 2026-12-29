@@ -166,7 +166,7 @@ extern "C" void GFxASCharacter_AddToPlayList(void* a1, void* a2);  // 140d31170
 extern "C" long long GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
 extern "C" char* sub_140d33260(char* a, char* b);
 extern "C" __int64 GFxMovieRoot_DoActions(char* a1);  // 140d46b60
-extern "C" char* sub_140d48630(char* a1, unsigned int a2);
+extern "C" char* GFxMovieRoot_GetLevelMovie(char* a1, unsigned int a2);  // 140d48630
 extern "C" char GFxMovieRoot_ReleaseLevelMovie(char* a1, unsigned int a2);  // 140d4fc80
 extern "C" long long GFxMovieRoot_ResolveStickyVariables(long long a1, long long* a2);  // 140d510a0
 extern "C" char GFxMovieRoot_SetLevelMovie(char* a1, unsigned int a2, int* a3);  // 140d52090
@@ -264,7 +264,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
         } else {
             unsigned int unk18 = reloadedQueueEntry->unk18;
             if (unk18 != 0xFFFFFFFF) {
-                Struct_140d4b770_v30* levelCharacter = (Struct_140d4b770_v30*)sub_140d48630((char*)self->pMovieRoot, unk18);
+                Struct_140d4b770_v30* levelCharacter = (Struct_140d4b770_v30*)GFxMovieRoot_GetLevelMovie((char*)self->pMovieRoot, unk18);
                 if (levelCharacter != nullptr)
                     ++levelCharacter->unk08;
                 char* oldChar = (char*)self->pOldChar;
@@ -389,7 +389,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
         if (level == 0xFFFFFFFF)
             value = (Struct_140d4b770_v52*)GASObjectInterface_ToSprite_14810((void**)&self->pOldChar->unk98);
         else
-            value = (Struct_140d4b770_v52*)sub_140d48630((char*)self->pMovieRoot, level);
+            value = (Struct_140d4b770_v52*)GFxMovieRoot_GetLevelMovie((char*)self->pMovieRoot, level);
 
         if (value != nullptr)
             ++value->unk08;
@@ -436,7 +436,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             ++v58->RefCount;
         GFxMovieRoot_ResolveStickyVariables((long long)self->pMovieRoot, (long long*)self->pOldChar);
     } else {
-        v58 = (GFxSprite*)sub_140d48630((char*)self->pMovieRoot, reloadedLevel);
+        v58 = (GFxSprite*)GFxMovieRoot_GetLevelMovie((char*)self->pMovieRoot, reloadedLevel);
         if (v58 != nullptr)
             ++v58->RefCount;
     }

@@ -13,7 +13,7 @@ struct WorldCameraMode {
     static SKD_METHOD void UndoCameraMoveTransition();  // sub_1409a0600
     static SKD_METHOD void Update();                    // sub_1409a0760
     static SKD_METHOD long long SwitchWorldToLOD();     // sub_1409a0a40
-    static SKD_METHOD void* ReturnAllToNormal(unsigned char flushMode /* src: GUESS (low) */); // sub_1409a0020
+    static SKD_METHOD void* ReturnAllToNormal_a0020(unsigned char flushMode /* src: GUESS (low) */); // sub_1409a0020
     static SKD_METHOD void DoImmediateTransition();     // sub_1409a00a0
     static SKD_METHOD TESWorldSpace* DetermineMapWorld(); // sub_1409a08d0
 };

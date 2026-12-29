@@ -19,17 +19,17 @@ static_assert(sizeof(Struct_140dd6a40_p) == 0x60, "Struct_140dd6a40_p layout");
 extern "C" char DAT_141a38cb0[];
 extern "C" char DAT_141a2b938[];
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140dd70b0(void*, void*);
+extern "C" void GConstructorMov_GFxButtonAction_DestructArray(void*, void*);  // 140dd70b0
 extern "C" void GArrayDataBase_dtor_d6910(void*);  // 140dd6910
 
 extern "C" void* sub_140dd6a40(Struct_140dd6a40_p* p) {
     p->unk00 = DAT_141a38cb0;
     GMemoryHeap* g = GMemory_pGlobalHeap;
     g->vtbl->Free(g, p->unk58);
-    sub_140dd70b0(p->unk40, p->unk48);
+    GConstructorMov_GFxButtonAction_DestructArray(p->unk40, p->unk48);
     g = GMemory_pGlobalHeap;
     g->vtbl->Free(g, p->unk40);
     GArrayDataBase_dtor_d6910(&p->unk28);
-    p->unk00 = DAT_141a2b938;
-    return DAT_141a2b938;
+    p->unk00 = GFxResource_vftable;
+    return GFxResource_vftable;
 }

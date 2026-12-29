@@ -48,7 +48,7 @@ struct BSScript__Object {
     SKD_METHOD void ClearObjectVariables();             // sub_14148fa10
     SKD_METHOD void SetHandle(void* newPtr__p);         // sub_14148fb60
     SKD_METHOD void LockForReset();                     // sub_14148f3c0
-    SKD_METHOD ScriptObjectHandleEntry* Object(volatile long** refPtr /* src: GUESS (medium) */, SkyrimScript__HandlePolicy* policy /* src: GUESS (medium) */, int kind /* src: GUESS (low) */); // sub_14148f060
+    SKD_METHOD ScriptObjectHandleEntry* ctor(volatile long** refPtr /* src: GUESS (medium) */, SkyrimScript__HandlePolicy* policy /* src: GUESS (medium) */, int kind /* src: GUESS (low) */); // sub_14148f060
 };
 
 static_assert(sizeof(BSScript__Object) == 0x30, "BSScript__Object layout");

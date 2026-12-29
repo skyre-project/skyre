@@ -25,7 +25,7 @@ extern "C" __m128* sub_140b36930(void* a1, __m128* a2, const __m128* a3, char* a
     __m128 toTransposed[4];
     char hit;
 
-    const uint32_t* maskPtr = DAT_1419bee50;
+    const uint32_t* maskPtr = hkVector4Comparison_s_components;
     __m128 zero = _mm_setzero_ps();
 
     __m128 f0 = a3[0];

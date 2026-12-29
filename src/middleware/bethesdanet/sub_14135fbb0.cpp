@@ -85,7 +85,7 @@ extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* obje
     if (url->unk10 == url->unk00)
         unk00 = &url->unk20;
     bnet_Request_ctor_d39a0(self, 0xA, unk00, 0, 0, 0);
-    self->unk00 = DAT_141af6508;
+    self->unk00 = bnet_Mods_ListCategoriesRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
     self->unk23028 = a3->unk00;
     self->unk23030 = a3->unk08;

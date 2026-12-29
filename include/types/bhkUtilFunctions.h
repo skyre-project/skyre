@@ -22,5 +22,5 @@ struct bhkUtilFunctions {
     static SKD_METHOD hkpTriangleShape* GetChildShape(hkpShape* node /* src: GUESS (low) */, unsigned* indices /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, void* ctx__p, unsigned minDepth /* src: GUESS (low) */); // sub_141051b70
     static SKD_METHOD BSFadeNode* GetNiAVObject(void* owner__p); // sub_141051de0
     static SKD_METHOD void ScaleDynamicMass(BSFadeNode* ctx /* src: GUESS (medium) */, float value /* src: GUESS (medium) */); // sub_141053300
-    static SKD_METHOD Struct_141067e90* GetTriCollectionFromShape(hkpShape* obj /* src: GUESS (low) */); // sub_141051d10
+    static SKD_METHOD Struct_141067e90* GetTriCollectionFromShape_51d10(hkpShape* obj /* src: GUESS (low) */); // sub_141051d10
 };

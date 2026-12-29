@@ -10,7 +10,7 @@ struct Struct_141544960_self {
 };
 static_assert(sizeof(Struct_141544960_self) == 0x10, "Struct_141544960_self layout");
 }
-extern "C" void sub_14158c470(void* a, void* b);
+extern "C" void BSImagespaceShader_SetVectorConstant(void* a, void* b);  // 14158c470
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
 extern "C" char DAT_143331f40[];
@@ -32,7 +32,7 @@ extern "C" void sub_141544960(Struct_141544960_self* self /* src: GUESS (medium)
     record[0] = x;
     record[1] = y;
     record[2] = flag ? 1.0f : 0.0f;
-    sub_14158c470(self->unk08, record);
+    BSImagespaceShader_SetVectorConstant(self->unk08, record);
     if (flag == 0) {
         unsigned long long slotValue = (index == -1) ? 0ULL
                                                      : *(unsigned long long*)(BSGraphics_gRenderer + (long long)index * 0x98 + 0x20a0);  // src: GUESS (medium)

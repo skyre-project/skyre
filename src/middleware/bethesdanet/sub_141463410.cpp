@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Task::`scalar deleting destructor'_141463410  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members; by the flag frees 0x70 bytes)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Deleting-dtor style teardown: reset vptrs, destroy +0x18 subobject, optional callback at +0x68, free if bit0 of flags.
@@ -29,9 +30,9 @@ extern "C" char* sub_141463410(Struct_141463410_a1* self, char flags) {
     if (function)
         function(self->unk60);
     self->unk60 = nullptr;
-    self->unk18 = DAT_141ae8920;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    *(void**)self = DAT_141afd3e0;
+    *(void**)self = bnet_Job_vftable;
     if ((flags & 1) != 0)
         ((void (*)(char*, int))operator_delete_sized)((char*)self, 0x70);
     return (char*)self;

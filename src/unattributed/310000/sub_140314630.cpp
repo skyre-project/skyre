@@ -42,7 +42,7 @@ extern "C" unsigned char TES_IsCellLoaded(TES*, TESObjectCELL* obj, unsigned cha
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" unsigned char TESObjectREFR_IsDragonCrashMarker(TESObjectREFR* p1);  // 1402e66e0
 extern "C" float TESObjectREFR_GetDistanceSqFromPoint(TESObjectREFR* a, void* b);  // 1402f40e0
-extern "C" bool sub_14075d8a0(TESForm* self, void* ref, void* pos);
+extern "C" bool PlayerCharacter_IsValidMountLandingSpot(TESForm* self, void* ref, void* pos);  // 14075d8a0
 
 extern "C" long long DAT_1432303b8;
 extern "C" char* DAT_143230778;
@@ -83,7 +83,7 @@ extern "C" char sub_140314630(Struct_140314630_best* best /* src: GUESS (medium)
         pos[0] = ((Struct_140314630_DAT_14331c458*)NiPoint3_ZERO)->unk00;
         pos[1] = ((Struct_140314630_DAT_14331c458*)NiPoint3_ZERO)->unk04;
         pos[2] = ((Struct_140314630_DAT_14331c458*)NiPoint3_ZERO)->unk08;
-        if (!sub_14075d8a0((TESForm*)g_pPlayer, ref, pos))
+        if (!PlayerCharacter_IsValidMountLandingSpot((TESForm*)g_pPlayer, ref, pos))
             return 1;
     }
     if (TES_IsCellLoaded((TES*)g_tes, (TESObjectCELL*)(*(char**)&ref->parentCell), 1)) {

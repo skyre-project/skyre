@@ -8,29 +8,29 @@
 #include "types/NiNode.h"
 #include "global_names.h"  // global names
 #include "mem_tag_field_vcall.h"
-extern "C" void* BSAudioManager_GetSingleton_ca610();
-extern "C" void BSAudioManager_PostSoundMessage(void* audioMgr /* src: GUESS (medium) */, int handle /* src: GUESS (medium) */);
-extern "C" void BSAudioManager_PlayAfter(void* mgr /* src: GUESS (low) */, int id /* src: GUESS (low) */, unsigned delay /* src: GUESS (low) */);
-extern "C" void BSAudioManager_StopSound(void* mgr, int h);
+extern "C" void* BSAudioManager_GetSingleton_ca610();  // 140cca610
+extern "C" void BSAudioManager_PostSoundMessage(void* audioMgr /* src: GUESS (medium) */, int handle /* src: GUESS (medium) */);  // 140ccb7e0
+extern "C" void BSAudioManager_PlayAfter(void* mgr /* src: GUESS (low) */, int id /* src: GUESS (low) */, unsigned delay /* src: GUESS (low) */);  // 140ccb830
+extern "C" void BSAudioManager_StopSound(void* mgr, int h);  // 140ccb950
 struct BSAudioManager;
-extern "C" void BSAudioManager_SetVolume(BSAudioManager*, int, float);
-extern "C" void BSAudioManager_SetFrequency(BSAudioManager*, int, float);
-extern "C" void BSAudioManager_SetFrequencyVariance(BSAudioManager* p, int v, unsigned char f);
-extern "C" void BSAudioManager_SetStaticAttenuation(BSAudioManager*, unsigned int, unsigned short);
+extern "C" void BSAudioManager_SetVolume(BSAudioManager*, int, float);  // 140ccbe00
+extern "C" void BSAudioManager_SetFrequency(BSAudioManager*, int, float);  // 140ccbf20
+extern "C" void BSAudioManager_SetFrequencyVariance(BSAudioManager* p, int v, unsigned char f);  // 140ccbf80
+extern "C" void BSAudioManager_SetStaticAttenuation(BSAudioManager*, unsigned int, unsigned short);  // 140ccc280
 extern "C" void (*DAT_143273910)(void*);
 extern "C" void sub_140ccc830(BSAudioManager* obj, int idx);
-extern "C" void BSAudioManager_Seek(BSAudioManager*, unsigned int, unsigned int);
-extern "C" void BSAudioManager_SetAtListener(BSAudioManager*, int, unsigned char);
-extern "C" void sub_140ccc670(void* mgr, int h);
-extern "C" void BSAudioManager_FadeTo(void* self, int a, unsigned short b, unsigned short c, unsigned int d);
-extern "C" void BSAudioManager_FadeInPlay(BSAudioManager* a, int v, unsigned short w);
+extern "C" void BSAudioManager_Seek(BSAudioManager*, unsigned int, unsigned int);  // 140ccc900
+extern "C" void BSAudioManager_SetAtListener(BSAudioManager*, int, unsigned char);  // 140ccca00
+extern "C" void BSAudioManager_ReleaseSound(void* mgr, int h);  // 140ccc670
+extern "C" void BSAudioManager_FadeTo(void* self, int a, unsigned short b, unsigned short c, unsigned int d);  // 140ccb9a0
+extern "C" void BSAudioManager_FadeInPlay(BSAudioManager* a, int v, unsigned short w);  // 140ccbab0
 // sub_140cc9ee0: if (*p != -1) { call sub_140cca610 + sub_140ccb9a0(..,4000,v,0x1a); *p=-1; return 1 } return 0.
 // Opaque_140cc9ee0_audioManager: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cc9ee0_audioManager;
-extern "C" void BSAudioManager_SetPriority(void*, int, int);
-extern "C" bool BSAudioManager_IsPlaying(void*, int);
-extern "C" bool BSAudioManager_IsValid(void* mgr, int h);
-extern "C" float BSAudioManager_GetVolume(BSAudioManager*, unsigned int);
+extern "C" void BSAudioManager_SetPriority(void*, int, int);  // 140cccaa0
+extern "C" bool BSAudioManager_IsPlaying(void*, int);  // 140ccbb70
+extern "C" bool BSAudioManager_IsValid(void* mgr, int h);  // 140ccc5c0
+extern "C" float BSAudioManager_GetVolume(BSAudioManager*, unsigned int);  // 140ccbe60
 extern "C" void sub_140ccc180(void* mgr, int id, float a, float b, float c);
 extern "C" void sub_140ccc2e0(BSAudioManager*, int, unsigned short);
 namespace {
@@ -41,7 +41,7 @@ struct Struct_140cc9d60_retval {
 };
 static_assert(sizeof(Struct_140cc9d60_retval) == 0x170, "Struct_140cc9d60_retval layout");
 }
-extern "C" long long BSAudioManager_SetPlayCallback(BSAudioManager*, unsigned int, void*, long long);
+extern "C" long long BSAudioManager_SetPlayCallback(BSAudioManager*, unsigned int, void*, long long);  // 140ccc710
 
 // sub_140cc95d0  name: BSSoundHandle::Play  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140cc95d0 -- if handle (this->+0) != -1: state=1 (+8), forward (singleton, handle) to sub_140ccb7e0; ret true.
@@ -270,7 +270,7 @@ bool BSSoundHandle::NonForwardingRelease() {
     int* self = (int*)this;
     int handle = *self;  // src: GUESS (high) -- sound handle stored at this+0
     if (handle != -1) {
-        sub_140ccc670(BSAudioManager_GetSingleton_ca610(), handle);
+        BSAudioManager_ReleaseSound(BSAudioManager_GetSingleton_ca610(), handle);
         *self = -1;
         return true;
     }

@@ -20,7 +20,7 @@ using Callback = bnet::TextCallback<500>;
 static_assert(sizeof(Callback) == 0x6D8, "Callback layout");
 extern "C" char DAT_141addbf8[];  // vtable of the callback
 extern "C" Engine* bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" Operation* sub_1412f6be0(Operation* result, Event* event, const Callback* callback);
+extern "C" Operation* bnet_Telemetry_SendGameStop(Operation* result, Event* event, const Callback* callback);  // 1412f6be0
 extern "C" Operation* bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(Operation* self);  // 1412ed570: no operation
 
 struct EmptyCallback : Callback {
@@ -43,7 +43,7 @@ extern "C" Operation* sub_1413060a0(Event* event, Operation* result) {
     EmptyCallback callback;
     Service* service = bnet_GetGlobalContext()->service;
     if (service && service->isRunning && !service->isStopping)
-        sub_1412f6be0(result, event, &callback);
+        bnet_Telemetry_SendGameStop(result, event, &callback);
     else
         bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(result);
     return result;

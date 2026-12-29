@@ -88,7 +88,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char* DAT_14219ded8;
 extern "C" char* DAT_1431df558;
 extern "C" void TESCondition_ClearAllConditionItems(void** listHead);  // 1404a6d90
-extern "C" void* sub_140317b50(void* self);
+extern "C" void* BSSimpleList_BGSCameraShot_dtor(void* self);  // 140317b50
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned int TESDataHandler_GetClearingData(char* a);  // 1401c2280
 extern "C" char* BGSCameraPathManager_GetRootPathArray(char* a);  // 1403182f0
@@ -284,7 +284,7 @@ void* BGSCameraPath::Destruct() {
         *nextShot = 0;
         Opaque_140315f30_shotToFree* shotToFree = (Opaque_140315f30_shotToFree*)this->shots.next;  // src: GUESS (medium) shot node being freed
         if (shotToFree) {
-            sub_140317b50(shotToFree);
+            BSSimpleList_BGSCameraShot_dtor(shotToFree);
             operator_delete_sized(shotToFree, 0x10);
         }
     }
@@ -328,7 +328,7 @@ void* BGSCameraPath::Destruct() {
         if (childArrayObj)
             ((void (*)(void*, long))(*(NiFormArray_vtbl**)(childArrayObj))->vf0)(childArrayObj, 1);
     }
-    sub_140317b50(&this->shots);
+    BSSimpleList_BGSCameraShot_dtor(&this->shots);
     TESCondition_dtor((void**)&this->conditions);
     return this->TESForm::Destruct();
 }

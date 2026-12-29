@@ -44,7 +44,7 @@ extern "C" void* sub_140d74830(Struct_140d74830_self* a1, void* object /* src: G
     Struct_140d74830_self* self = a1;
     self->unk00 = GRefCountImplCore_vftable;
     self->unk08 = 1;
-    self->unk00 = DAT_141a2d3a8;
+    self->unk00 = GWaitable_vftable;
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     Struct_140d74830_v6* unk10 = (Struct_140d74830_v6*)obj->vtbl->Alloc_A(obj, 0x48, 0);
     if (unk10) {
@@ -57,9 +57,9 @@ extern "C" void* sub_140d74830(Struct_140d74830_self* a1, void* object /* src: G
         unk10 = 0;
     }
     self->unk10 = unk10;
-    self->unk00 = DAT_141a2d440;
+    self->unk00 = GSemaphoreWaitableIncrement_vftable;
     self->unk20 = object;
-    self->unk18 = DAT_141a2d468;
+    self->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
     self->unk28 = a3;
     GWaitable_AddWaitHandler(object, (void*)&sub_140d75f10, a1);
     return a1;

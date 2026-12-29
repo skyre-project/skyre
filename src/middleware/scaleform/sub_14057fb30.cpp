@@ -11,13 +11,13 @@ struct Struct_14057fb30_g {
 static_assert(sizeof(Struct_14057fb30_g) == 0x58, "Struct_14057fb30_g layout");
 }
 extern "C" char* DAT_143210df0;
-extern "C" void sub_1405890b0(char* self, int a, int b);
+extern "C" void SetMarketplaceContentInstalled(char* self, int a, int b);  // 1405890b0
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void sub_14057fb30(char* a1) {
     try {
         Struct_14057fb30_g* g = (Struct_14057fb30_g*)g_MarketplaceMenu_ctor_ptr;
         if (g && g->unk50)
-            sub_1405890b0(a1, 0, 0);
+            SetMarketplaceContentInstalled(a1, 0, 0);
     } catch (...) {
         throw;
     }

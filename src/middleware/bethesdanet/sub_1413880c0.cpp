@@ -83,11 +83,11 @@ extern "C" void sub_1413880c0(volatile char* a1, SharedPtr* a2, long long a3) {
             long long tmpTime;
             long long* t = sub_141395c10(h, &tmpTime);
             if (a3 >= *t + DAT_1420d6048 * 1000000000LL) {
-                if (!bnet_Logger_IsMuted(DAT_1420d5044, 1)) {
-                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)DAT_1420d5044) <= 1) {
+                if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkUser, 1)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkUser) <= 1) {
                         bnet_Log_BDK_User(1, "User - NotificationHeartbeat: Attempting heartbeat send");
                     }
-                    if (bnet_Logger_GoesToReport(1, DAT_1420d5044)) {
+                    if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkUser)) {
                         bnet_ReportLog_bdk_user((void*)1, "User - NotificationHeartbeat: Attempting heartbeat send");
                     }
                 }

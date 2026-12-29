@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414407e0: deleting-style teardown of an object with a callback slot at +0x23028/+0x23030; optional free when a2&1.
 #include "types/Struct_141328320.h"
+#include "global_names.h"
 extern "C" char DAT_141b18110[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
@@ -9,7 +10,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1414407e0(Struct_141328320* p, char flags) {
     try {
-        p->unk00 = DAT_141b18110;
+        p->unk00 = bnet_Catalog_ListBundlesRequest_Base_vftable;
         void (*function)(void*) = *(void (**)(void*))(&p->unk23030);
         if (function)
             function(p->unk23028);

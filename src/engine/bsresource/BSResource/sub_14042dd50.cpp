@@ -50,7 +50,7 @@ struct Entry;
 
 extern "C" void* BSResource_EntryDB_GetOrCreateEntry_2bbb0(void* t, const void* key);  // 14042bbb0
 extern "C" long long* BSResource_Table_FindSlot(void* tbl, const void* key, void* hint);  // 1404305d0
-extern "C" char* sub_140ec7ef0(void* self);
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void* self);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void*);
 extern "C" bool BSResource_BPlusTree_Cursor_RefreshEntry(BPlusTreeCursorState* self, void* key, void* out);  // 140ec8700
 extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState* a1, void* entry, void* out, void* status);  // 140ec87d0
@@ -61,7 +61,7 @@ namespace {
 // passed to sub_140ec8700 / sub_140ec87d0 / sub_140ec89c0 / sub_140ec8d00 (retail guard+8)
 struct Guard {
     alignas(8) char d[0xc0];
-    Guard() { sub_140ec7ef0(d); }
+    Guard() { BSResource_ScopedGlobalRef_ctor(d); }
     ~Guard() { sub_140ec7f60(d); }  // retail passes the guard in rcx
 };
 static_assert(sizeof(Guard) == 0xc0, "retail size");

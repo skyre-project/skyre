@@ -20,10 +20,10 @@ extern "C" void* bnet_DeleteObject_7f2c0(void* p);  // 14127f2c0
 
 extern "C" void** sub_14127f5b0(void** self, void** a2, void** out /* src: GUESS (medium) */, size_t a4) {
     if (a4 < 0x10) {
-        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_LogCategory_BdkMemory) <= 0)
                 bnet_Logger_Log_bnet_BdkMemoryLogT(0, str_bnetStdFunctionalAllocation, 0x10);
-            if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
+            if (bnet_Logger_GoesToReport(0, g_bnet_LogCategory_BdkMemory))
                 bnet_ReportLog_bdk_memory(0, str_bnetStdFunctionalAllocation, 0x10);
         }
         void** p = (void**)((void* (*)(size_t))g_bnet_ModDetails_dtor_pItem)(0x10);

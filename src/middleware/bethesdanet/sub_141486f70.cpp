@@ -8,6 +8,7 @@
 #include "bnet_b_message_callback.h"
 #include "bnet_b_operation.h"
 #include "bs_bnet_operation.h"
+#include "global_names.h"
 
 extern "C" char vtbl_141b1ca78[];  // vtable of the callback
 extern "C" char DAT_141b21220[];  // vtable of its lambda
@@ -78,13 +79,13 @@ struct ByteSpan {  // src: SHAPE
 
 }  // namespace
 
-extern "C" bool sub_14147b3c0(void* socket);  // the socket is closed
+extern "C" bool bnet_SocketHolder_IsClosed(void* socket);  // 14147b3c0: the socket is closed
 extern "C" void bnet_SecureSocket_ReportError_Send(SendOperation* self, long long error, const char* message);  // 141486990: ends the operation with an error
 extern "C" void FixedVector_resize_6e500(Bytes* self, size_t size);  // 14146e500: FixedVector::resize
 extern "C" int crt_memcpy_s_87880(void* to, size_t room, const void* from, size_t size);  // 141487880: memcpy_s
 extern "C" long long bnet_ErrorFromSecurityStatus(long status);  // 1413e3000: the library's number for a security status
 extern "C" void DestroyObject_86bb0(void* functor);  // 141486bb0: destroys the lambda in its buffer
-extern "C" bnet::AsyncOperationProxy* bnet_SocketOperation_StartReceive(void* socket, bnet::AsyncOperationProxy* result, ByteSpan* data, unsigned long long* unk,
+extern "C" bnet::AsyncOperationProxy* bnet_SocketOperation_StartSend_7c000(void* socket, bnet::AsyncOperationProxy* result, ByteSpan* data, unsigned long long* unk,
                                                                         bnet::MessageCallback* callback);  // sends; data and unk are passed by value
 extern "C" bnet::AsyncOperationProxy* bnet_MoveListNode_Locked(bnet::AsyncOperationProxy* self, bnet::AsyncOperationProxy* other);  // 14129a080: move assignment
 extern "C" void std_shared_ptr_dtor_84e80(bnet::LinkNode* self);  // 141284e80: destructor
@@ -105,7 +106,7 @@ __forceinline void Send(SendOperation* self, unsigned long size) {
     bnet::MessageCallback callback;
     SendFunctor* functor = (SendFunctor*)callback.callableBuffer;
     functor->operation = self;
-    functor->vtbl = DAT_141b21220;
+    functor->vtbl = bnet_std_Functional_SecureSocket_OnPieceSent_vftable;
     callback.callable.object = functor;
     callback.callable.deleter = DestroyObject_86bb0;
     callback.params.operationId = ~0ull;
@@ -117,7 +118,7 @@ __forceinline void Send(SendOperation* self, unsigned long size) {
     alignas(16) ByteSpan data = {BytesBegin(&self->record), size};  // 16-aligned, as retail passes it
     alignas(16) unsigned long long unk = 0;
     bnet::AsyncOperationProxy sent;
-    bnet_MoveListNode_Locked(&self->sending, bnet_SocketOperation_StartReceive(self->socket, &sent, &data, &unk, &callback));
+    bnet_MoveListNode_Locked(&self->sending, bnet_SocketOperation_StartSend_7c000(self->socket, &sent, &data, &unk, &callback));
     std_shared_ptr_dtor_84e80(&sent.link);
     ((bnet::Vector<char>*)&callback.params.message)->FreeBlock();
     if (callback.callable.deleter)
@@ -135,7 +136,7 @@ extern "C" void sub_141486f70(SendOperation* self) {
             self->vtbl->OnFinished((bnet::Operation*)self);
         return;
     }
-    if (sub_14147b3c0(self->socket)) {
+    if (bnet_SocketHolder_IsClosed(self->socket)) {
         bnet_SecureSocket_ReportError_Send(self, kSocketClosed, "Socket terminated during send ");
         return;
     }

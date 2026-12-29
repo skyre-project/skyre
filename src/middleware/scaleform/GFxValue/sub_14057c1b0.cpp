@@ -24,8 +24,8 @@ extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void BSPlatform_BSBethesdaPlatform_GetBNetResultString();  // 1412580f0
 extern "C" unsigned int GetShownMenuErrorCode(unsigned int);  // 140992350
-extern "C" unsigned char sub_140992430(unsigned int);
-extern "C" void sub_14060f790();
+extern "C" unsigned char IsLoginError(unsigned int);  // 140992430
+extern "C" void BNetLogin_LogOut();  // 14060f790
 
 extern "C" long long sub_14057c1b0(unsigned int a1) {
     unsigned long long result = g_LoginMenu_ResetGlobals_int & 0x8f;
@@ -57,8 +57,8 @@ extern "C" long long sub_14057c1b0(unsigned int a1) {
         rec.b = 4;
         rec.c = v6;
         GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, str_ShowLoginScreenAfterFailure, (char*)&rec, 1, (g_LoginMenu_ResetGlobals_int & 0x8f) == 8);
-        if (!sub_140992430(a1))
-            sub_14060f790();
+        if (!IsLoginError(a1))
+            BNetLogin_LogOut();
         result = rec.b >> 6;
         if ((unsigned char)(rec.b >> 6) & 1) {
             GFxValue_ObjectInterface_ObjectRelease(rec.a, (char*)&rec, (int*)rec.c);

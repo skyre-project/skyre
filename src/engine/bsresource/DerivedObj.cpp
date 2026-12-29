@@ -5,11 +5,11 @@
 #include <intrin.h>
 #include <stdint.h>
 extern "C" long long sub_14050d3d0(void* a1);
-extern "C" long long sub_14050e210(void* a1, unsigned long long a2);
-extern "C" void BSResource_DAP_Deallocate(void* p);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void EmptyFunction_0d890(void*);
-extern "C" void EmptyFunction_0d8f0(void*);
+extern "C" long long BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(void* a1, unsigned long long a2);  // 14050e210
+extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void EmptyFunction_0d890(void*);  // 14050d890
+extern "C" void EmptyFunction_0d8f0(void*);  // 14050d8f0
 // 14050d8f0
 namespace {
 
@@ -93,7 +93,7 @@ struct DerivedObj_14050d5f0 : BaseObj {
                 }
                 uint64_t p = node->payload;
                 node->payload = 0;
-                sub_14050e210(pool, p);
+                BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(pool, p);
                 long st = node->state;
                 long prev;
                 do {
@@ -143,7 +143,7 @@ struct DerivedObj_14050d5f0 : BaseObj {
                 }
                 uint64_t p = node->payload;
                 node->payload = 0;
-                sub_14050e210(pool, p);
+                BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(pool, p);
                 long st = node->state;
                 long prev;
                 do {

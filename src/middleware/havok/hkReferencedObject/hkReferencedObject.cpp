@@ -30,19 +30,19 @@ extern "C" void hkStatisticsCollectorUtil_addClassContentsAll_a8e80(void* a1, vo
 void hkReferencedObject::AddReference() {
     SKD_FN(140aa26b0);
     if ((short)this->memSizeAndFlags == 0) return;
-    Struct_140aa26b0* g = (Struct_140aa26b0*)DAT_14325a808;
-    if (g->unk10 == 1 && (int)(long long)TlsGetValue(DAT_14325a840) != 0x23df4554) {
-        if ((int)(long long)TlsGetValue(DAT_14325a840) == 0x23df4554) {
+    Struct_140aa26b0* g = (Struct_140aa26b0*)hkSingleton_hkReferencedObjectLock_s_instance;
+    if (g->unk10 == 1 && (int)(long long)TlsGetValue(hkReferencedObjectLock_s_lockedAll) != 0x23df4554) {
+        if ((int)(long long)TlsGetValue(hkReferencedObjectLock_s_lockedAll) == 0x23df4554) {
             g->unk14 += 1;
         } else {
             EnterCriticalSection((char*)((Struct_140aa26b0_g*)g)->unk28);
             g->unk14 = 1;
-            TlsSetValue(DAT_14325a840, (void*)0x23df4554);
+            TlsSetValue(hkReferencedObjectLock_s_lockedAll, (void*)0x23df4554);
         }
         *(short*)&this->referenceCount += 1;
         g->unk14 -= 1;
         if (g->unk14 > 0) return;
-        TlsSetValue(DAT_14325a840, 0);
+        TlsSetValue(hkReferencedObjectLock_s_lockedAll, 0);
         LeaveCriticalSection((char*)((Struct_140aa26b0_g*)g)->unk28);
         return;
     }

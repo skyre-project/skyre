@@ -1,4 +1,4 @@
-// name: GASMovieRoot_InvokeArguments::~InvokeArguments  // src: GUESS (confidence: low) (destroys the argument array and drops the two function references)
+// name: GFxMovieRoot::ActionEntry::~ActionEntry  // src: GUESS (confidence: high) (releases parameters, function reference, buffer and character; runs right after ActionEntry::Execute)
 // sub_140d5aad0: releases refcounted members at +0x30/+0x38, clears them, runs cleanup on +0x18/+0x10.
 
 namespace {

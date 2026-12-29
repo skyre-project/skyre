@@ -1,4 +1,4 @@
-// name: GetPackageDataTypeCheckSingleton  // src: GUESS (confidence: low) (lazy thread-safe static init with atexit dtor registration, returns static object whose vtable is DA)
+// name: BGSPackageDataTypeCheck<IPackageDataAIWorldLocationHandle,BGSPackageDataLocation>::GetInstance  // src: GUESS (confidence: high) (Returns the guarded function static whose vtable is this type check template instance)
 // Thread-safe lazy static accessor for BGSPackageDataTypeCheck vtable slot (sub_1404732d0).
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>

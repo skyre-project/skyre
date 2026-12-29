@@ -81,10 +81,10 @@ using Texts = msvc::Vector<const char*>;
 
 extern "C" void sub_140123780(MarketplaceVector* contents);  // std::vector::clear
 extern "C" unsigned int CopyEntryArrayToBSTArray(const NamedObjectRecord* order, ModArray* mods);  // 1415bf240: the creations of a load order
-extern "C" Struct_141617420_item* sub_1415e2cc0(BSStringRaw* id);  // the menu's entry with this id; frees the string
+extern "C" Struct_141617420_item* FindMarketplaceItem_e2cc0(BSStringRaw* id);  // 1415e2cc0: the menu's entry with this id; frees the string
 extern "C" void sub_141618230(Struct_141617420_archive* archive, const BSStringRaw* id);  // makes it the next mod of the load order
 extern "C" void LoadOrderArchive_ApplyOrder(Struct_141617420_archive* archive);  // 141618410: puts the installed mods into the loaded order
-extern "C" void sub_1415e14c0(MarketplaceVector* contents);  // the installed contents are these
+extern "C" void SubmitLoadOrder(MarketplaceVector* contents);  // 1415e14c0: the installed contents are these
 extern "C" void* std_vector_void_Reallocate_insert_16fe0(Texts* texts, const char** place, const char* const* text);  // 140116fe0: std::vector::_Emplace_reallocate
 extern "C" void* vector_pointer_EmplaceRealloc(Texts* texts, const char** place, const char* const* text);  // 1401153c0: the same for char*
 extern "C" void* crt_memset(void* to, int value, size_t size);  // 1415a97f8: memset
@@ -108,7 +108,7 @@ __forceinline void Append(MarketplaceVector* contents, const Struct_141617420_it
     if (contents->endOfBlock == contents->last) {
         vector_Emplace_reallocate_1de30(contents, contents->last, (const MarketplaceContent*)item);
     } else {
-        sub_14011e4b0(contents->last->bytes, (const char*)item);
+        MarketplaceContent_ctor(contents->last->bytes, (const char*)item);
         ++contents->last;
     }
 }
@@ -124,7 +124,7 @@ __forceinline char* CopyText(const char* text) {
 __forceinline Struct_141617420_item* FindItem(const BSStringRaw& id) {
     BSStringRaw copy;
     copy.Construct(id.data);
-    return sub_1415e2cc0(&copy);
+    return FindMarketplaceItem_e2cc0(&copy);
 }
 
 // Lists in `missing` what is not installed; `copies` keeps the ids of creations that the menu does not know at all.
@@ -183,7 +183,7 @@ extern "C" void sub_141617420(Struct_141617420_archive* archive /* src: GUESS (h
     } else {
         LoadOrderArchive_ApplyOrder(archive);
         if (archive->unk68.first != archive->unk68.last)
-            sub_1415e14c0(&archive->unk68);
+            SubmitLoadOrder(&archive->unk68);
         archive->unkE0 = -1;
     }
     copies.Tidy();

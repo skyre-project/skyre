@@ -69,7 +69,7 @@ extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSLight_dtor_787b0(void*);  // 1415787b0
-extern "C" void sub_141578890(void*);
+extern "C" void NiTListBase_RemoveAll(void*);  // 141578890
 extern "C" void* crt_memset(void*, int, u64);  // 1415a97f8
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_141b4ca30[];
@@ -103,7 +103,7 @@ struct ShadowBase {
         a = 0;
         b = 0;
     }
-    __forceinline ~ShadowBase() { sub_141578890(this); }
+    __forceinline ~ShadowBase() { NiTListBase_RemoveAll(this); }
 };
 
 struct ShadowData : ShadowBase {
@@ -162,7 +162,7 @@ struct BSLight_141575930 : NiRefObject {
 };
 }
 extern "C" void BSShaderPropertyLightData_RemoveLight(char* self, BSLight* arg);  // 141569260
-extern "C" void sub_141569e80(void*, void*, void*);
+extern "C" void NiTListBase_RemovePos(void*, void*, void*);  // 141569e80
 namespace {
 struct Ref {
     void** vt;
@@ -191,7 +191,7 @@ static_assert(sizeof(Struct_141577940_root) == 0x128, "Struct_141577940_root lay
 struct List;
 struct Ref_141577940;
 struct Node;
-extern "C" void sub_141569cc0(List* list /* src: GUESS (low) */, Ref_141577940* ref /* src: GUESS (low) */, Node* node /* src: GUESS (low) */);
+extern "C" void NiTListBase_Remove(List* list /* src: GUESS (low) */, Ref_141577940* ref /* src: GUESS (low) */, Node* node /* src: GUESS (low) */);  // 141569cc0
 namespace {
 struct V4 {
     float x, y, z, w;
@@ -335,7 +335,7 @@ void BSLight::RemoveStaleGeometry_77170() {
             if (h != 0) BSShaderPropertyLightData_RemoveLight((char*)h, this);
             Struct_141577170_np* np = n;  // src: GUESS (low) node argument for removal
             Out out;  // src: GUESS (medium) holds returned reference
-            sub_141569e80(&this->geomList, &out.p, &np);
+            NiTListBase_RemovePos(&this->geomList, &out.p, &np);
         }
         n = (Struct_141577170_np*)this->geomListFence;
     }
@@ -351,7 +351,7 @@ void BSLight::CollectLitGeometry(void* root__p) {
             char* inner = ((char*)ref->shaderProperty->lightData);  // src: GUESS (low)
             if (inner)
                 BSShaderPropertyLightData_RemoveLight(inner, this);
-            sub_141569cc0((List*)&this->geomList, (Ref_141577940*)ref, nullptr);
+            NiTListBase_Remove((List*)&this->geomList, (Ref_141577940*)ref, nullptr);
             return;
         }
     }

@@ -34,10 +34,10 @@ extern "C" char DAT_141a7e390[];
 extern "C" char DAT_141a7e380[];
 typedef long long (*Fn38)(void* self, void* a2, float a3, void* a4);
 
-// sub_141058c70  name: bhkRigidBody::GetWorldBoundingBox  // src: GUESS (confidence: low) (writes a 32-byte default likely min/max box into output; forwards to a virtual query on a sub-object)
+// sub_141058c70  name: bhkRigidBody::GetAabbLocal  // src: LE_MAP (matched by reading the code, confidence: high: calls the shape's getAabb with the identity transform; LE map)
 // sub_141058c70: forwards to vfunc slot 7 (+0x38) of the object at (this->+0x10)+0x20 with (obj, &DAT_14325a850,
 // float DAT_141b5bdc4, a2); if there is no such object writes the default 32 bytes from DAT_141a7e390/380 into *a2.
-long long bhkRigidBody::GetWorldBoundingBox(char* outBuffer /* src: GUESS (medium) */) {
+long long bhkRigidBody::GetAabbLocal(char* outBuffer /* src: GUESS (medium) */) {
     SKD_FN(141058c70);
     bhkRefObject* self = (bhkRefObject*)this;
     Struct_141058c70_refObj* refObj = (Struct_141058c70_refObj*)self->referencedObject;  // src: GUESS (medium) (referencedObject cast to bytes)

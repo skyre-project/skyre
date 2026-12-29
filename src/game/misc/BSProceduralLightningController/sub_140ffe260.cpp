@@ -2,10 +2,10 @@
 #include "types/NiTimeController.h"
 #include <windows.h>
 #include "types/BSProceduralLightningController.h"
-extern "C" void sub_1410054a0(NiTimeController*);
+extern "C" void BSProceduralGeometry_Geometry_Clear(NiTimeController*);  // 1410054a0
 extern "C" void sub_140ffe260(BSProceduralLightningController* self /* src: GUESS (medium) */) {
     try {
-        sub_1410054a0(self);
+        BSProceduralGeometry_Geometry_Clear(self);
     } catch (...) {
         throw;
     }

@@ -155,7 +155,7 @@ typedef long long i64;
 extern "C" void BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(void* a, long long* obj);  // 140432840
 extern "C" float* BSFaceGenManager_GetCameraPosition(void* a);  // 140432b70
 extern "C" void BSFaceGenMorphDataHead_ApplyMorph_38370(char* self, int kind, unsigned idx, void* p, float f);  // 140438370
-extern "C" char* sub_14043b2e0(void* a1);
+extern "C" char* BSFaceGenUtils_GetFaceGenMorphDataHead(void* a1);  // 14043b2e0
 extern "C" float DAT_1420b06d0;
 extern "C" float DAT_1420b06e8;
 extern "C" char* DAT_14219e5c0;
@@ -431,7 +431,7 @@ void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool forceRefresh /* src: GUESS
                 BSTriShape* obj = entry->AsTriShape();
                 ctx.obj = obj;
                 if (obj) {
-                    BSFaceGenMorphDataHead* subObj = (BSFaceGenMorphDataHead*)sub_14043b2e0(obj);
+                    BSFaceGenMorphDataHead* subObj = (BSFaceGenMorphDataHead*)BSFaceGenUtils_GetFaceGenMorphDataHead(obj);
                     ctx.subObj = (char*)subObj;
                     if (subObj) {
                         if (obj->GetExtraData(&BSFaceGenBaseMorphExtraData_sTag)) {
@@ -615,7 +615,7 @@ void BSFaceGenNiNode::ApplyMorphToChildren(unsigned mode /* src: GUESS (low) */,
             if (child != 0) {
                 BSDynamicTriShape* owner = (BSDynamicTriShape*)(child->AsTriShape());  // src: GUESS (low) (vfunc[9] returns the owner)
                 if (owner != 0) {
-                    BSFaceGenMorphDataHead* mapped = ((BSFaceGenMorphDataHead * (*)(void*)) sub_14043b2e0)(owner);  // src: GUESS (medium)
+                    BSFaceGenMorphDataHead* mapped = ((BSFaceGenMorphDataHead * (*)(void*)) BSFaceGenUtils_GetFaceGenMorphDataHead)(owner);  // src: GUESS (medium)
                     if (mapped != 0) ((void (*)(BSFaceGenMorphDataHead*, int, unsigned int, void*, float))BSFaceGenMorphDataHead_ApplyMorph_38370)(mapped, mode, subMode, owner, scale);  // src: GUESS (low)
                 }
             }
@@ -672,7 +672,7 @@ char BSFaceGenNiNode::IsSlotAvailable(int mode /* src: GUESS (medium) */, int sl
         Opaque_14043a220_obj* obj = (Opaque_14043a220_obj*)(*(char* (**)(char*))(*(char**)entry + 0x48))(entry);  // src: GUESS (low)
         if (!obj)
             goto next;
-        char* data = (char*)((BSFaceGenMorphDataHead * (*)(void* self)) sub_14043b2e0)(obj);  // src: GUESS (low)
+        char* data = (char*)((BSFaceGenMorphDataHead * (*)(void* self)) BSFaceGenUtils_GetFaceGenMorphDataHead)(obj);  // src: GUESS (low)
         if (!data)
             goto next;
         switch (mode) {

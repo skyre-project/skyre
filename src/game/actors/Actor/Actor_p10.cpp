@@ -157,9 +157,9 @@ extern "C" void Actor_AddCrimeTrackingFactionCrimeGold(void* self, char* crime);
 extern "C" unsigned Actor_RequestDetectionLevel(char* self, void* b, int c);  // 1406a2520
 extern "C" void ProcessLists_AlertWitnesses(char* self, Ctx* ctx);  // 1406b8570
 extern "C" void sub_1406bace0(H* self);
-extern "C" bool sub_1406be290(long long* self);
+extern "C" bool IsActorUnsetOrAlive(long long* self);  // 1406be290
 extern "C" void sub_1406bf270(void* self, void* out);
-extern "C" void* sub_1406c0cc0(void);
+extern "C" void* AssaultCrime_GetEventSource(void);  // 1406c0cc0
 extern "C" bool Actor_IsInCombatantFaction(char* a);  // 1406c8d10
 extern "C" bool Actor_InKillMove(char* a);  // 1406cc8f0
 extern "C" void AIProcess_SetEndAlarm(char* a, unsigned char b);  // 1406eb4f0
@@ -557,7 +557,7 @@ static_assert(sizeof(Struct_14068a6c0_head) == 0x10, "Struct_14068a6c0_head layo
 }
 extern "C" int DAT_14219e55c;
 extern "C" void* DAT_1431a42f8;
-extern "C" void** ExtraDataList_GetSeedIndex(void*);  // 140164c20
+extern "C" void** ExtraDataList_GetInventoryChanges(void*);  // 140164c20
 extern "C" void* ExtraDataList_GetContainerReferenceHandle(void*, void*);  // 140164c80
 extern "C" void CreateRefHandle(int*, TESObjectREFR*);  // 14017e640
 extern "C" void ExtraDataList_SetReferenceHandle(void*, int*);  // 140161750
@@ -584,7 +584,7 @@ extern "C" void* TESObjectREFR_GetInventoryChanges(void*);  // 14022b2c0
 extern "C" long long InventoryChanges_CountItemsByFormType(InventoryChanges* a, int b);  // 140239620
 extern "C" long long sub_140236a60(void* extraData /* src: GUESS (medium) (result of the lookup above) */);
 extern "C" void bhkWorld_Activate(NiAVObject*, bool, bool, bool);  // 14104cd50
-extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" void TESObjectREFR_MarkAsPickedUp(TESObjectREFR*);  // 1402f38a0
 extern "C" GarbageCollector* DAT_14219e5d0;
 // Opaque_14068cb60_data: an object the code only passes on; src: SHAPE (class not known)
@@ -972,7 +972,7 @@ __forceinline bool MayHaveWitnesses(const CrimeRecord* crime) {
     unsigned int handle = crime->criminal;
     RefPtr criminal;
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &criminal.p);
-    return sub_1406be290((long long*)&criminal.p);
+    return IsActorUnsetOrAlive((long long*)&criminal.p);
 }
 
 // The faction of the crime becomes that of a guard among them, if it has a fine for this; without a guard, that of the first other witness whose has.
@@ -1027,7 +1027,7 @@ __forceinline void AccusePlayer(Actor* victim, CrimeRecord* crime) {
     Player()->unkB18 = crime;  // resistArrestCrime
     Player()->unkBEB &= ~0x40u;
     char unk[8];
-    sub_1406bf270(sub_1406c0cc0(), unk);
+    sub_1406bf270(AssaultCrime_GetEventSource(), unk);
 }
 
 }  // namespace attack_alarm
@@ -1807,7 +1807,7 @@ float Actor::DifficultyLevelAdjustHealthModifier(float value /* src: GUESS (medi
 void Actor::PutItemInReference(TESBoundObject* item /* src: GUESS (medium) */, BaseExtraList* unused /* src: GUESS (low) */, TESObjectREFR* src /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int filter /* src: GUESS (low) */) {
     SKD_FN(14068a6c0);
     TESObjectREFR* self = this;
-    InventoryChanges* changes = (InventoryChanges*)ExtraDataList_GetSeedIndex(&self->extraList);  // src: GUESS (medium)
+    InventoryChanges* changes = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&self->extraList);  // src: GUESS (medium)
     int remaining = count ? count : 1;  // src: GUESS (high)
     if (changes) {
         for (; remaining; --remaining) {
@@ -1841,7 +1841,7 @@ void Actor::PutItemInReference(TESBoundObject* item /* src: GUESS (medium) */, B
         Struct_14068a6c0_head* head = (Struct_14068a6c0_head*)changes->entryList;  // src: GUESS (low)
         if (!head->unk08 && !head->unk00) BaseExtraList_RemoveExtraByType_0x15(&self->extraList);
     }
-    Opaque_14068a6c0_weightChanges* weightChanges = (Opaque_14068a6c0_weightChanges*)ExtraDataList_GetSeedIndex(&self->extraList);  // src: GUESS (low)
+    Opaque_14068a6c0_weightChanges* weightChanges = (Opaque_14068a6c0_weightChanges*)ExtraDataList_GetInventoryChanges(&self->extraList);  // src: GUESS (low)
     float weight = 0.0f;  // src: GUESS (medium)
     if (weightChanges) {
         InventoryEntryData* weightEntry = (InventoryEntryData*)InventoryChanges_GetBestWeapon(weightChanges, self->data.objectReference, &weight, 5, -1, false);  // src: GUESS (medium)
@@ -1857,21 +1857,21 @@ void Actor::PutItemInReference(TESBoundObject* item /* src: GUESS (medium) */, B
 void Actor::ProcessExtraDataList(Character* context /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14068a930);
     // extraList sits at +0x70 inside Actor; pass its address to the first helper.
-    InventoryChanges* extraDataList = (InventoryChanges*)((void* (*)(void*))ExtraDataList_GetSeedIndex)(&this->extraList);  // src: GUESS (medium)
+    InventoryChanges* extraDataList = (InventoryChanges*)((void* (*)(void*))ExtraDataList_GetInventoryChanges)(&this->extraList);  // src: GUESS (medium)
     extraDataList->RemoveGold(this, flags, context);
 }
 
 // sub_14068aae0  name: Actor::GetExtraDataByIndex  // src: GUESS (confidence: low) (looks up extraList 0x70, then indexes into the found list with a fixed true flag)
 char* Actor::GetExtraDataByIndex(int index /* src: GUESS (low) */) {
     SKD_FN(14068aae0);
-    InventoryChanges* found = (InventoryChanges*)((void* (*)(void*))ExtraDataList_GetSeedIndex)(&this->extraList);  // src: GUESS (medium) lookup in extraList (offset 0x70)
+    InventoryChanges* found = (InventoryChanges*)((void* (*)(void*))ExtraDataList_GetInventoryChanges)(&this->extraList);  // src: GUESS (medium) lookup in extraList (offset 0x70)
     if (found) return (char*)sub_140236ef0(found, index, true);
     return 0;
 }
 
-// sub_14068ab20  name: Actor::ResolveArrowAttachment  // src: GUESS (confidence: low) (resolves input via sub_14022b2c0, then forwards result and extra to sub_1402395c0; called only by ar)
+// sub_14068ab20  name: Actor::GetAmmoCount  // src: GUESS (confidence: medium) (object count of the ammo in the inventory changes; callers fill the quiver and set the count)
 // Forwards p1 through sub_14022b2c0 and, if non-null, tail-calls sub_1402395c0 with p2.
-unsigned int Actor::ResolveArrowAttachment(TESAmmo* extra /* src: GUESS (low) */) {
+unsigned int Actor::GetAmmoCount(TESAmmo* extra /* src: GUESS (low) */) {
     SKD_FN(14068ab20);
     InventoryChanges* resolved = (InventoryChanges*)TESObjectREFR_GetInventoryChanges(this);  // src: GUESS (medium) (result of sub_14022b2c0 on input)
     if (resolved) return resolved->GetObjectCount(extra);
@@ -1894,7 +1894,7 @@ long long Actor::GetRelatedObjectValue(int value /* src: GUESS (low) */) {
 void* Actor::GetBestWeapon(int arg /* src: GUESS (low) */) {
     SKD_FN(14068ab80);
     TESObjectREFR* self /* src: GUESS (high) */ = this;
-    InventoryChanges* inventoryOwner = (InventoryChanges*)((void* (*)(void*))ExtraDataList_GetSeedIndex)(&self->extraList);  // src: COMMONLIB (extra kind 0x15 = ExtraContainerChanges; its +0x10 is the InventoryChanges*)
+    InventoryChanges* inventoryOwner = (InventoryChanges*)((void* (*)(void*))ExtraDataList_GetInventoryChanges)(&self->extraList);  // src: COMMONLIB (extra kind 0x15 = ExtraContainerChanges; its +0x10 is the InventoryChanges*)
     float zeroFloat = 0.0f;  // src: GUESS (medium)
     if (inventoryOwner) return ((void* (*)(void*, void*, float*, int, int, char))InventoryChanges_GetBestWeapon)(inventoryOwner, self->data.objectReference, &zeroFloat, arg, 0xffffffff, 0);  // src: GUESS (low)
     return inventoryOwner;  // src: GUESS (low)
@@ -1903,7 +1903,7 @@ void* Actor::GetBestWeapon(int arg /* src: GUESS (low) */) {
 // sub_14068ac40  name: Actor::GetExtraDataValue  // src: GUESS (confidence: low) (looks up extraList at +0x70, returns a value derived from the found extra data or 0)
 long long Actor::GetExtraDataValue_14068ac40() {
     SKD_FN(14068ac40);
-    InventoryChanges* extraData = (InventoryChanges*)((void* (*)(void* extraList /* src: GUESS (medium) (lookup key is the extraList block) */))ExtraDataList_GetSeedIndex)(&this->extraList);  // src: GUESS (medium) (lookup on extraList at +0x70)
+    InventoryChanges* extraData = (InventoryChanges*)((void* (*)(void* extraList /* src: GUESS (medium) (lookup key is the extraList block) */))ExtraDataList_GetInventoryChanges)(&this->extraList);  // src: GUESS (medium) (lookup on extraList at +0x70)
     if (extraData != nullptr) return sub_140236a60(extraData);
     return 0;
 }
@@ -1918,7 +1918,7 @@ void Actor::RemovePickedUpObjectFromWorld(char deferDestroy /* src: GUESS (low) 
     if (deferDestroy != 0) {
         // slot 0x328 (065, DetachHavok) takes more args; called here with this only, as compiled
         this->DetachHavok();
-        sub_14017fcd0(this, 0, true);
+        TESObjectREFR_TrySet3D(this, 0, true);
         // parentCell sits at 0x60 (this[0xc]); unlink it from its cell if set
         if (this->parentCell != 0) this->parentCell->RemoveReference(this);
         g_pGarbageCollector->Add(this, true);
@@ -1967,7 +1967,7 @@ void Actor::LoadLipFile(void* obj, char useResourceName /* src: GUESS (medium) *
 // sub_14068ec60  name: Actor::GetExtraDataFlag  // src: GUESS (confidence: low) (looks up an extra-data entry in extraList, returns a boolean derived from it, else false)
 char Actor::GetExtraDataFlag() {
     SKD_FN(14068ec60);
-    InventoryChanges* extra = (InventoryChanges*)((void* (*)(void* self))ExtraDataList_GetSeedIndex)(&this->extraList);  // src: GUESS (low)
+    InventoryChanges* extra = (InventoryChanges*)((void* (*)(void* self))ExtraDataList_GetInventoryChanges)(&this->extraList);  // src: GUESS (low)
     if (extra)
         return sub_140234340((void**)extra);
     return (char)(unsigned long long)extra;

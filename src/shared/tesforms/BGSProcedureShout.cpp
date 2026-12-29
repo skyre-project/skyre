@@ -107,7 +107,7 @@ extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 1406874
 extern "C" __int64 BGSVisitProceduresInitActorLocation_SetInitialLocation(void* a1, void* a2);  // 1404964b0
 typedef unsigned long long u64;
 extern "C" char DAT_1431ec978[];
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" int Actor_GetProcessLevel_af250(void* obj);  // 1406af250
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned edx, u64 r8);  // 14045c380
@@ -151,7 +151,7 @@ extern "C" unsigned long long PackageTarget_GetTargObject(char* dataRef);  // 14
 extern "C" unsigned int PackageTarget_GetTargObjectType(char* dataRef);  // 1404a5b40
 extern "C" unsigned char Actor_GetRequiresIdleStop(char* actor);  // 140673d00
 extern "C" void Actor_ClearLookAtTarget(void* actor);  // 1406a6c90
-extern "C" unsigned int sub_1406d9250(char* actor);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* actor);  // 1406d9250
 extern "C" void* AIProcess_SetPickNewIdle(AIProcess* self, char value);  // 1406f1280
 extern "C" void AIProcess_SetScriptHeadtrackTarget(char* process, char* target);  // 1406fe730
 extern "C" void AIProcess_SetMiddleHigh_PreventCombat(char* process, char* value);  // 140727d90
@@ -420,7 +420,7 @@ char BGSProcedureShout::Process(void** args /* src: GUESS (low) */) {
                         if (!cached) {
                             // Lazily create the helper object and cache it in the context.
                             BGSProcedureTravelExecState* created = 0;  // src: GUESS (low) [retyped created -> BGSProcedureTravelExecState: GUESS (confidence: low), read off the code]
-                            Opaque_140483950_root* root = (Opaque_140483950_root*)sub_14045adc0();  // src: GUESS (low)
+                            Opaque_140483950_root* root = (Opaque_140483950_root*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
                             u64 newObj = BSTScatterTable_Lookup_5d070((char*)root, (u64*)BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low)
                             if (newObj)
                                 created = (BGSProcedureTravelExecState*)((unsigned long long (*)(void*))(*(const AutoRegisterCreator_vtbl**)newObj)->Create)((void*)newObj);
@@ -471,7 +471,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
             _InterlockedIncrement((volatile long*)&((Struct_140483b70_p*)target.p)->unk28[0]);
             lookTarget.p = target.p;
         }
-        unsigned int castState = sub_1406d9250((char*)actor);
+        unsigned int castState = Actor_GetCurrentVoiceState((char*)actor);
         if (castState == 0 || castState == 6)
             BGSProcessContext_SetNodeSucceeded((char*)context);
     } else {
@@ -574,7 +574,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                 // Not at the shout location yet: run a travel procedure to it.
                 if (!state->travelState) {
                     void* travel = nullptr;
-                    Opaque_140483b70_creator* creator = (Opaque_140483b70_creator*)BSTScatterTable_Lookup_5d070((char*)sub_14045adc0(), &(*(unsigned long long*)&BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName));
+                    Opaque_140483b70_creator* creator = (Opaque_140483b70_creator*)BSTScatterTable_Lookup_5d070((char*)BGSProcedureTreeExecStateFactory_QInstance(), &(*(unsigned long long*)&BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName));
                     if (creator)
                         travel = ((void* (*)(void*))((const AutoRegisterCreator_vtbl*)(VTable(creator)))->Create)(creator);  // class: GUESS (confidence: medium) (read, not recorded)
                     state->travelState = travel;
@@ -626,7 +626,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                                 float time = StateTime(state) - context->info->deltaTime;
                                 StateTime(state) = time > 0.0f ? time : 0.0f;
                             } else {
-                                unsigned int castState = sub_1406d9250((char*)actor);
+                                unsigned int castState = Actor_GetCurrentVoiceState((char*)actor);
                                 if (state->shoutState != kShoutState_Starting || (castState != 0 && castState != 6)) {
                                     float time = context->info->deltaTime + StateTime(state);
                                     StateTime(state) = time < fAIShoutMinAimSeconds ? time : fAIShoutMinAimSeconds;
@@ -642,7 +642,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
 
                 switch (state->shoutState) {
                 case kShoutState_WaitForIdle:
-                    if (sub_1406d9250((char*)actor) == 0)
+                    if (Actor_GetCurrentVoiceState((char*)actor) == 0)
                         state->shoutState = kShoutState_Position;
                     break;
                 case kShoutState_Position: {
@@ -670,7 +670,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                     break;
                 }
                 case kShoutState_Starting: {
-                    unsigned int castState = sub_1406d9250((char*)actor);
+                    unsigned int castState = Actor_GetCurrentVoiceState((char*)actor);
                     if (castState == 5) {
                         state->shoutState = kShoutState_Shouting;
                     } else if (castState == 0 || castState == 6) {
@@ -683,7 +683,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                     break;
                 }
                 case kShoutState_Shouting:
-                    if (sub_1406d9250((char*)actor) == 0) {
+                    if (Actor_GetCurrentVoiceState((char*)actor) == 0) {
                         StateTime(state) = 0.0f;
                         state->shoutState = kShoutState_Finishing;
                     }
@@ -730,7 +730,7 @@ char BGSProcedureShout::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (medium) 
                 BGSProcedureTravelExecState* cached = (BGSProcedureTravelExecState*)node->unk20;  // src: GUESS (medium)
                 if (!cached) {
                     BGSProcedureTravelExecState* created = 0;  // src: GUESS (medium)
-                    Opaque_1404847a0_mgr* mgr = (Opaque_1404847a0_mgr*)sub_14045adc0();  // src: GUESS (low)
+                    Opaque_1404847a0_mgr* mgr = (Opaque_1404847a0_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
                     char* lookup = (char*)((unsigned long long (*)(void* self, void* keyPtr))BSTScatterTable_Lookup_5d070)(mgr, &(*(u64*)&BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName));  // src: GUESS (low)
                     if (lookup)
                         created = (BGSProcedureTravelExecState*)(*(unsigned long long (**)(void*))(*(char**)lookup + 8))(lookup);

@@ -4,11 +4,11 @@
 #include "global_names.h"  // global names
 
 extern "C" msvc::Tree DAT_14369ae40;
-extern "C" msvc::TreeNode** sub_140124460(void* map, msvc::TreeNode** result, const msvc::String* key);  // lower_bound
+extern "C" msvc::TreeNode** std_Tree_lower_bound(void* map, msvc::TreeNode** result, const msvc::String* key);  // 140124460: lower_bound
 
 extern "C" msvc::TreeNode** sub_140123fa0(void* map, msvc::TreeNode** result, const msvc::String* key) {
     msvc::TreeNode* node;
-    sub_140124460(map, &node, key);
+    std_Tree_lower_bound(map, &node, key);
     msvc::TreeNode* end = g_pMapNode.head;
     *result = node != end && !msvc::IsLess(*key, node->key) ? node : end;
     return result;

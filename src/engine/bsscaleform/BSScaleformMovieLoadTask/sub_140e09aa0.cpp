@@ -82,7 +82,7 @@ extern "C" __int64 GFxStream_ReadRgba(Struct_140d271d0* a1, char* a2);  // 140d7
 extern "C" unsigned int ReadSBits(char* a1, int a2);  // 140d79400
 extern "C" unsigned int GFxStream_ReadUInt(Struct_140d271d0* a1, int a2);  // 140d79a00
 extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* a1, char* a2, unsigned* a3);  // 140d80f70
-extern "C" void sub_140e0a280(ScaleformByteBuffer* a1, __int64 a2, __int64 a3);
+extern "C" void GArrayDataBase_Reserve_0a280(ScaleformByteBuffer* a1, __int64 a2, __int64 a3);  // 140e0a280
 extern "C" void ResizePooledBuffer(long long* a1, long long a2, long long a3);  // 140e0a3c0
 
 extern "C" char str_141a2fb40[];
@@ -286,9 +286,9 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
                 uint64_t newSize = curSize + 1;
                 if (newSize < curSize) {
                     if (newSize < (curCap >> 1))
-                        sub_140e0a280(arr, (__int64)arr, newSize);
+                        GArrayDataBase_Reserve_0a280(arr, (__int64)arr, newSize);
                 } else if (newSize >= curCap) {
-                    sub_140e0a280(arr, (__int64)arr, newSize + (newSize >> 2));
+                    GArrayDataBase_Reserve_0a280(arr, (__int64)arr, newSize + (newSize >> 2));
                 }
                 arr->capacity = (__int64)newSize;
                 rec->unk2C = xOffset;

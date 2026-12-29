@@ -18,7 +18,7 @@ struct Mod {
 };
 static_assert(offsetof(Mod, unk38) == 0x38 && sizeof(Mod) == 0x58, "Mod layout");
 
-extern "C" Mod* sub_1412f42f0(Mod* self, const Mod* other);  // operator=
+extern "C" Mod* BSPlatform_CatalogFulfillment_assign(Mod* self, const Mod* other);  // 1412f42f0: operator=
 
 static __forceinline unsigned long long OrderOf(const Mod& mod) {
     return mod.position != 0 ? mod.position : ~0ull;
@@ -49,7 +49,7 @@ extern "C" void sub_1412f3930(Mod* mods, long long hole, long long count, const 
         hole = child;
     }
     if (child == lastParent && count % 2 == 0) {  // the last item is an only child
-        sub_1412f42f0(&mods[hole], &mods[count - 1]);
+        BSPlatform_CatalogFulfillment_assign(&mods[hole], &mods[count - 1]);
         hole = count - 1;
     }
     while (hole > top) {
@@ -59,5 +59,5 @@ extern "C" void sub_1412f3930(Mod* mods, long long hole, long long count, const 
         Assign(&mods[hole], &mods[parent]);
         hole = parent;
     }
-    sub_1412f42f0(&mods[hole], value);
+    BSPlatform_CatalogFulfillment_assign(&mods[hole], value);
 }

@@ -213,7 +213,7 @@ extern "C" void PlayerCamera_ModFreeRotation(TESCamera* a, void* b);  // 1408f90
 extern "C" float crt_cosf(float x);  // 1415a98e8
 extern "C" char Actor_IsOnFlyingMount(Actor*);  // 1406abb10
 BSA33_DEFINE_REFG20()
-extern "C" Struct_140772620* sub_14076f060(void);
+extern "C" Struct_140772620* PoisonedWeapon_GetEventSource(void);  // 14076f060
 extern "C" long long BSTEventSource_Event_SendEvent_6c8d0(void* p, char* out);  // 14076c8d0
 struct PlayerCharacter;
 extern "C" unsigned int DAT_143244a84;
@@ -244,7 +244,7 @@ static_assert(sizeof(Struct_140762c30_hitRef) == 0x18, "Struct_140762c30_hitRef 
 }
 extern "C" unsigned* Actor_GetMountHandle(char* obj, int* tmp);  // 1406d3120
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" void sub_140762b20(char* p, bool f);
+extern "C" void PlayerCharacter_SetFlyingMountPatrolLocation(char* p, bool f);  // 140762b20
 extern "C" void Actor_SetMountDismount(char* obj, int a);  // 140686420
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned id);  // 1401e5860
 extern "C" BGSTerrainManager* TESWorldSpace_GetTerrainManager(TESWorldSpace* p);  // 14030db20
@@ -279,7 +279,7 @@ struct Query {
     }
 };
 }
-extern "C" char sub_140762c30();
+extern "C" char PlayerCharacter_CancelDragonLanding();  // 140762c30
 namespace {
 // Struct_140762f00_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140762f00_result {
@@ -308,7 +308,7 @@ struct Struct_140762fb0_resultBits {
 static_assert(sizeof(Struct_140762fb0_resultBits) == 0x28, "Struct_140762fb0_resultBits layout");
 }
 extern "C" void Actor_Dismount_5db50(void* a, int b);  // 14075db50
-extern "C" void sub_140762950(int p1);
+extern "C" void PlayerCharacter_MoveDragonPatrolMarker(int p1);  // 140762950
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
 extern "C" float DAT_143244a88;
 extern "C" char DAT_1420b7160;
@@ -518,7 +518,7 @@ struct Functor {
     void* arr;
 };
 }
-extern "C" BSTEventSource* sub_1407c35d0();
+extern "C" BSTEventSource* Trespass_QEventSource();  // 1407c35d0
 extern "C" __int64 BSTEventSource_Event_SendEvent_c3390(BSTEventSource*, __int64*);  // 1407c3390
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(AIProcess* self, unsigned* out);  // 140725300
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* a, Actor* b, unsigned c, unsigned* d, unsigned e);  // 1407246a0
@@ -864,9 +864,9 @@ extern "C" void AIProcess_FadeOut();  // 1406fe0b0
 extern "C" void AIProcess_ContinuingPackageforPC();  // 1406f7190
 extern "C" char DAT_14209eed0[];
 
-// sub_140736190  name: Actor::LookupObjectByFormattedName  // src: GUESS (confidence: low) (builds a temporary BSFixedString from str, looks it up on obj with fallback=true, then destroys the )
+// sub_140736190  name: Actor::GetObjectByName  // src: GUESS (confidence: medium) (makes a fixed string from the text and calls BSUtilities GetObjectByName on the given 3D)
 // sub_140736190: formats a key from str via sub_140eb0f90, looks it up on obj with fallback=true, then releases the temp.
-bhkNiCollisionObject* Actor::LookupObjectByFormattedName(void* obj__p, const char* str /* src: GUESS (medium) */) {
+bhkNiCollisionObject* Actor::GetObjectByName(void* obj__p, const char* str /* src: GUESS (medium) */) {
     SKD_FN(140736190);
     Obj* obj /* src: GUESS (medium) */ = (Obj*)obj__p;  // src: GUESS (confidence: medium) (read off the code: this -> Actor)
     (void)this;
@@ -973,13 +973,13 @@ unsigned Actor::ClampMovementModeForMount(unsigned mode /* src: GUESS (medium) *
     return mode;
 }
 
-// sub_1407624c0  name: Actor::SendActorEvent  // src: GUESS (confidence: low) (fetches a handle via sub_14076f060, then passes it with an out-buffer to SendEvent)
+// sub_1407624c0  name: PoisonedWeapon::NotifyOfPoisonedWeapon  // src: LE_MAP (matched by reading the code, confidence: high: sends the poisoned weapon event to its source; order of the event classes)
 // sub_1407624c0: calls sub_14076f060() and forwards its result plus &local to sub_14076c8d0.
 // static
-long long Actor::SendActorEvent() {
+long long Actor::NotifyOfPoisonedWeapon() {
     SKD_FN(1407624c0);
     char outBuf;  // src: GUESS (low)
-    Struct_140772620* handle = sub_14076f060();  // src: GUESS (low)
+    Struct_140772620* handle = PoisonedWeapon_GetEventSource();  // src: GUESS (low)
     return BSTEventSource_Event_SendEvent_6c8d0(handle, &outBuf);
 }
 
@@ -1013,11 +1013,11 @@ long long Actor::UpdatePlayerMount() {
     return result;
 }
 
-// sub_140762c30  name: Actor::PositionFormAtTrackedReference  // src: GUESS (confidence: low) (resolves a tracked handle, clears a flag, ray-picks down to ground, then SetPosition on a form-id ob)
+// sub_140762c30  name: PlayerCharacter::CancelDragonLanding  // src: GUESS (confidence: medium) (clears both dismount states and puts the dragon orbit marker at the mount; ActivatePickRef shows the cancel landing message)
 // sub_140762c30: resolve the tracked reference (DAT_143230778 handle), clear its flag, reposition the object cast from
 // form id DAT_1420a0418 to the tracked reference's position (via a physics/ray query if available, else ground snap).
 // static
-void Actor::PositionFormAtTrackedReference() {
+void Actor::CancelDragonLanding() {
     SKD_FN(140762c30);
     int tmp;
     RefG trackedHandle;  // src: GUESS (low)
@@ -1033,7 +1033,7 @@ void Actor::PositionFormAtTrackedReference() {
         RefG srcRef;  // src: GUESS (low)
         srcRef.p = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&formId, &srcRef.p);  // src: GUESS (low)
-        sub_140762b20(srcRef.p + 0x54, true);  // src: GUESS (low)
+        PlayerCharacter_SetFlyingMountPatrolLocation(srcRef.p + 0x54, true);  // src: GUESS (low)
         Actor_SetMountDismount(g_pPlayer, 0);
         Actor_SetMountDismount((char*)trackedRef, 0);
         ((void (*)(char* obj, int a, char b))Actor_EvaluatePackage)((char*)trackedRef, 0, 1);
@@ -1085,7 +1085,7 @@ char Actor::FlushDeferredUpdate() {
     SKD_FN(140762ec0);
     char flushResult;  // src: GUESS (low) (holds return value of sub_140762c30, returned to caller)
     if ((g_PlayerCharacter_LoadGame_data) == 1 || g_PlayerCharacter_LoadGame_flag_2) {
-        flushResult = sub_140762c30();  // src: GUESS (low)
+        flushResult = PlayerCharacter_CancelDragonLanding();  // src: GUESS (low)
         g_PlayerCharacter_LoadGame_data = 0;  // both flags cleared after the flush
         g_PlayerCharacter_LoadGame_flag_2 = 0;
     }
@@ -1139,7 +1139,7 @@ unsigned long long Actor::CheckMountRestrictions() {
                 actor->StopHover();
                 // vtbl slot 0xE5 = Actor_vtbl::StopCombat
                 actor->StopCombat();
-                sub_140762950(2);
+                PlayerCharacter_MoveDragonPatrolMarker(2);
                 SendHUDMessage_ShowHUDMessage(sTESVDLC2FlyingMountLandingMessage, 0, true);
                 Actor_Dismount_5db50(g_pPlayer, 0x14);  // Actor::StopFlight
             } else {
@@ -1170,7 +1170,7 @@ char Actor::UpdateNotificationTimer() {
         g_PlayerCharacter_ActivatePickRef_float = fFlyingMountLandingRequestTimer_GENERAL;
         SendHUDMessage_ShowHUDMessage(sTESVDLC2FlyingMountCancelLandingMessage, 0, true);
         Actor_Dismount_5db50(g_pPlayer, 0x15);
-        return sub_140762c30();
+        return PlayerCharacter_CancelDragonLanding();
     }
     return returnValue;  // src: GUESS (low)
 }
@@ -1222,7 +1222,7 @@ void Actor::MountHorse() {
                             Actor_Dismount_5db50(g_pPlayer, 0x16);
                         } else {
                             if ((g_PlayerCharacter_LoadGame_data) == 1 || (g_PlayerCharacter_LoadGame_flag_2) != 0) {
-                                sub_140762c30();
+                                PlayerCharacter_CancelDragonLanding();
                                 g_PlayerCharacter_LoadGame_data = 0;
                                 g_PlayerCharacter_LoadGame_flag_2 = 0;
                             }
@@ -1307,7 +1307,7 @@ bool Actor::CheckPlayerRangeAndAdvanceStage() {
         // out of range: call the ref's virtual 0x728 and notify with stage 4
         if (distanceSquared > kFloat_3p774874e7) {
             ref->StopCombat();
-            sub_140762950(4);
+            PlayerCharacter_MoveDragonPatrolMarker(4);
         }
     }
     int stageIs4 = ((g_PlayerCharacter_LoadGame_data) == 4);  // src: GUESS (medium) compares global stage to 4
@@ -1480,12 +1480,12 @@ bool Actor::CanSendInteractionStopEvent(void* actionTarget__p, Struct_140547a50*
     return false;
 }
 
-// sub_140852300  name: Actor::CollectMatchingChildRecordIDs  // src: GUESS (confidence: low) (clears output array, filters children by key predicate, appends each record's first dword, returns t)
+// sub_140852300  name: CombatManager::GetActorsTargeting  // src: GUESS (confidence: medium) (collects the member handles of every combat group that has the actor as target; called on pCombatManager)
 // sub_140852300 -- clear `out` (BSTArray<u32>) and, for every child (u16 count at self+0x12, pointer array at
 // self+8) that accepts `key` (sub_140818c50), append the first dword of each of its 12-byte records
 // (child+0x20, count child+0x30); returns the total record count appended (0 when key is null).
 // EH unwind map: alloc functor dtor sub_14010fd00.
-unsigned Actor::CollectMatchingChildRecordIDs(Actor* key /* src: GUESS (medium) */, void* out__p) {
+unsigned Actor::GetActorsTargeting(Actor* key /* src: GUESS (medium) */, void* out__p) {
     SKD_FN(140852300);
     TESForm* self /* src: GUESS (high) */ = this;
     U32Arr* out /* src: GUESS (high) */ = (U32Arr*)out__p;

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASArrayProto::GASArrayProto  // src: GUESS (confidence: medium) (constructor of the Array prototype: object, prototype and own vtables, then its functions)
 // sub_140d6ac40: constructor-style init; sets vtables/fields, calls sub-inits, returns this.
 
@@ -56,9 +57,9 @@ extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long
 extern "C" char* sub_140d6ac40(Struct_140d6ac40_a1* self, long long* stringContext /* src: GUESS (medium) */, void* prototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
     char flags;
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = DAT_141a2c670;
+    self->unk00 = GASArrayObject_vftable;
     self->unk68 = 0;
-    self->unk20 = DAT_141a2c6b8;
+    self->unk20 = GASArrayObject_vftable_GASObjectInterface;
     self->unk70 = 0;
     self->unk78 = 0;
     self->unk80 = 0;
@@ -74,9 +75,9 @@ extern "C" char* sub_140d6ac40(Struct_140d6ac40_a1* self, long long* stringConte
     rb->unk20 = 0;
     rb->unk28 = 0;
     rb->unk38 = 0;
-    self->unk00 = DAT_141a2c760;
-    self->unk20 = DAT_141a2c7a8;
-    rb->unk00 = DAT_141a2c850;
+    self->unk00 = GASPrototype_GASArrayObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASArrayObject_GASEnvironment_vftable_20;
+    rb->unk00 = GASPrototype_GASArrayObject_GASEnvironment_vftable_98;
     GASObject_SetConstMemberRaw((char*)rb, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a2c858;

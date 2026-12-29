@@ -12,7 +12,7 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" float* sub_14056a0b0(void* out, void* a1, void* a2, void* dir);
+extern "C" float* CombatMathUtilities_CalculateSupport(void* out, void* a1, void* a2, void* dir);  // 14056a0b0
 extern "C" char GJKDoSimplex(void* arr, void* dir);  // 1405695b0
 extern "C" char DAT_1420ced48[];
 extern "C" char DAT_1417efb40[];
@@ -52,7 +52,7 @@ struct Guard {
 extern "C" bool sub_14056ba40(float* origin /* src: GUESS (low) */, float* target /* src: GUESS (low) */) {
     Guard g;  // src: GUESS (medium) scrap-array guard for the sweep
     float hit[3];  // src: GUESS (medium) scratch output of sub_14056a0b0
-    float* hitPos = sub_14056a0b0(hit, origin, target, g_BSCubeMapCamera_SetFace_float);  // src: GUESS (low)
+    float* hitPos = CombatMathUtilities_CalculateSupport(hit, origin, target, g_BSCubeMapCamera_SetFace_float);  // src: GUESS (low)
     AllocF f;  // src: GUESS (medium) allocator functor over g.s
     f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     f.s = &g.s;
@@ -72,7 +72,7 @@ extern "C" bool sub_14056ba40(float* origin /* src: GUESS (low) */, float* targe
     unsigned char sideState = 0xFF;  // src: GUESS (medium) 0xFF = still sweeping
     unsigned iter = 0;  // src: GUESS (high) loop counter
     while (iter < 0x14) {
-        sub_14056a0b0(hit, origin, target, normal);
+        CombatMathUtilities_CalculateSupport(hit, origin, target, normal);
         float px = hit[0];  // src: GUESS (low)
         float dotX = hit[0] * nx;  // src: GUESS (low)
         float py = hit[1];  // src: GUESS (low)

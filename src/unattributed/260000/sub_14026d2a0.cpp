@@ -1,4 +1,4 @@
-// name: GetBufferSizeFromIndex  // src: GUESS (confidence: low) (switch maps index 1/2/4 to 0x8000/0x10000/0x20000, default 0x8000; called only from TESEffectShader:)
+// name: OldEffectShaderFlags::MapParticleFlag  // src: GUESS (confidence: medium) (old bits 1, 2, 4 become the animated and greyscale particle flags when loading old effect shaders)
 // Maps index (1, 2, 4) to size constant (0x8000, 0x10000, 0x20000).
 extern "C" unsigned int sub_14026d2a0(int index /* src: GUESS (medium) */) {
     switch (index) {

@@ -12,7 +12,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void** sub_140d1d2f0(GVClass_141a28c98* self, char flags) {
     Opaque_140d1d2f0_v* v = (Opaque_140d1d2f0_v*)(self->unk10);
-    ((void**)self)[0] = DAT_141a28c98;
+    ((void**)self)[0] = GASActionBufferData_vftable;
     if (v) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v);
     }

@@ -177,7 +177,7 @@ extern "C" {
 TESForm* TESForm_GetFormByNumericID(unsigned key);  // handle -> object
 long long TESForm_GetFile(void* other, int flag);
 void TESForm_AddCompileIndex(unsigned* handle, long long ctx);
-void* sub_140346d20(void* listHead, void* (*callback)(void*, void*), Opaque_140346d20_arg* arg);  // node dtor
+void* BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(void* listHead, void* (*callback)(void*, void*), Opaque_140346d20_arg* arg);  // node dtor
 void operator_delete_sized(void* block, unsigned int size);
 void TESForm_SetInitialized(void* self, bool b);
 }
@@ -202,7 +202,7 @@ namespace {
 const unsigned int kFormType_Global = 9;  // TESGlobal
 }
 struct TESObjectREFR;
-extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);
+extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" __declspec(dllimport) int fclose(void*);
 extern "C" __declspec(dllimport) int fopen_s(void**, const char*, const char*);
 extern "C" void* DAT_143255e50;
@@ -227,7 +227,7 @@ extern "C" double DAT_141b5be38;
 struct ScriptLocals;
 struct TESForm;
 struct Owner;
-extern "C" bool ScriptLocals_CheckActionFlag(ScriptLocals* self, TESForm* key, unsigned int mask);
+extern "C" bool ScriptLocals_CheckActionFlag(ScriptLocals* self, TESForm* key, unsigned int mask);  // 140341cb0
 
 // sub_1403435e0  name: Script::SetText  // src: FO4_PDB (Script::SetText, obj order: same position between paired neighbours, sim 0.95)
 // sub_1403435e0: free old string at self+0x38, then duplicate str into a fresh MM buffer (or null it).
@@ -473,7 +473,7 @@ void Script::InitItem(Script* other) {
                         if (f != prev) {
                             before->next = f->next;
                             f->next = 0;
-                            sub_140346d20(f, 0, 0);
+                            BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(f, 0, 0);
                             operator_delete_sized(f, 0x10);
                             cur = prev->next;
                         } else if (!nx) {
@@ -483,7 +483,7 @@ void Script::InitItem(Script* other) {
                             prev->next = nx->next;
                             prev->item = nx->item;
                             nx->next = 0;
-                            sub_140346d20(nx, 0, 0);
+                            BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(nx, 0, 0);
                             operator_delete_sized(nx, 0x10);
                             cur = prev->next;
                         }
@@ -495,7 +495,7 @@ void Script::InitItem(Script* other) {
                     cur->next = nx->next;
                     cur->item = nx->item;
                     nx->next = 0;
-                    sub_140346d20(nx, 0, 0);
+                    BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(nx, 0, 0);
                     operator_delete_sized(nx, 0x10);
                 } else {
                     cur->item = 0;
@@ -581,9 +581,9 @@ ScriptVariableEntry* Script::GetVariable(unsigned index /* src: GUESS (high) */,
     return node;  // src: GUESS (low)
 }
 
-// sub_140346560  name: Script::ReleaseRefObjects  // src: GUESS (confidence: low) (clears TLS slot, drains list at +0x60)
+// sub_140346560  name: Script::ClearRefObjects  // src: GUESS (confidence: medium) (frees every SCRIPT_REFERENCED_OBJECT of the refObjects list and its nodes; Destruct and CopyResultScript use it beside ClearVariables)
 // Clears TLS slot 0x608 if it equals a1, then drains the list hanging off a1+0x60 (pop/free loop).
-__int64 Script::ReleaseRefObjects() {
+__int64 Script::ClearRefObjects() {
     SKD_FN(140346560);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     __int64 ret = (__int64)tls;  // src: GUESS (low)
@@ -605,7 +605,7 @@ __int64 Script::ReleaseRefObjects() {
                 refList->unk08 = node->unk08;
                 refList->unk00 = node->unk00;
                 node->unk08 = 0;
-                sub_140346d20(node, 0, 0);
+                BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(node, 0, 0);
                 operator_delete_sized(node, 0x10);
             } else {
                 refList->unk00 = 0;

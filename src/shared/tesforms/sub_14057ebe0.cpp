@@ -1,4 +1,4 @@
-// name: FormArray_ReleaseGlobalEntries  // src: GUESS (confidence: low) (loops over global array releasing entries, zeroes count and holder, then tail-calls a flag-1 routine)
+// name: MarketplaceMenu::StartForMissingContent  // src: GUESS (confidence: medium) (copies the unrecognized content names to a global array, then opens the marketplace menu)
 // Walks the global slot array, releases each entry, resets the holder, then tail-calls sub_14057e940(1).
 
 // Opaque_14057ebe0_owner: an object the code only passes on; src: SHAPE (class not known)

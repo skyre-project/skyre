@@ -135,10 +135,10 @@ extern "C" Struct_1413c45f0_out* sub_1413c45f0(Struct_1413c45f0_self* self /* sr
     json.unk8 = 0;
     if (bnet_JsonNode_ReadStringView(bnet_HttpResponse_GetJson(response), "platform.response", &json) != 0) {
         ((ErrorTextFn)self->vtbl[6])(self, "\"platform.response\" not found in Json");
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal(1, "JSON response error in UpgradeAnonymousToQuickRequest: \"platform.response\" not found");
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal(1, "JSON response error in UpgradeAnonymousToQuickRequest: \"platform.response\" not found");
         }
         ((ReportFn)self->vtbl[4])(self, out, kResultJsonFieldMissing);

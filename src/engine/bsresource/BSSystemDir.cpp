@@ -8,10 +8,10 @@
 #include <windows.h>
 #include <string.h>
 #include "global_names.h"  // global names
-extern "C" unsigned int BSSystemDir_DoOpen(void*, const char*);
+extern "C" unsigned int BSSystemDir_DoOpen(void*, const char*);  // 140ec0db0
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t n, const char* src);
 extern "C" unsigned char sub_140ec0cd0(char* a);
-extern "C" unsigned int sub_140ec0d80(const void* arg);
+extern "C" unsigned int BSSystemDir_MakeDir(const void* arg);  // 140ec0d80
 extern "C" char DAT_141a42cf8;
 namespace {
 // Struct_140ec0ce0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_140ec0ce0_self) == 0x250, "Struct_140ec0ce0_self lay
 // Opaque_140662760_security_attrs: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140662760_security_attrs;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(void);
-extern "C" int CreateDirectorySafe(const void*, void*);
-extern "C" long long BSTranslateFileError(int code);
+extern "C" int CreateDirectorySafe(const void*, void*);  // 140662760
+extern "C" long long BSTranslateFileError(int code);  // 140ec4de0
 
 // sub_140ec0af0  name: BSSystemDir::BSSystemDir  // src: LE_MAP (??0BSSystemDir@@QAE@PBD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140ec0af0 -- directory-iterator constructor: zero the state (+0x24c dword, +0x250 qword), then
@@ -65,7 +65,7 @@ bool BSSystemDir::MakePartialDirPath(char* path /* src: GUESS (medium) */, long 
         if (c == '/' || c == '\\') {
             *out = 0;
             if (!sub_140ec0cd0(buffer) && out[-1] != ':')
-                status = sub_140ec0d80(buffer);
+                status = BSSystemDir_MakeDir(buffer);
             ok = !status || status == 3;
             *out = kInt8_92;
         } else {
@@ -113,11 +113,11 @@ int BSSystemDir::DoOpen(const char* path) {
     return 0;
 }
 
-// sub_140ec0d80  name: BSSystemDir::MakeDir  // src: FO4_PDB (?MakeDir@BSSystemDir@@SA?AW4ErrorCode@BSSystemFile@@PEBD@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.2, 6.2 above the next one)
+// sub_140ec0d80  name: BSSystemDir::MakeDir  // src: GUESS (confidence: high) (creates one directory and translates the system error into the class's own error code)
 // sub_140ec0d80 -- error-report thunk: sub_140662760(arg, 0) then forwards GetLastError() to the
 // error handler sub_140ec4de0 (tail call).
 // static
-unsigned int BSSystemDir::MakeDir(Struct_14060a920* arg /* src: GUESS (low) */) {
+unsigned int BSSystemDir::MakeDir_c0d80(Struct_14060a920* arg /* src: GUESS (low) */) {
     SKD_FN(140ec0d80);
     CreateDirectorySafe(arg, 0);
     return BSTranslateFileError(GetLastError());

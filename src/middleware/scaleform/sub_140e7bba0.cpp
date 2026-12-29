@@ -1,6 +1,7 @@
 // name: scePadSetAngularVelocityDeadbandState  // src: FO4_PDB (scePadSetAngularVelocityDeadbandState, obj ?, exact hash of the masked bytes, unique on both sides)
 // Turns the dead band of the controller's gyroscope on or off: whether very small movements count as none.
 #include "sce_pad_status.h"
+#include "global_names.h"
 
 extern "C" int crt_libpadGetMotionFilter(int handle, int* filter);  // 140ea4b80: _libpadGetMotionFilter
 extern "C" int crt_libpadSetMotionFilter(int handle, int filter);  // 140ea4be0: _libpadSetMotionFilter
@@ -20,7 +21,7 @@ __forceinline int ChangeFilter(int handle, bool enable) {
 }
 
 extern "C" int sub_140e7bba0(int handle, bool enable) {
-    if (!DAT_1432768f6)
+    if (!g_bScePadInitialized)
         return kScePadNotInitialized;
     if (libpadGiantLock())
         return kScePadFatal;

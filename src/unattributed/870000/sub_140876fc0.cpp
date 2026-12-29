@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140876fc0_arr) == 0x20, "Struct_140876fc0_arr layout
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
-extern "C" void sub_140875cb0(void* elem, BGSLoadGameBuffer* stream);
+extern "C" void CombatAcquireItem_LoadGame(void* elem, BGSLoadGameBuffer* stream);  // 140875cb0
 extern "C" void CombatBehaviorTreeNodeObjectBase_InitElementRange(void* arr, unsigned int from, unsigned int n);  // 140878ec0
 
 extern "C" unsigned long long sub_140876fc0(Struct_140876fc0_arr* arr /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
@@ -104,8 +104,8 @@ extern "C" unsigned long long sub_140876fc0(Struct_140876fc0_arr* arr /* src: GU
         unsigned long long offset = 0;  // src: GUESS (medium)
         do {
             Struct_140875cb0* elem = (Struct_140875cb0*)((char*)arr->unk00 + offset);  // src: GUESS (medium)
-            sub_140875cb0(elem, stream);
-            sub_140875cb0(&elem->unk18[0], stream);
+            CombatAcquireItem_LoadGame(elem, stream);
+            CombatAcquireItem_LoadGame(&elem->unk18[0], stream);
             stream->LoadDataEndian(&elem->unk30, 4);
             offset += 0x38;
         } while (--remaining);

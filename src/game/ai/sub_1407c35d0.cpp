@@ -1,4 +1,4 @@
-// name: GetAIStaticData  // src: GUESS (confidence: low) (thread-safe lazy init of a static block with atexit registration, returns the first member)
+// name: Trespass::QEventSource  // src: LE_MAP (matched by reading the code, confidence: high: returns the function-local static event source used by NotifyOfTrespass and the sink functions; LE map name)
 // sub_1407c35d0 -- thread-safe lazy construction of a function-local static: three {handle, array} pairs
 // (sub_140ce0cb0 / sub_140ce0970 initialisers at +0x00/+0x10, +0x18/+0x28, +0x30/+0x40), a qword at +0x48 and a
 // byte at +0x50, registered with atexit (sub_14179fc30); the guard dword is at +0x58.  Returns the static.

@@ -39,9 +39,9 @@ extern "C" long long BSPlatform_UnlinkAndFreeNode(long long* a1, long long* a2);
 extern "C" void BSPlatform_BSUserContent_ctor_84ba0(uintptr_t a1, uintptr_t a2);  // 140584ba0
 extern "C" void BSPlatform_NotifyUserContentEvent(unsigned a1, void* a2, unsigned a3, bool a4);  // 140587640
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" bool sub_14125d340(uintptr_t a1);
+extern "C" bool BSPlatform_BSUserContent_IsDownloaded(uintptr_t a1);  // 14125d340
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned code, void* arg2, unsigned arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned code, void* arg2, unsigned arg3);  // 1415bb460
 
 namespace {
 struct AllocFunctorScope {
@@ -161,7 +161,7 @@ extern "C" void sub_1405838b0(Manager* self /* src: GUESS (medium) */,
                     if (input->size > 0) {
                         do {
                             BSPlatform__BSUserContent* elem = (BSPlatform__BSUserContent*)(input->data + (uintptr_t)i * 0x2A8);
-                            if (sub_14125d340((uintptr_t)elem) || elem->isBundle) {
+                            if (BSPlatform_BSUserContent_IsDownloaded((uintptr_t)elem) || elem->isBundle) {
                                 AllocFunctorScope fn(&curr->arrData);
                                 unsigned idx = BSTArrayBase_AddUninitialized(&curr->arrSize, &fn.base, curr->arrCap, 0x2A8);
                                 if (idx != 0xFFFFFFFFu) {
@@ -236,7 +236,7 @@ extern "C" void sub_1405838b0(Manager* self /* src: GUESS (medium) */,
             ScopedVec vec;
             unsigned long long idVal = self->id;
             vector_void_ptr_Emplace_reallocate(&vec.v, nullptr, &idVal);
-            sub_1415bb460(0x34, &vec.v, 0);
+            BSPlatform_DispatchListenerEvent(0x34, &vec.v, 0);
         }
         return;
     }

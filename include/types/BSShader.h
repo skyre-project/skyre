@@ -69,8 +69,8 @@ struct BSShader : public NiRefObject, public NiBoneMatrixSetterI {
     SKD_METHOD void sub_141578930(const NiAlphaProperty* byteScale /* src: GUESS (medium) */, const char* params /* src: GUESS (medium) */); // sub_141578930
     SKD_METHOD void** Destruct();                       // sub_141578a30
     SKD_METHOD void ReloadShaders_141578e50(BSIStream* stream /* src: GUESS (high) */); // sub_141578e50
-    SKD_METHOD void ApplyAlphaPropertyState(NiAlphaProperty* alphaProp /* src: GUESS (high) */, BSShaderProperty* stateObj /* src: GUESS (low) float at +0x30 */, bool checkBit9 /* src: GUESS (low) gates bit 9 read */); // sub_141578ad0
-    SKD_METHOD void LoadShaderRecords(BSIStream* stream /* src: GUESS (medium) */); // sub_141578f50
+    SKD_METHOD void ApplyAlphaPropertyState_78ad0(NiAlphaProperty* alphaProp /* src: GUESS (high) */, BSShaderProperty* stateObj /* src: GUESS (low) float at +0x30 */, bool checkBit9 /* src: GUESS (low) gates bit 9 read */); // sub_141578ad0
+    SKD_METHOD void LoadShaders_78f50(BSIStream* stream /* src: GUESS (medium) */); // sub_141578f50
 };
 
 static_assert(sizeof(BSShader) == 0x90, "BSShader layout");

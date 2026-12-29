@@ -15,7 +15,7 @@ struct CombatController;
 struct CombatMagicCaster;
 extern "C" bool CombatMagicCaster_CheckStartCast_339f0(CombatMagicCaster* a1, const CombatController* a2);  // 1408339f0
 extern "C" unsigned char CombatMagicCaster_CheckAlreadyCast_33bb0(CombatMagicCaster* a1, const CombatController* a2);  // 140833bb0
-extern "C" bool sub_140561310(CombatController* p);
+extern "C" bool CombatController_IsSearching(CombatController* p);  // 140561310
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141953718[];
@@ -66,7 +66,7 @@ unsigned int CombatMagicCasterLight::CheckStartCast_140836880(CombatController* 
 bool CombatMagicCasterLight::CheckStopCast(CombatController* apCombatController /* name src: FO4_PDB */) {
     SKD_FN(1408368f0);
     (void)((void*)this);
-    return sub_140561310(apCombatController) == 0;
+    return CombatController_IsSearching(apCombatController) == 0;
 }
 
 // sub_14083f680  name: CombatMagicCasterLight::~CombatMagicCasterLight  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterLight() override)
@@ -93,7 +93,7 @@ bool CombatMagicCasterLight::CheckShouldEquip(CombatController* self /* src: GUE
     RefGuard g;  // src: GUESS (medium) -- releases the refcounted temp on exit
     g.p = 0;
     bool result = false;  // src: GUESS (medium)
-    if (sub_140561310(self) && !CombatController_IsFleeing(self)) {
+    if (CombatController_IsSearching(self) && !CombatController_IsFleeing(self)) {
         Actor* target;  // src: GUESS (medium) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
         unsigned handleBits;  // src: GUESS (medium)
         if (self->cacheCount) {

@@ -151,9 +151,9 @@ unsigned int BSTEventSource::Dispatch(void* evt__p) {
     return listenerResult;  // src: GUESS (low)
 }
 
-// sub_14076d890  name: BSTEventSource::ProcessCellChangeListeners  // src: GUESS (confidence: low) (lock-guarded pending-add/skip-list pass, then virtual callback per entry; callers are cell-transitio)
+// sub_14076d890  name: BSTEventSource<PositionPlayerEvent>::Notify  // src: GUESS (confidence: high) (calls all sinks of the player's source at 0x390 while moving or fast travelling the player)
 // sub_14076d890: lock-guarded BSTArray pending-add / callback / pending-remove pass over a1 (size 0x670 bytes).
-void BSTEventSource::ProcessCellChangeListeners(char* other /* src: GUESS (low) */) {
+void BSTEventSource::Notify_6d890(char* other /* src: GUESS (low) */) {
     SKD_FN(14076d890);
     // BSAutoLock guard; the lock word lives at this+0x48
     Struct_14076d890_lockRec* guard = 0;  // src: GUESS (high)

@@ -43,7 +43,7 @@ extern "C" void GFxValue_ctor_fcc30(void* self, void* arg);  // 140cfcc30
 extern "C" void GFxTextDocView_SetTextFormat(char* self, char* obj, unsigned long long key, long long adj);  // 140e50030
 extern "C" unsigned int* GFxTextFormat_Merge(long long param_1, unsigned int* param_2, long long param_3);  // 140dffb60
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(char* self, void* src);  // 140e45180
-extern "C" void sub_140d4fb80(int* self);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 namespace {
 struct Rec {
     unsigned int mode;
@@ -106,13 +106,13 @@ extern "C" __int64 sub_141183ea0(GFxDrawTextImpl* self, float scale /* src: GUES
     ((void (*)(void* self, void* src))GFxStyledText_SetDefaultTextFormat_45180)(loader->owner, updateResult);
     // sub_140d4fb80 is ReleaseCountedObject; sub_140cf3270 releases the other pointer-owned block.
     if (out.pa0)
-        sub_140d4fb80((int*)out.pa0);
+        GFxFontHandle_Release((int*)out.pa0);
     if (out.p98)
         GRefCountNTSImpl_Release((void*)out.p98);
     rel_handle(out.h88);
     rel_handle(out.h78);
     if (rec.h50)
-        sub_140d4fb80((int*)rec.h50);
+        GFxFontHandle_Release((int*)rec.h50);
     if (rec.h48)
         GRefCountNTSImpl_Release((void*)rec.h48);
     s64 ret = (unsigned int)_InterlockedExchangeAdd(&((GString__DataDesc*)(rec.h38 & ~3ULL))->RefCount, -1);  // src: GUESS (medium) release status of h38

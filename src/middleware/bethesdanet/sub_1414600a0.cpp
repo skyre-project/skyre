@@ -99,7 +99,7 @@ extern "C" Struct_1414600a0_pair* sub_1414600a0(Struct_1414600a0_pair* out /* sr
 
     block->objectVtbl = vtbl_141b1c828;
     block->objectVtbl2 = vtbl_141b1c878;
-    _InterlockedExchangeAdd64(&DAT_143351410, 1);
+    _InterlockedExchangeAdd64(&g_bnet_PlainSocketCount, 1);
     block->objectVtbl = vtbl_141b1c880;
     block->objectVtbl2 = vtbl_141b1c8d0;
 

@@ -8,7 +8,7 @@ struct Language {  // an optional number
     bool hasValue;                      // 4
 };
 
-extern "C" unsigned long long sub_141305380(const void* session);  // its user
+extern "C" unsigned long long bnet_UserRegistry_FindKey(const void* session);  // 141305380: its user
 extern "C" unsigned bnet_User_GetBaseLanguage_Locked(const void* session);  // 141305850: its language
 extern "C" void* bnet_Session_GameAccountExternalAuthRequest_ctor(void* memory, const ExternalAccount* account, const char* token, const Language* language, unsigned long long user, bnet::OwnedPointer* callback);  // 141437ab0: the request's constructor
 extern "C" void bnet_DeleteSessionTokenRequest_c8ca0(void* request);  // 1413c8ca0: deletes it
@@ -20,7 +20,7 @@ extern "C" bnet::LoginOperation* sub_1413c8ea0(bnet::LoginOperation* self, msvc:
                                                bnet::TaskList* const* list, bnet::OwnedPointer* callback) {
     const bnet::SessionParameter ownSession(session);
     bnet::ConstructLogin(self, session, service, list, callback, false, vtbl_141b09410, vtbl_141b09460, vtbl_141b09470);
-    const unsigned long long user = sub_141305380(session->object);
+    const unsigned long long user = bnet_UserRegistry_FindKey(session->object);
     const unsigned baseLanguage = bnet_User_GetBaseLanguage_Locked(session->object);
     bnet::SendLoginRequest(
         self, vtbl_141b094b8, DestroyObject_c94a0,

@@ -59,7 +59,7 @@ extern "C" void BSPlatform_BSUserContentCollection_ctor(char* self, char* src); 
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void sub_1405f7ea0(void* self, void* pair);
+extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7ea0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char DAT_141b58020[];
@@ -129,5 +129,5 @@ extern "C" void sub_1405f9920(Struct_1405f9920_self* self /* src: GUESS (medium)
     }
     pair.a = ref;
     pair.b = obj;
-    sub_1405f7ea0(self->unk48, &pair);
+    BNETRequester_QueueResponse(self->unk48, &pair);
 }

@@ -120,7 +120,7 @@ extern "C" int sub_140c37c50(const __m128* startAxis /* src: GUESS (high) */, co
     const __m128 zAxis = g_StaticInit_Mat4Global_vector_2;
     Struct_140c37c50_transform transform;
     const float cosAngle = ToReal(Dot3(zAxis, axis));
-    if (Abs(cosAngle) >= DAT_141a11ef0) {
+    if (Abs(cosAngle) >= kFloat_0p99999) {
         transform.rotation[0] = _mm_setzero_ps();
         transform.rotation[1] = _mm_setzero_ps();
         transform.rotation[2] = _mm_setzero_ps();

@@ -85,7 +85,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void* sub_141275120(void* self, long long a2, __int64 aw3, __int64 aw4);
-extern "C" void sub_141275170(char* a1);
+extern "C" void BSPlatform_BSUserContentCollection_dtor(char* a1);  // 141275170
 extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" unsigned int BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
@@ -129,7 +129,7 @@ struct TempElem {
         sub_141275120(data, src, 0, 0);
     }
     __forceinline ~TempElem() {
-        sub_141275170(data);
+        BSPlatform_BSUserContentCollection_dtor(data);
     }
 };
 

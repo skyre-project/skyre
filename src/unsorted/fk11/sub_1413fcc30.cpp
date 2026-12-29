@@ -105,7 +105,7 @@ static __forceinline void ConvertSlot(const JsonNode* node, BinarySlot* slot, lo
 static __forceinline void ReportMissingMember(const char* name, long long* error, void* request) {
     FixedText512_Format(request, "%s: \"%s\" not found in JSON", "ConvertBinaryInfos", name);
     *error = kMemberNotFound;
-    bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kNotFoundLevel, "JSON response error in %s: \"%s\" not found", "ConvertBinaryInfos", name);
+    bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kNotFoundLevel, "JSON response error in %s: \"%s\" not found", "ConvertBinaryInfos", name);
 }
 
 extern "C" void sub_1413fcc30(const char* name, const Opaque_1413fcc30_json* json, bnet::Vector<BinarySlot>* slots, s64* error, Opaque_1413fcc30_request* request) {

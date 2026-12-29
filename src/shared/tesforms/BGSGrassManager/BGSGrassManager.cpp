@@ -59,7 +59,7 @@ extern "C" void BaseExtraList_RemoveExtraByType_0xb2(char* a);  // 140173530
 extern "C" CellGrassArray* ExtraDataList_GetGrassHandleArray(BaseExtraList* self, char create);  // 140173540
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" BSMultiStreamInstanceTriShape* BGSGrassManager_LoadGrassType(Struct_140206b80* a1, void* a2, int a3, int a4, void* a5, void* a6);  // 140209c60
-extern "C" void* sub_14020a990(void* a1);
+extern "C" void* CellGrassData_ctor(void* a1);  // 14020a990
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  // 1402bc660
 extern "C" bool TESObjectCELL_LoadGrassData(char* a1);  // 1402cb2a0
 extern "C" char* TESObjectCELL_GetGrassData(TESObjectCELL* self, char* key);  // 1402cb680
@@ -107,7 +107,7 @@ struct HeapNode {
     static void operator delete(void*, size_t) noexcept {}
 
     __forceinline HeapNode() {
-        sub_14020a990(this);
+        CellGrassData_ctor(this);
     }
 };
 
@@ -212,7 +212,7 @@ struct GrassNode {
     static void operator delete(void*, size_t) noexcept {}
 
     __forceinline GrassNode() {
-        sub_14020a990(this);
+        CellGrassData_ctor(this);
     }
 };
 
@@ -261,7 +261,7 @@ extern "C" void BSTArrayBase_MoveItems(void*, void*, u32, u32, u32, u32);  // 14
 extern "C" void BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_e3d60(char*);  // 140fe3d60
 extern "C" void BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_e3e90(void*);  // 140fe3e90
 extern "C" void sub_1402b7730(GrassCellEntry*);
-extern "C" void sub_14020c650(void*);
+extern "C" void BSModelDB_ReleaseEntry(void*);  // 14020c650
 extern "C" void operator_delete_sized(void*, u64);  // 1415a743c
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" __declspec(dllimport) int* __cdecl _errno();
@@ -353,8 +353,8 @@ extern "C" char* AllocateFromScrapHeap(void* pool, unsigned size);  // 140ce3f70
 extern "C" long long sub_14020aca0(void* pool);
 extern "C" void BSResource_ID_ctor(void* id, const char* s);  // 140ed3e80
 extern "C" void BSResource_FileID_ctor_d3d40(void* id, unsigned a, unsigned b);  // 140ed3d40
-extern "C" void sub_140ec7ef0(void* p);
-extern "C" void sub_140ec7e70(void* p);
+extern "C" void BSResource_ScopedGlobalRef_ctor(void* p);  // 140ec7ef0
+extern "C" void BSResource_ScopedTableAccess_ctor(void* p);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void* p);
 extern "C" void sub_140ec7f60(void* p);
 extern "C" void sub_140ec8c70(void* it, void* id);
@@ -886,7 +886,7 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
                 } while (b != (Entry*)((Struct_1402085e0_self*)this)->unk20);
             }
             if (val) {
-                sub_14020c650(val->unk08);
+                BSModelDB_ReleaseEntry(val->unk08);
                 operator_delete_sized(val, 0x10);
             }
         }
@@ -959,7 +959,7 @@ long long BGSGrassManager::CreateCellGrassDirectory() {
     BSResource_ID_ctor(&extId, ".nif");
     BSResource_ID_ctor(&dirId, "meshes\\landscape\\grass\\");
     int dirTag = dirId.c;  // src: GUESS (medium) tag that the directory scan must match
-    sub_140ec7ef0(&scan);
+    BSResource_ScopedGlobalRef_ctor(&scan);
     BSResource_FileID_ctor_d3d40(&searchId, 0, 0);
     searchId.c = dirTag;
     sub_140ec8c70(scan.it, &searchId);
@@ -999,7 +999,7 @@ long long BGSGrassManager::CreateCellGrassDirectory() {
         }
     }
     sub_140ec7f60(&scan);
-    sub_140ec7e70(&scan);
+    BSResource_ScopedTableAccess_ctor(&scan);
     firstRec = l.first;
     lastWrite = l.write;
     if (firstRec != lastWrite) {

@@ -110,11 +110,11 @@ void ImageSpaceData::ApplyBaseModifier(const float* multiplier /* src: GUESS (me
     core1_tlsAllocTag = oldTag;
 }
 
-// sub_141536f80  name: ImageSpaceData::CopyAndScaleSettings  // src: GUESS (confidence: low) (copies a 0x50-byte block, then scales +0x34/+0x38/+0x3c by the +0x30 factor; caller is image-space i)
+// sub_141536f80  name: ImageSpaceData::SetBaseData  // src: GUESS (confidence: medium) (copies the 0x50-byte base data and scales tint colour by its amount; ResetToBaseData calls it)
 // sub_141536f80: copy the 0x50-byte settings block from src into dst, then keep the value at +0x30 in +0x98 and
 // scale the three floats at +0x34/+0x38/+0x3c by it (called by the image-space manager init sub_1414ed620).
 // body: MUDCRAB (unmapped/support/FreeFunction_1536f80.cpp)
-void ImageSpaceData::CopyAndScaleSettings(void* source__p) {
+void ImageSpaceData::SetBaseData(void* source__p) {
     SKD_FN(141536f80);
     Settings_141536f80* settings /* src: GUESS (medium) */ = (Settings_141536f80*)this;
     const Block50* source /* src: GUESS (medium) */ = (const Block50*)source__p;

@@ -46,7 +46,7 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, voi
 extern "C" void TESModel_QueueChildData(long long, QueuedReference*, unsigned);  // 1401eb580
 extern "C" unsigned TES_GetLODMult(long long);  // 1401aa120
 extern "C" char TESObjectREFR_GetVisibleDistant(long long);  // 1402e49c0
-extern "C" void sub_1401d1790(TESModelDB__TESQueuedHandles*, long long, void*);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(TESModelDB__TESQueuedHandles*, long long, void*);  // 1401d1790
 extern "C" unsigned long long QueuedReference_BackgroundClone(long long param_1, void* param_2, void* param_3, void* param_4);  // 140193770
 extern "C" void QueuedTree_InitializeSkinnedTree(void* a, void* b);  // 14043e4f0
 extern "C" char DAT_1433d3cd8[];
@@ -110,7 +110,7 @@ void QueuedTree::QueueModels(Opaque_1401982d0_param_2* param_2, Opaque_1401982d0
         spec[2] = 0x1010001;
         unsigned before = self_->unk80;  // src: GUESS (medium) (queue size before submit)
         TESModel* arg = (TESModel*)((m != 0) ? (m + 0x30) : 0);  // src: GUESS (medium)
-        sub_1401d1790(this, (long long)arg, spec);
+        TESModelDB_TESQueuedHandles_AddRequest(this, (long long)arg, spec);
         if (before < self_->unk80)
             self_->baseModelIndex = before;
     }

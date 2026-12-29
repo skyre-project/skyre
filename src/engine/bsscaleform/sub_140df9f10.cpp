@@ -81,7 +81,6 @@ struct Struct_140df9f10_succ {
 static_assert(sizeof(Struct_140df9f10_succ) == 0x28, "Struct_140df9f10_succ layout");
 }
 
-// name: GFx::NamedEntry::Teardown  // src: GUESS (confidence: medium) (hash-set removal, refcount drop, allocator free)
 // sub_140df9f10 -- GFx named-entry teardown: remove this entry from its owner's hash set, release the
 // owner/target references, drop the shared name-node refcount (free via DAT_143275ae0 allocator vfunc +0x60).
 extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void* s, unsigned long long len, unsigned long long seed);  // 140cfe240
@@ -90,6 +89,7 @@ extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 extern "C" void* DAT_143275ae0;
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
 
+// sub_140df9f10  name: GFxFontHandle::~GFxFontHandle  // src: GUESS (confidence: high) (removes itself from the font manager's handle set, releases font, movie def and name before being freed)
 extern "C" void sub_140df9f10(Struct_140df9f10* entry /* src: GUESS (medium) */) {
     Struct_140df9f10_owner* owner = (Struct_140df9f10_owner*)entry->unk08;  // src: GUESS (medium)
     if (owner && (char*)entry != (char*)owner->unk30 && owner->unk10 != nullptr) {

@@ -69,7 +69,7 @@ extern "C" char vtbl_141a3ff90[];
 extern "C" GFxScale9GridInfo* GFxCharacter_CreateScale9Grid(char* a1, float a2);  // 140d31ec0
 extern "C" void GFxScale9GridInfo_Compute(void* a1);  // 140dedb80
 extern "C" float* GFxScale9GridInfo_AdjustBounds(void* a1, float* a2, float* a3);  // 140deda30
-extern "C" void sub_140e636a0(void* a1, float a2);
+extern "C" void GCompoundShape_SetCurveTolerance(void* a1, float a2);  // 140e636a0
 extern "C" __int64 GFxShapeBase_ApplyScale9Grid(char* a1, float* a2);  // 140e26920
 extern "C" bool GCompoundShape_PointInShape(void* a1, float a2, float a3, void* a4);  // 140e630a0
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
@@ -165,7 +165,7 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* a1, float* a2, bool 
                     obj = nullptr;
                 }
 
-                sub_140e636a0(&obj->unk10, 10.0f);
+                GCompoundShape_SetCurveTolerance(&obj->unk10, 10.0f);
 
                 if ((uint64_t)a1->Paths_Size > 0) {
                     uint32_t i = 0;

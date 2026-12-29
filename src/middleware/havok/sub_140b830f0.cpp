@@ -89,7 +89,7 @@ extern "C" __int64 sub_140b830f0(hkpConstraintInstance* instance, hkpConstraintO
         unsigned char usedFlagsOut = 0;
         hkpModifierConstraintAtom_addModifierDataToConstraintInfo((unsigned short*)constraintModifiers, (char*)cinfo, &usedFlagsOut);
         usedFlagsOut &= *(unsigned char*)&((hkpEntity*)instance->entities[0])->responseModifierFlags | *(unsigned char*)&((hkpEntity*)instance->entities[1])->responseModifierFlags;
-        int schemaSize = DAT_1419f6470[usedFlagsOut & 7];
+        int schemaSize = hkpResponseModifier_tableOfAdditionalSchemaSizes[usedFlagsOut & 7];
         constraintOwner->constraintInfo.sizeOfSchemas += schemaSize;
         instance->internal->sizeOfSchemas += (unsigned short)schemaSize;
         hkpConstraintInstance* constraint = internal->constraint;

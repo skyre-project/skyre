@@ -65,7 +65,7 @@ struct BSStr;
 
 extern "C" char DAT_141b58020[];
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
-extern "C" void sub_1405f7ea0(void* self, void* src);  // BSTaskPool::EnqueueRequest
+extern "C" void BNETRequester_QueueResponse(void* self, void* src);  // 1405f7ea0: BSTaskPool::EnqueueRequest
 extern "C" unsigned long long* BNETRequester_UInt32ListRequestResponse_make_shared(void* out, const void* a3, const void* ps, const void* pi, const void* a4);  // 1405fba10: BNETRequester::UInt32ListRequestResponse::make_shared
 
 extern "C" void sub_1405f8d60(Struct_1405f8d60_self* self /* src: GUESS (medium) */, int id /* src: GUESS (low) */, Struct_1405f8d60_info* info /* src: GUESS (low) */, Opaque_1405f8d60_ctx* ctx /* src: GUESS (low) */) {
@@ -88,7 +88,7 @@ extern "C" void sub_1405f8d60(Struct_1405f8d60_self* self /* src: GUESS (medium)
         refObj = (Struct_1405f8d60_refObj*)*(char**)((char*)&rec + 8);
     }
     copy = rec;
-    sub_1405f7ea0(&self->unk48, &copy);
+    BNETRequester_QueueResponse(&self->unk48, &copy);
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1) {
         Struct_1405f8d60_released* released = (Struct_1405f8d60_released*)*(char**)((char*)&rec + 8);  // src: GUESS (low)
         (*(void (**)(void*))(released->unk00))(released);

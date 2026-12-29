@@ -1,4 +1,4 @@
-// name: GArrayDataBase<GFxAmpFuncStats>::Reserve  // src: GUESS (confidence: low) (allocates, moves or frees the block of 0x20-byte elements for a new capacity)
+// name: GArrayDataBase<GFxAmpMovieFunctionStats::FuncStats>::Reserve  // src: GUESS (confidence: medium) (0x20-byte items, the size of the function timing record; the profiler's merge function uses it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140deb080: resize pooled array a1 {ptr@0, count@0x10} to ceil4(n) entries of 32 bytes (free if n==0)
 #include "types/GMemoryHeap.h"

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Legal::AcceptLegalDocumentTask::`scalar deleting destructor'  // src: GUESS (confidence: low) (class dtor body (vtable installs, callback release, base dtor, optional free of 0x1d0 bytes))
 // sub_1413a8fc0: class dtor body (vtable installs, callback release, base dtor, optional free of 0x1d0 bytes)
 
@@ -28,9 +29,9 @@ extern "C" void bnet_TokenUpgradeTask_dtor_a86b0(char* self);  // 1413a86b0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" char* sub_1413a8fc0(Struct_1413a8fc0_a1* self, char flags) {
-    self->unk00 = DAT_141b034a0;
-    self->unk18 = DAT_141b034f0;
-    self->unk120 = DAT_141b03500;
+    self->unk00 = bnet_Legal_AcceptDocumentRequest_vftable;
+    self->unk18 = bnet_Legal_AcceptDocumentRequest_vftable_for_IJobCollection;
+    self->unk120 = bnet_Legal_AcceptDocumentRequest_vftable_for_Observable;
     self->unk140 = self->unk08;
     bnet_Subscription_Detach((char*)&self->unk120);
     void (*f1)(void*) = *(void (**)(void*))(&self->unk1B0);

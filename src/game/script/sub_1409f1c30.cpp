@@ -1,4 +1,4 @@
-// name: BSScriptEventQueue::Push  // src: GUESS (confidence: low) (min-heap push into BSTArray of {key,ptr} with refcount bump; owner class is a guess from the script )
+// name: SkyrimVM::PushWaitCall  // src: GUESS (confidence: medium) (adds time, stack id and VM to a heap ordered by time; used for queuedWaitCalls and queuedWaitMenuModeCalls)
 // sub_1409f1c30: BSTArray-backed min-heap push (16-byte {key,ptr} elements, ptr is intrusively refcounted at +8):
 // grow the array via sub_140ce0a20, store the new element, bump its refcount, then sift it up by key.
 // Returns true if the array grew. The null checks are MSVC checked-iterator guards (errno=EINVAL).

@@ -59,7 +59,7 @@ extern "C" void BSTSmartPointer_Assign_54fe0(void* self, NiSourceTexture* textur
 extern "C" void ImageSpaceEffect_SetEffectTexture(ImageSpaceEffect* effect, unsigned int index, void* texture, unsigned int filterMode);  // 141554640: SetTexture
 extern "C" __m128 sincosf_a8050(float angle);  // 1415a8050: { sin, cos }
 extern "C" float crt_powf(float base, float exponent);  // 1415a98ca: powf
-extern "C" void sub_14152b0e0(ImageSpaceShaderParam* params, int index, float x, float y, float z, float w);  // SetVertexConstant
+extern "C" void ImageSpaceShaderParam_SetVertexConstant(ImageSpaceShaderParam* params, int index, float x, float y, float z, float w);  // 14152b0e0: SetVertexConstant
 extern "C" void sub_14152b120(ImageSpaceShaderParam* params, int index, const void* value);  // SetPixelConstant
 
 extern "C" void sub_14152fc40(Struct_14152fc40_renderer* self /* src: GUESS (high) */, const Struct_14152fc40_sprite* sprite /* src: GUESS (high) */,
@@ -73,7 +73,7 @@ extern "C" void sub_14152fc40(Struct_14152fc40_renderer* self /* src: GUESS (hig
     const float sine = _mm_cvtss_f32(sineCosine);  // src: GUESS (high)
     const float cosine = _mm_cvtss_f32(_mm_shuffle_ps(sineCosine, sineCosine, 1));  // src: GUESS (high)
     const float heightToWidth = 1.0f / ((float)g_BSGraphics_Renderer_Init_07b70_int_33 / (float)g_BSGraphics_Renderer_Init_07b70_int_34);  // src: GUESS (high)
-    sub_14152b0e0(&self->params, 0, sprite->width * cosine * heightToWidth, sprite->width * sine, -(sprite->height * sine * heightToWidth),
+    ImageSpaceShaderParam_SetVertexConstant(&self->params, 0, sprite->width * cosine * heightToWidth, sprite->width * sine, -(sprite->height * sine * heightToWidth),
                   sprite->height * cosine);
 
     const float fade = crt_powf(self->sunCloseness, crt_powf(255.0f, sprite->angularFade) - 1.0f);  // src: GUESS (high)

@@ -59,14 +59,14 @@ struct ArrData {
 };
 }
 
-extern "C" char* sub_141104fb0(char* a1, long long a2);
+extern "C" char* hkbBehaviorClient_getCharacterStateById(char* a1, long long a2);  // 141104fb0
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
 extern "C" void** DAT_1420bce08;
 
 extern "C" void sub_141105a60(Struct_141105a60_a1* self /* src: GUESS (medium) */, Struct_141105a60_a2* stepInfo /* src: GUESS (medium) */) {
-    Struct_141105150* element = (Struct_141105150*)sub_141104fb0((char*)self, stepInfo->unk10);
+    Struct_141105150* element = (Struct_141105150*)hkbBehaviorClient_getCharacterStateById((char*)self, stepInfo->unk10);
     if (element) {
         element->unkAC = stepInfo->unk18 + element->unkAC;
         *(__m128*)((Struct_141105a60_v5*)element)->unkC0 = *(__m128*)&stepInfo->unk20;

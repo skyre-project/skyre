@@ -72,7 +72,7 @@ extern "C" char ItemChange_IsQuestObject(char* p1);  // 140228e90
 extern "C" unsigned char InventoryEntryData_IsOwnedBy_Impl(char* a1, char* a2, char* a3, unsigned char a4);  // 140229900
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
 extern "C" char* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" void sub_1402394c0(InventoryChanges* a1, long long a2, void* a3);
+extern "C" void InventoryChanges_GetEntriesForObject(InventoryChanges* a1, long long a2, void* a3);  // 1402394c0
 extern "C" bool Actor_CalculateSellsBuysObject(char* self, TESForm* obj, char p3, char p4, char p5, char p6);  // 14067eba0
 extern "C" void ItemList_AddItemsOfContainer(char* a1, char* a2, void* a3);  // 140902cf0
 extern "C" __int64 ItemList_RemoveItems(ItemList* a1, __int64* a2);  // 140903920
@@ -193,7 +193,7 @@ extern "C" void sub_140902810(BarterMenu* menuState /* src: GUESS (low) */) {
             }
             *(unsigned int*)&pRef = idVal;
 
-            sub_1402394c0(mgr, elem, &tarr.data);
+            InventoryChanges_GetEntriesForObject(mgr, elem, &tarr.data);
             Entry** cur = tarr.data;
             unsigned int tsize = tarr.size;
             if (!tsize)

@@ -1,4 +1,4 @@
-// name: ProcessSlotByType  // src: GUESS (confidence: medium) (switches on byte at +0x8 0 or 1, forwards to one of two handlers; the caller is DispatchSlotHandler)
+// name: BSFaceGenMorph::ApplyToBase  // src: LE_MAP (confidence: medium) (forwards by the morph type 0 or 1)
 // sub_140437020: dispatches sub_140437520 or sub_140437b80 based on byte at +0x8
 #include "types/NiObjectNET.h"
 #include "types/Struct_140437020.h"

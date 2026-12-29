@@ -1,4 +1,4 @@
-// name: BSPlatform::ParseContentType  // src: GUESS (confidence: low) (case-insensitive lookup in 24-byte table (name at +0, dword value at +0x10); returns 1 if not found)
+// name: BSPlatform::GetLanguageId  // src: GUESS (confidence: medium) (looks a language name up in the table of 19 languages)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412ed260: case-insensitive lookup in 24-byte table (name at +0, dword value at +0x10); returns 1 if not found.
 #include <string.h>
@@ -9,7 +9,7 @@ extern "C" char DAT_143356568[];
 extern "C" char DAT_141b58020[];
 
 extern "C" int sub_1412ed260(char* String1) {
-    char* cursor = DAT_1433563a0;
+    char* cursor = g_BSPlatform_LanguageTable;
     int i = 0;
     for (;;) {
         char* v4 = str_Empty_19;
@@ -19,8 +19,8 @@ extern "C" int sub_1412ed260(char* String1) {
             break;
         cursor += 0x18;
         i++;
-        if (cursor >= DAT_143356568)
+        if (cursor >= g_BSPlatform_Translations)
             return 1;
     }
-    return *(int*)(DAT_1433563a0 + i * 0x18 + 0x10);
+    return *(int*)(g_BSPlatform_LanguageTable + i * 0x18 + 0x10);
 }

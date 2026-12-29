@@ -13,11 +13,11 @@ extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
 extern "C" void ShowDownloadWaitingMessageBox();  // 1406064d0
 extern "C" long long BSPlatform_BSBethesdaPlatform_Mods_UpdateFirstPartyEntitlements(void* reg, void* functor);  // 1412576f0
-extern "C" void sub_1406043d0(void* a);
-extern "C" unsigned int sub_140648f30(void* reg, void* a, void* b);
+extern "C" void GetCreationClubContentIds(void* a);  // 1406043d0
+extern "C" unsigned int StartContentDownload(void* reg, void* a, void* b);  // 140648f30
 extern "C" void MessageBoxMenu_CloseMessage(MessageBoxData* p);  // 140963370
 extern "C" long long CreationsMenu_OnDownloadsFinished(unsigned int a, unsigned int b);  // 140607700
-extern "C" long long sub_140606890(int a1, long long a2);
+extern "C" long long DownloadAll_OnDownloadListReady(int a1, long long a2);  // 140606890
 
 extern "C" char DAT_1419051f0[];
 extern "C" char DAT_1419051b8[];
@@ -49,11 +49,11 @@ extern "C" long long sub_140606ae0(unsigned int mode /* src: GUESS (medium) */) 
             return regResult;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(arrHandles);
         BSTArrayBase_ctor(&arrCount);
-        sub_1406043d0(arrHandles);
+        GetCreationClubContentIds(arrHandles);
         functorA[0] = std_BSPlatform_BNetResult_int_vftable_2;
-        functorA[1] = (void*)sub_140606890;
+        functorA[1] = (void*)DownloadAll_OnDownloadListReady;
         functorA[7] = functorA;
-        if (sub_140648f30((void*)g_GlobalSingleton_ctor_ptr, arrHandles, functorA)) {
+        if (StartContentDownload((void*)g_GlobalSingleton_ctor_ptr, arrHandles, functorA)) {
             oldState = g_ShowDownloadWaitingMessageBox_pMessageBoxData;
             if (oldState) {
                 g_ShowDownloadWaitingMessageBox_pMessageBoxData = 0;

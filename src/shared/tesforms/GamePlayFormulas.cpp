@@ -9,7 +9,7 @@
 #include "types/BGSKeywordForm.h"
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-extern "C" float crt_powf(float, float);
+extern "C" float crt_powf(float, float);  // 1415a98ca
 extern "C" float DAT_1420a91e8;
 extern "C" float DAT_1420ab7e0;
 extern "C" float DAT_1420aacb8;
@@ -79,11 +79,11 @@ extern "C" int DAT_14219deb8;
 extern "C" char DAT_14219d180[];
 extern "C" char DAT_14219de7e;
 extern "C" long long DAT_14219db90;
-extern "C" void crt_Init_thread_header(void*);
-extern "C" void crt_Init_thread_footer(void*);
-extern "C" int crt_atexit(void*);
-extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void*);
-extern "C" void sub_14173c080();
+extern "C" void crt_Init_thread_header(void*);  // 1415a7d0c
+extern "C" void crt_Init_thread_footer(void*);  // 1415a7cac
+extern "C" int crt_atexit(void*);  // 1415a7930
+extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void*);  // 14031b830
+extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
 extern "C" unsigned int DAT_1420a8750;
 extern "C" unsigned int DAT_1420a8768;
@@ -316,7 +316,7 @@ float GamePlayFormulas::CalculateItemHealthArmorBonus(float value /* src: GUESS 
             // constructs the static BGSDefaultObjectManager (sub_14031b830)
             BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
             // registers the teardown with atexit (sub_1415a7930 = atexit)
-            crt_atexit((void*)sub_14173c080);
+            crt_atexit((void*)DestroyDefaultObjectManagerAtExit);
             crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
     }

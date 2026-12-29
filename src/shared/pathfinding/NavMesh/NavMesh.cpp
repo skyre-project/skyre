@@ -248,7 +248,7 @@ extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
-extern "C" unsigned sub_1411e02c0(char* self, unsigned short key);
+extern "C" unsigned BSNavmesh_GetDoorPortalArrayIndex(char* self, unsigned short key);  // 1411e02c0
 extern "C" void BSTArray_RemoveRange_c0b40(char* self, unsigned idx, int flag);  // 1404c0b40
 namespace {
 struct RefRelease {
@@ -722,7 +722,7 @@ extern "C" void sub_1404bbe00(void* a1, void* a2, void* a3, void* a4);
 extern "C" char CopyUInt16Array(Arr* a1, Arr* a2);  // 1404bed80
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" void BSNavmesh_AppendRecord(char* a1, void* a2);  // 1411df2c0
+extern "C" void BSNavmesh_AddVertex(char* a1, void* a2);  // 1411df2c0
 extern "C" __int64 sub_1411df380(char* a1, Val16* a2);
 extern "C" __int64 sub_1411df430(__int64 a1, __int64 a2);
 extern "C" void sub_1411df490(char* a1, void* a2);
@@ -926,7 +926,7 @@ char* NavMesh::RemoveDoorPortal(unsigned short key /* src: GUESS (medium) */) {
     unsigned short curKey = key;  // src: GUESS (medium)
     unsigned short origKey = key;  // src: GUESS (medium)
     char* container = (char*)&this->__vftable_BSNavmesh_;  // src: GUESS (medium)
-    unsigned idx = sub_1411e02c0(container, curKey);  // src: GUESS (medium)
+    unsigned idx = BSNavmesh_GetDoorPortalArrayIndex(container, curKey);  // src: GUESS (medium)
     while (idx != 0xFFFFFFFFu) {
         if (idx < this->doorPortals.size) {
             unsigned short triIdx = 0xFFFF;  // src: GUESS (medium)
@@ -960,12 +960,12 @@ char* NavMesh::RemoveDoorPortal(unsigned short key /* src: GUESS (medium) */) {
                 curKey = origKey;
             }
             BSTArray_RemoveRange_c0b40((char*)&this->doorPortals, idx, 1);
-            if (triIdx != 0xFFFF && sub_1411e02c0(container, triIdx) == 0xFFFFFFFFu) {
+            if (triIdx != 0xFFFF && BSNavmesh_GetDoorPortalArrayIndex(container, triIdx) == 0xFFFFFFFFu) {
                 unsigned* flagWord = (unsigned*)((char*)this->triangles.data + ((unsigned long long)triIdx << 4));  // src: GUESS (medium)
                 *flagWord &= ~0x400u;
             }
         }
-        idx = sub_1411e02c0(container, curKey);
+        idx = BSNavmesh_GetDoorPortalArrayIndex(container, curKey);
     }
     Struct_1404b9640_ret* ret = (Struct_1404b9640_ret*)((char*)this->triangles.data + ((unsigned long long)curKey << 4));  // src: GUESS (medium)
     ret->unk0C &= ~0x400u;
@@ -1687,7 +1687,7 @@ void NavMesh::DeleteDoorPortalFromArray(unsigned slotIndex /* src: GUESS (medium
             }
         }
         ((void (*)(void* self, unsigned int idx, unsigned int flag))BSTArray_RemoveRange_c0b40)(&this->doorPortals, slotIndex, 1);
-        if (boundId != 0xFFFF && ((int (*)(char* self, unsigned id))sub_1411e02c0)((char*)((Struct_1404b9810_self*)this)->unk28, boundId) == -1) {
+        if (boundId != 0xFFFF && ((int (*)(char* self, unsigned id))BSNavmesh_GetDoorPortalArrayIndex)((char*)((Struct_1404b9810_self*)this)->unk28, boundId) == -1) {
             Struct_1404b9810_slotEntry* slotEntry = (Struct_1404b9810_slotEntry*)((char*)this->triangles.data + ((uint64_t)boundId << 4));  // src: GUESS (medium)
             slotEntry->unk0C &= ~0x400u;
         }
@@ -1928,7 +1928,7 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
             Val16* tri = (Val16*)((Struct_1404bacb0_data_el*)nav->triangles.data)[tri_idx].unk00;  // src: GUESS (medium)
             uint16_t tri_result = sub_1411df380((char*)*target + 0x28, tri);  // src: GUESS (low)
             if ((tri->flags & 0x400) != 0) {
-                uint32_t ref_idx = ((unsigned int (*)(char* a1, unsigned short a2))sub_1411e02c0)((char*)&navmesh->unk28, tri_idx);  // src: GUESS (low)
+                uint32_t ref_idx = ((unsigned int (*)(char* a1, unsigned short a2))BSNavmesh_GetDoorPortalArrayIndex)((char*)&navmesh->unk28, tri_idx);  // src: GUESS (low)
                 if (ref_idx != 0xFFFFFFFF) {
                     do {
                         void* ref_ptr = *(void**)((char*)self_->doorPortals.data + 0x10ULL * ref_idx);  // src: GUESS (low)
@@ -1936,7 +1936,7 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
                             RefEntry entry(tri_result, ref_ptr);
                             sub_1411df490((char*)*target_ref + 0x28, &entry);
                             NavMesh_DeleteDoorPortalFromArray_b9810(self_, ref_idx);
-                            ref_idx = ((unsigned int (*)(char* a1, unsigned short a2))sub_1411e02c0)((char*)&navmesh->unk28, tri_idx);
+                            ref_idx = ((unsigned int (*)(char* a1, unsigned short a2))BSNavmesh_GetDoorPortalArrayIndex)((char*)&navmesh->unk28, tri_idx);
                         }
                     } while (ref_idx != 0xFFFFFFFF);
                     src_list = tri_list;
@@ -1963,7 +1963,7 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
         size_t left_v = vert_map.s.size;  // src: GUESS (medium)
         do {
             uint16_t idx = *(uint16_t*)((char*)vert_map.s.data + off_v);
-            BSNavmesh_AppendRecord((char*)*target + 0x28, ((Struct_1404bacb0_data_el_2*)nav->vertices.data)[idx].unk00);
+            BSNavmesh_AddVertex((char*)*target + 0x28, ((Struct_1404bacb0_data_el_2*)nav->vertices.data)[idx].unk00);
             off_v += 2;
             --left_v;
         } while (left_v);

@@ -3,6 +3,7 @@
 // a known kind is kept as it is.
 #include "bs_bethesda_platform.h"
 #include "bs_game_free.h"
+#include "global_names.h"
 
 constexpr int kNoKind = -1;
 constexpr int kNoFolder = -1;
@@ -24,7 +25,7 @@ struct LocalString : BSString {
 };
 
 static __forceinline bool HasFolder(const char* path, const char* folder, LocalString* pattern) {
-    FormatString_27190(pattern, "%s%s%s", DAT_1420d4e20, folder, DAT_1420d4e20);
+    FormatString_27190(pattern, "%s%s%s", g_pszContentIdSeparator, folder, g_pszContentIdSeparator);
     return BSstristr(path, TextOf(pattern->text)) != nullptr;
 }
 
@@ -34,7 +35,7 @@ static __forceinline int InnerFolderOf(const char* path) {
     LocalString pattern;
     if (HasFolder(path, DAT_1420d4e10, &pattern))
         return 0;
-    return HasFolder(path, DAT_1420d4e18, &pattern) ? 1 : kNoFolder;
+    return HasFolder(path, g_pszContentSortFolderTC, &pattern) ? 1 : kNoFolder;
 }
 
 extern "C" void sub_14125ad40(ContentData* self, const char* path) {
@@ -44,7 +45,7 @@ extern "C" void sub_14125ad40(ContentData* self, const char* path) {
         BSPlatform_ContentId_Set(self, kNoKind, 0, path);
         return;
     }
-    const char* separator = crt_strrchr_a97fe(path, *DAT_1420d4e20);
+    const char* separator = crt_strrchr_a97fe(path, *g_pszContentIdSeparator);
     if (separator)
         BSPlatform_ContentId_Set(self, kind, innerFolder, separator + 1);
 }

@@ -101,8 +101,8 @@ extern "C" __int64 PlayerCharacter_WakeUp(char* a1, char a2);  // 1407415a0
 struct MenuControls;
 struct MenuEventHandler;
 struct UI3DSceneManager;
-extern "C" void sub_14093b930(void** a1);
-extern "C" void sub_140981bb0(void* self);
+extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void** a1);  // 14093b930
+extern "C" void BSTArray_BSTSmartPointer_StatsNode_BSTArrayHeapAllocator_dtor(void* self);  // 140981bb0
 extern "C" void UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager* mgr, NiNode* node, int slot);  // 14098ac60
 extern "C" void UI3DSceneManager_PopLightScheme_8b3f0(UI3DSceneManager* self, void* itemHandle);  // 14098b3f0
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
@@ -201,14 +201,14 @@ struct Member2C0 {
     unsigned int size;
     unsigned int pad2d4;
     __forceinline ~Member2C0() {
-        sub_140981bb0(this);
+        BSTArray_BSTSmartPointer_StatsNode_BSTArrayHeapAllocator_dtor(this);
     }
 };
 
 struct Member2D8 {
     void* d[3];
     __forceinline ~Member2D8() {
-        sub_14093b930(d);
+        BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(d);
     }
 };
 
@@ -357,9 +357,9 @@ struct FloatInt {
 }
 extern "C" char DAT_141980328[];
 extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned int id);  // 1404432f0
-extern "C" char* sub_1404469c0(clib::BSTScatterTable* table);
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(clib::BSTScatterTable* table);  // 1404469c0
 extern "C" long long ActorValueInfo_FreeEntryArray(void* self);  // 140446b20
-extern "C" void sub_1409812b0(BGSSkillPerkTreeNode* self, void* q);
+extern "C" void BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(BGSSkillPerkTreeNode* self, void* q);  // 1409812b0
 namespace {
 struct Functor {
     void* vt;
@@ -514,7 +514,7 @@ namespace {
 struct Tmp {
     char d[0x30];
     unsigned value;  // src: GUESS (medium)
-    Tmp() { sub_1404469c0((clib::BSTScatterTable*)d); }
+    Tmp() { BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((clib::BSTScatterTable*)d); }
     ~Tmp() { ActorValueInfo_FreeEntryArray(d + 8); }
 };
 }
@@ -652,13 +652,13 @@ struct Struct_14097bd30_cam {
 };
 static_assert(sizeof(Struct_14097bd30_cam) == 0x188, "Struct_14097bd30_cam layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void NiFrustum_ctor_f89d0(float* frustum, bool ortho);
-extern "C" void NiCamera_SetViewFrustum(char* self, const float* frustum);
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
-extern "C" void BSFixedString_Release(char** str);
-extern "C" void NiPoint3_Unitize(float* p);
-extern "C" void NiQuaternion_FromRotation(float* q, const float* m);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void NiFrustum_ctor_f89d0(float* frustum, bool ortho);  // 140ef89d0
+extern "C" void NiCamera_SetViewFrustum(char* self, const float* frustum);  // 140eefae0
+extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
+extern "C" void BSFixedString_Release(char** str);  // 140eb1100
+extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
+extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143230740;
@@ -687,14 +687,14 @@ inline float& F_14097bd30(char* b, int o) { return *(float*)(b + o); }
 }
 // Opaque_14097c4b0_unusedOut: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14097c4b0_unusedOut;
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
-extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_CreateInstance(char* a1);
-extern "C" void StatsMenu_SetupCamera(StatsMenu* self);
-extern "C" void UI3DSceneManager_AddImageSpaceMod(char* a1, void* a2);
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" NiObject* NiObject_Clone_dc850(void** self);
-extern "C" int BSModelDB_Demand_c92c0(void* a, char** out, void* params);
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_CreateInstance(char* a1);  // 1402a37d0
+extern "C" void StatsMenu_SetupCamera(StatsMenu* self);  // 14097bd30
+extern "C" void UI3DSceneManager_AddImageSpaceMod(char* a1, void* a2);  // 14098b320
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" NiObject* NiObject_Clone_dc850(void** self);  // 140edc850
+extern "C" int BSModelDB_Demand_c92c0(void* a, char** out, void* params);  // 140fc92c0
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" float DAT_1420adb80;
 extern "C" void* DAT_1420bb928;
@@ -801,8 +801,8 @@ struct Struct_14097f8b0_entry {
 };
 static_assert(sizeof(Struct_14097f8b0_entry) == 0x80, "Struct_14097f8b0_entry layout");
 }
-extern "C" char TESCondition_IsTrue_a6e20(void* condition /* src: GUESS (low) */, void* ref /* src: GUESS (low) */, void* unused /* src: GUESS (low) */);
-extern "C" char Actor_HasPerk(char* actor /* src: GUESS (low) */, char* perk /* src: GUESS (low) */);
+extern "C" char TESCondition_IsTrue_a6e20(void* condition /* src: GUESS (low) */, void* ref /* src: GUESS (low) */, void* unused /* src: GUESS (low) */);  // 1404a6e20
+extern "C" char Actor_HasPerk(char* actor /* src: GUESS (low) */, char* perk /* src: GUESS (low) */);  // 14069f920
 // 14069f920
 namespace {
 struct Blk {
@@ -925,10 +925,10 @@ void StatsMenu::GetNodeInfo(long long* outSlot /* src: GUESS (medium) */, long l
         BGSSkillPerkTreeNode* form = ActorValueList_GetActorValueInfo(id)->perkTree;  // src: GUESS (medium)
         int v = ((Struct_1409794f0_unk00*)recRef->unk00)->unk48;  // src: GUESS (low)
         Query q;  // src: GUESS (low)
-        sub_1404469c0((clib::BSTScatterTable*)&q);
+        BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((clib::BSTScatterTable*)&q);
         q.out = 0;
         q.v = v;
-        sub_1409812b0(form, &q);
+        BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(form, &q);
         *outValue = q.out;
         ActorValueInfo_FreeEntryArray(&q.b);
     }
@@ -1621,11 +1621,11 @@ bool StatsMenu::HasUnmetPerkRequirements() {
             BGSSkillPerkTreeNode* perkTree = ActorValueList_GetActorValueInfo(valueId)->perkTree;
             int rank = ((StatsNode*)this->statsNode)->perkNodeIndex;  // src: GUESS (low)
             Blk blk;  // src: GUESS (medium)
-            ((char* (*)(void* blk /* src: GUESS (low) */))sub_1404469c0)(&blk);
+            ((char* (*)(void* blk /* src: GUESS (low) */))BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor)(&blk);
             long long lastNode = 0;  // src: GUESS (low)
             blk.v16 = 0;
             blk.v17 = rank;
-            ((int (*)(BGSSkillPerkTreeNode* perkTree /* src: GUESS (low) */, void* blk /* src: GUESS (low) */))sub_1409812b0)(perkTree, &blk);
+            ((int (*)(BGSSkillPerkTreeNode* perkTree /* src: GUESS (low) */, void* blk /* src: GUESS (low) */))BGSSkillPerkTreeNode_ForEachNode_GetPerkNode)(perkTree, &blk);
             unsigned int passCount = 0;  // src: GUESS (medium)
             unsigned int nodeCount = 0;  // src: GUESS (medium)
             if (blk.v16) {

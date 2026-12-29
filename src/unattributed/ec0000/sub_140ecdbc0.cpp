@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_140ecdbc0_node) == 0x18, "Struct_140ecdbc0_node layo
 }
 
 extern "C" void (*PTR_FUN_142079500)();
-extern "C" void sub_140ecde40(void* slot, long long head, unsigned long long tail);
+extern "C" void BSResource_EntryQueue_PushList(void* slot, long long head, unsigned long long tail);  // 140ecde40
 
 namespace {
 struct Requeue {
@@ -80,7 +80,7 @@ struct Requeue {
     Requeue(char* o /* src: GUESS (high) */) : owner(o), head(0), tail(&head), idx(0), count(0) {}
     ~Requeue() {
         if (count) {
-            sub_140ecde40(owner + 8 + (((idx + 1) & 7) * 0x18), head, (unsigned long long)tail);
+            BSResource_EntryQueue_PushList(owner + 8 + (((idx + 1) & 7) * 0x18), head, (unsigned long long)tail);
             PTR_FUN_142079500();
         }
     }

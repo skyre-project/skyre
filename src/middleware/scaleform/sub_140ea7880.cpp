@@ -56,14 +56,14 @@ extern "C" char DAT_14327f864;
 
 extern "C" unsigned scePad_WriteOutputReport(unsigned id, void* ptr, unsigned short n);  // 140ea6580
 
-#define CS ((LPCRITICAL_SECTION)DAT_143280858)
+#define CS ((LPCRITICAL_SECTION)g_PadWriteQueueLock)
 
 extern "C" void sub_140ea7880(void* a1) {
     SetThreadPriority(GetCurrentThread(), 0xF);
-    DAT_143280850 = CreateSemaphoreW(nullptr, 0, 0x20, nullptr);
+    g_hPadWriteSemaphore = CreateSemaphoreW(nullptr, 0, 0x20, nullptr);
     InitializeCriticalSection(CS);
-    DAT_143280d80 = 0;
-    DAT_143280d88 = 0;
+    g_pPadWriteQueueHead = 0;
+    g_pPadWriteQueueFreeNodes = 0;
     Struct_140ea7880_node* node = (Struct_140ea7880_node*)DAT_143280880;
     do {
         node->unk08 = 0;
@@ -73,7 +73,7 @@ extern "C" void sub_140ea7880(void* a1) {
         node->unk18 = 0;
         EnterCriticalSection(CS);
         node->unk20 = 0;
-        Struct_140ea7880_t* t = (Struct_140ea7880_t*)DAT_143280d88;
+        Struct_140ea7880_t* t = (Struct_140ea7880_t*)g_pPadWriteQueueFreeNodes;
         if (t) {
             char* link = (char*)&t->unk20;
             if (t->unk20) {
@@ -86,21 +86,21 @@ extern "C" void sub_140ea7880(void* a1) {
             }
             t->unk20 = (char*)node;
         } else {
-            DAT_143280d88 = (char*)node;
+            g_pPadWriteQueueFreeNodes = (char*)node;
         }
         LeaveCriticalSection(CS);
         ++node;
     } while ((long long)&node->unk10 < (long long)&g_scePad_Shutdown_data);  // retail: rbx = node+0x10; cmp rbx,rbp; jl
-    while (DAT_14327f864) {
-        WaitForSingleObject(DAT_143280850, 0xFFFFFFFF);
-        if (!DAT_14327f864)
+    while (g_bPadWriteThreadRunning) {
+        WaitForSingleObject(g_hPadWriteSemaphore, 0xFFFFFFFF);
+        if (!g_bPadWriteThreadRunning)
             break;
         EnterCriticalSection(CS);
-        Struct_140ea7880_t* h = (Struct_140ea7880_t*)DAT_143280d80;
+        Struct_140ea7880_t* h = (Struct_140ea7880_t*)g_pPadWriteQueueHead;
         Struct_140ea7880_n* n = 0;
         if (h) {
             n = (Struct_140ea7880_n*)h;
-            DAT_143280d80 = h->unk20;
+            g_pPadWriteQueueHead = h->unk20;
             h->unk20 = 0;
         }
         LeaveCriticalSection(CS);
@@ -126,7 +126,7 @@ extern "C" void sub_140ea7880(void* a1) {
             n->unk18 = 0;
             EnterCriticalSection(CS);
             n->unk20 = 0;
-            Struct_140ea7880_t* t = (Struct_140ea7880_t*)DAT_143280d88;
+            Struct_140ea7880_t* t = (Struct_140ea7880_t*)g_pPadWriteQueueFreeNodes;
             if (t) {
                 char* link = (char*)&t->unk20;
                 if (t->unk20) {
@@ -139,18 +139,18 @@ extern "C" void sub_140ea7880(void* a1) {
                 }
                 t->unk20 = (char*)n;
             } else {
-                DAT_143280d88 = (char*)n;
+                g_pPadWriteQueueFreeNodes = (char*)n;
             }
             LeaveCriticalSection(CS);
         }
     }
     for (;;) {
         EnterCriticalSection(CS);
-        Struct_140ea7880_t* h = (Struct_140ea7880_t*)DAT_143280d80;
+        Struct_140ea7880_t* h = (Struct_140ea7880_t*)g_pPadWriteQueueHead;
         Struct_140ea7880_n* n = 0;
         if (h) {
             n = (Struct_140ea7880_n*)h;
-            DAT_143280d80 = h->unk20;
+            g_pPadWriteQueueHead = h->unk20;
             h->unk20 = 0;
         }
         LeaveCriticalSection(CS);
@@ -164,7 +164,7 @@ extern "C" void sub_140ea7880(void* a1) {
                 free(d);
         }
     }
-    CloseHandle(DAT_143280850);
+    CloseHandle(g_hPadWriteSemaphore);
     DeleteCriticalSection(CS);
     _endthread();
 }

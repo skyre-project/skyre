@@ -19,7 +19,7 @@ struct Opaque_141480ca0_a6;
 struct Opaque_141480ca0_a7;
 
 extern "C" void* bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void* self);  // 1412ed570
-extern "C" void* sub_141390450(void* self);
+extern "C" void* bnet_Subscription_ctor(void* self);  // 141390450
 
 extern "C" void dtor_141480c80(void*);
 extern "C" void dtor_141390510(void*);
@@ -45,7 +45,7 @@ struct Base2 {
     void* f20;
     char pad[0x18];
 
-    __forceinline Base2() { sub_141390450(&vftable); }
+    __forceinline Base2() { bnet_Subscription_ctor(&vftable); }
     __forceinline ~Base2() { dtor_141390510(this); }
 };
 

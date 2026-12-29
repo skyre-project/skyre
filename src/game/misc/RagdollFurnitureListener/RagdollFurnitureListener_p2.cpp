@@ -4,7 +4,7 @@
 #include "types/NiObject.h"
 #include "types/BSFadeNode.h"
 #include "types/RagdollFurnitureListener.h"
-extern "C" void sub_140403e60(NiObject* a, void* rec);
+extern "C" void BSVisit_TraverseScenegraphAVObjects_AddRemoveListenerFunctor(NiObject* a, void* rec);  // 140403e60
 namespace {
 struct Rec {
     void* p;
@@ -25,7 +25,7 @@ void RagdollFurnitureListener::AddListenerToScene(BSFadeNode* target /* src: GUE
     Rec rec;  // src: GUESS (medium) stack record passed to sub_140403e60
     rec.p = this;
     rec.flags = 0;
-    sub_140403e60(target, &rec);
+    BSVisit_TraverseScenegraphAVObjects_AddRemoveListenerFunctor(target, &rec);
 }
 
 // sub_140403de0  name: RagdollFurnitureListener_PushPtrCountOne  // src: GUESS (confidence: low) (builds {a,1} pair on stack and forwards it to sub_140403e60 with b)
@@ -35,5 +35,5 @@ void RagdollFurnitureListener::sub_140403de0(BSFadeNode* node /* src: GUESS (low
     PtrIntPair pair;  // src: GUESS (high)
     pair.p = this;
     pair.n = 1;
-    sub_140403e60(node, &pair);
+    BSVisit_TraverseScenegraphAVObjects_AddRemoveListenerFunctor(node, &pair);
 }

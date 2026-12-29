@@ -65,9 +65,9 @@ extern "C" const char DAT_141b58020[];  // empty default string
 extern "C" void* DAT_143210eb0;  // platform content manager
 extern "C" void* DAT_143211180;  // marketplace menu
 
-extern "C" MarketplaceContent* sub_1405869a0(void* record);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* record);  // 1405869a0
 extern "C" unsigned char sub_140589680(void* content);
-extern "C" void* sub_1405890b0(void* record, unsigned char a2, unsigned char a3);
+extern "C" void* SetMarketplaceContentInstalled(void* record, unsigned char a2, unsigned char a3);  // 1405890b0
 extern "C" void SetFlag_At49(void* menu);  // 14057f9f0
 extern "C" unsigned int sub_140608210(void* list, void* out);
 extern "C" unsigned int InstalledContent_ProcessModChange(void* mgr, Struct_1405aba40_record rec, bool reserve);  // 1406092d0
@@ -79,7 +79,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* allocator);  // 140ce0f30
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(Struct_1405aba40_record rec);  // 14125b1d0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int event, void* arguments, unsigned int unk);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int event, void* arguments, unsigned int unk);  // 1415bb460
 extern "C" bool sub_1415c1d80();
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
@@ -108,7 +108,7 @@ extern "C" void sub_1405aba40() {
             Struct_1405aba40_record record(installed.data[i].unk10);
             bool needsRegister = true;  // src: GUESS (confidence: low)
             if (BSPlatform_ContentId_IsSet_AndRelease(record)) {
-                void* content = sub_1405869a0(&record);
+                void* content = FindMarketplaceContent(&record);
                 if (content)
                     needsRegister = sub_140589680(content) == 0;
             }
@@ -116,7 +116,7 @@ extern "C" void sub_1405aba40() {
                 if (BSPlatform_ContentId_IsSet_AndRelease(record)) {
                     InstalledContent_ProcessModChange(g_pInstalledContent, record, false);
                     if (BSPlatform_ContentId_IsSet_AndRelease(record) && !sub_1415c1d80())
-                        sub_1405890b0(&record, 0, 0);
+                        SetMarketplaceContentInstalled(&record, 0, 0);
                     if (g_SetGlobal_a7770_ptr)
                         SetFlag_At49(g_SetGlobal_a7770_ptr);
                 }
@@ -125,7 +125,7 @@ extern "C" void sub_1405aba40() {
     }
 
     Struct_1405aba40_vector arguments = {};
-    sub_1415bb460(0x13, &arguments, 0);
+    BSPlatform_DispatchListenerEvent(0x13, &arguments, 0);
     if (arguments.first) {
         void* block = arguments.first;
         std::size_t bytes = (std::size_t)(arguments.end - arguments.first) * sizeof(void*);

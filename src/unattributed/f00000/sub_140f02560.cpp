@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140f02560_node) == 0x18, "Struct_140f02560_node layo
 }
 extern "C" void* DAT_14331d810;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" long long sub_140f02af0(void* p);
+extern "C" long long NiTMapBase_RemoveAll_02af0(void* p);  // 140f02af0
 
 extern "C" long long sub_140f02560() {
     Struct_140f02560_table* table = (Struct_140f02560_table*)g_GetPerThreadEntry_ptr;  // src: GUESS (medium) global table pointer
@@ -85,5 +85,5 @@ extern "C" long long sub_140f02560() {
         } while (node);
     }
 done:
-    return sub_140f02af0(g_GetPerThreadEntry_ptr);
+    return NiTMapBase_RemoveAll_02af0(g_GetPerThreadEntry_ptr);
 }

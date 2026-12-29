@@ -36,7 +36,7 @@ struct Struct_1415e4f90_item {
 static_assert(sizeof(Struct_1415e4f90_item) == 0x68, "Struct_1415e4f90_item layout");
 }
 // UI_Button3::SetComponentMode
-extern "C" void sub_1415f2070(UI_Button3* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* self, char flag);  // 1415f2070
 extern "C" char DAT_141b5a398[];
 
 // Iterates sizer items of self and calls sub_1415f2070 on children with type==1.
@@ -62,7 +62,7 @@ extern "C" void sub_1415e4f90(UI_bottomBar* self /* src: GUESS (medium) */) {
                 UI_Button3* obj = (UI_Button3*)(*(char**)child);  // src: GUESS (medium)
                 if (obj) {
                     if (obj->unk50 == 1)
-                        sub_1415f2070(obj, 0);
+                        UI_Button3_SetHighlighted(obj, 0);
                 }
             }
         }

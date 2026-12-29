@@ -45,7 +45,7 @@ extern "C" GVClass_141a28cd0* sub_140d1d610(GVClass_141a28cd0* self, char flags)
         }
     }
     GHashSetBase_dtor_1ca50((char*)((Struct_140d1d610_self*)self)->unk20);
-    *(void**)self = DAT_141a27c18;
+    *(void**)self = GRefCountBaseGC_323_vftable;
     if (flags & 1) {
         if (!(flags & 4)) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);

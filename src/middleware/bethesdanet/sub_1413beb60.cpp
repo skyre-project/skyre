@@ -4,7 +4,7 @@
 
 struct AddressOptions;  // only passed on
 
-extern "C" bnet::Url* sub_141430a90(bnet::Url* result, const char* path, const AddressOptions* options);  // the address
+extern "C" bnet::Url* bnet_Account_MakePlatformUrl(bnet::Url* result, const char* path, const AddressOptions* options);  // 141430a90: the address
 extern "C" void bnet_Request_AddAgentHeader_bee80(bnet::Request* self);  // 1413bee80: sets the header with the client's description
 extern "C" const char* DAT_1420d6128;  // the path
 extern "C" const char vtbl_141b07850[];  // the base class
@@ -15,7 +15,7 @@ extern "C" bnet::Request* sub_1413beb60(bnet::Request* self, msvc::SharedPointer
     const bnet::SessionParameter ownSession(session);
     {
         bnet::LocalUrl url;
-        const bnet::Url* const address = sub_141430a90(&url, DAT_1420d6128, options);
+        const bnet::Url* const address = bnet_Account_MakePlatformUrl(&url, DAT_1420d6128, options);
         bnet::ConstructJsonRequest(self, vtbl_141b07850, kAccountService, address->text.Get(), bnet::kPut, false, false, callback, bnet_Request_AddAgentHeader_bee80);
     }
     bnet::SetVtbl(self, vtbl_141b078d8);

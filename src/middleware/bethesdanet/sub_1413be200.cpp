@@ -2,6 +2,7 @@
 // sub_1413be200: base dtor -- set vtbl, run +0x23030 callback, teardown members, optional free(this, 0x23040).
 #include "types/Struct_14134b620.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141b06038[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
@@ -9,7 +10,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" char* sub_1413be200(Struct_14134b620* self, char flag) {
-    self->unk00 = DAT_141b06038;
+    self->unk00 = bnet_HttpRequest_bool_vftable;
     void (*v4)(void*) = *(void (**)(void*))(&self->unk23030);
     if (v4)
         v4(self->unk23028);

@@ -1,4 +1,4 @@
-// name: BSGraphics_BuildOrthoLightViewProj  // src: GUESS (confidence: low) (builds axis basis, orthographic projection from bounds block, multiplies them into result matrix)
+// name: BSGraphics::State::CalculateCameraViewProj  // src: GUESS (confidence: medium) (builds view matrix from three axes, projection from frustum ortho flag picks the kind and their product)
 // sub_14101d400: builds a 4x4 basis matrix at a2 from the three axis vectors a7/a6/a5 (columns), an orthographic
 // projection matrix at a3 from the bounds block a8 (l,r,t,b,n,f floats + flag byte at +0x18), then a4 = a2 * a3 via
 // sub_1404ae420 (the arg/result registers are xmm0..3 / rdx). a1 is unused by retail (rcx is overwritten).

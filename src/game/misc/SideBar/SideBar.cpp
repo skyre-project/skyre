@@ -101,11 +101,11 @@ struct Struct_1415fb5a0_bar {
 };
 static_assert(sizeof(Struct_1415fb5a0_bar) == 0x20, "Struct_1415fb5a0_bar layout");
 }
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 extern "C" char DAT_141b58fa0[];
 extern "C" char DAT_141b59b80[];
-extern "C" unsigned long long sub_1415ee420(const void** a1, int a2, long long a3, char a4);
-extern "C" void sub_1415fb8b0(SideBar* self);
+extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void** a1, int a2, long long a3, char a4);  // 1415ee420
+extern "C" void SideBar_OpenSelectedCategory(SideBar* self);  // 1415fb8b0
 extern "C" __int64 SideBar_AdvanceSelection(__int64 a1);  // 1415fbca0
 extern "C" void SideBar_MoveToPrevEnabledItem(SideBar* a1);  // 1415fbe70
 extern "C" char vtbl_141b59b80[];
@@ -150,8 +150,8 @@ __forceinline void UpdateScrollTarget(char* self /* src: GUESS (high) */, float 
 }
 
 }
-extern "C" int sub_1415d3220();
-extern "C" unsigned long long sub_1415d3280(char* a1);
+extern "C" int PopMenuViewport();  // 1415d3220
+extern "C" unsigned long long PushMenuViewport(char* a1);  // 1415d3280
 extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
 extern "C" long long I_bottomBar_UpdateLayout(char* a1);  // 1415e4ea0
 extern "C" char vtbl_141b59790[];
@@ -436,7 +436,7 @@ void SideBar::UpdateFocus(Struct_1415fad30* focusEntry /* src: GUESS (medium) */
             long long off = 0;  // src: GUESS (low) byte offset while counting
             self->unk9C = index;
             self->unkC0 = 0;
-            sub_1415c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);  // DispatchUIEvent
+            SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);  // DispatchUIEvent
             int count = self->unk9C;  // src: GUESS (medium) entry count
             if (count > 0) {
                 u64 remaining = (unsigned int)count;  // src: GUESS (low) loop counter
@@ -520,17 +520,17 @@ void SideBar::ProcessInputState(Struct_1415faf70* inputState /* src: GUESS (medi
     char refreshRequested = inputState->unk18C;  // src: GUESS (low)
     inputState->unk18C = 0;
     if (refreshRequested) {
-        sub_1415fb8b0(this);
+        SideBar_OpenSelectedCategory(this);
     }
 
     char cancelPressed = inputState->unk178;  // src: GUESS (medium)
     inputState->unk178 = 0;
     if (cancelPressed) {
-        sub_1415c1cc0(3u, "UIMenuCancel", nullptr, nullptr);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuCancel", nullptr, nullptr);
         IntVec* vec = (IntVec*)this->unk60;  // src: GUESS (medium)
         size_t count = vec->end - vec->begin;  // src: GUESS (medium)
         int val = (count <= 1) ? 0 : vec->begin[count - 2];  // src: GUESS (low)
-        sub_1415ee420((const void**)vec, val, 0, 1);
+        UIPageManager_NavigateToPage_ee420((const void**)vec, val, 0, 1);
     }
 
     char prevItemRequested = inputState->unk60;  // src: GUESS (medium)
@@ -548,11 +548,11 @@ void SideBar::ProcessInputState(Struct_1415faf70* inputState /* src: GUESS (medi
     char okPressed = inputState->unk4C;  // src: GUESS (medium)
     inputState->unk4C = 0;
     if (okPressed) {
-        sub_1415c1cc0(3u, "UIMenuOK", nullptr, nullptr);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", nullptr, nullptr);
         IntVec* vec = (IntVec*)this->unk60;  // src: GUESS (medium)
         size_t count = vec->end - vec->begin;  // src: GUESS (medium)
         int val = (count <= 1) ? 0 : vec->begin[count - 2];  // src: GUESS (low)
-        sub_1415ee420((const void**)vec, val, 0, 1);
+        UIPageManager_NavigateToPage_ee420((const void**)vec, val, 0, 1);
     }
 
     // Pending scroll-up steps: move the target toward the top, clamped at zero.
@@ -564,7 +564,7 @@ void SideBar::ProcessInputState(Struct_1415faf70* inputState /* src: GUESS (medi
         } else {
             SetScrollerVisible((structScroller*)this->unkF0, true);
             SetScrollerVisible((structScroller*)this->unkE8, true);
-            sub_1415c1cc0(3u, "UIMenuFocus", nullptr, nullptr);
+            SendMarketplaceEvent_c1cc0(3u, "UIMenuFocus", nullptr, nullptr);
         }
         UpdateScrollTarget((char*)this, target);
     }
@@ -582,7 +582,7 @@ void SideBar::ProcessInputState(Struct_1415faf70* inputState /* src: GUESS (medi
         } else {
             SetScrollerVisible((structScroller*)this->unkF0, true);
             SetScrollerVisible((structScroller*)this->unkE8, true);
-            sub_1415c1cc0(3u, "UIMenuFocus", nullptr, nullptr);
+            SendMarketplaceEvent_c1cc0(3u, "UIMenuFocus", nullptr, nullptr);
         }
         UpdateScrollTarget((char*)this, target);
     }
@@ -610,11 +610,11 @@ void SideBar::Render() {
                     }
                 }
                 if (text->unkD8 != nullptr && text->unk08) {
-                    sub_1415d3280((char*)text->unk20);  // MemoryManager::QueueDeferredRequest
+                    PushMenuViewport((char*)text->unk20);  // MemoryManager::QueueDeferredRequest
                     GFxDrawTextManager_SetDisplayState();  // GFxDrawTextManager::SetDisplayState
                     void* sub_obj = text->unkD8;  // src: GUESS (low)
                     (*(void (**)(void*))(*(char**)sub_obj + 0x110))(sub_obj);
-                    sub_1415d3220();  // MemoryManager::ProcessPendingOperations
+                    PopMenuViewport();  // MemoryManager::ProcessPendingOperations
                 }
             } else {
                 text_fn(text);
@@ -759,7 +759,7 @@ void SideBar::ScrollDown() {
     } else {
         SetScrollerVisible_1415fba20((ArrowScroller_1415fba20*)this->unkF0, true);
         SetScrollerVisible_1415fba20((ArrowScroller_1415fba20*)this->unkE8, true);
-        ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))sub_1415c1cc0)(3, str_141b58fa0, nullptr, nullptr);
+        ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))SendMarketplaceEvent_c1cc0)(3, str_141b58fa0, nullptr, nullptr);
     }
 
     if (target != this->unk88) {
@@ -795,7 +795,7 @@ void SideBar::MoveToPrevEnabledItem() {
         } else {
             SetScrollerVisible_1415fbe70((ArrowScroller_1415fbe70*)this->unkF0, true);
             SetScrollerVisible_1415fbe70((ArrowScroller_1415fbe70*)this->unkE8, true);
-            ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))sub_1415c1cc0)(3, str_141b58fa0, nullptr, nullptr);
+            ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))SendMarketplaceEvent_c1cc0)(3, str_141b58fa0, nullptr, nullptr);
         }
 
         if (idx == this->unk9C) {
@@ -859,7 +859,7 @@ void SideBar::HandleFocusChange(void* key__p) {
         if (*(uint64_t*)begin[index] == key->unk00 && this->unk9C != (int32_t)index) {
             this->unk9C = index;
             this->unkC0 = 0;
-            ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))sub_1415c1cc0)(3u, "UIMenuFocus", nullptr, nullptr);
+            ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))SendMarketplaceEvent_c1cc0)(3u, "UIMenuFocus", nullptr, nullptr);
             int count = this->unk9C;  // src: GUESS (medium)
             if (count > 0) {
                 // recount entries whose byte at +8 is zero (inactive)
@@ -994,9 +994,9 @@ found: {
 }
 }
 
-// sub_1415fb8b0  name: SideBar::UpdateSelectedEntryLabel  // src: GUESS (confidence: low) (reads the entry at unk9C, copies its name into a 3-slot vector, passes it to a UI call on unk60, the)
+// sub_1415fb8b0  name: SideBar::OpenSelectedCategory  // src: GUESS (confidence: medium) (goes to the search results page with the selected entry's string; the side bar's Select button calls it)
 // sub_1415fb8b0: builds a 3-entry pointer vector from the menu entry at this+0x68 and calls sub_1415ee050 with it, then frees the vector.
-void SideBar::UpdateSelectedEntryLabel() {
+void SideBar::OpenSelectedCategory() {
     SKD_FN(1415fb8b0);
     VecPtrs vec;  // src: GUESS (medium) pointer vector built from menu entry strings
     Opaque_1415fb8b0_item* item;  // src: GUESS (low) scratch slot holding one pushed value
@@ -1033,7 +1033,7 @@ void SideBar::UpdateSelectedEntryLabel() {
     }
     // UIPageManager::NavigateToPage on the menu object at unk60, passing the 3-entry list
     UIPageManager_NavigateToPage(this->unk60, 4, &vec, 0);
-    ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))sub_1415c1cc0)(3u, str_UIMenuOK, nullptr, nullptr);
+    ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))SendMarketplaceEvent_c1cc0)(3u, str_UIMenuOK, nullptr, nullptr);
 }
 
 // sub_1415fbca0  name: SideBar::AdvanceSelection  // src: GUESS (confidence: medium) (advances index, updates focus flags and scroll float state)
@@ -1060,7 +1060,7 @@ __int64 SideBar::AdvanceSelection() {
             } else {
                 ((void (*)(void*, unsigned int))(*(ArrowScroller_vtbl**)other)->vf5)(other, 1);
             }
-            ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))sub_1415c1cc0)(3u, str_UIMenuFocus_copy2, 0, 0);
+            ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))SendMarketplaceEvent_c1cc0)(3u, str_UIMenuFocus_copy2, 0, 0);
         } else {
             index = (((long long)self->unk70 - (long long)self->unk68) >> 3) - 1;
             if (itemVtbl == (void**)ArrowScroller_vftable)

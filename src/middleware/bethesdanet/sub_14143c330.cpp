@@ -10,7 +10,7 @@ extern "C" double DAT_141b17470;
 extern "C" double DAT_141b5be38;
 
 extern "C" double sub_14143c330() {
-    double c = DAT_141a27d28;
+    double c = kDouble_4294967296;
     double zero = 0.0;
     double v0 = log2(c);
     double v1 = kDouble_1;

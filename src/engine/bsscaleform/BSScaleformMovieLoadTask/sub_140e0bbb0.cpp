@@ -82,7 +82,7 @@ extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" void GFxLogBase_LogParse_2b8b0(void* a, const char* fmt, ...);  // 140d2b8b0
 extern "C" long long GFxLogBase_GFxLoadProcess_LogError(long long a1, const char* a2, ...);  // 140e0ebb0
-extern "C" unsigned long long sub_140df9620(char* a, unsigned long long b);
+extern "C" unsigned long long GFxLoadStates_GetBindImageCreator(char* a, unsigned long long b);  // 140df9620
 extern "C" GMemoryHeap* GFxMovieDataDef_LoadTaskData_GetImageHeap(char* self);  // 140d80510
 extern "C" GImage* GImage_CreateImage(unsigned a, int b, int c, void* alloc);  // 140e6a2d0
 extern "C" long long GFxLoadProcess_ReadU8(char* a1);  // 140dda710
@@ -141,7 +141,7 @@ extern "C" void sub_140e0bbb0(Struct_140dda710* loader /* src: GUESS (medium) */
         goto LABEL_67;
     }
 
-    if (sub_140df9620((char*)zlibOwner, loader->unk340))
+    if (GFxLoadStates_GetBindImageCreator((char*)zlibOwner, loader->unk340))
         heap = GMemory_pGlobalHeap;
     else
         heap = GFxMovieDataDef_LoadTaskData_GetImageHeap((char*)loader->unk38);

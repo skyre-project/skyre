@@ -42,8 +42,8 @@ struct RefCountObj;
 struct Container;
 
 extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
-extern "C" void sub_140d4fb80(int* self);
-extern "C" void sub_140e06d70(char* a1);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
+extern "C" void GFxDrawingContext_PackPath(char* a1);  // 140e06d70
 extern "C" void* GFxDrawingContext_Clear(char* a1);  // 140e06d90
 extern "C" void GFxDrawingContext_LineTo(char* self, float a2, float a3);  // 140e07070
 extern "C" void GFxDrawingContext_MoveTo(char* self, float a2, float a3);  // 140e070a0
@@ -273,7 +273,7 @@ LABEL_2:
                     if (skipIter.p88)
                         GRefCountNTSImpl_Release(skipIter.p88);
                     if (skipIter.p80)
-                        sub_140d4fb80(skipIter.p80);
+                        GFxFontHandle_Release(skipIter.p80);
                     flags0 = line->unk00;
                 }
 
@@ -407,7 +407,7 @@ LABEL_2:
                             GFxDrawingContext_LineTo(canvas, clipRight, prevY2);
                             GFxDrawingContext_LineTo(canvas, prevX1, prevY2);
                             GFxDrawingContext_LineTo(canvas, prevX1, prevY1);
-                            sub_140e06d70(canvas);
+                            GFxDrawingContext_PackPath(canvas);
                         } else {
                             canvas = drawTarget;
                         }
@@ -426,7 +426,7 @@ LABEL_2:
                 if (drawIter.p88)
                     GRefCountNTSImpl_Release(drawIter.p88);
                 if (drawIter.p80)
-                    sub_140d4fb80(drawIter.p80);
+                    GFxFontHandle_Release(drawIter.p80);
                 startPos = it.startPos;
             }
             arr = (Struct_140e763a0_arr*)lc.arr;
@@ -467,7 +467,7 @@ LABEL_2:
                     GFxDrawingContext_LineTo(canvas, boxX2, boxY2);
                     GFxDrawingContext_LineTo(canvas, boxX1, boxY2);
                     GFxDrawingContext_LineTo(canvas, boxX1, boxY1);
-                    sub_140e06d70(canvas);
+                    GFxDrawingContext_PackPath(canvas);
                 }
             }
         }

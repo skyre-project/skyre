@@ -8,7 +8,7 @@
 #include "types/ImageSpaceEffect.h"
 #include "types/ImageSpaceEffectMap.h"
 extern "C" char DAT_141b4ec88[];
-extern "C" long long sub_141553df0(ImageSpaceEffect* a, unsigned int f);
+extern "C" long long ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* a, unsigned int f);  // 141553df0
 extern "C" char* crt_NiMalloc(unsigned long long size);  // 140eac790
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -100,7 +100,7 @@ long long ImageSpaceEffectMap::Setup(char* target__p /* src: GUESS (medium) */) 
     ImageSpaceManager* target = (ImageSpaceManager*)target__p;
     SKD_FN(141584d90);
     try {
-        sub_141553df0(this, 1);
+        ImageSpaceEffect_SetEffectCount(this, 1);
         if (this->effectTextures.capacity != 2) {
             if (this->effectTextures.freeIdx > 2) {
                 unsigned short i = 2;  // src: GUESS (low) -- compaction index

@@ -82,20 +82,20 @@ extern "C" void bnet_HttpTimings_ctor(void*);  // 14140bae0
 extern "C" void* sub_14137a4f0(void* task /* src: GUESS (medium) */, void** a2, unsigned long long a3, unsigned long long a4, unsigned long long a5, void** a6) {
     Struct_14137a4f0_self* self = (Struct_14137a4f0_self*)task;
     bnet_TaskList_ctor(task);
-    self->unk00 = DAT_141ae8860;
-    self->unk18 = DAT_141ae88b0;
-    self->unkE0 = DAT_141ae8830;
+    self->unk00 = bnet_Composite_NonThreadSafe_vftable;
+    self->unk18 = bnet_Composite_NonThreadSafe_vftable_for_IJobCollection;
+    self->unkE0 = bnet_ProducerConsumerQueue_Job_NonThreadSafe_vftable;
     self->unkE8 = 0;
     EHVectorConstructorIterator(&self->unkF0, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
     self->unk00 = DAT_141afbfb0;
     self->unk18 = DAT_141afc000;
     Struct_14137a4f0_d* d = (Struct_14137a4f0_d*)&self->unk120;
     bnet_AsyncOperation_ctor(d);
-    d->unk00 = DAT_141ae8920;
+    d->unk00 = bnet_impl_Observable_AsyncOperation_vftable;
     d->unk10 = 0;
     Struct_14137a4f0_v11* unk18 = (Struct_14137a4f0_v11*)g_bnet_ModDetails_dtor_pItem(0x38);
     unk18->unk08 = 1;
-    unk18->unk00 = DAT_141ae87c8;
+    unk18->unk00 = bnet_impl_SharedMutex_vftable;
     bnet_CriticalSection_ctor(&unk18->unk10);
     d->unk18 = unk18;
     d->unk20 = 0;

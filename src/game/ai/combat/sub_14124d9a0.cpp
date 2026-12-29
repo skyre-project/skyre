@@ -106,7 +106,7 @@ __forceinline float DistSq2D(const float* p, const Vec3& q) {
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char BSNavmeshMath_Find2DIntersection_fb320(float* a1, float* a2, float* a3, float* a4, float* a5);  // 1411fb320
 extern "C" char* sub_14124fc10(Struct_14124b080* a1, unsigned short a2, char a3, char a4, char a5);
-extern "C" char* sub_14124fd30(Pool** a1, long long a2, long long a3, int a4);
+extern "C" char* BSNavmeshObstacleCutter_CreateEdge(Pool** a1, long long a2, long long a3, int a4);  // 14124fd30
 extern "C" void BSTArrayBase_RemoveRange_507b0(char* a1, int a2, int a3);  // 1412507b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -200,8 +200,8 @@ extern "C" void sub_14124d9a0(Struct_14124b080* self) {
         Edge* new1_b = nullptr;
 
         if (split1) {
-            new1_a = (Edge*)sub_14124fd30((Pool**)self, (long long)e1_v0, (long long)splitVert, 1);
-            new1_b = (Edge*)sub_14124fd30((Pool**)self, (long long)splitVert, (long long)e1_v1, 1);
+            new1_a = (Edge*)BSNavmeshObstacleCutter_CreateEdge((Pool**)self, (long long)e1_v0, (long long)splitVert, 1);
+            new1_b = (Edge*)BSNavmeshObstacleCutter_CreateEdge((Pool**)self, (long long)splitVert, (long long)e1_v1, 1);
             new1_a->field4A = 1;
             new1_b->field4A = 1;
             new1_a->field1E = edgeA->field1E;
@@ -239,8 +239,8 @@ extern "C" void sub_14124d9a0(Struct_14124b080* self) {
         Edge* new2_b = nullptr;
 
         if (split2) {
-            new2_a = (Edge*)sub_14124fd30((Pool**)self, (long long)e2_v0, (long long)splitVert, edgeB->type);
-            new2_b = (Edge*)sub_14124fd30((Pool**)self, (long long)splitVert, (long long)e2_v1, edgeB->type);
+            new2_a = (Edge*)BSNavmeshObstacleCutter_CreateEdge((Pool**)self, (long long)e2_v0, (long long)splitVert, edgeB->type);
+            new2_b = (Edge*)BSNavmeshObstacleCutter_CreateEdge((Pool**)self, (long long)splitVert, (long long)e2_v1, edgeB->type);
             new2_a->field4A = 1;
             new2_a->field30 = edgeB->field30;
             new2_a->field38 = edgeB->field38;

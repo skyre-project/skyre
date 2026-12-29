@@ -63,8 +63,8 @@ extern "C" char DAT_14183ad68[];
 extern "C" unsigned int DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __int64 sub_140346560(Script* self);
-extern "C" void sub_140346880(void* self);
+extern "C" __int64 Script_ClearRefObjects(Script* self);  // 140346560
+extern "C" void BSSimpleList_ScriptVariable_dtor(void* self);  // 140346880
 extern "C" void ClearNodeChain(void* self);  // 140346800
 struct Node;
 extern "C" unsigned long long Script_NeedsUpdate(Script* self, char* other);  // 140342d90
@@ -136,8 +136,8 @@ void Script::Destruct() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(textBuffer, false);
     this->ClearVariables();
-    sub_140346560(this);
-    sub_140346880(&this->variables);
+    Script_ClearRefObjects(this);
+    BSSimpleList_ScriptVariable_dtor(&this->variables);
     ClearNodeChain(&this->refObjects);
     this->TESForm::Destruct();
 }
@@ -157,7 +157,7 @@ void Script::ClearData() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(text, false);
     this->ClearVariables();
-    return (void)(sub_140346560(this));
+    return (void)(Script_ClearRefObjects(this));
 }
 
 // sub_140342c80  name: Script::Init  // src: FO4_PDB (Script::Init, obj order: same position between paired neighbours, sim 0.87)
@@ -185,7 +185,7 @@ unsigned long long Script::Init(Struct_140342c80* apCompileData /* name src: FO4
             _mm_storeu_si128((__m128i*)&this->header, _mm_loadu_si128((__m128i*)&apCompileData->unk3C));
             *(unsigned int*)&this->header.isQuestScript = apCompileData->unk4C;
             this->SetCompileData(this->header.dataSize, apCompileData->output);  // src: GUESS (low)
-            sub_140346560(this);  // src: GUESS (low)
+            Script_ClearRefObjects(this);  // src: GUESS (low)
             this->ClearVariables();  // src: GUESS (low)
             if (this->header.dataSize) {
                 Script_CopyVariableList((Node*)((Struct_140342c80_apCompileData*)apCompileData)->unk60, (Node*)&this->refObjects, this);  // src: GUESS (low)

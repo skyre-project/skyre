@@ -3,8 +3,8 @@
 #include "bnet_vector.h"
 
 using Item = bnet::Item<0xB0>;
-extern "C" void* sub_1412fad10(Item* self, unsigned flags);  // destructor; flag 1: also frees the memory
+extern "C" void* bnet_SystemModel_dtor(Item* self, unsigned flags);  // 1412fad10: destructor; flag 1: also frees the memory
 
 extern "C" void sub_1412f9c40(bnet::Vector<Item>* self) {
-    bnet::DestroyVector(self, [](Item* item) { sub_1412fad10(item, 0); });
+    bnet::DestroyVector(self, [](Item* item) { bnet_SystemModel_dtor(item, 0); });
 }

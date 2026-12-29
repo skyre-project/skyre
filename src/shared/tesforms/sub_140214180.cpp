@@ -19,10 +19,10 @@ struct Struct_140214180_self {
 };
 static_assert(sizeof(Struct_140214180_self) == 0x48, "Struct_140214180_self layout");
 }
-extern "C" void sub_140213f10(void* self);
+extern "C" void BGSSceneInfo_CollectAddonNodeData(void* self);  // 140213f10
 extern "C" char* sub_1402165f0(void);
 extern "C" void NiTMap_RemoveAll_168f0(void* self);  // 1402168f0
-extern "C" __int64 sub_1402143a0(Struct_140214180* self, long long* a2 /* src: GUESS (low) */, char* p /* src: GUESS (medium) */, unsigned char a4 /* src: GUESS (low) */, __int64 a5 /* src: GUESS (low) */);
+extern "C" __int64 BGSSceneInfo_CollectObjectData(Struct_140214180* self, long long* a2 /* src: GUESS (low) */, char* p /* src: GUESS (medium) */, unsigned char a4 /* src: GUESS (low) */, __int64 a5 /* src: GUESS (low) */);  // 1402143a0
 extern "C" char DAT_1420798c0[];
 extern "C" char DAT_1420798c1[];
 extern "C" int DAT_1421a3f18;
@@ -30,7 +30,7 @@ extern "C" int DAT_1421a3f18;
 extern "C" __int64 sub_140214180(Struct_140214180* self, NiNode* rootNode /* src: GUESS (low) */, bool allowInit /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (low) */) {
     // one-time init hook, gated by allowInit and global flags
     if (allowInit && g_TESForm_InitDataBlockAndDispatch_flag_2[0] && !g_Static_Shutdown_BSTArrayBase)
-        sub_140213f10(self);
+        BGSSceneInfo_CollectAddonNodeData(self);
     self->unk08 = 0;
     self->unk10 = 0;
     self->unk18 = 0;
@@ -39,7 +39,7 @@ extern "C" __int64 sub_140214180(Struct_140214180* self, NiNode* rootNode /* src
     self->unk30 = 0;
     self->unk38 = 0;
     self->unk40 = 0;
-    __int64 dispatchResult = sub_1402143a0(self, (long long*)rootNode, (char*)&*(long long*)&self->unk08, flags, 0);  // src: GUESS (low)
+    __int64 dispatchResult = BGSSceneInfo_CollectObjectData(self, (long long*)rootNode, (char*)&*(long long*)&self->unk08, flags, 0);  // src: GUESS (low)
     // release path only when the global flag is set
     if (g_TESForm_InitDataBlockAndDispatch_flag[0]) {
         char* mgr = sub_1402165f0();  // src: GUESS (medium)

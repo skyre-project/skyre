@@ -1,4 +1,4 @@
-// name: DetailsPage::ForwardToHandler  // src: GUESS (confidence: low) (tail-calls vtable slot 6 of the object held at self+0x70+8 with a true flag; the class is not identified)
+// name: I_detailsPage::OnPromptDeclined  // src: GUESS (confidence: medium) (no-callback of the delete, update, download and buy prompts; turns the button row they switched off back on)
 // sub_1415c5530: reads an object from self+0x70, then the object it holds at +8, and tail-calls that object's vtable slot 6 with the flag set to true. The callee's return value is returned unchanged.
 
 namespace {

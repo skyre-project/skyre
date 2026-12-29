@@ -3,6 +3,7 @@
 // sub_140e17fb0: constructs object at a1 (two vtables, member init, refcounted a2 at +0x18 and its vfunc-8 result at +0x20).
 #include "types/GFxFontResource.h"
 #include "types/GFxFontData.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140e17fb0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -22,9 +23,9 @@ extern "C" void RefCountImpl_Release(void* a);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
 
 extern "C" char* sub_140e17fb0(GFxFontResource* self, GFxFontData* pfont, void* a3) {
-    (*(void**)self) = DAT_141a2b938;
+    (*(void**)self) = GFxResource_vftable;
     self->RefCount = 1;
-    (*(void**)self) = DAT_141a3e110;
+    (*(void**)self) = GFxFontResource_vftable;
     self->pLib = 0;
     self->pFont = 0;
     self->pTGData = 0;

@@ -16,15 +16,15 @@ static_assert(sizeof(Struct_14059a480_rc) == 0xC, "Struct_14059a480_rc layout");
 
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" void sub_140598330(void);
-extern "C" void sub_140598e00(void);
+extern "C" void NotifyMissingContentFinished(void);  // 140598330
+extern "C" void MissingContent_DownloadNext(void);  // 140598e00
 extern "C" void MemoryManager_ReportStatusEvent(unsigned a, unsigned b);  // 140597ee0
-extern "C" int sub_14059a2f0(void* a, void* b, const void* c);
-extern "C" void sub_140597d50(void);
+extern "C" int GetDownloadFromResponse(void* a, void* b, const void* c);  // 14059a2f0
+extern "C" void ClearMissingContentDownload(void);  // 140597d50
 extern "C" void MarketplaceMenu_ShowError(void* a, unsigned int b);  // 14057f5d0
-extern "C" long long sub_140597320(const void* a, unsigned int b, unsigned int c);
-extern "C" void sub_140598020(void* a, long long b);
-extern "C" long long ReleaseSharedControlBlock_75800(void* self);
+extern "C" long long RequestContentDownload(const void* a, unsigned int b, unsigned int c);  // 140597320
+extern "C" void SetMissingContentDownload(void* a, long long b);  // 140598020
+extern "C" long long ReleaseSharedControlBlock_75800(void* self);  // 140575800
 extern "C" void* DAT_143210eb8;
 extern "C" void* DAT_143210fb0;
 
@@ -53,26 +53,26 @@ extern "C" char sub_14059a480(Struct_140575800* pair /* src: GUESS (high) */) {
         key.p = pair->unk00;
         key.q = (char*)rc;
         const char* errMsg;  // src: GUESS (low) (out-param of the lookup)
-        int status = sub_14059a2f0(&key, &guard, &errMsg);  // src: GUESS (medium) (lookup result code)
+        int status = GetDownloadFromResponse(&key, &guard, &errMsg);  // src: GUESS (medium) (lookup result code)
         if (status >= (int)0xFFFFFFFD) {
             if (status <= (int)0xFFFFFFFE) {
                 if (g_MissingContent_CancelAndClear_pNode)
-                    sub_140598e00();
+                    MissingContent_DownloadNext();
                 else
-                    sub_140598330();
+                    NotifyMissingContentFinished();
                 MemoryManager_ReportStatusEvent(0x19u, 0xFFFFFFFFu);
             } else {
                 if (status == -1) {
                     keepGoing = 0;
                 } else if (!status) {
-                    long long index = sub_140597320(&guard, 0xFFu, 0x102u);  // src: GUESS (low) (slot index from the lookup)
+                    long long index = RequestContentDownload(&guard, 0xFFu, 0x102u);  // src: GUESS (low) (slot index from the lookup)
                     if (index == -1LL) {
                         if (g_MemoryManager_InitWithRootPath_ptr) {
-                            sub_140597d50();
+                            ClearMissingContentDownload();
                             MarketplaceMenu_ShowError(g_MemoryManager_InitWithRootPath_ptr, 2u);
                         }
                     } else {
-                        sub_140598020(&guard, index);
+                        SetMissingContentDownload(&guard, index);
                     }
                 }
             }

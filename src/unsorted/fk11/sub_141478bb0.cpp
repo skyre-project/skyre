@@ -14,7 +14,7 @@ struct Opaque_141478bb0_a6;
 // Opaque_141478bb0_a7: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141478bb0_a7;
 
-extern "C" void* sub_141390450(void* self);
+extern "C" void* bnet_Subscription_ctor(void* self);  // 141390450
 extern "C" void bnet_Subscription_dtor_0a2b0(void* self);  // 14130a2b0
 extern "C" void bnet_OwnedPointer_dtor_61bd0(void* self);  // 141461bd0
 
@@ -36,7 +36,7 @@ struct Base2 {
     void* f20;
     char pad[0x18];
     __forceinline Base2() {
-        sub_141390450(&vftable2);
+        bnet_Subscription_ctor(&vftable2);
     }
     __forceinline ~Base2() {
         bnet_Subscription_dtor_0a2b0(this);

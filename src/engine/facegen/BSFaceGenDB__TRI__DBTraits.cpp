@@ -15,7 +15,7 @@ char BSResourceFaceGenBinaryFile_openForRead_271e0(void*, void*, void*);
 void BSResourceFaceGenBinaryFile_close(void*);
 void FutBinaryFileC_dtor(void*);
 void* BSFaceGenDB_TRI_TriData_ctor(void*, void*, const char*, void*);
-void sub_14042f0b0(void*);
+void BSFaceGenDB_TRI_TriData_Release(void*);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -153,7 +153,7 @@ void BSFaceGenDB__TRI__DBTraits::Create(void* arspStream__p, const char* apNameT
             if (newNode)
                 _InterlockedIncrement(newNode);
             *arspTriData = newNode;
-            sub_14042f0b0((void*)prevNode);
+            BSFaceGenDB_TRI_TriData_Release((void*)prevNode);
         }
     }
     *tlsTag = oldTag;

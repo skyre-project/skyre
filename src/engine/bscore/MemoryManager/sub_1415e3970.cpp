@@ -26,13 +26,13 @@ extern "C" void* DAT_14369b000[];
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
-extern "C" void sub_140126bc0(void* p /* src: GUESS (medium) */);  // FreeEntryList
+extern "C" void FreeMarketplaceResources(void* p /* src: GUESS (medium) */);  // 140126bc0: FreeEntryList
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_1415d4d00(void* slot /* src: GUESS (medium) */);  // UnregisterGlobalObject
+extern "C" void ReleaseMenuTexture(void* slot /* src: GUESS (medium) */);  // 1415d4d00: UnregisterGlobalObject
 
 extern "C" void sub_1415e3970() {
-    sub_140126bc0(g_pPictureRecord);
-    sub_140126bc0(g_pListNode_2);
+    FreeMarketplaceResources(g_pPictureRecord);
+    FreeMarketplaceResources(g_pListNode_2);
     unsigned int entryIndex = 0;  // src: GUESS (medium)
     unsigned int entryCount = g_MemoryManager_Shutdown_bb9b0_count;  // src: GUESS (low)
     while (entryIndex < entryCount) {
@@ -44,7 +44,7 @@ extern "C" void sub_1415e3970() {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(entryBlock, false);
-            sub_1415d4d00(registryEntry + 0x10);
+            ReleaseMenuTexture(registryEntry + 0x10);
             operator_delete_sized(registryEntry, 0x18);
             entryCount = g_MemoryManager_Shutdown_bb9b0_count;
         }

@@ -45,7 +45,7 @@ extern "C" long long sub_140ac1bc0(hkTrackerScanSnapshot* a1, Opaque_140ac1bc0_a
             void* v9 = ((Struct_140ac1bc0_p*)(&((unsigned long long*)s.p)[k]))->unk00;
             void* v10 = ((Struct_140ac1bc0_p*)(&((unsigned long long*)s.p)[k]))->unk08;
             if (k > 0)
-                hkStringBuf_append((char*)a4, DAT_1419bee6c, -1);
+                hkStringBuf_append((char*)a4, str_Dot_2, -1);
             const char* v11 = hkScanReportUtil_calcMemberName((char*)a1, v9, v10);
             if (!v11)
                 v11 = "#";

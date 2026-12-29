@@ -70,7 +70,7 @@ struct CombatPath : public CombatObject {
     SKD_METHOD void Start();                            // sub_1408d9000
     SKD_METHOD long long AddPathRecord(unsigned* record /* src: GUESS (medium) */); // sub_1408d9320
     SKD_METHOD void SetAccelerationDecelerationMult(float accelScale /* src: GUESS (medium) first scale input */, float decelScale /* src: GUESS (medium) second scale input */); // sub_1408d9950
-    SKD_METHOD char UpdateTargetFromHandle();           // sub_1408da4d0
+    SKD_METHOD char UpdateRequest();           // sub_1408da4d0
     SKD_METHOD void Update();                           // sub_1408d8da0
     SKD_METHOD long long GetPathDestination(void* dst__p);  // sub_1408d9290
     SKD_METHOD void SetSpeed(float f);                  // sub_1408d9610

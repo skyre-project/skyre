@@ -1,4 +1,4 @@
-// name: BGSGrassManager::CellGrassEntry::CellGrassEntry  // src: GUESS (confidence: low) (placement-new builds a struct with a BSFixedString and two BSTArrays; callers are the AddCellGrass v)
+// name: CellGrassData::CellGrassData  // src: LE_MAP (matched by reading the code, confidence: high: new record for a cell's grass array; TESObjectCELL::GetGrassData returns this type; constructor in LE map)
 // sub_14020a990: constructs object with BSFixedString and two BSTArray members
 #include <stdint.h>
 #include <new>

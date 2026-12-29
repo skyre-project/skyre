@@ -1,4 +1,4 @@
-// name: NiTriStripsData::FreeStripBuffers  // src: GUESS (confidence: low) (forwards self+8 member to a free-like callee; called from SetStripBuffers and destructor)
+// name: NiObjectGroup::~NiObjectGroup  // src: GUESS (confidence: high) (frees the buffer of a 0x20-byte object from NiObject::GetGroup when its count at +18 ends; constructor stands before it)
 // sub_140f06bb0: forwards *(self+8) to sub_140eaca30 inside a try/rethrow frame (EH -2 state).
 
 namespace {

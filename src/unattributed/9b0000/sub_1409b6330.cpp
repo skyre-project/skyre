@@ -24,7 +24,7 @@ struct Table {
 
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSTScatterTable_Grow_b7dd0(Table* self);  // 1409b7dd0
-extern "C" long long sub_1409b8f50(void* a1);
+extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(void* a1);  // 1409b8f50
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1409b6330(Table* self, const uint32_t* key, volatile long* const* val) {
@@ -57,7 +57,7 @@ extern "C" bool sub_1409b6330(Table* self, const uint32_t* key, volatile long* c
                         if (newVal)
                             _InterlockedIncrement(newVal);
                         cur->val = newVal;
-                        sub_1409b8f50((char*)oldVal);  // release old value
+                        BSTSmartPointerIntrusiveRefCount_Release((char*)oldVal);  // release old value
                     }
                     return true;
                 }

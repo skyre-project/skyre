@@ -1,4 +1,4 @@
-// name: ReserveAndAppendRecord  // src: GUESS (confidence: low) (grows buffer by doubling when used+0x20 exceeds capacity, copies, then appends an initialized tail r)
+// name: CombatBehaviorStack::Allocate  // src: GUESS (confidence: high) (grows the behaviour stack buffer by 0x20 bytes, constructs the object there, returns buffer plus offset)
 // Grow-and-append buffer reserve (size+0x20 check), publishes {self,oldsize} to out, inits tail record.
 #include "types/MemoryManager.h"
 #include <windows.h>

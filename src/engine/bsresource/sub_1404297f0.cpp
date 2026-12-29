@@ -1,4 +1,4 @@
-// name: BSResource::EntryDB::Clear  // src: GUESS (confidence: low) (iterates 0x18-byte entries freeing per-entry sub-tables, optional release of main table at +0x20)
+// name: BSResource::EntryDB::Clear  // src: GUESS (confidence: medium) (frees every entry of each extension's sub table and, if asked, the main table as well)
 // Clears/frees per-entry sub-tables of a container at a1 (optionally releasing the main table when a3 is set).
 #include "record_of.h"
 #include "types/Struct_1404297f0.h"

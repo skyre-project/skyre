@@ -97,7 +97,7 @@ struct M128DU {
     }
 };
 extern "C" BSTempEffect* BSTempEffect_ctor_a9860(char* self, void* obj, float f);  // 1404a9860
-extern "C" void sub_1404b8a50(char* a1, void* a2);
+extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(char* a1, void* a2);  // 1404b8a50
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void* vtbl_1418d8818[];
@@ -184,7 +184,7 @@ struct BSTerrainEffect_1404b6ec0 : BaseObj {
         this->fa8 = 0;
         this->fb0 = 0;
         _ReadWriteBarrier();
-        sub_1404b8a50(g_pPlayer + 0x390, &this->vftable2);
+        BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, &this->vftable2);
     }
 };
 static_assert(sizeof(BSTerrainEffect_1404b6ec0) == 0xb8, "BSTerrainEffect_1404b6ec0 layout");

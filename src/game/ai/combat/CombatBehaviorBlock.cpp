@@ -146,7 +146,7 @@ static_assert(sizeof(Struct_140880320_subA) == 0xE0, "Struct_140880320_subA layo
 extern "C" unsigned int _tls_index;
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(const TESObjectREFR* a, const TESObjectREFR* b);  // 14086a730
 extern "C" void CombatBehaviorThread_Descend(void* a, void* b);  // 140872ff0
-extern "C" bool sub_14087f8f0(void* a);
+extern "C" bool CombatBehaviorContextBlock_CheckStopBlocking(void* a);  // 14087f8f0
 extern "C" float CombatAIFormulas_CalcBlockStopDistance(void* a1, Actor* a2);  // 1408f2a50
 // 1408f2a50
 namespace {
@@ -190,7 +190,7 @@ struct ScrapBuf {
 
 }
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" void AITimer_SaveGame(float* self /* src: GUESS (low) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */);
+extern "C" void AITimer_SaveGame(float* self /* src: GUESS (low) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */);  // 140736e90
 
 // sub_140880070  name: CombatBehaviorBlock::Enter  // src: LE_MAP (order: between 14087f8b0 and 140880660, callees or strings agree)
 // sub_140880070: evaluates combat target visibility/range and populates output parameters or resets state
@@ -377,7 +377,7 @@ void CombatBehaviorBlock::Update() {
     }
 
     if (doAction) {
-        if (sub_14087f8f0(elem)) {
+        if (CombatBehaviorContextBlock_CheckStopBlocking(elem)) {
             ((void (*)(void* a))CombatBehaviorThread_Ascend)(tlsBase->unk6A0);
         }
     }

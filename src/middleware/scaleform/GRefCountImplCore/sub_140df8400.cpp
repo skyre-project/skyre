@@ -154,23 +154,23 @@ extern "C" void sub_140df8400(GFxLoadProcess* self, unsigned int* rid, unsigned 
         if (v14)
             GRefCountNTSImpl_Release(v14);
     } else {
-        if (DAT_1432766ec > *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2a08)) {
-            crt_Init_thread_header(&DAT_1432766ec);
-            if (DAT_1432766ec == -1) {
-                DAT_1420cdff8[0] = DAT_141a3c358;
+        if (GFxLoadProcess_AddImageResource_guard > *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2a08)) {
+            crt_Init_thread_header(&GFxLoadProcess_AddImageResource_guard);
+            if (GFxLoadProcess_AddImageResource_guard == -1) {
+                g_GFxImageResourceCreator[0] = DAT_141a3c358;
                 crt_atexit(sub_1417b1690);
-                crt_Init_thread_footer(&DAT_1432766ec);
+                crt_Init_thread_footer(&GFxLoadProcess_AddImageResource_guard);
             }
         }
         char* resourceLibrary;
         char* pendingLibrary;
         Pair128 resData;
         if (pimage) {
-            resourceLibrary = (char*)DAT_1420cdff8;
-            (*(void (**)(void*, unsigned long long))(DAT_1420cdff8[0] + 8))(resourceLibrary, pimage);
-            resData.lo = DAT_1420cdff8;
+            resourceLibrary = (char*)g_GFxImageResourceCreator;
+            (*(void (**)(void*, unsigned long long))(g_GFxImageResourceCreator[0] + 8))(resourceLibrary, pimage);
+            resData.lo = g_GFxImageResourceCreator;
             resData.hi = pimage;
-            pendingLibrary = (char*)DAT_1420cdff8;
+            pendingLibrary = (char*)g_GFxImageResourceCreator;
         } else {
             pendingLibrary = 0;
             resData.lo = 0;

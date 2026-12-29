@@ -537,7 +537,7 @@ float InventoryEntryData::GetMaxExtraListValue() {
     return best;  // src: GUESS (low)
 }
 
-// sub_140228cb0  name: InventoryEntryData::GetPoison  // src: GUESS (confidence: low) (reads the item's first extra-list entry, returns a helper's result; called from CheckPoisonWeapon)
+// sub_140228cb0  name: InventoryEntryData::GetPoison  // src: GUESS (confidence: high) (ExtraDataList::GetPoison of the first extra list; CheckPoisonWeapon and ItemCard's poisoned value use it)
 // sub_140228cb0 -- obj = **(this+8); when sub_140169c30(obj) is nonzero return (tail-call) sub_140169c30(obj) again, else 0.
 long long InventoryEntryData::GetPoison() {
     SKD_FN(140228cb0);

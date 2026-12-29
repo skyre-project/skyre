@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 
 extern "C" long long bnet_Messages_MessagePart_MessagePart_MoveMembers(void* a1, void* a2);  // 14137ce20
-extern "C" void* sub_141410540(void* a1);
+extern "C" void* bnet_Messages_MessagePart_ctor(void* a1);  // 141410540
 extern "C" void std_vector_Change_array_11bd0(void* a1, void* a2, unsigned long long a3, unsigned long long a4);  // 141411bd0
 extern "C" __declspec(noreturn) void std_vector_Xlen_121e0();
 extern "C" void* (*DAT_143356368)(size_t);
@@ -51,7 +51,7 @@ extern "C" Elem968* sub_14140f910(Vec968* self, Elem968* wherePtr) {
 
     try {
         memset(constructedFirst, 0, sizeof(Elem968));
-        sub_141410540(constructedFirst);
+        bnet_Messages_MessagePart_ctor(constructedFirst);
         constructedLast = constructedFirst;
 
         Elem968* last = self->last;

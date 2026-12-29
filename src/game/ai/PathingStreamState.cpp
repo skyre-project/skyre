@@ -26,26 +26,26 @@ extern "C" char vtbl_14192fac8[];
 extern "C" char DAT_14192fae8[];
 // BSPathingStreamSimpleBufferWrite vtable slot 4 (target sub_1411eba00)
 struct IAllocatorFunctor;
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" void BSFixedString_Release(char** str);
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);
-extern "C" void BSTArrayBase_dtor_e0ca0(unsigned* a);
-extern "C" void sub_1407a2010(unsigned* a1, char* a2);
-extern "C" unsigned sub_1407a20d0(unsigned* a1, void* const* a2);
-extern "C" void* MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20(void);
-extern "C" void* MovementHandlerAgentStairsHelper_GetAgentType_a6680(void);
-extern "C" void* MovementPlannerAgentDirectControl_GetAgentType_a78d0(void);
-extern "C" void* MovementPathManagerArbiter_GetStaticName(void);
-extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);
-extern "C" void* MovementHandlerAgentTranslationController_GetControllerName(void);
-extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton(void);
-extern "C" void* MovementPlannerArbiter_GetSingleton(void);
-extern "C" void* AngleController_GetSingleton(void);
-extern "C" void* StrafingController_GetSingleton(void);
-extern "C" void* GetLargeDeltaIdleString(void);
-extern "C" void* MovementTweenerArbiter_GetSingleton(void);
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" void BSFixedString_Release(char** str);  // 140eb1100
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
+extern "C" void BSTArrayBase_dtor_e0ca0(unsigned* a);  // 140ce0ca0
+extern "C" void BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
+extern "C" void* MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20(void);  // 1407a5b20
+extern "C" void* MovementHandlerAgentStairsHelper_GetAgentType_a6680(void);  // 1407a6680
+extern "C" void* MovementPlannerAgentDirectControl_GetAgentType_a78d0(void);  // 1407a78d0
+extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
+extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
+extern "C" void* MovementHandlerAgentTranslationController_GetControllerName(void);  // 141221240
+extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton(void);  // 141223840
+extern "C" void* MovementPlannerArbiter_GetSingleton(void);  // 141224a00
+extern "C" void* AngleController_GetSingleton(void);  // 14122af40
+extern "C" void* StrafingController_GetSingleton(void);  // 14122cac0
+extern "C" void* GetLargeDeltaIdleString(void);  // 14122cf50
+extern "C" void* MovementTweenerArbiter_GetSingleton(void);  // 141230c40
 // 141230c40
 namespace {
 
@@ -140,62 +140,62 @@ int* PathingStreamState::Construct_14079e1e0() {
     ((StreamInit) * (void**)BSPathingStreamSimpleBufferWrite_vftable_slot4)(&rec, 0);
 
     regProp(&rec, MovementPathManagerArbiter_GetStaticName(), str_Empty_6, 4);
-    sub_1407a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
+    BSTArray_Add_a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, MovementPlannerArbiter_GetSingleton(), str_Empty_6, 4);
-    sub_1407a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
+    BSTArray_Add_a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, MovementHandlerArbiter_GetSingleton(), &obj->unk520, 256);
-    sub_1407a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
+    BSTArray_Add_a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, MovementTweenerArbiter_GetSingleton(), str_Empty_6, 4);
-    sub_1407a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
+    BSTArray_Add_a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, MovementPostUpdateArbiter_GetArbiterType_1b970(), str_Empty_6, 4);
-    sub_1407a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
+    BSTArray_Add_a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, MovementPlannerAgentDirectControl_GetAgentType_a78d0(), str_Empty_6, 4);
-    sub_1407a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
+    BSTArray_Add_a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, GetLargeDeltaIdleString(), str_Empty_6, 4);
-    sub_1407a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
+    BSTArray_Add_a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, AngleController_GetSingleton(), str_Empty_6, 4);
-    sub_1407a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
+    BSTArray_Add_a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, StrafingController_GetSingleton(), str_Empty_6, 4);
-    sub_1407a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
+    BSTArray_Add_a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, MovementHandlerAgentTranslationController_GetControllerName(), str_Empty_6, 4);
-    sub_1407a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
+    BSTArray_Add_a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20(), &obj->unk620, 8);
-    sub_1407a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
+    BSTArray_Add_a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, MovementHandlerAgentStairsHelper_GetAgentType_a6680(), str_Empty_6, 4);
-    sub_1407a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
+    BSTArray_Add_a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
     rel(&rec.f1);
     rel(&rec.f0);
 

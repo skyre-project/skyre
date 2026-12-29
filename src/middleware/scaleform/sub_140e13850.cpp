@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Constructs object at a1 (vtable setup, base init via sub_140d74900, field stores, optional virtual call at vtbl+0x28); returns a1.
 #include "types/GThread.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140e13850_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -39,8 +40,8 @@ extern "C" void* sub_140e13850(GThread* thread, long long threadFunction, long l
     Struct_140e13850_self* self = (Struct_140e13850_self*)thread;
     long long unk20 = threadFunction;
     GWaitable_ctor((void**)thread, 1);
-    self->unk00 = DAT_141a3dc80;
-    self->unk18 = DAT_141a3dcb8;
+    self->unk00 = GThread_vftable;
+    self->unk18 = GThread_vftable_GAcquireInterface;
     self->unk30 = 0;
     self->unk48 = 0;
     self->unk50 = 0;

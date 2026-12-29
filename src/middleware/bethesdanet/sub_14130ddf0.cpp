@@ -45,7 +45,7 @@ extern "C" long long* sub_14130ddf0(long long* a1, long long* out /* src: GUESS 
     Tmp t1;
     Tmp t2;
     Struct_14130ddf0_b* b = (Struct_14130ddf0_b*)g_bnet_ModDetails_dtor_pItem(0x508);
-    b->unk00 = DAT_141ae9218;
+    b->unk00 = bnet_detail_CallbackImpl_1_FixedString_40_vftable;
     long long* movedPair;
     int cleanupFlags;
     long long unk08;
@@ -88,7 +88,7 @@ extern "C" long long* sub_14130ddf0(long long* a1, long long* out /* src: GUESS 
     ((char*)b)[0x500] = 0;
     b->unk78 = a1[0xF];
     b->unk4F8 = a1[0x9F];
-    b->unk00 = DAT_141ae9230;
+    b->unk00 = bnet_Callback_FixedString_40_vftable;
     *(char**)out = (char*)b;
     out[1] = (long long)bnet_DeleteObject_0b6e0;
     return out;

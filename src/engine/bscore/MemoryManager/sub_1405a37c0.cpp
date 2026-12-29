@@ -7,7 +7,7 @@
 // Opaque_1405a37c0_hac_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405a37c0_hac_p;
 
-extern "C" unsigned long long ModManager_WaitingOnAsyncTask(unsigned int* a1);  // 1405a31e0
+extern "C" unsigned long long stb_image_jpeg_grow_buffer_a31e0(unsigned int* a1);  // 1405a31e0
 
 extern "C" const char* DAT_143211020;
 extern "C" unsigned int DAT_1420b43d0[];
@@ -30,7 +30,7 @@ struct Huff {
 
 __forceinline int jpeg_huff_decode(unsigned int* j, Huff* h) {
     if ((int)j[0x11C9] < 16)
-        ModManager_WaitingOnAsyncTask(j);
+        stb_image_jpeg_grow_buffer_a31e0(j);
     unsigned int code_buf = j[0x11C8];
     int c = h->fast[code_buf >> 23];
     int k;
@@ -75,7 +75,7 @@ extern "C" int sub_1405a37c0(unsigned int* j, short* data, Huff* hac, short* fac
         do {
             int code_bits = j[0x11C9];
             if (code_bits < 16) {
-                ModManager_WaitingOnAsyncTask(j);
+                stb_image_jpeg_grow_buffer_a31e0(j);
                 code_bits = j[0x11C9];
             }
             unsigned int code_buf = j[0x11C8];
@@ -101,7 +101,7 @@ extern "C" int sub_1405a37c0(unsigned int* j, short* data, Huff* hac, short* fac
                         j[0x11D1] = run;
                         if (r) {
                             if ((int)j[0x11C9] < r)
-                                ModManager_WaitingOnAsyncTask(j);
+                                stb_image_jpeg_grow_buffer_a31e0(j);
                             unsigned int m = g_JPEGDecoder_DecodeBlock_data[r];
                             j[0x11C9] -= r;
                             unsigned int rot = _rotl(j[0x11C8], r);
@@ -116,7 +116,7 @@ extern "C" int sub_1405a37c0(unsigned int* j, short* data, Huff* hac, short* fac
                     k += r;
                     int zig = g_ProcessJpegMarker_data[k++];
                     if ((int)j[0x11C9] < s)
-                        ModManager_WaitingOnAsyncTask(j);
+                        stb_image_jpeg_grow_buffer_a31e0(j);
                     int cb = j[0x11C8];
                     unsigned int rot = _rotl(cb, s);
                     j[0x11C9] -= s;
@@ -137,7 +137,7 @@ extern "C" int sub_1405a37c0(unsigned int* j, short* data, Huff* hac, short* fac
                 short* p = &data[g_ProcessJpegMarker_data[k]];
                 if (*p != 0) {
                     if ((int)j[0x11C9] < 1)
-                        ModManager_WaitingOnAsyncTask(j);
+                        stb_image_jpeg_grow_buffer_a31e0(j);
                     int cb = j[0x11C8];
                     j[0x11C8] = cb * 2;
                     j[0x11C9] -= 1;
@@ -167,7 +167,7 @@ extern "C" int sub_1405a37c0(unsigned int* j, short* data, Huff* hac, short* fac
                         j[0x11D1] = run;
                         if (r) {
                             if ((int)j[0x11C9] < r)
-                                ModManager_WaitingOnAsyncTask(j);
+                                stb_image_jpeg_grow_buffer_a31e0(j);
                             unsigned int rot = _rotl(j[0x11C8], r);
                             unsigned int m = g_JPEGDecoder_DecodeBlock_data[r];
                             j[0x11C9] -= r;
@@ -182,7 +182,7 @@ extern "C" int sub_1405a37c0(unsigned int* j, short* data, Huff* hac, short* fac
                         return 0;
                     }
                     if ((int)j[0x11C9] < 1)
-                        ModManager_WaitingOnAsyncTask(j);
+                        stb_image_jpeg_grow_buffer_a31e0(j);
                     int cb = j[0x11C8];
                     s = bit;
                     j[0x11C8] = cb * 2;
@@ -194,7 +194,7 @@ extern "C" int sub_1405a37c0(unsigned int* j, short* data, Huff* hac, short* fac
                     short* p = &data[g_ProcessJpegMarker_data[k++]];
                     if (*p != 0) {
                         if ((int)j[0x11C9] < 1)
-                            ModManager_WaitingOnAsyncTask(j);
+                            stb_image_jpeg_grow_buffer_a31e0(j);
                         int cb = j[0x11C8];
                         j[0x11C8] = cb * 2;
                         j[0x11C9] -= 1;

@@ -69,7 +69,7 @@ extern "C" unsigned int sub_140db7d50(Struct_140db7d50_a1* proot) {
         BSMemStream_ctor(v7, seedText);
         GLongFormatter_Convert(v7);
         (*(void (**)(void*, const char*, void*))(p->unk00)->unk10)(p, str_random, v7[5]);
-        v7[3] = DAT_141a279a8;
+        v7[3] = vftable_GString_InitStruct;
         sub_140d70770(v7);
         return seedText;
     }

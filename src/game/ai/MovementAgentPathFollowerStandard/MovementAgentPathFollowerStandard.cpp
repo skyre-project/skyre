@@ -1259,9 +1259,9 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* ZeroInit_0x78(char* a);  // 141218830
 extern "C" void MovementAgentPathFollowerStandard_ctor_d25d0(void* p);  // 1411d25d0
 extern "C" void* PathIdleData_ctor(void* p);  // 1411d26a0
-extern "C" void sub_1411d28e0(char* self, void* p);
-extern "C" void sub_1411d2950(char* p, void* q);
-extern "C" void sub_141218990(char* p, void* q);
+extern "C" void BSTSmartPointer_PathIdleData_assign(char* self, void* p);  // 1411d28e0
+extern "C" void IdleResultMovementData_assign(char* p, void* q);  // 1411d2950
+extern "C" void MovementCorrection_assign(char* p, void* q);  // 141218990
 extern "C" char sub_141234bd0(void* a, IMovementSelectIdle* b, void* c, void* d, void* e);
 namespace {
 // Struct_1411d1740_lhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -2556,9 +2556,9 @@ bool MovementAgentPathFollowerStandard::PickShortPathIdle() {
         void* follower = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF8, 0, false);  // src: GUESS (low)
         if (follower)
             follower = PathIdleData_ctor(follower);
-        sub_1411d28e0((char*)&this->storedIdle, follower);  // RefCountedPtr::Assign into this+0x130
-        sub_1411d2950((char*)this->storedIdle + 0x90, idleState);
-        sub_141218990((char*)this->storedIdle + 4, idleRecord);
+        BSTSmartPointer_PathIdleData_assign((char*)&this->storedIdle, follower);  // RefCountedPtr::Assign into this+0x130
+        IdleResultMovementData_assign((char*)this->storedIdle + 0x90, idleState);
+        MovementCorrection_assign((char*)this->storedIdle + 4, idleRecord);
     }
     EmptyDtor(idleRecord);
     BSFixedString_Release((clib::BSFixedString*)idleName);

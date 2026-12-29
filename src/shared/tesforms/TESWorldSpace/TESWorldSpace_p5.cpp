@@ -8,7 +8,7 @@
 #include "mem_alloc_free_tag_sized_delete.h"
 struct TESObjectCELL;
 extern "C" TESObjectCELL* TESObjectCELL_ctor(TESObjectCELL*);  // 1402b7ce0
-extern "C" void sub_1402bb150(TESObjectCELL*, bool);
+extern "C" void TESObjectCELL_SetPersistentCell(TESObjectCELL*, bool);  // 1402bb150
 
 // sub_1403106f0  name: TESWorldSpace::AddPersistentRef  // src: LE_MAP (?AddPersistentRef@TESWorldSpace@@QAEXPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1403106f0 -- lazily create the helper object at self+0x88 (0x148-byte MemoryManager allocation, ctor sub_1402b7ce0,
@@ -23,7 +23,7 @@ void TESWorldSpace::AddPersistentRef(TESObjectREFR* obj /* src: GUESS (medium) *
             if (this->persistentCell == 0) {
                 Struct_1402b7ce0* mem = (Struct_1402b7ce0*)MMAlloc21(0x148);  // src: GUESS (medium)
                 TESObjectCELL* cell = mem ? (TESObjectCELL*)TESObjectCELL_ctor((TESObjectCELL*)mem) : 0;  // src: GUESS (low)
-                sub_1402bb150(cell, true);
+                TESObjectCELL_SetPersistentCell(cell, true);
                 cell->CreateCellData();
                 this->AddCell(cell);
             }

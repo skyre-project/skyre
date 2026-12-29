@@ -6,7 +6,7 @@
 extern "C" void ModManager_ClearStateFlags(void* a, void* b);  // 140570270
 extern "C" bool ContentMenu_TestFlags(void* a, void* b);  // 140570280
 extern "C" void ImageLoader_DeleteRemovedEntries_AtOffset_0x160(void* a);  // 1405709b0
-extern "C" long long sub_140570200(void* a1);
+extern "C" long long ContentMenu_Reset(void* a1);  // 140570200
 
 extern "C" char DAT_143211220[];
 extern "C" int DAT_143211190;
@@ -26,7 +26,7 @@ extern "C" char sub_1405b10c0() {
         unsigned int refilled = counter + 0x10;  // src: GUESS (medium)
         ModManager_ClearStateFlags(g_ContentMenu, (char*)(unsigned long long)refilled);
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->modManagerMenu, 3, 0);
-        return sub_140570200(g_ContentMenu);
+        return ContentMenu_Reset(g_ContentMenu);
     }
     return acquired;  // src: GUESS (low)
 }

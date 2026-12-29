@@ -2,6 +2,7 @@
 // sub_141323210: starts a request for the session of a user (bnet_user_request.h): the request (sub_1413acdd0) gets a share of the
 // session, the parameter and the callback. Returns `result`.
 #include "bnet_user_request.h"
+#include "global_names.h"
 
 using bnet::user_request::Operation;
 using bnet::user_request::Source;
@@ -16,5 +17,5 @@ extern "C" Operation* sub_141323210(Operation* result /* src: GUESS (high) */, u
     return bnet::user_request::Start(
         result, user, source, bnet_MakeOperation_AndQueueCallback_1f4d0,
         [parameter](void* memory, msvc::SharedPointer* session, bnet::OwnedPointer* callback) { return sub_1413acdd0(memory, session, parameter, callback); },
-        bnet_DeleteObject_ede90, DAT_143358f98);
+        bnet_DeleteObject_ede90, g_bnet_Account_NoSession);
 }

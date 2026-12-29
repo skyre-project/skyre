@@ -6,7 +6,7 @@ extern "C" void* (*DAT_143356368)(void*);
 
 extern "C" void** sub_1413e35f0(void** self, void* heapSize /* src: GUESS (medium) */) {
     try {
-        *self = DAT_141b0d0c8;
+        *self = bnet_FreeLessHeap_vftable;
         void* v = g_bnet_ModDetails_dtor_pItem(heapSize);
         self[1] = v;
         self[2] = heapSize;

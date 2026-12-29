@@ -1,4 +1,4 @@
-// name: bhkSerializable::GetWorldLockedField  // src: GUESS (confidence: low) (takes read lock on world's BSReadWriteLock at +0xC598, reads hkpWorld +0x38, unlocks, returns it)
+// name: bhkWorld::GetFixedhkpRigidBody  // src: LE_MAP (matched by reading the code, confidence: high: hkpWorld::fixedRigidBody under the read lock; constraints compare their missing entity with it; LE map)
 // sub_14104b6d0: conditional lock-release sequence via vtable on this; returns first object's +0x38 field
 #include "types/hkReferencedObject.h"
 #include "types/hkpRigidBody.h"

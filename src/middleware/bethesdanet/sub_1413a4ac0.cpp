@@ -9,11 +9,11 @@ struct Holder {
 };
 
 extern "C" void* bnet_DeleteObject_a8ea0(void* p);  // 1412a8ea0
-extern "C" void sub_141382d60(char* thisAdj, Holder* h);
-extern "C" void** sub_141390450(void** self);
+extern "C" void bnet_TaskList_AddTask(char* thisAdj, Holder* h);  // 141382d60
+extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" void* bnet_DeleteObject_a41f0(void* a1);  // 1413a41f0
 extern "C" void* bnet_StepsOperation_ctor(void* a1);  // 1413a4710
-extern "C" void** sub_1413e55a0(void** out, char** target, void* arg);
+extern "C" void** bnet_MakeHttpTask(void** out, char** target, void* arg);  // 1413e55a0
 extern "C" void* bnet_Legal_ListDocumentsRequest_ctor_24430(void** a1, unsigned int a2, int a3, char* a4, const wchar_t* a5);  // 141424430
 
 extern "C" void bnet_std_detail_FunctionImpl_DestroyInBuffer_a5c10(void* self);  // 1413a5c10
@@ -61,7 +61,7 @@ struct Base0 {
 
 struct Sub120 {
     void* p;
-    __forceinline Sub120() { sub_141390450(&p); }
+    __forceinline Sub120() { bnet_Subscription_ctor(&p); }
     __forceinline ~Sub120() { sub_141391400(&p); }
 };
 
@@ -69,9 +69,9 @@ struct ReqObj : Base0 {
     Sub120 s120;
     __forceinline ReqObj(unsigned int a2, int a3, char* a4, char a5, void** a6, void** a7) {
         char* a1 = (char*)this;
-        *(void**)a1 = DAT_141b02548;
-        *(void**)(a1 + 0x18) = DAT_141b02598;
-        *(void**)(a1 + 0x120) = DAT_141b025a8;
+        *(void**)a1 = bnet_Legal_ListUnacceptedLegalDocumentsRequest_vftable;
+        *(void**)(a1 + 0x18) = bnet_Legal_ListUnacceptedRequest_vftable_for_IJobCollection;
+        *(void**)(a1 + 0x120) = bnet_Legal_ListUnacceptedRequest_vftable_for_Observable;
         *(void**)(a1 + 0x148) = *a6;
         *(void**)(a1 + 0x150) = a7[0];
         *(void**)(a1 + 0x158) = a7[1];
@@ -105,18 +105,19 @@ struct ReqObj : Base0 {
         void* p = g_bnet_ModDetails_dtor_pItem(0x23040);
         UniquePtr v15(bnet_Legal_ListDocumentsRequest_ctor_24430((void**)p, a2, a3, a4, (const wchar_t*)&v17), bnet_DeleteObject_a41f0);
         TempReq v20;
-        void** v13 = sub_1413e55a0((void**)&v20, (char**)&v15, 0);
+        void** v13 = bnet_MakeHttpTask((void**)&v20, (char**)&v15, 0);
         Holder v19;
         v19.p0 = v13[0];
         v19.p1 = v13[1];
         v13[0] = 0;
         v13[1] = 0;
-        sub_141382d60(a1 + 0x18, &v19);
+        bnet_TaskList_AddTask(a1 + 0x18, &v19);
     }
 };
 
 }  // namespace
 
+// sub_1413a4ac0  name: bnet::Legal::ListUnacceptedLegalDocumentsRequest::ListUnacceptedLegalDocumentsRequest  // src: GUESS (confidence: medium) (sets the same vtable 141b02548 and members, without a session; an overload of the constructor 1413a47b0)
 extern "C" char* sub_1413a4ac0(char* a1, unsigned int a2, int a3, char* a4, char a5, void** a6, void** a7) {
     __assume(a1 != 0);
     new (a1) ReqObj(a2, a3, a4, a5, a6, a7);

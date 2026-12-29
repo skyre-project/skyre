@@ -44,7 +44,7 @@ extern "C" void* sub_140e6d820(GFxFontCacheManager* self, Opaque_140e6d820_a2* c
     p->SType = 0x12;
     *(void* volatile*)&(*(void**)p) = (void*)GRefCountImplCore_vftable;
     p->RefCount = 1;
-    (*(void**)p) = DAT_141a3fd58;
+    (*(void**)p) = GFxFontCacheManager_vftable;
     (*(int*)&p->CacheTextureConfig) = 0x800;
     p->CacheTextureConfig_TextureHeight = 0x800;
     p->CacheTextureConfig_MaxNumTextures = 1;

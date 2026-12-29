@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414556a0: release a 0x900-stride record range (per-element dtor call + optional hook), then rebase [begin,end,cap] over a2.
 #include "global_names.h"  // global names
-extern "C" void sub_1412a2660(void* p, int flag);
+extern "C" void bnet_Catalog_BundlePreviewBundleItem_dtor(void* p, int flag);  // 1412a2660
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
@@ -13,7 +13,7 @@ extern "C" long long sub_1414556a0(long long* a1, long long newBuffer /* src: GU
         if (position != oldEnd) {
             do {
                 if (position)
-                    sub_1412a2660((void*)position, 0);
+                    bnet_Catalog_BundlePreviewBundleItem_dtor((void*)position, 0);
                 position += 0x900;
             } while (position != oldEnd);
         }

@@ -29,7 +29,7 @@ extern "C" Sun* DAT_1434362f8;  // class: Sun (te: singleton (methods retail cal
 extern "C" void LocalMapCamera_dtor_495e0(void* self);  // 1402495e0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, unsigned int a2, unsigned int a3, unsigned int a4);  // 141015670
-extern "C" void sub_14101d5d0(void* a1, float a2, float a3);
+extern "C" void BSGraphics_State_SetViewDepthRange(void* a1, float a2, float a3);  // 14101d5d0
 struct NiCamera;
 extern "C" char* sub_14101d730(void* a, void* b);
 extern "C" long long BSGraphics_Renderer_SubmitAccumulator(NiCamera* camera, BSShaderAccumulator* accumulator, unsigned int flags);  // 141515230
@@ -135,7 +135,7 @@ extern "C" void sub_141537b10(bool bit4Flag /* src: GUESS (low) */, bool useAltB
         sub_14101d730(g_BSGraphics_ShadowSampleSet, savedFloats);
 
         float blendVal = useAltBlend ? f1stPersonFarDepthRangeControlDriven_Display : f1stPersonFarDepthRange_Display;  // src: GUESS (medium)
-        sub_14101d5d0(g_BSGraphics_ShadowSampleSet, 0.0f, blendVal);
+        BSGraphics_State_SetViewDepthRange(g_BSGraphics_ShadowSampleSet, 0.0f, blendVal);
 
         if (g_BSGraphics_RenderLocalMap_int != 0xC) {
             g_BSGraphics_RenderLocalMap_int = 0xC;
@@ -151,7 +151,7 @@ extern "C" void sub_141537b10(bool bit4Flag /* src: GUESS (low) */, bool useAltB
             g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
         }
 
-        sub_14101d5d0(g_BSGraphics_ShadowSampleSet, savedFloats[0], savedFloats[1]);
+        BSGraphics_State_SetViewDepthRange(g_BSGraphics_ShadowSampleSet, savedFloats[0], savedFloats[1]);
     }
 
     {

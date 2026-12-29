@@ -1,4 +1,4 @@
-// name: SetEntry32  // src: GUESS (confidence: low) (copies a 32-byte struct into self+0x168 array at index idx; owner class unknown)
+// name: hkJobQueue::registerJobHandler  // src: GUESS (confidence: high) (stores a job type's handler functions in the queue's table; each job library registers with it)
 // sub_140bf9680: sets 32-byte entry at this+0x168[idx] from *src
 #include <stdint.h>
 

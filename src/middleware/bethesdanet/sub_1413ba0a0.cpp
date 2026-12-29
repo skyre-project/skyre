@@ -54,7 +54,7 @@ extern "C" void* sub_1413ba0a0(void* object /* src: GUESS (low) */, void* a2, vo
     flag = 1;
     void* arg = (((void**)url)[2] == ((void**)url)[0]) ? (void*)&url->unk20 : ((void**)url)[0];
     bnet_Request_ctor_d39a0(object, 4, arg, 0, 0, 1);
-    self->unk00 = DAT_141b063d0;
+    self->unk00 = bnet_Account_DeviceAuthRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     ((void**)self)[0x4605] = a3[0];
     ((void**)self)[0x4606] = a3[1];

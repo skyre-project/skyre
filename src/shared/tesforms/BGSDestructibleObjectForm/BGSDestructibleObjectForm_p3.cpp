@@ -172,7 +172,7 @@ extern "C" void TESForm_SetDestroyed(TESObjectREFR* ref, bool b);  // 1401e6520
 extern "C" void BGSDestructibleObjectForm_FindModelSwapNodes(TESForm* self, void* node, void* outArr);  // 1401d4fe0
 extern "C" char sub_1402f5930(void* ref);
 extern "C" void TESObjectREFR_SetUnderwater(TESObjectREFR* ref, bool b);  // 1402f5950
-extern "C" void sub_14017fcd0(TESObjectREFR* ref, void*, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* ref, void*, bool b);  // 14017fcd0
 extern "C" void ExtraDataList_SetModelSwap(void* list, void* model, void* base);  // 14016fab0
 extern "C" void ExtraDataList_RemoveSavedHavokData(void* list);  // 1401701b0
 extern "C" void bhkWorld_Activate(BSFadeNode* node, int a, bool b, int c);  // 14104cd50
@@ -192,7 +192,7 @@ extern "C" int BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(TESForm* se
 extern "C" float BSRandom_Float(float lo, float hi);  // 1401d6e40
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* idPtr, void* outSmartPtr);  // 14017ed00
 extern "C" Struct_1401d36e0* Explosion_SpawnExplosion(void* spawnInfo);  // 1407e42b0
-extern "C" float sub_140261290(void* p);
+extern "C" float BGSExplosion_GetOuterRadius(void* p);  // 140261290
 extern "C" float sub_1401d5de0(TESForm* self, unsigned char pct, float a, float b, void** outNode);
 extern "C" void CombatThreatMap_AddThreat_64710(void* p, TESObjectREFR* ref, Struct_140864710* node, float f);
 extern "C" void CombatThreatMap_RemoveThreat(void* p, TESForm* ref);  // 140864490
@@ -553,7 +553,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                         char had = sub_1402f5930(ref);
                         bool wasClear = (bsa43_tlsFlags670 & 1) == 0;
                         bsa43_tlsFlags670 |= 1;
-                        sub_14017fcd0(ref, 0, true);
+                        TESObjectREFR_TrySet3D(ref, 0, true);
                         if (had)
                             TESObjectREFR_SetUnderwater(ref, true);
                         if (wasClear)
@@ -743,7 +743,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                             acc = cur;
                             Struct_140261290* cand = (Struct_140261290*)*(char**)&st->unk08;
                             if (cand) {
-                                if (sub_140261290(cand) >= thrHi && cand->unkCC >= thrLo) {
+                                if (BGSExplosion_GetOuterRadius(cand) >= thrHi && cand->unkCC >= thrLo) {
                                     node = (Struct_140864710*)cand;
                                     found = true;
                                     break;
@@ -959,7 +959,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
                 accum = accum + (prevValue - (float)((float)((float)entries->unk00 * (float)entryLevelInt) * 0.0099999998f)) / (float)prevWeight;
                 prevValue = (float)((float)entries->unk00 * (float)entryLevelInt) * 0.0099999998f;
                 if (entryForm) {
-                    if (((float (*)(BGSExplosion* p))sub_140261290)(entryForm) >= threshold) {
+                    if (((float (*)(BGSExplosion* p))BGSExplosion_GetOuterRadius)(entryForm) >= threshold) {
                         found = (Struct_1401d5ec0_found*)entry->unk08;
                         if (limit <= found->unkCC)
                             break;

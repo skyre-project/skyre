@@ -1,4 +1,4 @@
-// name: PruneRefCountedArray  // src: GUESS (confidence: low) (loops a BSTArray, uses a float threshold in a vfunc keep test, removes failing entries, releases ref)
+// name: UpdateTempEffectArray  // src: GUESS (confidence: medium) (updates each BSTempEffect with the frame time, detaches and removes finished ones; UpdateInterfaceTempEffects passes interfaceEffects)
 // Sweeps a BSTArray of refcounted objects: notifies/removes entries via vfuncs, releases refs, and grows storage if needed.
 #include "types/GarbageCollector.h"
 #include "types/BSTempEffect.h"

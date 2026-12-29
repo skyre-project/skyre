@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413b7c10: scalar-deleting-style teardown; resets vptr, runs member cleanups, conditional sized delete.
 #include "types/Struct_141328320.h"
+#include "global_names.h"
 extern "C" char DAT_141b05cc0[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
@@ -9,7 +10,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1413b7c10(void* a1, char flags) {
     Struct_141328320* self = (Struct_141328320*)a1;
-    self->unk00 = DAT_141b05cc0;
+    self->unk00 = bnet_Account_CheckDisplayNameRequest_Base_vftable;
     void (*function)(void*) = *(void (**)(void*))(&self->unk23030);
     if (function)
         function(self->unk23028);

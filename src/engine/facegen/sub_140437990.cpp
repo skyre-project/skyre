@@ -34,7 +34,7 @@ extern "C" NiExtraData* NiObjectNET_GetExtraData(NiObjectNET* self, void* keyPtr
 extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* p1);  // 140efd6b0
 extern "C" unsigned int BSDynamicTriShape_Unlock(void* self);  // 140efd710
 extern "C" void BSDynamicTriShape_UpdateDynamicPositions(BSDynamicTriShape* s, void* p2, char flag);  // 140efd7c0
-extern "C" void sub_141018b60(void* src, void* dst, int flag);
+extern "C" void BSGraphics_CopyVec4ArrayToVec3Array(void* src, void* dst, int flag);  // 141018b60
 
 extern "C" i64 DAT_1431e76a8;
 extern "C" float DAT_1417e2820;
@@ -77,7 +77,7 @@ extern "C" void sub_140437990(FaceGenMorphEntry* morphData /* src: GUESS (low) *
     MemoryManager* mgr = (MemoryManager*)MemoryManager_func_0b9b0();  // src: GUESS (medium)
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(mgr, nullptr);  // src: GUESS (medium)
     float* vertBuf = (float*)heap->Allocate(vertCount * 12, 8);  // src: GUESS (medium)
-    sub_141018b60((char*)baseVerts, vertBuf, vertCount);
+    BSGraphics_CopyVec4ArrayToVec3Array((char*)baseVerts, vertBuf, vertCount);
 
     Guard g2;  // src: GUESS (low)
     unsigned int idx = 0;  // src: GUESS (high)

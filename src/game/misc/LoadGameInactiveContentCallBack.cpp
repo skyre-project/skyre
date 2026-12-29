@@ -70,7 +70,7 @@ extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  //
 extern "C" char BSTArray_BSFixedString_assign(void* a1, void* a2);  // 140581c10
 extern "C" void BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(void* a1, void* a2);  // 14062a670
 extern "C" void* LoadGameMissingContentCallBack_dtor_2e0a0(void* a1, char a2);  // 14062e0a0
-extern "C" void sub_140630bb0(void* a1, void* a2, bool a3);
+extern "C" void FormatContentNamesToBSString(void* a1, void* a2, bool a3);  // 140630bb0
 extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
 extern "C" unsigned char sub_140a69280(char* a1, char* a2, unsigned char a3);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -315,7 +315,7 @@ void LoadGameInactiveContentCallBack::Run(uint8_t buttonIndex /* src: GUESS (med
         }
     } else {
         BSStringHolder contentList;
-        sub_140630bb0(&this->inactiveContent, &contentList, true);
+        FormatContentNamesToBSString(&this->inactiveContent, &contentList, true);
         BSStringHolder messageBuf;
         const char* dflt = str_Empty_19;
         const char* promptBase = dflt;
@@ -328,7 +328,7 @@ void LoadGameInactiveContentCallBack::Run(uint8_t buttonIndex /* src: GUESS (med
             listText = contentList.data;
         BSString_Append_497e0(&messageBuf, listText);
         if (this->missingContent.size > 0) {
-            sub_140630bb0(&this->missingContent, &contentList, true);
+            FormatContentNamesToBSString(&this->missingContent, &contentList, true);
             const char* tailText = dflt;
             if (contentList.data)
                 tailText = contentList.data;

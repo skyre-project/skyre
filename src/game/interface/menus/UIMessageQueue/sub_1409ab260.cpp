@@ -40,17 +40,17 @@ static_assert(sizeof(Struct_1409ab260_p) == 0x174, "Struct_1409ab260_p layout");
 struct PlayerCharacter;
 
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" void sub_1401aa300();
+extern "C" void TES_InitFadeOutMultipliers();  // 1401aa300
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* TESAudio_QMasterAudioVolumeSetting();  // 1405e9f60
 extern "C" void SetSetting_bCheckForMissingContentOnStartup_Gameplay(unsigned char a);  // 140623d90
-extern "C" void sub_140754640(void* a1, int a2);
+extern "C" void PlayerCharacter_SetDifficultyLevel(void* a1, int a2);  // 140754640
 extern "C" HUDData* UIMessageQueue_CreateAndAddMessage_35c20();  // 140935c20
 extern "C" HUDData* UIMessageQueue_CreateAndAddMessage_36150();  // 140936150
 extern "C" void sub_1409844d0(void* a, unsigned char b);
 extern "C" void sub_1409844e0(void* a, unsigned char b);
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
-extern "C" void sub_140cd0db0(char* a1);
+extern "C" void BSAudioManager_RefreshAllSounds(char* a1);  // 140cd0db0
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
 extern "C" void UIMessageQueue_ReleaseMenuSound(long long* a1, ...);  // 140cd4ac0
 extern "C" void SetGlobal_ee6e0(unsigned char a);  // 140cee6e0
@@ -152,7 +152,7 @@ extern "C" void sub_1409ab260(CallbackArgs* cb /* src: GUESS (medium) */) {
     case 6: {
         int v = args[1].val;
         iDifficulty_GamePlay = v;
-        sub_140754640(g_pPlayer, v);
+        PlayerCharacter_SetDifficultyLevel(g_pPlayer, v);
         break;
     }
     case 7:
@@ -193,19 +193,19 @@ extern "C" void sub_1409ab260(CallbackArgs* cb /* src: GUESS (medium) */) {
         break;
     case 15:
         fLODFadeOutMultActors_LOD = (float)args[1].val * (fActorLODMax_LOD - fActorLODMin_LOD) + fActorLODMin_LOD;
-        sub_1401aa300();
+        TES_InitFadeOutMultipliers();
         break;
     case 16:
         fLODFadeOutMultItems_LOD = (fItemLODMax_LOD - fItemLODMin_LOD) * (float)args[1].val + fItemLODMin_LOD;
-        sub_1401aa300();
+        TES_InitFadeOutMultipliers();
         break;
     case 17:
         fLODFadeOutMultObjects_LOD = (float)args[1].val * (fObjectLODMax_LOD - fObjectLODMin_LOD) + fObjectLODMin_LOD;
-        sub_1401aa300();
+        TES_InitFadeOutMultipliers();
         break;
     case 18:
         fGrassStartFadeDistance_Grass = (float)args[1].val * (fGrassMaxStartFadeDistance_Grass - fGrassMinStartFadeDistance_Grass) + fGrassMinStartFadeDistance_Grass;
-        sub_1401aa300();
+        TES_InitFadeOutMultipliers();
         break;
     case 23:
         bCrosshairEnabled = (args[1].val == 1.0);
@@ -227,7 +227,7 @@ extern "C" void sub_1409ab260(CallbackArgs* cb /* src: GUESS (medium) */) {
         float v = args[1].val;
         Struct_1409ab260_p* p = (Struct_1409ab260_p*)BSAudioManager_GetSingleton_ca610();
         p->unk170 = v;
-        sub_140cd0db0((char*)p);
+        BSAudioManager_RefreshAllSounds((char*)p);
         ((Struct_1409ab260_ret*)(TESAudio_QMasterAudioVolumeSetting()))->unk08 = v;
         break;
     }

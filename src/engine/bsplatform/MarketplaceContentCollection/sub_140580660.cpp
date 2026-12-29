@@ -16,7 +16,7 @@ extern "C" unsigned long long* std_string_append_14530(void* self, const char* p
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" unsigned char ConvertTextToCachedString(const char* SrcBuf, void* a2);  // 14057fa00
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void* crt_memmove(void* dst, const void* src, size_t size);  // 1415a97f2
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
@@ -131,7 +131,7 @@ extern "C" void sub_140580660(PtrVec* keyVec /* src: GUESS (medium) */) {
                 ScopedPtrVec vec;  // src: GUESS (medium) (string pair payload)
                 vec.push_back(origStr);
                 vec.push_back(translated);
-                sub_1415bb460(0xF, &vec.v, flag);  // dispatches to BSPlatform::DispatchListenerEvent
+                BSPlatform_DispatchListenerEvent(0xF, &vec.v, flag);  // dispatches to BSPlatform::DispatchListenerEvent
             }
 
             if (key.res >= 0x10) {

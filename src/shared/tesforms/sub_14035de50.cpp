@@ -44,7 +44,7 @@ extern "C" void* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
 extern "C" float ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
 extern "C" int ProcessLists_FinishShaderEffect(ProcessLists* a1, TESObjectREFR* a2, TESEffectShader* a3);  // 140785310
-extern "C" int sub_140785420(ProcessLists* a1, TESObjectREFR* a2, BGSArtObject* a3);
+extern "C" int ProcessLists_FinishModelEffect(ProcessLists* a1, TESObjectREFR* a2, BGSArtObject* a3);  // 140785420
 
 extern "C" float DAT_1417e2820;
 extern "C" char* DAT_143230778;
@@ -65,7 +65,7 @@ extern "C" bool sub_14035de50(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
 
     // remove both effect slots when present
     if (effectA)
-        sub_140785420((ProcessLists*)ProcessLists_pInstance, target, effectA);
+        ProcessLists_FinishModelEffect((ProcessLists*)ProcessLists_pInstance, target, effectA);
     if (effectB)
         ProcessLists_FinishShaderEffect((ProcessLists*)ProcessLists_pInstance, target, (TESEffectShader*)effectB);
 

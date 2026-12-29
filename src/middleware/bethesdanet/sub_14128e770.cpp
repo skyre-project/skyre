@@ -12,5 +12,5 @@ extern "C" void sub_14128e770(__int64 a1, char* a2, ...) {
     va_list va;
     va_start(va, a2);
     if (DAT_1420d5019)
-        bnet_Logger_Write(a1, DAT_1420d501c, str_BDKAssert, a2, va);
+        bnet_Logger_Write(a1, g_bnet_LogCategory_BdkAssert, str_BDKAssert, a2, va);
 }

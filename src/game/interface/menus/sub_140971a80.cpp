@@ -22,7 +22,7 @@ struct IAllocatorFunctor {
     void* allocator;
 };
 
-extern "C" void* sub_14073f650(void* a1);
+extern "C" void* GetActiveTintingTextureArray(void* a1);  // 14073f650
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" int BSTextureDB_Request(const char* name, void* out, bool p3, char p4, unsigned int p5, unsigned int p6, unsigned char p7);  // 140fd3840
 
@@ -109,7 +109,7 @@ struct EntryArray {
 }  // namespace
 
 extern "C" void sub_140971a80() {
-    Struct_1403be3c0* arr = (Struct_1403be3c0*)sub_14073f650(&g_pPlayer->tintMasks);
+    Struct_1403be3c0* arr = (Struct_1403be3c0*)GetActiveTintingTextureArray(&g_pPlayer->tintMasks);
     unsigned int index = 0;  // src: GUESS (high)
     if (arr->unk10 > 0) {
         do {

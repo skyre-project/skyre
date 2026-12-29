@@ -549,7 +549,7 @@ static_assert(sizeof(Struct_140197aa0_node) == 0x130, "Struct_140197aa0_node lay
 }
 extern "C" BGSAddonNode* TESDataHandler_GetAddonNode(TESDataHandler*, unsigned int);  // 1401ba9d0
 extern "C" int BSModelDB_Demand_c8fe0(const char*, void*, const void*);  // 140fc8fe0
-extern "C" void sub_14019d710(void*, void*, unsigned int);
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(void*, void*, unsigned int);  // 14019d710
 extern "C" long long DAT_14219ded8, DAT_14219dee8;
 extern "C" char DAT_143327880[];
 static __forceinline void releaseHandle(BSResourceEntry* obj, Struct_140197aa0_releaseHandle_g* g) {
@@ -562,7 +562,7 @@ static __forceinline void releaseHandle(BSResourceEntry* obj, Struct_140197aa0_r
         }
         int got = _InterlockedCompareExchange((long*)&obj->refCount, 0x40000000, 0x30000001);
         if (got == 0x30000001) {
-            sub_14019d710((void*)g->unk1F8, (void*)obj, g->unk228 + 1);
+            BSResource_EntryDB_QueueReleasedEntry((void*)g->unk1F8, (void*)obj, g->unk228 + 1);
             return;
         }
         v = got;
@@ -619,7 +619,7 @@ extern "C" void BSQueuedResourceCollectionBase_ctor_c8380(void*, unsigned, Queue
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void EHVectorConstructorIterator(void*, unsigned long long, unsigned long long, void*, void*);  // 1415a7fc4
 extern "C" char* sub_14019a080(char* a);
-extern "C" unsigned long long* sub_14017b050(unsigned long long* self);
+extern "C" unsigned long long* NiPointer_ctor_7b050(unsigned long long* self);  // 14017b050
 extern "C" __int64 ReleaseRefObject_9ae90(volatile signed __int32** a1);  // 14019ae90
 extern "C" __int64 ReleaseRefCountedPtr_473f0(volatile long** a1);  // 1401473f0
 extern "C" char BSScatterTable_Insert_99bc0(long long, void*, void*, void*);  // 140199bc0
@@ -1666,7 +1666,7 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
                     coll = collHold;
                 }
                 EHVectorConstructorIterator((long long*)newColl + 0x62, 8, 0x2a, (void*)sub_14019a080, (void*)ReleaseRefObject_9ae90);
-                EHVectorConstructorIterator((long long*)newColl + 0x8c, 8, 0x2a, (void*)sub_14017b050, (void*)ReleaseRefCountedPtr_473f0);
+                EHVectorConstructorIterator((long long*)newColl + 0x8c, 8, 0x2a, (void*)NiPointer_ctor_7b050, (void*)ReleaseRefCountedPtr_473f0);
                 newColl->unk5B0 = 0;
                 if (*srcRef != 0)
                     newColl->unk5B0 = ((Struct_140195980_src*)newColl->unk308)->unk2770;

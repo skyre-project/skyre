@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14053a2a0_entry) == 0x21, "Struct_14053a2a0_entry la
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* BGSStoryEventManager_func() throw(...);  // 14036dc90
 extern "C" char* BGSStoryEventManager_GetEventData(BGSStoryEventManager* mgr, void* id) throw(...);  // 1405331e0
-extern "C" unsigned int sub_14053d230(void* a1, void* a2) throw(...);
+extern "C" unsigned int BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add(void* a1, void* a2) throw(...);  // 14053d230
 namespace {
 struct TagScope {
     unsigned old;
@@ -46,9 +46,9 @@ void BGSStoryTeller::AddStoryEvent(Struct_14053a2a0* aStoryEvent /* name src: FO
     unsigned id = aStoryEvent->index;  // src: GUESS (medium)
     Struct_14053a2a0_entry* entry = (Struct_14053a2a0_entry*)BGSStoryEventManager_GetEventData((BGSStoryEventManager*)BGSStoryEventManager_func(), (void*)id);  // src: GUESS (medium)
     if (entry && entry->unk20)
-        sub_14053d230(&this->queuedStartQuests, aStoryEvent);
+        BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add(&this->queuedStartQuests, aStoryEvent);
     else
-        sub_14053d230(&this->runningQuests, aStoryEvent);
+        BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add(&this->runningQuests, aStoryEvent);
 }
 
 // sub_14053a340  name: BGSStoryTeller::FindQuestsForEventsAndUpdate  // src: FO4_PDB (BGSStoryTeller::FindQuestsForEventsAndUpdate, obj order: same position between paired neighbours, sim 1.00)

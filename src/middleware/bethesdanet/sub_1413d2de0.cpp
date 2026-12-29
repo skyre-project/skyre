@@ -1,6 +1,7 @@
 // name: HttpConnection::Open  // src: GUESS (confidence: high) (calls WinHttpOpen with the agent name bnet and WinHttpConnect with the host and the port)
 // Connects to a server over HTTP or HTTPS with the security protocol TLS 1.2. Returns an error, 0 if it worked.
 #include "bnet_wide_string.h"
+#include "global_names.h"
 
 struct HttpConnection {
     void* session;                      // 00
@@ -38,7 +39,7 @@ extern "C" long long sub_1413d2de0(HttpConnection* self, const Server* server) {
     if (self->connection)
         return kAlreadyOpen;
     self->isSecure = server->isSecure;
-    const char* scheme = self->isSecure ? DAT_1420d6020 : DAT_1420d6018;
+    const char* scheme = self->isSecure ? g_pszHttpsScheme : g_pszHttpScheme;
     FixedStringW_Assign_84e20(&self->address, scheme, bnet_StringLength(scheme) + 1);
     const wchar_t* host = server->host.Get();
     if (host)

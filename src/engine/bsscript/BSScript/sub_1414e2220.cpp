@@ -1,4 +1,4 @@
-// name: BSScript::ObjectTypeInfo::ForEachStateFunction<BSScript::ParentTypeCheck>  // src: LE_MAP (??$ForEachStateFunction@VParentTypeCheck@BSScript@@@ObjectTypeInfo@BSScript@@QBE?AW4ForEachResult@BSContainer@@ABVBSFixedStringCI@@AAVParentTypeCheck@1@W4ParentTraversalOrder@01@@Z, best candidate within its source file (tools: small pool), confidence: low: score 20.6, 6.7 above the next one)
+// name: BSScript::ObjectTypeInfo::ForEachStateFunction<BSScript::ParentTypeCheck>  // src: GUESS (confidence: high) (calls the ParentTypeCheck functor for each function of the empty or named state and walks parents)
 #include "types/ScriptObjectTypeEntry.h"
 #include "types/Struct_141492010.h"
 #include <stdint.h>

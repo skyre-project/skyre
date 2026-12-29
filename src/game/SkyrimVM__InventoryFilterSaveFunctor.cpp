@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_1409e8510_recHolder) == 0x8, "Struct_1409e8510_recHo
 struct Opaque_1409e8510_ctx;
 namespace {
 }
-extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);
-extern "C" int BSStream_WriteUInt32(void* self, unsigned int v);
-extern "C" unsigned int sub_1409eab50(void* a, void* b);
+extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
+extern "C" int BSStream_WriteUInt32(void* self, unsigned int v);  // 1409b0ce0
+extern "C" unsigned int SkyrimVM_InventoryFilter_SaveFormIDs(void* a, void* b);  // 1409eab50
 
 // sub_1409e8510  name: SkyrimVM::InventoryFilterSaveFunctor::operator()  // src: LE_MAP (??RInventoryFilterSaveFunctor@SkyrimVM@@QAE?AW4ForEachResult@BSContainer@@_KABV?$BSTSmartPointer@VInventoryFilter@SkyrimVM@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.0, 2.4 above the next one)
 bool SkyrimVM__InventoryFilterSaveFunctor::sub_1409e8510(void* ctx__p, void* recHolder__p) {
@@ -59,8 +59,8 @@ bool SkyrimVM__InventoryFilterSaveFunctor::sub_1409e8510(void* ctx__p, void* rec
                     void* p;
                     char ok;
                 } visitor = {((char*)out), 1};  // src: GUESS (medium) visitor state
-                sub_1409eab50(rec + 2, &visitor.p);
-                sub_1409eab50(rec + 0xE, &visitor.p);
+                SkyrimVM_InventoryFilter_SaveFormIDs(rec + 2, &visitor.p);
+                SkyrimVM_InventoryFilter_SaveFormIDs(rec + 0xE, &visitor.p);
                 if (visitor.ok) {
                     self->succeeded = 1;
                     return true;

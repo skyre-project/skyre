@@ -241,7 +241,7 @@ struct CombatNavmeshSearchT {
     SKD_METHOD void* ResetState();                      // sub_1404f0a60
     SKD_METHOD void RebuildPathSegments();              // sub_1408e1ff0
     SKD_METHOD long long Destruct_140860940();          // sub_140860940
-    SKD_METHOD char ProcessNextSearch(NavmeshPathResult* pathResult /* src: GUESS (low) */, Struct_1404f01e0* hitList /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_1404e8bd0
+    SKD_METHOD char BuildPath(NavmeshPathResult* pathResult /* src: GUESS (low) */, Struct_1404f01e0* hitList /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_1404e8bd0
     SKD_METHOD float* UpdateOrAddNode(long long key, CombatNavSearchSource* src, float prio, float extra); // sub_1404e9880
     SKD_METHOD char* CopyFrom(void* src__p);            // sub_1408e1f70
 };

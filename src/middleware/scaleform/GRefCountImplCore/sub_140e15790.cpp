@@ -15,7 +15,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140e15790(GBufferedFile* self) {
     bool zf = self->pFile == 0;
-    *(void**)self = DAT_141a3ddb0;
+    *(void**)self = GBufferedFile_vftable;
     if (!zf)
         GBufferedFile_FlushBuffer(self);
     if (self->pBuffer) {

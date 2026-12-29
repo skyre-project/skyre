@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_1413ab460_self) == 0x190, "Struct_1413ab460_self lay
 extern "C" void bnet_SharedMutex_lock();  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock();  // 141382250
 extern "C" void* std_shared_ptr_shared_ptr_FromAt18(void* self, void* out);  // 141305a30
-extern "C" void sub_141309140(void* a1, void** a2);
-extern "C" void sub_1414250e0(char* a1, int a2, unsigned long long a3, char* a4);
+extern "C" void bnet_Session_SetAccountInfo_Locked(void* a1, void** a2);  // 141309140
+extern "C" void bnet_SetStepResult(char* a1, int a2, unsigned long long a3, char* a4);  // 1414250e0
 
 namespace {
 __forceinline void RefRelease(char* p) {
@@ -59,11 +59,11 @@ extern "C" void sub_1413ab460(Struct_1413ab460_self* self /* src: GUESS (medium)
     char* firstBlock = (char*)o[1];
     if (firstBlock)
         RefRelease(firstBlock);
-    sub_1414250e0(self->unk188, 3, a->unk18, (char*)&a->unk20);
+    bnet_SetStepResult(self->unk188, 3, a->unk18, (char*)&a->unk20);
     if (!a->unk18) {
         void* o2[2];
         void** result = (void**)std_shared_ptr_shared_ptr_FromAt18(&self->unk158, o2);
-        sub_141309140(*result, (void**)&a->unk08);
+        bnet_Session_SetAccountInfo_Locked(*result, (void**)&a->unk08);
         char* secondBlock = (char*)o2[1];
         if (secondBlock)
             RefRelease(secondBlock);

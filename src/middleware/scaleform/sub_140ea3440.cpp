@@ -36,7 +36,7 @@ static_assert(offsetof(Pad, reports) == 0x2350 && offsetof(Pad, isVibrating) == 
 using ReportSent = int (*)(int handle, long long unk, int id);
 
 extern "C" Pad* FindEntryById(int user, bool alsoUnused);  // 140ea47c0
-extern "C" int sub_140ea3a10(int handle, long long unk, int id);  // sends the report that waits
+extern "C" int scePad_FinishOutputReport(int handle, long long unk, int id);  // 140ea3a10: sends the report that waits
 extern "C" int scePad_QueueOutputReport(int handle, const OutputReport* report, unsigned short size, ReportSent whenSent);  // 140ea67c0
 extern "C" unsigned long long scePad_GetTimeInMicroseconds(void);  // 140ea43d0: the time in microseconds
 
@@ -56,7 +56,7 @@ extern "C" int sub_140ea3440(int user, unsigned char smallMotor, unsigned char l
         report->changes = kChangesMotors;
         report->smallMotor = smallMotor;
         report->largeMotor = largeMotor;
-        status = scePad_QueueOutputReport(pad->handle, report, sizeof(*report), sub_140ea3a10);
+        status = scePad_QueueOutputReport(pad->handle, report, sizeof(*report), scePad_FinishOutputReport);
     } else {
         if (!pad->waitingReport)
             pad->waitingReport = pad->OtherReport(pad->sentReport);

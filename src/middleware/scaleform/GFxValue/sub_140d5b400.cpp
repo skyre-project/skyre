@@ -1,6 +1,7 @@
 // name: GFxSpriteDef::`scalar deleting destructor'  // src: GUESS (confidence: high) (slot 0 of the class's vtable)
 // Destroys a sprite's definition: the tags of its frames, the table of named frames and the scale-9 grid.
 #include "gfx_object.h"
+#include "global_names.h"
 
 namespace {
 struct Frame {  // GFxTimelineDef::Frame
@@ -36,7 +37,7 @@ extern "C" SpriteDef* sub_140d5b400(SpriteDef* self, unsigned flags) {
     gfx::Free(self->frames);
     GHashSetBase_dtor_5aa30(self->namedFrames);
 
-    self->vtbl = DAT_141a2b938;
+    self->vtbl = GFxResource_vftable;
     gfx::FinishDelete(self, flags, sizeof(SpriteDef));
     return self;
 }

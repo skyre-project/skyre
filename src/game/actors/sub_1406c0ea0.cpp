@@ -1,4 +1,4 @@
-// name: Actors_GetSingleton  // src: GUESS (confidence: low) (function-local static guarded init returning DAT_1432430f0; owning class unidentifiable from the cod)
+// name: FactionRankChange::GetEventSource  // src: GUESS (confidence: high) (static event source; Actor::SetFactionRank sends actor, faction and new rank through it)
 // sub_1406c0ea0: function-local static accessor: epoch fast path, thread-safe guarded one-time init of
 // three (ctor, ctor) member pairs, zeroed tail, atexit dtor; returns the instance at DAT_1432430f0.
 #include "types/ListenerSet.h"

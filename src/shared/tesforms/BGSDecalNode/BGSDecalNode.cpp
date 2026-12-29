@@ -149,7 +149,7 @@ struct Decal : Base {
 }
 extern "C" char DAT_1417fe030[];
 extern "C" char DAT_1431ecc20[];
-extern "C" char sub_1404a9be0(long long** out, int key);
+extern "C" char BSTempEffect_RemoveDecal(long long** out, int key);  // 1404a9be0
 namespace {
 struct RefGuard {
     long long* p;
@@ -198,7 +198,7 @@ void BGSDecalNode::Destruct() {
                 if ((char*)rtti == BSTempEffectSimpleDecal_ms_RTTI)
                     *(void**)((char*)*it + 0x170) = 0;
             }
-            sub_1404a9be0(&guard.p, *(int*)((char*)*it + 0x28));
+            BSTempEffect_RemoveDecal(&guard.p, *(int*)((char*)*it + 0x28));
             ++it;
         }
     }
@@ -251,7 +251,7 @@ BGSDecalNode* BGSDecalNode::DeletingDtor(unsigned int freeSelf /* src: GUESS (me
                     decal = (Struct_1402039d0_decal*)*cur;
                 }
             }
-            sub_1404a9be0((long long**)&handle, decal->unk28);
+            BSTempEffect_RemoveDecal((long long**)&handle, decal->unk28);
             ++cur;
             NiRefObject* ref = handle;  // src: GUESS (medium)
             if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)

@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_141380c90_v2) == 0x10, "Struct_141380c90_v2 layout")
 }
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void sub_1412869a0(void* self, void* arg);
+extern "C" void ModTime_ctor(void* self, void* arg);  // 1412869a0
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -70,7 +70,7 @@ extern "C" __int64 sub_141380c90(__int64 a1) {
     ((Struct_141380c90_d*)s.d)->unk08 = 0;
     s.d[0x18] = 0;
     s.d[0x24] = 0;
-    sub_1412869a0(&p->unk38, s.d);
+    ModTime_ctor(&p->unk38, s.d);
     p->unk50 = 0;
     p->unk58 = 0;
     p->unk60 = 0;

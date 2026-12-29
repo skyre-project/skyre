@@ -1,4 +1,4 @@
-// name: NiColorA::NiColorA  // src: GUESS (confidence: low) (zeroes four floats at self+4 via a helper and returns self, constructor-like shape)
+// name: NiStepRotKey::NiStepRotKey  // src: GUESS (confidence: high) (zeroes the quaternion after the time of a 0x14 key; element constructor in NiStepRotKey.cpp)
 
 namespace {
 // Struct_140f93c20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)

@@ -26,7 +26,7 @@ struct Lifo {
     char* firstNonLifo;
 };
 
-extern "C" void* sub_141104fb0(int64_t a1, int64_t a2);
+extern "C" void* hkbBehaviorClient_getCharacterStateById(int64_t a1, int64_t a2);  // 141104fb0
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" __int64 hkQsTransform_SetMulArray(int a1, __m128* a2, __m128* a3, __int64 a4);  // 140bf1440
 extern "C" void* hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
@@ -37,7 +37,7 @@ extern "C" __m128 DAT_141867490;
 
 }  // namespace
 extern "C" void* sub_141105150(int64_t a1, int64_t a2, __m128* a3) {
-    Struct_141105150* res = (Struct_141105150*)sub_141104fb0(a1, a2);
+    Struct_141105150* res = (Struct_141105150*)hkbBehaviorClient_getCharacterStateById(a1, a2);
     __m128 minV = kVec4_3p40282e38;
     __m128 maxV = kVec4_Neg3p40282e38;
     a3[0] = minV;

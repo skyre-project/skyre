@@ -16,7 +16,7 @@ struct Variant {
 };
 }
 
-extern "C" long long* sub_140a535d0(void* a1, TESObjectREFR* a2, void* a3);
+extern "C" long long* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_535d0(void* a1, TESObjectREFR* a2, void* a3);  // 140a535d0
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* self);  // 140a56b20
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
@@ -27,7 +27,7 @@ namespace {
 struct ScopedVar {
     Variant v;
     __forceinline ScopedVar(long long a2, char* a3) {
-        sub_140a535d0(&v, (TESObjectREFR*)a2, a3);
+        BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_535d0(&v, (TESObjectREFR*)a2, a3);
     }
     __forceinline ~ScopedVar() {
         BSScript_Variable_Cleanup(&v);

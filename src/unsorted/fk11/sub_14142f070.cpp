@@ -143,11 +143,11 @@ extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */
         } else {
             *out = 0x1000000010002ULL;
             FixedText512_Format((char*)errorBuf, "ConvertExternalAccountInfoResult: \"%s\" not a valid country", s.c_str());
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", (char*)&errorBuf->unk10);
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", (char*)&errorBuf->unk10);
                 }
             }

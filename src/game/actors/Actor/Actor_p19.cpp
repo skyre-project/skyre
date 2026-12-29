@@ -130,7 +130,7 @@ extern "C" void BSPointerHandleManager_GetHandle(unsigned* out, TESObjectREFR* r
 extern "C" unsigned* CreateRefHandle(unsigned* out, TESObjectREFR* ref);  // 14017e640
 extern "C" char* Crime_ctor_b6d60(void* mem, unsigned type, unsigned* victim, unsigned* criminal, TESObjectWEAP* p5, unsigned p6, void* p7);  // 1407b6d60
 extern "C" void ProcessLists_AddtoGlobalCrimeList(char* self, char* crime);  // 140781c50
-extern "C" void* sub_1406c1080(void);
+extern "C" void* MurderCrime_GetEventSource(void);  // 1406c1080
 extern "C" long long sub_1406bfb70(void* a, void* out);
 extern "C" char* Actor_GetCrimeTrackingFaction(TESObjectREFR* ref);  // 14067ea40
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -184,7 +184,7 @@ inline char* Player() { return (char*)g_pPlayer; }
 }
 // Opaque_14068be80_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14068be80_extra;
-extern "C" void* ExtraDataList_GetSeedIndex(void*);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void*);  // 140164c20
 extern "C" unsigned char InventoryChanges_ContainerHasObjects(InventoryChanges*, void*, unsigned, unsigned, void*, unsigned, Actor*);  // 140234560
 // Opaque_1406a6490_d: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a6490_d;
@@ -268,9 +268,9 @@ struct Struct_1406ae740_record {
 static_assert(sizeof(Struct_1406ae740_record) == 0x54, "Struct_1406ae740_record layout");
 }
 extern "C" TESForm* BGSMovementType_GetDefaultMovementForm(int a1);  // 140393860
-extern "C" char* sub_1403e64a0(char* a, char* b);
+extern "C" char* TESRace_GetBaseMovementType(char* a, char* b);  // 1403e64a0
 extern "C" int Actor_GetCurrentMovementType(Actor* a1);  // 1406a6dd0
-extern "C" bool sub_1406ae5c0(char* a1, unsigned* a2);
+extern "C" bool Actor_ComputeCurrentMovementType(char* a1, unsigned* a2);  // 1406ae5c0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" __m128 DAT_14191c7f0;
 namespace {
@@ -382,7 +382,7 @@ extern "C" float DAT_1420a7d78;
 extern "C" float DAT_141b5bdd0;
 extern "C" float DAT_1417ff7d0;
 extern "C" float DAT_141b5be28;
-extern "C" float sub_14068c020(Actor*);
+extern "C" float Actor_GetCachedDPS(Actor*);  // 14068c020
 extern "C" void CombatController_ChangeProcessLevel(char* a1, unsigned int value2, unsigned int value3);  // 140560bf0
 namespace {
 // Struct_1406cc740_DAT_1431a5478: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -405,11 +405,11 @@ extern "C" void Actor_ApplySpell(Actor* p, long long h, void* p1, void* p2);  //
 extern "C" int MagicUtilities_GetAssociatedResource(MagicItem* h, int flag);  // 1405d51c0
 extern "C" void PlayerCharacter_ShowInsufficientChargeMessage(void* p, int flag);  // 140755640
 extern "C" void MagicCaster_ProcessQuickRelease(MagicCaster* a, long long b, void* c, void* d, unsigned long long e);  // 1405cab50
-extern "C" long long sub_140228cb0(InventoryEntryData* p);
+extern "C" long long InventoryEntryData_GetPoison(InventoryEntryData* p);  // 140228cb0
 extern "C" void sub_140228cf0(InventoryEntryData* p);
 extern "C" char vtbl_14191dee8[];
 extern "C" TESForm* TESEnchantableForm_GetFormEnchanting(TESBoundObject*, BaseExtraList*);  // 1401e1fd0
-extern "C" char sub_140151480(void*, unsigned);
+extern "C" char MagicItem_HasEffect(void*, unsigned);  // 140151480
 extern "C" void MagicTarget_VisitEffects(void*, void*) throw(...);  // 1405d2ed0
 namespace {
 struct V {
@@ -543,7 +543,7 @@ char Actor::MurderAlarm(TESForm* killer) {
         ProcessLists_AddtoGlobalCrimeList((char*)ProcessLists_pInstance, (char*)crime);
         if (((char*)killer) == Player()) {
             ++*(int*)(Player() + 0x968);
-            Opaque_140683550_stats* stats = (Opaque_140683550_stats*)sub_1406c1080();  // src: GUESS (low)
+            Opaque_140683550_stats* stats = (Opaque_140683550_stats*)MurderCrime_GetEventSource();  // src: GUESS (low)
             u64 tmp;  // src: GUESS (low)
             sub_1406bfb70(stats, &tmp);
         }
@@ -671,7 +671,7 @@ unsigned char Actor::HasObjects(TESKey* key /* src: GUESS (low) */, unsigned req
     SKD_FN(14068be80);
     Opaque_14068be80_extra* extra /* src: GUESS (low) */ = (Opaque_14068be80_extra*)extra__p;
     // Resolve the owner/subobject at this+0x70; the call is skipped when it is null.
-    InventoryChanges* subobject = (InventoryChanges*)ExtraDataList_GetSeedIndex(&this->extraList);  // src: GUESS (low) (pointer returned from this+0x70)
+    InventoryChanges* subobject = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&this->extraList);  // src: GUESS (low) (pointer returned from this+0x70)
     if (subobject) return InventoryChanges_ContainerHasObjects(subobject, key, reqCount, flagsB, extra, slot, this);
     return 0;
 }
@@ -823,7 +823,7 @@ bool Actor::GetOverrideOrBaseData(void* out__p) {
     Struct_1406ae740_out* out /* src: GUESS (medium) */ = (Struct_1406ae740_out*)out__p;
     LocalData loc;  // src: GUESS (low)
     size_t count = 5;  // src: GUESS (medium)
-    bool ok = sub_1406ae5c0((char*)this, (unsigned*)&loc.str);  // src: GUESS (medium)
+    bool ok = Actor_ComputeCurrentMovementType((char*)this, (unsigned*)&loc.str);  // src: GUESS (medium)
     if (ok) {
         // primary path: copy the 44-byte block from the loaded local data
         uint32_t* dst = (uint32_t*)out + 1;  // src: GUESS (medium)
@@ -841,7 +841,7 @@ bool Actor::GetOverrideOrBaseData(void* out__p) {
         int formId = Actor_GetCurrentMovementType(this);  // src: GUESS (medium)
         TESRace* lookupMgr = this->race;  // src: GUESS (medium)
         Struct_1406ae740_record* record = nullptr;  // src: GUESS (medium)
-        if (!lookupMgr || (record = (Struct_1406ae740_record*)sub_1403e64a0((char*)lookupMgr, (char*)(uintptr_t)(uint32_t)formId)) == nullptr) {
+        if (!lookupMgr || (record = (Struct_1406ae740_record*)TESRace_GetBaseMovementType((char*)lookupMgr, (char*)(uintptr_t)(uint32_t)formId)) == nullptr) {
             record = (Struct_1406ae740_record*)BGSMovementType_GetDefaultMovementForm(formId);
         }
         ok = (record != nullptr);
@@ -1020,7 +1020,7 @@ void Actor::OnActorValueChangedFlag(void* av /* src: GUESS (low) */, float oldVa
 // max DAT_1417ff7d0)) * stat(0x18) where stats come from the table at +0xb8 (vtable slot 1).
 float Actor::CalculateCombatStrength(float value /* src: GUESS (low) */) {
     SKD_FN(1406c9130);
-    if (value < 0.0f) value = sub_14068c020(this);
+    if (value < 0.0f) value = Actor_GetCachedDPS(this);
     // stat table at +0xb8 is a separate sub-object; slot 1 reads stat by id
     float baseRate = static_cast<ActorValueOwner&>(*this).GetActorValue(0x18);  // src: GUESS (medium)
     float scaledStat = static_cast<ActorValueOwner&>(*this).GetActorValue(0x27);  // src: GUESS (medium)
@@ -1186,7 +1186,7 @@ void Actor::CheckCastWhenStrikesEnchantment(InventoryEntryData* handle /* src: G
         MagicCaster_ProcessQuickRelease(magicCaster, (long long)activeHandle, targetRef, handleTarget, 0);
     }
 release: {
-    long long secondHandle = sub_140228cb0(handle);  // src: GUESS (medium)
+    long long secondHandle = InventoryEntryData_GetPoison(handle);  // src: GUESS (medium)
     if (secondHandle != 0) {
         MagicCaster* magicCaster = (MagicCaster*)((void* (*)(void*, int))(*(const Actor_vtbl**)this)->GetMagicCaster)(this, 3);  // src: GUESS (medium)
         MagicCaster_ProcessQuickRelease(magicCaster, secondHandle, targetRef, handleTarget, 0);
@@ -1201,7 +1201,7 @@ char Actor::VisitMagicTargetEffects(TESObjectARMO* a, BaseExtraList* b) {
     SKD_FN(1406d5d50);
     bool ok = true;  // cleared by the visitor
     MagicItem* holder = (MagicItem*)TESEnchantableForm_GetFormEnchanting(a, b);  // src: GUESS (low)
-    if (holder && (int)holder->GetCastingType() == 0 && sub_140151480(holder, 0x40000)) {
+    if (holder && (int)holder->GetCastingType() == 0 && MagicItem_HasEffect(holder, 0x40000)) {
         for (unsigned i = 0; i < holder->effects.size && ok; ++i) {
             void** effects = (void**)holder->effects.data;
             void* effect = effects[i];  // src: GUESS (medium)

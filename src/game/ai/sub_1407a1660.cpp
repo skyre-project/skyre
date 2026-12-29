@@ -1,4 +1,4 @@
-// name: RegisterTemporaryStringEntry  // src: GUESS (confidence: low) (builds stack entry with two string copies and flags 0x100, then passes it to sub_1407a2010 at base)
+// name: MovementControllerActiveSetDescription::AddArbiter  // src: LE_MAP (matched by reading the code, confidence: high: arbiter type, state name and buffer appended to the arbiter array of set descriptions)
 // sub_1407a1660: build temporary entry (flags=0x100) and register at base
 #include <stdint.h>
 
@@ -7,7 +7,7 @@ struct Opaque_1407a1660_extra;
 
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" unsigned int sub_1407a2010(void* base /* src: GUESS (medium) */, void* entry /* src: GUESS (medium) */);
+extern "C" unsigned int BSTArray_Add_a2010(void* base /* src: GUESS (medium) */, void* entry /* src: GUESS (medium) */);  // 1407a2010
 
 namespace {
 struct StrHolder {
@@ -34,5 +34,5 @@ struct Entry {
 // Entry is a stack temporary: its string holders are released when this returns.
 extern "C" void sub_1407a1660(unsigned* base /* src: GUESS (medium) */, void* const* str1Src /* src: GUESS (low) */, void* const* str2Src /* src: GUESS (low) */, Opaque_1407a1660_extra* extra /* src: GUESS (low) */) {
     Entry e(str1Src, str2Src, (void*)extra);  // src: GUESS (medium) (stack temporary passed to base)
-    sub_1407a2010(base, &e);
+    BSTArray_Add_a2010(base, &e);
 }

@@ -1,4 +1,4 @@
-// name: MarketplaceEvents::HandleEvent  // src: GUESS (confidence: low) (switches on event codes 0x25/0x27/0x2c, looks up keyed table entries, dispatches; caller is Register)
+// name: MarketplaceEvents::OnReplaceCategoryItems  // src: GUESS (confidence: medium) (events 0x25, 0x27, 0x2C: clears category 1, 2 or 7 and adds the items sent)
 // Event dispatch: look up table entry by key (+0x50), then call helpers on it and on rdi->[8] if set.
 #include "global_names.h"  // global names
 

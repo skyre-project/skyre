@@ -1,4 +1,4 @@
-// name: BSPlatform::ResolvePlatformPath  // src: GUESS (confidence: low) (reads path and string fields from object, falls back to default string, resolves path via sub_141257)
+// name: GetDownloadFromResponse  // src: GUESS (confidence: medium) (updates the content from a request's answer and gives its ContentId and download record, or an error code)
 // Reads two string fields from the object at *a1 into a temporary record, resolves a path via sub_141257a10, and returns a status code.
 #include "types/Struct_140593320.h"
 #include "types/Struct_140575800.h"
@@ -34,19 +34,20 @@ struct Rec {
     BSStr s2;
 };
 
-extern "C" bool sub_140591b80(int v);
-extern "C" long long sub_140586cf0(MarketplaceContentRecord* self);
+extern "C" bool BSPlatform_IsErrorResult(int v);  // 140591b80
+extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord* self);  // 140586cf0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
-extern "C" bool sub_141257a10(void* a, const char* b);
+extern "C" bool BSPlatform_BSBethesdaPlatform_IsValidDownloadRecord(void* a, const char* b);  // 141257a10
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" long long ReleaseSharedControlBlock_75800(void* a1);
+extern "C" long long ReleaseSharedControlBlock_75800(void* a1);  // 140575800
 extern "C" void* DAT_1431e0138;
 extern "C" char DAT_141b58020[];
 
+// sub_141257a10  name: BSPlatform::BSBethesdaPlatform::IsValidDownloadRecord  // src: GUESS (confidence: medium) (forwards to 141292b90, which parses the V2 download text and accepts it only when complete and with a size)
 extern "C" int sub_14059a2f0(Struct_140575800* ownerSlot /* src: GUESS (high) */, int* outRecord /* src: GUESS (medium) */, const char** outPath /* src: GUESS (medium) */) {
     try {
-        if (sub_140591b80((ownerSlot->unk00->unk18))) {
+        if (BSPlatform_IsErrorResult((ownerSlot->unk00->unk18))) {
             // slot[1] is a refcounted handle; release it when the object is flagged
             volatile long* refCounter = (volatile long*)ownerSlot->unk08;  // src: GUESS (low)
             if (refCounter && _InterlockedExchangeAdd(refCounter + 2, -1) == 1) {
@@ -61,7 +62,7 @@ extern "C" int sub_14059a2f0(Struct_140575800* ownerSlot /* src: GUESS (high) */
             ReleaseSharedControlBlock_75800(ownerSlot);
             return -2;
         }
-        sub_140586cf0((MarketplaceContentRecord*)&obj->unk38);
+        MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)&obj->unk38);
         Rec rec;  // src: GUESS (medium)
         rec.a = obj->unk108;
         rec.b = obj->unk10C;
@@ -83,7 +84,7 @@ extern "C" int sub_14059a2f0(Struct_140575800* ownerSlot /* src: GUESS (high) */
         const char* path = str_Empty_19;  // src: GUESS (medium)
         if (obj->unkC0)
             path = (char*)obj->unkC0;
-        if (sub_141257a10(g_pBSPlatform_BSBethesdaPlatform, path)) {
+        if (BSPlatform_BSBethesdaPlatform_IsValidDownloadRecord(g_pBSPlatform_BSBethesdaPlatform, path)) {
             *outPath = path;
             ReleaseSharedControlBlock_75800(ownerSlot);
             return 0;

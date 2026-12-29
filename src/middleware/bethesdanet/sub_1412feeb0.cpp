@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Engine::TerminateUserProcessors  // src: GUESS (confidence: medium) (BDK terminate-user-processors; calls vfunc+0x30 on sub-object +0xB7C0 and sets state 3 on success)
 // sub_1412feeb0: BDK terminate-user-processors; calls vfunc+0x30 on sub-object +0xB7C0 and sets state 3 on success.
 
@@ -22,10 +23,10 @@ extern "C" void bnet_ReportLog_bdk_engine_state(int, const char*);  // 1412f81b0
 extern "C" void bnet_Network_Update(char*);  // 141348180
 
 extern "C" long long sub_1412feeb0(Struct_1412feeb0_a1* a1) {
-    if (!bnet_Logger_IsMuted(DAT_143351354, 0)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)DAT_143351354) <= 0)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, 0)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkEngineState) <= 0)
             bnet_Log_BDK_Engine_State(0, "BDK Terminating User Processors");
-        if (bnet_Logger_GoesToReport(0, DAT_143351354))
+        if (bnet_Logger_GoesToReport(0, g_bnet_LogCategory_BdkEngineState))
             bnet_ReportLog_bdk_engine_state(0, "BDK Terminating User Processors");
     }
     bnet_Network_Update((char*)a1);

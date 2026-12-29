@@ -1,4 +1,4 @@
-// name: bnet::SocketOperation::StartReceive  // src: GUESS (confidence: medium) (allocate and fill a 0x80-byte command object, register it into a2 and queue it on the owner's 0x18 sub-object through a {ptr, destroy-fn} holder; returns a2)
+// name: bnet::SocketOperation::StartSend  // src: GUESS (confidence: high) (makes the operation whose update calls Winsock's send)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14147c000: allocate and fill a 0x80-byte command object, register it into a2 and queue it on the owner's
 // 0x18 sub-object through a {ptr, destroy-fn} holder; returns a2
@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_14147c000_v8) == 0x1D8, "Struct_14147c000_v8 layout"
 struct Op;
 
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, Op* op);  // 1412ed4b0
-extern "C" void** sub_141390450(void** self);
+extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" void* bnet_DeleteObject_79020(void* p);  // 141479020
 extern "C" char DAT_141afd3e0[];
 extern "C" char DAT_141b1f400[];
@@ -79,12 +79,12 @@ extern "C" void** sub_14147c000(void*** a1, void** object /* src: GUESS (low) */
         (void)*(volatile unsigned char*)&openSocket->unk1D1;
         Struct_14147c000_v12* ptr = (Struct_14147c000_v12*)g_bnet_ModDetails_dtor_pItem(0x80);
         char* unk1A0 = openSocket->unk1A0;
-        ptr->unk00 = DAT_141afd3e0;
+        ptr->unk00 = bnet_Job_vftable;
         ptr->unk08 = 0;
         ptr->unk10 = 0;
-        sub_141390450(&ptr->unk18);
-        ptr->unk00 = DAT_141b1f400;
-        ptr->unk18 = DAT_141b1f438;
+        bnet_Subscription_ctor(&ptr->unk18);
+        ptr->unk00 = bnet_Socket_SendOperation_vftable;
+        ptr->unk18 = bnet_Socket_SendOperation_vftable_for_Observable;
         ptr->unk40 = unk1A0;
         (*(void (**)(void*, void*))(*(char**)a5 + 0x20))(a5, &ptr->unk48);
         ptr->unk58 = *a4;

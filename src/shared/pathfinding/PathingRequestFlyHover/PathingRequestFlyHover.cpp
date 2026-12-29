@@ -29,7 +29,7 @@ extern "C" long long BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(void* 
 extern "C" long long BSPathingGoal_Read(void* elem, void* a2);  // 1411cb4f0
 extern "C" void PathingRequest_dtor(void** a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_1404f6700(void* a);
+extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* a);  // 1404f6700
 // Opaque_1404f62e0_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404f62e0_item;
 extern "C" char DAT_1418df7b8[];
@@ -126,7 +126,7 @@ long long PathingRequestFlyHover::Read(void** arStream /* name src: FO4_PDB */) 
 // sub_1404f67f0  name: PathingRequestFlyHover::`scalar deleting destructor'  // src: LE_MAP (??_GPathingRequestFlyHover@@UAEPAXI@Z, matched by vtable slot 0x0 of PathingRequestFlyHover)
 PathingRequestFlyHover* PathingRequestFlyHover::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(1404f67f0);
-    sub_1404f6700(&this->prospectiveGoalsA);
+    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(&this->prospectiveGoalsA);
     PathingRequest_dtor((void**)this);
     // bit 0 of flag requests freeing the object itself (deleting variant)
     if ((flag & 1) != 0)

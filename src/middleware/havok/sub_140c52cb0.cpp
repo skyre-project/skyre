@@ -14,11 +14,11 @@ extern "C" int DAT_143272f68;
 extern "C" __declspec(thread) int boot_tls2a08;
 
 extern "C" void sub_140c52cb0(const __m128* q, uint8_t* out) {
-    if (DAT_143272f68 > boot_tls2a08) {
-        crt_Init_thread_header(&DAT_143272f68);
-        if (DAT_143272f68 == -1) {
+    if (hkaSignedQuaternion_Pack24_guard > boot_tls2a08) {
+        crt_Init_thread_header(&hkaSignedQuaternion_Pack24_guard);
+        if (hkaSignedQuaternion_Pack24_guard == -1) {
             DAT_143272f64 = DAT_141a162e0;
-            crt_Init_thread_footer(&DAT_143272f68);
+            crt_Init_thread_footer(&hkaSignedQuaternion_Pack24_guard);
         }
     }
 

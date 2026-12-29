@@ -1,4 +1,4 @@
-// name: ItemList::RemoveItem  // src: GUESS (confidence: low) (locks +0x48 via BSAutoLock, scans/removes item from arrays at +0x00, +0x18, +0x30, releases thread-o)
+// name: BSTEventSource<CellAttachDetachEvent>::RegisterSink  // src: GUESS (confidence: high) (Locked add to sinks; callers pass the CellAttachDetachEvent sink bases of Pathing, StaticAvoidNodeManager and NavMeshObstacleManager)
 // Lock-guarded removal of item from the arrays at +0x18/+0x00 and +0x30; releases the thread-owned lock at +0x48.
 #include "types/NavMeshObstacleManager.h"
 #include "types/BSTEventSource.h"

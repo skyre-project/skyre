@@ -86,13 +86,13 @@ extern "C" int GFxStream_GetTagEndPosition(char* a1);  // 140d78120
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
 extern "C" long long GFxStream_SetPosition(char* a1, int a2);  // 140d79cc0
 extern "C" void GArray_GFxFilterDesc_Append(long long* a1, char* a2, unsigned long long a3);  // 140dd6ee0
-extern "C" void sub_140dd70b0(void* a1, unsigned long long a2);
+extern "C" void GConstructorMov_GFxButtonAction_DestructArray(void* a1, unsigned long long a2);  // 140dd70b0
 extern "C" char* sub_140dd8870(char* a);
 extern "C" void GFxButtonAction_Read(char* a1, char* a2, int a3, unsigned long long a4);  // 140dd9ac0: a4 zero-extended 32-bit length
 // sub_140dda3c0: r9 only reaches its variadic parse-log calls (formats take no args); retail leaves it unset, we pass 0
 extern "C" unsigned char GFxButtonRecord_Read(void* a1, char* a2, int a3, unsigned long long unused);  // 140dda3c0
 extern "C" __int64 GFxLoadProcess_ReadU8(char* a1);  // 140dda710
-extern "C" void sub_140ddb050(long long* a1, long long a2, unsigned long long a3);
+extern "C" void GArrayDataBase_GFxButtonAction_Reserve(long long* a1, long long a2, unsigned long long a3);  // 140ddb050
 extern "C" void GArrayDataBase_GFxButtonRecord_Reserve(long long* a1, void* a2, unsigned long long a3);  // 140ddb0f0
 extern "C" void sub_140ddb190(SkyArr32* a, unsigned long long n);
 extern "C" void SkipButtonSoundDef(char* a1);  // 140ddb830
@@ -289,12 +289,12 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* a1, GFxLoadProcess* a2, int t
                 unsigned long long oldActSize = actArr->size;
                 int targetPos = curPos + (int)nextOff;
                 if (newActSize < oldActSize) {
-                    sub_140dd70b0((char*)&((Struct_140dd9be0_data_el*)actArr->data)[newActSize], oldActSize - newActSize);
+                    GConstructorMov_GFxButtonAction_DestructArray((char*)&((Struct_140dd9be0_data_el*)actArr->data)[newActSize], oldActSize - newActSize);
                     if (newActSize < (actArr->cap >> 1))
-                        sub_140ddb050((long long*)actArr, (long long)actArr, newActSize);
+                        GArrayDataBase_GFxButtonAction_Reserve((long long*)actArr, (long long)actArr, newActSize);
                 } else {
                     if (newActSize >= actArr->cap)
-                        sub_140ddb050((long long*)actArr, (long long)actArr, newActSize + (newActSize >> 2));
+                        GArrayDataBase_GFxButtonAction_Reserve((long long*)actArr, (long long)actArr, newActSize + (newActSize >> 2));
                 }
                 actArr->size = newActSize;
                 if (newActSize > oldActSize) {

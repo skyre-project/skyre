@@ -1,4 +1,4 @@
-// name: bnet::Request::AddLogText_Quoted  // src: GUESS (confidence: low) (builds a quoted string into a 0x30-byte table slot at a1+0x21BA0, then calls the global release callback)
+// name: bnet::Request::AddMaskedResponseField  // src: GUESS (confidence: high) (adds quoted keys such as first_name to the list that is handed to HttpResponse Log)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413d45f0: builds a quoted string into a 0x30-byte table slot at a1+0x21BA0, then calls the global release callback.
 // sweep1: both frame objects were undersized.
@@ -72,11 +72,11 @@ extern "C" void sub_1413d45f0(Struct_1413d45f0_a1* self /* src: GUESS (medium) *
     s.pad = 0;
     s.sso[0] = 0;
     s.n = 0;
-    stringLength = bnet_StringLength(DAT_141b588fc);
-    FixedString_Append_d4d20((unsigned long long*)&s, DAT_141b588fc, stringLength);
+    stringLength = bnet_StringLength(str_DoubleQuote);
+    FixedString_Append_d4d20((unsigned long long*)&s, str_DoubleQuote, stringLength);
     FixedString_Append_d4c70(&s, a2);
-    v5 = bnet_StringLength(DAT_141b588fc);
-    FixedString_Append_d4d20((unsigned long long*)&s, DAT_141b588fc, v5);
+    v5 = bnet_StringLength(str_DoubleQuote);
+    FixedString_Append_d4d20((unsigned long long*)&s, str_DoubleQuote, v5);
     sso = s.sso;
     if (s.cap != s.p) sso = (const char*)s.p;
     text.len = 0;

@@ -1,4 +1,4 @@
-// name: BSGraphics::Renderer::UpdateConstantBuffer  // src: GUESS (confidence: low) (copies a 0x110-byte record into a fresh buffer, then issues vtable calls on the global renderer to u)
+// name: BSImagespaceShader::SetDownsampleConstants  // src: GUESS (confidence: medium) (uploads a 0x110-byte constant block to slot 2 for the downsample shader of the depth of field chain)
 // Copies a 0x110-byte record into a fresh allocation, then dispatches two vtable calls on the global object.
 #include "d3d11_slots.h"
 #include "types/BSShader.h"

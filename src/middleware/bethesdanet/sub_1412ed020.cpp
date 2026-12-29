@@ -16,8 +16,8 @@ extern "C" Entry DAT_1433563a0[kEntryCount];
 extern "C" const char* sub_1412ed020() {
     const char* wanted = sLanguage_General;
     for (int i = 0; i < kEntryCount; ++i) {
-        if (_stricmp(wanted, TextOf(DAT_1433563a0[i].name)) == 0)
-            return TextOf(DAT_1433563a0[i].name);
+        if (_stricmp(wanted, TextOf(g_BSPlatform_LanguageTable[i].name)) == 0)
+            return TextOf(g_BSPlatform_LanguageTable[i].name);
     }
-    return TextOf(DAT_1433563a0[0].name);
+    return TextOf(g_BSPlatform_LanguageTable[0].name);
 }

@@ -50,15 +50,15 @@ extern "C" char DAT_141aefee8[];  // FunctionImpl<...ListBundlesResponse...>::Ca
 extern "C" char DAT_141aeff10[];  // FunctionImpl<...ListBundlesResponse...>::CopyableCallable<lambda>
 
 extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(void* platform);  // 141252f90: signed in to Bethesda.net
-extern "C" void* sub_1413356d0(void* self);  // constructor of the parameters
-extern "C" void sub_141336f00(void* self);  // their destructor
+extern "C" void* bnet_Mods_SearchBundlesParams_ctor(void* self);  // 1413356d0: constructor of the parameters
+extern "C" void bnet_Mods_SearchBundlesParams_dtor(void* self);  // 141336f00: their destructor
 extern "C" long long BSPlatform_SearchQuery_FillRequest(void* query, void* params);  // 141261810: fills them from the query
 extern "C" bool BSTArray_CopyTo_AtOffset_0x48(void* query, void* keys);  // 1412610e0
 extern "C" void BSPlatform_pagedPlayerContentSearchBundles_ctor(Struct_14132c360_paged* self, msvc::Function* onResult, Struct_14132c360_params* params, unsigned int pages,
                                                                 unsigned int count, const char* key);  // its constructor; takes onResult by value
 extern "C" unsigned long long BSPlatform_pagedPlayerContentSearchBundles_Start(content_search::Shared<Struct_14132c360_paged>* search);  // 14133cb80: starts it; takes the share by value
 extern "C" void DestroyObject_3b740(void* callable);  // 14133b740: destroys the lambda in its buffer
-extern "C" void* sub_1412e6530(void* result, void* client, void* params, const void* callback);  // bnet::Mods::SearchPlayerBundles
+extern "C" void* bnet_Mods_SearchPlayerBundles(void* result, void* client, void* params, const void* callback);  // 1412e6530: bnet::Mods::SearchPlayerBundles
 extern "C" void MemoryManager_Deallocate_de6a0(void* manager, void* block, bool aligned);  // 140cde6a0: MemoryManager::Deallocate
 
 namespace {
@@ -90,7 +90,7 @@ __forceinline unsigned long long SearchAll(Struct_14132c360_params* params, cons
     content_search::InitCallback(&callback, vtbl_141aef698);
 
     bnet::AsyncOperationProxy proxy;  // src: GUESS (high)
-    sub_1412e6530(&proxy, *sub_1412b71c0(), params, &callback);
+    bnet_Mods_SearchPlayerBundles(&proxy, *sub_1412b71c0(), params, &callback);
     content_search::DestroyCallback(&callback);
     FreeBlockAndNull(&captured);
     return content_search::RememberSearch(&proxy, onResult, "bnet::Mods::SearchPlayerBundles");
@@ -103,7 +103,7 @@ extern "C" unsigned long long sub_14132c360(Struct_14132c360_agent* self /* src:
     unsigned long long operation = bnet::kNoOperation;  // src: GUESS (high)
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
         Struct_14132c360_params params;  // src: GUESS (high)
-        sub_1413356d0(&params);
+        bnet_Mods_SearchBundlesParams_ctor(&params);
         BSPlatform_SearchQuery_FillRequest(query, &params);
         BSString key;  // the first key of the query, or its text  // src: GUESS (medium)
         EmptyString(&key);
@@ -126,7 +126,7 @@ extern "C" unsigned long long sub_14132c360(Struct_14132c360_agent* self /* src:
         }
         if (key.text)
             MemoryManager_Deallocate_de6a0(MemoryManager(), key.text, false);
-        sub_141336f00(&params);
+        bnet_Mods_SearchBundlesParams_dtor(&params);
     }
     onResult->Tidy();
     return operation;

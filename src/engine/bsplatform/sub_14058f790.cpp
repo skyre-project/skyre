@@ -1,4 +1,4 @@
-// name: GetStringBucketIndex  // src: GUESS (confidence: low) (FNV-1a hash of a string, masked by owner+0x30 a table mask, so it returns a bucket index)
+// name: BSTStringHashSet::GetBucketIndex  // src: GUESS (confidence: medium) (FNV-1a hash of the string masked by bucket mask; the set's Rehash and insert index buckets with it)
 // FNV-1a 64 hash of a std::string-like copy of *a2 (or default string), masked by a1->+0x30; frees heap buffer.
 #include "types/Struct_14058f260.h"
 #include <windows.h>

@@ -69,10 +69,10 @@ extern "C" unsigned long long* sub_141425c00(void* object /* src: GUESS (low) */
             ((char*)unk23028)[0x80] = 0;
             ((char*)unk23028)[0x4C0] = 1;
             (*(void (**)(void*, const char*))(*(char**)object + 0x30))(object, str_acceptedNotFoundInJson);
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1)
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned int)g_bnet_LogCategory_BdkInternal) <= 1)
                     bnet_Log_BDK_Internal((void*)1, str_JSONResponseErrorIn_7);
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                     bnet_ReportLog_bdk_internal((void*)1, str_JSONResponseErrorIn_7);
             }
             (*(void (**)(void*, void*, unsigned long long))(*(char**)object + 0x20))(object, out, 0x1000000010001ULL);

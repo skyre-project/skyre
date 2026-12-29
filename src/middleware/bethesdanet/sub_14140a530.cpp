@@ -71,11 +71,11 @@ extern "C" void sub_14140a530(char* a1, char* a2, void* a3, u64* a4, Struct_1414
             uint64_t len2 = bnet_StringLength("\" is smaller than the expected array");
             FixedString_Append_8baf0((char*)a5, "\" is smaller than the expected array", len2);
             *a4 = 0x1000000010002ULL;
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&a5->unk10);
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&a5->unk10);
                 }
             }

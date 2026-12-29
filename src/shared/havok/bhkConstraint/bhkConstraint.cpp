@@ -178,7 +178,7 @@ extern "C" char DAT_141a86140[];
 extern "C" void hkOstream_hkOstream_FromMemory(char* self, char* buf, unsigned int n, bool f);  // 140aaed20
 extern "C" void* hkOstream_write_char_const(Struct_140aaf000* self, const char* a2);
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
-extern "C" void* sub_14104b6d0(bhkSerializable* self);
+extern "C" void* bhkWorld_GetFixedhkpRigidBody(bhkSerializable* self);  // 14104b6d0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" unsigned long DAT_14325a844;
 extern "C" char* hkpConstraintInstance_ctor_63680(void* o, void* a, void* b, void* c, unsigned d);  // 140b63680
@@ -269,8 +269,8 @@ struct Struct_141091ca0_linkedNode {
 };
 static_assert(sizeof(Struct_141091ca0_linkedNode) == 0x28, "Struct_141091ca0_linkedNode layout");
 }
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* a, bhkSerializable* b, void* c);
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* a, bhkSerializable* b, void* c);  // 141082860
 
 // sub_1403f9350  name: bhkConstraint::~bhkConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkConstraint, by order between named slots)
 // sub_1403f9350: call sub_141091830; if (flag & 1) sub_1415a743c(this, 0x20); return this
@@ -464,10 +464,10 @@ unsigned int bhkConstraint::ProcessEntityB(bhkWorld* world /* src: GUESS (medium
         } else {
             result = 1;
             char* vtable = *(char**)this;  // src: GUESS (medium)
-            hkReferencedObject* refBody = (hkReferencedObject*)sub_14104b6d0(world);  // src: GUESS (medium) [retyped refBody -> hkReferencedObject: GUESS (confidence: medium), read off the code]
+            hkReferencedObject* refBody = (hkReferencedObject*)bhkWorld_GetFixedhkpRigidBody(world);  // src: GUESS (medium) [retyped refBody -> hkReferencedObject: GUESS (confidence: medium), read off the code]
             ((void (*)(void*, void*))((const bhkConstraint_vtbl*)vtable)->SetEntityB)(this, refBody);  // class: GUESS (confidence: medium) (read, not recorded)
         }
-    } else if (targetBody == sub_14104b6d0(world)) {
+    } else if (targetBody == bhkWorld_GetFixedhkpRigidBody(world)) {
         ((void (*)(void*, void*))(*(const bhkConstraint_vtbl**)this)->SetEntityB)(this, nullptr);
     }
     return (unsigned int)(unsigned char)(result);

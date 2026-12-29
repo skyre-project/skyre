@@ -38,24 +38,24 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WSAWaitForMultipleEvent
 extern "C" __declspec(dllimport) int __stdcall WSAEnumNetworkEvents(unsigned long long socket, void* event, NetworkEvents* result);
 extern "C" long long bnet_ErrorFromLastWinSockError();  // 1413e2fe0: the last Winsock error as one of the library's
 extern "C" long long ErrorFromWinSock(int error);  // 1413e3200: the library's number for a Winsock error
-extern "C" void sub_14147b5e0(ConnectOperation* self, long long error, const char* what);  // ends the operation with an error
+extern "C" void ConnectOperation_Fail(ConnectOperation* self, long long error, const char* what);  // 14147b5e0: ends the operation with an error
 
 static __forceinline void CheckConnection(ConnectOperation* self) {
     void* const events[1] = {self->event};
     const unsigned long answer = WSAWaitForMultipleEvents(1, events, true, 0, false);
     if (answer == kWaitFailed) {
-        sub_14147b5e0(self, bnet_ErrorFromLastWinSockError(), "Wait for Connect");
+        ConnectOperation_Fail(self, bnet_ErrorFromLastWinSockError(), "Wait for Connect");
         return;
     }
     if (answer != kEventHappened)
         return;
     NetworkEvents happened;
     if (WSAEnumNetworkEvents(self->socket->handle, self->event, &happened) == kSocketError) {
-        sub_14147b5e0(self, bnet_ErrorFromLastWinSockError(), "Enum Event");
+        ConnectOperation_Fail(self, bnet_ErrorFromLastWinSockError(), "Enum Event");
     } else if (happened.events != kConnect) {
-        sub_14147b5e0(self, kUnexpectedEvent, "Unexpected network event");
+        ConnectOperation_Fail(self, kUnexpectedEvent, "Unexpected network event");
     } else if (happened.errors[kConnectBit] != 0) {
-        sub_14147b5e0(self, ErrorFromWinSock(happened.errors[kConnectBit]), "Connect error");
+        ConnectOperation_Fail(self, ErrorFromWinSock(happened.errors[kConnectBit]), "Connect error");
     } else {
         bnet::LogHttp(1, "Socket - Connect complete");
         bnet::Finish((bnet::Operation*)self);

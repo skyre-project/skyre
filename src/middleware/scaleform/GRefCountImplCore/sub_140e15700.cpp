@@ -32,7 +32,7 @@ extern "C" void* sub_140e15700(GBufferedFile* bufferedFile, void* object /* src:
     if (object)
         RefCountImpl_AddRef(object);
     self->unk10 = object;
-    self->unk00 = DAT_141a3ddb0;
+    self->unk00 = GBufferedFile_vftable;
     void* v4 = GMemory_pGlobalHeap->vtbl->Alloc(GMemory_pGlobalHeap, 0x1ff8, 0x20, 0);
     self->unk20 = 0;
     self->unk18 = v4;

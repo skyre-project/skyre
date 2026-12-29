@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140e9ff40_n) == 0x10, "Struct_140e9ff40_n layout");
 }
 
 extern "C" Struct_140ea0ae0* GFxGlyphSlotQueue_mergeSlotWithNeighbor(GFxGlyphSlotQueue* a1, char* a2);
-extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* a1, unsigned a2, unsigned a3, Struct_140ea0ae0* a4);
+extern "C" long long GFxGlyphSlotQueue_packGlyph_a0f60(GFxGlyphSlotQueue* a1, unsigned a2, unsigned a3, Struct_140ea0ae0* a4);  // 140ea0f60
 extern "C" long long GFxGlyphSlotQueue_releaseSlot(GFxGlyphSlotQueue* a1, char* a2);  // 140ea2440
 
 extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* a1, unsigned int a2, unsigned int a3) {
@@ -63,12 +63,12 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* a1, unsigned int a2, unsig
         if ((int16_t)cur->unk40 >= 0) {
             if (cur->unk44 >= a2) {
                 GFxGlyphSlotQueue_releaseSlot(a1, (char*)cur);
-                return sub_140ea0f60(a1, a2, a3, (Struct_140ea0ae0*)cur);
+                return GFxGlyphSlotQueue_packGlyph_a0f60(a1, a2, a3, (Struct_140ea0ae0*)cur);
             }
             Struct_140ea0ae0* merged = GFxGlyphSlotQueue_mergeSlotWithNeighbor(a1, (char*)cur);
             if (merged) {
                 if (merged->unk10->unk2C >= a2)
-                    return sub_140ea0f60(a1, a2, a3, merged);
+                    return GFxGlyphSlotQueue_packGlyph_a0f60(a1, a2, a3, merged);
                 break;
             }
         }
@@ -102,7 +102,7 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* a1, unsigned int a2, unsig
                     unsigned int blkSize = cur->unk44;
                     if (blkSize >= a2) {
                         GFxGlyphSlotQueue_releaseSlot(a1, (char*)cur);
-                        return sub_140ea0f60(a1, a2, a3, (Struct_140ea0ae0*)cur);
+                        return GFxGlyphSlotQueue_packGlyph_a0f60(a1, a2, a3, (Struct_140ea0ae0*)cur);
                     }
                     acc += blkSize;
                     uint16_t tail = page->unk06;
@@ -151,7 +151,7 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* a1, unsigned int a2, unsig
                         *(char**)head->unk08 = (char*)i;
                         head->unk08 = (char*)i;
 
-                        return sub_140ea0f60(a1, a2, a3, i);
+                        return GFxGlyphSlotQueue_packGlyph_a0f60(a1, a2, a3, i);
                     }
                     cur = (Struct_140e9ff40_cur*)cur->unk20;
                     if ((char*)cur == pageEnd)

@@ -139,7 +139,7 @@ struct Ctx10 {
 };
 }
 extern "C" int CombatPathDestinationRef_Update(void* a, void* b);  // 1408dbeb0
-extern "C" void sub_1408da4d0(void* p);
+extern "C" void CombatPath_UpdateRequest(void* p);  // 1408da4d0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(char* self, char** param_2);  // 1406a56b0
 namespace {
@@ -243,7 +243,7 @@ void CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdateState_14085e850(
         this->state = 5;
         break;
     case 2:
-        sub_1408da4d0(this);
+        CombatPath_UpdateRequest(this);
         ((CombatPath*)this)->Start();  // CombatPath::Start
         break;
     default:

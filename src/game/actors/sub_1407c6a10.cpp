@@ -8,7 +8,7 @@ struct Actor;
 extern "C" float Actor_GetCurrentMovementSpeed_Process(void* a);  // 1406af0d0
 extern "C" bool Actor_GetFreezeGraphLocomotionChannel(Actor* a);  // 1406adea0: HasValidAIProcess
 extern "C" bool Actor_GetFreezeGraphLocomotionEvents(Actor* a);  // 1406adef0: HasValidAIProcess
-extern "C" void sub_1406f3110(AIProcess* a, void* b);  // AddToSmallArray
+extern "C" void AIProcess_QueueAnimationAction(AIProcess* a, void* b);  // 1406f3110: AddToSmallArray
 
 extern "C" void sub_1407c6a10(float* valuePair /* src: GUESS (medium) */, __int64 unusedArg /* src: GUESS (high) */, char flag /* src: GUESS (medium) */, Actor* actor /* src: GUESS (high) */, float* outRatio /* src: GUESS (medium) */) {
     unsigned tagArgs[4];  // src: GUESS (low)
@@ -37,7 +37,7 @@ L61:
 L11:
     process = actor->currentProcess;
     if (process)
-        sub_1406f3110(process, tagArgs);
+        AIProcess_QueueAnimationAction(process, tagArgs);
 L13:
     *valuePair = ratio;
 }

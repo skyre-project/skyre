@@ -113,7 +113,7 @@ extern "C" void* sub_140d7c3a0(Struct_140d7c3a0_a1* self) {
     void* unk20 = self->unk20;
     if (unk20)
         RefCountImpl_Release(unk20);
-    self->unk18 = GFxLoader_vftable;
-    self->unk00 = DAT_141a2b938;
-    return DAT_141a2b938;
+    self->unk18 = GFxStateBag_vftable;
+    self->unk00 = GFxResource_vftable;
+    return GFxResource_vftable;
 }

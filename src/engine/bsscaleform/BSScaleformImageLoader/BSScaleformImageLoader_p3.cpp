@@ -34,13 +34,13 @@ struct ObjLock {
 };
 }
 
-// sub_141173510  name: BSScaleformImageLoader::RegisterImageRecord  // src: GUESS (confidence: low) (builds a record, wraps it in a ref-counted node, registers it with the manager via vfunc 0x60, retur)
+// sub_141173510  name: BSScaleformImageLoader::CreateImageFromPixels  // src: GUESS (confidence: medium) (makes a texture from a pixel buffer, width and height and returns it wrapped as a Scaleform texture)
 // sub_141173510 - create a pooled object, register it with the owner (vfunc 0x60), then free the
 // temporary holder. Under a lock on the singleton's sub-object (sub_140cf31e0/3250), builds a
 // record via sub_14100de60, converts it to a ref-counted node (sub_1410108d0), hands it to the
 // manager's vfunc 0x60, releases the three held sub-objects of the record, and returns the manager
 // as a smart pointer in *a2.
-long long* BSScaleformImageLoader::RegisterImageRecord(long long* outPtr /* src: GUESS (medium) */, long long recordArg /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */) {
+long long* BSScaleformImageLoader::CreateImageFromPixels(long long* outPtr /* src: GUESS (medium) */, long long recordArg /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */) {
     SKD_FN(141173510);
     long long* holder = (long long*)BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, flagA, flagB, (void*)recordArg, 0, 0x1C, 0);  // src: GUESS (medium)
     s64* singleton = (s64*)((Struct_141173510_qword_14369B060*)BSScaleformManager_pInstance)->unk10;  // src: GUESS (medium)

@@ -27,7 +27,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void* sub_140d8e9e0(void* a1, char flags) {
     Struct_140d8e9e0_self* self = (Struct_140d8e9e0_self*)a1;
     char* unk68 = self->unk68;
-    self->unk00 = DAT_141a2f288;
+    self->unk00 = GFxEditTextCharacterDef_vftable;
     if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)unk68 & ~(uintptr_t)3) + 8), -1) == 1) {
         void* g = GMemory_pGlobalHeap;
         ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)((uintptr_t)unk68 & ~(uintptr_t)3));
@@ -41,7 +41,7 @@ extern "C" void* sub_140d8e9e0(void* a1, char flags) {
         if (unk28)
             GFxResource_Release_07fb0((void**)unk28);
     }
-    self->unk00 = DAT_141a2b938;
+    self->unk00 = GFxResource_vftable;
     if (flags & 1) {
         if ((flags & 4) == 0) {
             void* g = GMemory_pGlobalHeap;

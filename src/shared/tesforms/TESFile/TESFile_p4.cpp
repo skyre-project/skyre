@@ -127,8 +127,8 @@ struct TESFile;
 struct Opaque_1401cf2e0_src;
 extern "C" bool TESFile_OpenTES_ca490(TESFile* self, const char* dir, const char* name, unsigned mode, bool forceWrite);  // 1401ca490
 extern "C" unsigned TESFile_LoadTESInfo(TESFile* self, TESFile* parentFile);  // 1401caf90
-extern "C" void sub_1401d07f0(void*) noexcept;
-extern "C" void sub_1401d0870(void*) noexcept;
+extern "C" void BSSimpleList_char_dtor(void*) noexcept;  // 1401d07f0
+extern "C" void BSSimpleList_ULARGE_INTEGER_dtor(void*) noexcept;  // 1401d0870
 extern "C" void TESFile_RemoveFromOwnedIDMap(char*) noexcept;  // 1401d0240
 extern "C" void BSTHashMap_Clear_d1450(void** self);  // 1401d1450
 extern "C" void sub_1401d08f0(void*) noexcept;
@@ -461,7 +461,7 @@ __forceinline void swap1(unsigned int* p) {
 }
 }
 extern "C" void TESObjectWEAP_SwapRecordData(void* p);  // 14028e5f0
-extern "C" void sub_14028e6a0(void* p);
+extern "C" void OBJ_WEAP_Endian(void* p);  // 14028e6a0
 namespace {
 // Struct_14028dba0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14028dba0_out {
@@ -705,10 +705,10 @@ struct Struct_1401ce180_a1 {
 static_assert(sizeof(Struct_1401ce180_a1) == 0x2D8, "Struct_1401ce180_a1 layout");
 }
 typedef unsigned (*StreamWriteFn)(void*, void*, unsigned, int*, int);
-extern "C" int TESFile_EasyWrite(TESFile* self, void* buf, unsigned int count);
+extern "C" int TESFile_EasyWrite(TESFile* self, void* buf, unsigned int count);  // 1401cfe50
 extern "C" void sub_140ec1910(void** slot);
-extern "C" void BGSLensFlareSpriteData_LoadFrom(char* a, void** slot);
-extern "C" void FreeScrapHeapBlock(void** slot);
+extern "C" void BGSLensFlareSpriteData_LoadFrom(char* a, void** slot);  // 140263100
+extern "C" void FreeScrapHeapBlock(void** slot);  // 140ec1970
 // 140ec1970
 namespace {
 struct SlotGuard {
@@ -716,8 +716,8 @@ struct SlotGuard {
     __forceinline ~SlotGuard() { FreeScrapHeapBlock(p); }
 };
 }
-extern "C" void sub_1404a57e0(void* p);
-extern "C" void ByteSwapWordPair(void* p);
+extern "C" void PACK_TARG_FILE_Endian(void* p);  // 1404a57e0
+extern "C" void ByteSwapWordPair(void* p);  // 1404a5800
 
 // sub_1401c9b20  name: TESFile::TESFile  // src: FO4_PDB (??0TESFile@@QEAA@PEBD0IW4OpenMode@NiFile@@PEAV0@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 4.7 above the next one)
 // sub_1401c9b20 -- TESFile constructor (this, dir, name, bufSize, mode, parent): zero/initialise the
@@ -816,7 +816,7 @@ void TESFile::Destruct_1401c9d00() noexcept {
         Node* nx = n->next;  // src: GUESS (medium)
         n->next = 0;
         if (Node* d = masterList->next) {  // src: GUESS (medium)
-            sub_1401d07f0(d);
+            BSSimpleList_char_dtor(d);
             operator_delete_sized(d, 0x10);
         }
         masterList->next = nx;
@@ -829,7 +829,7 @@ void TESFile::Destruct_1401c9d00() noexcept {
         Node* nx = n->next;
         n->next = 0;
         if (Node* d = masterDataList->next) {
-            sub_1401d0870(d);
+            BSSimpleList_ULARGE_INTEGER_dtor(d);
             operator_delete_sized(d, 0x10);
         }
         masterDataList->next = nx;
@@ -887,8 +887,8 @@ void TESFile::Destruct_1401c9d00() noexcept {
     *slot = saved;
     FreeBlockAndNull(&this->summary);
     FreeBlockAndNull(&this->createdBy);
-    sub_1401d0870(&this->mastersData);
-    sub_1401d07f0(&this->masters);
+    BSSimpleList_ULARGE_INTEGER_dtor(&this->mastersData);
+    BSSimpleList_char_dtor(&this->masters);
     sub_1401d08f0(&this->grouplist);
 }
 
@@ -2076,10 +2076,10 @@ bool TESFile::ReadDNAMData(void* dst /* src: GUESS (medium) */) {
 bool TESFile::ReadWeaponData(void* dst /* src: GUESS (medium) */) {
     SKD_FN(14028da90);
     if (this->isBigEndian && this->actualChunkSize < 0x90u)
-        sub_14028e6a0(dst);
+        OBJ_WEAP_Endian(dst);
     bool result = this->ReadData(dst, 0x90u);  // src: GUESS (medium)
     if (this->isBigEndian)
-        sub_14028e6a0(dst);
+        OBJ_WEAP_Endian(dst);
     return result;
 }
 
@@ -2207,11 +2207,11 @@ void TESFile::ReadDNAM(void* out__p, uint8_t* srcBuf /* src: GUESS (medium) */) 
         memset(recordBuf, 0, sizeof(recordBuf));
         // Big-endian files need the record swapped; small chunks are swapped before the read too.
         if (*(uint8_t*)&this->isBigEndian && this->actualChunkSize < 0x90u) {
-            sub_14028e6a0(recordBuf);
+            OBJ_WEAP_Endian(recordBuf);
         }
         this->ReadData(recordBuf, 0x90u);
         if (*(uint8_t*)&this->isBigEndian) {
-            sub_14028e6a0(recordBuf);
+            OBJ_WEAP_Endian(recordBuf);
         }
         rec = (Struct_14028dff0_rec*)recordBuf;
     }
@@ -2611,10 +2611,10 @@ bool TESFile::ReadEndianSwappedHeader(Struct_14027d2e0* dst /* src: GUESS (mediu
 bool TESFile::ReadVector4(void* dst /* src: GUESS (medium) */) {
     SKD_FN(1404501e0);
     if (this->isBigEndian && this->actualChunkSize < 0x10u)
-        sub_1404a57e0(dst);
+        PACK_TARG_FILE_Endian(dst);
     bool ok = this->ReadData(dst, 0x10u);  // src: GUESS (medium)
     if (this->isBigEndian)
-        sub_1404a57e0(dst);
+        PACK_TARG_FILE_Endian(dst);
     return ok;  // src: GUESS (low)
 }
 

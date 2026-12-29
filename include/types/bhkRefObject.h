@@ -98,10 +98,10 @@ struct bhkRefObject : public NiObject {
     SKD_METHOD bool IsNonSelfDamagingThrownObject();                    // sub_140405c30
     SKD_METHOD void SetPhysicsCollisionGroup(int v /* src: GUESS (low) */); // sub_14066cea0
     SKD_METHOD void ApplyHavokProperty(NiAVObject* target /* src: GUESS (medium) */, int id /* src: GUESS (medium) */); // sub_141047f70
-    SKD_METHOD unsigned long long LookupKeyedValue(int key); // sub_141048090
+    SKD_METHOD unsigned long long GetAVObject(int key); // sub_141048090
     SKD_METHOD float GetReferencedObjectFloat();        // sub_14105c9d0
-    SKD_METHOD float GetMaterialFriction();             // sub_14105ca20
-    SKD_METHOD float GetMaterialScalar();               // sub_14105ca70
+    SKD_METHOD float GetMaxAngularVelocity();             // sub_14105ca20
+    SKD_METHOD float GethkMaxLinearVelocity();               // sub_14105ca70
     SKD_METHOD char* sub_141069be0(bhkRefObject* source /* src: GUESS (medium) */, float* offset /* src: GUESS (medium) */); // sub_141069be0
     SKD_METHOD bhkRefObject* DeletingDtor(int freeFlags /* src: GUESS (medium) */);       // sub_141082690
     SKD_METHOD hkReferencedObject* GetHavokObjectAndMargin(float* out /* src: GUESS (medium) */); // sub_141083d00

@@ -65,7 +65,7 @@ extern "C" unsigned int TESContainer_GetObjectCount(const Container* self, const
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" bool ItemChange_HasUniqueID(void* self);  // 140229260
 extern "C" void InventoryChanges_AddChangeItem(Changes* self, Entry* entry, bool deleteEntry);  // 14022cd20
-extern "C" void sub_140240a90(long long* head, long long* val, long long (*cb)(long long, void*), void* arg);
+extern "C" void BSSimpleList_AddTail(long long* head, long long* val, long long (*cb)(long long, void*), void* arg);  // 140240a90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
@@ -242,7 +242,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
     targetRef->GetHandle(&ownerHandle);
 
     TESObjectREFR* ref = (TESObjectREFR*)srcChanges->unk08;
-    TESContainer* cont = ref ? ref->GetCalcLevel() : nullptr;
+    TESContainer* cont = ref ? ref->GetContainer() : nullptr;
 
     unsigned int count = cont->numContainerObjects;
     long long* entries = (long long*)cont->containerObjects;
@@ -255,7 +255,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
         InvEntry* newEntry = new InvEntry();
 
         TESObjectREFR* ref2 = (TESObjectREFR*)srcChanges->unk08;
-        char* cont2 = ref2 ? (char*)ref2->GetCalcLevel() : nullptr;
+        char* cont2 = ref2 ? (char*)ref2->GetContainer() : nullptr;
         int baseCount = TESContainer_GetObjectCount((const Container*)cont2, cEntry->unk08);
 
         if (!newEntry->list) {
@@ -424,7 +424,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
             for (ListNode* kk = foundEntry->list; kk && kk->item; kk = kk->next) {
                 int tmpHandle = ownerHandle;
                 ExtraDataList_SetOriginalReferenceExtra(kk->item, &tmpHandle);
-                sub_140240a90((long long*)newEntry->list, (long long*)kk, nullptr, nullptr);
+                BSSimpleList_AddTail((long long*)newEntry->list, (long long*)kk, nullptr, nullptr);
             }
             InventoryChanges_AddChangeItem(destChanges, (Entry*)newEntry, true);
         } else {
@@ -477,9 +477,9 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
         }
 
         TESObjectREFR* refA = (TESObjectREFR*)srcChanges->unk08;
-        if (refA && refA->GetCalcLevel()) {
+        if (refA && refA->GetContainer()) {
             TESObjectREFR* refB = (TESObjectREFR*)srcChanges->unk08;
-            char* contB = refB ? (char*)refB->GetCalcLevel() : nullptr;
+            char* contB = refB ? (char*)refB->GetContainer() : nullptr;
             if (TESContainer_HasItem(contB, (long long)srcEntry->obj)) {
                 destroy_entry(newEntry);
                 continue;

@@ -11,7 +11,7 @@ struct Opaque_140a23dd0_a2;
 // Opaque_140a23dd0_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a23dd0_a3;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" BSWin32AwardsSystemUtility* sub_14159a840(void);
+extern "C" BSWin32AwardsSystemUtility* BSWin32AwardsSystemUtility_QInstance(void);  // 14159a840
 extern "C" char TESDataHandler_CheckModsLoaded(TESDataHandler* p, char b);  // 1401bfa00
 extern "C" char DAT_14199f6d8[];
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -24,7 +24,7 @@ extern "C" char sub_140a23dd0(BSScript__Internal__VirtualMachine* self /* src: G
     returnValue = TESDataHandler_CheckModsLoaded(g_pTESDataHandler, true);  // src: GUESS (low)
     if (!returnValue) {
         // notify failed, fall back to the secondary handler
-        BSWin32AwardsSystemUtility* notifier = sub_14159a840();  // src: GUESS (medium) object returned by the getter
+        BSWin32AwardsSystemUtility* notifier = BSWin32AwardsSystemUtility_QInstance();  // src: GUESS (medium) object returned by the getter
         return (char)(long long)notifier->DoUnlockAward(achievementId);
     }
     return returnValue;  // src: GUESS (low)

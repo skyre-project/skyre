@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_140e0c4b0_self) == 0x3F0, "Struct_140e0c4b0_self lay
 }
 
 extern "C" void GFxValue_ctor_fcc30(void* out /* src: GUESS (medium) */, void* loader /* src: GUESS (low) */);  // 140cfcc30
-extern "C" void sub_140d795c0(void* dest /* src: GUESS (low) */, void* handle /* src: GUESS (medium) */);
+extern "C" void GFxStream_ReadString(void* dest /* src: GUESS (low) */, void* handle /* src: GUESS (medium) */);  // 140d795c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e0c4b0(Struct_140e0c4b0_self* self /* src: GUESS (high) */) {
@@ -50,7 +50,7 @@ extern "C" long long sub_140e0c4b0(Struct_140e0c4b0_self* self /* src: GUESS (hi
     void* target = self->unk3E8;  // src: GUESS (medium)
     if (!target)
         target = &self->unk48;
-    sub_140d795c0(target, handleOut);
+    GFxStream_ReadString(target, handleOut);
     void* ctx = ((Struct_140e0c4b0_unk18*)self->unk18)->unk18;  // src: GUESS (low)
     if (self->unk390 == 1) {
         void* obj = self->unk398;  // src: GUESS (low)

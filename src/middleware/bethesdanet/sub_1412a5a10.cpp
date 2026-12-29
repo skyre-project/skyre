@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_1412a5a10_a3) == 0x40, "Struct_1412a5a10_a3 layout")
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" unsigned char sub_1412904a0(void* a);
+extern "C" unsigned char bnet_Account_IsLoggedIn(void* a);  // 1412904a0
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_ab690(void** a1, void* a2, char* a3);  // 1412ab690
-extern "C" void* sub_1412ab870(void* a1, void* a2, void* a3, void* a4);
+extern "C" void* bnet_CallbackParams_ctor(void* a1, void* a2, void* a3, void* a4);  // 1412ab870
 extern "C" void DestroyObject_b11a0(void*** a);  // 1412b11a0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
@@ -66,14 +66,14 @@ struct CallbackObj {
 
 extern "C" unsigned long long sub_1412a5a10(void** a1, int a2, Struct_1412a5a10_a3* object /* src: GUESS (low) */) {
     unsigned long long handle = 0xFFFFFFFFFFFFFFFFULL;
-    if (*a1 && *((unsigned char*)*a1 + 0xA) && sub_1412904a0(DAT_1433516e0)) {
+    if (*a1 && *((unsigned char*)*a1 + 0xA) && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         int copy = a2;
         CallbackObj cb;
         cb.doc_id = a2;
         cb.callable_vtbl = vtbl_141ad8b30;
         cb.callable_ptr = &cb.callable_vtbl;
         cb.deleter = DestroyObject_b11a0;
-        sub_1412ab870(&cb.inner_hdr, nullptr, nullptr, nullptr);
+        bnet_CallbackParams_ctor(&cb.inner_hdr, nullptr, nullptr, nullptr);
         cb.f_1e78 = 0;
         cb.vtbl = vtbl_141ad8238;
 
@@ -82,7 +82,7 @@ extern "C" unsigned long long sub_1412a5a10(void** a1, int a2, Struct_1412a5a10_
         req.count = 1;
 
         ResultObj res;
-        sub_1413199c0(&res, DAT_1433516e0, &req, &cb);
+        sub_1413199c0(&res, g_BSPlatform_BNetUser, &req, &cb);
 
         if (cb.f_e8) {
             cb.f_e8(cb.f_e0);

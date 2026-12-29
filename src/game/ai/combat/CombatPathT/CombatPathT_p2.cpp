@@ -11,7 +11,7 @@
 #include <windows.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-extern "C" void sub_1408ddef0(void* self, BGSSaveGameBuffer*);
+extern "C" void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(void* self, BGSSaveGameBuffer*);  // 1408ddef0
 extern "C" void BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* stream, void* src, int flags);  // 14017ad80
 extern "C" void BGSWorldLocation_SaveGame(void* a, BGSSaveGameBuffer* b);  // 1402a1070
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elemSize, unsigned flags);  // 140639f00
@@ -139,7 +139,7 @@ void* CombatPathT::GetRequest_CombatPathingGoalPolicyFindCover() {
 // body: MUDCRAB (unmapped/support/Obj8db1a0.cpp)
 void CombatPathT::Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408db1a0);
-    sub_1408ddef0(this, stream);
+    CombatPathRequest_CombatPathingRequestAdapter_SaveGame(this, stream);
     int savedValue = this->_refCount;  // src: GUESS (medium) field at +8 is written first
     BGSSaveGameBuffer_WriteRefHandle(stream, &savedValue, 0);
     BGSSaveGameBuffer_SaveDataEndian(stream, &this->unk0C, 4u, 4u, 0u);
@@ -152,13 +152,13 @@ void CombatPathT::Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
 void CombatPathT::CopyFieldTo(BGSSaveGameBuffer* ctx /* src: GUESS (low) */) {
     SKD_FN(1408db7a0);
     int fieldAt8;  // src: GUESS (medium) copy of this+8, passed by address
-    sub_1408ddef0(this, ctx);
+    CombatPathRequest_CombatPathingRequestAdapter_SaveGame(this, ctx);
     fieldAt8 = this->_refCount;
     BGSSaveGameBuffer_WriteRefHandle(ctx, &fieldAt8, 0);
 }
 
-// sub_1408ddef0  name: CombatPathT::SetPathTarget  // src: GUESS (confidence: low) (takes a shared-ref, builds a temp from arg, calls its vfunc +0x60 with the ref, then releases)
-void CombatPathT::SetPathTarget(BGSSaveGameBuffer* arg /* src: GUESS (low) */) {
+// sub_1408ddef0  name: CombatPathRequest<CombatPathingRequestAdapter>::SaveGame  // src: GUESS (confidence: high) (writes the held request pointer through a PathingStreamSaveGame; used by hover, orbit and flight paths)
+void CombatPathT::SaveGame_ddef0(BGSSaveGameBuffer* arg /* src: GUESS (low) */) {
     SKD_FN(1408ddef0);
     long long tempObj[4];  // src: GUESS (medium) temp built from arg
     PathingStreamSaveGame_ctor((char*)tempObj, (char*)arg);

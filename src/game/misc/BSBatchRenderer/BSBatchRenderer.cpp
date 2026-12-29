@@ -658,7 +658,7 @@ struct NiAlphaProperty;
 // Opaque_141560c80_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141560c80_unusedArg;
 extern "C" NiAlphaProperty* BSRenderPass_GetAlphaProperty(BSRenderPass* a);  // 141555400
-extern "C" void sub_141578ad0(BSShader* a, NiAlphaProperty* b, void* c, bool d);
+extern "C" void BSShader_ApplyAlphaPropertyState(BSShader* a, NiAlphaProperty* b, void* c, bool d);  // 141578ad0
 extern "C" void sub_141578930(BSShader* a, const NiAlphaProperty* b, const char* c);
 extern "C" void BSBatchRenderer_Draw(BSRenderPass* a);  // 14155f050
 namespace {
@@ -1622,7 +1622,7 @@ long long BSBatchRenderer::RenderPassImmediately_Skinned(BSRenderPass* ctx /* sr
     // Virtual slot 0x30 runs setup on self before the passes.
     ((void (*)(void*, void*, unsigned int))(*(BSShader_vtbl**)(self))->SetupGeometry)(self, ctx, flags);
     NiAlphaProperty* first = BSRenderPass_GetAlphaProperty(ctx);  // src: GUESS (low)
-    sub_141578ad0(self, first, ctx->shaderProperty, true);
+    BSShader_ApplyAlphaPropertyState(self, first, ctx->shaderProperty, true);
     if (BSRenderPass_GetAlphaProperty(ctx)) {
         NiAlphaProperty* second = BSRenderPass_GetAlphaProperty(ctx);  // src: GUESS (low)
         sub_141578930(self, second, (const char*)ctx->shaderProperty);

@@ -41,7 +41,7 @@ static_assert(offsetof(Engine, service) == 0x1A70, "Engine layout");
 extern "C" Engine* bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void bnet_AsyncOperation_SetResponse(AsyncOperation* self, const bnet::HttpResponseInfo* response);  // 1412f0800: keeps the HTTP state
 extern "C" msvc::SharedPointer* std_shared_ptr_shared_ptr_FromAt18(const PartOperation* self, msvc::SharedPointer* result);  // 141305a30: its transfer
-extern "C" msvc::SharedPointer* sub_1413056d0(const PartOperation* self, msvc::SharedPointer* result);  // the list of transfers
+extern "C" msvc::SharedPointer* std_shared_ptr_shared_ptr_FromAt8(const PartOperation* self, msvc::SharedPointer* result);  // 1413056d0: the list of transfers
 extern "C" bool bnet_Session_TestAndSetDestroyed_Locked(void* transfer);  // 1413084b0: cancels it
 extern "C" bool bnet_User_ClearSession_IfSame(void* transfers, msvc::SharedPointer* transfer);  // 141306ae0: removes it; destroys `transfer`
 
@@ -56,7 +56,7 @@ static __forceinline void RemoveTransfer(const PartOperation* part) {
     msvc::SharedPointer transfer;
     msvc::SharedPointer transfers;
     msvc::SharedPointer* removed = std_shared_ptr_shared_ptr_FromAt18(part, &transfer);
-    bnet_User_ClearSession_IfSame(sub_1413056d0(part, &transfers)->object, removed);
+    bnet_User_ClearSession_IfSame(std_shared_ptr_shared_ptr_FromAt8(part, &transfers)->object, removed);
     if (transfers.count)
         transfers.count->Release();
 }

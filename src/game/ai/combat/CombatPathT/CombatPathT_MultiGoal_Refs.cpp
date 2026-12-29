@@ -34,7 +34,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void* DAT_143254a80;
 extern "C" bool CombatPathManager_QueueRequest(void* g, char* self, void** out);  // 1408dc9d0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" void sub_1408da4d0(void* p);
+extern "C" void CombatPath_UpdateRequest(void* p);  // 1408da4d0
 extern "C" void sub_1408f0e30(char* self, BGSSaveGameBuffer* w);
 extern "C" void sub_1408f0bb0(long long* slot, BGSLoadGameBuffer* source);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -89,7 +89,7 @@ void CombatPathT_MultiGoal_Refs::Update_1408eaf40() {
         this->state = 5;
         break;
     case 2:  // target checked: repath, then update
-        sub_1408da4d0(this);
+        CombatPath_UpdateRequest(this);
         CombatPath_Start((long long*)this);
         break;
     default:

@@ -24,7 +24,7 @@ extern "C" void crt_memcpy_s_07420(void* dst, unsigned long long dn, const void*
 
 extern "C" void sub_1413049c0(Struct_1413049c0_p1* p1, long long p2, unsigned long long p3) {
     static const char kFmt[] = "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.";
-    void* g = *(void**)g_BSPlatform_BNet_FillContentInfo_index;
+    void* g = *(void**)g_bnet_LogCategory_BdkMemory;
     if (p2 == 0) {
         if (p3 != 0 && bnet_Logger_IsMuted(g, 3) == 0) {
             if (bnet_Logger_IsStarted() != 0 && bnet_Logger_GetCategoryLevel(g) < 4)

@@ -12,7 +12,7 @@ struct Struct_140ecd590_provider {
 static_assert(sizeof(Struct_140ecd590_provider) == 0x8, "Struct_140ecd590_provider layout");
 }
 
-extern "C" char* sub_140ec7e70(void*);
+extern "C" char* BSResource_ScopedTableAccess_ctor(void*);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void*);
 extern "C" void* BSResource_ID_ctor(void*, const void*);  // 140ed3e80
 extern "C" bool BSResource_FindRecordAndBuildStream(void*, void*, void*);  // 140ec89c0
@@ -23,7 +23,7 @@ namespace {
 // callees below get (retail guard+8)
 struct TreeGuard /* src: GUESS (medium) */ {
     alignas(8) char d[0xc0];  // src: GUESS (medium) (resolver state at +0x8)
-    TreeGuard() { sub_140ec7e70(this); }
+    TreeGuard() { BSResource_ScopedTableAccess_ctor(this); }
     ~TreeGuard() { sub_140ec7ee0(this); }
 };
 typedef unsigned (*OpenFn)(long long, long long, long long, long long*, char);  // src: GUESS (medium) (provider open slot signature)

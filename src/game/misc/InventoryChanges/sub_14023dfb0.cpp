@@ -21,12 +21,12 @@ extern "C" void ExtraDataList_dtor_57470(void* self);  // 140157470
 extern "C" void ExtraDataList_RemoveOriginalReferenceExtra(char* self);  // 140164230
 extern "C" unsigned int* ExtraDataList_GetOriginalReference(long long a1, unsigned int* a2);  // 1401642a0
 extern "C" unsigned short ExtraDataList_GetCount_648f0(BaseExtraList* self);  // 1401648f0
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20: InventoryChanges
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20: InventoryChanges
 extern "C" void BaseExtraList_RemoveExtraByType_0x24(char* a);  // 14016e870
 extern "C" long long* ExtraDataList_dtor_c6f30(long long* list, unsigned flag) noexcept;  // 1401c6f30
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" void* InventoryChanges_EntryList_dtor(char* self, unsigned flags);  // 140240480
-extern "C" TESContainer* TESObjectREFR_GetCalcLevel_e8660(void* self);  // 1402e8660
+extern "C" TESContainer* TESObjectREFR_GetContainer(void* self);  // 1402e8660
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
@@ -113,8 +113,8 @@ __forceinline bool IsStillOwned(Entry* entry, BaseExtraList* extra, TESObjectREF
     ExtraDataList_RemoveOriginalReferenceExtra((char*)extra);
     if (CountExtras(extra) < 2 && ExtraDataList_GetCount_648f0(extra)) BaseExtraList_RemoveExtraByType_0x24((char*)extra);  // only the number is left
     Remove(entry->extraLists, extra, EmptyAndDelete, [](ListNode* node) { ExtraDataList_dtor_c6f30((long long*)node, 1); });
-    const bool isInContainer = Has((const Inventory*)ExtraDataList_GetSeedIndex(&container->extraList), entry->form, extra);
-    const Inventory* const players = (const Inventory*)ExtraDataList_GetSeedIndex(&g_pPlayer->extraList);
+    const bool isInContainer = Has((const Inventory*)ExtraDataList_GetInventoryChanges(&container->extraList), entry->form, extra);
+    const Inventory* const players = (const Inventory*)ExtraDataList_GetInventoryChanges(&g_pPlayer->extraList);
     return isInContainer || Has(players, entry->form, extra);
 }
 
@@ -133,7 +133,7 @@ extern "C" void sub_14023dfb0(ListNode** list /* src: GUESS (medium) */) {
             unsigned handle = 0;
             unsigned original = *ExtraDataList_GetOriginalReference((long long)extra, &handle);
             if (!refhandle::Resolve(BSPointerHandleManager_5_HandleEntries, &original, &from)) continue;
-            if (!TESObjectREFR_GetCalcLevel_e8660(from.object))
+            if (!TESObjectREFR_GetContainer(from.object))
                 ExtraDataList_RemoveOriginalReferenceExtra((char*)extra);
             else if (IsStillOwned(entry, extra, from.object))
                 continue;

@@ -2,6 +2,7 @@
 // Begins to end the service.
 #include <intrin.h>
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct Task {
     struct Vtbl {
@@ -26,7 +27,7 @@ extern "C" void bnet_Log_BDK_Engine_State(int level, const char* text, ...);  //
 extern "C" void bnet_ReportLog_bdk_engine_state(int level, const char* text, ...);  // 1412f81b0: report, the same channel
 
 extern "C" void sub_1412ff1c0(Service* self) {
-    bnet::Log(DAT_143351354, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 1, "BDK Terminating");
+    bnet::Log(g_bnet_LogCategory_BdkEngineState, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 1, "BDK Terminating");
     self->state = Service::kTerminating;
     Task* task = &self->mainTask;
     if (!_InterlockedExchange8(&task->isCancelled, true))

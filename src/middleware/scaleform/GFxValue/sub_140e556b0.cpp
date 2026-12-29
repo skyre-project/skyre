@@ -2,6 +2,7 @@
 // sub_140e556b0: constructs an object at a1 (vtable setup, member init, sub-object ctors); returns a1.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140e556b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -71,9 +72,9 @@ extern "C" void* sub_140e556b0(Struct_140e556b0_a1* self, void** stringContext /
     b->unk20 = 0;
     b->unk28 = 0;
     b->unk38 = 0;
-    self->unk00 = DAT_141a3f640;
-    self->unk20 = DAT_141a3f688;
-    b->unk00 = DAT_141a3f730;
+    self->unk00 = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_20;
+    b->unk00 = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_88;
     GASObject_SetConstMemberRaw((char*)b, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a3f738;

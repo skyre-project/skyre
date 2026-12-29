@@ -29,15 +29,15 @@ struct Struct_14065ca50_settings {
 static_assert(sizeof(Struct_14065ca50_settings) == 0x10, "Struct_14065ca50_settings layout");
 }
 
-extern "C" void sub_1401aa300();
+extern "C" void TES_InitFadeOutMultipliers();  // 1401aa300
 extern "C" void* TESAudio_QMasterAudioVolumeSetting();  // 1405e9f60
-extern "C" void sub_140754640(void* a1, int a2);
+extern "C" void PlayerCharacter_SetDifficultyLevel(void* a1, int a2);  // 140754640
 extern "C" HUDData* UIMessageQueue_CreateAndAddMessage_35c20();  // 140935c20
 extern "C" HUDData* UIMessageQueue_CreateAndAddMessage_36150();  // 140936150
 extern "C" void sub_1409844d0(void* a, bool b);
 extern "C" void sub_1409844e0(void* a, bool b);
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
-extern "C" void sub_140cd0db0(BSAudioManager* a1);
+extern "C" void BSAudioManager_RefreshAllSounds(BSAudioManager* a1);  // 140cd0db0
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
 extern "C" void UIMessageQueue_ReleaseMenuSound(long long* a1, float a2);  // 140cd4ac0
 extern "C" void SetGlobal_ee6e0(bool a);  // 140cee6e0
@@ -117,7 +117,7 @@ extern "C" void sub_14065ca50() {
 
     int value = kInt32_0x40000000;  // src: GUESS (low) (int-truncated ini float)
     iDifficulty_GamePlay = value;
-    sub_140754640(g_pPlayer, value);
+    PlayerCharacter_SetDifficultyLevel(g_pPlayer, value);
 
     bShowFloatingQuestMarkers_GamePlay = (kFloat_1_copy2 == 1.0f);
     bSaveOnRest = (kFloat_1_copy3 == 1.0f);
@@ -132,7 +132,7 @@ extern "C" void sub_14065ca50() {
     fLODFadeOutMultItems_LOD = (fItemLODMax_LOD - fItemLODMin_LOD) * kFloat_3 + fItemLODMin_LOD;
     fLODFadeOutMultObjects_LOD = (fObjectLODMax_LOD - fObjectLODMin_LOD) * kFloat_5 + fObjectLODMin_LOD;
     fGrassStartFadeDistance_Grass = (fGrassMaxStartFadeDistance_Grass - fGrassMinStartFadeDistance_Grass) * kFloat_7000 + fGrassMinStartFadeDistance_Grass;
-    sub_1401aa300();
+    TES_InitFadeOutMultipliers();
 
     fGamma_Display = (fGammaMax_Display - fGammaMin_Display) * kFloat_0p5 + fGammaMin_Display;
     bCrosshairEnabled = (kFloat_1_copy7 == 1.0f);
@@ -148,7 +148,7 @@ extern "C" void sub_14065ca50() {
     float masterVolumeValue = kFloat_1_copy8;  // src: GUESS (medium) (written to audio manager masterVolume)
     BSAudioManager* audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) (result of BSAudioManager::GetSingleton)
     audioMgr->masterVolume = masterVolumeValue;
-    sub_140cd0db0(audioMgr);
+    BSAudioManager_RefreshAllSounds(audioMgr);
 
     Struct_14065ca50_settings* settings = (Struct_14065ca50_settings*)TESAudio_QMasterAudioVolumeSetting();  // src: GUESS (low) (object with float at +0x8)
     settings->unk08 = kFloat_1_copy8;

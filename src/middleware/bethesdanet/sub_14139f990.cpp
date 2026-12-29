@@ -2,13 +2,14 @@
 // sub_14139f990: class teardown; sets vtable, clears callback, runs helpers, optional thunk call on flags&1; returns self.
 #include "types/Struct_141328320.h"
 #include <windows.h>
+#include "global_names.h"
 extern "C" char DAT_141b015f8[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_14139f990(Struct_141328320* self, char flags) {
-    self->unk00 = DAT_141b015f8;
+    self->unk00 = bnet_Wallet_ListWalletsRequest_Base_vftable;
     void (*v4)(void*) = *(void (**)(void*))(&self->unk23030);
     if (v4)
         v4(self->unk23028);

@@ -1,4 +1,4 @@
-// name: BSLockFreeSlotTable::Insert  // src: GUESS (confidence: low) (xadd ticket picks slot, cmpxchg claims slot+0x400 with Sleep backoff, mfence after)
+// name: BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>::FreeLoadRequest  // src: GUESS (confidence: medium) (puts a request block back into the ring of free ones; used by this database's destructor and entry release)
 // Lock-free slot claim: xadd picks a slot in the table at +0x400, cmpxchg claims it, Sleep backs off.
 #include <windows.h>
 #include "skd_ints.h"

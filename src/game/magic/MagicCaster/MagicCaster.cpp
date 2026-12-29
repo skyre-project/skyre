@@ -519,7 +519,7 @@ extern "C" long long DAT_1421a36d0;
 extern "C" void Projectile_LaunchData_ctor(void*);  // 1405d0030
 extern "C" TESForm* MagicItem_GetAVEffect(long long*);  // 140150aa0
 extern "C" long long EffectSetting_GetProjectile(void*, unsigned char);  // 14014b6a0
-extern "C" char sub_1407f71c0(void*, long long, void*);
+extern "C" char Projectile_MatchesLaunchData(void*, long long, void*);  // 1407f71c0
 extern "C" char Projectile_Manager_Find(unsigned*, long long*);  // 1405d0510
 extern "C" void Projectile_Kill(long long);  // 1407f9d70
 extern "C" void Projectile_LaunchData_dtor(void*);  // 1407f71a0
@@ -1404,7 +1404,7 @@ void MagicCaster::FinishCast() {
             unsigned long long idx1 = 0;  // src: GUESS (medium) loop index
             do {
                 if (matchIdx != 0xffffffff) break;
-                if (sub_1407f71c0(matchOut, (long long)mgr->unlimited.data + idx1 * 4, queryDesc) != 0)
+                if (Projectile_MatchesLaunchData(matchOut, (long long)mgr->unlimited.data + idx1 * 4, queryDesc) != 0)
                     matchIdx = idx1;
                 unsigned next1 = (unsigned)idx1 + 1;  // src: GUESS (low) loop step
                 idx1 = next1;
@@ -1421,7 +1421,7 @@ void MagicCaster::FinishCast() {
             if (count != 0) {
                 do {
                     if (matchIdx != 0xffffffff) break;
-                    char isMatch = sub_1407f71c0(matchOut, (long long)mgr->limited.data + idx2 * 4, queryDesc);  // src: GUESS (low) match flag
+                    char isMatch = Projectile_MatchesLaunchData(matchOut, (long long)mgr->limited.data + idx2 * 4, queryDesc);  // src: GUESS (low) match flag
                     matchIdx = selIdx;
                     if (isMatch != 0) {
                         selIdx = idx2;

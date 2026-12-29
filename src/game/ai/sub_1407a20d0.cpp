@@ -1,4 +1,4 @@
-// name: PathingStreamState_AppendEntry  // src: GUESS (confidence: low) (appends a 32-byte element via ReserveSlot to a BST-style array; caller is PathingStreamState ctor)
+// name: BSTArray<MovementControllerActiveSetDescription::Description,BSTSmallArrayHeapAllocator<1024>>::Add  // src: LE_MAP (matched by reading the code, confidence: high: allocator vtable says small heap 1024; copies two strings, buffer and size; LE map element type)
 // sub_1407a20d0: appends a 32-byte element (two pointer-pair copies + qword + dword) to a BST-style array at a1, returns new index.
 #include <windows.h>
 #include <stdint.h>

@@ -246,7 +246,7 @@ struct Guard_1401693e0 {
     }  // UnlockForWrite
 };
 }
-extern "C" void sub_140170980(void*, int);
+extern "C" void ExtraDataList_SetActionFlag(void*, int);  // 140170980
 namespace {
 struct Guard_140170a50 {
     void* p;
@@ -619,5 +619,5 @@ void ExtraDataList::SetExtraFlags(unsigned flags /* src: GUESS (medium) */) {
     Guard_140170a50 g((char*)&((ExtraDataList*)self)->_lock);
     ExtraAction* entry = (ExtraAction*)self->GetExtraByType(0xd);  // src: GUESS (medium) -- extra entry type 0xd
     unsigned value = entry ? (unsigned char)entry->action : 1u;  // src: GUESS (low) -- default 1 when absent
-    sub_140170980(self, value | flags);
+    ExtraDataList_SetActionFlag(self, value | flags);
 }

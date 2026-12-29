@@ -1,4 +1,4 @@
-// name: BSPlatform::DispatchByteEvent  // src: GUESS (confidence: low) (wraps a single byte in a temp vector, then calls DispatchListenerEvent with a code)
+// name: BSPlatform::DispatchBoolEvent  // src: GUESS (confidence: medium) (sends one bool with an event code to the listeners; callers pass music and missing content settings)
 // sub_140581b00: wraps a char argument in a temporary PtrVec and dispatches it with sub_1415bb460.
 #include <stddef.h>
 #include <stdint.h>
@@ -12,7 +12,7 @@ struct PtrVec {
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 
 namespace {
 struct ScopedVec : PtrVec {
@@ -41,5 +41,5 @@ struct ScopedVec : PtrVec {
 extern "C" void sub_140581b00(char byteArg /* src: GUESS (low) */, unsigned int code /* src: GUESS (medium) */) {
     ScopedVec v;
     vector_void_ptr_Emplace_reallocate(&v, nullptr, &byteArg);
-    sub_1415bb460(code, &v, 0);
+    BSPlatform_DispatchListenerEvent(code, &v, 0);
 }

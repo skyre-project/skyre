@@ -7,7 +7,7 @@
 struct Buf;
 extern "C" void FixedString_Assign_OrWarn_f5c70(Buf* self, const char* s);  // 1412f5c70
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
-extern "C" void sub_141305700(long long a, void* out);
+extern "C" void bnet_SharedOperation_GetUser(long long a, void* out);  // 141305700
 extern "C" void bnet_StartSessionRequest_f5e40(long long a1, long long, long long v, void* out, long long ticks, long long a4);  // 1412f5e40
 extern "C" long long crt_Xtime_get_ticks(void);  // 1415a6ede
 extern "C" void* DAT_143356368;
@@ -44,7 +44,7 @@ extern "C" long long sub_1412f7430(long long a1, long long a2, long long a3, lon
     {
         Sp out;
         SpGuard guard{&out};
-        sub_141305700(a2, &out);
+        bnet_SharedOperation_GetUser(a2, &out);
         // splitlocal_fix: retail stack record rsp+0x50..0x60 {v13 +0x0, v14 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v13[0x0 + 0x10];
         using slf_v13_t0 = long long;

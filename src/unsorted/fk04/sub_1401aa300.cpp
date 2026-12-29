@@ -1,4 +1,4 @@
-// name: AudioSettings_LoadFloatDefaults  // src: GUESS (confidence: low) (copies float setting globals into audio globals, then tail-calls with a global pointer; caller is Ga)
+// name: TES::InitFadeOutMultipliers  // src: GUESS (confidence: high) (copies the LOD fade-out settings to the BSFadeNode multipliers, then updates the grass radius)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Copies float setting globals into 0x1420d6640..0x1420d6668 and tail-calls sub_140208c60.
 #include "global_names.h"  // global names

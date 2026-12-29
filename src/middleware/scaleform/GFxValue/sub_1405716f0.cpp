@@ -31,7 +31,7 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" unsigned char sub_1405f6bc0(char* a1, unsigned int a2, void* a3);
+extern "C" unsigned char BNETRequester_CompleteRequest(char* a1, unsigned int a2, void* a3);  // 1405f6bc0
 extern "C" void ImageLoader_DeleteEntryByName(char* self, const char* str);  // 1405773c0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -128,7 +128,7 @@ struct TempStr {
 
 extern "C" void sub_1405716f0(Struct_1405716f0_a1* a1) {
     ScrapArray arr;
-    sub_1405f6bc0(g_pRequester, 0x6C, &arr);
+    BNETRequester_CompleteRequest(g_pRequester, 0x6C, &arr);
 
     Elem* data = (Elem*)arr.buf;
     unsigned int n = arr.sz.size;

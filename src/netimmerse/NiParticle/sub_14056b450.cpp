@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-extern "C" void CapsuleSupportPoint(float* out, float* a, float* b);  // 140569300
+extern "C" void CombatUtilities_GetConeSupportPoint(float* out, float* a, float* b);  // 140569300
 
 extern "C" float* sub_14056b450(float* out /* src: GUESS (medium) */, float* xform /* src: GUESS (medium) */, float* origin /* src: GUESS (medium) */, float* dir /* src: GUESS (medium) */) {
     float dirX = dir[0];  // src: GUESS (medium)
@@ -27,7 +27,7 @@ extern "C" float* sub_14056b450(float* out /* src: GUESS (medium) */, float* xfo
     negDir[0] = -dirX;
     negDir[1] = -dirY;
     negDir[2] = -dirZ;
-    CapsuleSupportPoint(rel, origin, negDir);
+    CombatUtilities_GetConeSupportPoint(rel, origin, negDir);
     float outY = (float)((float)(ny * xform[4]) + xform[2]) - rel[1];  // src: GUESS (medium)
     float outZ = (float)((float)(nz * xform[4]) + xform[3]) - rel[2];  // src: GUESS (medium)
     out[0] = (float)((float)(nx * xform[4]) + xform[1]) - rel[0];

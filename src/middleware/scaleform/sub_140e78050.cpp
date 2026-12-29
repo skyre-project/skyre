@@ -23,14 +23,14 @@ extern "C" void GFxShapeWithStyles_ctor_249e0(void* self, unsigned int v);  // 1
 extern "C" void GFxShapeBase_ctor(void* self);  // 140e24930
 
 extern "C" GFxMorphCharacterDef* sub_140e78050(GFxMorphCharacterDef* self) {
-    *(void**)self = DAT_141a2b938;
+    *(void**)self = GFxResource_vftable;
     self->RefCount = 1;
     self->pLib = 0;
     self->Id = 0x40000;
     *(void**)self = DAT_141a2e078;
     GFxShapeWithStyles_ctor_249e0(&self->Shape, 0x1ff0);
     int allocInfo = 0x102;
-    *(void**)self = DAT_141a3fed8;
+    *(void**)self = GFxMorphCharacterDef_vftable;
     self->Shape1FillStyles = 0;
     self->Shape1FillStyles_Size = 0;
     self->Shape1FillStyles_Policy_Capacity = 0;

@@ -9,7 +9,7 @@ struct Opaque_1405c7720_param3;
 
 // Opaque_1405c7720_queried: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405c7720_queried;
-// name: ActiveEffect::IsTargetExemptAndCacheId  // src: GUESS (confidence: low) (virtual +0x60 query, global compare with a settings flag, lazily cached id written to outId)
+// sub_1405c7720  name: ActiveEffect::IsTargetExemptAndCacheId  // src: GUESS (confidence: low) (virtual +0x60 query, global compare with a settings flag, lazily cached id written to outId)
 // sub_1405c7720: virtual-query test; caches a lazily-resolved id into *a4 when the object's query returns a non-matching type.
 extern "C" void GetSetting_sMagicTelekinesisNoRecast_c79c0();  // 1405c79c0
 extern "C" unsigned int MagicSystem_RegisterNoCastReason(void*);  // 140153890

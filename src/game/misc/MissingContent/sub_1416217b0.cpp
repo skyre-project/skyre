@@ -1,4 +1,4 @@
-// name: MissingContent::CalcBoundsOverlapScore  // src: GUESS (confidence: low) (two child probes sum spans, threshold vs +0xf0/+0xe8, returns score plus 250)
+// name: MissingContent::GetMaxScrollOffset  // src: GUESS (confidence: medium) (height of both texts minus the visible height plus margin, 0 when they fit; the scroll step is limited by it)
 // sub_1416217b0: two-pass float accumulator over child objects at +0x78/+0x70 with threshold test
 #include "types/MissingContent.h"
 #include "types/UI_Text.h"

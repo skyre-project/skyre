@@ -1,4 +1,4 @@
-// name: FaceGenKeyframeMultiple::FaceGenKeyframeMultiple  // src: GUESS (confidence: low) (constructor returning this; builds BSFixedString name, two arrays, and a morph-name list from a3)
+// name: bnet::Mods::PagedSearch::PagedSearch  // src: GUESS (confidence: medium) (constructor of a search with pages: text, page size and the two result arrays)
 // Reconstruct sub_141335ae0: BNet / FixedVector & BSTArray composite constructor
 #include <stdint.h>
 #include <stddef.h>
@@ -222,11 +222,11 @@ extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_1
             uint64_t cur_sz = fvec->unk18;
             if (target_sz > cur_sz) {
                 if (target_sz > 4) {
-                    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+                    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, str_FixedVectorSizeExceededOriginalCapacity);
                         }
-                        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                             bnet_ReportLog_bdk_memory((void*)3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, str_FixedVectorSizeExceededOriginalCapacity);
                         }
                     }

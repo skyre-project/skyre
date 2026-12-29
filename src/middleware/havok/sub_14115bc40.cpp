@@ -1,4 +1,4 @@
-// name: LoadFourAabbsTransposed  // src: GUESS (confidence: low) (copies four min/max pairs and transposes them into x/y/z lanes)
+// name: TransposeRayBundle  // src: GUESS (confidence: medium) (takes start and end of four rays, 0x30 apart, into x, y, z lanes; the bundle ray cast calls it)
 // sub_14115bc40: takes four boxes laid out 0x30 apart (min at +0, max at +0x10) and writes their mins and maxes
 // as three vectors each, one per axis with one box per lane (structure-of-arrays form for a 4-wide overlap test).
 #include <xmmintrin.h>

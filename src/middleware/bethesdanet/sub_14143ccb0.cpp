@@ -16,7 +16,7 @@ const size_t kMaxSize = 0x572620AE4C415Cull;  // src: GUESS (confidence: high) (
 }  // namespace
 
 extern "C" void* bnet_Catalog_Category_Category_Move(Struct_14143ccb0_item* self, const Struct_14143ccb0_item* other);  // 14143d140: copy constructor
-extern "C" void* sub_14143d3b0(Struct_14143ccb0_item* self);  // default constructor
+extern "C" void* bnet_Catalog_Category_ctor(Struct_14143ccb0_item* self);  // 14143d3b0: default constructor
 extern "C" void std_vector_Change_array_3e820(ItemVector* self, Struct_14143ccb0_item* block, size_t size, size_t capacity);  // 14143e820: frees the old block, takes the new one
 extern "C" __declspec(noreturn) void std_vector_Xlen_3e9e0();  // length error
 
@@ -43,7 +43,7 @@ extern "C" Struct_14143ccb0_item* sub_14143ccb0(ItemVector* self /* src: GUESS (
     }
 
     Struct_14143ccb0_item* block = (Struct_14143ccb0_item*)g_bnet_ModDetails_dtor_pItem(newCapacity * sizeof(Struct_14143ccb0_item));
-    sub_14143d3b0(block + index);
+    bnet_Catalog_Category_ctor(block + index);
     if (where == self->last) {
         CopyItems(block, self->first, self->last);
     } else {

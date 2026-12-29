@@ -18,18 +18,18 @@ extern "C" int sub_1412fbce0() {
     int r = bnet_Library_Shutdown(g_bnet_Library_Create_ptr);
     if (r)
         return r;
-    void (*fn)(void*) = (void (*)(void*))DAT_143356610;
+    void (*fn)(void*) = (void (*)(void*))g_bnet_Library_pfnDelete;
     if (fn)
         fn(g_bnet_Library_Create_ptr);
-    fn = (void (*)(void*))DAT_143356610;
-    DAT_143356610 = 0;
+    fn = (void (*)(void*))g_bnet_Library_pfnDelete;
+    g_bnet_Library_pfnDelete = 0;
     g_bnet_Library_Create_ptr = 0;
     if (fn) {
         fn(0);
         fn(0);
     }
-    _InterlockedExchange8(&DAT_143356600, 0);
+    _InterlockedExchange8(&g_bnet_Library_bCreated, 0);
     sub_14128aa20(g_bnet_ModDetails_dtor_pItem);
-    DAT_143356360 = 0;
+    g_bnet_bAllocatorSet = 0;
     return 0;
 }

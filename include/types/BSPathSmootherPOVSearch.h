@@ -88,7 +88,7 @@ struct BSPathSmootherPOVSearch : public AStarSearch {
     SKD_METHOD bool RemoveShortOrBlockedEdges();        // sub_14123b640
     SKD_METHOD bool CheckAndAddNodeConnection(char* a2__p, char* filter /* src: GUESS (medium) */, int32_t* callback /* src: GUESS (medium) */); // sub_14123b930
     SKD_METHOD bool CheckSegmentAgainstAvoidNodes(char* nodeA /* src: GUESS (medium) */, char* nodeB /* src: GUESS (medium) */, float* segFrom /* src: GUESS (medium) */, float* segTo /* src: GUESS (medium) */, float* costOut /* src: GUESS (medium) */); // sub_14123c050
-    SKD_METHOD int AddOrUpdateTask(unsigned long long key /* src: GUESS (medium) */, float time /* src: GUESS (medium) */, unsigned long long* allocCtx /* src: GUESS (low) */, unsigned long long* outTask /* src: GUESS (medium) */); // sub_14123d240
+    SKD_METHOD int GetOrCreateAStarNode(unsigned long long key /* src: GUESS (medium) */, float time /* src: GUESS (medium) */, unsigned long long* allocCtx /* src: GUESS (low) */, unsigned long long* outTask /* src: GUESS (medium) */); // sub_14123d240
     SKD_METHOD bool Update();                           // sub_14123e800
     SKD_METHOD unsigned char SmoothPath(char* a2, char* a3); // sub_141238340
     SKD_METHOD void ClearPOVList();                     // sub_141238da0

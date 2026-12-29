@@ -1,4 +1,4 @@
-// name: BSResource::GetStaticRecordTable  // src: GUESS (confidence: low) (thread-safe static guard around a four-record table of 12-byte entries built from string constants)
+// name: BSTextureDB::GetExtensionIDs  // src: GUESS (confidence: medium) (static table of four resource IDs made from dds, ddx, btx and one more; used to register the database)
 // sub_140fd8670 -- function-local static getter for the 4-record global at DAT_1433278a0 (four 12-byte records built from
 // string constants via sub_140ed3e80), under the thread-safe-static guard DAT_1433278d0.
 #include "global_names.h"  // global names

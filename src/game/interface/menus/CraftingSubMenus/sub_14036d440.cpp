@@ -1,4 +1,4 @@
-// name: CraftingSubMenus::ClearElementArray  // src: GUESS (confidence: low) (loops over 0x28-stride elements at self[0] calling a destructor helper, zeroes count at +0x10, then )
+// name: BSTArray<EffectItem,BSTArrayHeapAllocator>::~BSTArray  // src: LE_MAP (matched by reading the code, confidence: high: destroys CreateEffectFunctor's effect array, whose type the LE map gives as BSTArray of EffectItem)
 // Clears the 0x28-stride element array at self[0] (count at +0x10), then tail-calls sub_140ce0f30(self).
 #include "types/_nested.h"
 extern "C" void EffectItem_dtor(void* elem) throw(...);  // 140148380

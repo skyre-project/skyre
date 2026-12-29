@@ -11,7 +11,7 @@ struct TESObjectREFR;
 
 // Opaque_14035ef80_notifyObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14035ef80_notifyObj;
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void InventoryChanges_DuplicateAllItems(void* obj, TESObjectREFR* a3, PlayerCharacter* v11);  // 14023ad40
 
@@ -24,7 +24,7 @@ extern "C" char sub_14035ef80(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         if (owner) {
             BaseExtraList* ownerData = (BaseExtraList*)(((long long)owner + 0x70));  // src: GUESS (medium)
             if (ownerData) {
-                Opaque_14035ef80_notifyObj* notifyObj = (Opaque_14035ef80_notifyObj*)ExtraDataList_GetSeedIndex(ownerData);  // src: GUESS (medium)
+                Opaque_14035ef80_notifyObj* notifyObj = (Opaque_14035ef80_notifyObj*)ExtraDataList_GetInventoryChanges(ownerData);  // src: GUESS (medium)
                 if (notifyObj)
                     InventoryChanges_DuplicateAllItems(notifyObj, owner, (PlayerCharacter*)outValue);
             }

@@ -1,4 +1,4 @@
-// name: AppendStringPairEntry  // src: GUESS (confidence: low) (reserves 0x28-byte array slot via ReserveSlot, copies 8-byte header, then two BSStr fields with defa)
+// name: BSScrapArray<BSPlatform::ContentId>::Add  // src: GUESS (confidence: high) (Reserves a 0x28-byte slot and copies two numbers and two strings, the layout of ContentId)
 // sub_1405ad990: append item to BSTArray-like container (scrap allocator), copy header + two BSStr fields; returns slot index or -1.
 #include "types/_nested.h"
 #include "types/Struct_1405869a0.h"

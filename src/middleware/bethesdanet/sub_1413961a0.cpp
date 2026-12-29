@@ -3,6 +3,7 @@
 // error or, if there is none, connects again.
 #include "bnet_b_fixed_string.h"
 #include "bnet_shared_ptr.h"
+#include "global_names.h"
 
 using Text = bnet::FixedString<512>;
 struct CloseParams {  // bnet::CallbackParams of a callback that gets an error and a text
@@ -44,7 +45,7 @@ static __forceinline void OnClosed(Connection* connection, long long error, cons
     if (error != kStreamEnded && error != 0) {
         bnet_UserData_ReportError(connection, error, message->Get());
     } else if (!connection->isClosing) {
-        bnet_NotificationUser_NotifyError(connection, DAT_141b134a0, kNoMessageId, kTerminated, "Notification internally terminated. Will attempt reconnection");
+        bnet_NotificationUser_NotifyError(connection, kInternalNotificationSystem, kNoMessageId, kTerminated, "Notification internally terminated. Will attempt reconnection");
         bnet_NotificationUser_Reconnect(connection);
     }
 }

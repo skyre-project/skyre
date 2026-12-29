@@ -126,9 +126,9 @@ void bhkRigidBody::AddLinkedObject(bhkConstraint* obj) {
     }
 }
 
-// sub_141059330  name: bhkRigidBody::ForEachChildEntity  // src: GUESS (confidence: low) (loops over unk28 array, calls vt+0x148 per element, filtered by flag bit 2 and chain matches)
+// sub_141059330  name: bhkRigidBody::AddActConToWorld  // src: LE_MAP (matched by reading the code, confidence: high: adds each attached action and constraint of the body to the world; LE map)
 // Loops over a[0..count) at +0x28; when flag bit 2 is set, calls vt+0x148 only for entries whose vt+0x10 chains hit both globals.
-void bhkRigidBody::ForEachChildEntity(bhkWorld* world /* src: GUESS (low) */) {
+void bhkRigidBody::AddActConToWorld(bhkWorld* world /* src: GUESS (low) */) {
     SKD_FN(141059330);
     unsigned index = 0;  // src: GUESS (high) loop index over constraints
     unsigned char flags = *((unsigned char*)&this->world);  // src: GUESS (medium) flag byte at +0x20

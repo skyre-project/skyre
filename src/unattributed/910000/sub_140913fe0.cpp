@@ -35,7 +35,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" StandardItemData* Menu_AddListEntry(void* a, void* b, void* c);  // 140904df0
 extern "C" long long ItemList_WriteSoulLevel(void* a, void* b);  // 140940e50
 extern "C" bool ContainerValidFunc_call(void* a, void* b);  // 140914af0
-extern "C" void sub_1402394c0(InventoryChanges* a, long long b, void* c);
+extern "C" void InventoryChanges_GetEntriesForObject(InventoryChanges* a, long long b, void* c);  // 1402394c0
 extern "C" int DAT_14219e55c;
 
 namespace {
@@ -67,7 +67,7 @@ extern "C" void sub_140913fe0(ItemList* target /* src: GUESS (low) */, Inventory
         else
             formId = BSUntypedPointerHandle_16_10_hNull;
         key = formId;
-        sub_1402394c0(owner, (long long)ctx, &arr);
+        InventoryChanges_GetEntriesForObject(owner, (long long)ctx, &arr);
         void** base = (void**)entries[0];  // src: GUESS (medium)
         void** it = (void**)entries[0];  // src: GUESS (medium)
         unsigned count = sizeBlock[0];  // src: GUESS (medium)

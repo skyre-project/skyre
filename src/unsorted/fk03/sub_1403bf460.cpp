@@ -1,4 +1,4 @@
-// name: SelectEntryBySign  // src: GUESS (confidence: low) (indexes a 24-byte table, returns second field only when kind==2 and val>=0, else first)
+// name: TESNPC::GetMorphNameForSlider  // src: GUESS (confidence: high) (gives the morph name of a face slider by index, the second one for the positive side of two-sided sliders)
 // sub_1403bf460: selects one of two 8-byte fields from 24-byte table DAT_14209c690 by index and sign of a2
 #include <stdint.h>
 #include "global_names.h"  // global names

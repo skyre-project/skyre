@@ -7,14 +7,14 @@
 #include <stdint.h>
 #include <stddef.h>
 
-extern "C" char* sub_14011e4b0(char* self, const char* src);
+extern "C" char* MarketplaceContent_ctor(char* self, const char* src);  // 14011e4b0
 extern "C" void MarketplaceContent_dtor_bdb80(char* self) noexcept;  // 1415bdb80
 extern "C" void MarketplaceContent_assign(void* a, void* b);  // 1415bd0a0
 
 namespace {
 struct Tmp {
     char d[376];
-    __forceinline Tmp(const char* s) { sub_14011e4b0(d, s); }
+    __forceinline Tmp(const char* s) { MarketplaceContent_ctor(d, s); }
     __forceinline ~Tmp() { MarketplaceContent_dtor_bdb80(d); }
 };
 }

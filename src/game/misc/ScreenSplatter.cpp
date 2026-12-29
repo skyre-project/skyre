@@ -38,7 +38,7 @@ struct NiUpdateData;
 struct Node;
 extern "C" long long NiPointer_Release_b29d0(void* a1);  // 1401b29d0
 extern "C" char* NiPointer_InitNull(void* a);  // 14024da60
-extern "C" void* sub_14024db10();
+extern "C" void* BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance();  // 14024db10
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);  // 140ee1940
@@ -191,7 +191,7 @@ struct MainObj {
             spNode.assign(new NodeObj());
             u24 = 0;
 
-            long long* res = reinterpret_cast<long long*>(sub_14024db10());
+            long long* res = reinterpret_cast<long long*>(BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance());
             BSTextureDB_Request(sBloodSplatterAlpha01OPTFilename, res + 1, true, 0, 3, 0, 0);
             BSTextureDB_Request(sBloodSplatterColor01OPTFilename, res, true, 0, 3, 0, 0);
             BSTextureDB_Request(sBloodSplatterFlare01Filename, res + 2, true, 0, 3, 0, 0);
@@ -228,7 +228,7 @@ extern "C" long long BSTextureDB_GetTextureFromHandle(void* texture, void* handl
 extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* object);  // 140eec430
 // hands an object to a table of references
 static __forceinline void LoadTextures() {
-    SplatterTextures* textures = ((SplatterTextures * (*)()) sub_14024db10)();
+    SplatterTextures* textures = ((SplatterTextures * (*)()) BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance)();
     for (int i = 0; i < kTextureCount; ++i) {
         if (textures->isLoaded[i])
             continue;
@@ -289,7 +289,7 @@ static_assert(sizeof(Struct_14024cdd0_uv2Slot) == 0x20, "Struct_14024cdd0_uv2Slo
 }
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" void* sub_140efb480(void** self, unsigned n, int a3);
+extern "C" void* NiGeometryData_AllocateVertices(void** self, unsigned n, int a3);  // 140efb480
 extern "C" void* NiGeometryData_AllocateTextures(void** self, unsigned n, int a3);  // 140efb5f0
 extern "C" void NiAlignedFree_fb660(void** p);  // 140efb660
 extern "C" void NiAlignedFree_fb780(void** p);  // 140efb780
@@ -344,7 +344,7 @@ struct IdxElem {
 
 struct Vec3Buf {
     void* p;
-    __forceinline Vec3Buf(unsigned n) { sub_140efb480(&p, n, 4); }
+    __forceinline Vec3Buf(unsigned n) { NiGeometryData_AllocateVertices(&p, n, 4); }
     __forceinline ~Vec3Buf() { NiAlignedFree_fb660(&p); }
 };
 

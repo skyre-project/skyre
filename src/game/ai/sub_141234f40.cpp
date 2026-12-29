@@ -15,9 +15,9 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_ctor_d25d0(void* self /* src: GUESS (low) */);  // 1411d25d0
 extern "C" char* ZeroInit_0x78(void* buf /* src: GUESS (low) */);  // 141218830
 extern "C" void EmptyDtor(void* self);  // 141218890
-extern "C" char sub_141236100(void* ctx /* src: GUESS (low) */, void* outData /* src: GUESS (low) */, void* scratch /* src: GUESS (low) */);
-extern "C" char sub_141236380(void* ctx /* src: GUESS (low) */, void* outRecord /* src: GUESS (low) */);
-extern "C" long long* sub_141236cd0(void);
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildCorrectionData(void* ctx /* src: GUESS (low) */, void* outData /* src: GUESS (low) */, void* scratch /* src: GUESS (low) */);  // 141236100
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildSelectionData(void* ctx /* src: GUESS (low) */, void* outRecord /* src: GUESS (low) */);  // 141236380
+extern "C" long long* BSTSingletonImplicit_QInstance_36cd0(void);  // 141236cd0
 
 extern "C" char* DAT_143350a00;
 
@@ -93,10 +93,10 @@ extern "C" bool sub_141234f40(void* queryRoot /* src: GUESS (low) */,
     out.f40 = 0;
     out.f48 = 0;
 
-    if (sub_141236380(ctx, &out)) {
-        Opaque_141234f40_cdata* cdata = (Opaque_141234f40_cdata*)sub_141236cd0();  // src: GUESS (low)
+    if (MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildSelectionData(ctx, &out)) {
+        Opaque_141234f40_cdata* cdata = (Opaque_141234f40_cdata*)BSTSingletonImplicit_QInstance_36cd0();  // src: GUESS (low)
         if ((*(bool (**)(void*, OutStruct*, long long*, void**))(*(char**)handler + 0x8))(handler, &out, (long long*)cdata, obj50.data)) {
-            res = sub_141236100(ctx, obj50.data, obj20.data) != 0;
+            res = MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildCorrectionData(ctx, obj50.data, obj20.data) != 0;
             if (res) {
                 (*(void (**)(void*, char**, char*, char*))(*(char**)handler + 0x18))(handler, obj20.str, obj20.data, (char*)&idleBase->unk28);
             } else {

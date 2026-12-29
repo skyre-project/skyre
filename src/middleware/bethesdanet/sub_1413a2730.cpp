@@ -55,7 +55,7 @@ extern "C" char DAT_141836cb0[];  // "false"
 
 extern "C" char* sub_1413a2730(Struct_14134dc00* self, SharedPtr* a2, unsigned long long a3, void* a4, Flags* a5, SharedPtr* a6) {
     bnet_Request_ctor_d39a0(self, 0x13, "/wallet/serverless/credit", 1, 0, 0);
-    self->unk00 = DAT_141b01ef0;
+    self->unk00 = bnet_Wallet_ServerlessRequest_Base_vftable;
     char* json = (char*)&self->unk21FB8;
     JsonWriter_ctor_ffec0(json);
     self->unk23028 = a6->ptr;

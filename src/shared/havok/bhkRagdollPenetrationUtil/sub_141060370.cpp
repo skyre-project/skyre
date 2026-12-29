@@ -1,4 +1,4 @@
-// name: bhkRagdollPenetrationUtil::ClearPenetrationFlags  // src: GUESS (confidence: low) (walks index list, clears bit 14 of body tag, calls sub_141047b20/ba0 per body)
+// name: bhkRagdollPenetrationUtil::ConstrainedSystem::ResetCollisionFilters  // src: LE_MAP (matched by reading the code, confidence: high: clears collision filter bit 14 on every body of the system; LE map)
 // sub_141060370 -- walk the int-index list at self+0x30 (count at the +0x40 table's +0x30): each index resolves
 // through the pointer table at +0x10 to an entry whose +0x18 object carries a tag at +0x4c; when bit 14 is set the
 // tag-cleared word (& 0xffffbfff) is written to the sub-record +0x2c via sub_141047b20 / sub_141047ba0.

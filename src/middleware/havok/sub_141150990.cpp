@@ -54,14 +54,14 @@ extern "C" long long sub_141150990(Struct_141150990_a1* a1) {
     a1->unk40 = 0x7F7FFFEE;
     a1->unk44 = 0;
     a1->unk48 = 0;
-    if (DAT_14333ae40 > tls->unk2A08) {
-        crt_Init_thread_header(&DAT_14333ae40);
-        if (DAT_14333ae40 == -1) {
-            *(long long*)DAT_14333ae30 = 0;
-            ((Struct_141150990_DAT_14333ae30*)DAT_14333ae30)->unk08 = 0;
-            crt_Init_thread_footer(&DAT_14333ae40);
+    if (hkgpMeshBase_Edge_null_guard > tls->unk2A08) {
+        crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
+        if (hkgpMeshBase_Edge_null_guard == -1) {
+            *(long long*)hkgpMeshBase_Edge_null_e = 0;
+            ((Struct_141150990_DAT_14333ae30*)hkgpMeshBase_Edge_null_e)->unk08 = 0;
+            crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
         }
     }
-    *(__m128i*)&a1->unk50[0] = *(const __m128i*)DAT_14333ae30;
+    *(__m128i*)&a1->unk50[0] = *(const __m128i*)hkgpMeshBase_Edge_null_e;
     return (long long)a1;
 }

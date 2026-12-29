@@ -1,4 +1,4 @@
-// name: GArrayDataBase<GFxAmpSourceLineStats>::Reserve  // src: GUESS (confidence: low) (allocates, moves or frees the block of 16-byte elements for a new capacity)
+// name: GArrayDataBase<GFxAmpMovieInstructionStats::InstructionTimePair>::Reserve  // src: GUESS (confidence: high) (0x10-byte items of offset and time, in a record with three numbers before the array)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140deb120: cloned from sub_140d81e50 (same instruction shape; address references re-pointed by shapeclone.py)
 #include "types/GMemoryHeap.h"

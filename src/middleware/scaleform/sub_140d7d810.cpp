@@ -1,6 +1,7 @@
 // name: GVClass_141a2e140::`scalar deleting destructor'  // src: GUESS (confidence: high) (slot 0 of vtable 141a2e140, a class whose name is not known)
 // Destroys an object that has told its owner about itself: it takes that back and then drops its members.
 #include "gfx_object.h"
+#include "global_names.h"
 
 namespace {
 struct Owner {
@@ -30,7 +31,7 @@ extern "C" char DAT_141a2e140[], DAT_141a2dc10[], DAT_141a2dc50[];
 extern "C" Object_141a2e140* sub_140d7d810(Object_141a2e140* self, unsigned flags) {
     self->vtbl = DAT_141a2e140;
     self->owner->SetListener(nullptr);
-    self->secondVtbl = DAT_141a2dc10;
+    self->secondVtbl = GMemoryHeap_LimitHandler_vftable;
     gfx::ReleaseLocal(self->unk28);
     gfx::ReleaseShared(self->unk20);
     gfx::ReleaseShared(self->unk18);

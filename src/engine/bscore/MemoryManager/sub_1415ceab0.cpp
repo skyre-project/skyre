@@ -23,7 +23,7 @@ static_assert(offsetof(Struct_1415ceab0_entry, flag60) == 0x60, "flag60 offset")
 static_assert(offsetof(Struct_1415ceab0_entry, size64) == 0x64, "size64 offset");
 }
 
-extern "C" void* sub_1415cffd0(int kind /* src: GUESS (low) */, void* data /* src: GUESS (low) */, int zero /* src: GUESS (low) */, unsigned int size /* src: GUESS (low) */);
+extern "C" void* RequestMarketplaceCategoryItems(int kind /* src: GUESS (low) */, void* data /* src: GUESS (low) */, int zero /* src: GUESS (low) */, unsigned int size /* src: GUESS (low) */);  // 1415cffd0
 
 extern "C" unsigned int DAT_14369adc0;  // number of entries in the table
 extern "C" void** DAT_14369adb0;  // the table of entry pointers
@@ -42,5 +42,5 @@ extern "C" void* sub_1415ceab0(void) {
     void* data = found;
     if (found->capacity >= 0x10)
         data = found->heapOrInline;
-    return sub_1415cffd0(found->kind, data, 0, found->size64);
+    return RequestMarketplaceCategoryItems(found->kind, data, 0, found->size64);
 }

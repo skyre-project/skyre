@@ -66,7 +66,7 @@ extern "C" Struct_1414595e0_result* sub_1414595e0(Struct_1414595e0_holder* sourc
                                                   Struct_1414595e0_result* result /* src: GUESS (high) */) {
     Struct_1414595e0_clone* clone = (Struct_1414595e0_clone*)g_bnet_ModDetails_dtor_pItem(0xB0);
 
-    KeepStore<void*>(&clone->vtable, &DAT_141b10480);
+    KeepStore<void*>(&clone->vtable, &bnet_CustomData_Value_vftable);
     clone->handle = source->handle;
     clone->vtable = &vtbl_141b1a888;
 

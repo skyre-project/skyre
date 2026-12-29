@@ -3,7 +3,7 @@
 // copied, the embedded std::vector (+0x28..+0x40) is moved (source emptied), then the tail fields copied;
 // finishes with sub_14013c6e0(end,end) (empty backout destroy) and returns the new end.
 struct Opaque_14013cf00_unusedArg;
-extern "C" void sub_14013c6e0(void* first, void* last);
+extern "C" void UI_MarkdownText_DestroyRecordRange(void* first, void* last);  // 14013c6e0
 
 namespace {
 struct Rec {
@@ -50,6 +50,6 @@ extern "C" Rec* sub_14013cf00(Opaque_14013cf00_unusedArg*, Rec* first, Rec* last
       s++;
     } while (s != last);
   }
-  sub_14013c6e0(d, d);
+  UI_MarkdownText_DestroyRecordRange(d, d);
   return d;
 }

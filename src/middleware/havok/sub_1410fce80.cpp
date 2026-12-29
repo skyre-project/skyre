@@ -4,6 +4,7 @@
 #include "havok_array_size.h"
 #include "havok_error.h"
 #include "havok_hull_edges.h"
+#include "global_names.h"
 
 using namespace havok;
 using PointArray = clib::hkArrayOf<__m128>;
@@ -70,7 +71,7 @@ extern "C" bool* sub_1410fce80(HullImpl* self, bool* result, const PointArray* p
     using namespace hksimd;
     const bool hadIndices = self->hasIndices;
     const bool hadMassProperties = self->hasMassProperties;
-    __m128 transform[4] = {DAT_14325bac0[0], DAT_14325bac0[1], DAT_14325bac0[2], DAT_14325bac0[3]};
+    __m128 transform[4] = {hkMatrix4Identity[0], hkMatrix4Identity[1], hkMatrix4Identity[2], hkMatrix4Identity[3]};
     bool isContained = true;
     bool isChanged = false;
     const int maxSteps = points->size + kMoreSteps;

@@ -159,7 +159,7 @@ struct MiddleHighProcessData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140733340
-    SKD_METHOD void ResetEntryTable();                  // sub_1407338f0
+    SKD_METHOD void ClearAnimationSets();                  // sub_1407338f0
     SKD_METHOD __int64 ClearNodeList();                 // sub_140733e40
     SKD_METHOD void ReleaseEntryTable();                // sub_140733f00
     SKD_METHOD MiddleHighProcessData* Construct_140732de0(); // sub_140732de0

@@ -1,4 +1,4 @@
-// name: BSTArray_PushBackQword  // src: GUESS (confidence: low) (reserves a slot via ReserveSlot, stores 8-byte value, returns index)
+// name: BSTArray::Add  // src: GUESS (confidence: medium) (reserves a slot, stores an 8-byte value and returns its index; used to add event sinks)
 // BSTArray-style slot reserve via sub_140ce0a20 (inline BSTArrayAllocatorFunctor), stores *a2 into slot; returns slot index or -1. (src: GUESS (low))
 #include "types/_nested.h"
 #include "skd_ints.h"

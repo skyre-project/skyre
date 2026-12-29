@@ -13,7 +13,7 @@ struct Item {
 };
 static_assert(sizeof(Item) == 0x178, "Item layout");
 extern "C" void std_vector_dtor_8a070(msvc::Vector<Content>* self);  // 14128a070: destructor
-extern "C" void sub_1412893f0(Content* self);  // destructor
+extern "C" void BSPlatform_CatalogItem_dtor(Content* self);  // 1412893f0: destructor
 
 extern "C" void sub_141289160(msvc::Vector<Item>* self) {
     if (!self->first)
@@ -21,7 +21,7 @@ extern "C" void sub_141289160(msvc::Vector<Item>* self) {
     for (Item* item = self->first; item != self->last; ++item) {
         std_vector_dtor_8a070(&item->contents);
         FreeBlockAndNull(&item->name);
-        sub_1412893f0(&item->content);
+        BSPlatform_CatalogItem_dtor(&item->content);
     }
     self->Tidy();
 }

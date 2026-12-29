@@ -82,7 +82,7 @@ static_assert(sizeof(Struct_14026c600_childNode) == 0x128, "Struct_14026c600_chi
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" TESTexture* TESTexture_ctor(char* self);  // 1401f2950
-extern "C" void sub_14026ab40(char* self);
+extern "C" void EffectShaderData_SetDefaults(char* self);  // 14026ab40
 extern "C" char DAT_141810b78[];
 extern "C" void TESTexture_dtor_f2a20(void** self);  // 1401f2a20
 extern "C" void TESForm_dtor_e3350(TESForm* self);  // 1401e3350
@@ -93,7 +93,7 @@ extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESTexture_LoadTextureChunk(void* self, TESFile* rec);  // 1401f3100
 extern "C" void TESEffectShader_SwapEndian(char* p);  // 14026ad90
 extern "C" unsigned int OldEffectShaderFlags_MapShaderFlag(unsigned int mask);  // 14026d190
-extern "C" unsigned int sub_14026d2a0(unsigned int mask);
+extern "C" unsigned int OldEffectShaderFlags_MapParticleFlag(unsigned int mask);  // 14026d2a0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
@@ -461,7 +461,7 @@ TESEffectShader* TESEffectShader::Construct() {
     *(long long*)&this->data.particleShaderInitialVelocity1 = 0;
     *(long long*)&this->data.particleShaderInitialVelocity3 = 0;
     *(long long*)&this->data.particleShaderAcceleration2 = 0;
-    sub_14026ab40((char*)&this->data);
+    EffectShaderData_SetDefaults((char*)&this->data);
     TESTexture_ctor((char*)&this->fillTexture);
     TESTexture_ctor((char*)&this->particleShaderTexture);
     TESTexture_ctor((char*)&this->holesTexture);
@@ -470,7 +470,7 @@ TESEffectShader* TESEffectShader::Construct() {
     this->cachedParticleShaderProperty = nullptr;
     this->cachedParticleShaderGeometry = nullptr;
     this->formType = 0x55;
-    sub_14026ab40((char*)&this->data);
+    EffectShaderData_SetDefaults((char*)&this->data);
     return this;
 }
 
@@ -551,11 +551,11 @@ bool TESEffectShader::Load(TESFile* mod /* src: GUESS (medium) */) {
                 m = OldEffectShaderFlags_MapShaderFlag(0x80);
                 flags = (b < 0) ? (flags | m) : (flags & ~m);
 
-                m = sub_14026d2a0(1);
+                m = OldEffectShaderFlags_MapParticleFlag(1);
                 flags = (oldFlags & 1) ? (flags | m) : (flags & ~m);
-                m = sub_14026d2a0(2);
+                m = OldEffectShaderFlags_MapParticleFlag(2);
                 flags = ((oldFlags >> 1) & 1) ? (flags | m) : (flags & ~m);
-                m = sub_14026d2a0(4);
+                m = OldEffectShaderFlags_MapParticleFlag(4);
                 flags = ((oldFlags >> 2) & 1) ? (flags | m) : (flags & ~m);
                 this->data.flags = flags;
             }

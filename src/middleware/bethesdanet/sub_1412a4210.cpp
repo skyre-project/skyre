@@ -3,6 +3,7 @@
 // global bnet context DAT_1433516e0) with an empty Callback<void_t, HttpResponseInfo> and drops the future.
 // Returns 0.
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" void BSPlatform_LogStub(const char* fmt, ...);  // 1412b1cf0
 extern "C" void EmptyFunction_919f0(void* p);  // 1412919f0
@@ -70,7 +71,7 @@ extern "C" unsigned int sub_1412a4210(void** self) {
         cb.vtbl = &vtbl_141ad4928;
 
         FutureResult fut;
-        sub_141323400(&fut, DAT_1433516e0, &cb);
+        sub_141323400(&fut, g_BSPlatform_BNetUser, &cb);
     }
     return 0;
 }

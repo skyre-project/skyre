@@ -1,4 +1,4 @@
-// name: ContentQuery::OnPageReceived  // src: GUESS (confidence: low) (collects the results of several operations and reports when all are done)
+// name: BSPlatform::BNet::ContentQuery::OnRequestDone  // src: GUESS (confidence: medium) (adds the found contents, marks the request as done and calls the query's callback after the last one)
 // One operation of a query is done: adds what it found. When none is left, the list is cut to the wanted size and the game is told.
 #include "bs_game_types.h"
 #include "bs_bnet_wait.h"

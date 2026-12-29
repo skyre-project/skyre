@@ -285,10 +285,10 @@ extern "C" void BipedAnim_RecursivelyRemoveAllDecalPlacementVectorDataFromWeapon
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void BipedAnim_RunBiped3DDetach(void*, long long);  // 140217f70
 extern "C" void TaskQueueInterface_QueueBiped3DDetach(long long, void*, long long);  // 140667b50
-extern "C" long long sub_1402887e0(int);
+extern "C" long long WeaponUtils_GetWeaponBoneName(int);  // 1402887e0
 extern "C" int TESObjectREFR_GetRaceShieldBipedObject(long long);  // 1402e5ba0
 extern "C" void GarbageCollector_QueueRelease(long long, void*);  // 14064e070
-extern "C" void sub_14020c650(long long);
+extern "C" void BSModelDB_ReleaseEntry(long long);  // 14020c650
 extern "C" void Free_e3eb0(long long*, long long);  // 140ce3eb0
 extern "C" long long DAT_143242650;
 extern "C" long long DAT_14219e5d0;
@@ -357,7 +357,7 @@ struct SmartPtr {
 }
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" char* BSAutoQueuedResourceCollection_arrow_b3120(char* a1);  // 1401b3120
-extern "C" void sub_1401d1790(void* self, void* obj, void* x);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
 extern "C" unsigned long long TESBipedModelForm_GetFormAsBipedModel(char* a);  // 1401df590
 extern "C" unsigned long long TESModel_QueueTextures(TESModel* a1, char* a2, int a3);  // 1401eb7e0
 extern "C" void sub_14021bd50(char* a1, unsigned a2, QueuedCharacter* a3, long long* a4, int a5);
@@ -800,7 +800,7 @@ extern "C" void TESModelTextureSwap_SwapTextures(TESModelTextureSwap* src, NiNod
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(void* self);  // 14020aea0
 extern "C" NiObject* NiObject_Clone_dc920(NiObject* self, NiCloningProcess* x);  // 140edc920
-extern "C" unsigned char sub_140fde7a0(NiObject* p);
+extern "C" unsigned char BSUtilities_HasMorpherController(NiObject* p);  // 140fde7a0
 extern "C" void BSFadeNode_SetLODMultType(void* a, void* b);  // 1414e6a10
 // 1414e6a10
 namespace {
@@ -825,7 +825,7 @@ static_assert(sizeof(Struct_14021bfa0_form) == 0x18, "Struct_14021bfa0_form layo
 }
 extern "C" void BipedAnim_AddAddonNodes(void* a, void* b, int c, void* d, void* e);  // 14021ca40
 extern "C" NiNode* BipedAnim_ApplySkinnedObjects(BipedAnim* a1, NiNode* a2, int a3, bool a4, char a5, void* a6);  // 14021ce30
-extern "C" void sub_14021f3b0(NiNode* a1, void* a2, void* a3, void* a4, int a5);
+extern "C" void BipedAnim_AttachEquipmentNode(NiNode* a1, void* a2, void* a3, void* a4, int a5);  // 14021f3b0
 extern "C" void BipedAnim_Release(BipedAnim* p);  // 14021fcf0
 extern "C" char str_141b58020[];
 namespace {
@@ -1374,7 +1374,7 @@ struct RelPtr {
 struct Tmp {
     Struct_14021e4d0_o* o;
     // ReleasePooledNodeRef (sub_14020c650)
-    ~Tmp() { ((void (*)(void*))sub_14020c650)(o); }
+    ~Tmp() { ((void (*)(void*))BSModelDB_ReleaseEntry)(o); }
 };
 }
 
@@ -1425,7 +1425,7 @@ void FreeFirstPage(HandleQueue* queue) {
 void DropAllHandles(HandleQueue* queue) {
     if (!queue->count) return;
     do {
-        sub_14020c650((long long)*queue->read);
+        BSModelDB_ReleaseEntry((long long)*queue->read);
         ++queue->read;
         const bool pageIsRead = queue->read >= (void**)&queue->first->next;
         if (pageIsRead) FreeFirstPage(queue);
@@ -1459,7 +1459,7 @@ void UnloadChildren(const unsigned* actorHandle, NiNode* node) {
 // holds one too, the node of that kind may be another one and is emptied as well.
 void UnloadWeapon(BipedAnim* biped, clib::BIPOBJECT* part, NiNode* parent, TESObjectREFR* owner) {
     const int weaponType = (signed char)((TESObjectWEAP*)part->item)->weaponData.animationType;
-    NiNode* const usualParent = ((NiNode * (*)(NiNode*, long long, int)) BSUtilities_GetObjectByName)(biped->root, sub_1402887e0(weaponType), 1);
+    NiNode* const usualParent = ((NiNode * (*)(NiNode*, long long, int)) BSUtilities_GetObjectByName)(biped->root, WeaponUtils_GetWeaponBoneName(weaponType), 1);
     UnloadChildren(&biped->actorRef, parent);
     if (!owner) return;
     const int shieldPart = TESObjectREFR_GetRaceShieldBipedObject((long long)owner);
@@ -1696,7 +1696,7 @@ void BipedAnim::QueueBipedParts(unsigned int flags /* src: GUESS (low) queue fla
 
                     TESModel_QueueTextures(model, (char*)&texQueue, tlsValue);
                     Struct_1401a83d0* modelQueueObj = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120((char*)&modelQueue);  // src: GUESS (low)
-                    sub_1401d1790(modelQueueObj->unk00, slot[2], &params);
+                    TESModelDB_TESQueuedHandles_AddRequest(modelQueueObj->unk00, slot[2], &params);
 
                     unsigned long long formHandle = TESBipedModelForm_GetFormAsBipedModel(slot[0]);  // src: GUESS (low)
                     if (formHandle) {
@@ -1891,8 +1891,8 @@ void BipedAnim::RemoveBipedWeapon(int slotIndex /* src: GUESS (medium) */) {
     }
 }
 
-// sub_14021ad20  name: BipedAnim::SetBipedAmmo  // src: LE_MAP (?SetBipedAmmo@BipedAnim@@QAEXPAVTESAmmo@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.5, 3.1 above the next one)
-void BipedAnim::SetBipedAmmo(TESAmmo* form /* src: GUESS (low) */) {
+// sub_14021ad20  name: BipedAnim::SetBipedAmmo  // src: LE_MAP (matched by reading the code, confidence: high: puts ammo and its model into biped slot 41 after removing the old part; LE map name)
+void BipedAnim::SetBipedAmmo_1ad20(TESAmmo* form /* src: GUESS (low) */) {
     SKD_FN(14021ad20);
     // Only accept non-null forms whose type byte at +0x1a is 0x2a.
     if (form != nullptr && form->formType == 0x2a) {
@@ -2280,7 +2280,7 @@ NiAVObject* BipedAnim::CloneHelmet(void* data__p, BSFadeNode* ref /* src: GUESS 
     ((Struct_14021bde0_d_2*)B.d)->unk30 = 0x3f800000;
     ((Struct_14021bde0_d_2*)B.d)->unk68 = 0;
     NiAVObject* node;  // src: GUESS (medium) node taken from ref; used with raw byte offsets
-    if (sub_140fde7a0(ref) || (node = (NiAVObject*)NiObject_Clone_dc920(ref, (NiCloningProcess*)&outTemp)) == 0)
+    if (BSUtilities_HasMorpherController(ref) || (node = (NiAVObject*)NiObject_Clone_dc920(ref, (NiCloningProcess*)&outTemp)) == 0)
         return nullptr;
     Struct_14021bde0_child* child = (Struct_14021bde0_child*)node->GetRTTI();  // src: GUESS (low)
     if (child) {
@@ -2335,7 +2335,7 @@ void BipedAnim::AttachHelmet(char* extra /* src: GUESS (low) */, NiNode* slotNod
             NiNode* node = BipedAnim_ApplySkinnedObjects((BipedAnim*)self, slotNode, idx, flag, 0, extra);  // src: GUESS (medium)
             if (!node) {
                 node = slotNode;
-                sub_14021f3b0(((BipedAnim*)self)->root, slotNode, 0, &subSelf.p, idx);  // src: GUESS (confidence: medium) (read off the code: member BipedAnim)
+                BipedAnim_AttachEquipmentNode(((BipedAnim*)self)->root, slotNode, 0, &subSelf.p, idx);  // src: GUESS (confidence: medium) (read off the code: member BipedAnim)
             }
             BSStringLocal str;
             ptrdiff_t off = idx * 0x78;

@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1412f6440_v3) == 0x228, "Struct_1412f6440_v3 layout"
 extern "C" void* bnet_CallbackParams_CallbackParams_Copy(void* buf, long long a2);  // 1412bbd10
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" unsigned int sub_1412fe150(char* a);
-extern "C" void sub_1412fd760(int a, void* b, void* c);
+extern "C" void bnet_Library_AddEvent(int a, void* b, void* c);  // 1412fd760
 extern "C" void bnet_CallbackParams_ctor_f54c0(void* a, void* b);  // 1412f54c0
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
@@ -43,7 +43,7 @@ extern "C" long long sub_1412f6440(Struct_1412f6440_a1* self /* src: GUESS (medi
         char* r8 = (char*)response->unk08;
         if (response->unk18 == r8)
             r8 = (char*)&response->unk28;
-        sub_1412fd760(6, response->unk220, r8);
+        bnet_Library_AddEvent(6, response->unk220, r8);
     }
     bnet_CallbackParams_ctor_f54c0(&self->unk80, response);
     long long result = (*(long long (**)(long long))(self->unk08 + 0x8))((long long)&self->unk08);

@@ -15,7 +15,7 @@ extern "C" void BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);
 extern "C" void sub_1405acb00(void* dst, const void* src);
 extern "C" void BSTArray_CopyAssign_ac8c0(void* dst, const void* src);  // 1405ac8c0
 extern "C" void BSTArray_unsigned_int_ctor_acc10(void* dst, const void* src);  // 1405acc10
-extern "C" void sub_1405ac9f0(void* dst, const void* src);
+extern "C" void BSTArray_BSString_ctor(void* dst, const void* src);  // 1405ac9f0
 #define STEP(x) try { x; } catch (...) { throw; }
 #define COPY_STR(OFF)                                                              \
     do {                                                                           \
@@ -24,12 +24,12 @@ extern "C" void sub_1405ac9f0(void* dst, const void* src);
         const char* s_ = *(const char**)(a2 + (OFF));                              \
         STEP(BSString_Set_0d710(a1 + (OFF), s_ ? s_ : str_Empty_19, 0));               \
     } while (0)
-extern "C" void sub_141275170(void*);
+extern "C" void BSPlatform_BSUserContentCollection_dtor(void*);  // 141275170
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct Rec;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" Rec* sub_140ce7930(Rec* self, int id, void* a3, void* a4);
+extern "C" Rec* BSPlatform_ContentVersion_ctor(Rec* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_BSUserContent_Reset_75330(char* a1);  // 141275330
 namespace {
@@ -116,7 +116,7 @@ char* BSPlatform__BSUserContentCollection::BSUserContentCollection(char* a2) {
     STEP(BSTArray_CopyAssign_ac8c0(a1 + 0x138, a2 + 0x138));
     STEP(BSTArray_CopyAssign_ac8c0(a1 + 0x150, a2 + 0x150));
     STEP(BSTArray_unsigned_int_ctor_acc10(a1 + 0x168, a2 + 0x168));
-    STEP(sub_1405ac9f0(a1 + 0x180, a2 + 0x180));
+    STEP(BSTArray_BSString_ctor(a1 + 0x180, a2 + 0x180));
     return a1;
 }
 
@@ -125,7 +125,7 @@ char* BSPlatform__BSUserContentCollection::BSUserContentCollection(char* a2) {
 BSPlatform__BSUserContentCollection* BSPlatform__BSUserContentCollection::BSPlatform_ScalarDeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405ad950);
     BSPlatform__BSUserContentCollection* self /* src: GUESS (medium) */ = this;
-  sub_141275170(self);  // BSPlatform::~BSPlatform (known name); src: GUESS (medium)
+  BSPlatform_BSUserContentCollection_dtor(self);  // BSPlatform::~BSPlatform (known name); src: GUESS (medium)
   // bit 0 requests the sized free of the 0x198-byte object
   if ((flags & 1) != 0)
     operator_delete_sized(self, 0x198);
@@ -157,7 +157,7 @@ BSPlatform__BSUserContentCollection* BSPlatform__BSUserContentCollection::BSUser
     this->unk78.data = nullptr;
     *(uint32_t*)&self->unk78.size = 0;
     // embedded BSPlatformRecord at +0x88
-    sub_140ce7930((Rec*)&self->unk88[0], 0, nullptr, nullptr);
+    BSPlatform_ContentVersion_ctor((Rec*)&self->unk88[0], 0, nullptr, nullptr);
     this->unkA0.data = nullptr;
     *(uint32_t*)&self->unkA0.size = 0;
     BSPlatform_ContentId_ctor_5ac80(&self->unkB0);
@@ -216,8 +216,8 @@ BSPlatform__BSUserContentCollection* BSPlatform__BSUserContentCollection::BSUser
     return self;
 }
 
-// sub_141275170  name: BSPlatform::~BSPlatform  // src: GUESS (confidence: low) (resets vtable first, then releases members in reverse order, a destructor shape; owning class unknow)
-void BSPlatform__BSUserContentCollection::Destruct_141275170() {
+// sub_141275170  name: BSPlatform::BSUserContentCollection::~BSUserContentCollection  // src: GUESS (confidence: high) (sets the BSUserContentCollection vtable and releases all members; its scalar deleting destructor calls it)
+void BSPlatform__BSUserContentCollection::dtor() {
     SKD_FN(141275170);
     BSPlatform__BSUserContentCollection* self /* src: GUESS (high) */ = this;
   // reset vtable to this class's before releasing members

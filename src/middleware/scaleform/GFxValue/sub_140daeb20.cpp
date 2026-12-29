@@ -2,6 +2,7 @@
 // Makes the prototype of ActionScript's Point.
 #include "gfx_local.h"
 #include "gfx_prototype.h"
+#include "global_names.h"
 
 extern "C" char DAT_141a326e0[];  // names and functions: add, clone ...
 extern "C" char DAT_141a327d8[], DAT_141a32820[];  // vtables of GASPointObject
@@ -17,11 +18,11 @@ static_assert(offsetof(PointPrototype, prototypeVtbl) == 0x68 && offsetof(PointP
 
 extern "C" PointPrototype* sub_140daeb20(PointPrototype* self, gfx::StringContext* strings, void* prototype, const gfx::FunctionRef* constructor) {
     GASObject_ctor_10ff0(self, strings);
-    self->vtbl = DAT_141a327d8;
-    self->interfaceVtbl = DAT_141a32820;
+    self->vtbl = GASPointObject_vftable;
+    self->interfaceVtbl = GASPointObject_vftable_GASObjectInterface;
     GASObject_Set_proto(&self->interfaceVtbl, strings, prototype);
     self->InitPrototypePart();
-    self->SetVtables({DAT_141a328c8, DAT_141a32910, DAT_141a329b8});
+    self->SetVtables({GASPrototype_GASPointObject_GASEnvironment_vftable, GASPrototype_GASPointObject_GASEnvironment_vftable_20, GASPrototype_GASPointObject_GASEnvironment_vftable_68});
     GASObject_SetConstMemberRaw(&self->prototypeVtbl, self, strings, constructor);
 
     self->SetVtables({DAT_141a329c0, DAT_141a32a08, DAT_141a32ab0});

@@ -26,7 +26,7 @@ struct Opaque_141488420_lockGuard;
 struct ScrapArray;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" unsigned char BSTScrapHashMap_Find_8d460(void* a, void* b, void* c);  // 14148d460
 extern "C" long long BSTArray_BSTSmartPointer_BSScript_Object_CopyFromSet(void* a, void* b);  // 14148c050
@@ -59,7 +59,7 @@ extern "C" unsigned int sub_141488420(BSScript__ObjectBindPolicy* self /* src: G
         if (count) {
             s64 remaining = count;  // src: GUESS (medium)
             do {
-                sub_140630200((int*)*scriptHandles++);
+                BSScript_BoundScript_DecRef((int*)*scriptHandles++);
                 --remaining;
             } while (remaining);
         }
@@ -75,7 +75,7 @@ extern "C" unsigned int sub_141488420(BSScript__ObjectBindPolicy* self /* src: G
         if (BSTScrapHashMap_Find_8d460(&self->attachedScripts, &keyCopy, callOut))
             BSTArray_BSTSmartPointer_BSScript_Object_CopyFromSet(callOut, scrap);
         if (*(int*)callOut == 1)
-            sub_140630200((int*)callOut[1]);
+            BSScript_BoundScript_DecRef((int*)callOut[1]);
         volatile long* owner = (volatile long*)lockGuard;  // src: GUESS (medium)
         if (owner) {
             _mm_lfence();

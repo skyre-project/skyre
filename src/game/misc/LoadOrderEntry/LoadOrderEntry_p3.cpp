@@ -184,7 +184,7 @@ struct Rect {
 }
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
-extern "C" UIImageTextureSlot* sub_1415e3c30(unsigned long long key);
+extern "C" UIImageTextureSlot* RecordCache_GetTexture(unsigned long long key);  // 1415e3c30
 extern "C" char vtbl_141b59880[];
 extern "C" __m128 DAT_141b5c3b0;
 extern "C" __m128 DAT_141b5c3e0;
@@ -233,11 +233,11 @@ extern "C" const char DAT_141b58020;
 extern "C" const float DAT_141b5beb4;
 extern "C" const __m128 DAT_141b5c180;
 extern "C" const __m128 DAT_141b5c470;
-extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" UI_Text3* UI_Text3_ctor(void* self, void* a2, Str s, void* a4, const Rect_1416007d0* r);
-extern "C" char* UI_image_ctor(char* self, void* a2);
-extern "C" void sub_141600640(void* a, char* o, void* b, int v);
+extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" UI_Text3* UI_Text3_ctor(void* self, void* a2, Str s, void* a4, const Rect_1416007d0* r);  // 1415e8bd0
+extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
+extern "C" void LoadOrderEntry_SetupText(void* a, char* o, void* b, int v);  // 141600640
 namespace {
 
 struct MapNode {
@@ -373,7 +373,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
             texW = tex->unk08;
         }
     } else {
-        UIImageTextureSlot* tex = sub_1415e3c30(((Struct_1415fff20_unkA0*)this->unkA0)->unk100);
+        UIImageTextureSlot* tex = RecordCache_GetTexture(((Struct_1415fff20_unkA0*)this->unkA0)->unk100);
         elem78 = this->unk78;
         elem78->unkB0 = tex;
         if (tex) {
@@ -595,10 +595,10 @@ not_found_1:
         this->unk70 = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectD);
     }
 
-    sub_141600640(nullptr, (char*)this->unk58, nullptr, 0x52);
-    sub_141600640(nullptr, (char*)this->unk60, nullptr, 0x42);
-    sub_141600640(nullptr, (char*)this->unk68, nullptr, 0x42);
-    sub_141600640(nullptr, (char*)this->unk70, nullptr, 0x35);
+    LoadOrderEntry_SetupText(nullptr, (char*)this->unk58, nullptr, 0x52);
+    LoadOrderEntry_SetupText(nullptr, (char*)this->unk60, nullptr, 0x42);
+    LoadOrderEntry_SetupText(nullptr, (char*)this->unk68, nullptr, 0x42);
+    LoadOrderEntry_SetupText(nullptr, (char*)this->unk70, nullptr, 0x35);
 
     ImgCtrl* img1 = new ImgCtrl(((char*)this));
     this->unk88 = img1;

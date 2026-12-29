@@ -111,7 +111,7 @@ static_assert(sizeof(Struct_141053470_body) == 0x30, "Struct_141053470_body layo
 }
 
 extern "C" float DAT_1417fde5c;
-static const float DAT_141a7dbd0 = 14.2874994f;  // not in initdata: value read from the exe
+static const float kHavokScaleTimes1000 = 14.2874994f;  // not in initdata: value read from the exe
 extern "C" float DAT_141b5bf70;
 extern "C" float DAT_1417f423c;
 extern "C" char DAT_1420bce00[];
@@ -124,7 +124,7 @@ extern "C" void* DecalCaster_GetInstance(float r, char create);  // 14105e1d0
 extern "C" void SetDecalSprayCollisionMask(void* a1, int a2);  // 14105df00
 extern "C" void DecalCaster_GetPenetrations(char* self, char* obj, float* v, void** p4);  // 14105e0a0
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, char* self, int key);  // 141047d80
-extern "C" unsigned long long sub_141048090(char* self, int key);
+extern "C" unsigned long long bhkWorldObject_GetAVObject_48090(char* self, int key);  // 141048090
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
 namespace {
@@ -193,9 +193,9 @@ extern "C" void sub_141053470(char* a1, float* a2, float* a3, Struct_141053470_a
     float y0 = a2[1] * kFloat_0p0142875;
     float z0 = a2[2] * kFloat_0p0142875;
     *(__m128*)((Struct_141053470_in*)in)->unk00 = _mm_set_ps(0.0f, z0, y0, x0);
-    float x1 = a3[0] * DAT_141a7dbd0;
-    float y1 = a3[1] * DAT_141a7dbd0;
-    float z1 = a3[2] * DAT_141a7dbd0;
+    float x1 = a3[0] * kHavokScaleTimes1000;
+    float y1 = a3[1] * kHavokScaleTimes1000;
+    float z1 = a3[2] * kHavokScaleTimes1000;
     __m128 to = _mm_set_ps(0.0f, z1, y1, x1);
     *(__m128*)((Struct_141053470_in*)in)->unk90 = to;
     void* world = DecalCaster_GetInstance(kFloat_256, 1);
@@ -252,7 +252,7 @@ extern "C" void sub_141053470(char* a1, float* a2, float* a3, Struct_141053470_a
                         target = (Struct_141053470_target*)((Struct_141053470_x*)(*r))->unk10;
                     } else {
                         char* c = rb->unk18;
-                        if (c) target = (Struct_141053470_target*)sub_141048090(c, 0);
+                        if (c) target = (Struct_141053470_target*)bhkWorldObject_GetAVObject_48090(c, 0);
                     }
                 }
             } else {
@@ -261,7 +261,7 @@ extern "C" void sub_141053470(char* a1, float* a2, float* a3, Struct_141053470_a
                 if (!rb) continue;
                 char* c = rb->unk18;
                 if (!c) continue;
-                target = (Struct_141053470_target*)sub_141048090(c, 0);
+                target = (Struct_141053470_target*)bhkWorldObject_GetAVObject_48090(c, 0);
                 if (!target) continue;
                 unsigned long long t2 = target->unk30;
                 if (t2) target = (Struct_141053470_target*)t2;

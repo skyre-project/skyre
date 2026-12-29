@@ -1,4 +1,4 @@
-// name: NavcutQuadPool_AllocNode  // src: GUESS (confidence: low) (chunked 0x5000-byte pool with free list; 0x50 node initialised; sole named caller is BuildNavcutQuad)
+// name: BSNavmeshObstacleCutter::CreateEdge  // src: LE_MAP (matched by reading the code, confidence: high: allocates an edge node from two vertices and an edge type)
 #include "skd_ints.h"
 
 namespace {

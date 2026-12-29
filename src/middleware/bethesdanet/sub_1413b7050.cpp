@@ -10,7 +10,7 @@ extern "C" void* DAT_143356370;
 
 extern "C" void sub_1413b7050(Struct_141328320* p) {
     if (p) {
-        p->unk00 = DAT_141b04770;
+        p->unk00 = bnet_HttpRequest_SessionAuthResult_vftable;
         void (*v2)(void*) = *(void (**)(void*))(&p->unk23030);
         if (v2)
             v2(p->unk23028);

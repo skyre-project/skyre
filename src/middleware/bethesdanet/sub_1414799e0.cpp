@@ -1,6 +1,7 @@
 // name: destructor  // src: GUESS (confidence: medium) (detaches the observer, destroys the members in reverse order and ends with the base class's vtable)
 // Destroys an operation that other threads may still point to.
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct Tracked {  // an object that pointers to it are told about when it goes away
     const void* vtbl;                   // 00
@@ -33,7 +34,7 @@ extern "C" void sub_1414799e0(Operation* self) {
     if (self->unkF8)
         self->deleteUnkF8(self->unkF8);
     self->text.FreeBlock();
-    self->tracked.vtbl = DAT_141ae8920;
+    self->tracked.vtbl = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach(&self->tracked);
-    self->vtbl = DAT_141afd3e0;
+    self->vtbl = bnet_Job_vftable;
 }

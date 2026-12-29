@@ -18,12 +18,12 @@ struct Struct_141491e50_result {
 };
 static_assert(sizeof(Struct_141491e50_result) == 0x8, "Struct_141491e50_result layout");
 }
-extern "C" unsigned long long* sub_141496840(void* self, const char* key);
+extern "C" unsigned long long* BSScript_ObjectTypeInfo_FindLinkedUserFlag(void* self, const char* key);  // 141496840
 
 extern "C" char sub_141491e50(Struct_141492010* self /* src: GUESS (high) */, Struct_141491e50_key* key /* src: GUESS (medium) */, bool notFinal /* src: GUESS (low) */) {
     unsigned flags = self->unk20 & 3;  // src: GUESS (medium)
     if (flags == 3 || (!notFinal && flags == 2)) {
-        Struct_141491e50_result* result = (Struct_141491e50_result*)sub_141496840(self, (const char*)key->unk00);  // src: GUESS (medium)
+        Struct_141491e50_result* result = (Struct_141491e50_result*)BSScript_ObjectTypeInfo_FindLinkedUserFlag(self, (const char*)key->unk00);  // src: GUESS (medium)
         if (result)
             return result->unk00 & 1;
     }

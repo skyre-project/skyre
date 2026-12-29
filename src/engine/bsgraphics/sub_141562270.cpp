@@ -14,7 +14,7 @@ struct Opaque_141562270_resolved;
 struct Opaque_141562270_resolved2;
 extern "C" bool sub_141521170(void* a);
 extern "C" NiAlphaProperty* BSRenderPass_GetAlphaProperty(BSRenderPass* a);  // 141555400
-extern "C" void sub_141578ad0(BSShader* a, char* b, char* c, unsigned char d);
+extern "C" void BSShader_ApplyAlphaPropertyState(BSShader* a, char* b, char* c, unsigned char d);  // 141578ad0
 extern "C" void sub_141578930(BSShader* a, const NiAlphaProperty* b, const char* c);
 extern "C" char* DAT_1434364f0;
 
@@ -23,7 +23,7 @@ extern "C" long long sub_141562270(Struct_141560a30* ctx /* src: GUESS (low) */,
         // flag bit 2 gates a notify unless the helper says otherwise
         if ((flags & 4) != 0 && !sub_141521170((char*)(unsigned long long)ctx->unk18)) {
             Opaque_141562270_resolved* resolved /* src: GUESS (low) */ = (Opaque_141562270_resolved*)BSRenderPass_GetAlphaProperty((BSRenderPass*)ctx);
-            sub_141578ad0(shader, (char*)resolved, (char*)ctx->unk08, notify);
+            BSShader_ApplyAlphaPropertyState(shader, (char*)resolved, (char*)ctx->unk08, notify);
         }
         if (notify && BSRenderPass_GetAlphaProperty((BSRenderPass*)ctx)) {
             Opaque_141562270_resolved2* resolved2 /* src: GUESS (low) */ = (Opaque_141562270_resolved2*)BSRenderPass_GetAlphaProperty((BSRenderPass*)ctx);

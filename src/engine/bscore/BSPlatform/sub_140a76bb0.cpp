@@ -1,4 +1,4 @@
-// name: RemoveNamedEntryFromArray  // src: GUESS (confidence: low) (case-insensitive compare of +0x98 name fields, removes array slot via memmove, optionally frees 0xb0)
+// name: RemoveInstalledContentEntry  // src: GUESS (confidence: medium) (finds the entry with the same name at 98 in the array, closes the gap and frees the entry when asked)
 #include "types/BSPlatformNamedEntryArray.h"
 #include "types/Struct_140a6b3e0.h"
 #include <string.h>

@@ -41,12 +41,12 @@ static_assert(sizeof(Struct_1407d9890_rec) == 0x50, "Struct_1407d9890_rec layout
 }
 struct AnimationFileManagerSingleton;
 extern "C" char* sub_1407d7a80(char* a);
-extern "C" void AnimationEventHandlers_InitSDM();
+extern "C" void AnimationEventHandlers_InitSDM();  // 1407c89f0
 extern "C" void sub_1407c7130(char* a, char* b);
-extern "C" char* BSDirectAtModifierInterface_ctor(char* a);
-extern "C" char* BSPassByTargetTriggerModifierInterface_ctor(char* a);
+extern "C" char* BSDirectAtModifierInterface_ctor(char* a);  // 1407db580
+extern "C" char* BSPassByTargetTriggerModifierInterface_ctor(char* a);  // 1407dba40
 extern "C" char* sub_1407dbc80(char* a);
-extern "C" char* BSRagdollContactListenerModifierInterface_ctor(char* a);
+extern "C" char* BSRagdollContactListenerModifierInterface_ctor(char* a);  // 1407dc930
 extern "C" char sub_1407d9be0();
 extern "C" char* DAT_143243eb8;
 extern "C" char DAT_143252830[];
@@ -97,11 +97,11 @@ struct Opaque_1407da500_fn;
 struct Obj;
 struct ScrapArray;
 extern "C" void* DAT_1431e09f8;
-extern "C" unsigned char sub_140543cd0(void* self, BSAnimationGraphManager* p2, void* p3, void* p4);
-extern "C" void* AnimationFileManagerSingleton_RequestAnimationSet_e75d0(AnimationFileManagerSingleton* self, int id, void* src, int key, void* fn, AIProcess* ctx0, void* ctx1, bool limited);
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
+extern "C" unsigned char AnimationSetDataSingleton_GetAnimationSet(void* self, BSAnimationGraphManager* p2, void* p3, void* p4);  // 140543cd0
+extern "C" void* AnimationFileManagerSingleton_RequestAnimationSet_e75d0(AnimationFileManagerSingleton* self, int id, void* src, int key, void* fn, AIProcess* ctx0, void* ctx1, bool limited);  // 140be75d0
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 // 140ce11f0
 namespace {
 // Scratch BSScrapArray as one 0x20-byte object: callees use its address and read capacity/size at +0x10/+0x18.
@@ -125,10 +125,10 @@ struct Struct_1407dada0_outSlot {
 static_assert(sizeof(Struct_1407dada0_outSlot) == 0x8, "Struct_1407dada0_outSlot layout");
 }
 extern "C" char DAT_141829910[];
-extern "C" void IAnimationStreamRead_dtor(void* a);
-extern "C" void AnimationFileManagerSingleton_CancelRequest(void* self, void* arg);
+extern "C" void IAnimationStreamRead_dtor(void* a);  // 1407d92c0
+extern "C" void AnimationFileManagerSingleton_CancelRequest(void* self, void* arg);  // 140be7920
 extern "C" long long sub_140be83e0(void* a);
-extern "C" void* AnimationFileManagerSingleton_LoadRequest(void* self, int a2, void* a3, AIProcess* a4, void* a5, void* a6);
+extern "C" void* AnimationFileManagerSingleton_LoadRequest(void* self, int a2, void* a3, AIProcess* a4, void* a5, void* a6);  // 140be82c0
 // 140be82c0
 namespace {
 struct StreamHold {
@@ -278,7 +278,7 @@ void* BGSAnimationSystemUtils::RequestAnimationSet(void* owner /* src: GUESS (lo
     scratch.data = 0;
     scratch.cap = 0;
     BSTArrayBase_ctor(&scratch.size);
-    sub_140543cd0(g_AnimationSetDataSingleton_ctor_ptr, ctx, owner, &scratch);
+    AnimationSetDataSingleton_GetAnimationSet(g_AnimationSetDataSingleton_ctor_ptr, ctx, owner, &scratch);
     Obj* result = (Obj*)AnimationFileManagerSingleton_RequestAnimationSet_e75d0((AnimationFileManagerSingleton*)(*(void**)&g_pAnimationFileManagerSingleton), id, &scratch, key, fn, ctx0, ctx1, limited);  // src: GUESS (medium)
     if (scratch.data) {
         BSScrapArrayAllocator_Deallocate(&scratch);

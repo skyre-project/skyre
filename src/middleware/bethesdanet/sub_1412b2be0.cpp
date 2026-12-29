@@ -1,5 +1,6 @@
 // name: BSPlatform::BSAsyncRequestMap::Wait  // src: GUESS (confidence: medium) (finds the request of a key under the lock, waits for its end and takes it out of the map)
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412b2be0_val: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -33,7 +34,7 @@ extern "C" long long bnet_AsyncOperationProxy_GetResult(void*);  // 1412ed840
 extern "C" void bnet_Pump(void);  // 141291040
 namespace {
 __forceinline TNode* lower_bound(unsigned long long key) {
-    TNode* head = DAT_1433516e8;
+    TNode* head = g_BSAsyncRequestMap;
     TNode* n = head->parent;
     TNode* best = head;
     while (!n->isnil) {
@@ -50,17 +51,17 @@ __forceinline TNode* lower_bound(unsigned long long key) {
 }
 extern "C" unsigned sub_1412b2be0(unsigned long long key) {
     if (key != (unsigned long long)-1) {
-        EnterCriticalSection(DAT_1433516f8);
+        EnterCriticalSection(g_BSAsyncRequestMap_Lock);
         TNode* it = lower_bound(key);
-        if (it == DAT_1433516e8) {
-            LeaveCriticalSection(DAT_1433516f8);
+        if (it == g_BSAsyncRequestMap) {
+            LeaveCriticalSection(g_BSAsyncRequestMap_Lock);
             return 2;
         }
         unsigned spins = 0;
         for (;;) {
             if (!it->val) break;
             if (bnet_AsyncOperationProxy_GetResult((it->val)->unk08) != 0x2000000000007LL) break;
-            LeaveCriticalSection(DAT_1433516f8);
+            LeaveCriticalSection(g_BSAsyncRequestMap_Lock);
             unsigned long d;
             if (spins < 10000) {
                 _ReadWriteBarrier();
@@ -70,11 +71,11 @@ extern "C" unsigned sub_1412b2be0(unsigned long long key) {
                 d = 1;
             Sleep(d);
             bnet_Pump();
-            EnterCriticalSection(DAT_1433516f8);
+            EnterCriticalSection(g_BSAsyncRequestMap_Lock);
             it = lower_bound(key);
-            if (it == DAT_1433516e8) break;
+            if (it == g_BSAsyncRequestMap) break;
         }
-        LeaveCriticalSection(DAT_1433516f8);
+        LeaveCriticalSection(g_BSAsyncRequestMap_Lock);
         return 0;
     }
     return 1;

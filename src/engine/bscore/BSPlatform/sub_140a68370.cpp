@@ -15,18 +15,18 @@ struct Struct_140a68370_self {
 static_assert(sizeof(Struct_140a68370_self) == 0x30, "Struct_140a68370_self layout");
 }
 extern "C" BSPlatformNamedEntry* FindEntryByName_76ee0(const char* a, void* b);  // 140a76ee0
-extern "C" char sub_140a77390(void* p, char z);
-extern "C" void sub_140a76bb0(void* p, BSPlatformNamedEntryArray* q, char b);
-extern "C" long long sub_140a6a940(void* a);
+extern "C" char SetContentEntryEnabled(void* p, char z);  // 140a77390
+extern "C" void RemoveInstalledContentEntry(void* p, BSPlatformNamedEntryArray* q, char b);  // 140a76bb0
+extern "C" long long RefreshActivePlugins(void* a);  // 140a6a940
 
 extern "C" __int64 sub_140a68370(Struct_140a6aac0* self /* src: GUESS (medium) */, void* container /* src: GUESS (low) */) {
     BSPlatformNamedEntry* found = FindEntryByName_76ee0((const char*)container, ((Struct_140a68370_self*)self)->unk10);  // src: GUESS (medium)
     if (!found) {
         // Fall back to the second key at +0x28.
         found = FindEntryByName_76ee0((const char*)container, ((Struct_140a68370_self*)self)->unk28);
-        if (!found) return sub_140a6a940(self);
+        if (!found) return RefreshActivePlugins(self);
     }
-    sub_140a77390(found, 0);
-    sub_140a76bb0(found, (BSPlatformNamedEntryArray*)((Struct_140a68370_self*)self)->unk10, true);
-    return sub_140a6a940(self);
+    SetContentEntryEnabled(found, 0);
+    RemoveInstalledContentEntry(found, (BSPlatformNamedEntryArray*)((Struct_140a68370_self*)self)->unk10, true);
+    return RefreshActivePlugins(self);
 }

@@ -378,7 +378,7 @@ extern "C" NiObject* NiObject_ctor(void** self);  // 140edcbc0
 extern "C" float NiTransform_MakeIdentity(char* a);  // 140ef5b60
 extern "C" void sub_141073a30(char* self);
 extern "C" void BSTStringHashMap_Insert(void* map, void* key, void* val, void* out);  // 141079e20
-extern "C" unsigned int sub_14107a030(NiObject* a1, char* a2);
+extern "C" unsigned int BSVisit_TraverseScenegraphAVObjects_7a030(NiObject* a1, char* a2);  // 14107a030
 extern "C" unsigned char CheckMapperForWarnings(void* a1, void* a2);  // 14107b650
 extern "C" unsigned int hkaRagdollUtils_reorderForRagdoll(void* a1, void* a2);  // 1410c5b00
 extern "C" void* hkaRagdollUtils_constructSkeletonForRagdoll(void* a1, void* a2);  // 1410c62d0
@@ -557,7 +557,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 extern "C" bool bhkRagdollController_ExtractBipedSetupData(char* a1, void* info, void* a3);  // 141071270
-extern "C" long long sub_141079410(char* a1, NiNode* a2);
+extern "C" long long bhkRagdollController_GetCapsuleBoneShapeInfo(char* a1, NiNode* a2);  // 141079410
 namespace {
 __forceinline FixedStrTemp::FixedStrTemp(const char* s) {
     BSFixedString_ctor_b0f90(&data, s);
@@ -933,8 +933,8 @@ extern "C" float DAT_1420d1f20;
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" bool IsDynamicMotionType(void* a);  // 14105a590
-extern "C" void bhkRagdollController_SetRagdollState(char* a1);  // 141073500
-extern "C" void sub_1410735a0(char* a1);
+extern "C" void bhkRagdollController_SetDynamicWithoutCollisions(char* a1);  // 141073500
+extern "C" void bhkRagdollController_SetKeyframedWithoutCollisions(char* a1);  // 1410735a0
 extern "C" void bhkRagdollController_UpdateConstraintsWorld(char* a1, char a2);  // 141076180
 // 141076180
 namespace {
@@ -1197,9 +1197,9 @@ void bhkRagdollController::ActivateBodies() {
     }
 }
 
-// sub_141073500  name: bhkRagdollController::SetRagdollState  // src: GUESS (confidence: medium) (guarded write of state byte +0x4a to 4 with conditional transition calls)
+// sub_141073500  name: bhkRagdollController::SetDynamicWithoutCollisions  // src: GUESS (confidence: medium) (the counterpart of 1410735a0)
 // sub_141073500: lock-guarded state update on a1 (guard acquire/release around the body).
-void bhkRagdollController::SetRagdollState() {
+void bhkRagdollController::SetDynamicWithoutCollisions() {
     SKD_FN(141073500);
     char* stateObj = *(char**)&this->unk10; // src: GUESS (low)
     ScopeGuard stateGuard(stateObj); // src: GUESS (medium)
@@ -1440,7 +1440,7 @@ not_found:
             Visitor107a030 vis;
             vis.arrA = &arrA;
             vis.arrB = &arrB;
-            sub_14107a030(subObj, (char*)&vis);
+            BSVisit_TraverseScenegraphAVObjects_7a030(subObj, (char*)&vis);
             core1_tlsAllocTag = prevTag;
         }
 
@@ -1789,7 +1789,7 @@ unsigned int bhkRagdollController::FindBones(BSFadeNode* self /* src: GUESS (med
     // Descriptor layout: f1 takes the third argument, f2 the second.
     arg.f1 = descWord1;
     arg.f2 = descWord2;
-    return ((unsigned int (*)(NiObject* a1, void* a2))sub_14107a030)(self, &arg);
+    return ((unsigned int (*)(NiObject* a1, void* a2))BSVisit_TraverseScenegraphAVObjects_7a030)(self, &arg);
 }
 
 // sub_14106df00  name: bhkRagdollController::ApplyTetheredOffset  // src: LE_MAP (?ApplyTetheredOffset@bhkRagdollController@@QAEMM@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 3.5 above the next one)
@@ -1892,7 +1892,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
             NiCollisionObject* collisionB = (NiCollisionObject*)(node2 ? reinterpret_cast<char*>(node2->FindCollisionObject()) : nullptr);
             NiCollisionObject* collisionC = (NiCollisionObject*)(node3 ? reinterpret_cast<char*>(node3->FindCollisionObject()) : nullptr);
 
-            Struct_14106fcc0_extra* extra = (Struct_14106fcc0_extra*)sub_141079410((char*)((Struct_14106fcc0_self*)this), node3);
+            Struct_14106fcc0_extra* extra = (Struct_14106fcc0_extra*)bhkRagdollController_GetCapsuleBoneShapeInfo((char*)((Struct_14106fcc0_self*)this), node3);
             float val = extra ? extra->unk04 : 0.0f;
             info.f6C = val + minWeight;
             float val2 = val + maxWeight;
@@ -1982,9 +1982,9 @@ bool bhkRagdollController::ExtractBipedSetupData(void* setup__p, const char* con
     SceneNode* foot = FirstChild(shin);
     if (!thigh || !shin || !foot)
         return false;
-    const Shape* thighShape = ((const Shape* (*)(Controller* self, SceneNode* node))sub_141079410)(self, thigh);
-    const Shape* shinShape = ((const Shape* (*)(Controller* self, SceneNode* node))sub_141079410)(self, shin);
-    const Shape* footShape = ((const Shape* (*)(Controller* self, SceneNode* node))sub_141079410)(self, foot);
+    const Shape* thighShape = ((const Shape* (*)(Controller* self, SceneNode* node))bhkRagdollController_GetCapsuleBoneShapeInfo)(self, thigh);
+    const Shape* shinShape = ((const Shape* (*)(Controller* self, SceneNode* node))bhkRagdollController_GetCapsuleBoneShapeInfo)(self, shin);
+    const Shape* footShape = ((const Shape* (*)(Controller* self, SceneNode* node))bhkRagdollController_GetCapsuleBoneShapeInfo)(self, foot);
     const RigidBody* shinBody = GetBody(shin);
     const RigidBody* footBody = GetBody(foot);
     if (!thighShape || !shinShape || !footShape || !footBody || !shinBody || !shinBody->constraintCount || !footBody->constraintCount)
@@ -2327,9 +2327,9 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
                             } while (k < mapSize);
                             if (found != 0xFFFFFFFFU) {
                                 if (enable)
-                                    bhkRagdollController_SetRagdollState(node);
+                                    bhkRagdollController_SetDynamicWithoutCollisions(node);
                                 else
-                                    sub_1410735a0(node);
+                                    bhkRagdollController_SetKeyframedWithoutCollisions(node);
                             }
                         }
                         hkpEntity_Activate(node);  // hkpEntity::Activate

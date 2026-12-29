@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_14098f910_arr2) == 0x18, "Struct_14098f910_arr2 layo
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" char* BGSSaveLoadManager_GetSaveFileList(char* a);  // 1406239f0
 extern "C" void* BGSSaveLoadManager_UpdateCurrentCharacter(char* a1, char* a2);  // 1406245d0
-extern "C" void sub_1406259e0(char* a1, void* a2);
+extern "C" void BGSSaveLoadManager_QueueRequest(char* a1, void* a2);  // 1406259e0
 extern "C" void* BGSSaveLoadRequest_ctor(void* a1, int a2, int a3);  // 140632b30
 extern "C" long long UISaveLoadManager_PopulateEntryList(UISaveLoadManager* a1, void** a2);  // 14098fb90
 extern "C" void* bgs_saveload_BuildSaveListRequest_dtor(void* a1, char a2);  // 140991560
@@ -182,5 +182,5 @@ extern "C" void sub_14098f910(UISaveLoadManager* a1, void** a2, bool a3) {
 
     BuildSaveListRequest* req = new BuildSaveListRequest(*(uint64_t*)&v23);
     SmartReq sp(req);
-    sub_1406259e0(pSaveLoadManager, &sp);
+    BGSSaveLoadManager_QueueRequest(pSaveLoadManager, &sp);
 }

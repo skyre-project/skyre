@@ -83,7 +83,7 @@ extern "C" char* sub_141324000(char* a1, unsigned long long a2, Holder* a3) {
     ((Struct_141324000_obj*)p14.obj)->unk4B8 = a2;
     Out o;
     bnet_UserRegistry_Find(&o, a2);
-    if (DAT_143358f98 == o.p) {
+    if (g_bnet_Account_NoSession == o.p) {
         bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, (Holder*)&p14);
         release(o.c);
     } else {

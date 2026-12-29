@@ -415,9 +415,9 @@ void BSTEventSource::RemoveFromTrackedArrays(long long item /* src: GUESS (mediu
     }
 }
 
-// sub_1405eb480  name: BSTEventSource::RemoveListener  // src: GUESS (confidence: low) (spinlock at +0x48 guards find-and-remove of a key from two arrays; PlayerControls ctor is a caller)
+// sub_1405eb480  name: BSTEventSource::RegisterSink  // src: GUESS (confidence: high) (appends the sink to sinks or pendingRegisters if absent, cancels a pending unregister; constructors register with it)
 // Lock-guarded find-and-remove of a pointer from two arrays (a1+0x10/0x18 or a1+0x30/0x40), lock released by RAII guard.
-void BSTEventSource::RemoveListener(long long key /* src: GUESS (medium) */) {
+void BSTEventSource::RegisterSink(long long key /* src: GUESS (medium) */) {
     SKD_FN(1405eb480);
     if (!key)
         return;

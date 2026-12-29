@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_14020ca20_bucketList) == 0x78, "Struct_14020ca20_buc
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 int sub_14020cc50(char*, char*, int*);  // BGSGrassManager-side lookup: SpinLock_AcquireWithBackoff
-void sub_14020c650(Struct_140152b50*);  // ReleasePooledNodeRef
+void BSModelDB_ReleaseEntry(Struct_140152b50*);  // ReleasePooledNodeRef
 void* BSFixedString_ctor_b0f90(void*, void*);  // detail::BSFixedString::ctor8
 void BSFixedString_ctor_b1040(void*, void*);
 void BSFixedString_Release(void*);  // BSFixedString::Release
@@ -96,7 +96,7 @@ extern "C" int sub_14020ca20(
     Struct_140152b50* old = (Struct_140152b50*)owner->unk00;  // src: GUESS (medium) [retyped old -> Struct_140152b50: GUESS (confidence: low), read off the code]
     if ((char*)entry != (char*)old) {
         owner->unk00 = entry;
-        sub_14020c650(old);
+        BSModelDB_ReleaseEntry(old);
     }
     if (status != 1) return ret;
     for (;;) {

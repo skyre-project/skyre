@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::TaskList::`scalar deleting destructor'  // src: GUESS (confidence: medium) (deleting-dtor style vtable reset, container teardown, optional free (size 0xe0))
 // sub_141382650: deleting-dtor style vtable reset, container teardown, optional free (size 0xe0).
 
@@ -33,7 +34,7 @@ extern "C" void* sub_141382650(void* p, unsigned char a2) {
             std_vector_clear_82fc0(&self->unk20);
         self->unk38 = 0;
         bnet_FixedVector_bnet_OwnedPointer_FreeBlock(&self->unk20);
-        self->unk00 = DAT_141afd3e0;
+        self->unk00 = bnet_Job_vftable;
         if ((a2 & 1) != 0)
             ((void (*)(void*, unsigned))operator_delete_sized)(self, 0xe0);
         return self;

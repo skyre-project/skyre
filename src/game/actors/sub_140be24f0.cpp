@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140be24f0_src) == 0x8, "Struct_140be24f0_src layout"
 
 extern "C" {
 extern char* DAT_1432045f0;
-void sub_140bc8620(void*, void*, int);
+void BSResource_EntryQueue_Push_c8620(void*, void*, int);
 void BSResource_DecRefAndRelease(void*);
 }
 
@@ -56,7 +56,7 @@ static __forceinline void Release(char* obj /* src: GUESS (medium) */) {
                 cur = _InterlockedCompareExchange(refCount, 0x40000000, cur);
                 if (cur == old) {
                     char* queue = pool + 0x1f8;  // src: GUESS (medium)
-                    sub_140bc8620(queue, obj, *(int*)&((Struct_140be24f0_Release_queue*)queue)->unk30 + 1);
+                    BSResource_EntryQueue_Push_c8620(queue, obj, *(int*)&((Struct_140be24f0_Release_queue*)queue)->unk30 + 1);
                     return;
                 }
             } else {

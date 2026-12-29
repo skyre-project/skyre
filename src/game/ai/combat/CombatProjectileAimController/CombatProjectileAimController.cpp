@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_14080c820_lookupId) == 0xD8, "Struct_14080c820_looku
 }
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" float sub_140261290(const BGSExplosion* a1);
+extern "C" float BGSExplosion_GetOuterRadius(const BGSExplosion* a1);  // 140261290
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void* CombatAimController_ctor_09ee0(void* a1, void* a2, int a3);  // 140809ee0
 extern "C" float CombatUtilities_CalculateProjectileSpeed(Actor* a1, BGSProjectile* a2);  // 140867610
@@ -468,7 +468,7 @@ CombatProjectileAimController* CombatProjectileAimController::Construct(void* ct
         this->projectileSpeed = CombatUtilities_CalculateProjectileSpeed(actor, target);
 
         BGSExplosion* explosion = target->data_80.explosionType;  // src: GUESS (low)
-        float bound = explosion ? sub_140261290(explosion) : 0.0f;  // src: GUESS (low)
+        float bound = explosion ? BGSExplosion_GetOuterRadius(explosion) : 0.0f;  // src: GUESS (low)
         this->projectileRadius = bound;
 
         if (scaleSource) {

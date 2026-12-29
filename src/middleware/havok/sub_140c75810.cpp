@@ -184,8 +184,8 @@ extern "C" void sub_140c75810(PackfileWriter* self /* src: GUESS (high) */, Save
     // the class names, each once
     Struct_140c75810_string_map written;
     hkCachedHashMap_ctor_b5560(&written);
-    const hkClass* const classClasses[4] = {(const hkClass*)hkClassClass, (const hkClass*)DAT_14325b2a0, (const hkClass*)DAT_14325b250,
-                                            (const hkClass*)DAT_14325b200};
+    const hkClass* const classClasses[4] = {(const hkClass*)hkClassClass, (const hkClass*)hkClassMemberClass, (const hkClass*)hkClassEnumClass,
+                                            (const hkClass*)hkClassEnumItemClass};
     for (long long i = 0; i < 4; ++i) {
         const hkClass* klass = classClasses[i];
         hkCachedHashMap_insert_b5b10(&written, hkClass_getName(klass), 1);
@@ -229,7 +229,7 @@ extern "C" void sub_140c75810(PackfileWriter* self /* src: GUESS (high) */, Save
     }
     relocations.size = numSections;
 
-    const int dataSection = (int)hkPackfileWriter_sectionTagToIndex(self, DAT_1420c8ad8);
+    const int dataSection = (int)hkPackfileWriter_sectionTagToIndex(self, g_pszPackfileDataSection);
     for (int section = 1; section < context->numSections; ++section) {
         SectionHeader* header = &context->sections[section];
         header->absoluteDataStart = Tell(context->stream);

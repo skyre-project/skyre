@@ -391,7 +391,7 @@ static_assert(sizeof(Struct_14101a9e0_child) == 0xA0, "Struct_14101a9e0_child la
 
 extern "C" int DAT_142079050;
 extern "C" int DAT_142079068;
-extern "C" unsigned int sub_1401eec60(NiAVObject* self, const unsigned char* enable);
+extern "C" unsigned int BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(NiAVObject* self, const unsigned char* enable);  // 1401eec60
 extern "C" unsigned int sub_140202650(unsigned long long, void*);
 extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects_DoAddDecal(NiNode* self, unsigned long long ctx);  // 140201d80
 extern "C" char NiAVObject_HasSkinInstanceRecursive(NiNode* self);  // 14021cd70
@@ -428,7 +428,7 @@ extern "C" void sub_140435b70(void* a, unsigned int idx, void* ptr);
 extern "C" unsigned int sub_1403cb040(NiAVObject* self, void* ctx);
 extern "C" unsigned int AddRemoveListenerFunctor_call(unsigned long long arg, long long* node);  // 140403f20
 struct bhkCollisionObject;
-extern "C" unsigned long long sub_140403e60(long long* node, unsigned long long arg);
+extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects_AddRemoveListenerFunctor(long long* node, unsigned long long arg);  // 140403e60
 extern "C" void* bhkCollisionObject_func(bhkCollisionObject* self);  // 1402fa190
 extern "C" bool IsDynamicMotionType(unsigned int* classId);  // 14105a590
 extern "C" void bhkRigidBody_SetLinearVelocity(long long obj, float* vec4);  // 141058d70
@@ -486,7 +486,7 @@ extern "C" long long sub_141069520(char* collector /* src: GUESS (low) */, NiAVO
 extern "C" unsigned int BSVisit_TraverseScenegraphNPCollision(NiNode*, void* ctx /* src: GUESS (low) */);  // 141068b20
 extern "C" void sub_14107b450(void* a, void* b, void* c, void* d);
 extern "C" char DAT_143337678[];
-extern "C" unsigned int sub_14107a030(char* root, char* ctx);
+extern "C" unsigned int BSVisit_TraverseScenegraphAVObjects_7a030(char* root, char* ctx);  // 14107a030
 extern "C" char DAT_1433d49d8[];
 extern "C" char DAT_1433d4dc0[];
 extern "C" unsigned long long BSShaderProperty_SetFlags(char* self, char bit, char on);  // 1414e7ef0
@@ -550,9 +550,9 @@ struct Opaque_140ef2640_parent;
 extern "C" void* NiRTTI_ctor(void* rtti, const char* name, const Opaque_140ef2640_parent* parent);
 extern "C" char DAT_14331c470[];
 
-// sub_1401eec60  name: TESObjectREFR::SetGeometryStateRecursive  // src: GUESS (confidence: low) (recurses node children at +0x118/+0x122, toggles state byte at geometry property +0x32 by flag)
+// sub_1401eec60  name: BSVisit::TraverseScenegraphGeometries<FloraAlphaTestSetter>  // src: LE_MAP (matched by reading the code, confidence: high: swaps alpha test ref between iFloraFullAlpha and iFloraEmptyAlpha on every geometry; LE map has this instance)
 // sub_1401eec60: recursively updates geometry property state at +0x32 across a node hierarchy
-unsigned int NiObject::SetGeometryStateRecursive(const unsigned char* enable /* src: GUESS (low) */) {
+unsigned int NiObject::TraverseScenegraphGeometries(const unsigned char* enable /* src: GUESS (low) */) {
     SKD_FN(1401eec60);
     NiAVObject* self /* src: GUESS (medium) */ = (NiAVObject*)this;
     unsigned int res = 0;  // src: GUESS (medium)
@@ -591,7 +591,7 @@ unsigned int NiObject::SetGeometryStateRecursive(const unsigned char* enable /* 
                 if (res == 1)
                     break;
                 void** children = (void**)node->unk118;  // src: GUESS (medium)
-                res = sub_1401eec60((NiAVObject*)(children[i]), enable);
+                res = BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter((NiAVObject*)(children[i]), enable);
                 ++i;
             } while (i < count);
         }
@@ -958,11 +958,11 @@ unsigned int NiObject::sub_1403cb040(void* ctx /* src: GUESS (low) */) {
     return 0;
 }
 
-// sub_140403e60  name: RagdollFurnitureListener::ScanNodeHierarchy  // src: GUESS (confidence: low) (recursive child walk via vtbl[3], classifies each node, early-exits when result equals 1)
+// sub_140403e60  name: BSVisit::TraverseScenegraphAVObjects<AddRemoveListenerFunctor>  // src: LE_MAP (matched by reading the code, confidence: high: calls AddRemoveListenerFunctor on each node, then its children; LE map has this instance)
 // sub_140403e60: recursive scan. Classifies the node with sub_140403f20; returns 0
 // for a null node or class 2; otherwise walks children via vtbl[3] and recurses,
 // short-circuiting once the running result equals 1.
-unsigned long long NiObject::ScanNodeHierarchy(unsigned long long arg /* src: GUESS (low) */) {
+unsigned long long NiObject::TraverseScenegraphAVObjects_03e60(unsigned long long arg /* src: GUESS (low) */) {
     SKD_FN(140403e60);
     if (this == nullptr)
         return 0;
@@ -981,7 +981,7 @@ unsigned long long NiObject::ScanNodeHierarchy(unsigned long long arg /* src: GU
             do {
                 if ((unsigned int)running == 1)
                     return running;  // src: GUESS (low)
-                result = sub_140403e60(((long long**)childContainer->unk118)[(long long)i],
+                result = BSVisit_TraverseScenegraphAVObjects_AddRemoveListenerFunctor(((long long**)childContainer->unk118)[(long long)i],
                                        arg);
                 running = (unsigned int)result;
                 ++i;
@@ -1047,7 +1047,7 @@ void NiObject::ApplyVelocityToCollisionTree(float* velocity /* src: GUESS (mediu
     }
 }
 
-// sub_14043d930  name: BSVisit::TraverseScenegraphGeometries<BSFaceGenUtils::CopyToBackBufferFunctor>  // src: FO4_PDB (??$TraverseScenegraphGeometries@VCopyToBackBufferFunctor@BSFaceGenUtils@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVCopyToBackBufferFunctor@BSFaceGenUtils@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 15.9, 7.5 above the next one)
+// sub_14043d930  name: BSVisit::TraverseScenegraphGeometries<BSFaceGenUtils::CopyToBackBufferFunctor>  // src: GUESS (confidence: high) (CopyBaseVertsToBackBuffer runs it; each geometry gets its base morph vertices copied again)
 // sub_14043d930 -- recursive visit: node with data (vcall 0x38) and a non-empty flag byte -> notify sub_140432840(global, vcall 0x48(data)); node without data -> recurse over children (vcall 0x18, u16 count @+0x122, array @+0x118) until one returns 1.
 // sub_140432840 is FaceGen_ApplyExtraDataLookup (name from the known-names list, comment use only).
 unsigned long long NiObject::sub_14043d930(char* flag /* src: GUESS (medium) */) {
@@ -1273,9 +1273,9 @@ NiObject* NiObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     return this;
 }
 
-// sub_140fde7a0  name: TESForm::GetByteValue  // src: GUESS (confidence: low) (zeroes a byte local, passes its address as out-param, returns it; callers are 3D-clone and activate-)
+// sub_140fde7a0  name: BSUtilities::HasMorpherController  // src: LE_MAP (matched by reading the code, confidence: high: flag filled by a tree walk; callers skip cloning; stands directly before BSUtilities::HasParticleSystem as in LE map)
 // sub_140fde7a0 -- zero a byte local, pass its address to sub_140fdf350, return the byte.
-unsigned char NiObject::GetByteValue() {
+unsigned char NiObject::HasMorpherController() {
     SKD_FN(140fde7a0);
     BSFadeNode* self /* src: GUESS (low) */ = (BSFadeNode*)this;
     unsigned char value = 0;  // src: GUESS (medium) out-param filled by ::sub_140fdf350
@@ -1283,7 +1283,7 @@ unsigned char NiObject::GetByteValue() {
     return value;  // src: GUESS (low)
 }
 
-// sub_140fdf350  name: ScrapHeap_WalkChildrenClearFlag  // src: GUESS (confidence: low) (clears flag byte, recurses over child array at node+0x118 with count at node+0x122)
+// sub_140fdf350  name: BSVisit::TraverseScenegraphAVObjects<HasMorpherControllerFunctor>  // src: LE_MAP (matched by reading the code, confidence: high: only helper of HasMorpherController; functor is reduced to flag = false and stop; LE map has this instance)
 // sub_140fdf350 -- walk: clears the out byte, then with the running result pre-set to 1 the first
 // child check returns 1 immediately, so only the childless / null-check paths return other values.
 unsigned int NiObject::sub_140fdf350(unsigned char* flag /* src: GUESS (medium) */) {
@@ -1486,8 +1486,8 @@ unsigned int NiObject::TraverseScenegraphNPCollision(void* ctx /* src: GUESS (lo
     return 0;
 }
 
-// sub_14107a030  name: bhkRagdollController::ProcessNodeTree  // src: GUESS (confidence: low) (recursive walk over child array at +0x118 with count at +0x122; calls per-match helper with ctx)
-unsigned int NiObject::ProcessNodeTree(char* ctx /* src: GUESS (low) */) {
+// sub_14107a030  name: BSVisit::TraverseScenegraphAVObjects<RagdollInfoCollector<RagdollCtlAddPolicy> >  // src: LE_MAP (matched by reading the code, confidence: high: bhkRagdollController::Init collects rigid bodies and constraints of the tree with it; LE map has this instance)
+unsigned int NiObject::TraverseScenegraphAVObjects_7a030(char* ctx /* src: GUESS (low) */) {
     SKD_FN(14107a030);
     unsigned int status = 0;  // src: GUESS (low) -- 1 once a child reports success
     if (!this)
@@ -1532,7 +1532,7 @@ unsigned int NiObject::ProcessNodeTree(char* ctx /* src: GUESS (low) */) {
         u64 offset = 0;  // src: GUESS (medium) -- byte offset into child array
         // recurse into each child; stop once one reports success
         while (status != 1) {
-            unsigned int childResult = sub_14107a030(  // src: GUESS (low)
+            unsigned int childResult = BSVisit_TraverseScenegraphAVObjects_7a030(  // src: GUESS (low)
                 *(char**)(offset + (u64)nodeRef->children.data), ctx);
             ++i;
             offset += 8;

@@ -38,11 +38,11 @@ extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void*
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void sub_1413d4070();
 extern "C" void AddSessionTokenHeader(void* self, void* pair, int flag);  // 1413d49e0
-extern "C" void sub_1413d45f0(void* self, void* name);
+extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* name);  // 1413d45f0
 
 extern "C" char* sub_141414380(Struct_14134dc00* self, void** a2, void** a3) {
     bnet_Request_ctor_d39a0(self, 0x10, str_getLoginToken, 0, 0, 1);
-    self->unk00 = DAT_141b11448;
+    self->unk00 = bnet_SessionResumeTokenRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a3[0];
     self->unk23030 = a3[1];
@@ -66,7 +66,7 @@ extern "C" char* sub_141414380(Struct_14134dc00* self, void** a2, void** a3) {
     copy[0] = a2[0];
     copy[1] = sessionBlock;
     AddSessionTokenHeader(self, copy, 0);
-    sub_1413d45f0(self, str_response);
+    bnet_Request_AddMaskedResponseField(self, str_response);
     Struct_141414380_v7* releasedBlock = (Struct_141414380_v7*)a2[1];
     if (releasedBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk08, -1) == 1) {

@@ -1,4 +1,4 @@
-// name: bnet::Mods::CheckContentTypes  // src: GUESS (confidence: low) (returns "invalid argument" for the values 0, 11 and 12)
+// name: bnet::Mods::ValidateHardwarePlatforms  // src: GUESS (confidence: medium) (invalid argument error if the list holds 0, 11 or 12; the curated list requests check their platforms)
 // Checks a list of numbers: 0, 11 and 12 are not allowed. The list is passed by value and destroyed here.
 #include "bnet_support.h"
 

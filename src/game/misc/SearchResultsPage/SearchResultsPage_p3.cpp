@@ -16,8 +16,8 @@ extern "C" void sub_1415e4dc0(UI_bottomBar* bar);
 extern "C" void sub_1415e4d90(UI_bottomBar* bar);
 extern "C" void sub_1415e4d60(UI_bottomBar* bar);
 extern "C" void sub_1415e6a90(UI_bottomBar* bar);
-extern "C" int crt_memcmp(const void* a, const void* b, unsigned long long size);
-extern "C" long long sub_1415c2260(unsigned int order, unsigned int direction, void* items);
+extern "C" int crt_memcmp(const void* a, const void* b, unsigned long long size);  // 1415a9804
+extern "C" long long GetSortedSearchResults(unsigned int order, unsigned int direction, void* items);  // 1415c2260
 // what the search found, sorted
 namespace {
 
@@ -42,8 +42,8 @@ __forceinline bool IsRankedCategory(const char* title) {
 }
 
 }
-extern "C" void* sub_1415cffd0(int kind, void* tag, int count, unsigned int unk64);
-extern "C" void sub_1415e4c80(int order, int direction, void* items);
+extern "C" void* RequestMarketplaceCategoryItems(int kind, void* tag, int count, unsigned int unk64);  // 1415cffd0
+extern "C" void SortContentList(int order, int direction, void* items);  // 1415e4c80
 // sorts a std::vector<MarketplaceItem*>
 namespace {
 
@@ -67,7 +67,7 @@ __forceinline void AskForMore(MarketplaceCategory* category) {
         if (count > kMostAtOnce)
             count = kMostAtOnce;
     }
-    sub_1415cffd0(category->kind, (void*)category->tag.Data(), count, category->unk64);
+    RequestMarketplaceCategoryItems(category->kind, (void*)category->tag.Data(), count, category->unk64);
 }
 
 }
@@ -117,8 +117,8 @@ void SearchResultsPage::ShowSearch(const char* title /* src: GUESS (high) */, in
     this->unkCC = direction;
 
     msvc::Vector<MarketplaceItem*> items = {};  // src: GUESS (high)
-    sub_1415c2260(order, direction, &items);
-    sub_141615970(this, title, &items);
+    GetSortedSearchResults(order, direction, &items);
+    SearchResultsPage_SetItems(this, title, &items);
     this->UpdateSortLabel(order, direction);
     this->unk71 = 0;
     this->unkE9 = 1;
@@ -153,8 +153,8 @@ void SearchResultsPage::ShowCategory(void* category__p, int order /* src: GUESS 
 
     AskForMore(category);
     if (ownOrder)
-        sub_1415e4c80(order, direction, &((MarketplaceCategory*)this->unk78)->items);
+        SortContentList(order, direction, &((MarketplaceCategory*)this->unk78)->items);
 
     const MarketplaceCategory* shown = (MarketplaceCategory*)this->unk78;  // src: GUESS (medium)
-    sub_141615970(this, shown->tag.Data(), &shown->items);
+    SearchResultsPage_SetItems(this, shown->tag.Data(), &shown->items);
 }

@@ -1,4 +1,4 @@
-// name: BSTScatterTable::LookupRefByKey  // src: GUESS (confidence: low) (hashes a dword key, walks bucket chain at +0x28/+0x18, assigns refcounted ptr into out param)
+// name: SkyrimScript::QuestCallbackMgr::GetQuestStageCallbacks  // src: GUESS (confidence: medium) (looks the quest id up in questStageCallbacks and assigns the refcounted entry; every caller passes this table)
 #include "types/_nested.h"
 #include <intrin.h>
 

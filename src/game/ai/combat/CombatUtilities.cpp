@@ -260,7 +260,7 @@ extern "C" float DAT_1420a5cf0;
 extern "C" float DAT_1420a5d08;
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
-extern "C" void sub_14086d570(AIProcess* self, unsigned int* flags);
+extern "C" void AIProcess_ForEachEquippedItem(AIProcess* self, unsigned int* flags);  // 14086d570
 namespace {
 // Struct_1406b3360_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406b3360_cur {
@@ -488,7 +488,7 @@ bool CombatUtilities::IsActorUsingMagic(Actor* self) {
     if (!target)
         return 0;
     unsigned int flags = 0xF;  // src: GUESS (medium) out-param passed to sub_14086d570
-    sub_14086d570(target, &flags);
+    AIProcess_ForEachEquippedItem(target, &flags);
     return (unsigned char)((flags >> 30) & 1);
 }
 
@@ -502,7 +502,7 @@ bool CombatUtilities::IsActorUsingSpells(Actor* self) {
     if (!target)
         return 0;
     int flags = 1;  // src: GUESS (high) -- initial value passed as out-param
-    sub_14086d570(target, (unsigned int*)&flags);
+    AIProcess_ForEachEquippedItem(target, (unsigned int*)&flags);
     return (flags & 0x40000000) != 0;  // bit 30 is the result flag
 }
 

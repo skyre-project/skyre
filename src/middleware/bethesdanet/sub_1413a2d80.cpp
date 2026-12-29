@@ -3,6 +3,7 @@
 #include "types/Struct_14134b620.h"
 #include <windows.h>
 #include <stddef.h>
+#include "global_names.h"
 
 extern "C" char DAT_141b01ef0[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
@@ -12,7 +13,7 @@ extern "C" void sub_1415a743c_sized(void* self, unsigned int size);
 #pragma comment(linker, "/alternatename:sub_1415a743c_sized=sub_1415a743c")
 
 extern "C" void* sub_1413a2d80(Struct_14134b620* self, unsigned int a2) {
-    self->unk00 = DAT_141b01ef0;
+    self->unk00 = bnet_Wallet_ServerlessRequest_Base_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
     if (fn)
         fn(self->unk23028);

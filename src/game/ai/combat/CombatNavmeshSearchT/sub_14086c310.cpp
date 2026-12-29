@@ -1,4 +1,4 @@
-// name: NavMeshRaycast_WalkTriangleEdges  // src: GUESS (confidence: low) (loops crossing triangle edges via portal lookups, capped at 1000 iterations, writes final NavResult )
+// name: NavmeshStraightLineRayCast  // src: GUESS (confidence: medium) (walks triangle edges from a navmesh location towards an end point, writes the hit, true when reached)
 // sub_14086c310: navmesh raycast / path step traversal across triangle edges
 #include "types/BSNavmesh.h"
 #include <stdint.h>

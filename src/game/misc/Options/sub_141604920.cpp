@@ -8,7 +8,7 @@
 struct Opaque_141604920_ret;
 extern "C" void* std_vector_ctor_1cc90(void* out, const void* src);  // 14011cc90
 extern "C" void CollectAndReportEntryNames(unsigned int n, void* p);  // 1415c17a0
-extern "C" unsigned long long sub_1415ee420(const void* self, int v, long long, char f);
+extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void* self, int v, long long, char f);  // 1415ee420
 
 
 // body: MUDCRAB (skyrim/interface/Options_1604920.cpp)
@@ -20,5 +20,5 @@ extern "C" void sub_141604920(Options* self /* src: GUESS (high) */) {
     OptionsValueList* vec = self->unk60;  // src: GUESS (medium)
     // the value before the last one, or 0 when the vector has fewer than two
     const unsigned long long count = ((long long)vec->count - (long long)vec->data) >> 2;  // src: GUESS (medium)
-    sub_1415ee420(vec, count > 1 ? ((unsigned int*)vec->data)[count - 2] : 0u, 0, true);
+    UIPageManager_NavigateToPage_ee420(vec, count > 1 ? ((unsigned int*)vec->data)[count - 2] : 0u, 0, true);
 }

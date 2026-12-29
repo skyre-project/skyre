@@ -1,4 +1,4 @@
-// name: TransferEntry::~TransferEntry  // src: GUESS (confidence: low) (scalar deleting destructor: the vectors at +48 and +0)
+// name: bnet::SystemModel::~SystemModel  // src: GUESS (confidence: high) (frees the two texts of the 0xB0 record that ConvertSystemModel fills with name, description and id)
 // Destroys the object; bit 0 of flags: also frees it.
 #include "bnet_containers.h"
 

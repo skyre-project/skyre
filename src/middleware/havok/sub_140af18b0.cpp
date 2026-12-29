@@ -1,4 +1,4 @@
-// name: hkbSymbolLinker_CollectObjectsOfClass  // src: GUESS (confidence: low) (asks the class registry for each 0x90-byte record and collects the pointers of those of the wanted class)
+// name: hkbUtils::getNodesByClass  // src: LE_MAP (matched by reading the code, confidence: high: collects the nodes of a class from the graph)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140af18b0: filter loop over 0x90-stride records; append matching +0x50 pointers into a growable array
 #include "global_names.h"  // global names

@@ -7,8 +7,8 @@ extern "C" void hkPredGskfAgent3_process();  // 140c2fc10
 extern "C" void hkPredGskAgent3_sepNormal();  // 140c2f850
 extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* a3, void* a4);  // 140c2f990
 extern "C" void hkpGskManifold_findPointByKey();  // 140c2fa00
-extern "C" void sub_140c2fa40();
-extern "C" void sub_140c2fa90();
+extern "C" void hkPredGskAgent3_commitPotential();  // 140c2fa40
+extern "C" void hkPredGskAgent3_createZombie();  // 140c2fa90
 extern "C" void hkPredGskAgent3_cleanup_Jump();  // 140c2fac0
 namespace {
 struct Cfg {
@@ -35,8 +35,8 @@ extern "C" void sub_140c306c0(hkpCollisionDispatcher* a) {
     c.f50 = (void*)hkPredGskAgent3_sepNormal;
     c.fn[2] = (void*)hkPredGskAgent3_cleanup;
     c.fn[3] = (void*)hkpGskManifold_findPointByKey;
-    c.fn[4] = (void*)sub_140c2fa40;
-    c.fn[5] = (void*)sub_140c2fa90;
+    c.fn[4] = (void*)hkPredGskAgent3_commitPotential;
+    c.fn[5] = (void*)hkPredGskAgent3_createZombie;
     c.fn[1] = (void*)hkPredGskAgent3_cleanup_Jump;
     c.b70 = 1;
     hkpCollisionDispatcher_registerAgent3(a, &c, 2, 0x13);

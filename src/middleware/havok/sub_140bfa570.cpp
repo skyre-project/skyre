@@ -10,6 +10,7 @@
 #include "types/hkJobQueue.h"
 #include "types/hkJobQueue__DynamicData.h"
 #include "types/hkJobQueue__JobQueueEntry.h"
+#include "global_names.h"
 
 namespace {
 struct Struct_140bfa570_queue {  // hkQueue<JobQueueEntry> (DynamicData::jobQueue[i])  src: HAVOK_SDK (names only)
@@ -53,8 +54,8 @@ typedef int (*PopJobFunc_140bfa570)(hkJobQueue* queue, hkJobQueue__DynamicData* 
 extern "C" int sub_140bfa570(hkJobQueue* self, int queueIndexOfNewJob /* src: FO4_PDB */, hkJobQueue__DynamicData* data /* src: FO4_PDB */,
                              int waitStatus /* src: FO4_PDB */, JobEntry* jobOut /* src: FO4_PDB */) {
     int semaphoreIndex;
-    if ((int)(long long)TlsGetValue(DAT_14326fbc8))
-        semaphoreIndex = self->cpuThreadIndexToSemaphoreIndex[(int)(long long)TlsGetValue(DAT_14326fbc8)];
+    if ((int)(long long)TlsGetValue(hkThreadNumber))
+        semaphoreIndex = self->cpuThreadIndexToSemaphoreIndex[(int)(long long)TlsGetValue(hkThreadNumber)];
     else
         semaphoreIndex = self->masterThreadQueue;
 
@@ -103,7 +104,7 @@ extern "C" int sub_140bfa570(hkJobQueue* self, int queueIndexOfNewJob /* src: FO
         }
         const bool allIdle = busyTypes == 0;
         if ((data->masterThreadFinishingFlags & busyTypes) == 0) {
-            if (!(int)(long long)TlsGetValue(DAT_14326fbc8)) {
+            if (!(int)(long long)TlsGetValue(hkThreadNumber)) {
                 if (allIdle)
                     hkJobQueue_releaseWaitingThreads(self, data);
                 hkJobQueue_unlockQueue(self, data);
@@ -127,7 +128,7 @@ extern "C" int sub_140bfa570(hkJobQueue* self, int queueIndexOfNewJob /* src: FO
         hkJobQueue_unlockQueue(self, data);
         return waitStatus;  // kNoJobsAvailable
     }
-    const int ownSemaphore = self->cpuThreadIndexToSemaphoreIndex[(int)(long long)TlsGetValue(DAT_14326fbc8)];
+    const int ownSemaphore = self->cpuThreadIndexToSemaphoreIndex[(int)(long long)TlsGetValue(hkThreadNumber)];
     ++data->numThreadsWaiting[ownSemaphore];
     hkJobQueue_unlockQueue(self, data);
     havok::MarkTime("TtNoJobAvailable");

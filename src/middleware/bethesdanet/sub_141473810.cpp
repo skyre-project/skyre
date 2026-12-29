@@ -47,7 +47,7 @@ inline void moveRec(Rec* dst, Rec* src) {
 }
 }
 
-extern "C" long long sub_141343410(void* a1);
+extern "C" long long bnet_JsonNode_ClearChildren(void* a1);  // 141343410
 
 extern "C" Rec* sub_141473810(Rec* first, Rec* last) {
     if (first != last) {
@@ -94,7 +94,7 @@ extern "C" Rec* sub_141473810(Rec* first, Rec* last) {
                 t.count = 0;
                 t.data = 0;
                 dst->f40 = savedValue;
-                sub_141343410(&t);
+                bnet_JsonNode_ClearChildren(&t);
                 ++cur;
             } while (cur != last);
         }

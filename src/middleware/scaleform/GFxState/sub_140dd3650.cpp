@@ -31,7 +31,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 
 extern "C" void sub_140dd3650(GFxIMEManager* self) {
     Struct_140dd3650* impl = (Struct_140dd3650*)self->pImpl;
-    *(void**)self = DAT_141a389d0;
+    *(void**)self = GFxIMEManager_vftable;
     if (impl) {
         if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dd3650_uintptr_t*)(((uintptr_t)impl->unk20) & ~(uintptr_t)3))->unk08[0], -1) == 1) {
             void* m = GMemory_pGlobalHeap;

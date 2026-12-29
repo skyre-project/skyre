@@ -1,4 +1,4 @@
-// name: ResolveKeyedObject  // src: GUESS (confidence: low) (builds a key pair from self+0xB0/0xB4, looks it up, then dispatches on the found result)
+// name: UpdateMarketplaceCollection  // src: GUESS (confidence: medium) (takes a BSUserContentCollection, finds the stored content by its ContentId and updates it, else hands it on to be added)
 // sub_140586e50: builds two BSStr temps from a1+0xB8/0xC8 (fallback DAT_141b58020), looks up via sub_1405869a0, then dispatches to sub_140590510 or sub_1405884e0.
 #include "types/MarketplaceContent.h"
 #include <windows.h>
@@ -24,10 +24,10 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" long long sub_140590510(void* obj, char* a1);
-extern "C" long long sub_1405884e0(char* a1);
+extern "C" long long MarketplaceContentCollection_UpdateAndNotify(char* a1);  // 1405884e0
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -65,9 +65,9 @@ extern "C" long long sub_140586e50(Struct_140586e50_self* self /* src: GUESS (me
     BSString_Set_0d710(&nameB, src, 0);
     {
         Scope g = {&key};
-        found = sub_1405869a0(&key);
+        found = FindMarketplaceContent(&key);
     }
     if (found)
         return sub_140590510(found, (char*)self);
-    return sub_1405884e0((char*)self);
+    return MarketplaceContentCollection_UpdateAndNotify((char*)self);
 }

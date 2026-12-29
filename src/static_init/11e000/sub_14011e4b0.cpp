@@ -1,4 +1,4 @@
-// name: CopyRecord0x170::CopyRecord0x170  // src: GUESS (confidence: low) (copy-constructs four std::strings, a BSString, a Rec sub-object at +0x90, then flag and qword fields)
+// name: MarketplaceContent::MarketplaceContent  // src: GUESS (confidence: high) (member-wise copy of the 0x170-byte record; callers use it for vectors of MarketplaceContent)
 // sub_14011e4b0 -- copy constructor of a 0x170-byte record:
 //   +0x00,+0x20,+0x40,+0x60  four std::string members (copy-constructed)
 //   +0x80                    BSString (zeroed, then BSString::Set(src c_str, 0))

@@ -1,7 +1,7 @@
 // name: `anonymous namespace'::PrintPapyrusObjectsToConsole::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IForEachScriptObjectFunctor; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_140382040: console `sqv` -- per attached Papyrus script: print "<script>:", its state and every variable
 // (name, "[]" for arrays, value text); sets the visitor's "printed something" byte (+0x10) when a variable was shown.
-// a1 = visitor {vtbl, IVirtualMachine* vm (+8), bool any (+0x10)}, a2 = BSScript::Object (type info +8, state +0x10).
+// a1 = visitor {vtbl, IVirtualMachine* vm (+8), bool any (+0x10)}, a2 = BSScript::ctor (type info +8, state +0x10).
 // From the retail asm (call sites / argument registers):
 //   +0x66  print("%s:", typeInfo->name (+8))          +0x7d  print("\tScript state = \"%s\"", obj->state (+0x10))
 //   +0xac  sub_140383310(typeInfo, &names, r8d = 0)   (names: array at [rsp+0x48], size at [rsp+0x58])

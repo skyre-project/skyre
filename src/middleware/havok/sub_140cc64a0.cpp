@@ -3,6 +3,7 @@
 #include "types/Struct_140cc6130.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" float DAT_1419f6ab8;
 
@@ -31,7 +32,7 @@ extern "C" unsigned int sub_140cc64a0(const Struct_140cc6130* a1, const __m128* 
             return result;
         }
     } else {
-        float d2 = d + DAT_1419f6ab8;
+        float d2 = d + kFloat_1em7;
         if (d2 > lo)
             *a3 = d2;
         result = 2;

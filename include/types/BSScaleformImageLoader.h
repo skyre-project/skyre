@@ -34,7 +34,7 @@ struct BSScaleformImageLoader {
     SKD_METHOD bool AddTexture(char* importObj /* src: GUESS (high) */); // sub_141172f90
     SKD_METHOD long long RemoveTexture(char* name /* src: GUESS (low) */); // sub_141173430
     SKD_METHOD BSScaleformImageLoader* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141173a50
-    SKD_METHOD long long * RegisterImageRecord(long long *outPtr /* src: GUESS (medium) */, long long recordArg /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */); // sub_141173510
+    SKD_METHOD long long * CreateImageFromPixels(long long *outPtr /* src: GUESS (medium) */, long long recordArg /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */); // sub_141173510
     SKD_METHOD long long LoadProtocolImage(Struct_14117acc0* ctx /* src: GUESS (low) */, unsigned long long new_count /* src: GUESS (medium) */); // sub_14117b660
     SKD_METHOD char* Construct_141172d00();             // sub_141172d00
     SKD_METHOD void Destruct_141172d50();               // sub_141172d50

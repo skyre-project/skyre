@@ -12,7 +12,7 @@ struct Struct_141292a50_a4 {
 static_assert(sizeof(Struct_141292a50_a4) == 0x40, "Struct_141292a50_a4 layout");
 }
 
-extern "C" unsigned char sub_141295990(void* src);
+extern "C" unsigned char BSPlatform_IsSourceVersion2(void* src);  // 141295990
 extern "C" unsigned char BSPlatform_BSBNETFile_IsComplete(void* src);  // 141295800
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* obj);  // 141293b10
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_dtor(void* obj);  // 141293e60
@@ -43,7 +43,7 @@ struct Rel {
 extern "C" long long sub_141292a50(char* Source, long long a2, long long a3, Struct_141292a50_a4* callback /* src: GUESS (medium) */) {
     long long result = -1;
     Rel g = {(char*)callback};
-    if (sub_141295990(Source) && BSPlatform_BSBNETFile_IsComplete(Source)) {
+    if (BSPlatform_IsSourceVersion2(Source) && BSPlatform_BSBNETFile_IsComplete(Source)) {
         alignas(8) unsigned char v13_ff[0x40];  // frame_fix: retail frame object v13 (v13,v14), class 25
         typedef char v13_ff_t[56];
         v13_ff_t& buffer = *reinterpret_cast<v13_ff_t*>(v13_ff + 0x0);

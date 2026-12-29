@@ -76,7 +76,7 @@ struct BSStr;
 struct MemoryManager;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" unsigned long long sub_1415e2cc0(void* a1);
+extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* a1);  // 1415e2cc0
 
 extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141b59880[];
@@ -146,7 +146,7 @@ extern "C" void sub_1415c3780(Struct_1415c3780_a1* control /* src: GUESS (low) *
     Struct_1415c3780_obj* obj;
     {
         TempStr tmp(src);
-        obj = (Struct_1415c3780_obj*)sub_1415e2cc0(&tmp.s);
+        obj = (Struct_1415c3780_obj*)FindMarketplaceItem_e2cc0(&tmp.s);
     }
 
     if (obj && obj->unkDF != 0) {

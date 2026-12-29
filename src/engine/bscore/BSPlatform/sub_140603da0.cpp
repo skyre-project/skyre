@@ -32,9 +32,9 @@ struct Rec;
 extern "C" char DAT_141b58020[];
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* sub_140ce7930(void* self, int id, void* a3, void* a4);
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
-extern "C" bool sub_140ce8260(void* a, void* b);
+extern "C" bool IsVersionNewer(void* a, void* b);  // 140ce8260
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
 extern "C" char sub_140603da0(Struct_140603da0_query* query /* src: GUESS (low) */, unsigned id /* src: GUESS (medium) */, clib::BSTArray<void>* table /* src: GUESS (medium) */) {
@@ -83,8 +83,8 @@ extern "C" char sub_140603da0(Struct_140603da0_query* query /* src: GUESS (low) 
                 goto LABEL_19;
         }
         {
-            Rec* found = (Rec*)sub_140ce7930(&rec, id, 0, 0);  // src: GUESS (medium)
-            char result = sub_140ce8260(found, (char*)table->data + ((unsigned long long)index << 6) + 0x28);  // src: GUESS (medium)
+            Rec* found = (Rec*)BSPlatform_ContentVersion_ctor(&rec, id, 0, 0);  // src: GUESS (medium)
+            char result = IsVersionNewer(found, (char*)table->data + ((unsigned long long)index << 6) + 0x28);  // src: GUESS (medium)
             FreeBlockAndNull_Member08(found);
             BSPlatform_ContentId_dtor(query);
             return result;

@@ -2,6 +2,7 @@
 // Builds the request that asks what a purchase would cost: the body names the catalog by number or by its external id, the item
 // and the currency by their external ids and, if the caller gives one, the time the player saw the limited offer.
 #include "bnet_b_request.h"
+#include "global_names.h"
 
 namespace {
 // what the caller asks for. Field names src: EXE (the names of the members each one is written to)
@@ -53,7 +54,7 @@ __forceinline void WriteAsText(void* writer, unsigned long long value) {
 
 extern "C" bnet::Request* sub_1413a1620(bnet::Request* self /* src: GUESS (high) */, msvc::SharedPointer* session /* src: GUESS (high) */,
                                         PurchasePreview* preview /* src: GUESS (high) */, bnet::OwnedPointer* callback /* src: GUESS (high) */) {
-    bnet::ConstructJsonRequest(self, DAT_141b01b58, 0x13, "/mtx/purchase/preview", 1, false, false, callback, bnet_Request_AddAgentHeader_a1ba0);
+    bnet::ConstructJsonRequest(self, bnet_Wallet_PurchasePreviewRequest_Base_vftable, 0x13, "/mtx/purchase/preview", 1, false, false, callback, bnet_Request_AddAgentHeader_a1ba0);
     bnet::SetVtbl(self, DAT_141b01be0);
     bnet_Request_AddStandardHeaders(self);
     bnet::SessionParameter parameter(session);

@@ -1,4 +1,4 @@
-// name: hkpWorld::RemoveListener  // src: GUESS (confidence: low) (linear search of hkArray at self+0x1e8 for listener, then nulls that slot without compacting)
+// name: hkpWorld::removeWorldDeletionListener  // src: GUESS (confidence: high) (finds the listener in worldDeletionListeners and nulls its slot)
 // sub_140b59560: hkpWorld listener removal -- index of the listener in the hkArray at +0x1e8 (int size at +0x1f0),
 // then null that slot. Retail quirk kept: not found -> index -1 and slot [-1] is cleared. Returns the array data
 // pointer (left in rax by retail).

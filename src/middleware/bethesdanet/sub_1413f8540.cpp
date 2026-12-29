@@ -1,4 +1,4 @@
-// name: std::_Uninitialized_move  // src: GUESS (confidence: low) (sub_1413f5260, a vector's reallocation, moves the old items into the new block with it; the guard that would destroy them after an exception ends with an empty range)
+// name: std::_Uninitialized_move  // src: GUESS (confidence: high) (move-constructs items into a new block with a backout guard; callers are vector reallocations)
 // sub_1413f8540: constructs the items from first to last anew in raw memory at `to`, member by member (four members with
 // constructors of their own, then a word). Returns the end of the new items.
 namespace {

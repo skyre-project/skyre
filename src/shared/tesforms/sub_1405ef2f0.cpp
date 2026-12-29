@@ -81,7 +81,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void TESTopic_GetMatchingInfo_ef390(void* a1, void* a2, void* a3, void* a4);  // 1403ef390
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" char* sub_1405f2420(char* self, unsigned flags);
+extern "C" char* MenuTopic_DeletingDtor(char* self, unsigned flags);  // 1405f2420
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" DialogueResponseEntry* MenuTopic_ctor(DialogueResponseEntry* a, void* b, TESTopic* c, TESTopicInfo* d, void* e, bool f);  // 1405ed830
 extern "C" void sub_140163b50(void* a, void* b);
@@ -122,7 +122,7 @@ extern "C" int sub_1405ef2f0(Struct_1405ef2f0_owner* owner /* src: GUESS (low) *
                                 sub_140163b50(((Struct_1405ef2f0_handle_3*)handle)->unk70, rec);
                                 (*(void (**)(void*, unsigned))(*(char**)handle + 0x50))(handle, 0x80000000u);
                             }
-                            returnFlag = (char)(long long)sub_1405f2420((char*)entry, 1);  // src: GUESS (low)
+                            returnFlag = (char)(long long)MenuTopic_DeletingDtor((char*)entry, 1);  // src: GUESS (low)
                         }
                     }
                 }

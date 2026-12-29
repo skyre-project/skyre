@@ -1,4 +1,4 @@
-// name: UpdateCurrentThreadBitmask  // src: GUESS (confidence: low) (lazily assigns a per-thread TLS bit, then atomically sets or clears it in a global mask via CAS loop)
+// name: TaskQueueInterface::SetThreadBit  // src: GUESS (confidence: medium) (Sets or clears this thread's bit in the mask that ShouldUseTaskQueue tests; undoes SaveAndSetThreadBit)
 // sub_1406e4a90: atomically set (set=true) or clear the calling thread's bit in the global mask DAT_143244170
 #include <intrin.h>
 #include "global_names.h"  // global names

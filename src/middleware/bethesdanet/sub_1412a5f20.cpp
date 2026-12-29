@@ -8,11 +8,11 @@ struct AccountManager {
 };
 extern "C" void* DAT_1433516e0;  // the library's task queue
 extern "C" const msvc::FunctionVtbl DAT_141ad8740;  // of the function that stores the result
-extern "C" bool sub_1412904a0(void* queue);  // the library is ready
+extern "C" bool bnet_Account_IsLoggedIn(void* queue);  // 1412904a0: the library is ready
 
 extern "C" BNetResult sub_1412a5f20(AccountManager* self) {
     BNetResult result = BNetResult::kPending;
-    if (!self->platform || !self->platform->isInitialized || !sub_1412904a0(DAT_1433516e0))
+    if (!self->platform || !self->platform->isInitialized || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser))
         return BNetResult::kNotSignedIn;
     StoreResultFunction onResult(&std_Func_impl_no_alloc_lambda_683144de807f557e3c17db6968054403_void_BSPlatform_BNetResult_unsigned_int64_vftab, &result);
     std_Func_impl_no_alloc_lambda_683144de807f557e3c17db6968054403_void_BSPlatform_BNetResult_unsigned_int64_vftab.deleteThis(onResult.callable, false);

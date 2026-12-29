@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dbfdc0: constructs/initializes a 0xA8-byte object (vtable stores, refcounted field swap at +0x30, sub-init calls); returns this.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dbfdc0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -73,8 +74,8 @@ extern "C" char* sub_140dbfdc0(Struct_140dbfdc0_a1* self, char** stringContext /
     unsigned char flags;
 
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = DAT_141a35bc0;
-    self->unk20 = DAT_141a35c08;
+    self->unk00 = GASMouse_vftable;
+    self->unk20 = GASMouse_vftable_GASObjectInterface;
     if (self->unk30 == nullptr) {
         v8 = *stringContext + 0x280;
         flags = 3;
@@ -101,9 +102,9 @@ extern "C" char* sub_140dbfdc0(Struct_140dbfdc0_a1* self, char** stringContext /
     self->unk88 = 0;
     self->unk90 = 0;
     self->unkA0 = 0;
-    self->unk00 = DAT_141a35cb0;
-    self->unk20 = DAT_141a35cf8;
-    self->unk68 = DAT_141a35da0;
+    self->unk00 = GASPrototype_GASMouse_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASMouse_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASMouse_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a35da8;

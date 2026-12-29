@@ -20,7 +20,7 @@ extern "C" long long BSFixedStringW_dtor(BSStringPool__Entry* a1);  // 140eb1a70
 extern "C" unsigned long long BSFixedStringW_data(void* a);  // 140eb1be0
 extern "C" void sub_1411706c0(void*, void*, void*);
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 extern "C" BSScaleformManager* DAT_14369b060;
@@ -44,7 +44,7 @@ extern "C" __int64 sub_14059b480(unsigned long long key /* src: GUESS (medium) *
         memset(vec, 0, sizeof(vec));
         outStr = utf8Buf;
         vector_void_ptr_Emplace_reallocate(vec, nullptr, &outStr);
-        sub_1415bb460(0x10, vec, 0);
+        BSPlatform_DispatchListenerEvent(0x10, vec, 0);
 
         long long allocBegin = *(long long*)vec;  // src: GUESS (medium) vector begin pointer
         long long freeTarget = allocBegin;  // src: GUESS (medium) pointer to release

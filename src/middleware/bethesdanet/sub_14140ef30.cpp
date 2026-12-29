@@ -2,10 +2,10 @@
 #include <string.h>
 // sub_14140ef30: memset(obj, 0, 0x970); sub_141410540(obj); return obj;
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" void sub_141410540(void*);
+extern "C" void bnet_Messages_MessagePart_ctor(void*);  // 141410540
 
 extern "C" void* sub_14140ef30(void* a1) {
     crt_memset(a1, 0, 0x970);
-    sub_141410540(a1);
+    bnet_Messages_MessagePart_ctor(a1);
     return a1;
 }

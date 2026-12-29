@@ -2,6 +2,7 @@
 // Calls the callback at DAT_143351428 with DAT_143351420 as argument, then clears DAT_143351420.
 
 #include "stored_function.h"
+#include "global_names.h"
 namespace {
 // Struct_1417b7f80_DAT_143351420: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1417b7f80_DAT_143351420 {
@@ -15,10 +16,10 @@ extern "C" char DAT_143351420[];
 extern "C" long long sub_1417b7f80(void) {
     long long result;
     try {
-        result = ((Struct_1417b7f80_DAT_143351420*)DAT_143351420)->unk08;
+        result = ((Struct_1417b7f80_DAT_143351420*)g_bnet_AssertCallback)->unk08;
         if (result)
-            result = (*(FunctionPointer<long long(long long)>*)((char*)&((Struct_1417b7f80_DAT_143351420*)DAT_143351420)->unk08))(*(long long *)DAT_143351420);
-        *(long long *)DAT_143351420 = 0;
+            result = (*(FunctionPointer<long long(long long)>*)((char*)&((Struct_1417b7f80_DAT_143351420*)g_bnet_AssertCallback)->unk08))(*(long long *)g_bnet_AssertCallback);
+        *(long long *)g_bnet_AssertCallback = 0;
     } catch (...) {
         throw;
     }

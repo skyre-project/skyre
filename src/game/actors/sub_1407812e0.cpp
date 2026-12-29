@@ -14,7 +14,7 @@ typedef long long (*VF)(...);
 
 extern "C" long _tls_index;
 extern "C" void BSRecursiveLock_Lock(void*, unsigned int);  // 1401b4d80
-extern "C" void sub_1401e5ee0(long long, int);
+extern "C" void TESForm_SetNeedToChangeProcess(long long, int);  // 1401e5ee0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
@@ -48,7 +48,7 @@ extern "C" unsigned sub_1407812e0(Struct_14077be80* listOwner /* src: GUESS (med
         unsigned* tagScope = &tlsBase->allocTag;  // src: GUESS (medium) (TLS tag-scope slot)
         unsigned savedTag = *tagScope;  // src: GUESS (medium)
         *tagScope = 0x73;
-        sub_1401e5ee0((long long)actor, 0x701);
+        TESForm_SetNeedToChangeProcess((long long)actor, 0x701);
         // the allocator functor is ONE {vtable, array} pair (retail rsp+0x40/+0x48): as two separate locals the array
         // half was dropped, the grow went nowhere and the store below wrote through a null data pointer
         struct {

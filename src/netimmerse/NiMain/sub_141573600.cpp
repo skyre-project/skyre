@@ -12,11 +12,11 @@ static_assert(sizeof(Struct_141573600_self) == 0x30, "Struct_141573600_self layo
 
 // Opaque_141573600_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141573600_self;
-extern "C" void* sub_14158f150(void* self, char);
-extern "C" long long sub_14158f940(void* p, unsigned char b);
+extern "C" void* BSNiTriShapeConstructor_Flush(void* self, char);  // 14158f150
+extern "C" long long BSNiLinesConstructor_Flush(void* p, unsigned char b);  // 14158f940
 
 extern "C" long long sub_141573600(Opaque_141573600_self* self /* src: GUESS (high) */, unsigned char value /* src: GUESS (low) */) {
-    sub_14158f150(self, value);
+    BSNiTriShapeConstructor_Flush(self, value);
     // The subobject at +0x28 receives the same flag value.
-    return sub_14158f940(((Struct_141573600_self*)self)->unk28, value);
+    return BSNiLinesConstructor_Flush(((Struct_141573600_self*)self)->unk28, value);
 }

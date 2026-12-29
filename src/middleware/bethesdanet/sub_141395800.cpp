@@ -147,7 +147,7 @@ extern "C" void sub_141395800(Struct_141395800_a1* a1) {
     const char* str_slot = str;
     long long* mgr = (long long*)a1->unk40;
 
-    char** it = DAT_141afe630;
+    char** it = kNotificationSystemNames;
     char** end = (char**)str_GSP;
     SpanArg span_single;
     SpanArg span_all;
@@ -168,7 +168,7 @@ extern "C" void sub_141395800(Struct_141395800_a1* a1) {
         } while (ch != 0);
 
         if (cmp == 0) {
-            span_all.data = DAT_141afe630;
+            span_all.data = kNotificationSystemNames;
             span_all.count = 8;
             span_ptr = &span_all;
             break;

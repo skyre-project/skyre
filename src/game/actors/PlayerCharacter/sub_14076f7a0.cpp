@@ -24,25 +24,25 @@ static_assert(sizeof(Struct_14076f7a0_entry95) == 0x28, "Struct_14076f7a0_entry9
 
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610: BSAudioManager::GetSingleton
-extern "C" long long sub_140ccb5f0(void* rcx, BSFadeNode* rdx, void* r8);
+extern "C" long long BSAudioManager_SetObjectOutputOverride(void* rcx, BSFadeNode* rdx, void* r8);  // 140ccb5f0
 
 extern "C" long long sub_14076f7a0(BSFadeNode* self /* src: GUESS (low) */, BSFadeNode* second /* src: GUESS (low) */) {
     TESForm* entry95 = BGSDefaultObjectManager_GetDefaultObject(0x95);  // src: GUESS (medium)
     TESForm* form96 = BGSDefaultObjectManager_GetDefaultObject(0x96);  // src: GUESS (medium)
     Struct_14076f7a0_entry96* entry96 = (Struct_14076f7a0_entry96*)form96;  // src: GUESS (medium)
     if (entry95) {
-        sub_140ccb5f0((void*)BSAudioManager_GetSingleton_ca610(), self, ((Struct_14076f7a0_entry95*)entry95)->unk20);
+        BSAudioManager_SetObjectOutputOverride((void*)BSAudioManager_GetSingleton_ca610(), self, ((Struct_14076f7a0_entry95*)entry95)->unk20);
         if (!entry96)
-            return sub_140ccb5f0((void*)BSAudioManager_GetSingleton_ca610(), second, ((Struct_14076f7a0_entry95*)entry95)->unk20);
+            return BSAudioManager_SetObjectOutputOverride((void*)BSAudioManager_GetSingleton_ca610(), second, ((Struct_14076f7a0_entry95*)entry95)->unk20);
     } else if (!form96) {
         return (long long)form96;
     }
-    long long dispatchRet = sub_140ccb5f0((void*)BSAudioManager_GetSingleton_ca610(), second, &entry96->unk20);  // src: GUESS (medium)
+    long long dispatchRet = BSAudioManager_SetObjectOutputOverride((void*)BSAudioManager_GetSingleton_ca610(), second, &entry96->unk20);  // src: GUESS (medium)
     if (!entry95) {
         char* target = 0;  // src: GUESS (medium)
         if (entry96)
             target = (char*)&entry96->unk20;
-        return sub_140ccb5f0((void*)BSAudioManager_GetSingleton_ca610(), self, target);
+        return BSAudioManager_SetObjectOutputOverride((void*)BSAudioManager_GetSingleton_ca610(), self, target);
     }
     return dispatchRet;  // src: GUESS (low)
 }

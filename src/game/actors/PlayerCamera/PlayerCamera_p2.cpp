@@ -272,7 +272,7 @@ extern "C" unsigned DAT_14219e55c;
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
 extern "C" bool Actor_IsBeingRidden(Actor* self);  // 1406be200
 extern "C" unsigned char sub_1407ae0e0(char* a);
-extern "C" float sub_1407ae110(PlayerControls* a);
+extern "C" float PlayerControls_GetSixaxisPitchDelta(PlayerControls* a);  // 1407ae110
 extern "C" float VATS_GetPlayerUpdateMult(char* self);  // 1408082d0
 extern "C" float FirstPersonState_GetCameraPitchFromNode(char* a1);  // 1408f55b0
 extern "C" float hkbBlendCurveUtils_blendParameterToWeight(unsigned int a1, float a2);  // 140ad7280
@@ -791,7 +791,7 @@ void PlayerCamera::UpdateTargetLooking() {
         factor = worldFov / fovThreshold;
     }
 
-    bool hasLookInput = sub_1407ae0e0((char*)(PlayerControls_pInstance)) && sub_1407ae110(PlayerControls_pInstance) != 0.0f;  // src: GUESS (medium)
+    bool hasLookInput = sub_1407ae0e0((char*)(PlayerControls_pInstance)) && PlayerControls_GetSixaxisPitchDelta(PlayerControls_pInstance) != 0.0f;  // src: GUESS (medium)
     if ((PlayerControls_pInstance)->data.lookInputVec.y != 0.0f || hasLookInput) {
         TESCameraState* curState = this->currentState;  // src: GUESS (medium)
         bool stateOk = curState && curState->id >= 9u;  // src: GUESS (low)
@@ -804,7 +804,7 @@ void PlayerCamera::UpdateTargetLooking() {
                     PlayerControls* inp = PlayerControls_pInstance;
                     float delta = -(fLookingSpeed_Camera * inp->data.lookInputVec.y * factor);  // src: GUESS (low)
                     if (hasLookInput) {
-                        delta = sub_1407ae110(inp) * factor;
+                        delta = PlayerControls_GetSixaxisPitchDelta(inp) * factor;
                         mgr = g_pPlayer;
                     }
                     if (isOnMount) {

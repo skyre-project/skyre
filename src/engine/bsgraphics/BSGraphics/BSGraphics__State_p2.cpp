@@ -61,7 +61,7 @@ struct Mat {
     __m128 r[4];
 };
 extern "C" Mat __vectorcall MatrixMultiply(Mat a, const float* b);  // 1404ae420
-extern "C" void sub_14101d400(void* a1, void* a2, void* a3, void* a4, const void* a5, const void* a6, const void* a7, void* a8);
+extern "C" void BSGraphics_State_CalculateCameraViewProj(void* a1, void* a2, void* a3, void* a4, const void* a5, const void* a6, const void* a7, void* a8);  // 14101d400
 extern "C" __m128 DAT_141b54650;
 extern "C" __m128 DAT_141b547d0;
 extern "C" __m128 DAT_141b54950;
@@ -165,7 +165,7 @@ extern "C" float DAT_1420cff68[2];
 extern "C" float DAT_1420cff70;
 extern "C" char DAT_1420cff80[];
 extern "C" char DAT_143331f40[];
-extern "C" void BSGraphics_UpdatePerFrameConstants(void* a1, unsigned int a2);
+extern "C" void BSGraphics_UpdatePerFrameConstants(void* a1, unsigned int a2);  // 14100ae80
 // 14100ae80
 namespace {
 
@@ -232,7 +232,7 @@ unsigned BSGraphics__State::FillCameraTransformRecord(char* rec /* src: GUESS (m
     axis0[1] = *(const unsigned int*)&s->world.rotate.entry[1][0];
     axis0[2] = *(const unsigned int*)&s->world.rotate.entry[2][0];
 
-    sub_14101d400(this, (char*)&((NiCamera*)rec)->collisionObject, (char*)&((NiCamera*)rec)->world.rotate.entry[0][1], (char*)&((NiCamera*)rec)->previousWorld.rotate.entry[1][1], axis0, axis1, axis2,
+    BSGraphics_State_CalculateCameraViewProj(this, (char*)&((NiCamera*)rec)->collisionObject, (char*)&((NiCamera*)rec)->world.rotate.entry[0][1], (char*)&((NiCamera*)rec)->previousWorld.rotate.entry[1][1], axis0, axis1, axis2,
                   &src->viewFrustum);
 
     memcpy((char*)&((Struct_14101e4e0_a1*)rec)->unk140[0], (char*)&((Struct_14101e4e0_a1*)rec)->unkC0[0], 0x40);

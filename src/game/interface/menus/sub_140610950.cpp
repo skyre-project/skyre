@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140610950_DAT_143220e70) == 0x20, "Struct_140610950_
 }
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" __int64 sub_140610ea0(char* tbl, char* key /* src: GUESS (medium) same key passed to the lookup */);
+extern "C" __int64 RegisterOwnedContent(char* tbl, char* key /* src: GUESS (medium) same key passed to the lookup */);  // 140610ea0
 
 extern "C" __int64 sub_140610950(char* key /* src: GUESS (high) */) {
     __int64 fixedKey;  // src: GUESS (medium) BSFixedString built from key
@@ -38,6 +38,6 @@ extern "C" __int64 sub_140610950(char* key /* src: GUESS (high) */) {
 L5:
     __int64 result = ((__int64 (*)(__int64*))BSFixedString_Release)(&fixedKey);  // src: GUESS (medium) release fixed string
     if (!found)
-        return sub_140610ea0(g_InitGlobalManager_ptr, key);
+        return RegisterOwnedContent(g_InitGlobalManager_ptr, key);
     return result;
 }

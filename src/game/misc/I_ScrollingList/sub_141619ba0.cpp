@@ -33,7 +33,7 @@ struct Struct_141619ba0_obj {
 };
 static_assert(sizeof(Struct_141619ba0_obj) == 0x68, "Struct_141619ba0_obj layout");
 }
-extern "C" void sub_1415f2070(UI_Button3* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* self, char flag);  // 1415f2070
 extern "C" char DAT_141b5a398[];
 
 extern "C" void sub_141619ba0(Struct_141619ba0_child* owner /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */) {
@@ -46,15 +46,15 @@ extern "C" void sub_141619ba0(Struct_141619ba0_child* owner /* src: GUESS (low) 
         long long count = (long long)(obj->unk60 - childBegin) >> 3;  // src: GUESS (medium)
         if ((unsigned long long)index < (unsigned long long)count) {
             Struct_141619ba0_child* child = (Struct_141619ba0_child*)*(char**)(childBegin + 8ull * index);  // src: GUESS (medium)
-            sub_1415f2070((UI_Button3*)child->unk00, flag);
+            UI_Button3_SetHighlighted((UI_Button3*)child->unk00, flag);
         } else {
             // Out-of-range index: dereferences null, kept as-is.
             Struct_141619ba0_child* nullChild = 0;  // src: GUESS (low)
-            sub_1415f2070((UI_Button3*)nullChild->unk00, flag);
+            UI_Button3_SetHighlighted((UI_Button3*)nullChild->unk00, flag);
         }
     } else {
         // Other vtable: resolve the target through the virtual at +0xE0.
         Struct_141619ba0_child* result = (Struct_141619ba0_child*)((char** (*)(char*))vfn)((char*)obj);  // src: GUESS (medium)
-        sub_1415f2070((UI_Button3*)result->unk00, flag);
+        UI_Button3_SetHighlighted((UI_Button3*)result->unk00, flag);
     }
 }

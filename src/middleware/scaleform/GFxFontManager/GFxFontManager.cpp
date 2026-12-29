@@ -13,18 +13,18 @@ struct GMemoryHeap;
 struct GStringBuffer;
 extern "C" void* DAT_143275ae0;
 extern "C" char DAT_141b58020[];
-extern "C" void AddSearchInfo_fa470(void* log, const char* a, const char* name, const char* b, unsigned int flags, const char* fallback);
-extern "C" GFxFontHandle* GFxFontManager_FindOrCreateHandle(GFxFontManager* lib, const char* name, unsigned int flags, void* outEmpty, void* log);
-extern "C" unsigned long long GStringLH_CopyConstructHelper(void* dst, void* src);
-extern "C" long GFxResource_AddRef_077d0(void* o);
-extern "C" unsigned long long GHashSetBase_GFxFontHandle_Add(void* arr, void* arr2, void* pv);
-extern "C" void sub_140df9f10(void* font);
-extern "C" char* GStringBuffer_ctor_fcaa0(GStringBuffer* str, GMemoryHeap* heap);
-extern "C" void Scaleform_StringBuffer_AppendString(GStringBuffer* str, const void* s, unsigned long long len);
+extern "C" void AddSearchInfo_fa470(void* log, const char* a, const char* name, const char* b, unsigned int flags, const char* fallback);  // 140dfa470
+extern "C" GFxFontHandle* GFxFontManager_FindOrCreateHandle(GFxFontManager* lib, const char* name, unsigned int flags, void* outEmpty, void* log);  // 140dfb620
+extern "C" unsigned long long GStringLH_CopyConstructHelper(void* dst, void* src);  // 140cfe4b0
+extern "C" long GFxResource_AddRef_077d0(void* o);  // 140d077d0
+extern "C" unsigned long long GHashSetBase_GFxFontHandle_Add(void* arr, void* arr2, void* pv);  // 140df9920
+extern "C" void GFxFontHandle_dtor(void* font);  // 140df9f10
+extern "C" char* GStringBuffer_ctor_fcaa0(GStringBuffer* str, GMemoryHeap* heap);  // 140cfcaa0
+extern "C" void Scaleform_StringBuffer_AppendString(GStringBuffer* str, const void* s, unsigned long long len);  // 140cfdf30
 extern "C" void sub_140cfd1d0(GStringBuffer* str);
-extern "C" char* GFxFontManager_GetStyleName(int flags);
-extern "C" void AddSearchInfo_fa560(void* log, const void* msg);
-extern "C" void* GFxFontHandle_ctor(void* mem, void* lib, void* v19, const void* name, unsigned int x, void* y);
+extern "C" char* GFxFontManager_GetStyleName(int flags);  // 140dfc270
+extern "C" void AddSearchInfo_fa560(void* log, const void* msg);  // 140dfa560
+extern "C" void* GFxFontHandle_ctor(void* mem, void* lib, void* v19, const void* name, unsigned int x, void* y);  // 140d5a280
 // 140d5a280
 struct StrBuf {
     long long q[7];
@@ -107,7 +107,7 @@ ScaleformFontRecord* GFxFontManager::CreateFontHandleFromName(const char* fontNa
                     GHashSetBase_GFxFontHandle_Add(&((Struct_140dfb620*)this)->unk10, &((Struct_140dfb620*)this)->unk10, &newFont);
                 }
                 if (--sourceFont->unk00 == 0) {
-                    sub_140df9f10(sourceFont);
+                    GFxFontHandle_dtor(sourceFont);
                     void* freeHeap = GMemory_pGlobalHeap;  // src: GUESS (medium)
                     ((GMemoryHeap*)freeHeap)->vtbl->Free((GMemoryHeap*)freeHeap, (void*)sourceFont);  // class: GUESS (confidence: medium) (read, not recorded)
                 }

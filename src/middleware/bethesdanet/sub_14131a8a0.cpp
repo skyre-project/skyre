@@ -1,6 +1,7 @@
 // name: GogAuthInfo::GogAuthInfo  // src: GUESS (confidence: medium) (the warning says "GOG auth-info")
 // Sign-in data of an GOG account; warns when the game does not run on that platform.
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct AuthInfo {
     const void* vtbl;  // 00
@@ -20,8 +21,8 @@ constexpr int kPlatform = 8;
 
 extern "C" AuthInfo* sub_14131a8a0(AuthInfo* self, AccountId* account) {
     bnet_AuthInfo_ctor_1a170(self, kAuthKind, &account);
-    self->vtbl = DAT_141aea390;
+    self->vtbl = bnet_GogExternalAuthInfo_vftable;
     if (bnet_LibrarySettings_GetPlatform(bnet_GetLibrarySettings()) != kPlatform)
-        bnet::Log(DAT_1420d5044, bnet_Log_BDK_User, bnet_ReportLog_bdk_user, 3, "Attempting to use GOG auth-info on non-GOG platform");
+        bnet::Log(g_bnet_LogCategory_BdkUser, bnet_Log_BDK_User, bnet_ReportLog_bdk_user, 3, "Attempting to use GOG auth-info on non-GOG platform");
     return self;
 }

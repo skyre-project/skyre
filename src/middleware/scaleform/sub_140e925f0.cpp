@@ -3,7 +3,7 @@
 #include "types/Struct_140e8db10.h"
 #include <stdint.h>
 
-extern "C" unsigned __int64 sub_140e92260(Struct_140e8db10* a1, unsigned __int64* a2);
+extern "C" unsigned __int64 GTessellator_perceiveStyles(Struct_140e8db10* a1, unsigned __int64* a2);  // 140e92260
 extern "C" void sub_140e930b0(Struct_140e8db10* a1, unsigned int a2, unsigned int a3);
 extern "C" void GTessellator_sweepScanbeam(void* a1, void* a2, float a3);  // 140e93170
 
@@ -34,7 +34,7 @@ extern "C" void sub_140e925f0(Struct_140e8db10* a1, float a2, float a3, int a4) 
 
     sub_140e930b0(a1, 0, idx);
     if (a4) {
-        sub_140e92260(a1, (unsigned __int64*)&a1->unk128);
+        GTessellator_perceiveStyles(a1, (unsigned __int64*)&a1->unk128);
     }
 
     count = a1->unk170;
@@ -51,7 +51,7 @@ extern "C" void sub_140e925f0(Struct_140e8db10* a1, float a2, float a3, int a4) 
             } while ((uint64_t)idx < count);
         }
 
-        sub_140e92260(a1, (unsigned __int64*)&a1->unk128);
+        GTessellator_perceiveStyles(a1, (unsigned __int64*)&a1->unk128);
         GTessellator_sweepScanbeam(a1, &a1->unk128, prev);
 
         if (start < idx) {
@@ -81,7 +81,7 @@ extern "C" void sub_140e925f0(Struct_140e8db10* a1, float a2, float a3, int a4) 
         cur = next;
     }
 
-    sub_140e92260(a1, (unsigned __int64*)&a1->unk110);
+    GTessellator_perceiveStyles(a1, (unsigned __int64*)&a1->unk110);
     if (a3 > cur) {
         GTessellator_sweepScanbeam(a1, &a1->unk110, cur);
     }

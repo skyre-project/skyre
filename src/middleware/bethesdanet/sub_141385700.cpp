@@ -43,10 +43,10 @@ struct WStr {
 
 #define LOG_SOFT_FAIL(MSG) \
     do { \
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 3)) { \
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned int)g_bnet_ResultFromCoreError_int) <= 3) \
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 3)) { \
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned int)g_bnet_LogCategory_BdkInternal) <= 3) \
                 bnet_Log_BDK_Internal((void*)3, MSG); \
-            if (bnet_Logger_GoesToReport(3, g_bnet_ResultFromCoreError_int)) \
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkInternal)) \
                 bnet_ReportLog_bdk_internal((void*)3, MSG); \
         } \
     } while (0)

@@ -169,7 +169,7 @@ extern "C" unsigned int hkpWorld_advanceTime(char* a1);  // 140b5b1e0
 extern "C" float sub_140b5b3c0(char* a);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" unsigned hkpWorld_stepDeltaTime(char* a, float f);  // 140b5b0b0
-extern "C" void sub_1410a20d0(void* buf, int mode);
+extern "C" void hkpConstraintProjector_ctor(void* buf, int mode);  // 1410a20d0
 extern "C" unsigned long long hkpWorldCallbackUtil_fireConstraintViolated(void* a1, void* a2);  // 140b6ac60
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" unsigned char sub_140b5b230(char* a);
@@ -219,8 +219,8 @@ extern "C" char DAT_143336530;
 extern "C" VisitFn DAT_1420d1700;
 extern "C" VisitFn DAT_1420d16b0;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void hkpWorld_updateCollisionFilterOnEntity(hkpWorld* self, hkpEntity* obj, int mode /* src: GUESS (low) */, int flag /* src: GUESS (low) */);
-extern "C" void hkpWorld_updateCollisionFilterOnPhantom(hkpWorld* self, long long* object /* src: GUESS (low) */, int add /* src: GUESS (low) */);
+extern "C" void hkpWorld_updateCollisionFilterOnEntity(hkpWorld* self, hkpEntity* obj, int mode /* src: GUESS (low) */, int flag /* src: GUESS (low) */);  // 140b56fd0
+extern "C" void hkpWorld_updateCollisionFilterOnPhantom(hkpWorld* self, long long* object /* src: GUESS (low) */, int add /* src: GUESS (low) */);  // 140b57710
 namespace {
 struct TagScope {
     int* slot;
@@ -243,8 +243,8 @@ struct Struct_14104f0a0_self {
 };
 static_assert(sizeof(Struct_14104f0a0_self) == 0xC6F8, "Struct_14104f0a0_self layout");
 }
-extern "C" void hkpWorld_addConstraint(void*, void*);
-extern "C" void hkReferencedObject_RemoveReference(void*);
+extern "C" void hkpWorld_addConstraint(void*, void*);  // 140b55940
+extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
 namespace {
 struct TagScope_14104f0a0 {
     unsigned old;
@@ -438,7 +438,7 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
                 }
                 if (this->constraintsToProjectCount) {
                     __declspec(align(16)) char buf[0x90];
-                    sub_1410a20d0(buf, 3);
+                    hkpConstraintProjector_ctor(buf, 3);
                     hkpConstraintProjector_project(buf, &this->constraintsToProject, 0, 0.0f);
                     hkReferencedObject_removeReferences((char*)this->constraintsToProject, this->constraintsToProjectCount, 8);
                     this->constraintsToProjectCount = 0;

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Constructor-style init: sets vtables/fields on a1, calls init helpers, swaps a refcounted ref at +0x30, returns a1.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140de0410_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -76,8 +77,8 @@ extern "C" char* sub_140de0410(Struct_140de0410_a1* self, long long* stringConte
     char buffer[32];
     char flags;
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = DAT_141a399a8;
-    self->unk20 = DAT_141a399f0;
+    self->unk00 = GASBitmapFilterObject_vftable;
+    self->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;
     self->unk70 = 0;
     self->unk74 = 0x40A00000;
     self->unk78 = 0x40A00000;
@@ -111,9 +112,9 @@ extern "C" char* sub_140de0410(Struct_140de0410_a1* self, long long* stringConte
     self->unk128 = 0;
     self->unk130 = 0;
     self->unk140 = 0;
-    self->unk00 = DAT_141a3a338;
-    self->unk20 = DAT_141a3a380;
-    self->unk108 = DAT_141a3a428;
+    self->unk00 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_20;
+    self->unk108 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_108;
     GASObject_SetConstMemberRaw((char*)&self->unk108, (char*)self, (long long**)stringContext, constructor);
     flags = 0;
     self->unk00 = DAT_141a3a430;

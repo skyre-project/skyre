@@ -1,4 +1,4 @@
-// name: BSTArray<BSPathingNode,BSScrapArrayAllocator>::Add<BSPathingLocation>  // src: FO4_PDB (??$Add@VBSPathingLocation@@@?$BSTArray@VBSPathingNode@@VBSScrapArrayAllocator@@@@QEAAIVBSPathingLocation@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 12.4, 9.7 above the next one)
+// name: BSTArray<BSPathingLocation,BSScrapArrayAllocator>::Add  // src: LE_MAP (matched by reading the code, confidence: high: copies a BSPathingLocation into a 0x30-byte scrap-array slot; LE map gives the path builder callers this array type)
 // sub_14120a020: init scrap-array allocator functor, call sub_140ce0a20 for index, then dispatch sub_1411b6600 on hit.
 #include "types/Struct_141207fd0.h"
 #include "types/Struct_1411f6c20.h"

@@ -1,4 +1,4 @@
-// name: Script::ReleaseCompiledBuffer  // src: GUESS (confidence: low) (clears flag at +0x38, frees block at [this] via MemoryManager::Deallocate, nulls the pointer)
+// name: BSTimer::~BSTimer  // src: GUESS (confidence: medium) (clears the flag at 38 and frees the block at 0; run on the Profiler's timer and MapMenu's static timer at exit)
 // sub_140ce3e00: clear flag at +0x38, lazy-init once-guard, release pointer at [this], null it.
 #include "types/MemoryManager.h"
 #include <windows.h>

@@ -291,7 +291,7 @@ extern "C" float DAT_1420a5180;
 extern "C" float DAT_1420a5198;
 extern "C" void* DAT_1432543f0;
 extern "C" char* DAT_143254a78;
-extern "C" bool sub_140561310(char* a1);
+extern "C" bool CombatController_IsSearching(char* a1);  // 140561310
 extern "C" bool Actor_IsTalking(char* a1);  // 1406754b0
 extern "C" unsigned char Actor_IsIgnoringCombat(char* p1);  // 1406c98c0
 extern "C" bool Actor_IsAttacking_cb920(char* a);  // 1406cb920
@@ -866,7 +866,7 @@ struct Struct_140856ac0_refObj {
 static_assert(sizeof(Struct_140856ac0_refObj) == 0x30, "Struct_140856ac0_refObj layout");
 }
 extern "C" float Actor_CalculateCombatStrength(Actor* self, float x);  // 1406c9130
-extern "C" float sub_14068c020(Actor* self);
+extern "C" float Actor_GetCachedDPS(Actor* self);  // 14068c020
 namespace {
 struct HandlePair_140856ac0 {
     unsigned a;
@@ -1092,7 +1092,7 @@ void CombatState::Update() {
         (void)keepAlive2;
 
         // Any of these checks true means a trigger is active: restart the idle timer with a random delay.
-        if (sub_140561310((char*)owner) ||
+        if (CombatController_IsSearching((char*)owner) ||
             self->unk04 != 0 ||
             Actor_IsTalking(target) ||
             CombatUtilities_IsStaggeredOrRecoiling(target) ||
@@ -1680,10 +1680,10 @@ long long CombatState::InitializeCachedFloatSlots() {
     return result;
 }
 
-// sub_140856750  name: CombatState::IsCastBlocked  // src: GUESS (confidence: low) (Two callers are CheckStartCast gates; tests a recent-time window, state flags, and a nested-object b)
+// sub_140856750  name: CombatState::CheckTargetEngaged  // src: LE_MAP (matched by reading the code, confidence: high: tests fCombatTargetEngagedLastSeenTime on the target timestamp; LE map has this method beside CheckShouldHide)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140856750: checks elapsed time threshold, state flags, or nested object bitmask
-bool CombatState::IsCastBlocked() {
+bool CombatState::CheckTargetEngaged() {
     SKD_FN(140856750);
     Struct_140856750_a1* castState = (Struct_140856750_a1*)this;
     if (AITimer_fTimer - castState->unk1C < fCombatTargetEngagedLastSeenTime)
@@ -1766,7 +1766,7 @@ void CombatState::UpdateCombatStrength() {
     } else {
         resultRef = target;
     }
-    float cachedA = sub_14068c020((Actor*)target);  // src: GUESS (low)
+    float cachedA = Actor_GetCachedDPS((Actor*)target);  // src: GUESS (low)
     self->unk78 = cachedA;
     float cachedB = Actor_CalculateCombatStrength((Actor*)target, cachedA);  // src: GUESS (low)
     (self->unk74) = cachedB;

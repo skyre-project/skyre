@@ -1,4 +1,4 @@
-// name: Unattributed5F0000Record::~Unattributed5F0000Record  // src: GUESS (confidence: low) (destructor body freeing an entry vector, three strings and a base-object chain; owning class not ide)
+// name: BSPlatform::ModDetails::~ModDetails  // src: GUESS (confidence: medium) (Frees the strings and entry vector of the 0x138-byte record that the ModDetails constructor fills in 14129fdb0)
 // sub_1405fc5c0: destructor body of a record holding a vector of 0x40-byte entries (each entry owns two
 // vectors of 0x20-byte items plus a base sub-object), three std::strings, and a chain of base sub-objects.
 // Large (>=0x1000 byte) buffers use the over-aligned allocation convention: the real block pointer is stored

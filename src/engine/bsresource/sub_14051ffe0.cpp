@@ -51,8 +51,8 @@ static_assert(sizeof(Struct_14051ffe0_self) == 0x130, "Struct_14051ffe0_self lay
 
 extern "C" char DAT_1420b3490[];
 extern "C" bool ReturnTrue_1d570(void* entry /* src: GUESS (low) */, void* key /* src: GUESS (low) */);  // 14051d570
-extern "C" void sub_14051fe80(void* q /* src: GUESS (low) */, void* node /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */);
-extern "C" void sub_14051cf40(void* p /* src: GUESS (low) */);
+extern "C" void BSResource_EntryBucketQueue_Push(void* q /* src: GUESS (low) */, void* node /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */);  // 14051fe80
+extern "C" void BGSTerrainVisibilityData_dtor(void* p /* src: GUESS (low) */);  // 14051cf40
 extern "C" void operator_delete_sized(void* p /* src: GUESS (low) */, unsigned long long sz /* src: GUESS (low) */);  // 1415a743c
 
 extern "C" void sub_14051ffe0(Struct_14051ffe0_self* self, Struct_14051ffe0_node* node, int deferArg /* src: GUESS (low) */) {
@@ -81,11 +81,11 @@ extern "C" void sub_14051ffe0(Struct_14051ffe0_self* self, Struct_14051ffe0_node
     if (state &&
         (state != 3 || _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) != 0x40000000)) {
     fallback:
-        sub_14051fe80(&self->unk128, node, deferArg + 0xf);
+        BSResource_EntryBucketQueue_Push(&self->unk128, node, deferArg + 0xf);
     } else {
         Opaque_14051ffe0_payload* payload = (Opaque_14051ffe0_payload*)node->unk28;  // src: GUESS (medium)
         if (payload) {
-            sub_14051cf40(payload);
+            BGSTerrainVisibilityData_dtor(payload);
             operator_delete_sized(payload, 8);
         }
         node->unk28 = 0;

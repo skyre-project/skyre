@@ -1,6 +1,7 @@
 // name: bnet::Task::~Task_14147a150  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members)
 // sub_14147a150: vptr-setup destructor for a two-base object; optional cleanup via +0x50 and conditional free helper.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14147a150_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -23,16 +24,16 @@ extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 
 extern "C" char* sub_14147a150(Struct_14147a150_self* self, char a2) {
-    *(void**)self = DAT_141b1f400;
-    self->unk18 = DAT_141b1f438;
+    *(void**)self = bnet_Socket_SendOperation_vftable;
+    self->unk18 = bnet_Socket_SendOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
     void (*fn)(void*) = *(void (**)(void*))(&self->unk50);
     if (fn)
         fn(self->unk48);
     self->unk48 = nullptr;
-    self->unk18 = DAT_141ae8920;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    *(void**)self = DAT_141afd3e0;
+    *(void**)self = bnet_Job_vftable;
     if (a2 & 1)
         operator_delete_sized((char*)self, 0x80);
     return (char*)self;

@@ -12,7 +12,7 @@ extern "C" void* DAT_143356370;
 extern "C" void sub_1413c7650(Struct_14134b620* self /* src: GUESS (medium) */) {
     if (!self)
         return;
-    self->unk00 = DAT_141b04770;
+    self->unk00 = bnet_HttpRequest_SessionAuthResult_vftable;
     void (*function)(void*) = *(void (**)(void*))(&self->unk23030);
     if (function)
         function(self->unk23028);

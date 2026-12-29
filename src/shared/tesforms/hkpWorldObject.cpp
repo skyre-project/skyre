@@ -45,7 +45,7 @@ struct Struct_140526820_worldBase {
 };
 static_assert(sizeof(Struct_140526820_worldBase) == 0x438, "Struct_140526820_worldBase layout");
 }
-extern "C" void sub_140b4b0c0(void* self);
+extern "C" void hkpEntity_deactivate(void* self);  // 140b4b0c0
 extern "C" unsigned char* hkpEntity_isActive(hkpEntity* self, void* v);  // 140b4b240
 extern "C" unsigned int DAT_143204030;
 extern "C" float DAT_14320400c;
@@ -90,7 +90,7 @@ bool hkpWorldObject::UpdateWaterActivation(float threshold /* src: GUESS (medium
                 if (listener)
                     bhkWorld_LockForWrite(listener);
             }
-            sub_140b4b0c0(this);
+            hkpEntity_deactivate(this);
             if (worldBase) {
                 char* listener = (char*)worldBase->unk430;  // src: GUESS (medium)
                 if (listener)

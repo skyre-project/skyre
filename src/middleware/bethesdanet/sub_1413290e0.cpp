@@ -59,7 +59,7 @@ extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" const char* bnet_User_GetText_Locked_051c0(void* a1);  // 1413051c0
-extern "C" void* sub_141305620(char* a1);
+extern "C" void* bnet_User_GetPersistentUuid(char* a1);  // 141305620
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void bnet_DeleteObject_27d30(void* p);  // 141327d30
 extern "C" void bnet_Telemetry_WriteCommonFields(char** a1, void* a2);  // 141328900
@@ -183,7 +183,7 @@ extern "C" void* sub_1413290e0(char* object /* src: GUESS (low) */, unsigned lon
         InfoStruct infoStruct;
         infoStruct.f0 = requestTexts[0];
         infoStruct.f1 = bnet_User_GetText_Locked_051c0(out.ptr);
-        infoStruct.f2 = sub_141305620((char*)out.ptr);
+        infoStruct.f2 = bnet_User_GetPersistentUuid((char*)out.ptr);
         infoStruct.f3 = 0;
         infoStruct.f4 = 0;
 

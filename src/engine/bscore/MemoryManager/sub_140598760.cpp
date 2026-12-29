@@ -1,4 +1,4 @@
-// name: MemoryManager::ReportMemoryDelta  // src: GUESS (confidence: low) (formats a sign-dependent status string from an int, then dispatches it via DispatchListenerEvent)
+// name: ReportDownloadProgress  // src: GUESS (confidence: medium) (formats the downloading text with file name and percentage and dispatches it; -1 leaves the percentage out)
 // sub_140598760: formats a 512-byte status string (sign-dependent), builds a PtrVec from it, forwards to sub_1415bb460, then releases via sub_1415a743c.
 #include <windows.h>
 #include <intrin.h>
@@ -14,7 +14,7 @@ extern "C" void* GetLocalizedDownloadingString();  // 14059b120
 extern "C" int snprintf_9b5e0(char* Buffer, size_t BufferCount, char* Format, ...);  // 14059b5e0: snprintf
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950: vector_void_ptr_Emplace_reallocate
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);  // BSPlatform::DispatchListenerEvent
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460: BSPlatform::DispatchListenerEvent
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_143210f50;
@@ -47,7 +47,7 @@ extern "C" void sub_140598760(unsigned code /* src: GUESS (medium) */, int value
         _mm_storeu_si128((__m128i*)vecEndCap, _mm_setzero_si128());
         text = Buffer;
         vector_void_ptr_Emplace_reallocate(&vec, 0, &text);
-        sub_1415bb460(code, &vec.p, 0);
+        BSPlatform_DispatchListenerEvent(code, &vec.p, 0);
         void* blockPtr = vecData;  // src: GUESS (medium) block to release
         if (vecData) {
             if (((vecEndCap[1] - (unsigned long long)vecData) & ~7ull) >= 0x1000) {

@@ -5,7 +5,7 @@
 extern "C" void sub_1410bbff0(havok::ConstraintCinfo<hkpBreakableConstraintData>* self, NiStream* stream) {
     hkConstraintCinfo_SaveBinary(self, stream);
     const hkpBreakableConstraintData* data = self->data;
-    hkConstraintCinfo_SaveWrappedData(stream, data->constraintData);
+    bhkConstraintManager_SaveBinary(stream, data->constraintData);
     havok::WriteField(stream, &data->solverResultLimit);
     havok::WriteField(stream, &data->removeWhenBroken);
 }

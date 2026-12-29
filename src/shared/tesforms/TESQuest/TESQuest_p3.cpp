@@ -499,7 +499,7 @@ extern "C" void TESCondition_ForceTrailingAnd(char* a);  // 1404a6df0
 extern "C" char* TESConditionItem_ctor(Struct_1404a7390* a);
 extern "C" void TESConditionItem_Copy(char* a, void* b, int c);  // 1404a7690
 extern "C" void AppendNodeToList_a6c10(char* a, char* b);  // 1404a6c10
-extern "C" BGSQuestObjective* sub_1403e1610(void*, unsigned char);
+extern "C" BGSQuestObjective* TESQuestStage_GetStageItem(void*, unsigned char);  // 1403e1610
 namespace {
 // Struct_1403d0b20_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d0b20_entry {
@@ -681,12 +681,12 @@ struct ListNode_1403d1f50 {
 }
 extern "C" char BGSQuestInstanceText_UpdateValueForGlobal(void* rcx, void* rdx);  // 140399a90
 extern "C" void BGSQuestInstanceText_AddGlobal(void* rcx, TESGlobal* rdx);  // 140399740
-extern "C" void sub_1403db930(void* rcx, void* rdx);
+extern "C" void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach(void* rcx, void* rdx);  // 1403db930
 extern "C" long long DAT_1431e0190;
 extern "C" unsigned int BGSBaseAlias_QForceToAlias(BGSBaseAlias* self);  // 1403dffb0
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void ScriptEventSourceHolder_ctor(void* tbl);  // 1401acfc0
-extern "C" void sub_1403dfc60(void* self, void* arg);
+extern "C" void BSTEventSource_TESQuestStartStopEvent_Notify(void* self, void* arg);  // 1403dfc60
 extern "C" void BGSQuestInstanceText_dtor(void* p);  // 140398e80
 extern "C" void operator_delete_sized(void* p, unsigned size);  // 1415a743c
 extern "C" int crt_atexit(void (*fn)());  // 1415a7930
@@ -703,11 +703,11 @@ struct Evt {
 };
 }
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
-extern "C" void sub_1403df4c0();
+extern "C" void ClearConditionsCache();  // 1403df4c0
 extern "C" char* BSTScatterTable_Init(char* a1, unsigned int a2);  // 1403ddd80
 extern "C" void BSScrapArray_Clear_05d10(char* a1);  // 140205d10
 extern "C" char BSScatterTable_Insert_059c0(char* set, unsigned* key, unsigned char* val, void* scratch);  // 1402059c0
-extern "C" long long sub_140532790(QuestAliasLoadContext* a1, void* a2);
+extern "C" long long BGSStoryEvent_ctor_32790(QuestAliasLoadContext* a1, void* a2);  // 140532790
 extern "C" char* DAT_1431e05a8;
 extern "C" unsigned DAT_1431e05b0;
 extern "C" char* DAT_14209a3a0;
@@ -822,8 +822,8 @@ struct Struct_1403d4bc0_targetRef {
 };
 static_assert(sizeof(Struct_1403d4bc0_targetRef) == 0x18, "Struct_1403d4bc0_targetRef layout");
 }
-extern "C" void* sub_1402057e0(void* p1);
-extern "C" unsigned long GlobalRecursiveLock_Release();  // 140205810
+extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* p1);  // 1402057e0
+extern "C" unsigned long BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor();  // 140205810
 extern "C" bool BSTScatterTable_int_int_InsertOrAssign(long long param_1, int* param_2, unsigned* param_3);  // 140293160
 extern "C" bool BSScatterTable_Remove_e05c0(clib::BSTScatterTable* table, unsigned* keyPtr);  // 1403e05c0
 extern "C" __declspec(dllimport) int* _errno();
@@ -839,10 +839,10 @@ namespace {
 struct Guard0 {
     char* p;
     __forceinline Guard0(char* slot) : p(slot) {
-        sub_1402057e0(slot);
+        BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(slot);
     }
     __forceinline ~Guard0() {
-        GlobalRecursiveLock_Release();
+        BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor();
     }
 };
 
@@ -1498,7 +1498,7 @@ __int64 TESQuest::GetStageIndexForStageItem(__int64 wantedItem /* src: GUESS (lo
             if (!link->unk08 && !link->unk00)
                 break;
             unsigned short* stageIdPtr = (unsigned short*)link->unk00;  // src: GUESS (medium)
-            if (wantedItem == (__int64)sub_1403e1610((void*)link->unk00, ((Struct_1403d0aa0_a2*)wantedItem)->unk15))  // src: GUESS (low)
+            if (wantedItem == (__int64)TESQuestStage_GetStageItem((void*)link->unk00, ((Struct_1403d0aa0_a2*)wantedItem)->unk15))  // src: GUESS (low)
                 return *stageIdPtr;  // src: GUESS (low)
             link = (Struct_1403cfa80_cur*)*nextLink;
         } while (*nextLink);
@@ -2131,7 +2131,7 @@ char TESQuest::UpdateCurrentInstanceGlobal(TESGlobal* name /* src: GUESS (low) *
         }
     }
 LABEL_18:
-    sub_1403db930(&this->aliases, &guardTmp);
+    BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach(&this->aliases, &guardTmp);
     return handled;  // src: GUESS (low)
 }
 
@@ -2237,7 +2237,7 @@ short TESQuest::Disable() {
     Evt evt;  // src: GUESS (medium) (notification payload)
     evt.v = formId;
     evt.s = 0;
-    sub_1403dfc60(g_TESQuest_Disable_data, &evt);
+    BSTEventSource_TESQuestStartStopEvent_Notify(g_TESQuest_Disable_data, &evt);
     unsigned short flags = this->data.flags;
     if (!(flags & 0x2000)) {
         unsigned idx = 0;  // src: GUESS (medium) (loop index over instance records)
@@ -2478,19 +2478,19 @@ unsigned char TESQuest::FillAliases(unsigned long long eventRec /* src: GUESS (l
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     QuestAliasLoadContext* q = (QuestAliasLoadContext*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
                     long long res = 0;
-                    if (q) res = sub_140532790(q, this->startEventData);
+                    if (q) res = BGSStoryEvent_ctor_32790(q, this->startEventData);
                     *(long long*)&this->startEventData = res;
                     core1_tlsAllocTag = old;
                 }
                 this->AddChange(0x10000000);
-                sub_1403df4c0();
+                ClearConditionsCache();
             } else {
                 this->ClearPartialAliasFill();
-                sub_1403df4c0();
+                ClearConditionsCache();
             }
         } else {
             this->ClearPartialAliasFill();
-            sub_1403df4c0();
+            ClearConditionsCache();
         }
     }
     if (lock) BSReadWriteLock_UnlockForWrite(lock);

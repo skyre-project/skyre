@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1405f4500_a5) == 0x10, "Struct_1405f4500_a5 layout")
 struct BSStr;
 
 extern "C" char DAT_1418efac8[];
-extern "C" void sub_1405f9ea0(int a1, void* a2);
+extern "C" void BNETRequester_OnRequestDone(int a1, void* a2);  // 1405f9ea0
 extern "C" char DAT_141b58020[];
 extern "C" long long DAT_1431e0138;
 
@@ -47,7 +47,7 @@ extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
-extern "C" void sub_1405f7140(char* self, unsigned id, void* a, void* b);
+extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 
 namespace {
 struct Guard {
@@ -67,7 +67,7 @@ extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GU
             Guard g{tmp};
             void* fobj[9];
             fobj[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
-            fobj[1] = (void*)sub_1405f9ea0;
+            fobj[1] = (void*)BNETRequester_OnRequestDone;
             fobj[7] = fobj;
             long long requestCopy;
             requestCopy = *(long long*)tmp;
@@ -100,7 +100,7 @@ extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GU
             if (r == -1)
                 BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)a3, 2);
             else
-                sub_1405f7140((char*)&self->unk08, a2, (void*)a3, (void*)r);
+                BNETRequestList_Add((char*)&self->unk08, a2, (void*)a3, (void*)r);
             return result;
         }
     }

@@ -114,7 +114,7 @@ extern "C" char DAT_1417e2dc8[];
 extern "C" char DAT_1417e2e68[];
 extern "C" unsigned int TES_GetLODMult(void* self);  // 1401aa120
 struct MemoryManager;
-extern "C" void sub_1401d1790(void* self, void* obj, void* x);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -331,7 +331,7 @@ long long BGSHazard::QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) *
                     ((PolymorphicObject*)oldCache)->DeletingDtor(1);
             }
         }
-        sub_1401d1790(ctx->unk08, sub, &rec);
+        TESModelDB_TESQueuedHandles_AddRequest(ctx->unk08, sub, &rec);
     }
     Struct_140262530_child* child = self->unk40;  // src: GUESS (medium)
     if (child) {

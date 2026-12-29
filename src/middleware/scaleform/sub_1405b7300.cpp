@@ -19,7 +19,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-extern "C" void sub_1405f6bc0(void* g, int b, void* out);
+extern "C" void BNETRequester_CompleteRequest(void* g, int b, void* out);  // 1405f6bc0
 extern "C" void ContentMenu_DropImageResponses(void* a);  // 1405716f0
 extern "C" void* DAT_1432049c0;
 extern "C" char DAT_143211220[];
@@ -37,7 +37,7 @@ extern "C" void sub_1405b7300() {
     unsigned v8[4];
     BSTArrayHeapAllocator_ctor((char*)h.v);
     BSTArrayBase_ctor((char*)v8);
-    sub_1405f6bc0(g_pRequester, 0xB, h.v);
+    BNETRequester_CompleteRequest(g_pRequester, 0xB, h.v);
     if (h.v[0]) {
         if (v8[0]) {
             void** e = (void**)((char*)h.v[0] + 8);

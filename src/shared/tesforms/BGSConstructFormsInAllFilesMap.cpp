@@ -87,7 +87,7 @@ static_assert(sizeof(Struct_1401fb670_self) == 0x7C, "Struct_1401fb670_self layo
 struct Opaque_1401fc8b0_extra;
 // Opaque_1401fc8b0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401fc8b0_unused;
-extern "C" void sub_1401fc8b0(void* self, void* unused, bool freeMem, void* extra);
+extern "C" void BSTScatterTableBase_ClearEachImpl_fc8b0(void* self, void* unused, bool freeMem, void* extra);  // 1401fc8b0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" long long ClearEntryArray_fd8b0(void* self);  // 1401fd8b0
@@ -175,7 +175,7 @@ static_assert(sizeof(Struct_1401fba60_newNode) == 0x48, "Struct_1401fba60_newNod
 }
 struct TESFile;
 struct TESForm;
-extern "C" long long sub_1401fa670(void*, TESForm*, unsigned int, unsigned int, void*, int, int);
+extern "C" long long BGSConstructFormsInFileMap_AddCellForm_fa670(void*, TESForm*, unsigned int, unsigned int, void*, int, int);  // 1401fa670
 namespace {
 // Struct_1401fbec0_tlsBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401fbec0_tlsBase_2 {
@@ -281,7 +281,7 @@ long long BGSConstructFormsInAllFilesMap::Destruct_1401fb670() {
     char extraSlot;  // src: GUESS (low)
     Struct_1401fb670_slot* slot;  // src: GUESS (medium)
     int remaining;  // src: GUESS (high)
-    ((void (*)(char*, void*, bool))sub_1401fc8b0)((char*)&self->unk08, &extraSlot, false);
+    ((void (*)(char*, void*, bool))BSTScatterTableBase_ClearEachImpl_fc8b0)((char*)&self->unk08, &extraSlot, false);
     slot = (Struct_1401fb670_slot*)&self->unk30;
     remaining = 3;
     do {
@@ -305,7 +305,7 @@ void BGSConstructFormsInAllFilesMap::Clear() {
     Struct_1401fb720_self* self /* src: GUESS (high) */ = (Struct_1401fb720_self*)this;
     char unusedByte;  // src: GUESS (medium) (out-param passed to sub_1401fc8b0)
     Opaque_1401fb720_extra* extra;  // src: GUESS (medium) (uninitialised, passed through)
-    ((void (*)(void* self /* src: GUESS (medium) */, void* unused /* src: GUESS (low) */, bool freeMem /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */))sub_1401fc8b0)(&self->unk08, &unusedByte, false, extra);
+    ((void (*)(void* self /* src: GUESS (medium) */, void* unused /* src: GUESS (low) */, bool freeMem /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */))BSTScatterTableBase_ClearEachImpl_fc8b0)(&self->unk08, &unusedByte, false, extra);
     Struct_1401fb720_slot* slot = (Struct_1401fb720_slot*)&self->unk30;  // src: GUESS (medium) (cursor over the table)
     s64 remaining = 3;  // src: GUESS (medium) (three table entries)
     do {
@@ -422,7 +422,7 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
                 void* resultOut = result;  // src: GUESS (low)
                 BSScatterTable_InsertOrAssign(&((Struct_1401fb790*)this)->unk08[0], &keyPtr, &resultOut, &hash);
             }
-            sub_1401fa670(result, target, arg3, arg4, 0, formKey, arg6);
+            BGSConstructFormsInFileMap_AddCellForm_fa670(result, target, arg3, arg4, 0, formKey, arg6);
             // counter at +0x78 bumped on every successful forward
             ((Struct_1401fb790*)this)->unk78 = ((Struct_1401fb790*)this)->unk78 + 1;
         }

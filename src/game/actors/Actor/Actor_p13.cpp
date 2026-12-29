@@ -138,8 +138,8 @@ struct Struct_1406a9570_src {
 static_assert(sizeof(Struct_1406a9570_src) == 0x18, "Struct_1406a9570_src layout");
 }
 extern "C" void sub_1407983c0(char* a, char* b);
-extern "C" unsigned char sub_14120eb60(char* a);
-extern "C" void sub_140798400(MovementControllerNPC* p, unsigned char v);
+extern "C" unsigned char MovementUtils_CanStrafe(char* a);  // 14120eb60
+extern "C" void MovementControllerNPC_SetTranslationControllerType(MovementControllerNPC* p, unsigned char v);  // 140798400
 namespace {
 // Struct_1406a9600_actionData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a9600_actionData {
@@ -293,7 +293,7 @@ struct Struct_1406abc00_result {
 static_assert(sizeof(Struct_1406abc00_result) == 0x7C, "Struct_1406abc00_result layout");
 }
 extern "C" void ActorStateManger_SetSitSleepState(Actor* self, unsigned int id);  // 1406e1bd0
-extern "C" long long sub_140304cf0(TESObjectREFR* self, int* p, __int64);
+extern "C" long long TESObjectREFRSync_Add_04cf0(TESObjectREFR* self, int* p, __int64);  // 140304cf0
 extern "C" long long TESObjectREFRSync_Remove(TESObjectREFR* self);  // 140304fd0
 extern "C" int DAT_14219e55c;
 struct PlayerCharacter;
@@ -378,8 +378,8 @@ extern "C" Pathing* DAT_1431df208;
 extern "C" char DAT_143350988[];
 extern "C" float DAT_14209fed8;
 extern "C" char DAT_14191c7f0[];
-extern "C" bool sub_140701250(AIProcess* a1, void* a2);
-extern "C" bool sub_1406ae5c0(char* a1, unsigned* a2);
+extern "C" bool AIProcess_GetCachedMovementType(AIProcess* a1, void* a2);  // 140701250
+extern "C" bool Actor_ComputeCurrentMovementType(char* a1, unsigned* a2);  // 1406ae5c0
 extern "C" void sub_140702560(char* a, void* a2);
 extern "C" int MovementMessageMovementTypeChange_GetType_a73f0();  // 1407a73f0
 extern "C" unsigned char sub_140797c60(char* a1, unsigned int a2);
@@ -399,7 +399,7 @@ struct Dt21 {
     ~Dt21() { MovementMessageMovementTypeChange_dtor((void**)b); }
 };
 }
-extern "C" char* sub_1403e64a0(char* a, char* b);
+extern "C" char* TESRace_GetBaseMovementType(char* a, char* b);  // 1403e64a0
 extern "C" bool sub_1406ae3e0(Actor* a, BGSMovementType* b, char* c);
 extern "C" bool sub_1403e6280(TESRace* a, BGSMovementType* b, void* c);
 extern "C" float Actor_GetEquippedWeight(Actor* self);  // 1406bdda0
@@ -541,7 +541,7 @@ extern "C" void bhkUtilFunctions_DampBodiesVelocity(void*, float);  // 141053180
 extern "C" void sub_140727b00(void*, char*);
 extern "C" void sub_140728750(void*);
 extern "C" void sub_14071fe60(void*);
-extern "C" void sub_14017fcd0(TESObjectREFR*, void*, int);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR*, void*, int);  // 14017fcd0
 extern "C" void* DAT_143242650;
 extern "C" char* AIProcess_GetDamageNode(AIProcess*, int);  // 140727420
 namespace {
@@ -584,7 +584,7 @@ static_assert(sizeof(Struct_140697330_target) == 0x30, "Struct_140697330_target 
 }
 extern "C" unsigned DAT_143242fa0;
 extern "C" void* DAT_1432427a0[];
-extern "C" char sub_140697330(Actor* self, Struct_140697330_obj* obj, NiNode* ctxC);
+extern "C" char Actor_IsSkinnedToLimb(Actor* self, Struct_140697330_obj* obj, NiNode* ctxC);
 extern "C" void TaskQueueInterface_QueueRefTask_68d60(void*, Actor*, bool, bool);  // 140668d60
 extern "C" float AIProcess_GetVoiceTimer(AIProcess*);  // 1407025a0
 extern "C" void AIProcess_SetHigh_VoiceTimer(void*, float);  // 140702580
@@ -913,11 +913,11 @@ __int64 Actor::OnSetStaticPath(MovementMessageSetStaticPath* src /* src: GUESS (
 // sub_1406a95a0: compares two sub_14120eb60 results on a2; if they differ and a1->[0x150] is set, calls sub_140798400; returns 1.
 __int64 Actor::SyncMovementControllerState(MovementMessageMovementTypeChange* other /* src: GUESS (low) */) {
     SKD_FN(1406a95a0);
-    unsigned char stateA = sub_14120eb60((char*)&other->oldTypeData);  // src: GUESS (medium)
-    unsigned char stateB = sub_14120eb60((char*)&other->newTypeData);  // src: GUESS (medium)
+    unsigned char stateA = MovementUtils_CanStrafe((char*)&other->oldTypeData);  // src: GUESS (medium)
+    unsigned char stateB = MovementUtils_CanStrafe((char*)&other->newTypeData);  // src: GUESS (medium)
     MovementControllerNPC* movementController = this->movementController;  // src: GUESS (high)
     if (movementController && stateA != stateB)
-        sub_140798400(movementController, stateB);
+        MovementControllerNPC_SetTranslationControllerType(movementController, stateB);
     return 1;
 }
 
@@ -983,9 +983,9 @@ unsigned int Actor::OnApproachDoor(void* source__p) {
     return 1;
 }
 
-// sub_1406a98a0  name: Actor::DispatchHandlerByTypeId  // src: GUESS (confidence: low) (hashes obj's type id, looks up a registered handler in a global manager's table, forwards via vfunc )
+// sub_1406a98a0  name: Actor::HandleMovementMessage  // src: GUESS (confidence: medium) (finds the ActorMovementMessageMap handler for the message type and calls HandleMessage with the actor)
 // sub_1406a98a0 -- look up handler by p2's type id in the manager's hash table and forward (vfunc 1); default result 1.
-long long Actor::DispatchHandlerByTypeId(MovementMessageMovementTypeChange* obj /* src: GUESS (low) */) {
+long long Actor::HandleMovementMessage(MovementMessageMovementTypeChange* obj /* src: GUESS (low) */) {
     SKD_FN(1406a98a0);
     Struct_1406a98a0_handlerMgr* handlerMgr = (Struct_1406a98a0_handlerMgr*)g_pBSTStaticFreeList;  // src: GUESS (medium) manager global
     int typeId = obj->GetType();  // src: GUESS (medium) type id from vfunc 1
@@ -1047,8 +1047,8 @@ void Actor::ClearKeepOffsetFromActor_a9dd0() {
         sub_1407983e0((char*)g.p, nullptr);
 }
 
-// sub_1406ab930  name: Actor::HasDefaultKeywordOrRaceFlag  // src: GUESS (confidence: low) (default-object keyword check, race flag at +0x164 bit 3)
-char Actor::HasDefaultKeywordOrRaceFlag() {
+// sub_1406ab930  name: Actor::UsesHorseControls  // src: GUESS (confidence: medium) (horse keyword or race flag 3; true applies fHorseControlsDampenTime and keeps the camera yaw while the mount turns)
+char Actor::UsesHorseControls() {
     SKD_FN(1406ab930);
     // Default-object lookup; byte at +0xc5b gates whether the keyword at +0x4f8 is used.
     Struct_1406ab930_defaultObjects* defaultObjects = (Struct_1406ab930_defaultObjects*)BGSDefaultObjectManager_func();  // src: GUESS (medium)
@@ -1101,7 +1101,7 @@ long long Actor::SetCart(int* id /* src: GUESS (medium) */) {
     }
     ActorStateManger_SetSitSleepState(actor, 3);
     int idCopy = *id;  // src: GUESS (medium)
-    Struct_1406abc00_result* result = (Struct_1406abc00_result*)sub_140304cf0(self, &idCopy, 0);  // src: GUESS (medium)
+    Struct_1406abc00_result* result = (Struct_1406abc00_result*)TESObjectREFRSync_Add_04cf0(self, &idCopy, 0);  // src: GUESS (medium)
     // Skip the 3D fix-up when self is the sentinel object (*(char**)&DAT_143230778).
     if (((char*)self) != ((char*)g_pPlayer)) {
         result = (Struct_1406abc00_result*)self->Get3D2();
@@ -1487,7 +1487,7 @@ void Actor::ForceUpdateCachedMovementType() {
         } while (--n);
     }
     *(__m128i*)&oldTypeState.q[6] = *(const __m128i*)kVec4_0_Max_Max_Max;
-    sub_140701250(this->currentProcess, oldTypeState.q);
+    AIProcess_GetCachedMovementType(this->currentProcess, oldTypeState.q);
     newTypeState.q[0] = 0;
     {
         u64* p = &newTypeState.q[1];
@@ -1498,7 +1498,7 @@ void Actor::ForceUpdateCachedMovementType() {
         } while (--n);
     }
     *(__m128i*)&newTypeState.q[6] = *(const __m128i*)kVec4_0_Max_Max_Max;
-    sub_1406ae5c0((char*)this, (unsigned*)newTypeState.q);
+    Actor_ComputeCurrentMovementType((char*)this, (unsigned*)newTypeState.q);
     sub_140702560((char*)this->currentProcess, newTypeState.q);
     // package slot at +0x150; cleared/updated only when present
     TESPackage* pkg = (TESPackage*)this->movementController;  // src: GUESS (medium)
@@ -1507,12 +1507,12 @@ void Actor::ForceUpdateCachedMovementType() {
         sub_140797c60((char*)pkg, settingValue);
     }
     MovementMessageMovementTypeChange* movementMsg = (MovementMessageMovementTypeChange*)MovementMessageMovementTypeChange_ctor(messageBuffer.b, oldTypeState.q, newTypeState.q);  // src: GUESS (medium)
-    unsigned char oldFlag = sub_14120eb60((char*)&movementMsg->oldTypeData[0]);  // src: GUESS (low)
-    unsigned char newFlag = sub_14120eb60((char*)&movementMsg->oldTypeData[64]);  // src: GUESS (low)
+    unsigned char oldFlag = MovementUtils_CanStrafe((char*)&movementMsg->oldTypeData[0]);  // src: GUESS (low)
+    unsigned char newFlag = MovementUtils_CanStrafe((char*)&movementMsg->oldTypeData[64]);  // src: GUESS (low)
     MovementControllerNPC* currentPkg = (MovementControllerNPC*)((*(TESPackage**)&this->movementController));  // src: GUESS (medium)
     if (currentPkg) {
         if (oldFlag != newFlag)
-            ((void (*)(MovementControllerNPC* a1, bool a2))sub_140798400)(currentPkg, newFlag != 0);
+            ((void (*)(MovementControllerNPC* a1, bool a2))MovementControllerNPC_SetTranslationControllerType)(currentPkg, newFlag != 0);
     }
 }
 
@@ -1521,7 +1521,7 @@ bool Actor::ComputeMovementType(char* lookupKey /* src: GUESS (low) */, char* ex
     SKD_FN(1406ae380);
     TESRace* race = this->race;
     if (race) {
-        BGSMovementType* resolved = (BGSMovementType*)sub_1403e64a0((char*)race, lookupKey);  // src: GUESS (medium)
+        BGSMovementType* resolved = (BGSMovementType*)TESRace_GetBaseMovementType((char*)race, lookupKey);  // src: GUESS (medium)
         if (resolved && sub_1406ae3e0(this, resolved, extra))
             return true;
     }
@@ -1925,7 +1925,7 @@ void Actor::ApplyCriticalStage() {
                 sub_140728750(this->currentProcess);
                 sub_14071fe60(this->currentProcess);
             }
-            sub_14017fcd0(this, 0, 0);
+            TESObjectREFR_TrySet3D(this, 0, 0);
             this->DetachHavok();
             // flags word at 0xC8: bits 0x1E00000 select the dying state
             if ((this->actorState1.lifeState & 0x1e00000) == 0x200000) {
@@ -1957,8 +1957,8 @@ int Actor::GetDamageLocation(NiNode* candidate /* src: GUESS (medium) */) {
     return -1;
 }
 
-// sub_140697330  name: Actor::HasExcludedNodeInHierarchy  // src: GUESS (confidence: low) (recursive walk over child nodes at node+0x118, tests entries against a global exclusion list)
-char Actor::HasExcludedNodeInHierarchy(void* obj__p, NiNode* ctxC /* src: GUESS (low) */) {
+// sub_140697330  name: Actor::IsSkinnedToLimb  // src: LE_MAP (matched by reading the code, confidence: high: recursive skin bone test against FillBoneArray's table; LE map signature boolNiAVObject, NiNode fits, unlike 140697b20)
+char Actor::IsSkinnedToLimb_97330(void* obj__p, NiNode* ctxC /* src: GUESS (low) */) {
     SKD_FN(140697330);
     Struct_140697330_obj* obj /* src: GUESS (low) */ = (Struct_140697330_obj*)obj__p;
     if (obj) {
@@ -1970,7 +1970,7 @@ char Actor::HasExcludedNodeInHierarchy(void* obj__p, NiNode* ctxC /* src: GUESS 
                     unsigned childIdx = 0;  // src: GUESS (medium)
                     // recurse into each child node until one reports an excluded entry
                     do {
-                        if (sub_140697330(this, (Struct_140697330_obj*)(((char**)node->unk118)[childIdx]), ctxC)) return 1;
+                        if (Actor_IsSkinnedToLimb(this, (Struct_140697330_obj*)(((char**)node->unk118)[childIdx]), ctxC)) return 1;
                         ++childIdx;
                     } while (childIdx < node->unk122);
                 }
@@ -2045,8 +2045,8 @@ void Actor::TriggerPain(bool sendUpdate /* src: GUESS (low) */, bool checkSpecia
     }
 }
 
-// sub_1406c9fa0  name: Actor::GetWeaponPosition  // src: FO4_PDB (?GetWeaponPosition@Actor@@QEAA?BVNiPoint3@@VBGSEquipIndex@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 2.6 above the next one)
-void* Actor::GetWeaponPosition(bool firstPerson /* src: GUESS (low) */) {
+// sub_1406c9fa0  name: Actor::GetWeaponPosition  // src: GUESS (confidence: high) (world position of the weapon bone, or the shield bone for the left hand)
+void* Actor::GetWeaponPosition_c9fa0(bool firstPerson /* src: GUESS (low) */) {
     SKD_FN(1406c9fa0);
     NiAVObject* node3D = this->Get3D2();  // src: GUESS (medium)
     if (node3D) {

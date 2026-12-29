@@ -969,10 +969,10 @@ Struct_1404e8bd0_dequeued* TakeFirst_1404e8bd0(long long* buckets) {
 }
 }
 
-// sub_1404e8bd0  name: CombatNavmeshSearchT::ProcessNextSearch  // src: GUESS (confidence: low) (dequeues from 20 slot list heads, spins on sub_1404ea080 with Sleep1, then dispatches the node)
+// sub_1404e8bd0  name: AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::BuildPath  // src: GUESS (confidence: medium) (steps the search until done, then copies the path to the goal or best node into both arrays)
 // Thread-queue wait/dispatch: tags current thread, scans 20-slot list heads, spins with Sleep(1) until sub_1404ea080 completes, then dispatches.
 // body: MUDCRAB (skyrim_shared/pathfinding/PathSearch_4e5530.cpp)
-char CombatNavmeshSearchT::ProcessNextSearch(NavmeshPathResult* pathResult /* src: GUESS (low) */, Struct_1404f01e0* hitList /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
+char CombatNavmeshSearchT::BuildPath(NavmeshPathResult* pathResult /* src: GUESS (low) */, Struct_1404f01e0* hitList /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(1404e8bd0);
     CombatNavmeshSearch* self /* src: GUESS (low) */ = (CombatNavmeshSearch*)this;
     BSWin32TaskletManager* queueCtx = BSTaskletManager_QInstance();  // src: GUESS (low)

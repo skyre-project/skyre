@@ -56,7 +56,7 @@ struct BSTextureDB__QueuedHandles : public BSQueuedResourceCollection {
     SKD_METHOD void AddRequest_140fd6990(const char* name /* src: GUESS (high) */, bool flag /* src: GUESS (low) */, char mode /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned char flagByte /* src: GUESS (low) */); // sub_140fd6990
     SKD_METHOD void AddRequest_140fd6a60(long long* keyPtr /* src: GUESS (medium) */, char flagA /* src: GUESS (low) */, int status /* src: GUESS (low) */, char flagB /* src: GUESS (low) */); // sub_140fd6a60
     SKD_METHOD BSTextureDB__QueuedHandles* sub_140fd75ec(char flags); // sub_140fd75ec
-    SKD_METHOD void MoveInsertEntry(unsigned long long* slot /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */, void* handleSrc /* src: GUESS (medium) */); // sub_140fd7a40
+    SKD_METHOD void AddEntry(unsigned long long* slot /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */, void* handleSrc /* src: GUESS (medium) */); // sub_140fd7a40
 };
 
 static_assert(sizeof(BSTextureDB__QueuedHandles) == 0x88, "BSTextureDB__QueuedHandles layout");

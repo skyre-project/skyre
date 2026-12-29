@@ -6,8 +6,8 @@ struct Vec3 {
 };
 }
 
-extern "C" float* CombatUtilities_CalculateMovementAngle(void* out, void* a2, void* dir);  // 1405691d0
-extern "C" unsigned int* CapsuleSupportPoint(void* out /* src: GUESS (medium) */, void* shapeB /* src: GUESS (low) */, void* negDir /* src: GUESS (medium) */);
+extern "C" float* CombatUtilities_GetCapsuleSupportPoint(void* out, void* a2, void* dir);  // 1405691d0
+extern "C" unsigned int* CombatUtilities_GetConeSupportPoint(void* out /* src: GUESS (medium) */, void* shapeB /* src: GUESS (low) */, void* negDir /* src: GUESS (medium) */);  // 140569300
 
 extern "C" float* sub_140569f80(float* out /* src: GUESS (medium) */,
                                 float* shapeA /* src: GUESS (low) */,
@@ -16,7 +16,7 @@ extern "C" float* sub_140569f80(float* out /* src: GUESS (medium) */,
     Vec3 supportA;  // src: GUESS (medium)
     Vec3 supportB;  // src: GUESS (medium)
 
-    CombatUtilities_CalculateMovementAngle(&supportA.x, shapeA + 1, dir);
+    CombatUtilities_GetCapsuleSupportPoint(&supportA.x, shapeA + 1, dir);
 
     float dx = dir[0];  // src: GUESS (high)
     float dy = dir[1];  // src: GUESS (high)
@@ -44,7 +44,7 @@ extern "C" float* sub_140569f80(float* out /* src: GUESS (medium) */,
     supportA.y = -dy;
     supportA.z = -dz;
 
-    CapsuleSupportPoint(&supportB.x, shapeB, &supportA.x);
+    CombatUtilities_GetConeSupportPoint(&supportB.x, shapeB, &supportA.x);
 
     float rx = px - supportB.x;  // src: GUESS (medium)
     float ry = py - supportB.y;  // src: GUESS (medium)

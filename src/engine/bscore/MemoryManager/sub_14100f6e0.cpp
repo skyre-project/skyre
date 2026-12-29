@@ -1,4 +1,4 @@
-// name: BSGraphics::State::SetShaderResourceSlot  // src: GUESS (confidence: low) (writes a slot in a global table, sets a dirty bit, and takes its value from obj+0x8; the VolumetricL)
+// name: BSGraphics::Renderer::CSSetBufferUAV  // src: GUESS (confidence: medium) (binds a buffer's UAV at +8 to a compute slot; twin of CSSetBufferSRV, FO4 PDB has the name)
 // sub_14100f6e0: set render-state slot idx of table DAT_1420cff00 to the pointer at obj+0x8 (or 0), marking dirty bit idx in DAT_1420cfc14 when it changed.
 #include "types/Struct_14100f6e0.h"
 #include "global_names.h"  // global names

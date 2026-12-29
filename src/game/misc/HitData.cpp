@@ -263,7 +263,7 @@ extern "C" char* Actor_GetBodyPartData(char* obj);  // 140671af0
 extern "C" void* BGSBodyPartData_GetBodyPart_8b740(char* self, int key);  // 14038b740
 extern "C" float CombatFormulas_CalcTargetedLimbDamage(void* obj, char* p, float x);  // 140420250
 extern "C" bool sub_140441920(unsigned a);
-extern "C" void* sub_1406c9fa0(char* self, bool b);
+extern "C" void* Actor_GetWeaponPosition(char* self, bool b);  // 1406c9fa0
 extern "C" NiAVObject* Projectile_PickSceneGraph_fc980(void* a, void* b, void* c, float* pf, unsigned char flag);  // 1407fc980
 extern "C" bool Actor_GetWeaponMovement(void* t, unsigned char b, float* out);  // 1406ca060
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
@@ -926,7 +926,7 @@ void HitData::SetTargetedLimb(Projectile* sourceProj /* src: GUESS (medium) */) 
         shooterRef = shooter;
         const float* aimVec;  // src: GUESS (medium)
         if (shooterRef)
-            aimVec = (const float*)sub_1406c9fa0(shooterRef, (this->flags >> 0x11) & 1);
+            aimVec = (const float*)Actor_GetWeaponPosition(shooterRef, (this->flags >> 0x11) & 1);
         else
             aimVec = NiPoint3_ZERO;
         aimX = aimVec[0];

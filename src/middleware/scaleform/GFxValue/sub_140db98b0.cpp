@@ -6,6 +6,7 @@
 #include "types/GASCFunctionObject.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140db98b0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -185,7 +186,7 @@ extern "C" GASFunctionRef* sub_140db98b0(GASFunctionRef* functionRef, Struct_140
         pthis->unk00 = vtbl_141a348a8;
         pthis->unk20 = vtbl_141a348f0;
         pthis->unk68 = vtbl_141a34998;
-        GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->unk68, (long long)pthis, (long long*)&ctx.ptr, (long long*)DAT_141a34660, (unsigned long long)&flagsOrObject);
+        GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->unk68, (long long)pthis, (long long*)&ctx.ptr, (long long*)GASAsBroadcaster_FunctionTable, (unsigned long long)&flagsOrObject);
         pthis->unk10 = (pthis->unk10 + 1) & 0x8FFFFFFFu;
     } else {
         pthis = nullptr;

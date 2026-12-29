@@ -65,7 +65,7 @@ extern "C" char* DAT_1431e0138;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" long long sub_140a6a940(void* a1);
+extern "C" long long RefreshActivePlugins(void* a1);  // 140a6a940
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -159,6 +159,6 @@ extern "C" void sub_140a6b9c0(Struct_140a67fa0* self /* src: GUESS (medium) */) 
         scratch.fn[7] = &scratch.fn[0];
         BSPlatform_BSBethesdaPlatform_Mods_SearchDefaultContent(g_pBSPlatform_BSBethesdaPlatform, &records.data, &scratch.fn[0]);
     } else {
-        sub_140a6a940(self);
+        RefreshActivePlugins(self);
     }
 }

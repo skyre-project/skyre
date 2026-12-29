@@ -27,7 +27,7 @@ extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bc90(char* p, long long a);  // 140d0bc90
 extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(void* v, void* v2, unsigned long long n);  // 140d65850
 extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* p, unsigned int n);  // 140d4aca0
-extern "C" void* sub_140d48630(void* p, unsigned int n);
+extern "C" void* GFxMovieRoot_GetLevelMovie(void* p, unsigned int n);  // 140d48630
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GArray_GASValue_assign(void* dst, void* src);  // 140d5afc0
 extern "C" long long GArray_GASValue_2_GArrayDefaultPolicy_dtor(void* p);  // 140d3f180
@@ -93,7 +93,7 @@ extern "C" long long sub_140dc5be0(char* environment /* src: GUESS (medium) */, 
     Struct_140dc5be0_r11* r11 = (Struct_140dc5be0_r11*)((Fn27d70)GASEnvironment_GetMovieRoot)(environment);
     Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&r11->unk2510, 4);
     char* r13 = (char*)((Fn27d70)GASEnvironment_GetMovieRoot)(environment);
-    Struct_140dc5be0_v14* value = (Struct_140dc5be0_v14*)sub_140d48630(r13, 0);
+    Struct_140dc5be0_v14* value = (Struct_140dc5be0_v14*)GFxMovieRoot_GetLevelMovie(r13, 0);
     actionEntry->unk08 = 4;
     char* heldCharacter = (char*)value;
     if (value)

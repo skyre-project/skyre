@@ -1,4 +1,4 @@
-// name: bhkRigidBody::EraseFirstMatch  // src: GUESS (confidence: low) (erases first matching pointer from unk28 array)
+// name: bhkRigidBody::RemoveActCon  // src: LE_MAP (matched by reading the code, confidence: high: removes one entry from the body's action and constraint array; LE map)
 // sub_141059170 -- under TLS tag 0x33: find the first slot equal to `value` in the pointer array at self+0x28 (count +0x38) and erase it via sub_14105cac0(arr, idx, 1).
 #include "mem_tag_high_counted_ref_rwlock.h"
 #include "types/bhkRigidBody.h"

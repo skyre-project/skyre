@@ -21,14 +21,14 @@ struct Operation {
 };
 static_assert(offsetof(Operation, lock) == 0x190, "Operation layout");
 
-extern "C" void sub_1414250e0(void* results, int step, long long error, const bnet::HttpResponseInfo* response);  // stores a step's result
+extern "C" void bnet_SetStepResult(void* results, int step, long long error, const bnet::HttpResponseInfo* response);  // 1414250e0: stores a step's result
 extern "C" bnet::OwnedPointer* bnet_OwnedPointer_assign_246a0(bnet::OwnedPointer* self, bnet::OwnedPointer* other);  // 1414246a0: move assignment
 
 static __forceinline void StoreResult(void* object, bnet::CallbackParams<bnet::OwnedPointer>* result) {
     constexpr int kSecondStep = 1;
     Operation* operation = (Operation*)object;
     bnet::WriteLock lock(operation->lock);
-    sub_1414250e0(operation->state->results, kSecondStep, result->error, &result->response);
+    bnet_SetStepResult(operation->state->results, kSecondStep, result->error, &result->response);
     if (result->error == 0)
         bnet_OwnedPointer_assign_246a0(operation->state->answer, &result->answer);
     operation->progress += operation->stepWeight;

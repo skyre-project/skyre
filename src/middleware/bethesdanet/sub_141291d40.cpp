@@ -63,8 +63,8 @@ extern "C" void sub_141291d40(int* a1, const char* a2, bool enabled /* src: GUES
         BSString_Set_0d710((BSStr*)(a1 + 2), v6, 0);
     L16:
         if (enabled) {
-            if (DAT_1420d50e0 > 0)
-                a1[1] = DAT_1420d50e0;
+            if (iBethesdaEntitlementsProductId_Bethesda_net > 0)
+                a1[1] = iBethesdaEntitlementsProductId_Bethesda_net;
             BSStr bs;
             bs.data = 0;
             bs.meta = 0;

@@ -1,4 +1,4 @@
-// name: BSThreadEvent::BSThreadEvent  // src: GUESS (confidence: low) (Initializes sub-objects and flags, waits on init flag, takes a TLS-gated lock, then notifies via vta)
+// name: HavokThread::HavokThread  // src: GUESS (confidence: high) (builds thread memory and router, keeps name and stack size, joins the memory system; counterpart of the HavokThread destructor)
 // sub_1410a0d10: init object at a1 (sub-objects +0x8/+0x1c0/+0x240), wait for init flag, take TLS-owned lock, notify via vtable +0x18, release lock.
 #include "types/hkMemorySystem.h"
 #include "types/Struct_1410a1030.h"

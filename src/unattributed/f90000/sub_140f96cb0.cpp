@@ -1,4 +1,4 @@
-// name: ResetOffsetVector4  // src: GUESS (confidence: low) (zeroes four floats at self+4 via a helper, then returns self)
+// name: NiTCBRotKey::NiTCBRotKey  // src: GUESS (confidence: high) (zeroes the quaternion after the time of a 0x40 key; element constructor in NiTCBRotKey.cpp)
 // Calls sub_140ef8a30 on (self+4) with four zero floats, then returns self.
 
 namespace {

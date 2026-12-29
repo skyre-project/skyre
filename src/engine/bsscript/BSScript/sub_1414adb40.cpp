@@ -1,4 +1,4 @@
-// name: EvaluateConditionNode  // src: GUESS (confidence: low) (recurses into a child node, loops over a node array evaluating predicates via sub_1414ab550, accumul)
+// name: BSScript::ObjectTypeInfo::ForEachVariable  // src: GUESS (confidence: medium) (walks name and type variable records, parents first, last or not; body writes both to the string table)
 // Recursive walker over a1's node array, evaluating and combining per-node predicates into a2's state; returns the accumulated bool.
 #include "types/Struct_1414ad650.h"
 #include "types/SaveStorageWrapper.h"

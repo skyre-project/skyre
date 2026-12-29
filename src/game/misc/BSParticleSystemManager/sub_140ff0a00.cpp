@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" void sub_14019d710(void* base, void* val, unsigned int param3);  // QueueSlotItem
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(void* base, void* val, unsigned int param3);  // 14019d710: QueueSlotItem
 
 namespace {
 // the queue object embedded in the globals record at +0x1F8; its count is at +0x30 of the queue (+0x228 of the record)
@@ -13,7 +13,7 @@ struct Queue_140ff0a00 {
     unsigned char unk00[0x30];  // 00
     unsigned int count;         // 30
     // queues an entry behind everything already counted
-    void Enqueue(void* entry) { sub_14019d710(this, entry, count + 1); }
+    void Enqueue(void* entry) { BSResource_EntryDB_QueueReleasedEntry(this, entry, count + 1); }
 };
 // Struct_140ff0a00_globals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff0a00_globals {

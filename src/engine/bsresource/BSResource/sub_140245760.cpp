@@ -28,7 +28,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void BSTScatterTable_Rehash_471b0(void* t);  // 1402471b0
-extern "C" long long sub_140247b40(void* a, void* k, void* c);
+extern "C" long long BSResource_EntryDB_LipSynchAnimDB_DBTraits_FindEntrySlot(void* a, void* k, void* c);  // 140247b40
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSResource_DAP_Allocate(unsigned int size);  // 140ecf950
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
@@ -75,7 +75,7 @@ extern "C" Node* sub_140245760(Table* table /* src: GUESS (high) */, unsigned in
             continue;
         }
 
-        Node** slot = (Node**)sub_140247b40(table, key, g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode);  // src: GUESS (medium) bucket slot for key
+        Node** slot = (Node**)BSResource_EntryDB_LipSynchAnimDB_DBTraits_FindEntrySlot(table, key, g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode);  // src: GUESS (medium) bucket slot for key
         if (slot) {
             Node* cur = *slot;  // src: GUESS (medium) existing entry in slot
             unsigned int isTombstone = (cur == (Node*)g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode);  // src: GUESS (medium) slot holds a deleted marker

@@ -77,7 +77,7 @@ extern "C" long long* sub_1413a2990(long long* a1, long long* a2, long long a3, 
     FlagGuard fg = {a5};
     SpGuard sg = {a2};
     bnet_Request_ctor_d39a0(a1, 0x13, "/wallet/serverless/credit", 1, 0, 0);
-    *a1 = (long long)DAT_141b01ef0;
+    *a1 = (long long)bnet_Wallet_ServerlessRequest_Base_vftable;
     char* json = (char*)(a1 + 0x43F7);
     JsonWriter_ctor_ffec0(json);
     a1[0x4605] = a6[0];

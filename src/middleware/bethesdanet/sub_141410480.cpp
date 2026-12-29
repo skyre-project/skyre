@@ -14,14 +14,14 @@ struct ElementVector {
 }
 
 extern "C" Element* FixedVector968_EmplaceReallocate(ElementVector* vector, Element* where);  // 14140f910: grows the block and constructs the element there
-extern "C" Element* sub_141410540(Element* element);  // the element's constructor
+extern "C" Element* bnet_Messages_MessagePart_ctor(Element* element);  // 141410540: the element's constructor
 
 extern "C" Element* sub_141410480(ElementVector* vector) {
     Element* added = vector->last;
     if (added == vector->endOfBlock)
         return FixedVector968_EmplaceReallocate(vector, added);
     memset(added, 0, sizeof(Element));
-    Element* result = sub_141410540(added);
+    Element* result = bnet_Messages_MessagePart_ctor(added);
     ++vector->last;
     return result;
 }

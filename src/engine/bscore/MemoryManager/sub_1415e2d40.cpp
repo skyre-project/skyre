@@ -10,11 +10,11 @@ struct Struct_1415e2d40_self {
 };
 static_assert(sizeof(Struct_1415e2d40_self) == 0x88, "Struct_1415e2d40_self layout");
 }
-extern "C" unsigned long long sub_1415e2970(const void* name);
+extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e2970
 extern "C" MarketplaceContentEntry* MarketplaceContent_assign(MarketplaceContentEntry* a, void* b);  // 1415bd0a0
 
 extern "C" bool sub_1415e2d40(Struct_1415e2d40_self* self /* src: GUESS (low) */) {
-    unsigned long long found = sub_1415e2970(&self->unk80);  // src: GUESS (medium)
+    unsigned long long found = FindMarketplaceItem(&self->unk80);  // src: GUESS (medium)
     if (found)
         MarketplaceContent_assign((MarketplaceContentEntry*)self, (void*)found);
     return found != 0;

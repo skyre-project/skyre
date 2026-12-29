@@ -1,4 +1,4 @@
-// name: ExtraDataList::RemoveExtraByType  // src: GUESS (confidence: low) (locks self+0x18, finds node by type 0x1c, then passes it to a removal-style helper; caller is Remove)
+// name: ExtraDataList::RemoveReferenceHandle  // src: LE_MAP (matched by reading the code, confidence: high: removes extra data type 0x1C, the reference handle; LE map and FO4 PDB name)
 // sub_14016e960 -- under the list lock (taken twice, recursive), look up the type-0x1c extra-data node and
 // pass it to sub_140156ea0(self, node, true).
 #include "types/BSExtraData.h"

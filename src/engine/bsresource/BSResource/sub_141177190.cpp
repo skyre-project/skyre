@@ -1,4 +1,4 @@
-// name: BSResource::InitDefaultPathStatics  // src: GUESS (confidence: low) (thread-safe static init; builds a fixed string from a literal, returns guard slot)
+// name: ScaleformFile::GetDefaultFile  // src: GUESS (confidence: medium) (returns a static empty file, size zero and empty name, which entries hold until loaded and never delete)
 // sub_141177190 -- thread-safe static initializer for DAT_14333bcd8 and inner static DAT_14219e540
 #include <stdint.h>
 #include "global_names.h"  // global names

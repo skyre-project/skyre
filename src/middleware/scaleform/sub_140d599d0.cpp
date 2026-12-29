@@ -25,7 +25,7 @@ struct Struct_140d599d0_p {
 static_assert(sizeof(Struct_140d599d0_p) == 0x24E8, "Struct_140d599d0_p layout");
 }
 
-extern "C" char sub_140d62d50(void** a1, unsigned int* a2);
+extern "C" char GFxSprite_HasEventHandler(void** a1, unsigned int* a2);  // 140d62d50
 extern "C" char GFxASCharacter_AddToOptimizedPlayList(char* self, void* a2);  // 140d310b0
 extern "C" char GFxASCharacter_RemoveFromOptimizedPlayList(char* self, void* a2);  // 140d36b00
 
@@ -68,7 +68,7 @@ L8:
         if (v6)
             return GFxASCharacter_RemoveFromOptimizedPlayList((char*)a1, a2);
         Ctx s1 = {2, 0xff000000u, 0};
-        al = sub_140d62d50((void**)a1, (unsigned*)&s1);
+        al = GFxSprite_HasEventHandler((void**)a1, (unsigned*)&s1);
         if (!al)
             return GFxASCharacter_RemoveFromOptimizedPlayList((char*)a1, a2);
         return al;
@@ -76,7 +76,7 @@ L8:
         if (v6)
             return al;
         Ctx s2 = {2, 0xff000000u, 0};
-        al = sub_140d62d50((void**)a1, (unsigned*)&s2);
+        al = GFxSprite_HasEventHandler((void**)a1, (unsigned*)&s2);
         if (al)
             return GFxASCharacter_AddToOptimizedPlayList((char*)a1, a2);
         return al;

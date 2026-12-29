@@ -1,4 +1,4 @@
-// name: InventoryChanges::FilterAndRefreshEntries  // src: GUESS (confidence: low) (iterates changes via GetInventoryItemAt, keeps filter-passing entries, destroys the rest)
+// name: InventoryListUtils::AddAllItems  // src: GUESS (confidence: high) (refreshes equipped enchanted weapons, then adds every inventory item passing ContainerValidFunc to the menu's item list)
 #include "types/NiRefObject.h"
 #include "types/Struct_140913eb0.h"
 #include <intrin.h>

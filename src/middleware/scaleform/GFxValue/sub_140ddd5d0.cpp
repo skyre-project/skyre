@@ -1,6 +1,7 @@
 // name: GASBitmapFilterProto::GASBitmapFilterProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASBitmapFilterProto)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140ddd5d0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -80,8 +81,8 @@ extern "C" char* sub_140ddd5d0(Struct_140ddd5d0_a1* self, long long* stringConte
     unsigned char buffer[32];
     char propertyFlags;
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = DAT_141a399a8;
-    self->unk20 = DAT_141a399f0;
+    self->unk00 = GASBitmapFilterObject_vftable;
+    self->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;
     self->unk70 = 0;
     self->unk74 = 0x40A00000;
     self->unk78 = 0x40A00000;
@@ -117,12 +118,12 @@ extern "C" char* sub_140ddd5d0(Struct_140ddd5d0_a1* self, long long* stringConte
     self->unk128 = 0;
     self->unk130 = 0;
     self->unk140 = 0;
-    self->unk00 = DAT_141a39a98;
-    self->unk20 = DAT_141a39ae0;
-    self->unk108 = DAT_141a39b88;
+    self->unk00 = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20;
+    self->unk108 = GASPrototype_GASBitmapFilterObject_vftable_108;
     GASObject_SetConstMemberRaw((char*)&self->unk108, (char*)self, (long long**)stringContext, constructor);
-    self->unk00 = DAT_141a39b90;
-    self->unk20 = DAT_141a39bd8;
-    self->unk108 = DAT_141a39c80;
+    self->unk00 = GASBitmapFilterProto_vftable;
+    self->unk20 = GASBitmapFilterProto_vftable_20;
+    self->unk108 = GASBitmapFilterProto_vftable_108;
     return (char*)self;
 }

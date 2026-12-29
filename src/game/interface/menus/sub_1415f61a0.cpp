@@ -4,15 +4,15 @@
 #include "global_names.h"  // global names
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c1cc0_extraArg;
-extern "C" void sub_1415c1cc0(unsigned code, void* a2);
-extern "C" void sub_1415e5a00(void* a, int b);
-extern "C" void sub_1415f88c0(LoadOrder* a);
-extern "C" void sub_1415ee420(void* a, unsigned b, void* c, void* d);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2);  // 1415c1cc0
+extern "C" void UI_bottomBar_SetButtonsEnabled(void* a, int b);  // 1415e5a00
+extern "C" void LoadOrder_ApplyIfChanged(LoadOrder* a);  // 1415f88c0
+extern "C" void UIPageManager_NavigateToPage_ee420(void* a, unsigned b, void* c, void* d);  // 1415ee420
 extern "C" char DAT_141b58f90[];
 
 extern "C" void sub_1415f61a0(LoadOrder* self /* src: GUESS (low) */) {
-    sub_1415e5a00(self->unk58, 0);
-    sub_1415f88c0(self);
-    sub_1415ee420(self->unk60, 7, 0, 0);
-    sub_1415c1cc0(3u, str_UIMenuOK);
+    UI_bottomBar_SetButtonsEnabled(self->unk58, 0);
+    LoadOrder_ApplyIfChanged(self);
+    UIPageManager_NavigateToPage_ee420(self->unk60, 7, 0, 0);
+    SendMarketplaceEvent_c1cc0(3u, str_UIMenuOK);
 }

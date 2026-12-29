@@ -41,7 +41,7 @@ extern "C" GFxLoadStates* sub_140df71d0(GFxLoadStates* self, GFxLoaderImpl* ploa
     *(void**)self = GRefCountImplCore_vftable;
     *(int*)((long long*)self + 1) = 1;
     _ReadWriteBarrier();
-    *(void**)self = DAT_141a3c2f8;
+    *(void**)self = GFxLoadStates_vftable;
     ((long long*)self)[2] = 0;
     ((long long*)self)[3] = 0;
     ((long long*)self)[4] = 0;

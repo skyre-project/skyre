@@ -37,7 +37,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" __m128 DAT_1419ba670;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" long long sub_141090fa0(bhkRefObject* obj /* src: GUESS (low) */, void* out /* src: GUESS (low) */);
+extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* obj /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 141090fa0
 namespace {
 
 struct TagScope {
@@ -86,7 +86,7 @@ bhkSerializable* bhkOrientHingedBodyAction::GetOrCreateSerializable(bool* wasCre
         *(Block40**)&this->serializable = block;
         if (this->referencedObject != nullptr) {
             // Copy the 0x40-byte payload from the referenced object into the new block.
-            sub_141090fa0(this, block);
+            bhkUnaryAction_CopyCinfo(this, block);
             Struct_1410c0430_refData* refData = (Struct_1410c0430_refData*)this->referencedObject;  // src: GUESS (low)
             _mm_storeu_ps((float*)&block->f10, _mm_loadu_ps(&((Struct_1410c0430_refData_2*)refData)->unk40));
             _mm_storeu_ps((float*)&block->f20, _mm_loadu_ps(&((Struct_1410c0430_refData_2*)refData)->unk50));

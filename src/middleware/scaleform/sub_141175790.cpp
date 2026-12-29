@@ -22,7 +22,7 @@ extern "C" char* DAT_14333bd10;
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void sub_141177120(char* base, Struct_1411760b0* node, unsigned int idx, unsigned long long state);
+extern "C" void BSResource_EntryQueue_Push_77120(char* base, Struct_1411760b0* node, unsigned int idx, unsigned long long state);  // 141177120
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" void** sub_141175790(void** self, char flags) {
@@ -41,7 +41,7 @@ extern "C" void** sub_141175790(void** self, char flags) {
             }
             unk0C = _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x40000000, 0x30000001);
         } while ((unsigned)unk0C != 0x30000001);
-        sub_141177120((char*)&resourceManager->unk1F8, node, resourceManager->unk228 + 1, (unsigned)v7);
+        BSResource_EntryQueue_Push_77120((char*)&resourceManager->unk1F8, node, resourceManager->unk228 + 1, (unsigned)v7);
     }
 LABEL_6:
     if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)self[2] & ~(uintptr_t)3) + 8), -1) == 1) {

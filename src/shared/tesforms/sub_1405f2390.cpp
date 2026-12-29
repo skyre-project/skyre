@@ -1,4 +1,4 @@
-// name: TESChildList::~TESChildList  // src: GUESS (confidence: low) (deleting-destructor shape; unlinks child list at +8, clears +0, frees 16-byte self when flag bit 0 s)
+// name: BSSimpleList<MenuTopic *>::DeletingDtor  // src: GUESS (confidence: medium) (frees the list nodes, then the list itself on flag; used where MenuTopicManager clears its topics)
 // sub_1405f2390 -- deleting-destructor variant of sub_1405ece80: same unlink loop (children go through this same
 // routine with flags=1), clears +0, and frees the 16-byte object itself when bit 0 of the flags is set.
 

@@ -81,7 +81,7 @@ extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 
 extern "C" __int64 bnet_ErrorFromSecurityStatus(unsigned int a1);  // 1413e3000
 extern "C" char* FixedVector_resize_6e500(long long* a1, unsigned long long a2, long long a3, long long a4);  // 14146e500
 extern "C" long long bnet_SecureSocket_ReportError_Decrypt(void* a1, long long a2, void* a3);  // 141486650
-extern "C" __int64 sub_141486c70(void* a1);
+extern "C" __int64 bnet_SecureSocket_ReceiveMore(void* a1);  // 141486c70
 
 extern "C" int DAT_1420d5040;
 
@@ -165,7 +165,7 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* session /* src: GUESS (low
         uint64_t len = retryBuf->unk1028;
         if ((uint64_t)consumed - off == len)
             FixedVector_resize_6e500((long long*)retryBuf, len + 0x1000 + off, extentEnd, tailPtr);
-        return sub_141486c70(session);
+        return bnet_SecureSocket_ReceiveMore(session);
     }
 
     if (status < 0) {
@@ -175,18 +175,18 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* session /* src: GUESS (low
     }
 
     if (status == 0x90317) {
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal((void*)1, "Context expired error in secure socket: %08X", 0x90317);
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal((void*)1, "Context expired error in secure socket: %08X", 0x90317);
         }
         session->unk68->unkD0 = 0x8000BAD0F00D0001ULL;
     } else if (status == 0x90321) {
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal((void*)1, "The context data must be renegotiated with the peer in secure socket: %08X", 0x90321);
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal((void*)1, "The context data must be renegotiated with the peer in secure socket: %08X", 0x90321);
         }
         session->unk68->unkD0 = 0x8000BAD0F00D0002ULL;

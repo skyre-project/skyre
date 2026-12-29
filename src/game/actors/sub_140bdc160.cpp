@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140bdc160_obj) == 0x10, "Struct_140bdc160_obj layout
 extern "C" bool BSTArrayHeapAllocator_Allocate(void*, unsigned int, int);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);  // 140ce0d50
 extern "C" void sub_140bda050(void*, unsigned int, unsigned int);
-extern "C" void sub_140bc8620(void*, void*, unsigned int);
+extern "C" void BSResource_EntryQueue_Push_c8620(void*, void*, unsigned int);  // 140bc8620
 extern "C" char* DAT_1432045f0;
 extern "C" bool sub_140bdc160(clib::BSTArray<void>* arr /* src: GUESS (medium) */, unsigned newSize /* src: GUESS (high) */) {
     bool ok = true;
@@ -72,7 +72,7 @@ extern "C" bool sub_140bdc160(clib::BSTArray<void>* arr /* src: GUESS (medium) *
                         if (state == 0x30000001) {
                             long prevState = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000, state);  // src: GUESS (medium)
                             if (prevState == state) {
-                                sub_140bc8620(&manager->unk1F8, obj, manager->unk228 + 1);
+                                BSResource_EntryQueue_Push_c8620(&manager->unk1F8, obj, manager->unk228 + 1);
                                 break;
                             }
                             state = prevState;

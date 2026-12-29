@@ -70,11 +70,11 @@ extern "C" void BSString_Clear(void* self);  // 14010c3b0
 extern "C" void FreeBlockAndNull(void* slot);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* text, unsigned int reserve);  // 14010d710
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* list, void* where, void* value);  // 14011a950
-extern "C" void sub_140588950(void* key, void* out);
+extern "C" void GetContentIdPath(void* key, void* out);  // 140588950
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* text);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* block);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arguments, unsigned int flag);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arguments, unsigned int flag);  // 1415bb460
 
 extern "C" char DAT_141b58020;  // the default text  // src: GUESS (confidence: high) (Hex-Rays name Default; address name used)
 extern "C" void* DAT_1417c8ed8;  // import slot of _invalid_parameter_noinfo_noreturn  // src: GUESS (confidence: high)
@@ -147,7 +147,7 @@ extern "C" bool sub_1405a9610(Struct_1405a9610_shared* event /* src: GUESS (high
     textB.length = 0;
     BSString_Set_0d710(&textB, content.unk18 ? content.unk18 : &str_Empty_19, 0);
 
-    sub_140588950(&key, &path);
+    GetContentIdPath(&key, &path);
 
     void* element = &path;
     Struct_1405a9610_list arguments;
@@ -155,7 +155,7 @@ extern "C" bool sub_1405a9610(Struct_1405a9610_shared* event /* src: GUESS (high
     arguments.end = nullptr;
     arguments.capacityEnd = nullptr;
     vector_void_ptr_Emplace_reallocate(&arguments, nullptr, &element);
-    sub_1415bb460(0x3E, &arguments, flag);
+    BSPlatform_DispatchListenerEvent(0x3E, &arguments, flag);
     FreeListBuffer(&arguments);
 
     FreeBlockAndNull(&path);

@@ -22,7 +22,7 @@ struct Struct_1415c6ea0_self {
 };
 static_assert(sizeof(Struct_1415c6ea0_self) == 0x198, "Struct_1415c6ea0_self layout");
 }
-extern "C" void sub_1415f2070(UI_Button3* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* self, char flag);  // 1415f2070
 extern "C" long long I_detailsPage_SetFocused(DetailsPageEntry* self, bool flag);  // 1415c5000
 extern "C" void ScrollBar_StepForward(void* self);  // 1415ea7d0
 
@@ -30,8 +30,8 @@ extern "C" void sub_1415c6ea0(Struct_1415c6ea0_self* self /* src: GUESS (high) *
     unsigned state = self->unk88;  // src: GUESS (medium) (state field at +0x88)
     if (state == 3) {
         self->unk88 = 0;
-        sub_1415f2070((UI_Button3*)self->unkE0, 0);
-        sub_1415f2070((UI_Button3*)((char**)self->unk70)[(unsigned long long)(unsigned int)self->unkD0], 1);
+        UI_Button3_SetHighlighted((UI_Button3*)self->unkE0, 0);
+        UI_Button3_SetHighlighted((UI_Button3*)((char**)self->unk70)[(unsigned long long)(unsigned int)self->unkD0], 1);
         return;
     }
     if (state == 0) {
@@ -41,13 +41,13 @@ extern "C" void sub_1415c6ea0(Struct_1415c6ea0_self* self /* src: GUESS (high) *
         if (nextIndex > limit)
             nextIndex = 4;
         if (nextIndex != buttonIndex) {
-            sub_1415f2070((UI_Button3*)((char**)self->unk70)[(unsigned long long)buttonIndex], 0);
+            UI_Button3_SetHighlighted((UI_Button3*)((char**)self->unk70)[(unsigned long long)buttonIndex], 0);
             self->unkD0 = nextIndex;
             if (nextIndex >= limit) {
                 I_detailsPage_SetFocused((DetailsPageEntry*)self->unk190, 1);
                 return;
             }
-            sub_1415f2070((UI_Button3*)((char**)self->unk70)[(unsigned long long)nextIndex], 1);
+            UI_Button3_SetHighlighted((UI_Button3*)((char**)self->unk70)[(unsigned long long)nextIndex], 1);
         }
         return;
     }

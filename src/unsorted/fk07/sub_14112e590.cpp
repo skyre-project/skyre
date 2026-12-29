@@ -1,4 +1,4 @@
-// name: EmitVariableWidthOffset  // src: GUESS (confidence: low) (picks 1/2/4/8-byte offset encoder by delta magnitude, writes via self+0x20 buffer)
+// name: hkpMoppDefaultAssembler::addJump  // src: GUESS (confidence: high) (emits jump commands 5 to 8 with the distance to the target address; addSplit uses it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Emits a variable-width offset opcode (5..8) when the positive delta from [self+0x20]+0x14 exceeds 0.
 

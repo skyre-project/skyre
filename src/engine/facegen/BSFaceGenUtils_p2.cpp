@@ -40,11 +40,11 @@ BSFaceGenMorphDataHead* BSFaceGenUtils::GetFaceGenMorphData(BSDynamicTriShape* s
     return (BSFaceGenMorphDataHead*)(holder.p);
 }
 
-// sub_14043b2e0  name: BSFaceGenUtils::GetFaceGenMorphDataHead  // src: LE_MAP (?GetFaceGenMorphDataHead@BSFaceGenUtils@@YAPAVBSFaceGenMorphDataHead@@PAVNiTriBasedGeom@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.8, 3.1 above the next one)
+// sub_14043b2e0  name: BSFaceGenUtils::GetFaceGenMorphDataHead  // src: GUESS (confidence: high) (gets the geometry's morph data and returns it only when its RTTI is the head type)
 // sub_14043b2e0 -- fetch the current object (sub_14043b260, NiObjectNET::GetExtraDataRefObject); return it only when its virtual +0x10 yields the expected
 // type token DAT_1431e7688, else null.
 // static
-BSFaceGenMorphDataHead* BSFaceGenUtils::GetFaceGenMorphDataHead(BSDynamicTriShape* self /* src: GUESS (medium) */) {
+BSFaceGenMorphDataHead* BSFaceGenUtils::GetFaceGenMorphDataHead_3b2e0(BSDynamicTriShape* self /* src: GUESS (medium) */) {
     SKD_FN(14043b2e0);
     BSFaceGenMorphDataHead* current = BSFaceGenUtils_GetFaceGenMorphData(self);  // src: GUESS (medium) (object fetched via sub_14043b260)
     if (current == 0) return nullptr;

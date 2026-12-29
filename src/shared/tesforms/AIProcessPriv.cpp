@@ -54,15 +54,15 @@ struct Container {  // TESContainer
 }
 extern "C" unsigned int DAT_14219e55c;
 extern "C" TESObjectREFR* DAT_143230778;
-extern "C" unsigned int ExtraDataList_GetCount_648f0(BaseExtraList* extraList);
-extern "C" InventoryChanges* ExtraDataList_GetSeedIndex(BaseExtraList* extraList);
-extern "C" TESForm* ExtraDataList_GetLevCreaOriginalBase(BaseExtraList* extraList);
-extern "C" unsigned int* CreateRefHandle(unsigned int* handle, TESObjectREFR* reference);
-extern "C" void InventoryEntryData_dtor(InventoryEntryData* entry);
-extern "C" Container* InventoryChanges_GetOwnerContainer(InventoryChanges* changes);
+extern "C" unsigned int ExtraDataList_GetCount_648f0(BaseExtraList* extraList);  // 1401648f0
+extern "C" InventoryChanges* ExtraDataList_GetInventoryChanges(BaseExtraList* extraList);  // 140164c20
+extern "C" TESForm* ExtraDataList_GetLevCreaOriginalBase(BaseExtraList* extraList);  // 140169670
+extern "C" unsigned int* CreateRefHandle(unsigned int* handle, TESObjectREFR* reference);  // 14017e640
+extern "C" void InventoryEntryData_dtor(InventoryEntryData* entry);  // 140228110
+extern "C" Container* InventoryChanges_GetOwnerContainer(InventoryChanges* changes);  // 1402310d0
 extern "C" unsigned int sub_1406efce0(void* results, const FoundItem* item);
-extern "C" long long AddIf_Helper(ItemSearch* search, TESBoundObject* object, TESObjectREFR* owner, ExtraDataList* extraList);
-extern "C" void operator_delete_sized(void* block, size_t size);
+extern "C" long long AddIf_Helper(ItemSearch* search, TESBoundObject* object, TESObjectREFR* owner, ExtraDataList* extraList);  // 1406efd80
+extern "C" void operator_delete_sized(void* block, size_t size);  // 1415a743c
 // 1415a743c: operator delete
 static __forceinline void Delete(InventoryEntryData* entry) {
     InventoryEntryData_dtor(entry);
@@ -144,7 +144,7 @@ static __forceinline bool CanComeFromActors(int category) {
 }
 static __forceinline void SearchInventory(ItemSearch* search, TESObjectREFR* owner) {
     // what the owner had at first and still has unchanged
-    InventoryChanges* changes = ExtraDataList_GetSeedIndex((BaseExtraList*)&owner->extraList);
+    InventoryChanges* changes = ExtraDataList_GetInventoryChanges((BaseExtraList*)&owner->extraList);
     if (changes && InventoryChanges_GetOwnerContainer(changes)) {
         const Container* container = InventoryChanges_GetOwnerContainer(changes);
         const unsigned int count = container->objectCount;

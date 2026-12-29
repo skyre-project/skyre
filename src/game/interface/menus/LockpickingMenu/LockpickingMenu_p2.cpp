@@ -187,7 +187,7 @@ extern "C" char DAT_1418f02e0[];
 extern "C" char* DAT_14219e5c0;
 extern "C" TESObjectREFR* DAT_143257ff0;
 extern "C" void BSTEventSource_UnregisterSink(char* subobject /* src: GUESS (low) */, char* slot /* src: GUESS (low) */);  // 1403cd9e0
-extern "C" void sub_14020c650(char* node);
+extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" void LockpickingMenu_RotateLockInputHelper(void* self, float v);  // 1409502f0
 extern "C" void LockpickingMenu_RotateLockpick(void* self, float v);  // 14094fad0
 extern "C" char DAT_1420bb0d0;
@@ -393,7 +393,7 @@ extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, void* obj, ...);  // 140
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item /* src: GUESS (medium) */, unsigned n, bool added, bool notify, const char* name);  // 140935d60
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(TESObjectREFR* player /* src: GUESS (medium) */, TESBoundObject* item /* src: GUESS (medium) */);  // 14098dea0
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" char DAT_14327560c[];
 extern "C" char NiControllerSequence_Activate(char* self, char a, char b, float c, float d, char* e, char g);  // 140f57d50
 extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
@@ -494,8 +494,8 @@ void LockpickingMenu::Destruct() {
     BSTEventSource_UnregisterSink(UI_pInstance + 8, (char*)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
     this->CleanupMenu();
     LockpickingMenu_pLockTarget_S = 0;
-    sub_14020c650((char*)this->pickModel.entry);
-    sub_14020c650((char*)this->lockModel.entry);
+    BSModelDB_ReleaseEntry((char*)this->pickModel.entry);
+    BSModelDB_ReleaseEntry((char*)this->lockModel.entry);
     // Restore the vtables of the base classes, then chain to the base destructor.
     *(char**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this) = BSTEventSink_MenuOpenCloseEvent_vftable;
     *(char**)&static_cast<MenuEventHandler&>(*this) = MenuEventHandler_vftable;
@@ -698,12 +698,12 @@ void LockpickingMenu::CleanupMenu() {
         Struct_140152b50* node50Release = (Struct_140152b50*)*(char**)&this->pickModel.entry;  // src: GUESS (low) (second read of +0x50 for release)
         if (node50Release) {
             this->pickModel.entry = nullptr;
-            sub_14020c650((char*)node50Release);
+            BSModelDB_ReleaseEntry((char*)node50Release);
         }
         Struct_140152b50* node48Release = (Struct_140152b50*)*(char**)&this->lockModel.entry;  // src: GUESS (low) (second read of +0x48 for release)
         if (node48Release) {
             this->lockModel.entry = nullptr;
-            sub_14020c650((char*)node48Release);
+            BSModelDB_ReleaseEntry((char*)node48Release);
         }
         this->menuCleanedUp = 1;  // done flag
     }
@@ -806,7 +806,7 @@ void LockpickingMenu::OnLockOpen() {
             unsigned roll = BSRandom_UnsignedInt((unsigned*)rng, 0xFFFFFFFFu);  // src: GUESS (medium)
             // Percent roll against the chance computed above.
             if (roll % 100u < (unsigned)chance) {
-                InventoryChanges* sink = (InventoryChanges*)ExtraDataList_GetSeedIndex((char*)(g_pPlayer) + 0x70);  // src: GUESS (low)
+                InventoryChanges* sink = (InventoryChanges*)ExtraDataList_GetInventoryChanges((char*)(g_pPlayer) + 0x70);  // src: GUESS (low)
                 if (sink) {
                     sink->AddItem(lockItem, 0, 1, 0);
                     SendUIMessage_SendInventoryUpdateMessage(g_pPlayer, lockItem);
@@ -1267,16 +1267,16 @@ void LockpickingMenu::ReleaseNodes() {
     Struct_140152b50* firstNode = (Struct_140152b50*)(*(char**)&g_LockpickingMenu_data);  // src: GUESS (low)
     if (firstNode) {
         (*(char**)&g_LockpickingMenu_data) = 0;
-        ((void (*)(void* node))sub_14020c650)(firstNode);
+        ((void (*)(void* node))BSModelDB_ReleaseEntry)(firstNode);
     }
     Struct_140152b50* secondNode = (Struct_140152b50*)(*(char**)&g_LockpickingMenu_data_2);  // src: GUESS (low)
     if (secondNode) {
         (*(char**)&g_LockpickingMenu_data_2) = 0;
-        ((void (*)(void* node))sub_14020c650)(secondNode);
+        ((void (*)(void* node))BSModelDB_ReleaseEntry)(secondNode);
     }
     Struct_140152b50* thirdNode = (Struct_140152b50*)(*(char**)&g_LockpickingMenu_data_3);  // src: GUESS (low)
     if (thirdNode) {
         (*(char**)&g_LockpickingMenu_data_3) = 0;
-        ((void (*)(void* node))sub_14020c650)(thirdNode);
+        ((void (*)(void* node))BSModelDB_ReleaseEntry)(thirdNode);
     }
 }

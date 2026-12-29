@@ -4,6 +4,7 @@
 // (refcount in the low 26 bits of +0x10; sub_140cf6c80 is the zero-ref handler). Returns 1 if an object was resolved.
 #include "types/GRefCountBaseGC_323.h"
 #include <windows.h>
+#include "global_names.h"
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, long long a4);  // 140d0df40
@@ -55,9 +56,9 @@ extern "C" unsigned char sub_140d26750(char* object /* src: GUESS (low) */, unsi
         obj.lo = 0;
         obj.hi = 0;
         obj.p4 = a4;
-        obj.vt = DAT_141a23588;
+        obj.vt = GASFnCall_vftable;
         (*(void (**)(char*, void*, long long, long long))(*(char**)o.a + 0x50))((char*)o.a, &obj, o.b, methodName);
-        obj.vt = DAT_141a23588;
+        obj.vt = GASFnCall_vftable;
         if ((obj.flags & 2) == 0) {
             rel(obj.lo);
         }

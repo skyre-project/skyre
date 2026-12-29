@@ -70,7 +70,7 @@ extern "C" void ContentMenu_OnLoginSuccess(Client* self);  // 1405738d0: the log
 extern "C" void ContentMenu_ShowEULA(Client* self, bool isRequested);  // 140572190: shows the documents
 extern "C" void ContentMenu_SetDefaultEmail(Client* self, const char* email);  // 140573d40: the email of the account
 extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(BethesdaPlatform* platform);  // 141252f90: signed in
-extern "C" bool sub_140992430(unsigned result);  // is it an error of the login?
+extern "C" bool IsLoginError(unsigned result);  // 140992430: is it an error of the login?
 extern "C" void ContentMenu_OnLoginError(Client* self, unsigned result);  // 1405727a0: shows that the request has failed
 extern "C" long long ContentMenu_OnLoginStateAnswer(void* context, unsigned result);  // 140573bd0: the answer to the platform login
 extern "C" void BNetLogin_Start(bethesda::Callback* callback, void* context);  // 14060f560: asks the platform for a login
@@ -118,7 +118,7 @@ extern "C" bool sub_1405703d0(Client* self, EventPtr event /* src: GUESS (high) 
         case kResult5D:
             self->loginAgain = true;
             self->loggedIn = false;
-            ContentMenu_SetDefaultEmail(self, DAT_1420bb348);
+            ContentMenu_SetDefaultEmail(self, sDeveloperEmail_Bethesda_net);
             *keepEvent = false;
             break;
         }
@@ -138,7 +138,7 @@ extern "C" bool sub_1405703d0(Client* self, EventPtr event /* src: GUESS (high) 
             if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform)) {
                 *keepEvent = false;
                 ContentMenu_OnLoginSuccess(self);
-            } else if (sub_140992430(held->result)) {
+            } else if (IsLoginError(held->result)) {
                 self->vtbl->ShowLoginError(self, held->result, held->kind);
             } else {
                 ContentMenu_OnLoginError(self, held->result);

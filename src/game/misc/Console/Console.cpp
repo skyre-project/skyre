@@ -266,7 +266,7 @@ extern "C" void* DAT_143275ae0;
 extern "C" void TESForm_SetTemporary(char* self);  // 1401e6260
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* sub_140992640(void* self, char** a, char** b, void* c, unsigned long long d);
-extern "C" void* sub_140992740();
+extern "C" void* GetConsoleCommandQueue();  // 140992740
 extern "C" long long BSCircularList_PushBack(Struct_140992a70* a, Struct_140992640* b);  // 1409927c0
 extern "C" void* DAT_143255e40;
 // menufix 11-10: the invoke argument is ONE GFxValue {objectInterface, type, value} at [rsp+0x40] (was three
@@ -386,7 +386,7 @@ extern "C" void Script_dtor_42ac0(void** self);  // 140342ac0
 extern "C" Node* Script_CloneLocals(char* a1);  // 1403436e0
 extern "C" char Script_CompileAndRun(char* a1, char* a2, unsigned a3, char* a4);  // 140343d00
 extern "C" bool Script_CompilePartialScript(void* a1, void* a2, unsigned int a3, void* a4);  // 140343dd0
-extern "C" long long sub_14090c3a0(TESObjectCELL* a1, const char** a2);
+extern "C" long long Console_ExecuteCommandOnCellReferences(TESObjectCELL* a1, const char** a2);  // 14090c3a0
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 extern "C" TES* DAT_1432303b8;
 namespace {
@@ -622,7 +622,7 @@ __forceinline const char* GetFormName(void* form) {
 }
 extern "C" char* DAT_14219e5c0;
 extern "C" bool sub_14057b990();
-extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);
+extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
 // 141169530
 namespace {
 struct TagRestore {
@@ -980,7 +980,7 @@ long long Console::ExecuteCommand() {
         refHandle = handle;
         initResult = (Struct_140992640*)sub_140992640(wrapper, (char**)&obj, (char**)&refHandle, defaultArg, 0xFFFFFFFFFFFFFFFEULL);
     }
-    Struct_140992a70* manager = (Struct_140992a70*)sub_140992740();  // src: GUESS (low) singleton returned here
+    Struct_140992a70* manager = (Struct_140992a70*)GetConsoleCommandQueue();  // src: GUESS (low) singleton returned here
     long long retval = BSCircularList_PushBack(manager, initResult);  // src: GUESS (low) return of the final call
     if (obj)
         retval = (long long)((PolymorphicObject*)obj)->DeletingDtor(1);
@@ -1227,7 +1227,7 @@ void Console::ExecuteQueuedCommand() {
                     TES* tes = g_tes;
                     TESObjectCELL* interior = (TESObjectCELL*)(*(long long*)&tes->interiorCell);  // src: GUESS (medium)
                     if (interior) {
-                        sub_14090c3a0(interior, cmdCtx);
+                        Console_ExecuteCommandOnCellReferences(interior, cmdCtx);
                     } else {
                         GridCellArray* grid = tes->gridCells;  // src: GUESS (medium)
                         int status = 1;  // src: GUESS (medium)
@@ -1241,7 +1241,7 @@ void Console::ExecuteQueuedCommand() {
                                         break;
                                     TESObjectCELL* entry = (TESObjectCELL*)(*(long long*)GridCellArray_Get((char*)grid, x, y));  // src: GUESS (medium)
                                     if (entry && entry->cellState == 7)
-                                        status = sub_14090c3a0(entry, cmdCtx);
+                                        status = Console_ExecuteCommandOnCellReferences(entry, cmdCtx);
                                     ++y;
                                     n = grid->length;
                                 }
@@ -1253,7 +1253,7 @@ void Console::ExecuteQueuedCommand() {
                             if (world) {
                                 TESObjectCELL* skyCell = world->GetSkyCell();  // src: GUESS (medium)
                                 if (skyCell && skyCell->cellState == 7) {
-                                    sub_14090c3a0(skyCell, cmdCtx);
+                                    Console_ExecuteCommandOnCellReferences(skyCell, cmdCtx);
                                 }
                             }
                         }

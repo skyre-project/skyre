@@ -10,7 +10,7 @@
 struct TESForm;
 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" void sub_140299c40(TESForm* p, bool b);
+extern "C" void BGSLocation_SetLocationCleared(TESForm* p, bool b);  // 140299c40
 
 // Wrapper: parse script parameters, then hand the parsed result to sub_140299c40.
 extern "C" char sub_140366fd0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* extra0 /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* unusedArg /* src: GUESS (low) */, int* auiOffset /* name src: FO4_PDB */) {
@@ -18,6 +18,6 @@ extern "C" char sub_140366fd0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     int flag = 0;  // src: GUESS (medium)
     if (!Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, (unsigned*)auiOffset, extra0, (long long)apContainer, apScript, (long long)apScriptLocals, &plocation, &flag))
         return 0;
-    sub_140299c40(plocation, flag != 0);
+    BGSLocation_SetLocationCleared(plocation, flag != 0);
     return 1;
 }

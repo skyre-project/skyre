@@ -1,4 +1,4 @@
-// name: BSResource::EntryDB::AcquireEntry  // src: GUESS (confidence: low) (pops pooled nodes via CAS stack, drains 8 locked queues, takes a name key and fills an entry)
+// name: BSResource::EntryDB<BSTextureDB::DBTraits>::RequestEntry  // src: GUESS (confidence: medium) (hands out the entry; if not loaded, attaches a request with name and arguments and queues it by priority)
 // Lock-free node pool acquire/refill: runs sub_140fd5730 on a3, swaps the caller's node slot, and when the pool
 // reports a refill is needed, pops a pooled node (spin/Sleep CAS stack at +0x4438, count at +0x6438), fills it from
 // a6 / a2, or else drains one of 8 locked work queues (24-byte entries at a1+idx*0x18, lock at +0x60) back into the
@@ -86,9 +86,9 @@ extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void sub_140fd4180(void* lockHead, void* list);
-extern "C" void sub_140fd4e50(void* self, void* node);
-extern "C" unsigned int sub_140fd5730(BSResourceLoaderContext* a1, void* a2, void* a3);
+extern "C" void BSResource_EntryQueue_SortEntries(void* lockHead, void* list);  // 140fd4180
+extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_HandleRequest(void* self, void* node);  // 140fd4e50
+extern "C" unsigned int BSResource_EntryDB_BSTextureDB_DBTraits_ClaimEntry(BSResourceLoaderContext* a1, void* a2, void* a3);  // 140fd5730
 
 namespace {
 struct StrTmp {
@@ -104,7 +104,7 @@ extern "C" unsigned sub_140fd53b0(BSResourceLoaderContext* pool /* src: GUESS (m
                                   int queueBias /* src: GUESS (low) */,
                                   Struct_140fd53b0_defaults* defaults /* src: GUESS (medium) */) {
     int refillFlag = 0;  // src: GUESS (medium) out-param of sub_140fd5730, 1 = refill needed
-    unsigned status = sub_140fd5730(pool, item, &refillFlag);  // src: GUESS (medium)
+    unsigned status = BSResource_EntryDB_BSTextureDB_DBTraits_ClaimEntry(pool, item, &refillFlag);  // src: GUESS (medium)
     NiRefObject* oldHead = (NiRefObject*)(*headSlot);  // src: GUESS (medium)
     if (item != (char*)oldHead) {
         *headSlot = (long long)item;
@@ -213,13 +213,13 @@ extern "C" unsigned sub_140fd53b0(BSResourceLoaderContext* pool /* src: GUESS (m
                     *tail = chunk;
                     tail = ntail;
                 }
-                sub_140fd4180(&q->unk60, &list);
+                BSResource_EntryQueue_SortEntries(&q->unk60, &list);
                 Struct_140fd53b0_n* n = (Struct_140fd53b0_n*)list;  // src: GUESS (medium) walks the drained chain
                 if (n) {
                     do {
                         char* next = n->unk18;  // src: GUESS (medium)
                         n->unk18 = 0;
-                        sub_140fd4e50(pool, n);
+                        BSResource_EntryDB_BSTextureDB_DBTraits_HandleRequest(pool, n);
                         n = (Struct_140fd53b0_n*)next;
                     } while (n);
                 }

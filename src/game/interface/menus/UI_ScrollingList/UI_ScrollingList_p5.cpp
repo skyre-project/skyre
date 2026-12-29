@@ -71,7 +71,7 @@ struct Struct_14161b0c0_child {
 static_assert(sizeof(Struct_14161b0c0_child) == 0x58, "Struct_14161b0c0_child layout");
 }
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" void sub_1415e7770(char* a, unsigned char b);
+extern "C" void UI_element_SetVisible(char* a, unsigned char b);  // 1415e7770
 extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
 extern "C" void UI_listEntry_MoveCenterTo(void* a, float x, float y);  // 141622d50
 extern "C" char vtbl_141b59b80[];
@@ -86,11 +86,11 @@ struct UIElement {
     float y2;
 };
 }
-extern "C" void sub_1415d38f0(void* a, void* b);
+extern "C" void DrawMenuImage(void* a, void* b);  // 1415d38f0
 extern "C" void* DAT_14369aea8;
 extern "C" char DAT_141b59b80[];
 extern "C" void I_ScrollingList_SetItemComponentMode(void* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */);  // 141619ba0
-extern "C" void sub_141622de0();
+extern "C" void UI_listEntry_HitTest();  // 141622de0
 struct MemoryManager;
 struct UI_Button3;
 struct UI_element;
@@ -152,12 +152,12 @@ extern "C" void* vtbl_141b5b660;
 extern "C" float DAT_141b5beb4;
 extern "C" __m128 DAT_141b5c1b0;
 extern "C" __m128 DAT_141b5c1c0;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void UIContainer_SetContent(UI_Button3* self, void* content);
-extern "C" void UI_Button3_AddCallback(UI_Button3* self, Fn src);
-extern "C" void sub_1415f2070(UI_Button3* self, char flag);
-extern "C" UI_Button3* UI_Button3_ctor(void* self, void* a2, void* a3, void* r);
-extern "C" UI_image* UI_image_ctor(UI_image* self, UI_element* a2);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void UIContainer_SetContent(UI_Button3* self, void* content);  // 1415f1cd0
+extern "C" void UI_Button3_AddCallback(UI_Button3* self, Fn src);  // 1415f1e80
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* self, char flag);  // 1415f2070
+extern "C" UI_Button3* UI_Button3_ctor(void* self, void* a2, void* a3, void* r);  // 1415f2370
+extern "C" UI_image* UI_image_ctor(UI_image* self, UI_element* a2);  // 1415f5e30
 extern "C" void sub_141619d00(char* a);
 namespace {
 struct ObjA8 {
@@ -271,7 +271,7 @@ void UI_ScrollingList::UpdateCarousel(float deltaTime /* src: GUESS (high) */) {
                     if (!elem->visible) {
                         unsigned char visValue = this->visible;  // src: GUESS (medium)
                         void (*setVis)(char*, unsigned char) = (void (*)(char*, unsigned char))elem->vtbl[5];  // src: GUESS (medium)
-                        if (setVis == &sub_1415e7770) {
+                        if (setVis == &UI_element_SetVisible) {
                             elem->visible = visValue;
                         } else {
                             setVis((char*)elem, visValue);
@@ -329,7 +329,7 @@ void UI_ScrollingList::Update() {
                 target = 0;
             }
         call_it:
-            sub_1415d38f0(&this->left, target);
+            DrawMenuImage(&this->left, target);
         }
     } else {
         UI_Text3* owner = this->unkB8;  // src: GUESS (medium)
@@ -416,7 +416,7 @@ char UI_ScrollingList::HitTest(float* point /* src: GUESS (high) */, Opaque_1416
     for (unsigned long long i = 0; i < (unsigned long long)(((long long)this->unkA8 - (long long)items) >> 3); ++i) {  // src: GUESS (low)
         Struct_14161b0c0_child* child = (Struct_14161b0c0_child*)*(char**)(items + 8 * i);  // src: GUESS (medium)
         void* fn = child->unk00->unk20;  // src: GUESS (medium)
-        if (fn == (void*)sub_141622de0) {
+        if (fn == (void*)UI_listEntry_HitTest) {
             float px = *point;  // src: GUESS (medium)
             if (px <= child->unk14 && px >= child->unk0C) {
                 float py = point[1];  // src: GUESS (medium)
@@ -520,11 +520,11 @@ void UI_ScrollingList::CreateListEntry() {
     fn.data[7] = &fn;
     UI_Button3_AddCallback(ctrl, fn);
 
-    sub_1415f2070(ctrl, 0);
+    UI_Button3_SetHighlighted(ctrl, 0);
 
     Struct_141619db0_parentCont* parentCont = owner->unkD0;  // src: GUESS (medium) (parent container of owner)
     if (parentCont->unk58 == parentCont->unk60) {
-        sub_1415f2070(ctrl, 1);
+        UI_Button3_SetHighlighted(ctrl, 1);
         parentCont = owner->unkD0;
     }
 

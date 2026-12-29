@@ -93,11 +93,11 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void BSShader_ReleaseEntryList(void*);  // 141579510
 extern "C" void sub_1415795e0(void*);
 struct BSIStream;
-extern "C" unsigned int* sub_14100fc10(void* renderer, BSIStream* stream, void* shader);
-extern "C" unsigned long long* BSGraphics_Renderer_CreatePixelShaderFromStream(void* renderer, BSIStream* stream, void* shader);
-extern "C" unsigned int BSIOStreamTraits_Read(void* source, void* buffer, unsigned int bytes);
-extern "C" char BSTScatterTable_Insert_793b0(void* table, void* technique, void* vertexShader, void* inserted);
-extern "C" char BSTScatterTable_Insert_79250(void* table, void* technique, void* pixelShader, void* inserted);
+extern "C" unsigned int* BSGraphics_Renderer_CreateVertexShaderFromStream(void* renderer, BSIStream* stream, void* shader);  // 14100fc10
+extern "C" unsigned long long* BSGraphics_Renderer_CreatePixelShaderFromStream(void* renderer, BSIStream* stream, void* shader);  // 14100ffe0
+extern "C" unsigned int BSIOStreamTraits_Read(void* source, void* buffer, unsigned int bytes);  // 140fe45a0
+extern "C" char BSTScatterTable_Insert_793b0(void* table, void* technique, void* vertexShader, void* inserted);  // 1415793b0
+extern "C" char BSTScatterTable_Insert_79250(void* table, void* technique, void* pixelShader, void* inserted);  // 141579250
 // the renderer
 namespace {
 struct BSReloadShaderI;  // src: EXE (RTTI)
@@ -133,7 +133,7 @@ struct Struct_1415795e0_self {
 };
 static_assert(sizeof(Struct_1415795e0_self) == 0x8, "Struct_1415795e0_self layout");
 }
-extern "C" void EmptyFunction_797e0(void*, void*);
+extern "C" void EmptyFunction_797e0(void*, void*);  // 1415797e0
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
@@ -278,7 +278,7 @@ void BSShader::ReloadShaders_141578e50(BSIStream* stream /* src: GUESS (high) */
 
     char inserted;  // src: GUESS (medium)
     for (unsigned int i = 0; i < vertexShaderCount; ++i) {
-        void* vertexShader = sub_14100fc10(BSGraphics_gRenderer, stream, shader);  // src: GUESS (high)
+        void* vertexShader = BSGraphics_Renderer_CreateVertexShaderFromStream(BSGraphics_gRenderer, stream, shader);  // src: GUESS (high)
         if (vertexShader) {
             int technique = *(int*)vertexShader;  // src: GUESS (high) the first field of the shader is its id
             BSTScatterTable_Insert_793b0(SCATTER_BODY(&shader->vertexShaders), &technique, &vertexShader, &inserted);
@@ -293,9 +293,9 @@ void BSShader::ReloadShaders_141578e50(BSIStream* stream /* src: GUESS (high) */
     }
 }
 
-// sub_141578ad0  name: BSShader::ApplyAlphaPropertyState  // src: GUESS (confidence: low) (decodes alphaFlags blend factors into cached global render state, dirty-flagging 0x80/0x100 bits)
+// sub_141578ad0  name: BSShader::ApplyAlphaPropertyState  // src: GUESS (confidence: medium) (turns NiAlphaProperty blend flags and shader alpha into the cached blend mode and alpha test state)
 // sub_141578ad0: updates blend mode and alpha state globals from property flags
-void BSShader::ApplyAlphaPropertyState(NiAlphaProperty* alphaProp /* src: GUESS (high) */, BSShaderProperty* stateObj /* src: GUESS (low) float at +0x30 */, bool checkBit9 /* src: GUESS (low) gates bit 9 read */) {
+void BSShader::ApplyAlphaPropertyState_78ad0(NiAlphaProperty* alphaProp /* src: GUESS (high) */, BSShaderProperty* stateObj /* src: GUESS (low) float at +0x30 */, bool checkBit9 /* src: GUESS (low) gates bit 9 read */) {
     SKD_FN(141578ad0);  // src: GUESS (confidence: low) (read off the code: stateObj -> BSShaderProperty)
     (void)((void*)this);
     bool blendEnable = false;  // src: GUESS (medium) alphaFlags bit 0
@@ -375,9 +375,9 @@ void BSShader::ApplyAlphaPropertyState(NiAlphaProperty* alphaProp /* src: GUESS 
     }
 }
 
-// sub_141578f50  name: BSShader::LoadShaderRecords  // src: GUESS (confidence: low) (reads two counts from stream a2, then loops record reads into a1+0x30 and a1+0x60 handlers; caller i)
+// sub_141578f50  name: BSShader::LoadShaders  // src: GUESS (confidence: high) (reads vertex and pixel shader counts, creates each from the stream, fills vertexShaders and pixelShaders)
 // Reads count pair from a2 stream, then dispatches two record loops into a1+0x30 / a1+0x60 handlers.
-void BSShader::LoadShaderRecords(BSIStream* stream /* src: GUESS (medium) */) {
+void BSShader::LoadShaders_78f50(BSIStream* stream /* src: GUESS (medium) */) {
     SKD_FN(141578f50);
     if (!stream) return;
     unsigned recordIndex = 0;  // src: GUESS (medium) loop counter for second record loop
@@ -388,7 +388,7 @@ void BSShader::LoadShaderRecords(BSIStream* stream /* src: GUESS (medium) */) {
         BSIOStreamTraits_Read(&stream->resourceStream, &firstCount, 4);
         BSIOStreamTraits_Read(&stream->resourceStream, &secondCount, 4);
         for (unsigned i = 0; i < firstCount; ++i) {
-            void* record = sub_14100fc10(BSGraphics_gRenderer, stream, ((BSBloodSplatterShader*)this));  // src: GUESS (medium) record read from stream
+            void* record = BSGraphics_Renderer_CreateVertexShaderFromStream(BSGraphics_gRenderer, stream, ((BSBloodSplatterShader*)this));  // src: GUESS (medium) record read from stream
             void* handle = record;  // src: GUESS (low) slot pointer passed by address
             if (record) {
                 int recordValue = *(int*)record;  // src: GUESS (low) first dword of record

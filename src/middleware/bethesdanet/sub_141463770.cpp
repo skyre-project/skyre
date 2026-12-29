@@ -2,6 +2,7 @@
 // Destructor-style teardown of a large object at 0x141463770; frees self when (flag & 1).
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141463770_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -73,10 +74,10 @@ extern "C" void* sub_141463770(void* a1, char flags) {
     bnet_Buffer_Close_61830((void**)&self->unk1200);
     bnet_Buffer_Close_61830((void**)&self->unk1D8);
     DeleteCriticalSection((LPCRITICAL_SECTION) & *(unsigned char*)&self->unk1A0);
-    self->unk178 = DAT_141b1c8d8;
+    self->unk178 = bnet_WebSocketJob_Interface_vftable;
     bnet_Subscription_Cancel(&self->unk178);
     CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    self->unkE8 = DAT_141ae63e8;
+    self->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     if ((flags & 1) != 0)
         operator_delete_sized(a1, 0x2290);

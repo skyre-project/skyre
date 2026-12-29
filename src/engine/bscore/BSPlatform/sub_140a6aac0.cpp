@@ -50,7 +50,7 @@ extern "C" char DAT_141b58020[];
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" long long BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" bool sub_14125b020(void* self);
-extern "C" void* sub_140ce7930(void* self, int id, void* r8, void* r9);  // r8/r9 are forwarded unread to the "%d" formatter
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* r8, void* r9);  // 140ce7930: r8/r9 are forwarded unread to the "%d" formatter
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* self);  // 140ce7b10
 extern "C" bool sub_140a6d1e0(void* a1, const void* a2, void* a3);
@@ -58,8 +58,8 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" unsigned long long sub_140a6dba0(void* a1, void* a2);
-extern "C" void sub_140a762e0(const char* a1, const char* a2, void* a3, void* a4, void* a5, bool a6, bool a7);
-extern "C" long long sub_140a6a940(void* a1);
+extern "C" void AddOrUpdateInstalledContent(const char* a1, const char* a2, void* a3, void* a4, void* a5, bool a6, bool a7);  // 140a762e0
+extern "C" long long RefreshActivePlugins(void* a1);  // 140a6a940
 
 namespace {
 __forceinline void copyT(T& d, const T& s) {
@@ -84,7 +84,7 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
     T& A = found.id;
     Rec& rec1 = found.rec;
     BSPlatform_ContentId_ctor_5ac80(&A);
-    sub_140ce7930(&rec1, 0, 0, 0);
+    BSPlatform_ContentVersion_ctor(&rec1, 0, 0, 0);
     if (sub_140a6d1e0(self->unk08, keyInfo->unk00, &A)) {
         T B;  // src: GUESS (low)
         Rec rec2;  // src: GUESS (low)
@@ -108,7 +108,7 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
             T c;  // src: GUESS (low)
             Rec* recPtr = (Rec*)Rec_ctor_e7ac0(&recCopy, &rec2);  // src: GUESS (low)
             T* idPtr = (T*)BSPlatform_ContentId_ContentId_Copy(&c, &B);  // src: GUESS (low)
-            sub_140a762e0((const char*)keyInfo->unk00, (const char*)keyInfo->unk08, idPtr, recPtr, ((Struct_140a6aac0_self*)self)->unk28, false, false);
+            AddOrUpdateInstalledContent((const char*)keyInfo->unk00, (const char*)keyInfo->unk08, idPtr, recPtr, ((Struct_140a6aac0_self*)self)->unk28, false, false);
         } else {
             Rec recCopy;  // src: GUESS (low)
             T c;  // src: GUESS (low)
@@ -117,7 +117,7 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
             bool al = false;  // src: GUESS (low)
             if (self->unk08)
                 al = sub_140a6dba0(self->unk08, keyInfo->unk00);
-            sub_140a762e0((const char*)keyInfo->unk00, (const char*)keyInfo->unk08, idPtr, recPtr, ((Struct_140a6aac0_self*)self)->unk10, al, forceFlag);
+            AddOrUpdateInstalledContent((const char*)keyInfo->unk00, (const char*)keyInfo->unk08, idPtr, recPtr, ((Struct_140a6aac0_self*)self)->unk10, al, forceFlag);
         }
         FreeBlockAndNull_Member08(&rec2);
         BSPlatform_ContentId_dtor(&B);
@@ -125,7 +125,7 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
         T C;  // src: GUESS (low)
         Rec rec2;  // src: GUESS (low)
         BSPlatform_ContentId_ctor_5ac80(&C);
-        sub_140ce7930(&rec2, 0, 0, 0);
+        BSPlatform_ContentVersion_ctor(&rec2, 0, 0, 0);
         Rec recCopy;  // src: GUESS (low)
         Rec* recPtr = (Rec*)Rec_ctor_e7ac0(&recCopy, &rec2);  // src: GUESS (low)
         T B;  // src: GUESS (low)
@@ -137,12 +137,12 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
         B.s2.p = 0;
         B.s2.n = 0;
         BSString_Set_0d710(&B.s2, C.s2.p ? C.s2.p : str_Empty_19, 0);
-        sub_140a762e0((const char*)keyInfo->unk00, (const char*)keyInfo->unk08, &B, recPtr, ((Struct_140a6aac0_self*)self)->unk10, markActive, false);
+        AddOrUpdateInstalledContent((const char*)keyInfo->unk00, (const char*)keyInfo->unk08, &B, recPtr, ((Struct_140a6aac0_self*)self)->unk10, markActive, false);
         FreeBlockAndNull_Member08(&rec2);
         BSPlatform_ContentId_dtor(&C);
     }
     if (rebuildList)
-        sub_140a6a940(self);
+        RefreshActivePlugins(self);
     FreeBlockAndNull_Member08(&rec1);
     return BSPlatform_ContentId_dtor(&A);
 }

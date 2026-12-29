@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_14059e4c0_vtbl) == 0x20, "Struct_14059e4c0_vtbl layo
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void* sub_14059e280(void* owner /* src: GUESS (low) */);
-extern "C" unsigned int sub_14059ee10(void* self);
+extern "C" void* SynchronizedQueue_GetThreadInterface_9e280(void* owner /* src: GUESS (low) */);  // 14059e280
+extern "C" unsigned int SynchronizedQueue_ReclaimRetiredNodes(void* self);  // 14059ee10
 
 namespace {
 struct Node {
@@ -80,7 +80,7 @@ struct LockGuard {
 // owner holds the queue's spin lock at +0x34 and the thread record lookup
 extern "C" bool sub_14059e4c0(Struct_14059e4c0_owner* owner /* src: GUESS (medium) */, u64* outVal /* src: GUESS (high) */) {
     LockGuard guard((volatile unsigned long*)&owner->unk34);  // src: GUESS (medium)
-    ThreadRecord* rec = (ThreadRecord*)sub_14059e280(owner);  // src: GUESS (medium)
+    ThreadRecord* rec = (ThreadRecord*)SynchronizedQueue_GetThreadInterface_9e280(owner);  // src: GUESS (medium)
     unsigned spins = 0;  // src: GUESS (medium)
     Node* volatile head = nullptr;  // src: GUESS (medium)
     Node* volatile next;  // src: GUESS (medium)
@@ -129,6 +129,6 @@ extern "C" bool sub_14059e4c0(Struct_14059e4c0_owner* owner /* src: GUESS (mediu
     rec->retiredList = retiredNode;
     ++rec->retiredCount;
     if (rec->retiredCount == rec->q->threshold)
-        sub_14059ee10(rec);
+        SynchronizedQueue_ReclaimRetiredNodes(rec);
     return true;
 }

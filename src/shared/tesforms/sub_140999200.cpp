@@ -1,4 +1,4 @@
-// name: BGSResolvedName::BGSResolvedName  // src: GUESS (confidence: low) (Initializes a 0x30-byte record from four args, sets BSFixedString at +0x10, then resolves a handle-b)
+// name: MapMarker::MapMarker  // src: LE_MAP (matched by reading the code, confidence: high: fills quest, reference handle, name, class and scope of a 0x38-byte marker; fits the LE map constructor)
 // Constructs a 0x30-byte name-resolve record at a1 from (name ptr, flags, a3, a4) and resolves the name via refcounted lookups.
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"

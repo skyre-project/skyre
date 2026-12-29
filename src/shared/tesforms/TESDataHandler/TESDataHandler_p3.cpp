@@ -67,7 +67,7 @@ struct Cell_1401baca0 : MMObj {
     char body[0x148];
 };
 }
-extern "C" void sub_1401c7a60(char* self);
+extern "C" void NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact(char* self);  // 1401c7a60
 extern "C" char DAT_141b58020[];
 // ---- used by RefreshCocNameList
 extern "C" int DAT_142078250;  // record type 'GRUP'
@@ -285,7 +285,7 @@ long long* TESDataHandler::NewCell(Opaque_1401baca0_form* form /* src: GUESS (me
 // sub_1401badf0: call sub_1401c7a60 on this+0xd08, then return ((void**)*(this+0xd10))[idx].
 void* TESDataHandler::GetInteriorCellByIndex(unsigned int idx) {
     SKD_FN(1401badf0);
-    sub_1401c7a60((char*)&this->interiorCells);
+    NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact((char*)&this->interiorCells);
     return ((void**)this->interiorCells.data)[(unsigned long long)idx];
 }
 
@@ -314,7 +314,7 @@ __forceinline const char* NameOf(const TESObjectCELL* cell) { return str_Empty_1
 // end, and sub_1401c7a60 has removed those. No caller uses the result.
 int TESDataHandler::SortInteriorCells() {
     SKD_FN(1401bae30);
-    sub_1401c7a60((char*)&interiorCells);
+    NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact((char*)&interiorCells);
     const int count = interiorCells.size;
     for (int i = 0; i < count - 1; ++i) {
         TESObjectCELL* current = interiorCells.data[i];

@@ -34,7 +34,7 @@ extern "C" void* sub_1413bb3e0(void* object /* src: GUESS (low) */, void* a2, vo
     Struct_1413bb3e0_self* self = (Struct_1413bb3e0_self*)object;
     const wchar_t* v8;
     bnet_Request_ctor_d39a0(object, 1, str_accountsRecoverPassword, 1, 0, v7);
-    self->unk00 = DAT_141af2038;
+    self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     ((void**)self)[0x4605] = a3[0];
     ((void**)self)[0x4606] = a3[1];

@@ -10,6 +10,7 @@
 #include "types/Struct_140d17a90.h"
 #include "types/GASCFunctionObject.h"
 #include "types/GVClass_141a335f0.h"
+#include "global_names.h"
 
 namespace {
 struct Struct_140db3970_v13;
@@ -178,8 +179,8 @@ extern "C" GASFunctionRef* sub_140db3970(GASFunctionRef* functionRef, Struct_140
     if (pthis) {
         Struct_140db3970_v8* prototype = (Struct_140db3970_v8*)GASGlobalContext_GetPrototype((char*)object, 1);
         GASObject_ctor_10ff0(pthis, (void**)&stringContext);
-        pthis->unk00 = DAT_141a33310;
-        pthis->unk20 = DAT_141a33358;
+        pthis->unk00 = GASStringObject_vftable;
+        pthis->unk20 = GASStringObject_vftable_GASObjectInterface;
         Struct_140db3970_v9* unk10 = ((Struct_140db3970_env*)stringContext.env)->unk10;
         pthis->unk68 = unk10;
         ++unk10->unk10;
@@ -202,9 +203,9 @@ extern "C" GASFunctionRef* sub_140db3970(GASFunctionRef* functionRef, Struct_140
         pthis->unk90 = 0;
         pthis->unk98 = 0;
         pthis->unkA8 = 0;
-        pthis->unk00 = DAT_141a33400;
-        pthis->unk20 = DAT_141a33448;
-        pthis->unk70 = DAT_141a334f0;
+        pthis->unk00 = GASPrototype_GASStringObject_GASEnvironment_vftable;
+        pthis->unk20 = GASPrototype_GASStringObject_GASEnvironment_vftable_20;
+        pthis->unk70 = GASPrototype_GASStringObject_GASEnvironment_vftable_70;
         GASObject_SetConstMemberRaw((char*)&pthis->unk70, (char*)pthis, (long long**)&stringContext, functionRef);
         pthis->unk00 = DAT_141a334f8;
         pthis->unk20 = DAT_141a33540;

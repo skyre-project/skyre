@@ -7,6 +7,7 @@
 #include "types/GASFnCall.h"
 #include "types/GASGlobalContext.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dcf4b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -59,7 +60,7 @@ extern "C" void sub_140dcf4b0(GASFnCall* fnCall) {
             GASEnvironment* environment = fnCall->Env;
             Frame f;
             GFxMatrix2D_SetIdentity(f.v14);
-            f.vt = DAT_141a37d20;
+            f.vt = GFxStaticTextSnapshotData_GlyphVisitor_vftable;
             f.z0 = 0;
             f.z1 = 0;
             f.v16 = environment;
@@ -67,7 +68,7 @@ extern "C" void sub_140dcf4b0(GASFnCall* fnCall) {
             f.v17 = arrayObject;
             sub_140e0a7e0((char*)&textSnapshot->unk68, &f, beginIndex, endIndex);
             GASValue_SetAsObject((char*)fnCall->Result, (char*)arrayObject);
-            f.vt = DAT_141a37d20;
+            f.vt = GFxStaticTextSnapshotData_GlyphVisitor_vftable;
             if (arrayObject) {
                 unsigned int unk10 = arrayObject->unk10;
                 if ((unk10 & 0x3ffffff) != 0) {

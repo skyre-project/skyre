@@ -131,13 +131,13 @@ constexpr int kCodeAlignment = 4;
 }  // namespace
 
 extern "C" ContainerAllocator DAT_1420bce08;  // hkContainerHeapAllocator::s_alloc
-extern "C" int sub_140aabde0(float value);  // hkMath::hkToIntFast
+extern "C" int hkMath_hkToIntFast(float value);  // 140aabde0: hkMath::hkToIntFast
 extern "C" void hkArrayUtil_reserveMore(ContainerAllocator* allocator, void* array, int elementSize);  // 140aa3780: hkArrayUtil::_reserveMore
 extern "C" void hkReferencedObject_AddReference(void* object);  // 140aa26b0: hkReferencedObject::addReference
 extern "C" CodeGenerator* hkpMoppCodeGenerator_ctor(CodeGenerator* self, int capacity);  // 14112afe0: hkpMoppCodeGenerator::hkpMoppCodeGenerator
 extern "C" void hkpMoppCodeGenerator_dtor_2b050(CodeGenerator* self);  // 14112b050: hkpMoppCodeGenerator::~hkpMoppCodeGenerator
-extern "C" void sub_14112d130(DefaultAssembler* self, TreeNode* node, NodeState* parent, NodeState* state);
-extern "C" void sub_14112d690(DefaultAssembler* self, TreeNode* node, NodeState* parent, NodeState* state);
+extern "C" void hkpMoppDefaultAssembler_preCalcScale(DefaultAssembler* self, TreeNode* node, NodeState* parent, NodeState* state);  // 14112d130
+extern "C" void hkpMoppDefaultAssembler_preCalcCutPositions(DefaultAssembler* self, TreeNode* node, NodeState* parent, NodeState* state);  // 14112d690
 extern "C" int hkpMoppDefaultAssembler_assemblesubNode(DefaultAssembler* self, TreeNode* node, NodeState* parent, NodeState* state);  // 14112db10: assemblesubNode
 extern "C" void hkpMoppDefaultAssembler_assembleRecurse(DefaultAssembler* self, TreeNode* node, NodeState* parent, NodeState* state, IntArray* offsets);  // 14112c520
 extern "C" unsigned hkpMoppDefaultAssembler_calcTerminalIdsForChunks(DefaultAssembler* self, TreeNode* node, unsigned chunkId, unsigned unk);  // 14112ca50
@@ -156,8 +156,8 @@ __forceinline int BitsOf(unsigned value) {
 // The extents of the node in the units of the code.
 __forceinline void Quantize(NodeState* state, const TreeNode* node, const CodeInfo* info) {
     for (long long i = 0; i < 3; ++i) {
-        state->extents[i][0] = sub_140aabde0((node->extents[i].min - info->offset[i]) * info->scale);
-        state->extents[i][1] = sub_140aabde0((node->extents[i].max - info->offset[i]) * info->scale) + 1;
+        state->extents[i][0] = hkMath_hkToIntFast((node->extents[i].min - info->offset[i]) * info->scale);
+        state->extents[i][1] = hkMath_hkToIntFast((node->extents[i].max - info->offset[i]) * info->scale) + 1;
     }
 }
 
@@ -279,14 +279,14 @@ extern "C" void sub_14112b700(DefaultAssembler* self /* src: GUESS (high) */, Tr
     {
         alignas(16) NodeState state;  // src: GUESS (high)
         InitChild(&state, &rootState, root, &self->codeInfo);
-        sub_14112d130(self, root, &rootState, &state);
+        hkpMoppDefaultAssembler_preCalcScale(self, root, &rootState, &state);
     }
     {
         alignas(16) NodeState parent;  // src: GUESS (high)
         InitRoot(&parent, root, &self->codeInfo);
         alignas(16) NodeState state;  // src: GUESS (high)
         InitChild(&state, &parent, root, &self->codeInfo);
-        sub_14112d690(self, root, &parent, &state);
+        hkpMoppDefaultAssembler_preCalcCutPositions(self, root, &parent, &state);
     }
     alignas(16) NodeState finalState;  // src: GUESS (high)
     InitChild(&finalState, &rootState, root, &self->codeInfo);

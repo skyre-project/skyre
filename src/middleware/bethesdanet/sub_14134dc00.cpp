@@ -45,8 +45,8 @@ extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void*
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
 extern "C" void bnet_Request_AddNumberHeader(void* self);  // 1413d3e90
-extern "C" void sub_1413d3e40(void* self);
-extern "C" void sub_1413d3f00(void* self, SP* sp);
+extern "C" void bnet_Request_AddGameSessionHeader(void* self);  // 1413d3e40
+extern "C" void bnet_Request_AddPersistentUserIdHeader(void* self, SP* sp);  // 1413d3f00
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void ProductManifest_SerializeToJson(void* self, void* a3);  // 14134e9b0
 
@@ -57,7 +57,7 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** a2, void* a3, void
     Struct_14134dc00_v10* controlBlock;
 
     bnet_Request_ctor_d39a0(self, 0xA, str_ugcmodsV2Collection_2, 1, 0, 0);
-    self->unk00 = DAT_141af2bd8;
+    self->unk00 = bnet_Mods_CollectionRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a4[0];
     self->unk23030 = a4[1];
@@ -83,7 +83,7 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** a2, void* a3, void
     }
     bnet_Request_AddSessionToken((Client*)self, s1, false);
     bnet_Request_AddNumberHeader(self);
-    sub_1413d3e40(self);
+    bnet_Request_AddGameSessionHeader(self);
 
     s2.p = 0;
     s2.rc = 0;
@@ -96,7 +96,7 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** a2, void* a3, void
         s2.p = a2[0];
         s2.rc = c;
     }
-    sub_1413d3f00(self, &s2);
+    bnet_Request_AddPersistentUserIdHeader(self, &s2);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     ProductManifest_SerializeToJson(self, a3);
 

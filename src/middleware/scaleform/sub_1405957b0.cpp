@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1405957b0_a2) == 0x10, "Struct_1405957b0_a2 layout")
 extern "C" void* DAT_1431e0138;
 extern "C" void* DAT_1432049c0;
 extern "C" unsigned char sub_1412566f0(char* a);
-extern "C" unsigned long long sub_1405f5270(long long a1, unsigned a2, long long a3, unsigned a4);
+extern "C" unsigned long long BNETRequester_RequestCuratedList(long long a1, unsigned a2, long long a3, unsigned a4);  // 1405f5270
 extern "C" void BSPlatform_NotifyUserContentEvent(unsigned a, char* b, unsigned c, bool d);  // 140587640
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -34,7 +34,7 @@ extern "C" void sub_1405957b0(char* unusedArg /* src: GUESS (low) */, Struct_140
     char(&v6)[16] = arrObj.h;
     unsigned(&contentArray)[4] = arrObj.n;
     if (((unsigned char (*)(void*, void*))sub_1412566f0)(g_pBSPlatform_BSBethesdaPlatform, &v8)) {
-        sub_1405f5270((long long)g_pRequester, 6, v8, *(unsigned*)a2);
+        BNETRequester_RequestCuratedList((long long)g_pRequester, 6, v8, *(unsigned*)a2);
     } else {
         BSTArrayHeapAllocator_ctor(v6);
         BSTArrayBase_ctor((char*)contentArray);

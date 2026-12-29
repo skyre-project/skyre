@@ -1,4 +1,4 @@
-// name: BSPlatform::ModDetails::ModDetails  // src: GUESS (confidence: low) (constructs the game's copy of the library's details of a mod; sub_14129fdb0 hands it to the function that waits)
+// name: BSPlatform::Vccs::BundlePreviewInfo::BundlePreviewInfo  // src: GUESS (confidence: medium) (constructor of the class with this name in the executable's type information)
 // sub_141286260: builds the game's record of a mod's details from the library's (0x5660 bytes): its texts become BSStrings
 // or std::strings, its numbers are copied, and each entry of its list is converted (sub_141285f10) into a std::vector of
 // 0x40-byte items, with room for all of them made first. Returns the record.
@@ -93,7 +93,7 @@ extern "C" void* std_string_assign_0d1b0(msvc::String* self, const char* text, s
 extern "C" DetailsEntry* sub_141285f10(DetailsEntry* self, const SourceEntry* entry);  // the game's copy of an entry
 extern "C" void std_vector_Reallocate_89ef0(msvc::Vector<DetailsEntry>* self, size_t capacity);  // 141289ef0: vector::_Reallocate
 extern "C" __declspec(noreturn) void std_vector_Xlen_8a790();  // vector::_Xlength
-extern "C" void sub_1412883d0(msvc::Vector<DetailsEntry>* self, DetailsEntry* to, const DetailsEntry* value);  // copies an entry into place
+extern "C" void BSPlatform_Vccs_BundlePreviewInfo_Item_ctor(msvc::Vector<DetailsEntry>* self, DetailsEntry* to, const DetailsEntry* value);  // 1412883d0: copies an entry into place
 extern "C" DetailsEntry* std_vector_Emplace_reallocate_880d0(msvc::Vector<DetailsEntry>* self, DetailsEntry* where, const DetailsEntry* value);  // 1412880d0: _Emplace_reallocate
 
 namespace {
@@ -158,7 +158,7 @@ extern "C" ModDetails* sub_141286260(ModDetails* self, const LibraryDetails* det
         if (entries->endOfBlock == entries->last) {
             std_vector_Emplace_reallocate_880d0(entries, entries->last, &copy);
         } else {
-            sub_1412883d0(entries, entries->last, &copy);
+            BSPlatform_Vccs_BundlePreviewInfo_Item_ctor(entries, entries->last, &copy);
             ++entries->last;
         }
         Destroy(&copy);

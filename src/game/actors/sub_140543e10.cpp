@@ -30,7 +30,7 @@ struct Struct_140543e10_slot {
 static_assert(sizeof(Struct_140543e10_slot) == 0x8, "Struct_140543e10_slot layout");
 }
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" void* sub_1405452a0(void* a, void* b, void* c, void* d, void* e, void* f);
+extern "C" void* AnimationSetDataSingleton_FindAnimationSet(void* a, void* b, void* c, void* d, void* e, void* f);  // 1405452a0
 extern "C" bool BSTHashMap_Find_45200(void* a, void* b, void* c);  // 140545200
 
 // body: MUDCRAB (unmapped/support/FreeFunction_543e10.cpp)
@@ -38,7 +38,7 @@ extern "C" void* sub_140543e10(Struct_140543e10_self* self /* src: GUESS (medium
     char* listHead = (char*)&self->unk08;  // src: GUESS (low)
     Struct_140543e10_slot* slot;  // src: GUESS (low)
     *(unsigned*)&slot = 0;
-    Struct_140543e10_found* found = (Struct_140543e10_found*)sub_1405452a0(key, GetEmptyUserEvent(), listHead, (void*)lookupFlags, nullptr, &slot);  // src: GUESS (medium)
+    Struct_140543e10_found* found = (Struct_140543e10_found*)AnimationSetDataSingleton_FindAnimationSet(key, GetEmptyUserEvent(), listHead, (void*)lookupFlags, nullptr, &slot);  // src: GUESS (medium)
     if (!found && *(unsigned*)&slot == 1) {
         // fallback when the first lookup reports slot 1
         slot = 0;

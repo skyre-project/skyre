@@ -13,7 +13,7 @@ extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a30
 extern "C" unsigned char BSTaskletManager_CloseTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a80
-extern "C" void sub_1411f6910(void* self);
+extern "C" void PathManagerImpl_ProcessTaskletMessages_f6910(void* self);  // 1411f6910
 
 namespace {
 struct TagScope {
@@ -60,7 +60,7 @@ extern "C" void sub_1411f3cc0(Struct_1411f2e50* holder /* src: GUESS (medium) */
             // vtable slot 1 (+8) is the destroy call
             (*(void (**)(char*, bool))(*(char**)obj + 8))(obj, true);
         }
-        sub_1411f6910(self);
+        PathManagerImpl_ProcessTaskletMessages_f6910(self);
         BSTaskletManager_OpenTaskGroup(BSTaskletManager_QInstance(), self);
     }
 }

@@ -97,7 +97,7 @@ extern "C" void sub_140ab7bf0(Writer* writer, const float* values, int count);  
 extern "C" void hkOArchive_writeRaw(Writer* writer, const void* data, int size);  // 140ab7e30: hkOArchive::writeRaw  src: GUESS (high)
 extern "C" void Writer_writeInt(Writer* writer, long long value);  // 140c6d4a0: `anonymous namespace'::Writer::writeInt  src: FO4_PDB
 extern "C" void hkBinaryTagfileWriter_WriteObjectReference(Writer* writer, DataObject* object);  // 140c6d670: the writer's reference to an object  src: GUESS (medium)
-extern "C" void sub_140c6d840(Writer* writer, const char* text);  // the writer's string  src: GUESS (medium)
+extern "C" void hkBinaryTagfileWriter_Writer_writeString(Writer* writer, const char* text);  // 140c6d840: the writer's string  src: GUESS (medium)
 extern "C" int hkBinaryTagfileWriter_IsArrayItemSet(Writer* writer, const ArrayValue* element);  // 140c6a630: whether a value is other than the default  src: GUESS (medium)
 extern "C" clib::hkArrayOf<unsigned char>* Writer_MemberWriteFlags_ctor(clib::hkArrayOf<unsigned char>* flags, int count);  // 140c6a9d0: an array of `count` cleared flags  src: GUESS (high)
 extern "C" void PackBitField(clib::hkArrayOf<unsigned char>* flags, unsigned char* packed);  // 140c6ce10: PackBitField
@@ -235,7 +235,7 @@ extern "C" void sub_140c6afb0(Writer* writer /* src: GUESS (high) */, const Data
     }
     case kTypeCString:
         for (int i = 0; i < count; ++i)
-            sub_140c6d840(writer, hkDataArray_Value_asString(hkDataArray_at_const(array, &element, i)));
+            hkBinaryTagfileWriter_Writer_writeString(writer, hkDataArray_Value_asString(hkDataArray_at_const(array, &element, i)));
         break;
     default:
         break;

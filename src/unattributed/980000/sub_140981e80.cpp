@@ -10,10 +10,10 @@ struct Struct_140981e80_self {
 };
 static_assert(sizeof(Struct_140981e80_self) == 0x38, "Struct_140981e80_self layout");
 }
-extern "C" void sub_140981bb0(void* p);
+extern "C" void BSTArray_BSTSmartPointer_StatsNode_BSTArrayHeapAllocator_dtor(void* p);  // 140981bb0
 extern "C" long long ActorValueInfo_FreeEntryArray(void* p);  // 140446b20
 
 extern "C" long long sub_140981e80(Struct_140981e80_self* self /* src: GUESS (medium) */) {
-    sub_140981bb0(&self->unk30);
+    BSTArray_BSTSmartPointer_StatsNode_BSTArrayHeapAllocator_dtor(&self->unk30);
     return ActorValueInfo_FreeEntryArray(&self->unk08);
 }

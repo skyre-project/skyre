@@ -1,4 +1,4 @@
-// name: BSPlatform::BSUserContentCollection::AssignStringArray  // src: GUESS (confidence: low) (sole named caller is the BSUserContentCollection constructor; clears and refills a BSTArray of BSString)
+// name: BSTArray<BSString>::BSTArray  // src: GUESS (confidence: high) (copy constructor: reserves room and copies each 0x10-byte string of the source array)
 // sub_1405ac9f0: clear and rebuild the string-array at a1+0x10 from a2's entries, returns a1.
 #include "types/Struct_1405ac9f0.h"
 #include "types/_nested.h"

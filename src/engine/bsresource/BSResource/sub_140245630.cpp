@@ -1,4 +1,4 @@
-// name: BSResource::~BSResource  // src: GUESS (confidence: low) (deleting dtor freeing four owned buffers via MemoryManager, optional 0x40-byte delete)
+// name: LipSynchAnim::~LipSynchAnim  // src: GUESS (confidence: high) (frees the row arrays, deletes the 0x40-byte object on bit 0; same object LipSynchAnim constructor builds)
 // deleting-dtor: free four owned buffers via the memory manager, optionally delete(0x40)
 #include "types/MemoryManager.h"
 #include "types/Struct_140243af0.h"

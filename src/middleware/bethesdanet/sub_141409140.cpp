@@ -29,8 +29,8 @@ extern "C" char DAT_141b105e8[];
 extern "C" void* sub_141409140(Struct_141409140_a1* a1) {
     Struct_141409140_r* r = (Struct_141409140_r*)g_bnet_ModDetails_dtor_pItem(0x18);
     void* volatile* vp = (void* volatile*)r;
-    *vp = DAT_141b10480;
-    *vp = DAT_141b105e8;
+    *vp = bnet_CustomData_Value_vftable;
+    *vp = bnet_CustomData_Int32Value_vftable;
     r->unk08 = a1->unk08;
     r->unk10 = a1->unk10;
     return r;

@@ -1,4 +1,4 @@
-// name: BSSimpleList::Clear  // src: GUESS (confidence: low) (unlinks head-chain nodes, optionally calls callback or deletes each node, resets count to zero)
+// name: BSSimpleList<SpellItem *>::RemoveAll  // src: GUESS (confidence: medium) (unlinks and frees every node, clears head; used on the leveled spell lists)
 // sub_140273420 -- intrusive singly-linked list clear: unlink each node (next at +8), either invoke the callback on it or run
 // `delete` on the node (inlined node dtor = recursive clear of the node's own list; sized free of 0x10).
 

@@ -1,4 +1,4 @@
-// name: BSScript_VisitEventHandlers  // src: GUESS (confidence: low) (recursive walk over a node tree, per-key hash lookup, visitor callback on each entry, sentinel key b)
+// name: BSScript::ObjectTypeInfo::ForEachStateFunction<BSScript::StateTypeCheck>  // src: GUESS (confidence: high) (calls the StateTypeCheck functor for each function of the empty or named state)
 // sub_1414e23c0: recursive walk over a 3-level bitfield-indexed table, calling sub_1414e3d00 per entry (returns combined status).
 #include "types/ScriptObjectTypeEntry.h"
 #include "skd_ints.h"

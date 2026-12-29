@@ -59,7 +59,7 @@ struct BitFieldStorage {
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" void hkbGeneratorOutput_CopyPoseFillMissing(const void* a1, int a2, hkaSkeleton* a3, char* a4, char* a5);  // 140ad8720
+extern "C" void hkbLodUtils_initPoseFromPartialPoseLocal(const void* a1, int a2, hkaSkeleton* a3, char* a4, char* a5);  // 140ad8720
 extern "C" void hkaSkeletonMapper_mapPose_ecaa0(hkaSkeletonMapper* a1, void* a2, char* a3, void* a4, int a5);  // 140becaa0
 
 extern "C" uint32_t DAT_14325a844;
@@ -95,7 +95,7 @@ extern "C" void sub_140ad8860(Opaque_140ad8860_a1* a1, Struct_140ad84b0** a2, hk
             lifo->stack.cur = next;
         }
 
-        hkbGeneratorOutput_CopyPoseFillMissing(v10, v8, v9, (char*)&bf, p);
+        hkbLodUtils_initPoseFromPartialPoseLocal(v10, v8, v9, (char*)&bf, p);
         hkaSkeletonMapper_mapPose_ecaa0(a3, a1, p, a4, 2);
 
         hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

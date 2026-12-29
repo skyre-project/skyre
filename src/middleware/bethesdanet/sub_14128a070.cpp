@@ -5,12 +5,12 @@
 struct Item {
     char bytes[0x150];
 };
-extern "C" void sub_1412893f0(Item* self);  // destructor
+extern "C" void BSPlatform_CatalogItem_dtor(Item* self);  // 1412893f0: destructor
 
 extern "C" void sub_14128a070(msvc::Vector<Item>* self) {
     if (!self->first)
         return;
     for (Item* item = self->first; item != self->last; ++item)
-        sub_1412893f0(item);
+        BSPlatform_CatalogItem_dtor(item);
     self->Tidy();
 }

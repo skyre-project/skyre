@@ -28,7 +28,7 @@ extern "C" void GFxTextFormat_InitByDefaultValues(Struct_140dff030*);
 extern "C" void GFxTextParagraphFormat_InitByDefaultValues(char*);  // 140dff170
 extern "C" void* GFxTextDocView_ctor(void* obj, void* a, void* b, void* h);  // 140e474a0
 extern "C" void Scaleform_Render_Text_DocView_SetViewRect(GFxTextDocView* obj, void* pos, int n);  // 140e500c0
-extern "C" void sub_140e50300(void*);
+extern "C" void GFxTextDocView_SetWordWrap(void*);  // 140e50300
 extern "C" void GDocView_SetAutoSizeY(void*);  // 140e4fad0
 extern "C" void GDocView_SetAutoSizeX(void*);  // 140e4fab0
 extern "C" void GDocView_ClearWordWrap(void*);  // 140e48b10
@@ -83,7 +83,7 @@ extern "C" GFxTextDocView* sub_141181360(Struct_141181360* self, GFxDrawTextMana
     if (!((char*)cfg)[0x21]) g = f & 0xfb;  // clear bit 2 when cfg flag is off
     obj->Flags = g;
     if (cfg->WordWrap && x > 0.0f) {
-        sub_140e50300(obj);
+        GFxTextDocView_SetWordWrap(obj);
         if (((char*)cfg)[0x21]) GDocView_SetAutoSizeY(obj);
     } else {
         GDocView_SetAutoSizeX(obj);

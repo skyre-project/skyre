@@ -26,5 +26,5 @@ struct TESHavokUtilities {
     static SKD_METHOD void PushTemporaryMass(bhkRigidBody* self /* src: GUESS (high) */, float scale /* src: GUESS (medium) */); // sub_140405a80
     static SKD_METHOD void PopTemporaryMass(bhkRefObject* self /* src: GUESS (high) */); // sub_140405b00
     static SKD_METHOD float GetNonSelfDamagingThrownObjectSource(void* self__p); // sub_140405c60
-    static SKD_METHOD void AddAngularVelocity(BSFadeNode* self /* src: GUESS (low) */, float* vec /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */); // sub_140404f90
+    static SKD_METHOD void AddAngularVelocity_04f90(BSFadeNode* self /* src: GUESS (low) */, float* vec /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */); // sub_140404f90
 };

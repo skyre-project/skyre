@@ -34,9 +34,9 @@ struct ListNode {
 }
 
 extern "C" void sub_140df3a50(GFxLoaderImpl* self) {
-    *(void**)self = DAT_141a3be38;
-    self->unk10 = DAT_141a3be40;
-    self->unk20 = DAT_141a3be68;
+    *(void**)self = GFxLoaderImpl_vftable;
+    self->unk10 = GFxLoaderImpl_vftable_GFxStateBag;
+    self->unk20 = GFxLoaderImpl_vftable_GFxLogBase;
     char* o = (char*)((Struct_140df3a50_unk28*)(*(void**)&self->pStateBag))->unk10;
     void* taskManager = (*(void* (**)(void*, int))(*(char**)o + 0x18))(o, 0x17);
     if (taskManager) {
@@ -57,7 +57,7 @@ extern "C" void sub_140df3a50(GFxLoaderImpl* self) {
     void* stateBag = self->pStateBag;
     if (stateBag)
         RefCountImpl_Release(stateBag);
-    self->unk20 = DAT_141a3be28;
-    self->unk10 = GFxLoader_vftable;
+    self->unk20 = GFxLogBase_GFxLoaderImpl_vftable;
+    self->unk10 = GFxStateBag_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
 }

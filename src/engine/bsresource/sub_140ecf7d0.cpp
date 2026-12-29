@@ -5,7 +5,7 @@
 
 // Opaque_140ecf7d0_sink: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ecf7d0_sink;
-extern "C" char* sub_140ec7e70(void*);
+extern "C" char* BSResource_ScopedTableAccess_ctor(void*);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void*);
 extern "C" long long BSResource_EntryDB_GetSingleton();  // 140ed2f00
 extern "C" long long DAT_14331b550;
@@ -43,7 +43,7 @@ extern "C" void sub_140ecf7d0(Opaque_140ecf7d0_sink* sink /* src: GUESS (low) */
     loc.g = g_pBSResource_Location_6;
     Trav t;  // src: GUESS (medium) (RegisterPrefix traverser)
     t.vt = vtbl_141a44e48;
-    sub_140ec7e70(t.in);
+    BSResource_ScopedTableAccess_ctor(t.in);
     t.f0 = rootKey;
     t.f1 = 0;
     t.f2 = 0;

@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_140737360_oldCell) == 0x28, "Struct_140737360_oldCel
 
 extern "C" char DAT_1418fe0c0[];
 extern "C" char DAT_1418e4b78[];
-extern "C" void sub_1405eab40(void*);
+extern "C" void BSTEventSource_dtor_eab40(void*);  // 1405eab40
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -119,7 +119,7 @@ BGSPlayerMusicChanger* BGSPlayerMusicChanger::DeletingDtor(unsigned int flags /*
     SKD_FN(1405eaf20);
     ((void**)this)[1] = BSTEventSink_BGSActorDeathEvent_vftable;
     *((void**)this) = BSTEventSink_BGSActorCellEvent_vftable;
-    sub_1405eab40((void**)this + 2);  // src: GUESS (low)
+    BSTEventSource_dtor_eab40((void**)this + 2);  // src: GUESS (low)
     // bit 0 set: release the object, which is 0x78 bytes
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x78);

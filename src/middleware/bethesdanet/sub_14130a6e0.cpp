@@ -2,6 +2,7 @@
 // sub_14130a6e0: installs vtables, tears down members, optional free of this (size 0x160); returns this.
 #include "types/Struct_14130a390.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141ae8948[];
 extern "C" char DAT_141ae8998[];
@@ -24,10 +25,10 @@ extern "C" char* sub_14130a6e0(Struct_14130a390* self, char a2) {
     if (f)
         f(self->unk148);
     self->unk148 = 0;
-    self->unk120 = DAT_141ae8920;
+    self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = DAT_141ae63e8;
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     if (a2 & 1)
         ((void (*)(char*, unsigned int))operator_delete_sized)((char*)self, 0x160);

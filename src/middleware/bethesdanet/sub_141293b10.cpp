@@ -36,9 +36,9 @@ struct Rec;
 
 extern "C" char DAT_141ad3d28[];
 extern "C" char DAT_141ad3dd0[];
-extern "C" Rec* sub_140ce7930(Rec* self, int id, void* a3, void* a4);
+extern "C" Rec* BSPlatform_ContentVersion_ctor(Rec* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
-extern "C" void sub_141292e50(void* self);
+extern "C" void BSPlatform_BSBNETFile_download_Clear(void* self);  // 141292e50
 extern "C" void sub_1412948f0(void* self);
 
 extern "C" void* sub_141293b10(void* a1) {
@@ -47,12 +47,12 @@ extern "C" void* sub_141293b10(void* a1) {
     p->unk08 = 0;
     p->unk10 = 0;
     BSPlatform_ContentId_ctor_5ac80(&p->unk18);
-    sub_140ce7930((Rec*)&p->unk40, 0, 0, 0);
+    BSPlatform_ContentVersion_ctor((Rec*)&p->unk40, 0, 0, 0);
     p->unk58 = 0;
     p->unk60 = 0;
     p->unk70 = 0;
     p->unk78 = 0;
-    sub_141292e50(p);
+    BSPlatform_BSBNETFile_download_Clear(p);
     p->unk00 = BSPlatform_BSBNETFile_marketplaceDownload_vftable;
     p->unk80 = 0;
     p->unk88 = 0;

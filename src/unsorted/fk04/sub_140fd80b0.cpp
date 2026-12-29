@@ -21,7 +21,7 @@ struct Struct_140fd80b0_self {
 static_assert(sizeof(Struct_140fd80b0_self) == 0x42C, "Struct_140fd80b0_self layout");
 }
 
-extern "C" void sub_140664e40(void* base, void* node, unsigned int idx);
+extern "C" void BSResource_EntryBucketQueue_Push_64e40(void* base, void* node, unsigned int idx);  // 140664e40
 
 namespace {
 __forceinline bool TryCas(volatile long* ptr, long desired, long expected, long* prev) {
@@ -45,7 +45,7 @@ extern "C" void sub_140fd80b0(Struct_140fd80b0_self* self, Struct_140fd6a60* nod
         } else {
             cur = _InterlockedCompareExchange(state, 0x40000000, expected);
             if (cur == expected) {
-                sub_140664e40(((Struct_140fd80b0_self_2*)self)->unk128, node, self->unk428 + 0x1F);
+                BSResource_EntryBucketQueue_Push_64e40(((Struct_140fd80b0_self_2*)self)->unk128, node, self->unk428 + 0x1F);
                 return;
             }
         }

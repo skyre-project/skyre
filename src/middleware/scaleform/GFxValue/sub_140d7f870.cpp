@@ -74,7 +74,7 @@ extern "C" void GFxResource_Release_07fb0(void* p);  // 140d07fb0: Release
 extern "C" long long BSTHashMap_BSFixedString_FindIndex(char* tbl, unsigned long long* key);  // 140d7ae60
 extern "C" long long GFxResourceBinding_GetResourceData_Locked_80f00(char* a1, void** out, unsigned int idx);  // 140d80f00
 extern "C" GFxResource* GFxResourceHandle_GetResourceAndBinding(void* a1, char* a2);  // 140d80e50
-extern "C" void sub_140d81f90(void* arr, void* owner, unsigned long long n);
+extern "C" void GArrayDataBase_GPtr_GFxMovieDefImpl_Reserve(void* arr, void* owner, unsigned long long n);  // 140d81f90
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -153,7 +153,7 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* a2, unsi
         EnterCriticalSection(cs);
         impl = (GFxMovieDefImpl__BindTaskData*)(*(void**)&a1->pBindData);
         if (impl->ImportSourceMovies_Size) {
-            sub_140d81f90(&arr, &arr, (unsigned long long)impl->ImportSourceMovies_Size);
+            GArrayDataBase_GPtr_GFxMovieDefImpl_Reserve(&arr, &arr, (unsigned long long)impl->ImportSourceMovies_Size);
         }
         unsigned long long i = 0;
         if (impl->ImportSourceMovies_Size) {
@@ -164,7 +164,7 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* a2, unsi
                         GFxResource_AddRef_077d0(child);
                     unsigned long long n = arr.size + 1;
                     if (n >= arr.cap)
-                        sub_140d81f90(&arr, &arr, n + (n >> 2));
+                        GArrayDataBase_GPtr_GFxMovieDefImpl_Reserve(&arr, &arr, n + (n >> 2));
                     arr.size = n;
                     if (child)
                         GFxResource_AddRef_077d0(child);

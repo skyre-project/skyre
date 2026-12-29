@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_1403f1080_srcChain) == 0x48, "Struct_1403f1080_srcCh
 struct MemoryManager;
 extern "C" void TESTopicInfo_ClearResponseList(void* p1);  // 1403f1010
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void* sub_1403ec8a0(void* p);
+extern "C" void* TESResponse_ctor(void* p);  // 1403ec8a0
 extern "C" unsigned long long TESTopicInfo_ResponseData_assign(void* obj, void* p2);  // 1403ec920
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -63,7 +63,7 @@ extern "C" void* sub_1403f1080(Struct_1403f3300** head /* src: GUESS (medium) */
             Struct_1403ec8a0* allocated = (Struct_1403ec8a0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium) allocation of a 0x48-byte node
             Struct_1403ec8a0* newNode;  // src: GUESS (medium) freshly built node
             if (allocated)
-                newNode = (Struct_1403ec8a0*)sub_1403ec8a0(allocated);
+                newNode = (Struct_1403ec8a0*)TESResponse_ctor(allocated);
             else
                 newNode = 0;
             ret = (Struct_1403f1080_ret*)TESTopicInfo_ResponseData_assign(newNode, srcChain);  // src: GUESS (low)

@@ -1,4 +1,4 @@
-// name: WeaponUtils::GetWeaponHandBoneName  // src: LE_MAP (?GetWeaponHandBoneName@WeaponUtils@@YAABVBSFixedString@@W4WEAPON_TYPE@@_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 5.5 above the next one)
+// name: WeaponUtils::GetWeaponHandBoneName  // src: GUESS (confidence: high) (takes weapon type and left flag, returns the shield bone for bows or left hand, else the weapon bone)
 // sub_140288950 -- base + 0xb0 (or +0xd8 when kind == 7 or the flag is set) of the object from sub_1401544f0().
 #include "types/Struct_14069e080.h"
 #include "types/FixedStrings.h"

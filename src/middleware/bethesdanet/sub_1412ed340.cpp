@@ -2,6 +2,7 @@
 // Returns the object with this name, or null. The case of the letters does not matter.
 #include <string.h>
 #include "bs_game_types.h"
+#include "global_names.h"
 
 struct NamedObject {
     const char* name;  // 00
@@ -30,9 +31,9 @@ static __forceinline bool HasName(const NamedObject* object, const char* name) {
 }
 
 extern "C" NamedObject* sub_1412ed340(const char* name) {
-    for (unsigned i = 0; i < DAT_143356578; ++i) {
-        if (HasName(DAT_143356568[i], name))
-            return DAT_143356568[i];
+    for (unsigned i = 0; i < g_BSPlatform_TranslationsSize; ++i) {
+        if (HasName(g_BSPlatform_Translations[i], name))
+            return g_BSPlatform_Translations[i];
     }
     return nullptr;
 }

@@ -35,7 +35,7 @@ struct hkArrayTemp {
 extern "C" unsigned long long hkCachedHashMap_findKey_b5750(char** t, const char* key);  // 140ab5750
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
-extern "C" long long sub_140aefb90(void* a1, void* a2, void* a3, unsigned a4, void* a5);
+extern "C" long long hkbUtils_collectNodesByClass(void* a1, void* a2, void* a3, unsigned a4, void* a5);  // 140aefb90
 
 extern "C" void* DAT_1420bce08;
 extern "C" char DAT_14325bc70[];
@@ -56,7 +56,7 @@ extern "C" void sub_140b2c940(Struct_140b2c940_a1* a1, void* a2, const char* a3,
         arr.capacityAndFlags = 0x80000000;
         arr.data = 0;
         arr.size = 0;
-        sub_140aefb90(hkbBehaviorReferenceGeneratorClass, v11, 0, 6, &arr);
+        hkbUtils_collectNodesByClass(hkbBehaviorReferenceGeneratorClass, v11, 0, 6, &arr);
         if (arr.size > 0) {
             uintptr_t offset = 0;
             do {

@@ -1159,9 +1159,9 @@ extern "C" bool PathSmootherActorWidthCast_CheckArcAgainstNavMesh(void* a1, void
 extern "C" bool PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh(void* a1, void* a2, void* a3, void* a4);  // 14120aff0
 extern "C" bool PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(void* a1, void* a2, float* a3, void* a4, bool a5, bool a6, bool a7, bool a8, float* a9);  // 14120b260
 extern "C" bool BSPathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(void* a1, void* a2, void* a3, float* a4, float* a5, float* a6);  // 14123c050
-extern "C" int sub_14123d240(char* a1, unsigned long long a2, float a3, unsigned long long* a4, unsigned long long* a5);
+extern "C" int AStarSearch_GetOrCreateAStarNode(char* a1, unsigned long long a2, float a3, unsigned long long* a4, unsigned long long* a5);  // 14123d240
 extern "C" unsigned int FindValidTangents(void* a1, void* a2, unsigned int* a3, void* a4);  // 14123f6f0
-extern "C" float sub_14123f8c0(float* a1, float a2);
+extern "C" float GetArcLength(float* a1, float a2);  // 14123f8c0
 extern "C" bool BSNavmeshMath_DoCircleAndSegmentIntersect(float* a1, float a2, float* a3, float* a4);  // 1411fc300
 extern "C" char BSNavmeshMath_CircleSegmentIntersection(float* a1, float* a2, int* a3);  // 1411fc6c0
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
@@ -1968,7 +1968,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
                             ((void (*)(void*, int*, SegInfo*, unsigned int))(*(BSPathSmootherObserver_vtbl**)trackerObserver)->VisitArc)(trackerObserver, unk08 + 1, &segInfo, doubleOk);  // class: GUESS (confidence: low) (read, not recorded)
 
                         if (doubleOk && BSPathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(this, searchState->POV, object, &startInfo.x, &endInfo.x, &costA)) {
-                            float fRes = sub_14123f8c0(&segInfo.a, ((Struct_14123b930_v8*)unk08)->unk10);
+                            float fRes = GetArcLength(&segInfo.a, ((Struct_14123b930_v8*)unk08)->unk10);
                             float totalCost = fRes * ((Struct_14123b930_v8*)unk08)->unk30 + povSearchState->costToCurrentNode /* retail: mov rax,[rbp+0x128] (a2 home); addss xmm2,[rax] */ + (costA + costB) * ((Struct_14123b930_a3*)object)->unk30;
 
                             noEdges = 0;
@@ -1980,7 +1980,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
                             } v79 = {object, idx, 0};
                             unsigned long long heapAndInfo[2] = {(unsigned long long)((char*)&this->nodeHeap), (unsigned long long)&v79};
 
-                            int pathResult = sub_14123d240(((char*)this), (unsigned long long)(object + idx), totalCost, heapAndInfo, &noEdges);
+                            int pathResult = AStarSearch_GetOrCreateAStarNode(((char*)this), (unsigned long long)(object + idx), totalCost, heapAndInfo, &noEdges);
                             Struct_14123b930_v42* savedNoEdges = (Struct_14123b930_v42*)noEdges;
                             if (pathResult == 0) {
                                 float* goalRecord = *(float**)&this->goalPov;
@@ -2266,8 +2266,8 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(char* nodeA /* src: 
                     tangentRecB.q2 = q2;
                     tangentRecB.q3 = q3;
                     tangentRecB.flag = 1;
-                    float distA = sub_14123f8c0((float*)&tangentRecA, nr);
-                    float distB = sub_14123f8c0((float*)&tangentRecB, nr);
+                    float distA = GetArcLength((float*)&tangentRecA, nr);
+                    float distB = GetArcLength((float*)&tangentRecB, nr);
                     float minTangentDist = distB < distA ? distB : distA;
                     if (distA > 10.0f && distB > 10.0f && (*(int*)nodeA != 2 || *(int*)nodeB != 5))
                         minTangentDist = distB > distA ? distB : distA;
@@ -2311,8 +2311,8 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(char* nodeA /* src: 
     return ok;
 }
 
-// sub_14123d240  name: AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>::GetOrCreateAStarNode<CopyConstructNodeHelper<BSPathSmootherPOVNode,BSPathSmootherPOVLink> >  // src: FO4_PDB (??$GetOrCreateAStarNode@U?$CopyConstructNodeHelper@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@@@@?$AStarSearch@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@AEAA?AW4CREATE_ASTARNODE_RESULT@@_KMAEBU?$CopyConstructNodeHelper@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@@@AEAPEAV?$AStarNode@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 11.6, 6.0 above the next one)
-int BSPathSmootherPOVSearch::AddOrUpdateTask(unsigned long long key /* src: GUESS (medium) */, float time /* src: GUESS (medium) */, unsigned long long* allocCtx /* src: GUESS (low) */, unsigned long long* outTask /* src: GUESS (medium) */) {
+// sub_14123d240  name: AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>::GetOrCreateAStarNode  // src: LE_MAP (matched by reading the code, confidence: high: finds the node by hash or creates it, returns new, improved or unchanged; LE map name)
+int BSPathSmootherPOVSearch::GetOrCreateAStarNode(unsigned long long key /* src: GUESS (medium) */, float time /* src: GUESS (medium) */, unsigned long long* allocCtx /* src: GUESS (low) */, unsigned long long* outTask /* src: GUESS (medium) */) {
     SKD_FN(14123d240);
     unsigned long long keyCopy;  // src: GUESS (medium)
     unsigned keyHash;  // src: GUESS (medium)

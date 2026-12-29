@@ -39,13 +39,13 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140de2150(Struct_140de2150_self* prototype /* src: GUESS (medium) */, char flags) {
     Struct_140de2150_self* self = prototype;
-    self->unk00 = DAT_141a3a768;
-    self->unk20 = DAT_141a3a7b0;
+    self->unk00 = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable_20;
     Struct_140de2150_v4* unk108 = (Struct_140de2150_v4*)&self->unk108;
-    unk108->unk00 = DAT_141a3a858;
+    unk108->unk00 = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable_108;
     GASPrototypeBase_dtor((Rec*)unk108);
-    self->unk00 = DAT_141a3a678;
-    self->unk20 = DAT_141a3a6c0;
+    self->unk00 = GASBlurFilterObject_vftable;
+    self->unk20 = GASBlurFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

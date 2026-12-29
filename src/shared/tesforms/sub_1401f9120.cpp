@@ -33,10 +33,10 @@ struct Struct_1401f9120_self {
 };
 static_assert(sizeof(Struct_1401f9120_self) == 0x30, "Struct_1401f9120_self layout");
 }
-extern "C" unsigned long long sub_1401fc460(void* a1, unsigned char a2);
+extern "C" unsigned long long BSContainer_ClearHashMap(void* a1, unsigned char a2);  // 1401fc460
 extern "C" void sub_1401fd670(void* a1);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_1401fd730(void* a1);
+extern "C" void BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(void* a1);  // 1401fd730
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
@@ -53,8 +53,8 @@ extern "C" void sub_1401f9120(Struct_1401f9120_self* self /* src: GUESS (medium)
                         // Each live slot owns an entry that must be destroyed before the array is freed.
                         Struct_1401f9120_entry* entry = (Struct_1401f9120_entry*)slot[-1];  // src: GUESS (medium)
                         if (entry) {
-                            sub_1401fc460(entry, 1);
-                            sub_1401fd730(&entry->unk08);
+                            BSContainer_ClearHashMap(entry, 1);
+                            BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(&entry->unk08);
                             operator_delete_sized(entry, 0x30);
                         }
                         *slot = 0;

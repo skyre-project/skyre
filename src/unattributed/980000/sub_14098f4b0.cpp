@@ -5,7 +5,7 @@
 // Opaque_14098f4b0_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14098f4b0_a1;
 extern "C" char* BGSSaveLoadManager_GetSaveFileList(void* a);  // 1406239f0
-extern "C" char sub_140614900(BGSSaveLoadFileEntry* a);
+extern "C" char BGSSaveLoadFileEntry_IsCorrupt(BGSSaveLoadFileEntry* a);  // 140614900
 extern "C" char* DAT_143223e60;
 
 extern "C" bool sub_14098f4b0(Opaque_14098f4b0_a1* a1 /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */) {
@@ -15,7 +15,7 @@ extern "C" bool sub_14098f4b0(Opaque_14098f4b0_a1* a1 /* src: GUESS (low) */, un
         unsigned int count = *(unsigned int*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager) + 0x10);  // src: GUESS (medium)
         BGSSaveLoadFileEntry* entry = (BGSSaveLoadFileEntry*)(((void**)*(char**)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager))[count - index - 1]);  // src: GUESS (medium)
         if (entry) {
-            if (!sub_140614900(entry))
+            if (!BGSSaveLoadFileEntry_IsCorrupt(entry))
                 return true;
         }
     }

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSPlatform::CompleteRequest_WithResult  // src: GUESS (confidence: medium) (BSPlatform bnet async-completion handler. Looks up the pending request by key a3 (BSPlatform::BSAsyncRequestMap::Find))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412a6630: BSPlatform bnet async-completion handler. Looks up the pending request by key a3 (sub_1412b2b60),
@@ -94,7 +95,7 @@ extern "C" long long sub_1412a6630(Struct_1412a6630_a1* self /* src: GUESS (medi
                 (*(void (**)(char*, void*, void*))(*(char**)unk80 + 0x10))(unk80, &noError, &copy);
             }
         } else {
-            const char* accountText = BSPlatform_GetAccountText_90020(DAT_1433516e0);
+            const char* accountText = BSPlatform_GetAccountText_90020(g_BSPlatform_BNetUser);
             Struct_1412a6630_v14* unk10 = (Struct_1412a6630_v14*)&self->unk10;
             unsigned long long position = -1;
             do

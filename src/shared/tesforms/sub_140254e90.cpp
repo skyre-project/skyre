@@ -1,4 +1,4 @@
-// name: BSSimpleList<TESRegionGrassObject *>::~BSSimpleList<TESRegionGrassObject *>  // src: FO4_PDB (??1?$BSSimpleList@PEAVTESRegionGrassObject@@@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 12.1, 12.1 above the next one)
+// name: BSSimpleList<TESRegionGrassObject *>::~BSSimpleList  // src: GUESS (confidence: medium) (frees following 0x10-byte nodes and clears the item; used on the region grass object list)
 // Recursive linked-list teardown: frees each node via sub_1415a743c(node, 0x10) and clears head/link slots.
 struct Opaque_140254e90_lastSlot;
 

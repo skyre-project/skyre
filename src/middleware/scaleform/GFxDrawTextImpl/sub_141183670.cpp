@@ -19,7 +19,7 @@ extern "C" void GFxValue_ctor_fcc30(void* self, void* arg);  // 140cfcc30
 extern "C" void GFxTextDocView_SetTextFormat(char* self, char* obj, unsigned long long key, long long adj);  // 140e50030
 extern "C" unsigned int* GFxTextFormat_Merge(long long param_1, unsigned int* param_2, long long param_3);  // 140dffb60
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(char* self, void* src);  // 140e45180
-extern "C" void sub_140d4fb80(int* self);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 namespace {
 struct TextFmt {  // src: GUESS (low)
     int f0;  // src: GUESS (low)
@@ -50,7 +50,7 @@ __forceinline void ReleaseStr(uintptr_t s /* src: GUESS (medium) */) {
 
 __forceinline void DestroyTextFmt(TextFmt& f /* src: GUESS (medium) */) {
     if (f.p30)
-        sub_140d4fb80(f.p30);
+        GFxFontHandle_Release(f.p30);
     if (f.p28)
         GRefCountNTSImpl_Release(f.p28);
     ReleaseStr(f.s2);

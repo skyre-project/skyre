@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" void* sub_141305700(void* a1, void* a2);
+extern "C" void* bnet_SharedOperation_GetUser(void* a1, void* a2);  // 141305700
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede
 extern "C" void* bnet_StartSessionRequest_f5e40(void* a1, long long a2, void* a3, char* a4, void* a5, void* a6);  // 1412f5e40
 
@@ -61,7 +61,7 @@ struct Payload {
 extern "C" void* sub_1412f67d0(void* object /* src: GUESS (low) */, void* a2, void* a3) {
     Payload payload;
     SharedPtr sp;
-    sub_141305700(a2, &sp);
+    bnet_SharedOperation_GetUser(a2, &sp);
     long long ticks = crt_Xtime_get_ticks();
     bnet_StartSessionRequest_f5e40(object, 0, sp.ptr, (char*)&payload, (void*)ticks, a3);
     return object;

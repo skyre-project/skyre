@@ -635,7 +635,7 @@ struct LockGuard {  // src: GUESS (medium)
 }
 extern "C" void BSTEventSource_UnregisterSink_c2dd0(void*, void*);  // 1406c2dd0
 extern "C" void BSTEventSource_BSAnimationGraphEvent_AddEventSink(void*, void*);  // 1402fe580
-extern "C" void sub_140bebe90(void*, void*);
+extern "C" void BSAnimationGraphVariableCache_SetAnimationGraph(void*, void*);  // 140bebe90
 namespace {
 struct LockCtl_140bc0d60 {
     unsigned owner;
@@ -855,7 +855,7 @@ struct Struct_140bc0bf0_lockOwner {
 };
 static_assert(sizeof(Struct_140bc0bf0_lockOwner) == 0x8, "Struct_140bc0bf0_lockOwner layout");
 }
-extern "C" int sub_140bc21e0(void* p, void* a, int z, void* d);
+extern "C" int FindAnimationGraphChannel(void* p, void* a, int z, void* d);  // 140bc21e0
 extern "C" char BShkbAnimationGraph_DeactivateImpl(char* element /* src: GUESS (medium) */);  // 140bd2f20
 namespace {
 struct SpinLock {
@@ -1411,7 +1411,7 @@ unsigned BSAnimationGraphManager::sub_1407dd8c0(char** ctx /* src: GUESS (low) *
     return oldTag;
 }
 
-// sub_1409723f0  name: MenuArray::ForEach  // src: GUESS (confidence: low) (locks a1+0xa0, iterates array at +0x48 with count +0x50, callback stops on non-1 return)
+// sub_1409723f0  name: BSAnimationGraphManager::ForEachAnimationGraph  // src: GUESS (confidence: medium) (under updateLock runs the callback on every entry of graphs until it returns something other than 1)
 // sub_1409723f0: with alloc tag 0x3a, hold the recursive lock at a1+0xa0 and run the callback a2 over every
 // element address of the array at a1+0x48 (count a1+0x50, +0x40 < 0 means inline storage) while it returns 1.
 void BSAnimationGraphManager::ForEach(int (*callback)(void*) /* src: GUESS (medium) */) {
@@ -1569,7 +1569,7 @@ unsigned char BSAnimationGraphManager::SetActiveGraph(unsigned idx /* src: GUESS
         entryArray = ((*(int*)&this->graphs.capacity) < 0) ? entryHead : (*(char***)&this->graphs.data);
         BSTEventSource_BSAnimationGraphEvent_AddEventSink(entryArray[idx] + 0x68, this);
         if ((*(int*)&this->graphs.capacity) >= 0) entryHead = ((char**)this->graphs.data);
-        sub_140bebe90(&this->variableCache, entryHead + idx);
+        BSAnimationGraphVariableCache_SetAnimationGraph(&this->variableCache, entryHead + idx);
         this->activeGraph = idx;
     }
     return switched;  // src: GUESS (low)
@@ -2098,7 +2098,7 @@ bool BSAnimationGraphManager::IsChannelRegistered(void* key__p) {
     Opaque_140bc0bf0_key* key /* src: GUESS (low) */ = (Opaque_140bc0bf0_key*)key__p;
     Struct_140bc0bf0_lockOwner* lockOwner;  // src: GUESS (medium) // written by BSAutoLock, holds the owner record
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockOwner, ((Struct_140bc0bf0_self*)self)->unkA0);
-    int lookupResult = sub_140bc21e0(((Struct_140bc0bf0_self*)self)->unk10, key, 0, g_BSAnimationGraphManager_IsChannelRegistered_data);  // src: GUESS (low)
+    int lookupResult = FindAnimationGraphChannel(((Struct_140bc0bf0_self*)self)->unk10, key, 0, g_BSAnimationGraphManager_IsChannelRegistered_data);  // src: GUESS (low)
     Struct_140bc0bf0_lockOwner* ownerRecord = lockOwner;  // src: GUESS (medium)
     bool found = lookupResult != -1;  // src: GUESS (medium)
     if (ownerRecord) {
@@ -2146,7 +2146,7 @@ bool BSAnimationGraphManager::RevertManager() {
     uint32_t idx = this->activeGraph;  // src: GUESS (medium) notify index
     if (idx < count) {
         char* base = ((int32_t)this->graphs.capacity < 0) ? ((char*)&this->graphs.data) : (char*)this->graphs.data;  // src: GUESS (medium) element array base
-        ((void (*)(void* self /* src: GUESS (medium) */, void* notifyTarget /* src: GUESS (medium) */))sub_140bebe90)(&this->variableCache, base + (uint64_t)idx * 8);
+        ((void (*)(void* self /* src: GUESS (medium) */, void* notifyTarget /* src: GUESS (medium) */))BSAnimationGraphVariableCache_SetAnimationGraph)(&this->variableCache, base + (uint64_t)idx * 8);
     }
     return ok;
 }

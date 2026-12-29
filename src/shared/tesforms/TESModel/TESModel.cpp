@@ -207,7 +207,7 @@ extern "C" void TESModel_LoadModelChildDataChunkIntoArrays_eaf50(void*, void*, v
 struct Holder;
 extern "C" void* TESModelDB_TESQueuedHandles_dtor_528e0(void* a1, char a2);  // 1401528e0
 extern "C" BGSAddonNode* TESDataHandler_GetAddonNode(Holder* self, unsigned int index);  // 1401ba9d0
-extern "C" void sub_1401d1790(void* self, void* obj, void* x);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
 extern "C" unsigned long long TESModel_QueueTextures(char* a1, char* a2, int a3);  // 1401eb7e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
@@ -402,9 +402,9 @@ extern "C" float DAT_1420ced98[9];
 extern "C" char DAT_14332e2b0[];
 extern "C" char DAT_143327878[];
 extern "C" int BSModelDB_Demand_c8fe0(const char*, void*, void*);  // 140fc8fe0
-extern "C" void sub_14020c650(void*);
+extern "C" void BSModelDB_ReleaseEntry(void*);  // 14020c650
 extern "C" void sub_14021f110(void*, void*);
-extern "C" bool sub_140fde7a0(void*);
+extern "C" bool BSUtilities_HasMorpherController(void*);  // 140fde7a0
 extern "C" char* NiObject_Clone_dc920(void*, void*);  // 140edc920
 extern "C" void TESModelTextureSwap_SwapTextures(TESModelTextureSwap*, void*);  // 1401ed800
 extern "C" void BipedAnim_AddAddonNodes(void*, void*, int, void*, void*);  // 14021ca40
@@ -412,7 +412,7 @@ extern "C" void TESObjectREFR_AddMasterParticleAddonNodes(void*);  // 1402e5e10
 extern "C" FixedStrings* FixedStrings_GetSingleton();  // 1401544f0
 extern "C" void NiObjectNET_AddExtraData_eac90(void*, void*, void*);  // 140eeac90
 extern "C" void BSFadeNode_SetLODMultType(void*, int);  // 1414e6a10
-extern "C" void sub_14021f3b0(void*, void*, void*, void*, int);
+extern "C" void BipedAnim_AttachEquipmentNode(void*, void*, void*, void*, int);  // 14021f3b0
 extern "C" void BSTArrayBase_ClearAndDeallocate(void*);  // 14020aea0
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void*);  // 14020ade0
 namespace {
@@ -447,7 +447,7 @@ struct Ptr {
 struct ModelHandle {
     Struct_14021c5f0_h* h;
     __forceinline ModelHandle() : h(0) {}
-    __forceinline ~ModelHandle() { sub_14020c650(h); }
+    __forceinline ~ModelHandle() { BSModelDB_ReleaseEntry(h); }
 };
 struct ModelArgs {
     unsigned a, b;
@@ -552,7 +552,7 @@ struct QueuedFile;
 extern "C" BSTextureDB__QueuedHandles* BSTextureDB_QueuedHandles_ctor(BSTextureDB__QueuedHandles*, void*, QueuedFile*);  // 140fd6790
 extern "C" void BSTextureDB_QueuedHandles_AddRequest_d6a60(void* obj, void* p, int zero, int a3, bool flag);  // 140fd6a60
 
-// sub_1401d1510  name: TESModelDB::QueueTextureSet  // src: LE_MAP (?QueueTextureSet@TESModelDB@@YAXPAVTESModel@@PAVQueuedFile@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 4.5 above the next one)
+// sub_1401d1510  name: TESModelDB::QueueTextureSet  // src: GUESS (confidence: medium) (queues every BGSTextureSet of the model's texture swap for a QueuedFile; model requests call it first)
 // sub_1401d1510 -- if obj: r=vslot6(obj); if r: b=(src->+0x10 >> 16)&0xff; for i < r->+0x30: e=r->+0x28[i] (stride 0x18), if e: sub_14032dad0(e,b,src,0).
 void TESModel::sub_1401d1510(QueuedFile* src /* src: GUESS (medium) */) {
     SKD_FN(1401d1510);
@@ -719,7 +719,7 @@ void TESModel::QueueChildData(QueuedReference* ref /* src: GUESS (medium) */, in
                             mdlCol.handles = (char*)q;
                         }
                     }
-                    sub_1401d1790(curHandles, subObj, params);
+                    TESModelDB_TESQueuedHandles_AddRequest(curHandles, subObj, params);
                 }
                 ++i;
             } while (i < *(unsigned char*)&this->numAddons);

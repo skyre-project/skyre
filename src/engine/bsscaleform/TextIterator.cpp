@@ -32,8 +32,8 @@ struct Struct_140e3ac60_v16 {
 };
 static_assert(sizeof(Struct_140e3ac60_v16) == 0x10, "Struct_140e3ac60_v16 layout");
 }
-extern "C" void GFxTextFormat_dtor(void* self);
-extern "C" unsigned long long* sub_140e40730(IntervalRangeArray* c, void* out, void* key);
+extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
+extern "C" unsigned long long* GRangeDataArray_GetIteratorByNearestIndex(IntervalRangeArray* c, void* out, void* key);  // 140e40730
 extern "C" __m128i DAT_141a3f320;
 extern "C" void* DAT_143275ae0;
 namespace {
@@ -138,7 +138,7 @@ store_pair:
             IntervalRangeArray* c = reinterpret_cast<IntervalRangeArray*>(runEntry + 0x20);  // src: GUESS (confidence: medium) (read off the code: c -> IntervalRangeArray)
             slot.f18 = reinterpret_cast<char*>(c);
 
-            sub_140e40730(c, slot.out, reinterpret_cast<void*>(runOffset));
+            GRangeDataArray_GetIteratorByNearestIndex(c, slot.out, reinterpret_cast<void*>(runOffset));
 
             int64_t idx = slot.out[1];
             if (idx >= 0) {

@@ -37,7 +37,7 @@ void* Scaleform__MemoryHeap::MemoryHeap_140cf8e00() {
     SKD_FN(140cf8e00);
     Scaleform__MemoryHeap* obj /* src: GUESS (medium) */ = this;
     Scaleform__MemoryHeap* self = obj;  // src: GUESS (medium)
-    self->unk00 = GUnopenedFile_vftable;
+    self->unk00 = GMemoryHeap_vftable;
     self->selfSize = 0;
     self->ownerThreadId = 0;
     self->autoRelease = 0;

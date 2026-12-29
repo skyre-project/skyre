@@ -4,13 +4,13 @@
 // Opaque_1415bd4e0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415bd4e0_src;
 
-extern "C" long long sub_1415e3b50(Opaque_1415bd4e0_src* p, int n);
+extern "C" long long RegisterMarketplaceImage(Opaque_1415bd4e0_src* p, int n);  // 1415e3b50
 extern "C" long long std_vector_Emplace_reallocate_0e400(void* a, void* b, void* c);  // 14010e400
 
 // Find-or-append the key from sub_1415e3b50(src,2) into the vector at this+0x110. (src: GUESS (low))
 extern "C" long long sub_1415bd4e0(MarketplaceContentEntry* self, Opaque_1415bd4e0_src* src /* src: GUESS (medium) */) {
     MarketplaceContentEntry* vec = self;  // src: GUESS (medium) view of self as qword array
-    long long key = sub_1415e3b50(src, 2);  // src: GUESS (high)
+    long long key = RegisterMarketplaceImage(src, 2);  // src: GUESS (high)
     long long* end = (long long*)vec->unk118;  // src: GUESS (medium) +0x118 end pointer
     long long* it = (long long*)vec->unk110;  // +0x110 begin pointer  // src: GUESS (high)
     long long keyCopy = key;  // src: GUESS (medium) address taken for sub_14010e400

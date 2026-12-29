@@ -1,4 +1,4 @@
-// name: BSPlatform::ModDetails::ReleaseNote::~ReleaseNote  // src: GUESS (confidence: low) (tears down sub-objects and four SSO string buffers (release if heap, reset to empty))
+// name: BSPlatform::CatalogItem::~CatalogItem  // src: GUESS (confidence: medium) (frees the texts and three vectors of the 0x150 item; the vectors of items and bundles destroy with it)
 // sub_1412893f0: tears down sub-objects and four SSO string buffers (release if heap, reset to empty).
 
 namespace {

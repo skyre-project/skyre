@@ -8,8 +8,8 @@ extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 
 extern "C" long long* sub_141463b40(long long* object /* src: GUESS (low) */, long long* headerName /* src: GUESS (medium) */, long long* headerValue /* src: GUESS (medium) */) {
     FixedString_Append_e00b0(object, (const char*)headerName[0], headerName[1]);
-    unsigned long long n1 = bnet_StringLength(DAT_141b584c0);
-    FixedString_Append_e00b0(object, DAT_141b584c0, n1);
+    unsigned long long n1 = bnet_StringLength(str_ColonSpace);
+    FixedString_Append_e00b0(object, str_ColonSpace, n1);
     FixedString_Append_e00b0(object, (const char*)headerValue[0], headerValue[1]);
     unsigned long long n2 = bnet_StringLength(Table_bnet_WebSocket_BuildHandshakeRequest);
     FixedString_Append_e00b0(object, Table_bnet_WebSocket_BuildHandshakeRequest, n2);

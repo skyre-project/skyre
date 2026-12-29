@@ -10,7 +10,7 @@ struct UIImageTextureSlot;
 
 extern "C" void* std_vector_void_Reallocate_insert_2cb60(void* vec, void* pos, void* val);  // 14012cb60
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" long long sub_14160a660(void* p, UIImageTextureSlot* a2);
+extern "C" long long UI_image2_SetTexture(void* p, UIImageTextureSlot* a2);  // 14160a660
 extern "C" void* UI_image2_ctor(void* self);  // 14160a6e0
 extern "C" void sub_1415e76a0(void* self, float* rect);
 
@@ -177,12 +177,12 @@ extern "C" void sub_1416079a0(UI_panel* panel /* src: GUESS (medium) */, const f
     UI_image2* childSlot;  // src: GUESS (medium)
 
     panel->img0 = new UI_image2();
-    sub_14160a660(panel->img0, (UIImageTextureSlot*)FindRes(8));
+    UI_image2_SetTexture(panel->img0, (UIImageTextureSlot*)FindRes(8));
     SetRect(panel->img0, &localRect, x_min_in, y_min_in, x_max_in, y_max_in);
     AddChild(panel, panel->img0, &childSlot);
 
     panel->img1 = new UI_image2();
-    sub_14160a660(panel->img1, (UIImageTextureSlot*)FindRes(9));
+    UI_image2_SetTexture(panel->img1, (UIImageTextureSlot*)FindRes(9));
     panel->img1->flag59 = 1;
     UI_image2* child1 = panel->img1;  // src: GUESS (medium)
     child1->f70 = 0.35f;
@@ -198,7 +198,7 @@ extern "C" void sub_1416079a0(UI_panel* panel /* src: GUESS (medium) */, const f
     AddChild(panel, panel->img1, &childSlot);
 
     panel->img2 = new UI_image2();
-    sub_14160a660(panel->img2, (UIImageTextureSlot*)FindRes(0x1A));
+    UI_image2_SetTexture(panel->img2, (UIImageTextureSlot*)FindRes(0x1A));
     UI_image2* child2 = panel->img2;  // src: GUESS (medium)
     child2->f8C = 1.0f;
     child2->f90 = 0.0f;
@@ -207,7 +207,7 @@ extern "C" void sub_1416079a0(UI_panel* panel /* src: GUESS (medium) */, const f
     SetVisibleFalse(panel->img2);
 
     panel->img3 = new UI_image2();
-    sub_14160a660(panel->img3, (UIImageTextureSlot*)FindRes(0x1A));
+    UI_image2_SetTexture(panel->img3, (UIImageTextureSlot*)FindRes(0x1A));
     SetVisibleFalse(panel->img3);
 
     AddChild(panel, panel->img2, &childSlot);

@@ -55,7 +55,7 @@ constexpr int GStat_Default_Mem = 2;  // src: SCALEFORM_SDK (name)
 
 extern "C" ProfileFrame* GFxAmpProfileFrame_ctor(void* memory);  // 140e57a40: GFxAmpProfileFrame::GFxAmpProfileFrame
 extern "C" void RefCountImpl_Release(void* object);  // 140cf3250: Release
-extern "C" void sub_140debb00(ViewStats* self, unsigned long long functionId, unsigned functionTime, ProfileFrame* frame);  // UpdateStats
+extern "C" void GFxAmpViewStats_UpdateStats(ViewStats* self, unsigned long long functionId, unsigned functionTime, ProfileFrame* frame);  // 140debb00: UpdateStats
 extern "C" long long FuncTreeItem_Visit_FuncStatsVisitor(FuncTreeItem* item, TreeVisitor* visitor);  // 140de6330: the same for an item and its children
 extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(gfx::ArrayData* array, void* heapOwner, size_t size);  // 140deb630: GArray resize
 
@@ -67,12 +67,12 @@ extern "C" void sub_140dea400(ViewStats* self, void* bag /* src: SCALEFORM_SDK *
         TreeVisitor visitor = {frame, self};
         for (size_t i = 0; i < self->FunctionRoots.size; ++i) {
             FuncTreeItem* const root = ((FuncTreeItem**)self->FunctionRoots.items)[i];
-            sub_140debb00(visitor.stats, root->FunctionId, root->EndTime - root->BeginTime, visitor.frame);
+            GFxAmpViewStats_UpdateStats(visitor.stats, root->FunctionId, root->EndTime - root->BeginTime, visitor.frame);
             for (size_t child = 0; child < root->ChildCount; ++child)
                 FuncTreeItem_Visit_FuncStatsVisitor(root->Children[child], &visitor);
         }
         for (gfx::HashIterator<FunctionStatEntry> it(&self->FunctionTimingMap); !it.IsEnd(); it.Next())
-            sub_140debb00(self, it->FunctionId, it->TotalTime, frame);
+            GFxAmpViewStats_UpdateStats(self, it->FunctionId, it->TotalTime, frame);
         LeaveCriticalSection(&self->ViewLock);
         if (frame)
             RefCountImpl_Release(frame);

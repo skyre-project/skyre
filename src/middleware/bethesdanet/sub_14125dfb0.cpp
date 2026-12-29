@@ -1,4 +1,4 @@
-// name: BSPlatform::BSUserContent::GetImage  // src: GUESS (confidence: low) (zero 16-byte out record, conditionally copy array element idx into it, return out)
+// name: BSPlatform::BSUserContent::GetImage  // src: GUESS (confidence: medium) (returns the shared pointer at the index or an empty one; callers loop over a mod's images)
 // sub_14125dfb0: zero 16-byte out record, conditionally copy array element idx into it, return out
 
 namespace {

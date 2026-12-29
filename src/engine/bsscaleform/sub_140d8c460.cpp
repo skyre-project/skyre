@@ -5,7 +5,7 @@
 
 extern "C" long long BSTHashMap_Resize_9ed70(void* a1, long long a2, unsigned long long a3);  // 140d9ed70
 extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out, void* src);  // 140cfe4b0: GFx::String::Assign
-extern "C" unsigned long long* sub_140d8c630(void* a1, void* a2);  // BSScaleform::RecordCopyCtor
+extern "C" unsigned long long* GHashsetCachedNodeEntry_ctor(void* a1, void* a2);  // 140d8c630: BSScaleform::RecordCopyCtor
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
@@ -73,7 +73,7 @@ extern "C" void sub_140d8c460(Table** tableSlot /* src: GUESS (medium) */, __int
         unsigned long long natIdx = e->hash;  // src: GUESS (medium)
         if (natIdx == bucket) {
             // occupant belongs here: move it to the free slot, put new entry in its place
-            sub_140d8c630(&tbl->entries[freeIdx].next, &e->next);
+            GHashsetCachedNodeEntry_ctor(&tbl->entries[freeIdx].next, &e->next);
             GString_assign_fd1f0(&e->key, kv->key);
             RefObj** pVal = kv->val;
             if (*pVal) {
@@ -90,7 +90,7 @@ extern "C" void sub_140d8c460(Table** tableSlot /* src: GUESS (medium) */, __int
             for (unsigned long long i = *pNext; i != bucket; i = *pNext) {  // src: GUESS (medium)
                 pNext = &tbl->entries[i].next;
             }
-            sub_140d8c630(&tbl->entries[freeIdx].next, &e->next);
+            GHashsetCachedNodeEntry_ctor(&tbl->entries[freeIdx].next, &e->next);
             *pNext = freeIdx;
             GString_assign_fd1f0(&e->key, kv->key);
             RefObj** pVal = kv->val;

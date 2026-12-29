@@ -19,7 +19,7 @@ extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__Nati
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct Variant;
 extern "C" void* InputEvent_QUserEvent_7eed0(void) throw(...);  // 14017eed0
-extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag) throw(...);
+extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag) throw(...);  // 1409fdfd0
 extern "C" void* BSScript_Variable_AsStringReference(Variant* v) throw(...);  // 141490600
 extern "C" void BSScript_Variable_Cleanup(Variant* v) throw(...);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
@@ -108,7 +108,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_ActiveEffect_TESObjectREFRStri
     SKD_FN(1409fe980);
     typedef void (*Fn)(void*, unsigned, long long, unsigned long long, void*);
     unsigned tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)(frame));  // src: GUESS (low)
-    unsigned long long addr = sub_1409fdfd0((unsigned long long*)frame, 0, tag);  // src: GUESS (low)
+    unsigned long long addr = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 0, tag);  // src: GUESS (low)
     void* argVal;  // src: GUESS (low)
     if (frame->size <= 1u) {
         argVal = InputEvent_QUserEvent_7eed0();
@@ -148,7 +148,7 @@ char NativeFunction2::MarshallAndDispatch_ActiveEffect_TESObjectREFRString_ToBoo
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(1409feb00);
     unsigned int slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)(frame));  // src: GUESS (low)
-    unsigned long long frameValue = ((unsigned long long (*)(void*, unsigned int, unsigned int, void*))sub_1409fdfd0)(frame, 0, slot, ctx);  // src: GUESS (low)
+    unsigned long long frameValue = ((unsigned long long (*)(void*, unsigned int, unsigned int, void*))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)(frame, 0, slot, ctx);  // src: GUESS (low)
     void* callArg;  // src: GUESS (low)
     if (frame->size > 1u) {
         Variant* var = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)1, slot);  // src: GUESS (low) [retyped var -> Variant: GUESS (confidence: low), read off the code]
@@ -198,7 +198,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRStri
     BSScript__StackFrame* in = (BSScript__StackFrame*)stackFrame;
     SKD_FN(140a15c30);
     unsigned tagVal = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)in->parent, (unsigned long long)in);  // src: GUESS (low)
-    unsigned long long key = sub_1409fdfd0((unsigned long long*)in, 0, tagVal);  // src: GUESS (low)
+    unsigned long long key = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)in, 0, tagVal);  // src: GUESS (low)
     Opaque_140a15c30_resolvedCopy* resolved;  // src: GUESS (low)
     if (in->size <= 1u) {
         resolved = (Opaque_140a15c30_resolvedCopy*)(InputEvent_QUserEvent_7eed0());
@@ -258,7 +258,7 @@ char NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString_ToBoo
     BSScript__StackFrame* chain = (BSScript__StackFrame*)chain__p;
     SKD_FN(140a15db0);
     unsigned int slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)chain->parent, (unsigned long long)(chain));  // src: GUESS (medium)
-    unsigned long long invokeArg = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, unsigned long long))sub_1409fdfd0)((unsigned long long*)chain, 0, slot, (unsigned long long)ctx);  // src: GUESS (medium)
+    unsigned long long invokeArg = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, unsigned long long))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)((unsigned long long*)chain, 0, slot, (unsigned long long)ctx);  // src: GUESS (medium)
     Opaque_140a15db0_value* valueRaw;  // src: GUESS (low)
     const BSScript__StackFrame* frame = chain;  // src: SHAPE
     if ((const unsigned int)frame->size > 1u) {
@@ -335,7 +335,7 @@ char NativeFunction2::MarshallAndDispatch_140a39d80(int* key /* src: GUESS (low)
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a39d80);
     unsigned int slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)(frame));  // src: GUESS (medium)
-    unsigned long long value = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, unsigned long long))sub_1409fdfd0)((unsigned long long*)frame, 0, slot, target);  // src: GUESS (medium)
+    unsigned long long value = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, unsigned long long))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)((unsigned long long*)frame, 0, slot, target);  // src: GUESS (medium)
     void* extra;  // src: GUESS (low)
     if (frame->size > 1u) {
         Variant* frameVar = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)1, slot);  // src: GUESS (low) [retyped frameVar -> Variant: GUESS (confidence: low), read off the code]

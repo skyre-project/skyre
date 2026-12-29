@@ -78,15 +78,15 @@ struct IAnimationGraphManagerHolder {
     SKD_METHOD unsigned char SetGraphVariableIntLocked(void* const* srcName /* src: GUESS (medium) */, int* valPtr /* src: GUESS (medium) */); // sub_1405554f0
     SKD_METHOD unsigned char SetGraphVariableBoolLocked(void* const* keyIn /* src: GUESS (medium) */, unsigned char* valIn /* src: GUESS (medium) */); // sub_140555ac0
     SKD_METHOD IAnimationGraphManagerHolder* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140555d90
-    SKD_METHOD __int64 VisitLockedArrayEntries(unsigned int* target /* src: GUESS (low) */); // sub_1406b7b30
-    SKD_METHOD void VisitCollisionObjects(void* arg);   // sub_1406b7c40
+    SKD_METHOD __int64 ChangeRagdollMotion(unsigned int* target /* src: GUESS (low) */); // sub_1406b7b30
+    SKD_METHOD void HasRagdoll(void* arg);   // sub_1406b7c40
     SKD_METHOD __int64 VisitChildRefs(void* ctx /* src: GUESS (low) */); // sub_1406b7f70
     SKD_METHOD void ForEachContainerElement(Struct_1405561a0* callbackArg /* src: GUESS (low) */); // sub_1406b8080
-    SKD_METHOD void VisitRefCountedContainer(void* context /* src: GUESS (low) */); // sub_1406b8190
-    SKD_METHOD void VisitCountedContainerElements(Struct_140556020* visitor /* src: GUESS (low) */); // sub_1406b7e60
+    SKD_METHOD void InitRagdoll(void* context /* src: GUESS (low) */); // sub_1406b8190
+    SKD_METHOD void SetRagdollPhysicsWorld(Struct_140556020* visitor /* src: GUESS (low) */); // sub_1406b7e60
     SKD_METHOD bool SetGraphVariableFloat_140555650(void* const* src /* src: GUESS (medium) */, const float* scale /* src: GUESS (low) */); // sub_140555650
     SKD_METHOD bool sub_1405557c0(void* const* srcList /* src: GUESS (medium) */, const float* vec /* src: GUESS (medium) */); // sub_1405557c0
-    SKD_METHOD void VisitOwnedRefList(void* arg /* src: GUESS (low) */); // sub_1406b7d50
+    SKD_METHOD void UpdateRagdollConstraints_b7d50(void* arg /* src: GUESS (low) */); // sub_1406b7d50
     SKD_METHOD bool CreateAnimationGraphManager(const char* apProjectFilename /* name src: FO4_PDB */); // sub_140553620
     SKD_METHOD unsigned char SetAnimationGraphTargets(NiNode* value /* src: GUESS (medium) */); // sub_140553cb0
     SKD_METHOD bool UpdateAnimationGraphManager_140553f00(float delta /* src: GUESS (medium) */); // sub_140553f00
@@ -95,7 +95,7 @@ struct IAnimationGraphManagerHolder {
     SKD_METHOD void ClearAnimationGraphManager();       // sub_140553eb0
     SKD_METHOD bool GetGraphVariableInt(Struct_140bca010* key /* src: GUESS (low) */, int* out /* src: GUESS (low) */); // sub_140555030
     SKD_METHOD unsigned char SetAnimationGraphTargets_140553e10(void* other__p); // sub_140553e10
-    SKD_METHOD bool ResolveAnimationGraphManagerHandle(long long* handle /* src: GUESS (medium) */); // sub_140554060
+    SKD_METHOD bool SetAnimationGraphManager(long long* handle /* src: GUESS (medium) */); // sub_140554060
     SKD_METHOD void GetAnimationGraphProjectName(void* arg__p); // sub_140552f10
 };
 

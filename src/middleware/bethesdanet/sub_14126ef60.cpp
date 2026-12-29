@@ -1,4 +1,4 @@
-// name: bnet::CatalogItem::~CatalogItem  // src: GUESS (confidence: low) (destroys two vectors, three optional values and a fixed string)
+// name: bnet::Catalog::Price::~Price  // src: GUESS (confidence: high) (destroys the 0x380 record ConvertPrice fills: tag, media, velocity limit, currency at 160, entitlements at 240)
 // Destroys an object of the client library, the last member first.
 #include "bnet_vector.h"
 

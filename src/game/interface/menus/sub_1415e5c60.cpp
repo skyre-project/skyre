@@ -1,4 +1,4 @@
-// name: LoadOrder::SetModEntryText  // src: GUESS (confidence: low) (resolves a child widget by index, then passes its first field and a string to UI_Button3::SetText; c)
+// name: UI_bottomBar::SetButtonText  // src: GUESS (confidence: high) (finds the n-th button and calls UI_Button3::SetText; callers pass EnableMod, DisableMod, Unlike)
 // sub_1415e5c60: resolve a child index via sub_1415e56b0, fetch the child widget (mpBoxSizer fast path indexes its vector at
 // +0x58/+0x60, otherwise virtual +0xE0), then forward its first field plus the string a3 to sub_1415f2210.
 // sub_1415e56b0 = I_bottomBar::FindNthVisibleChild (comment only)

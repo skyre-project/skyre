@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140d64010_v17) == 0x20, "Struct_140d64010_v17 layout
 extern "C" void GFxASCharacter_RemoveFromPlaylist(void* a, GFxMovieRoot* b);  // 140d36b90
 extern "C" void GArrayBase_GArrayData_GPtr_GAllocatorLH_GArrayDefaultPolicy_RemoveAt(void* p, long long idx);  // 140d64e40
 extern "C" unsigned char GFxDisplayList_UnloadAll(void* p);  // 140d3ba70
-extern "C" unsigned char sub_140d62d50(GFxSprite* a, void* p);
+extern "C" unsigned char GFxSprite_HasEventHandler(GFxSprite* a, void* p);  // 140d62d50
 extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(void* p, unsigned int n);  // 140d4aca0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
@@ -97,7 +97,7 @@ LABEL_9:
         r0.k = 4;
         r0.f = 0xFF000000u;
         r0.w = 0;
-        if (!sub_140d62d50(self, &r0))
+        if (!GFxSprite_HasEventHandler(self, &r0))
             return (unsigned int)(unsigned char)(result);
         result = 0;
     }

@@ -10,20 +10,20 @@ struct Container;
 struct MainObj;
 struct MemoryManager;
 }
-extern "C" void sub_140630200(void* self);
-extern "C" void EmptyFunction_b7ab0(void*, void*);
-extern "C" __int64 EmptyFunction_b7ae0(__int64, __int64);
-extern "C" void EmptyFunction_b7af0(void*, void*);
-extern "C" void EmptyFunction_b7b00(void*, void*);
-extern "C" void EmptyFunction_b7b20(void*, void*);
-extern "C" __int64 BSScriptEntryArray_Clear(char* a1, __int64 (*a2)(__int64, __int64), bool a3);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
+extern "C" void EmptyFunction_b7ab0(void*, void*);  // 1409b7ab0
+extern "C" __int64 EmptyFunction_b7ae0(__int64, __int64);  // 1409b7ae0
+extern "C" void EmptyFunction_b7af0(void*, void*);  // 1409b7af0
+extern "C" void EmptyFunction_b7b00(void*, void*);  // 1409b7b00
+extern "C" void EmptyFunction_b7b20(void*, void*);  // 1409b7b20
+extern "C" __int64 BSScriptEntryArray_Clear(char* a1, __int64 (*a2)(__int64, __int64), bool a3);  // 1409eb380
 extern "C" __int64 sub_1409eb540(char* self, void (*a2)(void*, void*), bool a3);
-extern "C" void BSTScatterTable_Clear_ec8a0(void* a1);
-extern "C" void MainObj_dtor(void* self);
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, void* once);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept;
+extern "C" void BSTScatterTable_Clear_ec8a0(void* a1);  // 1409ec8a0
+extern "C" void MainObj_dtor(void* self);  // 1409ed5d0
+extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
+extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, void* once);  // 140cde810
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept;  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -76,7 +76,7 @@ struct StrWrap {
 
 struct PtrWrap {
     int* p;
-    ~PtrWrap() { sub_140630200(p); }
+    ~PtrWrap() { BSScript_BoundScript_DecRef(p); }
 };
 
 struct Val28 {

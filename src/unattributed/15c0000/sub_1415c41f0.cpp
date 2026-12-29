@@ -83,9 +83,9 @@ struct Struct_1415c41f0_listData {
 static_assert(sizeof(Struct_1415c41f0_listData) == 0x120, "Struct_1415c41f0_listData layout");
 }
 
-extern "C" long long sub_1415e3c30(unsigned long long key);
+extern "C" long long RecordCache_GetTexture(unsigned long long key);  // 1415e3c30
 extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
-extern "C" long long sub_1415f5aa0(void* a1, void* a2);
+extern "C" long long UI_image_SetTexture(void* a1, void* a2);  // 1415f5aa0
 extern "C" void sub_1415c40a0(void* a1, int a2);
 extern "C" void sub_1415c4ed0(Struct_1415c41f0* a1, void* a2);
 
@@ -155,15 +155,15 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                     texHandle = 0;
                     curIdx = selIdx64;
                 } else {
-                    texHandle = sub_1415e3c30(*(uint64_t*)(listBeg + 8 * selIdx64));  // src: GUESS (low)
+                    texHandle = RecordCache_GetTexture(*(uint64_t*)(listBeg + 8 * selIdx64));  // src: GUESS (low)
                     curIdx = self->unk90;
                 }
             } else {
-                texHandle = sub_1415e3c30(listData->unk100);
+                texHandle = RecordCache_GetTexture(listData->unk100);
                 curIdx = self->unk90;
             }
 
-            sub_1415f5aa0(*(void**)(((char**)self->unk58)[curIdx] + 0x58), (void*)texHandle);
+            UI_image_SetTexture(*(void**)(((char**)self->unk58)[curIdx] + 0x58), (void*)texHandle);
 
             float* rectObj2 = *(float**)(((char**)self->unk58)[self->unk90] + 0x58);  // src: GUESS (medium)
             outerRect.x1 = boxX1;
@@ -204,7 +204,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                         uint64_t listBeg = listData->unk110;  // src: GUESS (low)
                         uint64_t listLen = (int64_t)(listData->unk118 - listBeg) >> 3;  // src: GUESS (low)
                         if ((uint64_t)(int64_t)(int32_t)entIdx < listLen) {
-                            texObj = (UIImageTextureSlot*)sub_1415e3c30(*(uint64_t*)(listBeg + 8 * (int64_t)(int32_t)entIdx));  // src: GUESS (low)
+                            texObj = (UIImageTextureSlot*)RecordCache_GetTexture(*(uint64_t*)(listBeg + 8 * (int64_t)(int32_t)entIdx));  // src: GUESS (low)
                         }
                     }
 

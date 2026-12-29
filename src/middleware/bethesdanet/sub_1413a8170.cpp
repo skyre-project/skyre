@@ -80,9 +80,9 @@ extern "C" void bnet_std_detail_FunctionImpl_DestroyInBuffer_abea0(void* functor
 extern "C" void bnet_DeleteObject_a9060(void* callback);  // 1412a9060: deletes a DocumentCallback
 extern "C" void* bnet_Legal_AcceptLegalDocumentsRequest_ctor(void* memory, void* session, unsigned int document, bnet::OwnedPointer* callback);  // 141425980: the HTTP request
 extern "C" void bnet_DeleteObject_a6dd0(void* request);  // 1413a6dd0: deletes it
-extern "C" bnet::OwnedPointer* sub_1413e55a0(MadeTask* result, bnet::OwnedPointer* operation, void* unk);  // the task that runs an operation
+extern "C" bnet::OwnedPointer* bnet_MakeHttpTask(MadeTask* result, bnet::OwnedPointer* operation, void* unk);  // 1413e55a0: the task that runs an operation
 extern "C" bool bnet_TokenUpgradeTask_HasUser(AcceptRequest* self);  // 1413aa5e0: the session is still there
-extern "C" void sub_141382d60(const void** taskOwner, bnet::OwnedPointer* task);  // takes the task over (by value)
+extern "C" void bnet_TaskList_AddTask(const void** taskOwner, bnet::OwnedPointer* task);  // 141382d60: takes the task over (by value)
 
 namespace {
 
@@ -115,7 +115,7 @@ __forceinline void StartDocumentRequest(AcceptRequest* self, unsigned int docume
     request.deleter = bnet_DeleteObject_a6dd0;
     MadeTask made;
     made.unk20 = nullptr;
-    bnet::OwnedPointer* source = sub_1413e55a0(&made, &request, nullptr);
+    bnet::OwnedPointer* source = bnet_MakeHttpTask(&made, &request, nullptr);
     bnet::OwnedPointer task = *source;
     source->object = nullptr;
     source->deleter = nullptr;
@@ -123,7 +123,7 @@ __forceinline void StartDocumentRequest(AcceptRequest* self, unsigned int docume
         bnet::OwnedPointer handed = task;
         task.object = nullptr;
         task.deleter = nullptr;
-        sub_141382d60(&self->taskOwnerVtbl, &handed);
+        bnet_TaskList_AddTask(&self->taskOwnerVtbl, &handed);
     }
     task.Reset();
     made.task.Reset();
@@ -140,9 +140,9 @@ extern "C" AcceptRequest* sub_1413a8170(AcceptRequest* self, msvc::SharedPointer
         bnet::CopyShared(&share, session);
         SessionOperation_ctor_a7f90(self, &share, ((AnswerCallback*)callback->object)->params.answer.unk0018);
     }
-    self->vtbl = DAT_141b034a0;
-    self->taskOwnerVtbl = DAT_141b034f0;
-    self->operationVtbl = DAT_141b03500;
+    self->vtbl = bnet_Legal_AcceptDocumentRequest_vftable;
+    self->taskOwnerVtbl = bnet_Legal_AcceptDocumentRequest_vftable_for_IJobCollection;
+    self->operationVtbl = bnet_Legal_AcceptDocumentRequest_vftable_for_Observable;
     self->list = *list;
     self->callback = *callback;
     callback->object = nullptr;

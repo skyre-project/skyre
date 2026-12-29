@@ -1,4 +1,4 @@
-// name: GASFunctionRefBase::GASFunctionRefBase_FromEntry  // src: GUESS (confidence: low) (copies key and function reference of a table entry and adds the references)
+// name: GHashsetNodeEntry<GHashNode<GASString,GASFunctionRef>>::GHashsetNodeEntry  // src: GUESS (confidence: high) (copies chain index, name string and function reference; hash table add moves entries with it)
 // Copy-initialises a {ptr,ptr,ref,flag} record from a source record; refcounts; conditionally calls sub_140d17890.
 #include "types/GFxValueTaggedSlot.h"
 

@@ -6,11 +6,11 @@ using Item = bnet::Item<0x760>;
 
 extern "C" void UninitializedCopyRange_0x760(Item* first, Item* last, Item* to, bnet::Vector<Item>* self);  // 1413ceb90: moves items into raw memory
 extern "C" void sub_1413d0720(bnet::Vector<Item>* self, Item* block, size_t capacity);  // deallocate
-extern "C" void sub_1413cf970(Item* item);  // destroys an item
+extern "C" void bnet_Entitlements_CombinedItem_dtor(Item* item);  // 1413cf970: destroys an item
 
 extern "C" void sub_1413d05d0(bnet::Vector<Item>* self, size_t capacity) {
     auto changeArray = [](bnet::Vector<Item>* vector, Item* block, size_t size, size_t newCapacity) {
-        bnet::ReplaceStorage(vector, block, size, newCapacity, sub_1413cf970);
+        bnet::ReplaceStorage(vector, block, size, newCapacity, bnet_Entitlements_CombinedItem_dtor);
     };
     bnet::ReallocateWith(self, capacity, UninitializedCopyRange_0x760, sub_1413d0720, changeArray);
 }

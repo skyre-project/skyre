@@ -45,7 +45,7 @@ struct Format;
 typedef unsigned long long u64;
 extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
 extern "C" void BSTScatterTable_Insert_fcd30(void* pt, void* alloc2, void* pval, unsigned long long hash);  // 140dfcd30
-extern "C" bool sub_140dfd7a0(void* keyA /* src: GUESS (low) */, void* keyB /* src: GUESS (low) */);
+extern "C" bool GFxTextFormat_equals(void* keyA /* src: GUESS (low) */, void* keyB /* src: GUESS (low) */);  // 140dfd7a0
 extern "C" unsigned long long BSScaleformTextFormat_ComputeHash(void* self, void* f /* src: GUESS (low) */);  // 140dfdb70
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -76,7 +76,7 @@ extern "C" void sub_140dfc9d0(u64** table /* src: GUESS (medium) */, Opaque_140d
         return;
     }
     // Walk the probe chain until a node matches bucket and the equality callback.
-    while (((Struct_140dfc9d0_table*)node)->unk08 != bucket || !sub_140dfd7a0((char*)((Struct_140dfc9d0_table*)node)->unk10, *pval)) {
+    while (((Struct_140dfc9d0_table*)node)->unk08 != bucket || !GFxTextFormat_equals((char*)((Struct_140dfc9d0_table*)node)->unk10, *pval)) {
         index = *node;
         if (index == 0xFFFFFFFFFFFFFFFFull) {
             BSTScatterTable_Insert_fcd30(table, alloc2, pval, hash);

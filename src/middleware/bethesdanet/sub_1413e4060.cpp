@@ -2,6 +2,7 @@
 // Constructs object at this: 0x40-element array at +0xF8, vptr at +0xE8, base init; optional delete path when a2&1.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413e4060_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -22,7 +23,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 
 extern "C" void* sub_1413e4060(Struct_1413e4060_a1* a1, char a2) {
     CRT_EHVectorDestructorIterator(&a1->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    a1->unkE8 = DAT_141ae63e8;
+    a1->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)a1);
     if (a2 & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x178);

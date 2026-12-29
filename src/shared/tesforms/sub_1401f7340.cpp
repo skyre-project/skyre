@@ -1,4 +1,4 @@
-// name: ReleaseEntryArray  // src: GUESS (confidence: low) (iterates 0x18-stride entries, runs callback, drops refcounted handles, optionally frees buffer, zero)
+// name: BSTScatterTableBase::KillTable  // src: GUESS (confidence: medium) (calls plain callback per live entry, releases the key object, optionally frees buffer; attachObjMap of BGSMultiTechniqueAttach)
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>

@@ -3,6 +3,7 @@
 #include <process.h>
 #include <windows.h>
 #include "sce_pad_devices.h"
+#include "global_names.h"
 
 extern "C" int crt_libpadDeleteDevice(int handle);  // 140ea4000: _libpadDeleteDevice
 extern "C" void scePad_CloseDeviceRecord(pad::Device* device);  // 140ea5ba0: closes the device and frees its entry
@@ -14,7 +15,7 @@ static __forceinline const wchar_t* FindOtherPath(const unsigned char* address) 
     if (!pad::IsKnownAddress(address))
         return nullptr;
     for (int i = 0; i < pad::kMaxOtherPaths; ++i) {
-        const pad::OtherPath& other = DAT_1432807f0[i];
+        const pad::OtherPath& other = g_PadOtherPaths[i];
         if (other.path && pad::IsSameAddress(other.address, address))
             return other.path;
     }
@@ -42,7 +43,7 @@ extern "C" void sub_140eaa200(pad::Device* device) {
     pad::Device* newDevice = pad_ReopenDevice(device, path, file);
     if (!newDevice)
         return;
-    if (DAT_14327f862) {
+    if (g_bPadReadThreadsAllowed) {
         const uintptr_t thread = _beginthread(pad_ReadThread, 0, newDevice);
         newDevice->thread = (void*)thread;
         if (thread != kNoThread) {

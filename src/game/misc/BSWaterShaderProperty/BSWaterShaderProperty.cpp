@@ -80,7 +80,7 @@ extern "C" void BSRenderPass_SetLights(char* a1, unsigned char a2, char* a3);  /
 extern "C" void* BSShader_MakeRenderPass(void* a1, BSShaderProperty* a2, void* a3, int a4, unsigned char a5, void* a6);  // 141555820
 extern "C" volatile unsigned long* BSGraphics_GetThreadRenderContext();  // 141555990
 extern "C" int BSShaderProperty_GetRenderPassCount(void* a1);  // 141569320
-extern "C" unsigned int sub_141569380(char* a1, char* a2);
+extern "C" unsigned int BSShaderLightData_CountShadowLights(char* a1, char* a2);  // 141569380
 extern "C" unsigned int sub_141569550(char* a1, void** a2, unsigned int a3, unsigned int* a4, char** a5, char* a6, char a7, char* a8, char a9, int a10);
 extern "C" bool DAT_1420d68f4;
 extern "C" bool DAT_1420d6d78;
@@ -468,7 +468,7 @@ void* BSWaterShaderProperty::GetRenderPasses(BSGeometry* geometry, uint32_t rend
     if (water & kWading) pass->accumulationHint = kUnk13;
     if (!this->renderPass) MakeStencilPass(this, geometry, (water & kWading) != 0);
     AddPass(this, this->renderPass->geometry, this->renderPass->passEnum);
-    const int numLights = sub_141569380((char*)this->lightData, (char*)this) + BSShaderProperty_GetRenderPassCount(this->lightData);
+    const int numLights = BSShaderLightData_CountShadowLights((char*)this->lightData, (char*)this) + BSShaderProperty_GetRenderPassCount(this->lightData);
     if (numLights && !isUnderwater) AddLightPass(this, geometry, accumulator, water);
     return &this->renderPassList;
 }

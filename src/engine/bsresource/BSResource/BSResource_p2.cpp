@@ -486,7 +486,7 @@ struct Struct_140429e50_bucket {
 static_assert(sizeof(Struct_140429e50_bucket) == 0x18, "Struct_140429e50_bucket layout");
 }
 extern "C" void* SortLinkedListByKey_29b70(void* b, void* out, void* a3);  // 140429b70
-extern "C" void BSResource_EntryDB_BSModelDB_HandleRequest(void* p, void* node);  // 14042e930
+extern "C" void BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_HandleRequest(void* p, void* node);  // 14042e930
 namespace {
 // Struct_14042a470_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042a470_entry_2 {
@@ -550,7 +550,7 @@ static_assert(sizeof(Struct_14042a500_self) == 0x28, "Struct_14042a500_self layo
 }
 extern "C" void EmptyFunction_2edc0(void*, void*);  // 14042edc0
 extern "C" long long sub_14042c690(void*);
-extern "C" void sub_14042c550(void* arr, unsigned char destroy);
+extern "C" void BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_Clear(void* arr, unsigned char destroy);  // 14042c550
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 namespace {
@@ -1120,7 +1120,7 @@ static_assert(sizeof(Struct_140514060_node) == 0x28, "Struct_140514060_node layo
 }
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
 extern "C" void sub_140513320(void* a1, void* a2, void* a3, BSResourceCacheSlot* a4, BGSTerrainChunk* a5);
-extern "C" long long sub_1405144f0(void* a1, void* a2, void* a3, void* a4, void* a5);
+extern "C" long long BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream(void* a1, void* a2, void* a3, void* a4, void* a5);  // 1405144f0
 // 140eb1100
 namespace {
 
@@ -1517,7 +1517,7 @@ struct Struct_140bc8780_subsystem {
 static_assert(sizeof(Struct_140bc8780_subsystem) == 0x34, "Struct_140bc8780_subsystem layout");
 }
 extern "C" char* DAT_1432045f0;
-extern "C" void sub_140bc8620(void* base, void* p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
 namespace {
 // Struct_140eb62b0_lastSlash: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb62b0_lastSlash {
@@ -1791,14 +1791,14 @@ struct FolderRec {
 };
 }
 struct Opaque_140ecd6d0_location;
-extern "C" char* sub_140ec7e70(void*);
+extern "C" char* BSResource_ScopedTableAccess_ctor(void*);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void*);
 extern "C" void BSResource_Table_FindOrCreateRecord(void*, void*, void*);  // 140ec83d0
 // 140ec83d0
 namespace {
 struct TreeGuard {
     char d[200];
-    TreeGuard() { sub_140ec7e70(this); }
+    TreeGuard() { BSResource_ScopedTableAccess_ctor(this); }
     ~TreeGuard() { sub_140ec7ee0(this); }
 };
 }
@@ -1957,7 +1957,7 @@ static_assert(sizeof(Struct_140fca1f0_bucket) == 0x18, "Struct_140fca1f0_bucket 
 }
 extern "C" unsigned long long BSResource_EntryDB_ReleaseEntry_0c050(void* self, void* obj);  // 14020c050
 extern "C" void MergeSortLinkedListByKey_ca080(void* p1, void* p2);  // 140fca080
-extern "C" void sub_140ec7ef0(void* holder);
+extern "C" void BSResource_ScopedGlobalRef_ctor(void* holder);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void* holder);
 extern "C" char BSResource_BPlusTree_Cursor_RefreshEntry(void* scratch, Struct_140ec9c20* path, long long* out);  // 140ec8700
 // 140ec8700
@@ -1965,7 +1965,7 @@ namespace {
 struct Holder {
     char h[8];
     char scratch[192];
-    __forceinline Holder() { sub_140ec7ef0(this); }
+    __forceinline Holder() { BSResource_ScopedGlobalRef_ctor(this); }
     __forceinline ~Holder() { sub_140ec7f60(this); }
 };
 }
@@ -2034,7 +2034,7 @@ struct Struct_141177370_freeList {
 static_assert(sizeof(Struct_141177370_freeList) == 0x34, "Struct_141177370_freeList layout");
 }
 extern "C" char* DAT_14333bd10;
-extern "C" void sub_141177120(void* base, void* node, unsigned int idx);
+extern "C" void BSResource_EntryQueue_Push_77120(void* base, void* node, unsigned int idx);  // 141177120
 namespace {
 __forceinline bool TryCas(volatile long* target /* src: GUESS (medium) refcount slot */, long exchange /* src: GUESS (medium) new value */, long comparand /* src: GUESS (medium) expected value */, long* prevOut /* src: GUESS (medium) observed value out */) {
     long prev = _InterlockedCompareExchange(target, exchange, comparand);
@@ -2322,7 +2322,7 @@ void* BSResource::DrainDeferredReleases(void* bucketList__p, void* ctx__p, void*
             do {
                 nextNode = (void**)node[3];
                 node[3] = nullptr;
-                BSResource_EntryDB_BSModelDB_HandleRequest(ctxCopy->unk00, node);  // retail rdx = the current node
+                BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_HandleRequest(ctxCopy->unk00, node);  // retail rdx = the current node
                 void* releaser = ctxCopy->unk08;  // src: GUESS (medium)
                 if (releaser)
                     (*(void (**)(void*))(*(char**)releaser + 8))(releaser);
@@ -2415,7 +2415,7 @@ void BSResource::Destruct_14042a700(clib::BSTArray<void>* self) {
     SKD_FN(14042a700);
     try {
         // BSTArray::Clear on the array at offset 0, with destroy = 1
-        sub_14042c550(self, 1);
+        BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_Clear(self, 1);
         BSTArrayBase_dtor_e0ca0(&self->size);
         BSTArrayHeapAllocator_dtor(self);
     } catch (...) {
@@ -2947,7 +2947,7 @@ void BSResource::ProcessPendingRequest(Struct_1405137e0* owner /* src: GUESS (lo
     {
         RefPtr outRef;
         if (kind == 0x10000000) {
-            failed = sub_1405144f0(owner, request, name, owner->unk160, &outRef.p);
+            failed = BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream(owner, request, name, owner->unk160, &outRef.p);
         } else {
             RefPtr tmp((RefTarget*)request->unk20);
             ((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&request->unk20, &tmp.p, &outRef.p);
@@ -3017,7 +3017,7 @@ unsigned int BSResource::AcquireAndProcessHeldObject(Struct_1405137e0* ctx /* sr
     try {
         // flag 0x10000000 selects the direct-lookup path
         if (flags == 0x10000000) {
-            ret = ((unsigned int (*)(Struct_1405137e0*, long long, long long, long long, long long*))sub_1405144f0)(ctx, (long long)holder, extra, (long long)ctx->unk160, &resultObj);  // src: GUESS (low)
+            ret = ((unsigned int (*)(Struct_1405137e0*, long long, long long, long long, long long*))BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream)(ctx, (long long)holder, extra, (long long)ctx->unk160, &resultObj);  // src: GUESS (low)
         } else {
             Struct_1405148a0_cur* cur = (Struct_1405148a0_cur*)holder->unk20;  // src: GUESS (medium) holder's refcounted object
             obj = (long long)cur;
@@ -3475,7 +3475,7 @@ void BSResource::DecRefAndRelease(Struct_140bc6940* object /* src: GUESS (medium
             if (current == expected) {
                 Struct_140bc8780_subsystem* subsystem = (Struct_140bc8780_subsystem*)&manager->unk1F8;  // src: GUESS (low) subsystem inside manager
                 // Teardown handoff; sub_140bc8620 is AnimationFileManagerSingleton::QueueEntry.
-                sub_140bc8620(subsystem, object, subsystem->unk30 + 1);
+                BSResource_EntryQueue_Push_c8620(subsystem, object, subsystem->unk30 + 1);
                 return;
             }
             done = false;
@@ -4289,7 +4289,7 @@ void BSResource::ReleaseNodeRef(Struct_1411760b0* node /* src: GUESS (medium) */
             if (current == expected) {
                 Struct_141177370_freeList* freeList = (Struct_141177370_freeList*)&resMgr->unk1F8;  // src: GUESS (medium) free-list sub-object
                 unsigned int idx = freeList->unk30 + 1;  // src: GUESS (low) next slot index
-                sub_141177120(freeList, node, idx);
+                BSResource_EntryQueue_Push_77120(freeList, node, idx);
                 return;
             }
             done = false;

@@ -9,7 +9,7 @@ extern "C" void* sub_141344860(long long* a1, long long* secondPtr /* src: GUESS
     long long* result = (long long*)g_bnet_ModDetails_dtor_pItem(0x18);
     long long second = *secondPtr;
     long long first = *a1;
-    result[0] = (long long)DAT_141af1cc8;
+    result[0] = (long long)bnet_JobThread_Function_vftable;
     result[1] = first;
     result[2] = second;
     return result;

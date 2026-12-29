@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkReferencedObject::lockAll  // src: HAVOK_SDK (called from a matched function 0.707; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkReferencedObject::lockAll(void))
 // sub_140aa2af0 -- recursive enter of a TLS-tagged critical section object (DAT_14325a808, TLS index DAT_14325a840):
 // if TlsGetValue(idx)==0x23df4554 (already owner) ++obj->+0x14; else EnterCriticalSection(obj+0x28), obj->+0x14=1, TlsSetValue(idx, tag).
@@ -19,12 +20,12 @@ extern "C" char* DAT_14325a808;
 extern "C" unsigned long DAT_14325a840;
 
 extern "C" void sub_140aa2af0() {
-    Struct_140aa2af0_o* o = (Struct_140aa2af0_o*)DAT_14325a808;
-    if ((int)(long long)TlsGetValue(DAT_14325a840) == 0x23df4554) {
+    Struct_140aa2af0_o* o = (Struct_140aa2af0_o*)hkSingleton_hkReferencedObjectLock_s_instance;
+    if ((int)(long long)TlsGetValue(hkReferencedObjectLock_s_lockedAll) == 0x23df4554) {
         ++o->unk14;
         return;
     }
     EnterCriticalSection(&o->unk28);
     o->unk14 = 1;
-    TlsSetValue(DAT_14325a840, (void*)0x23df4554);
+    TlsSetValue(hkReferencedObjectLock_s_lockedAll, (void*)0x23df4554);
 }

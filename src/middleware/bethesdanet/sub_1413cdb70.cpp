@@ -2,13 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413cdb70: vtable set, run+clear callback at +0x23028/+0x23030, teardown sub-objects, optional free if a2&1.
 #include "types/Struct_141328320.h"
+#include "global_names.h"
 extern "C" char DAT_141b09e98[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" char* sub_1413cdb70(Struct_141328320* self, char flags) {
-    self->unk00 = DAT_141b09e98;
+    self->unk00 = bnet_Entitlements_ListRequest_Base_vftable;
     void (*function)(void*) = *(void (**)(void*))(&self->unk23030);
     if (function)
         function(self->unk23028);

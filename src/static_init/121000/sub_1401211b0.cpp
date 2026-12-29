@@ -1,4 +1,4 @@
-// name: MemoryManager::Free  // src: GUESS (confidence: low) (lazily inits the MemoryManager singleton, then forwards two pointer args with zero flags to MemoryMa)
+// name: MemoryManager::Reallocate  // src: GUESS (confidence: high) (passes old pointer and new size to the memory manager; used as realloc by the image decoder)
 // sub_1401211b0 -- memory-manager free/realloc forward under lazily-initialised singleton.
 #include "types/MemoryManager.h"
 #include "mem_tag_vcall_ref_rwlock_guards.h"

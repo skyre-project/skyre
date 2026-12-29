@@ -1,6 +1,7 @@
 // name: GFxPathDataDecoder<GArrayPagedLH_POD>::ReadEdge  // src: GUESS (confidence: medium) (reads a packed line or curve from the paged data; returns its size in bytes)
 // sub_140e1daf0: decodes a variable-length packed integer record from a 4KB-paged byte stream
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140e1daf0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -20,7 +21,7 @@ extern "C" unsigned int sub_140e1daf0(void* a1, unsigned int a2, int* a3) {
     unsigned char b0 = pages[a2 >> 12][a2 & 0xFFF];
     buf[0] = b0;
 
-    unsigned int extra = DAT_141a3df20[b0 & 0xF];
+    unsigned int extra = GFxPathDataDecoder_EdgeSizes[b0 & 0xF];
     if (extra) {
         unsigned char* dst = &buf[1];
         uint64_t count = extra;

@@ -136,7 +136,7 @@ extern "C" float* GMatrix2D_Append(float* a1, float* a2);  // 140d034f0
 extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  // 140d035f0
 extern "C" double GMatrix2D_GetRotation(const float* a1);  // 140d038e0
 extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" void sub_140d4fb80(int* self);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" uint64_t GFxTextLineBuffer_Line_GetFormatData(uintptr_t a1);  // 140e331c0
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(char* s);  // 140e33f40
 extern "C" char* GHighlighterPosIterator_add(char* a, char* b);  // 140e76010
@@ -361,7 +361,7 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
             if (iter.obj80)
                 GRefCountNTSImpl_Release(iter.obj80);
             if (iter.obj78)
-                sub_140d4fb80(iter.obj78);
+                GFxFontHandle_Release(iter.obj78);
 
             if (idx >= lineArray[1])
                 continue;

@@ -7,6 +7,7 @@
 #include "bnet_b_message_callback.h"
 #include "bnet_b_operation.h"
 #include "bs_bnet_operation.h"
+#include "global_names.h"
 
 extern "C" char vtbl_141b1ca78[];  // vtable of the callback
 extern "C" char DAT_141b211a0[];  // vtable of its lambda
@@ -97,7 +98,7 @@ extern "C" void sub_141487350(HandshakeOperation* self);  // receives more
 extern "C" long long bnet_ErrorFromSecurityStatus(long status);  // 1413e3000: the library's number for a security status
 extern "C" void* crt_memmove(void* to, const void* from, size_t size);  // 1415a97f2: memmove
 extern "C" void bnet_std_detail_FunctionImpl_DestroyInBuffer_86c40(void* functor);  // 141486c40: destroys the lambda in its buffer
-extern "C" bnet::AsyncOperationProxy* bnet_SocketOperation_StartReceive(void* socket, bnet::AsyncOperationProxy* result, ByteSpan* data, unsigned long long* unk,
+extern "C" bnet::AsyncOperationProxy* bnet_SocketOperation_StartSend_7c000(void* socket, bnet::AsyncOperationProxy* result, ByteSpan* data, unsigned long long* unk,
                                                                         bnet::MessageCallback* callback);  // sends; data and unk are passed by value
 extern "C" void std_shared_ptr_dtor_84e80(bnet::LinkNode* self);  // 141284e80: destructor
 extern "C" void destructor_61500(bnet::MessageCallback* self);  // 141461500: destructor
@@ -158,7 +159,7 @@ __forceinline void SendToken(HandshakeOperation* self) {
     bnet::MessageCallback callback;
     HandshakeFunctor* functor = (HandshakeFunctor*)callback.callableBuffer;
     functor->operation = self;
-    functor->vtbl = DAT_141b211a0;
+    functor->vtbl = bnet_std_Functional_SecureSocket_OnHandshakeStep_vftable;
     callback.callable.object = functor;
     callback.callable.deleter = bnet_std_detail_FunctionImpl_DestroyInBuffer_86c40;
     callback.params.operationId = ~0ull;
@@ -170,7 +171,7 @@ __forceinline void SendToken(HandshakeOperation* self) {
     alignas(16) ByteSpan data = {BytesBegin(&self->token), self->token.size};  // 16-aligned, as retail passes it
     alignas(16) unsigned long long unk = 0;  // 16-aligned, as retail passes it
     bnet::AsyncOperationProxy sent;
-    bnet_SocketOperation_StartReceive(self->socket, &sent, &data, &unk, &callback);
+    bnet_SocketOperation_StartSend_7c000(self->socket, &sent, &data, &unk, &callback);
     std_shared_ptr_dtor_84e80(&sent.link);
     destructor_61500(&callback);
 }

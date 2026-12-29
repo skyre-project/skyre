@@ -1,4 +1,4 @@
-// name: bnet::StateMachine::SetResult  // src: GUESS (confidence: low) (callers hand it the result of a step: an event number, the error and the message of the answer)
+// name: bnet::SetStepResult  // src: GUESS (confidence: medium) (same step slots, with an error and a message text; overload for steps without a response)
 // sub_141425170: keeps the result of one event in its slot: done, the error, and a copy of the message (cut to the slot's 512 bytes).
 #include "bnet_b_http.h"
 

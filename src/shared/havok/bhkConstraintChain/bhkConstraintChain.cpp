@@ -211,7 +211,7 @@ extern "C" void* DAT_14325a898;
 extern "C" void* hkOstream_hkOstream_FromMemory(char* a1, void* a2, unsigned int a3, unsigned char a4);  // 140aaed20
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
-extern "C" __int64 sub_14104b6d0(char* a1);
+extern "C" __int64 bhkWorld_GetFixedhkpRigidBody(char* a1);  // 14104b6d0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 namespace {
@@ -513,10 +513,10 @@ unsigned int bhkConstraintChain::ProcessEntities(char* world /* src: GUESS (low)
                 }
                 result = 1;
                 uintptr_t vtbl = *(uintptr_t*)this;
-                hkReferencedObject* arg = (hkReferencedObject*)sub_14104b6d0(world);  // src: GUESS (confidence: medium) (read off the code: arg -> hkReferencedObject)
+                hkReferencedObject* arg = (hkReferencedObject*)bhkWorld_GetFixedhkpRigidBody(world);  // src: GUESS (confidence: medium) (read off the code: arg -> hkReferencedObject)
                 (*(void(__fastcall**)(char*, __int64))(vtbl + 0x198))((char*)this, (__int64)arg);
             } else {
-                if ((__int64)item == sub_14104b6d0(world)) {
+                if ((__int64)item == bhkWorld_GetFixedhkpRigidBody(world)) {
                     ((void (*)(char*, __int64))(*(const bhkConstraintChain_vtbl**)this)->SetEntityB)((char*)this, 0);
                 }
             }

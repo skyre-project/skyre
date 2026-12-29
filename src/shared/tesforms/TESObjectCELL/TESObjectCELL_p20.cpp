@@ -600,10 +600,10 @@ int TESObjectCELL::UnregisterAllWaterRefs() {
     return result;
 }
 
-// sub_1402c1800  name: TESObjectCELL::InsertMapEntry  // src: GUESS (confidence: low) (prerelease file is TESObjectCELL.cpp; takes spinlock at +0x120 then inserts into the map at +0x90)
+// sub_1402c1800  name: TESObjectCELL::AddMapMarkersToList  // src: LE_MAP (matched by reading the code, confidence: high: under the cell lock, appends handles of map marker references to an array; LE map and FO4 PDB name)
 // sub_1402c1800: Inserts an entry into the map at +0x90 under the spinlock at +0x120 and TLS alloc tag 0x63.
 // Draft fk04 checked line by line against the retail asm (2026-11-25); it was a trap stub.
-void TESObjectCELL::InsertMapEntry(long long val) {
+void TESObjectCELL::AddMapMarkersToList(long long val) {
     SKD_FN(1402c1800);
     Struct_1402c1800_self* self = (Struct_1402c1800_self*)this;
     TagScope tag(0x63);
@@ -723,9 +723,9 @@ void TESObjectCELL::AssignWorldSpaceRef(void* rhs__p) {
     }
 }
 
-// sub_1402cb160  name: TESObjectCELL::fk03_GetSelectedSubobject  // src: GUESS (confidence: low) (branches on flag bit at a1+0x40, returns field from one of two embedded subobjects)
+// sub_1402cb160  name: TESObjectCELL::GetMultiboundRefMap  // src: LE_MAP (matched by reading the code, confidence: high: interior: map in loaded cell data, else worldspace's; LE map name with this return type)
 // sub_1402cb160: returns pointer at (*(a1 + 0x130) + 0xb0) if bit 0 of *(a1 + 0x40) is set, else *(*(a1 + 0x128) + 0x138)
-void* TESObjectCELL::fk03_GetSelectedSubobject() {
+void* TESObjectCELL::GetMultiboundRefMap() {
     SKD_FN(1402cb160);
     if ((*(const char*)&this->cellFlags & 1) != 0)
         return (char* const)this->loadedData + 0xB0;

@@ -21,7 +21,7 @@ static_assert(offsetof(HandshakeOperation, tokenSize) == 0x120, "HandshakeOperat
 
 extern "C" void Operation_SetError_86700(HandshakeOperation* self, long long error, const char* message);  // 141486700: SetError
 extern "C" long long bnet_ErrorFromSecurityStatus(long status);  // 1413e3000: the error for a status
-extern "C" bool sub_14147b3c0(const void* socket);  // it is closed
+extern "C" bool bnet_SocketHolder_IsClosed(const void* socket);  // 14147b3c0: it is closed
 extern "C" void bnet_SecureSocket_HandshakeStep(HandshakeOperation* self);  // 141483810: sends the token
 extern "C" void sub_141487350(HandshakeOperation* self);  // receives the next one
 extern "C" bnet::FixedString<128>* FixedString_FixedString_Format_8d960(bnet::FixedString<128>* self, const char* format, ...);  // 14128d960: Format
@@ -36,7 +36,7 @@ extern "C" void sub_141486a50(HandshakeOperation* self, const bnet::MessageResul
         bnet::Finish((bnet::Operation*)self);
     } else if (self->status < kOk) {
         Operation_SetError_86700(self, bnet_ErrorFromSecurityStatus(self->status), "Initial token failure");
-    } else if (self->status == kContinueNeeded && !sub_14147b3c0(self->socket)) {
+    } else if (self->status == kContinueNeeded && !bnet_SocketHolder_IsClosed(self->socket)) {
         if (self->tokenSize > 0)
             bnet_SecureSocket_HandshakeStep(self);
         else

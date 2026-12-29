@@ -61,7 +61,7 @@ extern "C" void* DAT_143356370;
 
 extern "C" unsigned long long bnet_StringLength(const char* text);  // 14128eb90: src: GUESS (high) (string length)
 extern "C" void FixedString_512_Append(void* text, const char* chars, unsigned long long length);  // 1413049c0: src: GUESS (medium) (appends chars to the text)
-extern "C" unsigned long long sub_14146a160(void* self, unsigned long long error, void* message);  // src: GUESS (low) (Operation::Fail)
+extern "C" unsigned long long bnet_WebSocketJob_Fail(void* self, unsigned long long error, void* message);  // 14146a160: src: GUESS (low) (Operation::Fail)
 extern "C" unsigned long long sub_14145f2b0(void* owner, void** name, const void* key, unsigned long long* extra, void** job);  // src: GUESS (low) (builds the step's handle)
 extern "C" void bnet_DeleteObject_5d100(void* p);  // 14145d100: src: GUESS (low) (invoke of the callback)
 
@@ -78,7 +78,7 @@ extern "C" unsigned long long sub_141466520(Struct_141466520_job* self /* src: G
         text.unk20 = 0;
         unsigned long long length = bnet_StringLength(str_InitJobWasAbortedBeforeStarting);
         FixedString_512_Append(&text, str_InitJobWasAbortedBeforeStarting, length);
-        unsigned long long result = sub_14146a160(self, 0x2000000000012ull, &text);
+        unsigned long long result = bnet_WebSocketJob_Fail(self, 0x2000000000012ull, &text);
         if (text.unk00 && g_bnet_ModDetails_dtor_pItem) {
             result = (unsigned long long)g_bnet_ModDetails_dtor_ptr;
             if (g_bnet_ModDetails_dtor_ptr)

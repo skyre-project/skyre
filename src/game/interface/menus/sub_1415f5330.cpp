@@ -1,4 +1,4 @@
-// name: Menu::ResetToDefaultName  // src: GUESS (confidence: low) (compares BSFixedString at +0xb0 to a default, releases +0xd8 object, then calls BSFixedString::Set)
+// name: UI_Text::SetStartMenuFont  // src: GUESS (confidence: high) (sets the font name to $StartMenuFont when different and drops the cached text object)
 #include "types/Struct_1415cbf60.h"
 #include "global_names.h"  // global names
 extern "C" int crt_strcmp(const char*, const char*);  // 1415a990c

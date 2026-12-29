@@ -4,12 +4,12 @@
 extern "C" long long DAT_1420b43c0;
 extern "C" void* DAT_1432049c0;
 extern "C" unsigned char BNETRequester_CancelRequest(char* p, char* a2);  // 1405f6ab0
-extern "C" long long sub_1405985d0(void);
+extern "C" long long ClearContentDownload(void);  // 1405985d0
 
 extern "C" long long sub_140598c90(void) {
     if (g_MissingContent_CancelAndClear_qword_2 != -1LL) {
         BNETRequester_CancelRequest((char*)g_pRequester, (char*)g_MissingContent_CancelAndClear_qword_2);
         g_MissingContent_CancelAndClear_qword_2 = -1LL;
     }
-    return sub_1405985d0();
+    return ClearContentDownload();
 }

@@ -47,7 +47,7 @@ struct Tmp {
 
 extern "C" __int64* sub_14138af90(__int64* a1, __int64* a2) {
     __int64* obj = (__int64*)g_bnet_ModDetails_dtor_pItem(0xab0);
-    *(void**)obj = DAT_141b00400;
+    *(void**)obj = bnet_detail_CallbackImpl_1_NotificationResponse_vftable;
     Struct_14138af90_b* b = (Struct_14138af90_b*)obj;
     Tmp t10, t12;
     __int64* v6;
@@ -94,7 +94,7 @@ extern "C" __int64* sub_14138af90(__int64* a1, __int64* a2) {
     b->unkAA8 = 0;
     b->unk78 = a2[0xF];
     b->unkAA0 = a2[0x154];
-    *(void**)obj = DAT_141b00418;
+    *(void**)obj = bnet_Callback_NotificationResponse_vftable;
     *a1 = (__int64)obj;
     a1[1] = (__int64)bnet_DeleteObject_8bb10;
     return a1;

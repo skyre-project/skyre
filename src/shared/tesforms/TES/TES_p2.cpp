@@ -44,7 +44,7 @@ extern "C" int atexit(void (*)(void));
 extern "C" char DAT_14219e5a0[];
 extern "C" int DAT_14219e5b4;
 extern "C" void dtor_14173e920(void);
-extern "C" void sub_140664910(void*);
+extern "C" void MemoryLevelManager_ctor(void*);  // 140664910
 extern "C" void MemoryLevelManager_BeginMemoryFree(void*, void*, int, bool);  // 140664d80
 extern "C" void TESWorldSpace_UnloadCachedCells(void*);  // 1401b3290
 extern "C" void MemoryLevelManager_FreeReleasedObjects(void*);  // 1406649c0
@@ -120,7 +120,7 @@ void TES::PurgeBufferedCells() {
     if (PlayerCharacter_PositionPlayerExterior_guard > _Init_thread_epoch) {
         _Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
         if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
-            sub_140664910(PlayerCharacter_PositionPlayerExterior_static_data);
+            MemoryLevelManager_ctor(PlayerCharacter_PositionPlayerExterior_static_data);
             atexit(dtor_14173e920);
             _Init_thread_footer(&PlayerCharacter_PositionPlayerExterior_guard);
         }

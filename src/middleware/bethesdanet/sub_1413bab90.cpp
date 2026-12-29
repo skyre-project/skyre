@@ -1,6 +1,7 @@
 // name: IsAccountLinkableRequest::IsAccountLinkableRequest  // src: GUESS (confidence: medium) (constructor; the handler of this request's answer names IsAccountLinkableRequest)
 // Builds the request that asks whether an account can be linked.
 #include "bnet_b_request.h"
+#include "global_names.h"
 
 extern "C" const char DAT_141b06038[];  // the vtable of the base class
 extern "C" const char DAT_141b067f0[];  // the vtable of the class itself
@@ -15,7 +16,7 @@ extern "C" void* sub_1413bab90(bnet::Request* self, msvc::SharedPointer* session
     bnet::SessionParameter parameter(session);
     {
         Path path;
-        bnet::ConstructJsonRequest(self, DAT_141b06038, 1, bnet_Url_Url_ForPlatform(&path, "/accounts/linkable", platform)->Get(), 0, false, false, callback, bnet_Request_AddAgentHeader_b8930);
+        bnet::ConstructJsonRequest(self, bnet_HttpRequest_bool_vftable, 1, bnet_Url_Url_ForPlatform(&path, "/accounts/linkable", platform)->Get(), 0, false, false, callback, bnet_Request_AddAgentHeader_b8930);
     }
     bnet::SetVtbl(self, DAT_141b067f0);
     bnet_Request_AddStandardHeaders(self);

@@ -92,7 +92,7 @@ static_assert(sizeof(Struct_140e9e080_self) == 0xA90, "Struct_140e9e080_self lay
 extern "C" void GFxGlyphRasterCache_releaseAllTextures(void* p);  // 140e9ec10
 extern "C" void GFxGlyphSlotQueue_dtor(void* p);  // 140e9e220
 extern "C" void GFxGlyphFitter_dtor(void* p);  // 140e9e010
-extern "C" void sub_140e2c480(void* p);
+extern "C" void GRasterizer_dtor(void* p);  // 140e2c480
 extern "C" void GArrayPagedBase_ClearAndRelease_25250(void* p);  // 140e25250
 extern "C" void GArrayPagedBase_ClearAndRelease_251c0(void* p);  // 140e251c0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -104,7 +104,7 @@ extern "C" void* sub_140e9e080(Struct_140e9e080_self* self) {
     GFxGlyphRasterCache_releaseAllTextures(self);
     GFxGlyphSlotQueue_dtor(&self->unkA88);
     GFxGlyphFitter_dtor(&self->unk9C0);
-    sub_140e2c480(&self->unk620);
+    GRasterizer_dtor(&self->unk620);
     GArrayPagedBase_ClearAndRelease_25250(&self->unk5D8);
     GArrayPagedBase_ClearAndRelease_251c0(&self->unk5B8);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk598);
@@ -113,38 +113,38 @@ extern "C" void* sub_140e9e080(Struct_140e9e080_self* self) {
         GRefCountNTSImpl_Release(self->unk578);
     if (self->unk558)
         GRefCountNTSImpl_Release(self->unk558);
-    self->unk538 = DAT_141a3fbf0;
-    self->unk510 = DAT_141a3fbf0;
-    self->unk4E8 = DAT_141a3fbf0;
-    self->unk4C0 = DAT_141a3fbf0;
-    self->unk498 = DAT_141a3fbf0;
-    self->unk470 = DAT_141a3fbf0;
-    self->unk448 = DAT_141a3fbf0;
-    self->unk420 = DAT_141a3fbf0;
-    self->unk3F8 = DAT_141a3fbf0;
-    self->unk3D0 = DAT_141a3fbf0;
-    self->unk3A8 = DAT_141a3fbf0;
-    self->unk380 = DAT_141a3fbf0;
-    self->unk358 = DAT_141a3fbf0;
-    self->unk330 = DAT_141a3fbf0;
-    self->unk308 = DAT_141a3fbf0;
-    self->unk2E0 = DAT_141a3fbf0;
-    self->unk2B8 = DAT_141a3fbf0;
-    self->unk290 = DAT_141a3fbf0;
-    self->unk268 = DAT_141a3fbf0;
-    self->unk240 = DAT_141a3fbf0;
-    self->unk218 = DAT_141a3fbf0;
-    self->unk1F0 = DAT_141a3fbf0;
-    self->unk1C8 = DAT_141a3fbf0;
-    self->unk1A0 = DAT_141a3fbf0;
-    self->unk178 = DAT_141a3fbf0;
-    self->unk150 = DAT_141a3fbf0;
-    self->unk128 = DAT_141a3fbf0;
-    self->unk100 = DAT_141a3fbf0;
-    self->unkD8 = DAT_141a3fbf0;
-    self->unkB0 = DAT_141a3fbf0;
-    self->unk88 = DAT_141a3fbf0;
-    self->unk60 = DAT_141a3fbf0;
+    self->unk538 = GTexture_ChangeHandler_vftable;
+    self->unk510 = GTexture_ChangeHandler_vftable;
+    self->unk4E8 = GTexture_ChangeHandler_vftable;
+    self->unk4C0 = GTexture_ChangeHandler_vftable;
+    self->unk498 = GTexture_ChangeHandler_vftable;
+    self->unk470 = GTexture_ChangeHandler_vftable;
+    self->unk448 = GTexture_ChangeHandler_vftable;
+    self->unk420 = GTexture_ChangeHandler_vftable;
+    self->unk3F8 = GTexture_ChangeHandler_vftable;
+    self->unk3D0 = GTexture_ChangeHandler_vftable;
+    self->unk3A8 = GTexture_ChangeHandler_vftable;
+    self->unk380 = GTexture_ChangeHandler_vftable;
+    self->unk358 = GTexture_ChangeHandler_vftable;
+    self->unk330 = GTexture_ChangeHandler_vftable;
+    self->unk308 = GTexture_ChangeHandler_vftable;
+    self->unk2E0 = GTexture_ChangeHandler_vftable;
+    self->unk2B8 = GTexture_ChangeHandler_vftable;
+    self->unk290 = GTexture_ChangeHandler_vftable;
+    self->unk268 = GTexture_ChangeHandler_vftable;
+    self->unk240 = GTexture_ChangeHandler_vftable;
+    self->unk218 = GTexture_ChangeHandler_vftable;
+    self->unk1F0 = GTexture_ChangeHandler_vftable;
+    self->unk1C8 = GTexture_ChangeHandler_vftable;
+    self->unk1A0 = GTexture_ChangeHandler_vftable;
+    self->unk178 = GTexture_ChangeHandler_vftable;
+    self->unk150 = GTexture_ChangeHandler_vftable;
+    self->unk128 = GTexture_ChangeHandler_vftable;
+    self->unk100 = GTexture_ChangeHandler_vftable;
+    self->unkD8 = GTexture_ChangeHandler_vftable;
+    self->unkB0 = GTexture_ChangeHandler_vftable;
+    self->unk88 = GTexture_ChangeHandler_vftable;
+    self->unk60 = GTexture_ChangeHandler_vftable;
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk40);
     return GArrayPagedBase_ClearAndRelease_9def0(&self->unk20);
 }

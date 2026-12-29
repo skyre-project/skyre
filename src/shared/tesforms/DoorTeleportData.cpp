@@ -140,11 +140,11 @@ struct Struct_RefGuard_p {
 };
 }
 extern "C" __declspec(thread) int boot_tls2a08;
-extern "C" void* sub_14020d060(void* out, const char* name);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void BSFixedString_Release_On_3dc30(void);
+extern "C" void* BGSLocalizedString_ctor_0d060(void* out, const char* name);  // 14020d060
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" void BSFixedString_Release_On_3dc30(void);  // 14173dc30
 extern "C" char DAT_14219e550[];
 extern "C" int DAT_14219e558;
 extern "C" char DAT_141b58020[];
@@ -368,7 +368,7 @@ void* DoorTeleportData::GetTeleportCellMapName() {
     if (TESNPC_InitializeData_guard > boot_tls2a08) {
         crt_Init_thread_header(&TESNPC_InitializeData_guard);
         if (TESNPC_InitializeData_guard == -1) {
-            sub_14020d060(g_BGSLocalizedString, str_Empty_19);
+            BGSLocalizedString_ctor_0d060(g_BGSLocalizedString, str_Empty_19);
             crt_atexit(BSFixedString_Release_On_3dc30);
             crt_Init_thread_footer(&TESNPC_InitializeData_guard);
         }

@@ -35,8 +35,8 @@ struct Struct_1405a9bb0_holder {
 static_assert(sizeof(Struct_1405a9bb0_holder) == 0x10, "Struct_1405a9bb0_holder layout");
 }
 
-extern "C" bool sub_140591b80(int id);
-extern "C" long long sub_140586cf0(MarketplaceContentRecord* self);
+extern "C" bool BSPlatform_IsErrorResult(int id);  // 140591b80
+extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord* self);  // 140586cf0
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
 extern "C" void* NamedEntry_SetBundleContents(void* a1, void* a2);  // 140589170
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
@@ -68,12 +68,12 @@ struct StrTmp {
 
 extern "C" char sub_1405a9bb0(Struct_1405a9bb0_holder* ctx /* src: GUESS (low) */) {
     Struct_1405a9bb0_holder* holder = ctx;  // src: GUESS (medium) pair of {object ptr, refcounted holder}
-    if (sub_140591b80(holder->unk00->unk18)) {
+    if (BSPlatform_IsErrorResult(holder->unk00->unk18)) {
         releaseHolder((RefObj*)holder->unk08);
         return 0;
     }
     Struct_1405a9bb0_obj* obj = (Struct_1405a9bb0_obj*)holder->unk00;  // src: GUESS (medium) object whose +0x38 gets the formatted text
-    sub_140586cf0((MarketplaceContentRecord*)&obj->unk38);
+    MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)&obj->unk38);
     const char* fmt = str_Empty_19;  // src: GUESS (medium) format string, default when +0x28 is null
     if (holder->unk00->unk28)
         fmt = holder->unk00->unk28;

@@ -1,6 +1,6 @@
 #include "types/Struct_14020b8d0_a0.h"
 #include "types/BSResourceCacheSlot.h"
-// name: BSResource_ReturnPoolSlot  // src: GUESS (confidence: low) (range-checks obj inside pool block, destroys its handle, then publishes it into a free slot via inte)
+// name: BSResource::EntryDB::FreeLoadRequest  // src: GUESS (confidence: medium) (releases the request's name and returns its slot to the lock-free request pool; run when a load ends)
 // sub_14020b8d0 -- return a slot to a lock-free pool: if obj lies inside the pool block [pool, pool+0x6000), destroy its handle
 // (sub_140eb1100(obj+0x10)), take the next free-list index with an atomic increment of pool+0x8000 and publish obj into
 // pool[idx]+0x6000 with a CAS-from-zero loop (yielding via Sleep, spinning up to 10000 times first).

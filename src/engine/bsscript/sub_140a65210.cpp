@@ -6,7 +6,7 @@
 struct Variant;
 extern "C" float Calendar_GetHourFromDaysPassed(float);  // 140646550
 extern "C" float Calendar_GetMinutesFromDaysPassed(float);  // 140646580
-extern "C" unsigned int* sub_140222cc0(void*);
+extern "C" unsigned int* Date_ctor(void*);  // 140222cc0
 extern "C" void Calendar_GetDateFromDaysPassed(void* self, float p2);  // 140646470
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" unsigned short sub_140222d70(void* a);
@@ -39,7 +39,7 @@ extern "C" char sub_140a65210(BSScript__Internal__VirtualMachine* self /* src: G
     unsigned long long& varType = var[0];  // src: GUESS (low)
     unsigned long long& varValue = var[1];  // src: GUESS (low)
     StrTmp strTmp;  // src: GUESS (low)
-    sub_140222cc0(&stamp);
+    Date_ctor(&stamp);
     Calendar_GetDateFromDaysPassed(&stamp, timeValue);
     float hourFloat = Calendar_GetHourFromDaysPassed(timeValue);
     float minuteFloat = Calendar_GetMinutesFromDaysPassed(timeValue);

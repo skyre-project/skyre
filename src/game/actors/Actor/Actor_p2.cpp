@@ -1344,8 +1344,8 @@ struct RefHolder {
 }
 extern "C" int BSString_GetLength_49ae0(void* p1);  // 140149ae0
 extern "C" void* sub_14016e0c0(void* p1);
-extern "C" long long sub_14016e0f0(long long a1);
-extern "C" void sub_14016edb0(char* self);
+extern "C" long long ExtraDataList_GetSayToTopicInfo(long long a1);  // 14016e0f0
+extern "C" void ExtraDataList_RemoveSayToInfoExtra(char* self);  // 14016edb0
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, long long* out);  // 14017ed00
 extern "C" void DebugLog_Printf(const char* fmt, ...);  // 1401b5300
@@ -1359,17 +1359,17 @@ extern "C" int sub_14043d3b0(int a1);
 extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
 extern "C" void* DialogueItem_GetCurrentResponse(void* self);  // 1405ec790
 extern "C" void DialogueItem_RunResult(char* self, unsigned a, bool b);  // 1405ec7b0
-extern "C" void* sub_1405edf10(void* self);
+extern "C" void* MenuTopic_GetCurrentResponse(void* self);  // 1405edf10
 extern "C" long long MenuTopicManager_AdvanceCurrentResponse(MenuTopicManager* a1, char a2);  // 1405efdf0
 extern "C" unsigned long long MenuTopicManager_SetLastSpeaker_f0a10(Actor* self, TESObjectREFR* src);  // 1405f0a10
 extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
 extern "C" int* Actor_GetHeadingTarget(Actor* a1, int* a2);  // 140693b20
 extern "C" void sub_1406f1bd0(char* a, char* b);
 extern "C" void AIProcess_SetHigh_AwarePlayerTimer(char* a, float b);  // 1406f35f0
-extern "C" const char* sub_1406f4030(AIProcess* a1);
+extern "C" const char* AIProcess_GetSubtitleItem(AIProcess* a1);  // 1406f4030
 extern "C" __int64 AIProcess_CleanUpGreetingInfo(AIProcess* a1);  // 1406f4720
 extern "C" void AIProcess_ClearQueueofGreetings(AIProcess* p1);  // 1406f4b40
-extern "C" void** sub_1406f4be0(AIProcess* a1, void* a2);
+extern "C" void** AIProcess_GetGreetingInfo(AIProcess* a1, void* a2);  // 1406f4be0
 extern "C" unsigned char AIProcess_GetGreetingFlag(char* a);  // 1406f5250
 extern "C" void sub_1406f6b80(char* a, char* b);
 extern "C" void AIProcess_ClearActionHeadtrackTarget(char* a, char b);  // 1406fe7a0
@@ -1520,7 +1520,7 @@ extern "C" int DAT_14209fda0;
 extern "C" void BGSScene_SetSceneActive(BGSScene*, int);  // 1403a8060
 extern "C" char Actor_IsIgnoringCombat(long long*);  // 1406c98c0
 extern "C" long long Actor_GetCrimeTrackingFaction(long long*);  // 14067ea40
-extern "C" unsigned char sub_1407b7810(long long);
+extern "C" unsigned char Crime_IsCrimeViolent(long long);  // 1407b7810
 extern "C" char TESObjectREFR_GetRefPersists(long long*);  // 1402e4ac0
 extern "C" long long BSPointerHandleManagerInterface_GetHandle(void*, long long*);  // 140240f50
 extern "C" void Actor_AddUniqueToFormArray(Actor*, long long);  // 1407baad0
@@ -1647,7 +1647,7 @@ extern "C" float DAT_1418f8898;
 namespace {
 struct Owner;
 }
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(char* self, TESObjectCELL* cell, void* pos1, float radius, void* pos2, float arg6, void* fn, void* actor);  // 1401ba6c0
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" unsigned char TESObjectCELL_IsActorCellOwner(TESObjectCELL* p1, TESObjectREFR* p2);  // 1402bb630
@@ -1747,10 +1747,10 @@ extern "C" void* TESObjectCELL_GetbhkWorld(TESObjectCELL* self);  // 1402be9b0
 extern "C" unsigned long long TESObjectREFR_MoveToEditorLocation(Actor* param_1, TESObjectCELL* param_2, char param_3);  // 1402dfbd0
 extern "C" bool TESObjectREFR_GetEditorDead(TESForm* form);  // 1402e3c90
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* self);  // 1402ebce0
-extern "C" char sub_140304cf0(TESObjectREFR* a1, int* a2, __int64 a3);
+extern "C" char TESObjectREFRSync_Add_04cf0(TESObjectREFR* a1, int* a2, __int64 a3);  // 140304cf0
 extern "C" void TESShout_Preload(char* self);  // 140388040
 extern "C" bool TESForm_TestFormFlags_b0080(char* a);  // 1403b0080
-extern "C" bool sub_1403e8a20(long long x);
+extern "C" bool TESRace_IsBeastRace(long long x);  // 1403e8a20
 extern "C" unsigned long long AnimationSystemUtils_SyncFromTargetFunctor_call(unsigned char* param_1, long long* param_2);  // 1405492f0
 extern "C" unsigned long long RagdollSystemUtils_ResetRagdollFunctor_call(unsigned char* param_1, long long* param_2);  // 140556080
 extern "C" int sub_1405561d0(char* a1, void** a2);
@@ -1763,17 +1763,17 @@ extern "C" bool Actor_ChangeProcessLevel_88ba0(Actor* a1, int a2);  // 140688ba0
 extern "C" unsigned Actor_GetDesiredProcessLevel(Actor* self);  // 140688e40
 extern "C" void Actor_ApplyCriticalStage(Actor* self);  // 140693a00
 extern "C" void Actor_UpdateDismemberedLimbVel(TESObjectREFR* self);  // 140698650
-extern "C" bool sub_1406ae5c0(char* a1, unsigned* a2);
-extern "C" __int64 sub_1406b7b30(void* a1, unsigned int* a2);
-extern "C" void sub_1406b7d50(void** self, void* arg);
+extern "C" bool Actor_ComputeCurrentMovementType(char* a1, unsigned* a2);  // 1406ae5c0
+extern "C" __int64 IAnimationGraphManagerHolder_ChangeRagdollMotion(void* a1, unsigned int* a2);  // 1406b7b30
+extern "C" void IAnimationGraphManagerHolder_UpdateRagdollConstraints(void** self, void* arg);  // 1406b7d50
 extern "C" __int64 sub_1406b7f70(void* a1, void* a2);
-extern "C" void sub_1406b8190(void* self, void* arg);
+extern "C" void IAnimationGraphManagerHolder_InitRagdoll(void* self, void* arg);  // 1406b8190
 extern "C" void sub_1406c5860(Actor* p1);
 extern "C" void Actor_SetSelectedSpell(Actor* s, int idx, SpellItem* p);  // 1406d6d40
 extern "C" void Actor_SetSelectedPower(Actor* param_1, long long* param_2);  // 1406d6e90
 extern "C" void AIProcess_dtor(long long* param_1);  // 1406f00a0
 extern "C" void AIProcess_FinishLoadGame(AIProcess* a1, BGSLoadFormBuffer* a2);  // 1406fc370
-extern "C" bool sub_140701250(AIProcess* a1, void* a2);
+extern "C" bool AIProcess_GetCachedMovementType(AIProcess* a1, void* a2);  // 140701250
 extern "C" void sub_140702560(char* a, __int64 aw2);
 extern "C" bool AIProcess_GetRagdollPenetrationUtil(char* a1, void** a2);  // 140722210
 extern "C" unsigned AIProcess_GetFurnitureIndex(AIProcess* self);  // 1407253c0
@@ -1783,7 +1783,7 @@ extern "C" void sub_1407286f0(AIProcess* self);
 extern "C" void AIProcess_ResetMiddleHighHeadOffset(AIProcess* self);  // 140728710
 extern "C" unsigned ProcessLists_AddActorToTempChangeList(Struct_14077be80* listOwner, Actor* actor);  // 1407812e0
 extern "C" unsigned char sub_140797c60(MovementControllerNPC* a1, unsigned int a2);
-extern "C" void sub_140798400(MovementControllerNPC* self, bool a2);
+extern "C" void MovementControllerNPC_SetTranslationControllerType(MovementControllerNPC* self, bool a2);  // 140798400
 extern "C" void* MovementMessageMovementTypeChange_ctor(void* self, void* a2, void* a3);  // 1407a7340
 extern "C" void MovementMessageMovementTypeChange_dtor(void** a1);  // 1407a73a0
 extern "C" int MovementMessageMovementTypeChange_GetType_a73f0();  // 1407a73f0
@@ -1798,7 +1798,7 @@ extern "C" void NiAVObject_UpdateRigidConstraints(void* a, char flag, unsigned c
 extern "C" void bhkCollisionObject_hktoNiTransform(char* a1);  // 14105ce50
 extern "C" bool bhkRagdollPenetrationUtil_Initialize(long long param_1, long long param_2, unsigned param_3);  // 14105e8f0
 extern "C" void bhkCharacterController_SetWorld(long long* self, long long x);  // 141064570
-extern "C" unsigned char sub_14120eb60(char* a);
+extern "C" unsigned char MovementUtils_CanStrafe(char* a);  // 14120eb60
 extern "C" __m128 DAT_14191c7f0;
 extern "C" float DAT_141b5be6c;
 extern "C" uint32_t DAT_1420a1708;
@@ -1905,7 +1905,7 @@ extern "C" void sub_1407023e0(char* a, float* b);
 extern "C" void sub_1407024f0(char* a, float* b);
 extern "C" void sub_140702430(char* a, float b);
 extern "C" void AIProcess_SetHigh_AnimationAngleMod(char* a, float b);  // 140702470
-extern "C" void sub_1406b7c40(void* self, void* arg);
+extern "C" void IAnimationGraphManagerHolder_HasRagdoll(void* self, void* arg);  // 1406b7c40
 extern "C" char BShkbAnimationGraph_GetRootTransformImpl(BShkbAnimationGraph* a1, void* a2);  // 140bd3000
 extern "C" void TESObjectREFR_SetAngleOnReferenceZ(TESObjectREFR* self, float v);  // 1402f0e20
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
@@ -2030,7 +2030,7 @@ extern "C" void* AIProcess_GetAttackData(AIProcess*);  // 140700c60
 struct ActionInput;
 struct Obj_1406cbdb0;
 extern "C" char Actor_IsBlocking(Actor* self);  // 1406aef60
-extern "C" void* sub_1406c9fa0(Actor* self, bool b);
+extern "C" void* Actor_GetWeaponPosition(Actor* self, bool b);  // 1406c9fa0
 extern "C" Character* Actor_FindMeleeTarget(Actor* self);  // 1406cc490
 extern "C" unsigned char CombatUtilities_IsTargetWithinStrikeAngle(long long* param_1, TESObjectREFR* param_2, float* param_3, float* param_4, long long param_5, float param_6, float* param_7, char param_8);  // 140867ca0
 extern "C" void AIProcess_SaveWeaponLastPos(AIProcess* a, bool b, void* c);  // 1406f6690
@@ -2092,7 +2092,7 @@ extern "C" void MemoryManager_FreeBlock_0ba70(long long, unsigned long long);  /
 extern "C" float sub_140701420(long long process);
 extern "C" void AIProcess_SetDialogueTarget(long long, float);  // 140701440
 extern "C" void sub_14023e450(long long);
-extern "C" long long TESObjectREFR_GetCalcLevel_e8660(long long*);  // 1402e8660
+extern "C" long long TESObjectREFR_GetContainer(long long*);  // 1402e8660
 extern "C" void TESContainer_GetContainerWeight(TESContainer*);  // 1401e0a80
 namespace {
 struct TagScope_1406d7850 {
@@ -3877,7 +3877,7 @@ void Actor::UpdateSoundCallBack() {
     soundHandle.c = shSrc->unk08;
 
     if (this->soundCallBackSet == 0 && sub_14016e0c0(&this->extraList)) {
-        TESTopicInfo* soundObj = (TESTopicInfo*)(sub_14016e0f0((long long)(&this->extraList)));  // src: GUESS (medium) sound object for the voice line
+        TESTopicInfo* soundObj = (TESTopicInfo*)(ExtraDataList_GetSayToTopicInfo((long long)(&this->extraList)));  // src: GUESS (medium) sound object for the voice line
         if (soundObj) {
             unsigned selfHandle;
             unsigned* selfHandleSlot = this->GetHandle(&selfHandle);
@@ -3889,7 +3889,7 @@ void Actor::UpdateSoundCallBack() {
             DialogueItem_dtor((char*)dialogueItem);
             operator_delete_sized(dialogueItem, 0x48);
         }
-        sub_14016edb0((char*)&this->extraList);
+        ExtraDataList_RemoveSayToInfoExtra((char*)&this->extraList);
         if (((this->boolBits >> 28) & 1) == 0) {
             this->voiceTimer = 1.0f;
         }
@@ -3923,7 +3923,7 @@ void Actor::UpdateSoundCallBack() {
                 sub_140757da0(0, st);
             }
             Ptr48 tmp1;
-            Ptr48 pendingResponse(*(Ptr48*)sub_1406f4be0(this->currentProcess, &tmp1));
+            Ptr48 pendingResponse(*(Ptr48*)AIProcess_GetGreetingInfo(this->currentProcess, &tmp1));
             tmp1.~Ptr48();
             tmp1.p = nullptr;
 
@@ -4010,7 +4010,7 @@ void Actor::UpdateSoundCallBack() {
             this->voiceTimer = -1.0f;
         } else if (st == 2) {
             Ptr48 tmp2;
-            Ptr48 nextResponse(*(Ptr48*)sub_1406f4be0(this->currentProcess, &tmp2));
+            Ptr48 nextResponse(*(Ptr48*)AIProcess_GetGreetingInfo(this->currentProcess, &tmp2));
             tmp2.~Ptr48();
             tmp2.p = nullptr;
 
@@ -4068,7 +4068,7 @@ void Actor::UpdateSoundCallBack() {
             }
             if (timeLeft <= 0.0f) {
                 Ptr48 tmp3;
-                Ptr48 pendingTopic(*(Ptr48*)sub_1406f4be0(this->currentProcess, &tmp3));
+                Ptr48 pendingTopic(*(Ptr48*)AIProcess_GetGreetingInfo(this->currentProcess, &tmp3));
                 tmp3.~Ptr48();
                 tmp3.p = nullptr;
 
@@ -4078,7 +4078,7 @@ void Actor::UpdateSoundCallBack() {
                 } else {
                     DialogueSpeakerRecord* speakerRecord = (MenuTopicManager_pInstance)->lastSelectedDialogue;
                     if (speakerRecord) {
-                        void* speakerText = sub_1405edf10(speakerRecord);
+                        void* speakerText = MenuTopic_GetCurrentResponse(speakerRecord);
                         if (speakerText) {
                             durationTicks = BSString_GetLength_49ae0(speakerText);
                         }
@@ -4096,7 +4096,7 @@ void Actor::UpdateSoundCallBack() {
             DialogueSpeakerRecord* selectedSpeaker = (MenuTopicManager_pInstance)->lastSelectedDialogue;
             AIProcess* targetProcess = this->currentProcess;
             if (targetProcess && ((unsigned char (*)(char* a))AIProcess_QTalkingtoPC)((char*)targetProcess) && selectedSpeaker) {
-                const char** res = (const char**)sub_1405edf10(selectedSpeaker);
+                const char** res = (const char**)MenuTopic_GetCurrentResponse(selectedSpeaker);
                 if (res) {
                     const char* rawText = *res;
                     const char* subtitleText = rawText ? rawText : str_Empty_19;
@@ -4121,14 +4121,14 @@ void Actor::UpdateSoundCallBack() {
                     }
                 }
                 Ptr48 tmp4;
-                Ptr48 greetingResponse(*(Ptr48*)sub_1406f4be0(this->currentProcess, &tmp4));
+                Ptr48 greetingResponse(*(Ptr48*)AIProcess_GetGreetingInfo(this->currentProcess, &tmp4));
                 tmp4.~Ptr48();
                 tmp4.p = nullptr;
 
                 Struct_14068e150_v3* greetingInfo = (Struct_14068e150_v3*)(greetingResponse.p ? ((Struct_14068e150_p*)greetingResponse.p)->unk20 : nullptr);
                 bool isFlagged = greetingInfo && (((greetingInfo->unk3C >> 9) & 1) != 0);
                 Opaque_1402e0660_soundList* soundList = (Opaque_1402e0660_soundList*)SubtitleManager_pInstance;
-                const DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)sub_1406f4030(this->currentProcess);
+                const DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)AIProcess_GetSubtitleItem(this->currentProcess);
                 SubtitleManager_ShowSubtitle((char*)soundList, this, (const char*)soundNode, isFlagged);
             }
             this->soundCallBackSet = 0xFF;
@@ -4313,10 +4313,10 @@ void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned f
                     ((Struct_14068fb70_sourceRef*)sourceRef)->crimeFaction = trackingFaction;
                     if (guardActor != 0) {
                         int guardLimit = ((Struct_14068fb70_sourceRef*)sourceRef)->unk58;
-                        unsigned char isSevere = sub_1407b7810(sourceRef);
+                        unsigned char isSevere = Crime_IsCrimeViolent(sourceRef);
                         (*(void (**)(long long*, long long, unsigned char, int))(*guardActor + 0x5b8))(guardRef, lVar10b, isSevere, -guardLimit);
                         unsigned penaltyAmount = ((Struct_14068fb70_sourceRef*)sourceRef)->unk58;
-                        isSevere = sub_1407b7810(sourceRef);
+                        isSevere = Crime_IsCrimeViolent(sourceRef);
                         (*(void (**)(long long*, long long, unsigned char, unsigned))(*guardRef + 0x5b0))(guardRef, trackingFaction, isSevere, penaltyAmount);
                     }
                 }
@@ -4506,7 +4506,7 @@ __forceinline void LeaveHigh(Actor* actor) {
     actor->Actor::TryUpdateActorLastSeenTime();
     Actor_RemoveFarSkinObject(actor);
     actor->currentProcess->ReleaseHighProcessRefObject();
-    sub_14016edb0((char*)&actor->extraList);
+    ExtraDataList_RemoveSayToInfoExtra((char*)&actor->extraList);
     actor->boolFlags &= ~kInRandomScene;
 }
 
@@ -4666,7 +4666,7 @@ unsigned int Actor::MoveToMiddleHigh() {
             this->StopCurrentDialogue();
             this->Actor::TryUpdateActorLastSeenTime();
             Actor_RemoveFarSkinObject(this);
-            sub_14016edb0((char*)&this->extraList);
+            ExtraDataList_RemoveSayToInfoExtra((char*)&this->extraList);
             this->boolFlags &= ~0x10u;
             aiProc = this->currentProcess;
         }
@@ -4831,7 +4831,7 @@ unsigned int Actor::MoveToMiddleHigh() {
         addKey = (BSUntypedPointerHandle_16_10_hNull);
     ProcessLists_AddReference(ProcessLists_pInstance, (int*)&addKey, 1);
 
-    Opaque_140696060_v28* seedList = (Opaque_140696060_v28*)ExtraDataList_GetSeedIndex(&this->extraList);
+    Opaque_140696060_v28* seedList = (Opaque_140696060_v28*)ExtraDataList_GetInventoryChanges(&this->extraList);
     if (seedList) {
         long long* weaponPrimary = InventoryChanges_GetWornItem((InventoryChanges*)seedList, 0x20, 0, 0, 0);
         long long* weaponSecondary = InventoryChanges_GetWornItem((InventoryChanges*)seedList, 0x20, 0, 0, 1);
@@ -5208,9 +5208,9 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                                 uint32_t a;
                                 uint8_t b;
                             } v126 = {4, 0};
-                            sub_1406b7b30(&actorRef->unk38, &v126.a);
+                            IAnimationGraphManagerHolder_ChangeRagdollMotion(&actorRef->unk38, &v126.a);
                             uint8_t limbFlag = 0;
-                            sub_1406b7d50((void**)&actorRef->unk38, &limbFlag);
+                            IAnimationGraphManagerHolder_UpdateRagdollConstraints((void**)&actorRef->unk38, &limbFlag);
                         }
                         if (!batchDepth) bhkWorld_IncRefCount((char*)world);
                         NiAVObject_UpdateRigidConstraints(root3D, self_->boolBits >> 31, 1, 1);
@@ -5218,7 +5218,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                         if (batchDepth) bhkWorld_IncRefCount((char*)world);
 
                         uint8_t cleanupFlag = 0;
-                        sub_1406b8190(&actorRef->unk38, &cleanupFlag);
+                        IAnimationGraphManagerHolder_InitRagdoll(&actorRef->unk38, &cleanupFlag);
 
                         char constraintFlag = 0;
                         Struct_14069a5a0_v122* constraintList = nullptr;
@@ -5287,7 +5287,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     Struct_14069a5a0_slot* slot = (Struct_14069a5a0_slot*)&BSPointerHandleManager_5_HandleEntries[idx * 4];
     if ((slot->unk00 & 0x4000000) != 0 && (slot->unk00 & 0x3F00000) == (h & 0x3F00000) && (slot->unk08->unk08 >> 11) == idx) {
         int handleCopy = h;
-        sub_140304cf0(self_, &handleCopy, 0);
+        TESObjectREFRSync_Add_04cf0(self_, &handleCopy, 0);
         if ((char*)actorRef != (char*)g_pPlayer) {
             NiAVObject* rootNode = self_->Get3D2();
             if (rootNode) {
@@ -5377,9 +5377,9 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     AIProcess* procEnd = self_->currentProcess;
     if (procEnd) {
         MoveState startState;
-        sub_140701250(procEnd, &startState);
+        AIProcess_GetCachedMovementType(procEnd, &startState);
         MoveState endState;
-        sub_1406ae5c0((char*)actorRef, (unsigned*)&endState);
+        Actor_ComputeCurrentMovementType((char*)actorRef, (unsigned*)&endState);
         sub_140702560((char*)self_->currentProcess, (__int64)&endState);
 
         MovementControllerNPC* mc = self_->movementController;
@@ -5389,11 +5389,11 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
 
         MoveDelta delta;
         Struct_14069a5a0_d* d = (Struct_14069a5a0_d*)delta.Init(&startState, &endState);
-        uint8_t oldMoveFlag = sub_14120eb60((char*)&d->unk18);
-        uint8_t newMoveFlag = sub_14120eb60((char*)&d->unk58);
+        uint8_t oldMoveFlag = MovementUtils_CanStrafe((char*)&d->unk18);
+        uint8_t newMoveFlag = MovementUtils_CanStrafe((char*)&d->unk58);
         MovementControllerNPC* moveController = self_->movementController;
         if (moveController && oldMoveFlag != newMoveFlag) {
-            sub_140798400(moveController, (bool&)newMoveFlag);
+            MovementControllerNPC_SetTranslationControllerType(moveController, (bool&)newMoveFlag);
         }
     }
 
@@ -5401,7 +5401,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
         ProcessLists_AddActorToTempChangeList((Struct_14077be80*)ProcessLists_pInstance, (Actor*)actorRef);
     }
 
-    bool res = sub_1403e8a20((long long)self_->race);
+    bool res = TESRace_IsBeastRace((long long)self_->race);
     if (res && (char*)actorRef != TESObjectREFR_pPlayerRefr) {
         self_->unk27B |= 2;
     }
@@ -5588,7 +5588,7 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
 
     char hasRefNode = 0;  // src: GUESS (low) set by sub_1406b7c40
     Struct_1406b1ab0_refNode* refNode = 0;  // src: GUESS (medium) ref resolved via vcall +0x10
-    sub_1406b7c40((char*)self - 0x98, &hasRefNode);
+    IAnimationGraphManagerHolder_HasRagdoll((char*)self - 0x98, &hasRefNode);
     if (Actor_ShouldBeRagdolled(actor) && hasRefNode &&
         ((IAnimationGraphManagerHolder*)&((Struct_1406b1ab0_self_b*)self)[-1].unk00[0])->GetAnimationGraphManagerImpl(&refNode)) {
         float xform[13];  // src: GUESS (medium) NiTransform: rot[9], pos[3], scale
@@ -6078,7 +6078,7 @@ long long Actor::TryShieldBash(unsigned char flag /* src: GUESS (low) */) {
 
     try {
         if (this->currentProcess) {
-            copyBuf = (Opaque_1406cbdb0_copyBuf*)sub_1406c9fa0(this, flag);
+            copyBuf = (Opaque_1406cbdb0_copyBuf*)Actor_GetWeaponPosition(this, flag);
             AIProcess_SaveWeaponLastPos(this->currentProcess, flag, copyBuf);
         }
         result = this->FindMeleeTarget();
@@ -6305,7 +6305,7 @@ void Actor::UpdateMagic(float deltaTime /* src: GUESS (medium) */, Opaque_1406d7
     long long tableObj = (long long)this->MakeInventoryChanges();  // src: GUESS (low)
     if (tableObj != 0) {
         sub_14023e450(tableObj);
-        TESContainer* tableObj2 = this->GetCalcLevel();  // src: GUESS (low)
+        TESContainer* tableObj2 = this->GetContainer();  // src: GUESS (low)
         TESContainer_GetContainerWeight(tableObj2);
     }
 }

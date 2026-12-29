@@ -56,7 +56,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420bc9f8[];
 
-extern "C" unsigned char sub_1409b7860(void* a1, void* a2, void* a3);
+extern "C" unsigned char BSTHashMapBase_GetAt_b7860(void* a1, void* a2, void* a3);  // 1409b7860
 extern "C" void ReleaseEntryArray_b7200(void* p);  // 1409b7200
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
@@ -76,7 +76,7 @@ extern "C" __int64 sub_1409b5c20(Struct_1409b5c20_a1* table /* src: GUESS (low) 
     int key;  // src: GUESS (medium) (copy of lookupId, address taken)
     __int64 outObj;  // src: GUESS (medium) (object passed to sub_1409b6a90)
     key = lookupId;
-    ok = sub_1409b7860(table, &key, slotRef);  // src: GUESS (low)
+    ok = BSTHashMapBase_GetAt_b7860(table, &key, slotRef);  // src: GUESS (low)
     // Only build a new object when the lookup failed or the slot is empty.
     if (!(char)ok || !*slotRef) {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread slot table)

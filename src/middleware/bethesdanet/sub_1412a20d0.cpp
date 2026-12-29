@@ -12,7 +12,7 @@ struct Struct_1412a20d0_a1 {
 };
 static_assert(sizeof(Struct_1412a20d0_a1) == 0x5630, "Struct_1412a20d0_a1 layout");
 }
-extern "C" long long sub_1412a1d30(void* self);
+extern "C" long long bnet_Catalog_BundlePreview_dtor(void* self);  // 1412a1d30
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
@@ -26,7 +26,7 @@ extern "C" long long sub_1412a20d0(Struct_1412a20d0_a1* a1) {
             a1->unk5620 = 0;
             a1->unk5628 = 0;
         }
-        return sub_1412a1d30(a1);
+        return bnet_Catalog_BundlePreview_dtor(a1);
     } catch (...) {
         throw;
     }

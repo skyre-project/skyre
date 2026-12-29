@@ -1,4 +1,4 @@
-// name: BSTScatterTable::SaveEntries  // src: GUESS (confidence: low) (walks a linked scatter table, writes each key via a visitor, then writes two count-delimited subtabl)
+// name: SkyrimVM::SaveInventoryEventFilters  // src: GUESS (confidence: medium) (for each filter map entry writes the handle, both set sizes and their form ids; SaveGameImpl calls it)
 // sub_1409eae70: serializes a scatter table of dual-subtable entries to a stream
 #include "types/BSScript__IHandleReaderWriter.h"
 #include <stdint.h>
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1409eae70_val) == 0x50, "Struct_1409eae70_val layout
 struct Stream;
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" unsigned int sub_1409eab50(void* map /* src: GUESS (low) */, void* visitorState /* src: GUESS (low) */);
+extern "C" unsigned int SkyrimVM_InventoryFilter_SaveFormIDs(void* map /* src: GUESS (low) */, void* visitorState /* src: GUESS (low) */);  // 1409eab50
 
 struct Stream {
     void** vtbl;
@@ -128,8 +128,8 @@ extern "C" bool sub_1409eae70(Table* table /* src: GUESS (high) */, Visitor* vis
                         SubVisitor sv;  // src: GUESS (medium)
                         sv.stream = s;
                         sv.ok = true;
-                        sub_1409eab50(&val->unk08, &sv);
-                        sub_1409eab50(&val->unk38, &sv);
+                        SkyrimVM_InventoryFilter_SaveFormIDs(&val->unk08, &sv);
+                        SkyrimVM_InventoryFilter_SaveFormIDs(&val->unk38, &sv);
                         ok = sv.ok;
                     }
                 }

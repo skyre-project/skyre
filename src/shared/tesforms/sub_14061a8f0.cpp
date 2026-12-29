@@ -95,7 +95,7 @@ static_assert(sizeof(Struct_14061a8f0_resultSlot) == 0x10, "Struct_14061a8f0_res
 
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" unsigned long long sub_14061b270(unsigned long long* a1, unsigned long long* a2, unsigned int a3);
-extern "C" void sub_14061b2e0(__int64 a1, unsigned int a2, __int64 a3, unsigned int a4, unsigned int a5);
+extern "C" void BSTBTreePolicy_CopyEntries(__int64 a1, unsigned int a2, __int64 a3, unsigned int a4, unsigned int a5);  // 14061b2e0
 extern "C" char* BSTBTreePolicy_NewNode_1b380(char* a1);  // 14061b380
 extern "C" void sub_14061b730(char* a1, unsigned int a2, unsigned int a3);
 
@@ -193,18 +193,18 @@ extern "C" bool sub_14061a8f0(
             promoted->key = localEntry.key;
             promoted->val = localEntry.val;
             promoted->child = localEntry.child;
-            sub_14061b2e0((__int64)newNode, copyOffset, (__int64)node, copyOffset + 2, 2 - copyOffset);
+            BSTBTreePolicy_CopyEntries((__int64)newNode, copyOffset, (__int64)node, copyOffset + 2, 2 - copyOffset);
         } else {
             sub_14061b270((unsigned long long*)promoted, (unsigned long long*)node, 2);
             unsigned int prev = rem - 1;  // src: GUESS (low) (index before insertion point)
-            sub_14061b2e0((__int64)newNode, 0, (__int64)node, 3, prev);
+            BSTBTreePolicy_CopyEntries((__int64)newNode, 0, (__int64)node, 3, prev);
             copyOffset = rem;
             size_t idx = (size_t)prev * 2;  // src: GUESS (medium) (slot index)
             ((__int64*)newNode)[idx] = localEntry.key;
             ((Struct_14061a8f0_newNode_el*)((Struct_14061a8f0_newNode_h*)newNode)->unk08)[idx].unk00 = localEntry.val;
             ((__int64*)((Struct_14061a8f0_newNode_h*)newNode)->unk40)[(size_t)rem] = localEntry.child;
             if (rem < 2) {
-                sub_14061b2e0((__int64)newNode, copyOffset, (__int64)node, copyOffset + 2, 2 - copyOffset);
+                BSTBTreePolicy_CopyEntries((__int64)newNode, copyOffset, (__int64)node, copyOffset + 2, 2 - copyOffset);
             }
         }
     }

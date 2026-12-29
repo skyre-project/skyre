@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_141177280_owner) == 0x118, "Struct_141177280_owner l
 // Opaque_141177280_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141177280_a3;
 
-extern "C" char* sub_140ec7e70(void* self);  // BSResource::ScopedTableAccess::ScopedTableAccess
+extern "C" char* BSResource_ScopedTableAccess_ctor(void* self);  // 140ec7e70: BSResource::ScopedTableAccess::ScopedTableAccess
 extern "C" void sub_140ec7ee0(void*);
 extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0: BSResource::Table::FindOrCreateRecord
 extern "C" void** BSResource_EntryDB_FindSlot(Struct_1411758a0* self, void* a2, void* a3);  // 141177850: BSResource::EntryDB::FindSlot
@@ -29,7 +29,7 @@ namespace {
 // the 192-byte record path of a lookup: the constructor and the destructor are the callees at 0xEC7E70 and 0xEC7EE0
 struct RecordPath_141177280 {
     unsigned char _pad_0[0xC0];
-    RecordPath_141177280() { sub_140ec7e70(this); }
+    RecordPath_141177280() { BSResource_ScopedTableAccess_ctor(this); }
     ~RecordPath_141177280() { sub_140ec7ee0(this); }
 };
 static_assert(sizeof(RecordPath_141177280) == 0xC0, "RecordPath_141177280 layout");

@@ -30,7 +30,7 @@ extern "C" char DAT_141ad3d28[];
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_ctor(MarketplaceDownload* self);  // 141293b10: constructor
 extern "C" void sub_141294f80(MarketplaceDownload* self, const ContentEntry* entry);  // fills in what the entry says
 extern "C" void sub_141296550(MarketplaceDownload* self, const DownloadOptions* options);
-extern "C" void sub_141292e50(MarketplaceDownload* self);  // closes the file
+extern "C" void BSPlatform_BSBNETFile_download_Clear(MarketplaceDownload* self);  // 141292e50: closes the file
 extern "C" void Rec_ctor_e7ac0(NumberedText* self, const NumberedText* other);  // 140ce7ac0: copy constructor
 extern "C" void FreeBlockAndNull_Member08(NumberedText* self);  // 140ce7b10: destructor
 
@@ -54,7 +54,7 @@ extern "C" void sub_141292260(const ContentEntry* entry, const DownloadOptions* 
     FreeBlockAndNull(&file.unk90);
     FreeBlockAndNull(&file.unk80);
     file.vtbl = BSPlatform_BSBNETFile_download_vftable;
-    sub_141292e50(&file);
+    BSPlatform_BSBNETFile_download_Clear(&file);
     FreeBlockAndNull(&file.unk70);
     FreeBlockAndNull(&file.title);
     FreeBlockAndNull_Member08(&file.version);

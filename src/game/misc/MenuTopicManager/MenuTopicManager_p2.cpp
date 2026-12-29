@@ -93,17 +93,17 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* hand
 extern "C" void MenuTopicManager_SpeakerShutMenu(MenuTopicManager* self, void* target, bool closeMenu);  // 1405f0ad0
 extern "C" void MenuTopicManager_ClearData(void* self);  // 1405ee910
 extern "C" void CreateRefHandle(void* out, TESObjectREFR* form);  // 14017e640
-extern "C" void sub_14053bfc0(void* g, int a, int b);
+extern "C" void BGSStoryTeller_BuildDialogueMenuTopicArrays(void* g, int a, int b);  // 14053bfc0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
 extern "C" void* MenuTopic_ctor(DialogueResponseEntry* mem, TESQuest* a, TESTopic* b, TESTopicInfo* c, void* d, bool e);  // 1405ed830
 extern "C" void MenuTopicManager_LoadNextTopicList(MenuTopicManager* self);  // 1405f04b0
 extern "C" void QueueUIStringMessage(void* p);  // 14098e180
 extern "C" void MenuTopicManager_AdvanceDialogue(void* self);  // 1405efe90
-extern "C" char* sub_1406f4030(void* p);
+extern "C" char* AIProcess_GetSubtitleItem(void* p);  // 1406f4030
 extern "C" void DialogueMenuUtils_ShowDialogueText(const char* s);  // 14098e280
-extern "C" void sub_14098e4e0(bool b);
+extern "C" void DialogueMenuUtils_ShowDialogueTopicList(bool b);  // 14098e4e0
 extern "C" void SendDialogueMenuUpdate();  // 14098e5a0
-extern "C" char sub_1403efe60(void* p);
+extern "C" char TESTopic_HasBlockingOrExclusiveBranch(void* p);  // 1403efe60
 extern "C" void PlayerCharacter_StartDialogueRotation(void* g);  // 140749ed0
 extern "C" MenuTopicManager* DAT_1431df408;  // class: MenuTopicManager (te: singleton (methods retail calls on it + heap scan))
 extern "C" PlayerCharacter* DAT_143230778;
@@ -143,7 +143,7 @@ struct CsGuard {
 };
 }
 
-// sub_1405eec80  name: ResetAndDrainOwnerRecordList  // src: GUESS (confidence: low) (locks self+0x40 CS, zeroes cursor fields, frees nested owner-record lists and nodes)
+// sub_1405eec80  name: MenuTopicManager::ClearDialogueList  // src: GUESS (confidence: medium) (resets the selected response and frees all dialogues of the list with their responses; called from ClearData)
 // sub_1405eec80 -- under the critical section at self+0x40, clears two cursor fields (+0x18, +0xB4) and, starting
 // from list `l` (or its tail if !flag), drains the list of owner records: for each record destroys its inner
 // list (freeing 0x40-byte items and 0x10-byte nodes), the record itself (0x58 bytes), and pops the outer node.
@@ -278,8 +278,8 @@ bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (mediu
         v56 = BSUntypedPointerHandle_16_10_hNull;
     }
     this->speaker = v56;
-    sub_14053bfc0(BGSStoryTeller_pInstance, 0, 0);
-    sub_14053bfc0(BGSStoryTeller_pInstance, 1, 0);
+    BGSStoryTeller_BuildDialogueMenuTopicArrays(BGSStoryTeller_pInstance, 0, 0);
+    BGSStoryTeller_BuildDialogueMenuTopicArrays(BGSStoryTeller_pInstance, 1, 0);
 
     {  // push a fresh marker node on the +0x20 / +0x28 stack
         N16* n = (N16*)MMAlloc(0x10);
@@ -404,8 +404,8 @@ L97:
     }
     {
         char* p = 0;
-        if (speakerActor && (p = sub_1406f4030(speakerActor->unkF8)) != 0 && *p) {
-            DialogueMenuUtils_ShowDialogueText(sub_1406f4030(speakerActor->unkF8));
+        if (speakerActor && (p = AIProcess_GetSubtitleItem(speakerActor->unkF8)) != 0 && *p) {
+            DialogueMenuUtils_ShowDialogueText(AIProcess_GetSubtitleItem(speakerActor->unkF8));
             if (flagCopy) goto L117;
             goto L115;
         }
@@ -424,9 +424,9 @@ L97:
         if (flagCopy) goto L117;
     }
 L115:
-    if (topicFamily && sub_1403efe60(topicFamily)) goto L119;
+    if (topicFamily && TESTopic_HasBlockingOrExclusiveBranch(topicFamily)) goto L119;
 L117:
-    sub_14098e4e0(this->rootTopicInfo != nullptr);
+    DialogueMenuUtils_ShowDialogueTopicList(this->rootTopicInfo != nullptr);
     if (flagCopy) SendDialogueMenuUpdate();
 L119:
     PlayerCharacter_StartDialogueRotation(g_pPlayer);

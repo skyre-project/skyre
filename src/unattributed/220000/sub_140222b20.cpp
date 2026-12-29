@@ -1,9 +1,9 @@
-// name: GetOrCreateGlobalList  // src: GUESS (confidence: low) (lazily news a 0x18-byte List into global DAT_1421a3f80 when create is set; otherwise returns the cac)
+// name: ClonedObjectCache::GetInstance  // src: GUESS (confidence: medium) (returns the global clone list, creating it when asked; the clone request functions add to and take from it)
 // sub_140222b20 -- lazily create the global 0x18-byte list singleton (DAT_1421a3f80) when create is set: allocate, zero it and
 // clear its (empty) node list; store and return the global.
 #include "types/MemoryManager.h"
 #include <intrin.h>
-extern "C" void sub_140222900(void*);
+extern "C" void BSSimpleList_dtor(void*);  // 140222900
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
@@ -16,7 +16,7 @@ namespace {
 struct Node {
     long long a;
     Node* next;
-    ~Node() { sub_140222900(this); }
+    ~Node() { BSSimpleList_dtor(this); }
     static void operator delete(void* p, unsigned long long sz) { operator_delete_sized(p, sz); }
 };
 struct List {
@@ -39,7 +39,7 @@ struct List {
         }
         a = 0;
     }
-    ~List() { sub_140222900(this); }
+    ~List() { BSSimpleList_dtor(this); }
     static void* operator new(unsigned long long) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);

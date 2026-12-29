@@ -36,7 +36,7 @@ void NeedToUpdateCreationClubCallback::Run(uint8_t button) {
         BSTArrayHeapAllocator_ctor((char*)items);
         BSTArrayBase_ctor((char*)counts);
         if (sub_1406116f0(g_Main_Init_ptr_3, &arr))
-            sub_1406057e0(g_InitSingletonObject_ptr, &arr);
+            sub_1406057e0(g_pDownloadAll, &arr);
         char* cursor = (char*)items[0];  // src: GUESS (medium)
         if (cursor) {
             unsigned int count = counts[0];  // src: GUESS (medium)

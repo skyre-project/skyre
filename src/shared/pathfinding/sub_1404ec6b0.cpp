@@ -22,7 +22,7 @@ struct Struct_1404ec6b0_node {
 static_assert(sizeof(Struct_1404ec6b0_node) == 0x50, "Struct_1404ec6b0_node layout");
 }
 
-extern "C" bool sub_1404ec7e0(AStarSearch* state /* src: GUESS (low) (poll target, passed the same object) */);
+extern "C" bool AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(AStarSearch* state /* src: GUESS (low) (poll target, passed the same object) */);  // 1404ec7e0
 
 // name: pathfinding bucket pop  // src: GUESS (confidence: medium) (pops first non-empty bucket, publishes node, polls callback)
 // Pops first non-empty bucket node from a1+0x78[20] list, publishes it at +0x118/+0x120, polls until sub_1404ec7e0 returns true, returns node.
@@ -56,7 +56,7 @@ LABEL_9:
     self->bestNodeSoFar = (long long)node;
     bool done;  // src: GUESS (high) (poll callback result)
     do {
-        done = sub_1404ec7e0(self);
+        done = AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(self);
         if (self->isOnTaskletThread) {
             if (++spins == 0x32) {
                 spins = 0;

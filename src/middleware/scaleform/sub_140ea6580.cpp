@@ -44,10 +44,10 @@ struct HidCapsLocal {
 }
 
 extern "C" long long sub_140ea6580(int a1, char* a2, unsigned short a3) {
-    Struct_140ea6580_p* p = (Struct_140ea6580_p*)DAT_14327f870;
+    Struct_140ea6580_p* p = (Struct_140ea6580_p*)g_PadDevices;
     while (!*(void**)p || p->unk08 != a1) {
         p = (Struct_140ea6580_p*)((__int64)p + 0x1e8);
-        if ((__int64)p >= (__int64)DAT_1432807b0)
+        if ((__int64)p >= (__int64)g_PadDeviceThreads)
             return 0x8001002D;
     }
     void* dev = p->unk10;

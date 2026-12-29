@@ -100,19 +100,19 @@ static_assert(sizeof(Struct_141604460_target) == 0x20, "Struct_141604460_target 
 }
 extern "C" char vtbl_141b59790[];
 extern "C" char vtbl_141b59cc8[];
-extern "C" void sub_1415f2070(char* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(char* self, char flag);  // 1415f2070
 extern "C" char DAT_141b59cc8[];
 extern "C" char DAT_141b59790[];
 extern "C" void I_bottomBar_ResetButtonComponentModes(char* self);  // 1415e4f90
-extern "C" void sub_1415c1cc0(unsigned code, void* payload, void* extra, Opaque_1415c1cc0_extraArg* extra2);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* payload, void* extra, Opaque_1415c1cc0_extraArg* extra2);
 extern "C" void UI_Button3_Activate(void* self);  // 1415f1da0
-extern "C" void sub_1415ee420(void* self, int v, void* param /* src: GUESS (low) */, bool flag);
+extern "C" void UIPageManager_NavigateToPage_ee420(void* self, int v, void* param /* src: GUESS (low) */, bool flag);  // 1415ee420
 extern "C" void I_bottomBar_UpdateLayout(void* p /* src: GUESS (low) */);  // 1415e4ea0
 extern "C" char DAT_141b59880[];
 extern "C" char DAT_141b5c180[];
 extern "C" char DAT_141b5a808[];
 extern "C" void sub_141604650(Options* options);
-extern "C" void* UIMessageManager_CreateDialogMessage(const __m128* rect, const char* text);
+extern "C" void* UIMessageManager_CreateDialogMessage(const __m128* rect, const char* text);  // 1415f90c0
 extern "C" const __m128 DAT_141b5c690;
 extern "C" void* DAT_14369acd8;
 extern "C" void sub_141604760(Options* options);
@@ -125,10 +125,10 @@ extern "C" void sub_141604920(Options* options);
 void Options::SetActiveButton(int* params /* src: GUESS (low) */) {
     SKD_FN(141603f30);
     if (params[5] == 1 && !params[4]) {
-        sub_1415f2070(((char**)this->unkA8)[(long long)this->unkC0], 0);
+        UI_Button3_SetHighlighted(((char**)this->unkA8)[(long long)this->unkC0], 0);
         int slot = params[3];  // src: GUESS (medium) new active slot index
         this->unkC0 = slot;
-        sub_1415f2070(((char**)this->unkA8)[(long long)slot], 1);
+        UI_Button3_SetHighlighted(((char**)this->unkA8)[(long long)slot], 1);
     }
 }
 
@@ -147,12 +147,12 @@ char Options::HitTestButtons(float* pos /* src: GUESS (medium) */, Opaque_141603
                 if (button->visible && button->enabled && button->unk0A &&
                     pos[0] <= button->right && pos[0] >= button->left &&
                     pos[1] <= button->bottom && pos[1] >= button->top) {
-                    sub_1415f2070((char*)button, 1);
+                    UI_Button3_SetHighlighted((char*)button, 1);
                     hitRecord->data = button;
                     hitRecord->pad14 = button->unk50;
                     goto hit;
                 }
-                sub_1415f2070((char*)button, 0);
+                UI_Button3_SetHighlighted((char*)button, 0);
                 goto next;
             } else if (button->vf4(pos, hitRecord)) {
                 goto hit;
@@ -227,8 +227,8 @@ unsigned long long Options::ProcessMenuInput(char* state /* src: GUESS (low) */)
             lastId = 0;
         else
             lastId = *(int*)((char*)list->data + 4 * count - 8);
-        sub_1415ee420(list, lastId, 0, 1);
-        sub_1415c1cc0(3, "UIMenuCancel", 0, 0);
+        UIPageManager_NavigateToPage_ee420(list, lastId, 0, 1);
+        SendMarketplaceEvent_c1cc0(3, "UIMenuCancel", 0, 0);
         return 0;
     }
 
@@ -258,12 +258,12 @@ unsigned long long Options::ProcessMenuInput(char* state /* src: GUESS (low) */)
             goto label19;
         oldItem = (UI_Button3*)((void**)items)[curIndex];
     }
-    sub_1415f2070((char*)oldItem, 0);
+    UI_Button3_SetHighlighted((char*)oldItem, 0);
     this->unkC0 = newIndex;
-    sub_1415f2070((char*)((void**)this->unkA8)[newIndex], 1);
+    UI_Button3_SetHighlighted((char*)((void**)this->unkA8)[newIndex], 1);
 
 label19:
-    sub_1415c1cc0(3, "UIMenuFocus", 0, 0);
+    SendMarketplaceEvent_c1cc0(3, "UIMenuFocus", 0, 0);
     return 0;
 }
 

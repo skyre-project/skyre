@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_14042a910_refObject) == 0x18, "Struct_14042a910_refO
 }
 
 extern "C" void EmptyFunction_2ede0(void*, void*);  // 14042ede0
-extern "C" void sub_14042f0b0(BSResourceEntryRecord* p);
+extern "C" void BSFaceGenDB_TRI_TriData_Release(BSResourceEntryRecord* p);  // 14042f0b0
 extern "C" void sub_14042c7b0(void* p);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -56,7 +56,7 @@ extern "C" void sub_14042a910(clib::BSTScatterTable* owner /* src: GUESS (medium
                 if (pairs[1]) {
                     Struct_14042a910_element* element = (Struct_14042a910_element*)*pairs;  // src: GUESS (medium) stored element pointer
                     if (element) {
-                        sub_14042f0b0((BSResourceEntryRecord*)element->unk28);
+                        BSFaceGenDB_TRI_TriData_Release((BSResourceEntryRecord*)element->unk28);
                         Struct_14042a910_refObject* refObject = (Struct_14042a910_refObject*)element->unk20;  // src: GUESS (medium) refcounted object
                         if (refObject) {
                             long refCount = refObject->unk10;  // src: GUESS (medium) refcount field

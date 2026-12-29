@@ -1,4 +1,4 @@
-// name: MarketplaceManager::GetOrCreateBundleContent  // src: GUESS (confidence: low) (looks up node by key from self, else constructs MarketplaceBundleContent 0x100 or a 0xF8 variant and)
+// name: MarketplaceContent::GetOrCreate  // src: GUESS (confidence: high) (looks the content up by id, else constructs a bundle or plain content and inserts it in the map)
 // Reconstruct sub_14058c5e0: lookup or create/register a 0x100/0xF8 node from self and insert into tree/array.
 #include "types/MemoryManager.h"
 #include <stddef.h>
@@ -63,8 +63,8 @@ long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned lo
 bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);
 unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long long n);
 void* MarketplaceContent_ctor_86410(void* a1, void* a2);
-void* sub_1405869a0(char* obj);
-void sub_14058a1c0(void* a1, void* a2);
+void* FindMarketplaceContent(char* obj);
+void MarketplaceContent_UpdateFromUserContent(void* a1, void* a2);
 struct MemoryManager;
 void* crt_Tree_Insert_nohint(void* tree, void* out_iter, bool hint, void* key, void* node);
 void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
@@ -130,10 +130,10 @@ extern "C" void* sub_14058c5e0(Struct_14058c5e0_self* self /* src: GUESS (medium
     MarketplaceContent* result;  // src: GUESS (medium) (returned object, found or newly created)
     {
         KeyObj lookupKey(((char*)self));
-        result = (MarketplaceContent*)sub_1405869a0((char*)&lookupKey);
+        result = (MarketplaceContent*)FindMarketplaceContent((char*)&lookupKey);
     }
     if (result) {
-        sub_14058a1c0(result, self);
+        MarketplaceContent_UpdateFromUserContent(result, self);
     } else {
         IAllocatorFunctor functor;
         if (self->unk259 != 0) {

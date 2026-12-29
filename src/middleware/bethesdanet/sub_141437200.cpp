@@ -21,8 +21,8 @@ extern "C" char DAT_141b16988[];
 extern "C" char DAT_141b16a10[];
 
 extern "C" void SessionTokenRequest_ctor(char* self, const char* s, unsigned z, void* p, unsigned n);  // 14145a330
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
-extern "C" unsigned long long sub_141305380(void* p);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
+extern "C" unsigned long long bnet_UserRegistry_FindKey(void* p);  // 141305380
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
 extern "C" void sub_1413d70d0(char* a, unsigned long long b);
 extern "C" void bnet_Request_AddHeader_d4890(char* self, void* b);  // 1413d4890
@@ -42,10 +42,10 @@ struct CtrlBlk {
 extern "C" char* sub_141437200(Struct_141437200_a1* self, void** a2, void** a3, void* a4, void* a5) {
     SessionTokenRequest_ctor((char*)self, str_gameAccountLink, 0, a5, 0x10);
     self->unk00 = DAT_141b16988;
-    sub_1413d4330((long long)self, str_targetSessionToken);
-    unsigned long long t0 = sub_141305380(*a2);
+    bnet_Request_AddMaskedField_d4330((long long)self, str_targetSessionToken);
+    unsigned long long t0 = bnet_UserRegistry_FindKey(*a2);
     sub_1413d70e0((char*)self, t0);
-    unsigned long long t1 = sub_141305380(*a3);
+    unsigned long long t1 = bnet_UserRegistry_FindKey(*a3);
     sub_1413d70d0((char*)self, t1);
     ((char*)self)[0x23040] = 1;
     bnet_Request_AddHeader_d4890((char*)self, a4);

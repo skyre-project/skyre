@@ -1,4 +1,4 @@
-// name: ProcessPendingListeners  // src: GUESS (confidence: low) (spin-lock guarded; applies pending adds, removes entries, then dispatches virtual call to primary li)
+// name: BSTEventSource<DaysPassed::Event>::SendEvent  // src: GUESS (confidence: high) (Notifying flag, pending merges and ProcessEvent loop; Calendar::Update calls it when the day changes)
 // Recursive-lock-guarded list sync: dedupe/dispatch two pointer arrays on an object, then release lock.
 #include "types/BSTEventSink.h"
 #include "types/BSTEventSource.h"

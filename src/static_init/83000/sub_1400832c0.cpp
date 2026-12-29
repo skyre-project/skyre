@@ -6,7 +6,7 @@
 
 extern "C" {
 extern void* DAT_1420b1528;
-extern void* sub_140472ad0();
+extern void* BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS();  // 140472ad0
 extern void* DAT_1420b1538;
 extern const char str_1418cbcc8[];
 extern bool DAT_1420b1530;
@@ -20,7 +20,7 @@ extern void* DAT_1420b1568;
 extern const char str_1418cbce8[];
 extern bool DAT_1420b1560;
 extern void* DAT_1420b1570;
-extern void* sub_14045ee70();
+extern void* BGSPackageDataTypeCheck_GetInstance();  // 14045ee70
 extern void* DAT_1420b1580;
 extern const char str_1418ca7a8[];
 extern bool DAT_1420b1578;
@@ -46,7 +46,7 @@ template <class A, class B> __forceinline BGSPackageDataTypeCheck<A, B>* GetType
 
 extern "C" void sub_1400832c0()
 {
-    DAT_1420b1528 = sub_140472ad0();
+    DAT_1420b1528 = BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS();
     DAT_1420b1538 = (void*)str_MinRadius;
     DAT_1420b1530 = true;
     DAT_1420b1540 = GetStaticLocalInstance();
@@ -55,12 +55,12 @@ extern "C" void sub_1400832c0()
     DAT_1420b1558 = GetStaticLocalInstance();
     DAT_1420b1568 = (void*)str_GoToLeadersGoal;
     DAT_1420b1560 = true;
-    DAT_1420b1570 = sub_14045ee70();
+    DAT_1420b1570 = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b1580 = (void*)str_RideHorseIfPossible;
     DAT_1420b1578 = false;
-    DAT_1420b1588 = sub_14045ee70();
+    DAT_1420b1588 = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b1598 = (void*)str_NeedLOS;
     DAT_1420b1590 = false;
-    DAT_1420b15a0 = sub_14045ee70();
+    DAT_1420b15a0 = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b15a8 = false;
 }

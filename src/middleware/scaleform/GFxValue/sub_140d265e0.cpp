@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASValueProperty_CallGetterOrSetter  // src: GUESS (confidence: low) (makes the function reference, calls slot 0xA of the function object and drops the references)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d265e0: resolve into scoped temp, vfunc+0x50 dispatch, release temp refs.
@@ -56,7 +57,7 @@ extern "C" long long sub_140d265e0(char* object /* src: GUESS (low) */, unsigned
         long long fnCall = GASFnCall_ctor(&t, resIn, thisIn, envIn, nargsIn, firstIn);
         (*(void (**)(void*, long long, void*, long long))(*(char**)o.a + 0x50))(o.a, fnCall, o.b, methodName);
         char flags = t.flags;
-        t.vt = DAT_141a23588;
+        t.vt = GASFnCall_vftable;
         if (!(flags & 2)) {
             relcnt(t.p1);
             flags = t.flags;

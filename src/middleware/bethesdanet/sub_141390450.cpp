@@ -1,4 +1,4 @@
-// name: bnet::NotificationSubscription::NotificationSubscription  // src: GUESS (confidence: low) (ctor: base init, vtable, allocate a 0x38-byte ref-counted state block via the global allocator hook, init it, store it at +0x18)
+// name: bnet::Subscription::Subscription  // src: GUESS (confidence: medium) (sets the vtable whose slot 3 is the deleting destructor of Subscription and makes the counted owner)
 // sub_141390450 -- ctor: base init, vtable, allocate a 0x38-byte ref-counted state block via the
 // global allocator hook, init it, store it at +0x18.
 #include "mem_tag_scope_field64.h"

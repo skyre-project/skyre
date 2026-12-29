@@ -64,9 +64,9 @@ struct BSStr {
 }  // namespace
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void BSPlatform_UpdateMarketplaceContent(MarketplaceContentRecord* self);  // 1405882b0
-extern "C" bool sub_140591b80(int code);
+extern "C" bool BSPlatform_IsErrorResult(int code);  // 140591b80
 extern "C" long long BNETRequester_StartRequest_f55d0(void* a1, unsigned int a2, void* a3, void* a4, void* a5, int a6);  // 1405f55d0
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
@@ -123,7 +123,7 @@ extern "C" bool sub_1405aa4d0(SharedPtrArg* arg /* src: GUESS (medium) */) {
     SharedPtrArg& guard = *arg;  // src: GUESS (medium) RAII release of the shared record
     (void)guard;
     Struct_1405aa4d0_rec* rec = (Struct_1405aa4d0_rec*)arg->ptr;  // src: GUESS (medium)
-    if (!rec || sub_140591b80(rec->unk18)) {
+    if (!rec || BSPlatform_IsErrorResult(rec->unk18)) {
         RefBlock* r = arg->rep;  // src: GUESS (medium)
         if (r) {
             if (_InterlockedExchangeAdd(&r->uses, -1) == 1) {
@@ -157,7 +157,7 @@ extern "C" bool sub_1405aa4d0(SharedPtrArg* arg /* src: GUESS (medium) */) {
     const char* keyText = *reinterpret_cast<const char**>(arg->ptr + 0x28);  // src: GUESS (medium)
     Obj48 keyHolder(keyText ? keyText : def);  // src: GUESS (medium)
 
-    Struct_1405aa4d0_found* found = (Struct_1405aa4d0_found*)sub_1405869a0(keyHolder.buf);  // src: GUESS (medium) FindNamedEntry
+    Struct_1405aa4d0_found* found = (Struct_1405aa4d0_found*)FindMarketplaceContent(keyHolder.buf);  // src: GUESS (medium) FindNamedEntry
     if (found) {
         Obj40 meta;  // src: GUESS (medium)
         meta.d0 = *(unsigned int*)&found->unk08;

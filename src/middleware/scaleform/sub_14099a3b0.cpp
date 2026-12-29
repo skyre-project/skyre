@@ -1,4 +1,4 @@
-// name: MapMenuMarker::GetFrame  // src: GUESS (confidence: low) (one of five numbers for the kind of marker, else the type of the map marker itself)
+// name: MapMenuMarker::GetFrame  // src: GUESS (confidence: medium) (chooses the marker picture number from marker type, door flag and map marker data)
 // The number of the picture that the map shows for a marker.
 #include "pointer_handle_lookup.h"
 #include "types/_nested.h"

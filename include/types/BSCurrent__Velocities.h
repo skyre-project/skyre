@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct BSCurrent__Velocities {
-    static SKD_METHOD void SetVel(void* src__p, float* dst /* src: GUESS (medium) */); // sub_140fcb7c0
+    static SKD_METHOD void SetVel_cb7c0(void* src__p, float* dst /* src: GUESS (medium) */); // sub_140fcb7c0
 };

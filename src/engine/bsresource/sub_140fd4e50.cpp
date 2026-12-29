@@ -1,4 +1,4 @@
-// name: BSResource_ProcessRequestSlotState  // src: GUESS (confidence: low) (CAS loop on node+0xC state word; retires to pool or recycles attached job into free ring)
+// name: BSResource::EntryDB<BSTextureDB::DBTraits>::HandleRequest  // src: GUESS (confidence: medium) (loads one queued entry, or drops it when unused, then gives back its request; twin of the Scaleform one)
 // sub_140fd4e50 -- lock-free state machine on a request/slot word at node+0xC (bits 28-30 = state, bit 27 =
 // "finish" flag, low 27 bits = count). Transitions the slot out of the busy state: either retires it back to the
 // owning pool (sub_140664e40) or, for the in-flight states, claims the attached job (node+0x10), runs
@@ -46,7 +46,7 @@ struct Struct_140fd4e50_self {
 static_assert(sizeof(Struct_140fd4e50_self) == 0x6440, "Struct_140fd4e50_self layout");
 }
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
-extern "C" void sub_140664e40(void* a, void* node, unsigned n, unsigned long long k);
+extern "C" void BSResource_EntryBucketQueue_Push_64e40(void* a, void* node, unsigned n, unsigned long long k);  // 140664e40
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" unsigned int sub_140fd4ce0(void* self, void* node, long long j8, BSResourceCacheSlot* job, int st);
 extern "C" void ReturnItemToSlotTable(void* ring, unsigned long long job);  // 140fd47d0
@@ -65,7 +65,7 @@ extern "C" void sub_140fd4e50(Struct_140fd4e50_self* self, Struct_140508860* nod
             unsigned newWord = count ? (slotWord & 0xF7FFFFFF) : 0x40000000;  // src: GUESS (medium) new state word
             slotWord = _InterlockedCompareExchange((VL*)&node->unk0C, newWord, slotWord);
             if (slotWord == snap) {
-                if (!count) sub_140664e40(&self->unk128, node, self->unk428 + 0x1F, k);
+                if (!count) BSResource_EntryBucketQueue_Push_64e40(&self->unk128, node, self->unk428 + 0x1F, k);
                 return;
             }
             continue;
@@ -126,7 +126,7 @@ extern "C" void sub_140fd4e50(Struct_140fd4e50_self* self, Struct_140508860* nod
                         if ((busyWord & 0x7FFFFFF) == 0) {
                             busyWord = _InterlockedCompareExchange((VL*)&node->unk0C, 0x40000000, busyWord);
                             if ((int)busyWord == expect) {
-                                sub_140664e40(&self->unk128, node, self->unk428 + 0x1F, k);
+                                BSResource_EntryBucketQueue_Push_64e40(&self->unk128, node, self->unk428 + 0x1F, k);
                                 return;
                             }
                             continue;

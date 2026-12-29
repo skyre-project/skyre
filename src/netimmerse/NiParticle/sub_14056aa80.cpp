@@ -2,11 +2,11 @@
 // Computes the support point difference along direction dir between shape a2 and sphere a3.
 #include <intrin.h>
 
-extern "C" float* CombatUtilities_CalculateMovementAngle(float* out /* src: GUESS (medium) */, float* shape /* src: GUESS (medium) */, float* dir /* src: GUESS (medium) */);  // 1405691d0
+extern "C" float* CombatUtilities_GetCapsuleSupportPoint(float* out /* src: GUESS (medium) */, float* shape /* src: GUESS (medium) */, float* dir /* src: GUESS (medium) */);  // 1405691d0
 
 extern "C" float* sub_14056aa80(float* out /* src: GUESS (medium) */, float* shape /* src: GUESS (medium) */, float* sphere /* src: GUESS (medium) */, float* dir /* src: GUESS (medium) */) {
     float supportPt[6];  // src: GUESS (medium) retail keeps 0x18 bytes at [rsp+0x20] for the callee's result
-    CombatUtilities_CalculateMovementAngle(supportPt, shape, dir);
+    CombatUtilities_GetCapsuleSupportPoint(supportPt, shape, dir);
 
     float nx = -dir[0];  // src: GUESS (high)
     float ny = -dir[1];  // src: GUESS (high)

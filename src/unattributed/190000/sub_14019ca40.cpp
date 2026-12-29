@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_14019ca40_last) == 0x20, "Struct_14019ca40_last layo
 }
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern "C" void sub_14019de10(void* self, void* node, int idx);
+extern "C" void BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry(void* self, void* node, int idx);  // 14019de10
 extern "C" void sub_14019ca40(Struct_14019ca40_self_2* self) {
     unsigned curBucket;  // src: GUESS (medium) (bucket index read before the CAS flip)
     u64 bucket;  // src: GUESS (medium) (same index widened for offset math)
@@ -86,6 +86,6 @@ extern "C" void sub_14019ca40(Struct_14019ca40_self_2* self) {
         }
         *(volatile long*)((Struct_14019ca40_unk130_el*)self->unk128)[bucket].unk00 = 0;
         if (!got) break;
-        sub_14019de10(self, last, curBucket);
+        BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry(self, last, curBucket);
     }
 }

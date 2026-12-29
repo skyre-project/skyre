@@ -95,7 +95,7 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, GFxValue* t
 extern "C" long long DAT_14219e5e8;
 extern "C" void UIBlurManager_DecrementBlurCount(char* obj /* src: GUESS (low) */);  // 14098caa0
 extern "C" void SendHUDMessage_PopHUDMode(char* obj /* src: GUESS (low) */);  // 1409350a0
-extern "C" void sub_140197870(long long queue /* src: GUESS (low) */, char flag /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */);
+extern "C" void ModelLoader_ClearUnusedModels(long long queue /* src: GUESS (low) */, char flag /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */);  // 140197870
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
@@ -187,13 +187,13 @@ extern "C" long long ItemList_WriteSoulLevel(long long* a1, char* a2);  // 14094
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
-extern "C" void sub_140903340(long long* a1, long long a2, unsigned int a3, unsigned int a4);
-extern "C" void sub_1409030c0(long long* a1, long long a2, unsigned int a3, unsigned int a4);
+extern "C" void ItemList_SortItemsByName(long long* a1, long long a2, unsigned int a3, unsigned int a4);  // 140903340
+extern "C" void ItemList_SortItemsByValue(long long* a1, long long a2, unsigned int a3, unsigned int a4);  // 1409030c0
 extern "C" void ItemList_QuickSort(long long* a1, long long a2, unsigned int lo, unsigned int hi);  // 140903200
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" void ItemList_CalcItemValue(void* a1, char* a2);  // 140940240
 extern "C" void ItemList_CalcItemWeight(char* a1, char* a2);  // 1409401d0
-extern "C" void* BestInClassEquipment_Construct(void* a1);  // 140941ce0
+extern "C" void* InventoryListUtils_TheBestFunctor_ctor(void* a1);  // 140941ce0
 extern "C" long long BestInClass_AddItem(long long a1, long long a2);  // 140941da0
 extern "C" void BestInClassEquipment_MarkItems(char* a1);  // 140941f20
 namespace {
@@ -232,7 +232,7 @@ struct DualArr {
     ArrSub b;
     char extra[0x1EC];
     __forceinline DualArr() {
-        BestInClassEquipment_Construct(this);
+        InventoryListUtils_TheBestFunctor_ctor(this);
     }
     __forceinline ~DualArr() {}
 };
@@ -271,7 +271,7 @@ namespace {
 struct Owner;
 }
 typedef long long ll;
-extern "C" void sub_1402394c0(void** a1, ll a2, void* a3);
+extern "C" void InventoryChanges_GetEntriesForObject(void** a1, ll a2, void* a3);  // 1402394c0
 extern "C" __int64 ItemList_RemoveItems(char* a1, __int64* a2);  // 140903920
 namespace {
 struct TempArrayBase {
@@ -330,7 +330,7 @@ extern "C" const char* DAT_1420af578;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" InventoryEntryData* ItemList_GetSelectedEntry(ItemList* p);  // 140905370
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
-extern "C" char* sub_140941290(ContainerItemEntry* p, int a, char b);
+extern "C" char* InventoryListUtils_GetTransferExtra(ContainerItemEntry* p, int a, char b);  // 140941290
 extern "C" void ProcessLists_KillInterfaceTempEffects(ProcessLists* p);  // 140785240
 extern "C" void ItemList_Update_Impl(void* p, TESObjectREFR* q);  // 140905930
 namespace {
@@ -502,12 +502,12 @@ extern "C" void ItemChange_SetItemCurrentCharge(void* a1, float a2, void* a3, Ba
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" float GamePlayFormulas_GetRechargeSkillUsage(float a1);  // 140421830
 extern "C" void BSTEventSource_Event_SendEvent_468f0(Source* src, void* evt);  // 1409468f0
-extern "C" char* sub_140946b30();
+extern "C" char* SoulGemsUsed_QEventSource();  // 140946b30
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_14173c080();
+extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 extern "C" float DAT_141b5bdd0;
 extern "C" int DAT_14219deb8;
 extern "C" void* DAT_14219d180[];
@@ -621,7 +621,7 @@ struct SrcRecord;
 extern "C" void* DAT_1420aecc0;
 extern "C" char DAT_141b58f80[];
 extern "C" char DAT_141971bc8[];
-extern "C" bool sub_140940f50(const TESBoundObject* a);
+extern "C" bool InventoryListUtils_CanFavorite(const TESBoundObject* a);  // 140940f50
 extern "C" void InventoryChanges_SetFavorite(InventoryChanges* self, InventoryEntryData* src, void* obj);  // 1402374c0
 extern "C" void AIProcess_Set3DUpdateFlag(AIProcess* a, void* b);  // 140724600
 extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
@@ -820,7 +820,7 @@ void InventoryMenu::Destruct() {
     ControlMap_pInstance->PopInputContext(4);
     ControlMap_pInstance->PopInputContext(3);
     ControlMap_pInstance->PopInputContext(1);
-    sub_140197870(ModelLoader_pInstance, 1, 0, 0);
+    ModelLoader_ClearUnusedModels(ModelLoader_pInstance, 1, 0, 0);
     if (this->pendingUpdateObjects.data) {
         BSTArrayHeapAllocator_Deallocate((void**)&base->pendingUpdateObjects);
         this->pendingUpdateObjects.size = 0;
@@ -1004,7 +1004,7 @@ void InventoryMenu::RefreshItemList() {
         GFxValue_ObjectInterface_RemoveElements(itemList->gfValA, itemList->gfValB, 0, -1);
         unsigned int size = itemList->size;
         if (size > 1) {
-            sub_140903340((long long*)&itemList->items /* retail lea rcx,[rsi+0x38]: the array, not its data */, (long long)&alphaSortFlag, 0, size - 1);
+            ItemList_SortItemsByName((long long*)&itemList->items /* retail lea rcx,[rsi+0x38]: the array, not its data */, (long long)&alphaSortFlag, 0, size - 1);
             size = itemList->size;
         }
         long long* cursor = size ? itemList->items : nullptr;
@@ -1090,7 +1090,7 @@ void InventoryMenu::RefreshItemList() {
             size = itemList->size;
         }
         if (size > 1) {
-            sub_1409030c0((long long*)&itemList->items /* retail lea rcx,[rsi+0x38]: the array, not its data */, (long long)&valueSortFlag, 0, size - 1);
+            ItemList_SortItemsByValue((long long*)&itemList->items /* retail lea rcx,[rsi+0x38]: the array, not its data */, (long long)&valueSortFlag, 0, size - 1);
             size = itemList->size;
         }
         long long* cursor = size ? itemList->items : nullptr;
@@ -1174,7 +1174,7 @@ void InventoryMenu::FlushPendingUpdates() {
                 nameKey = BSUntypedPointerHandle_16_10_hNull;
             unsigned int key = nameKey;  // src: GUESS (low) key passed to lookup
 
-            sub_1402394c0((void**)mgr, objRef, &arr);
+            InventoryChanges_GetEntriesForObject((void**)mgr, objRef, &arr);
 
             char** base = (char**)arr.data;  // src: GUESS (medium) collected array base
             char** cur = base;  // src: GUESS (medium) cursor into collected array
@@ -1223,7 +1223,7 @@ InventoryMenu* InventoryMenu::DeletingDtor(unsigned int freeFlags /* src: GUESS 
     ControlMap_pInstance->PopInputContext(4);
     ControlMap_pInstance->PopInputContext(3);
     ControlMap_pInstance->PopInputContext(1);
-    ((void (*)(long long, char))sub_140197870)((long long)(*(void**)&ModelLoader_pInstance), 1);
+    ((void (*)(long long, char))ModelLoader_ClearUnusedModels)((long long)(*(void**)&ModelLoader_pInstance), 1);
     if (this->pendingUpdateObjects.data) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->pendingUpdateObjects);  // src: GUESS (low)
         this->pendingUpdateObjects.size = 0;
@@ -1290,7 +1290,7 @@ void InventoryMenu::ItemDrop(FxDelegateArgs* self /* src: GUESS (medium) */) {
     PlayerCharacter* dispatchMgr = (*(PlayerCharacter**)&g_pPlayer);  // src: GUESS (low) (passed as first arg to virtual call)
     int actionId = (int)(long long)*(double*)((char*)self->_args + 0x10);  // src: GUESS (low) (double at self+0x28 +0x10)
     char* dispatchVtbl = *(char**)(*(PlayerCharacter**)&g_pPlayer);  // src: GUESS (low) (vtable of dispatcher)
-    Opaque_140943fb0_actionCtx* actionCtx = (Opaque_140943fb0_actionCtx*)sub_140941290((ContainerItemEntry*)itemEntry, actionId, 0);  // src: GUESS (low) (helper result passed to dispatch)
+    Opaque_140943fb0_actionCtx* actionCtx = (Opaque_140943fb0_actionCtx*)InventoryListUtils_GetTransferExtra((ContainerItemEntry*)itemEntry, actionId, 0);  // src: GUESS (low) (helper result passed to dispatch)
     char actionResult;  // src: GUESS (low) (output buffer of virtual call)
     ((void (*)(void*, char*, char*, void*, int, long long, long long))((const PlayerCharacter_vtbl*)dispatchVtbl)->DropObject)(dispatchMgr, &actionResult, (char*)itemBase, actionCtx, actionId, 0, 0);
     ProcessLists_KillInterfaceTempEffects(ProcessLists_pInstance);
@@ -1471,7 +1471,7 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
                     crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
                     if (Papyrus_ObjectReference_Say_guard == -1) {
                         BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                        crt_atexit(sub_14173c080);
+                        crt_atexit(DestroyDefaultObjectManagerAtExit);
                         crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
                     }
                 }
@@ -1489,7 +1489,7 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
                     extraDataList->SetSoul(0);
                 }
 
-                Source* threadSafeSingleton = (Source*)sub_140946b30();
+                Source* threadSafeSingleton = (Source*)SoulGemsUsed_QEventSource();
                 BSTEventSource_Event_SendEvent_468f0(threadSafeSingleton, &removeHandle);
                 UIUtils_PlayMenuSound_920a0("UIEnchantRecharge");
                 ((void (*)(char* a1, char* a2))ItemList_Update_Impl)((char*)menu->unk48, (char*)(*(PlayerCharacter**)&g_pPlayer));
@@ -1545,7 +1545,7 @@ InventoryEntryData* InventoryMenu::ToggleFavorite() {
     InventoryEntryData* rawEntry = ItemList_GetSelectedEntry((ItemList*)listItem->itemList);  // src: GUESS (medium)
     InventoryEntryData* entry = rawEntry;  // src: GUESS (medium)
     if (rawEntry) {
-        if (sub_140940f50(entry->object)) {
+        if (InventoryListUtils_CanFavorite(entry->object)) {
             InventoryChanges* favoriteOwner = (InventoryChanges*)((unsigned long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)((*(PlayerCharacter**)&g_pPlayer)));  // src: GUESS (low)
             Opaque_140228c60_found* favoriteExtra = (Opaque_140228c60_found*)entry->GetFavoriteExtraList();  // src: GUESS (medium)
             if (entry->GetFavoriteExtraList()) {

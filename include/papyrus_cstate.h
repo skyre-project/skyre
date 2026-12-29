@@ -8,7 +8,7 @@ extern "C" bool sub_140346b80(const void*);  // empty() — list of Named20
 extern "C" bool sub_140346ba0(const void*);  // empty() — list of Named28
 extern "C" void FreeNodeChain(void*);  // 14034c5b0: Node dtor — list of 0x41C-byte records
 extern "C" void ClearNodeChain(void*);  // 140346800: Node dtor — list of Named20
-extern "C" void sub_140346880(void*);         // Node dtor — list of Named28
+extern "C" void BSSimpleList_ScriptVariable_dtor(void*);  // 140346880: Node dtor — list of Named28
 
 struct Record41C : HeapObject  // ScriptLineBuffer: one tokenised source line
 {
@@ -91,7 +91,7 @@ struct ScratchBlock
     char          bytes[0x4000 - 8];
 };
 
-typedef SimpleListX<Named28*, sub_140346880, sub_140346ba0>   Named28List;
+typedef SimpleListX<Named28*, BSSimpleList_ScriptVariable_dtor, sub_140346ba0>   Named28List;
 typedef SimpleListX<Named20*, ClearNodeChain, sub_140346b80>   Named20List;
 typedef SimpleListX<Record41C*, FreeNodeChain, sub_14034c680> RecordList;
 

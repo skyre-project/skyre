@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1412419a0_a2) == 0x14, "Struct_1412419a0_a2 layout")
 extern "C" float AngleSinCosArc_GetAngleLength(char* a1);  // 141244080
 extern "C" long long sub_1412431f0(void* ctx, char* a3, char* a2, long long a4, long long a5, float lim);
 extern "C" long long FindArcMidPoint(char* a3, char* a2, long long a4, void* vec, void* loc);  // 141243d70
-extern "C" char* sub_1411b6760(char* a1, char* a2);
+extern "C" char* BSPathingLocation_ctor_b6760(char* a1, char* a2);  // 1411b6760
 extern "C" unsigned BSTArray_Add_42160(char* a1, void* a2, float* a3);  // 141242160
 extern "C" float DAT_14331c460;
 namespace {
@@ -156,7 +156,7 @@ long long GroundPathPathingNodeGenerator::GenerateNodesForArc(char* startPoint /
         float scale = ((Struct_1412419a0_a3*)endPoint)->unk10 * 3.0f;  // src: GUESS (low)
         float vz = g_HighProcessData_ctor_float_2 * scale;  // src: GUESS (low)
         char buf[48];  // src: GUESS (low)
-        Struct_1411b6ab0* node = (Struct_1411b6ab0*)sub_1411b6760(buf, (char*)&locCopy);  // src: GUESS (low)
+        Struct_1411b6ab0* node = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6760(buf, (char*)&locCopy);  // src: GUESS (low)
         *(float*)(vecBuf) = vx * scale;
         ((Struct_1412419a0_vecBuf*)vecBuf)->unk04 = vy * scale;
         *(float*)&((Struct_1412419a0_vecBuf*)vecBuf)->unk08 = vz;

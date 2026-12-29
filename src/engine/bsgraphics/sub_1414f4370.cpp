@@ -13,7 +13,7 @@ struct Struct_1414f4370_self {
 };
 static_assert(sizeof(Struct_1414f4370_self) == 0x48, "Struct_1414f4370_self layout");
 }
-// name: UpdateActiveEntryIndex  // src: GUESS (confidence: low) (scans 8-entry table at +0x28, counts entries passing vtable+0x30 test, stores last passing index at )
+// sub_1414f4370  name: UpdateActiveEntryIndex  // src: GUESS (confidence: low) (scans 8-entry table at +0x28, counts entries passing vtable+0x30 test, stores last passing index at )
 extern "C" char DAT_1420d6b7c[];
 
 // Scans an 8-entry pointer table at +0x28 and records the last index whose entry

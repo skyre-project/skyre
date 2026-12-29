@@ -266,9 +266,9 @@ void* ImageSpaceShaderParam::SetPixelConstant_14152b1b0(int index /* src: GUESS 
     return crt_memcpy(&base[4 * index], src, (int64_t)size);
 }
 
-// sub_14152b0e0  name: ImageSpaceShaderParam::ImageSpaceEffect_SetVector4  // src: GUESS (confidence: low) (writes four floats at a 4-float slot index into a buffer at self+0x30; caller is a water-displacemen)
+// sub_14152b0e0  name: ImageSpaceShaderParam::SetVertexConstant  // src: GUESS (confidence: high) (writes four floats into vertexConstantGroup at index*4; twin of SetPixelConstant)
 // sub_14152b0e0: stores a 4-float tuple into buffer at +0x30[4 * index]
-void ImageSpaceShaderParam::ImageSpaceEffect_SetVector4(int index, float x, float y, float z, float w) {
+void ImageSpaceShaderParam::SetVertexConstant(int index, float x, float y, float z, float w) {
     SKD_FN(14152b0e0);
     float* buf = (float*)this->vertexConstantGroup;
     int base = index * 4;

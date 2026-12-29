@@ -9,7 +9,7 @@ struct Element {
 static_assert(sizeof(Element) == 0x680, "Element size");
 
 extern "C" void bnet_ServerAddress_assign_83fd0(char* self, const char* other);  // 141383fd0
-extern "C" void sub_1413d2c80(char* self, const char* other);
+extern "C" void bnet_HttpConnection_ctor(char* self, const char* other);  // 1413d2c80
 extern "C" Element* std_vector_Emplace_reallocate_e38c0(bnet::Vector<Element>* self, Element* where, const Element* value);  // 1413e38c0: inserts into a full vector
 
 extern "C" void sub_1413e5350(bnet::Vector<Element>* self, const Element* value) {
@@ -19,6 +19,6 @@ extern "C" void sub_1413e5350(bnet::Vector<Element>* self, const Element* value)
         return;
     }
     bnet_ServerAddress_assign_83fd0(newElement->head, value->head);
-    sub_1413d2c80(newElement->body, value->body);
+    bnet_HttpConnection_ctor(newElement->body, value->body);
     ++self->last;
 }

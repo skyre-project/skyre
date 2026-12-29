@@ -183,7 +183,7 @@ static_assert(sizeof(Struct_14045dd80_srcPair) == 0x18, "Struct_14045dd80_srcPai
 extern "C" u64 DAT_1431ec6a0;
 extern "C" unsigned* PackageTarget_GetRef(char* h, unsigned* out, void** ctx);  // 1404a5a30
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" unsigned int BGSProcedureActivateExecState_Init(char* cachedObj /* src: GUESS (low) */, char* subState /* src: GUESS (low) */, char* flagsObj /* src: GUESS (low) */, char* ctxObj /* src: GUESS (low) */, unsigned long long keyVal /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */);  // 14045f280
 extern "C" void BGSProcedureActivateExecState_Process(char* state /* src: GUESS (low) */, char** query /* src: GUESS (low) */);  // 14045f430
@@ -479,7 +479,7 @@ void BGSProcedureAcquire::SubProcessActivate(Struct_14045df30* args /* src: GUES
         char* subObj = (char*)&state->unk28;  // src: GUESS (low)
         u64 keyVal = (*reinterpret_cast<u64 (**)(char*, void**)>(*reinterpret_cast<char**>(subObj) + 8))(subObj, keyArgs);  // src: GUESS (low)
         Opaque_14045dd80_cachedObj* newObj = nullptr;  // src: GUESS (low)
-        Opaque_14045dd80_mgr* mgr = (Opaque_14045dd80_mgr*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_14045dd80_mgr* mgr = (Opaque_14045dd80_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         u64 found = BSTScatterTable_Lookup_5d070(reinterpret_cast<char*>(mgr), &BGSTypedItem_BGSProcedureActivateExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low)
         if (found) {
             newObj = (Opaque_14045dd80_cachedObj*)(*reinterpret_cast<char* (**)(u64)>(*reinterpret_cast<char**>(found) + 8))(found);
@@ -549,7 +549,7 @@ LABEL_10:
     handler = (char*)state->unk20;
     if (handler) {
         keyOut = ((char* (*)(char*))(*(const IProcedureTreeExecState_vtbl**)handler)->QType)(handler);  // class: GUESS (confidence: medium) (read, not recorded)
-        mgr = (Opaque_14045e000_mgr*)sub_14045adc0();
+        mgr = (Opaque_14045e000_mgr*)BGSProcedureTreeExecStateFactory_QInstance();
         entry = BSTScatterTable_Lookup_5d070((char*)mgr, (u64*)keyOut);
         if (entry)
             ((void (*)(char*, char*))(*(const AutoRegisterCreator_vtbl**)entry)->Destroy)((char*)entry, handler);  // class: GUESS (confidence: medium) (read, not recorded)

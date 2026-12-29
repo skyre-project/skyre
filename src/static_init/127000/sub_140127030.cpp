@@ -12,7 +12,7 @@ struct Struct_140127030_a1 {
 static_assert(sizeof(Struct_140127030_a1) == 0x18, "Struct_140127030_a1 layout");
 }
 extern "C" void operator_delete_sized(__int64*, unsigned long long);  // 1415a743c
-extern "C" void sub_1415d4d00(void** slot);
+extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
@@ -23,7 +23,7 @@ extern "C" __int64* sub_140127030(Struct_140127030_a1* a1) {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate((void*)v2, false);
-    sub_1415d4d00((void**)&a1->unk10);
+    ReleaseMenuTexture((void**)&a1->unk10);
     operator_delete_sized((__int64*)a1, 0x18);
   } catch (...) {
     throw;

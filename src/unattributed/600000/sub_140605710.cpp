@@ -14,7 +14,7 @@ struct Struct_140605710_base {
 static_assert(sizeof(Struct_140605710_base) == 0x40, "Struct_140605710_base layout");
 }
 
-extern "C" long long sub_140605bc0(void* a, void* b, void* c);
+extern "C" long long DownloadAll_SetCallbacks(void* a, void* b, void* c);  // 140605bc0
 extern "C" long long BSTArray_Destroy_85610(void* self);  // 140585610
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" long long DAT_143220818;
@@ -32,7 +32,7 @@ extern "C" void sub_140605710(Struct_140605670* self /* src: GUESS (medium) */) 
     Locals L;  // src: GUESS (low)
     L.v8 = 0;
     L.v9[7] = 0;
-    sub_140605bc0(self, L.v9, L.v7);
+    DownloadAll_SetCallbacks(self, L.v9, L.v7);
     BSTArray_Destroy_85610(&self->unkA8[0]);
     BSFixedString_Release(&self->unkA0);
     // object owned at +0x80; released unless it is the embedded instance at +0x48
@@ -48,5 +48,5 @@ extern "C" void sub_140605710(Struct_140605670* self /* src: GUESS (medium) */) 
         ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)ownedAt40)->DeleteThis)(ownedAt40, ownedAt40 != (void*)base);
         base->unk38 = 0;
     }
-    g_InitSingletonObject_ptr = 0;
+    g_pDownloadAll = 0;
 }

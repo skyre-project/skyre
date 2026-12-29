@@ -18,10 +18,10 @@ struct Struct_140d92840_out {
 };
 static_assert(sizeof(Struct_140d92840_out) == 0x10, "Struct_140d92840_out layout");
 }
-extern "C" long long sub_140d914f0(void* a, long long b);
+extern "C" long long GRangeDataArray_FindNearestRangeIndex(void* a, long long b);  // 140d914f0
 
 extern "C" void* sub_140d92840(Struct_140d92840_container* container /* src: GUESS (medium) */, Struct_140d92840_out* out /* src: GUESS (medium) */, long long key /* src: GUESS (low) */) {
-    long long index = sub_140d914f0(container, key);  // src: GUESS (medium)
+    long long index = GRangeDataArray_FindNearestRangeIndex(container, key);  // src: GUESS (medium)
     out->unk00 = container;
     if (index >= 0) {
         unsigned long long count = container->unk08;  // src: GUESS (medium)

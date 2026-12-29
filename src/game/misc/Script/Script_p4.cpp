@@ -366,7 +366,7 @@ extern "C" void TESDataHandler_RunCellEditorIDLookUp(longlong param_1, longlong 
 extern "C" unsigned int TESForm_GetFormTypeFromString(const char* s);  // 1401e5c60
 extern "C" char* BSstristr(char* a1, char* a2);  // 140226a70
 extern "C" unsigned int BSTArray_TESForm_Partition(void* a1, void* a2, unsigned a3, unsigned a4);  // 140382d60
-extern "C" void sub_140382f60(void* a1, void* a2, unsigned a3, unsigned a4);
+extern "C" void ArrayQuickSortRecursive(void* a1, void* a2, unsigned a3, unsigned a4);  // 140382f60
 extern "C" void sub_1403857b0(char* a, bool b);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -519,8 +519,8 @@ struct Struct_140374030_vtable {
 static_assert(sizeof(Struct_140374030_vtable) == 0x170, "Struct_140374030_vtable layout");
 }
 extern "C" unsigned short TESQuest_GetCurrentStage(char* a);  // 1403d1220
-extern "C" bool sub_1409e1f40(SkyrimVM* a1, long long a2, float* a3);
-extern "C" bool sub_1409e2080(SkyrimVM* a1, void* a2, float* a3);
+extern "C" bool SkyrimVM_GetUpdateInterval(SkyrimVM* a1, long long a2, float* a3);  // 1409e1f40
+extern "C" bool SkyrimVM_GetUpdateGameTimeInterval(SkyrimVM* a1, void* a2, float* a3);  // 1409e2080
 extern "C" void* vtbl_141840240[];
 extern "C" char DAT_141b598f0[];
 extern "C" char DAT_141b598f4[];
@@ -692,7 +692,7 @@ char Script::GetGoldConditionFunction(TESObjectREFR* form /* src: GUESS (medium)
     TESForm* goldForm = TESForm_GetFormByNumericID(0xFu);  // 0xF: gold base form (src: GUESS (low))
     if (form) {
         if (goldForm) {
-            if (form->GetCalcLevel()) {
+            if (form->GetContainer()) {
                 InventoryChanges* handle /* src: GUESS (low) */ = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)form);  // src: GUESS (confidence: low) (read off the code: handle -> InventoryChanges)
                 if (handle) {
                     int goldAmount /* src: GUESS (low) */ = handle->GetObjectCount(goldForm);
@@ -1748,10 +1748,10 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
                 if (last) {
                     unsigned int pivot = BSTArray_TESForm_Partition(&matchedForms.data, &dummyCmp, 0, last);
                     if (pivot) {
-                        sub_140382f60(&matchedForms.data, &dummyCmp, 0, pivot - 1);
+                        ArrayQuickSortRecursive(&matchedForms.data, &dummyCmp, 0, pivot - 1);
                     }
                     if (pivot < matchedForms.size - 1) {
-                        sub_140382f60(&matchedForms.data, &dummyCmp, pivot + 1, last);
+                        ArrayQuickSortRecursive(&matchedForms.data, &dummyCmp, pivot + 1, last);
                     }
                 }
             }
@@ -1915,10 +1915,10 @@ char Script::ShowQuestVarsFunction(SCRIPT_PARAMETER* apParameters /* name src: F
         long long handle = (*(long long (**)(void*, unsigned int, void*))(*(char**)policy + 0x20))(policy, formType, pQuest);  // src: GUESS (medium) VM handle for quest
 
         float interval = 0.0f;  // src: GUESS (medium) update interval out-param
-        if (sub_1409e1f40(GameVM_pInstance, handle, &interval)) {
+        if (SkyrimVM_GetUpdateInterval(GameVM_pInstance, handle, &interval)) {
             ((ConsoleLog*)g_pConsoleLog)->PrintLine("\tRegistered for update every %.2f seconds", (double)interval);
         }
-        if (sub_1409e2080(GameVM_pInstance, (void*)handle, &interval)) {
+        if (SkyrimVM_GetUpdateGameTimeInterval(GameVM_pInstance, (void*)handle, &interval)) {
             ((ConsoleLog*)g_pConsoleLog)->PrintLine("\tRegistered for game-time update every %.2f hours", (double)interval);
         }
 

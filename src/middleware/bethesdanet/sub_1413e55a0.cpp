@@ -1,4 +1,4 @@
-// name: bnet::MakeHttpTask  // src: GUESS (confidence: low) (make a deferred-call record {object, fn}: snapshot the current context's optional qword (flag +0x748, value +0x740) into the target's optional slot)
+// name: bnet::MakeHttpTask  // src: GUESS (confidence: medium) (copies a client option into the request and wraps it into a new WinHttpRequest with its deleter)
 // sub_1413e55a0 -- make a deferred-call record {object, fn}: snapshot the current context's optional
 // qword (flag +0x748, value +0x740) into the target's optional slot (+0x217a0/+0x217a8), allocate a
 // 0x3008-byte task through the global allocator hook and bind it to (target, arg).

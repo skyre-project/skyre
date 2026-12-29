@@ -22,7 +22,7 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void* sub_141363320(Struct_141363320_a1* self, int a2, void* a3, int a4, const wchar_t* a5, unsigned char a6, unsigned char a7) {
     unsigned long long* p = (unsigned long long*)self;
     bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
-    self->unk00 = DAT_141af7248;
+    self->unk00 = bnet_Mods_MediaUploadInitiateRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     const wchar_t* copy = a5;
     p[0x4605] = *(unsigned long long*)copy;

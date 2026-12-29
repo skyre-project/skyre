@@ -1,4 +1,4 @@
-// name: BSPlatform::ModDetails::Record40_Move  // src: GUESS (confidence: low) (init dest string from src (BSString::Set), move slot blocks +0x10/+0x28 from src to dest, zero src)
+// name: BSPlatform::Vccs::BundlePreviewInfo::Item::Item  // src: GUESS (confidence: medium) (moves a text and two vectors; BundlePreviewInfo's constructor adds one per bundle item with it)
 // sub_1412883d0: init dest string from src (sub_14010d710), move slot blocks +0x10/+0x28 from src to dest, zero src.
 #include <windows.h>
 #include "global_names.h"  // global names

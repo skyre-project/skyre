@@ -248,7 +248,7 @@ extern "C" TESRace* TESDataHandler_GetFormOfTypeAtIndex(Container* container, ui
 extern "C" unsigned TESForm_SetPersistentFlag(TESForm* form, bool set);  // 1401e6450
 extern "C" unsigned long long TESWorldSpace_GetPersistentCell(char* a);  // 140310820
 extern "C" void BGSSaveLoadGame_InitForms(BGSSaveLoadGame* self, bool flag);  // 140615af0
-extern "C" unsigned char sub_1406160b0(BGSSaveLoadGame* formRef, TESObjectREFR* target);
+extern "C" unsigned char BGSSaveLoadGame_LoadForm_160b0(BGSSaveLoadGame* formRef, TESObjectREFR* target);  // 1406160b0
 extern "C" void BGSSaveLoadInitialData_SaveInitialData(void* buf, void* form, unsigned int a3);  // 140620bf0
 extern "C" unsigned int BGSSaveLoadManager_GetMinorVersion(void* self);  // 140623460
 extern "C" void BGSSaveLoadStatsMap_AddForm(void* a1, unsigned int formId, TESForm* form, unsigned int formType, unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8, unsigned int a9, unsigned char a10, bool a11);  // 140633630
@@ -650,7 +650,7 @@ void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* form, unsigned int* saveFlags
         ExtraDataList_SetPersistentCell((char*)&refr->extraList, cell);
     }
 
-    sub_1406160b0((BGSSaveLoadGame*)pSaveLoadGame, (TESObjectREFR*)form);
+    BGSSaveLoadGame_LoadForm_160b0((BGSSaveLoadGame*)pSaveLoadGame, (TESObjectREFR*)form);
     BGSSaveLoadGame_InitForms(pSaveLoadGame, false);
 
     SaveFormBuffer buf;

@@ -18,8 +18,8 @@
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
-extern "C" float Actor_GetAimHeading(void*);
-extern "C" float Actor_GetAimLooking(void*);
+extern "C" float Actor_GetAimHeading(void*);  // 1406add10
+extern "C" float Actor_GetAimLooking(void*);  // 1406add70
 static __forceinline float AngDiff(float angle /* src: GUESS (medium) */, float reference /* src: GUESS (medium) */) {
     float wrapped = angle;  // src: GUESS (medium)
     while (wrapped < 0.0f) wrapped = wrapped + 6.2831855f;
@@ -36,14 +36,14 @@ static __forceinline float AngDiff(float angle /* src: GUESS (medium) */, float 
 }
 // Opaque_140868130_ahkWorld: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140868130_ahkWorld;
-extern "C" void* TESObjectCELL_Pick(void*, void*);
-extern "C" void hkpSphereShape_ctor(void*, float);
-extern "C" void hkRotation_set(void*, const void*);
-extern "C" void sub_140b3b520(void*);
-extern "C" void hkpWorld_LinearCast(void*, void*, void*, void*, void*);
-extern "C" void* bhkUtilFunctions_GetNiAVObject(void*);
-extern "C" void bhkWorld_LockForRead(void*);
-extern "C" void bhkWorld_UnlockForRead(void*);
+extern "C" void* TESObjectCELL_Pick(void*, void*);  // 1402beb40
+extern "C" void hkpSphereShape_ctor(void*, float);  // 140b3a8f0
+extern "C" void hkRotation_set(void*, const void*);  // 140aa3f40
+extern "C" void hkpCollidable_BoundingVolumeData_ctor(void*);  // 140b3b520
+extern "C" void hkpWorld_LinearCast(void*, void*, void*, void*, void*);  // 140b59d80
+extern "C" void* bhkUtilFunctions_GetNiAVObject(void*);  // 141051de0
+extern "C" void bhkWorld_LockForRead(void*);  // 14104fca0
+extern "C" void bhkWorld_UnlockForRead(void*);  // 14104fcc0
 extern "C" extern char vtbl_141867638[];
 extern "C" extern char vtbl_1419568f0[];
 extern "C" extern float DAT_1420a49b8;
@@ -100,7 +100,7 @@ struct Point_867f80 {
 };
 }
 // the two points are passed by value
-extern "C" void CombatUtilities_GetAngleToProjectedPoint(float* angles, Point_867f80 from, Point_867f80 to);
+extern "C" void CombatUtilities_GetAngleToProjectedPoint(float* angles, Point_867f80 from, Point_867f80 to);  // 140867050
 
 // sub_140867f80  name: CombatUtilities::IsTargetWithinFiringArc  // src: FO4_PDB (order: between 140866ea0 and 140868f20; position, no other candidate close, 1 direct neighbour paired; FO4 size 451, here 422)
 // sub_140867f80 -- angle-window test: computes yaw/pitch from two vectors (sub_140867050) and checks each
@@ -163,7 +163,7 @@ NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjecti
         *(unsigned short*)&collidable->broadPhaseHandle.type = 0x7f00;
         collidable->broadPhaseHandle.collisionFilterInfo = 0;
         collidable->broadPhaseHandle.objectQualityType = 0xff;
-        sub_140b3b520(&collidable->boundingVolumeData);
+        hkpCollidable_BoundingVolumeData_ctor(&collidable->boundingVolumeData);
         collidable->allowedPenetrationDepth = kFloat_Neg1;
         collidable->broadPhaseHandle.ownerOffset = 0xdc;
         collidable->forceCollideOntoPpu = 8;

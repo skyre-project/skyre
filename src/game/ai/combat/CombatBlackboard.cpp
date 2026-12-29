@@ -88,15 +88,15 @@ static_assert(sizeof(Struct_140810590_entry) == 0x18, "Struct_140810590_entry la
 }
 namespace {
 }
-extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);
-extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);
-extern "C" float BSFixedString_Release(void* p);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
-extern "C" __int64 sub_1417a12e0();
+extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
+extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
+extern "C" float BSFixedString_Release(void* p);  // 140eb1100
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" __int64 DestroyCombatBlackboardKeyTables();  // 1417a12e0
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" char DAT_1420b96e4[];
 extern "C" char DAT_1420b96e8[];
@@ -232,7 +232,7 @@ void CombatBlackboard::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium
                     CombatBlackboardKey_ctor_f3270_static_int_2 = 0;
                     CombatBlackboardKey_ctor_f3270_static_ptr_3 = CombatBlackboardKey_ctor_f3270_static_data;
                     CombatBlackboardKey_ctor_f3270_static_ptr_4 = 0;
-                    crt_atexit(reinterpret_cast<void (*)(void)>(sub_1417a12e0));
+                    crt_atexit(reinterpret_cast<void (*)(void)>(DestroyCombatBlackboardKeyTables));
                     crt_Init_thread_footer(&CombatBlackboardKey_ctor_f3270_guard);
                 }
             }

@@ -41,10 +41,10 @@ extern "C" int sub_1413095b0(char* String1) {
         return 1;
     if (!bnet_StrICmp(String1, str_xb1))
         return 0;
-    if (bnet_StrICmp(String1, str_bethesda) && !bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 3)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned)g_bnet_ResultFromCoreError_int) <= 3)
+    if (bnet_StrICmp(String1, str_bethesda) && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned)g_bnet_LogCategory_BdkInternal) <= 3)
             bnet_Log_BDK_Internal((void*)3, "AuthSchemeStringToEnum: Unknown AuthScheme: %s", String1);
-        if (bnet_Logger_GoesToReport(3, g_bnet_ResultFromCoreError_int))
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkInternal))
             bnet_ReportLog_bdk_internal((void*)3, "AuthSchemeStringToEnum: Unknown AuthScheme: %s", String1);
     }
     return 7;

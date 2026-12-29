@@ -47,9 +47,9 @@ extern "C" void bnet_DeleteObject_8bf10(void* operation);  // 14138bf10: deletes
 extern "C" bnet::AsyncOperationProxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(bnet::AsyncOperationProxy* self);  // 1412ed570: no operation
 
 static __forceinline void CopyConstruct(NotificationSession* self, const NotificationSession* other) {
-    self->vtbl = DAT_141ae7a98;
-    _InterlockedExchangeAdd64(&DAT_1433513f0, 1);
-    self->vtbl = DAT_141ae7aa0;
+    self->vtbl = bnet_Operation_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
+    self->vtbl = bnet_Operation_vftable;
     bnet::CopyShared(&self->session, &other->session);
     bnet::CopyShared(&self->userData, &other->userData);
 }

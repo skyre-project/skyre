@@ -15,7 +15,7 @@
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" void SkySound_Play(unsigned int* a1, float a2);  // 140410810
 extern "C" void Sky_ActivateWeatherSounds(Sky* a1, unsigned long long a2);  // 1404178d0
-extern "C" void sub_1404195d0(void* p);
+extern "C" void BSSimpleList_SkySound_dtor(void* p);  // 1404195d0
 extern "C" bool BSSoundHandle_Stop(int* self);  // 140cc96a0
 extern "C" bool BSSoundHandle_IsPlaying(int* p);  // 140cc96e0
 extern "C" bool BSSoundHandle_IsValid(int* self);  // 140cc9730
@@ -90,7 +90,7 @@ struct SoundList {  // BSSimpleList<SkySound*>
         sound = it;
     }
     __forceinline void Delete() {
-        sub_1404195d0(this);
+        BSSimpleList_SkySound_dtor(this);
         Free(this, sizeof(*this));
     }
     __forceinline void Clear() {

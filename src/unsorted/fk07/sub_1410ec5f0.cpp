@@ -1,4 +1,4 @@
-// name: InitDefaultParams  // src: GUESS (confidence: low) (writes default float constants and a 16-byte vector into a 0x21-byte struct, returns it)
+// name: hkpMoppCompilerInput::hkpMoppCompilerInput  // src: GUESS (confidence: high) (sets default fit tolerances and flags of the input that goes to hkpMoppUtility::buildCode)
 // sub_1410ec5f0: initializes a 0x21-byte parameter struct with default values
 #include <intrin.h>
 #include <stdint.h>

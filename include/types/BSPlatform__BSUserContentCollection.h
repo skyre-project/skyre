@@ -60,7 +60,7 @@ struct BSPlatform__BSUserContentCollection {
     SKD_METHOD BSPlatform__BSUserContentCollection* BSUserContentCollection_141274f70(); // sub_141274f70
     SKD_METHOD BSPlatform__BSUserContentCollection* sub_1412750d0(long long arg /* src: GUESS (low) */); // sub_1412750d0
     SKD_METHOD BSPlatform__BSUserContentCollection* BSUserContentCollectionDerived(long long a2); // sub_141275120
-    SKD_METHOD void Destruct_141275170();               // sub_141275170
+    SKD_METHOD void dtor();               // sub_141275170
 };
 
 static_assert(sizeof(BSPlatform__BSUserContentCollection) == 0x198, "BSPlatform__BSUserContentCollection layout");

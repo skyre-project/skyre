@@ -23,7 +23,7 @@ struct IAllocatorFunctor;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void sub_140603ce0(void* self);
+extern "C" void DestroyContentIdWithVersion(void* self);  // 140603ce0
 extern "C" bool sub_140603f30(void* a);
 extern "C" char sub_140611ac0(void* a1, void* a2);
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -94,7 +94,7 @@ extern "C" __int64 sub_1406116f0(void* reserved /* src: GUESS (low) */, clib::BS
                 BSPlatform_ContentId_dtor(&newRec);
                 inserted = 1;
             }
-            sub_140603ce0(&elem);
+            DestroyContentIdWithVersion(&elem);
             ++i;
         }
     }
@@ -104,7 +104,7 @@ extern "C" __int64 sub_1406116f0(void* reserved /* src: GUESS (low) */, clib::BS
             u64 cnt = lastCount;  // src: GUESS (medium) remaining elements to destroy
             char* p = base;  // src: GUESS (medium) element cursor
             do {
-                sub_140603ce0(p);
+                DestroyContentIdWithVersion(p);
                 p += 0x40;
                 --cnt;
             } while (cnt);

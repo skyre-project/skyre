@@ -1,4 +1,4 @@
-// name: RefreshSharedStringBuffer  // src: GUESS (confidence: low) (reallocates global buffer DAT_143210f18 via MemoryManager alloc/free, copies a source string, then c)
+// name: ClearMissingContentDownload  // src: GUESS (confidence: medium) (resets name, ContentId, progress and request id; used when a missing content download fails or is cancelled)
 // Refreshes the shared string buffer at DAT_143210f18 (length in DAT_143210f20), releasing the old buffer and calling sub_14125b000 at the end.
 #include <stddef.h>
 #include "types/MemoryManager.h"

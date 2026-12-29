@@ -20,7 +20,7 @@ struct Struct_1415cf8b0_entry {
 };
 static_assert(sizeof(Struct_1415cf8b0_entry) == 0x68, "Struct_1415cf8b0_entry layout");
 }
-extern "C" void* sub_1415cffd0(int, void*, int, unsigned int);
+extern "C" void* RequestMarketplaceCategoryItems(int, void*, int, unsigned int);  // 1415cffd0
 extern "C" unsigned int DAT_14369adc0;
 extern "C" char* DAT_14369adb0;
 
@@ -44,7 +44,7 @@ extern "C" void sub_1415cf8b0() {
             char* dispatchPtr = *(char**)(g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator + 8 * entryIndex);  // src: GUESS (low)
             if (entry->unk18 >= 0x10)
                 dispatchPtr = (char*)entry->unk00;  // inline buffer vs. heap pointer
-            sub_1415cffd0(entry->unk50, dispatchPtr, waitParam, entry->unk64);
+            RequestMarketplaceCategoryItems(entry->unk50, dispatchPtr, waitParam, entry->unk64);
         }
     }
 }

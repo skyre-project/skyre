@@ -20,7 +20,7 @@ extern "C" void* FixedString_FixedString_Move_0c6e0(bnet::FixedString<40>* self,
 extern "C" void FixedString_39_Append(bnet::FixedString<40>* self, const char* text, size_t length);  // 141270740: FixedString::Append
 extern "C" void FixedString_Append_70cc0(bnet::FixedString<64>* self, const char* text, size_t length);  // 141270cc0: FixedString::Append
 extern "C" TextBlock* std_vector_assign_c2460(TextBlock* self, TextBlock* other);  // 1413c2460: std::vector::operator=(vector&&)
-extern "C" void* sub_1413c24f0(AccountRecord* self, AccountRecord* other);  // move assignment
+extern "C" void* bnet_Account_ExternalAccount_assign(AccountRecord* self, AccountRecord* other);  // 1413c24f0: move assignment
 extern "C" void std_Move_backward_unchecked_AccountRecord_AccountRecord(AccountRecord* first, AccountRecord* last, AccountRecord* target, void* tag);  // 1413c0de0: std::_Move_backward_unchecked
 extern "C" void std_vector_dtor_6dce0(TextBlock* self);  // 14126dce0: ~FixedString<64>
 extern "C" void std_vector_dtor_6dbf0(TextBlock* self);  // 14126dbf0: ~FixedString<40>
@@ -64,7 +64,7 @@ extern "C" AccountRecord* sub_1413c0740(AccountRecord* first /* src: GUESS (high
                 MoveText(&hole->name, &before->name, FixedString_Append_70cc0);
                 hole = before;
             }
-            sub_1413c24f0(hole, &value);
+            bnet_Account_ExternalAccount_assign(hole, &value);
         }
         std_vector_dtor_6dce0((TextBlock*)&value.name);
         std_vector_dtor_6dbf0((TextBlock*)&value.value);

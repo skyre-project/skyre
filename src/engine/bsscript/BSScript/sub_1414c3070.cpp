@@ -56,7 +56,7 @@ struct Struct_1414c3070_args {
 static_assert(sizeof(Struct_1414c3070_args) == 0x10, "Struct_1414c3070_args layout");
 }
 
-extern "C" unsigned char sub_1414c8db0(void* obj, void* arg);
+extern "C" unsigned char BSTBTree_Insert(void* obj, void* arg);  // 1414c8db0
 extern "C" void BSScript_Stack_DumpDebugInfo_a0170(void* obj, void* slot, BSScript__ErrorLogger* arg);  // 1414a0170
 
 extern "C" unsigned int sub_1414c3070(BSTCommonStaticMessageQueue* self /* src: GUESS (medium) */, Struct_1414c3070_args* args /* src: GUESS (medium) */) {
@@ -75,7 +75,7 @@ extern "C" unsigned int sub_1414c3070(BSTCommonStaticMessageQueue* self /* src: 
             Struct_1414c3070_entry* entry = (Struct_1414c3070_entry*)((Struct_1414c3070_base_el*)base)[k].unk00;  // src: GUESS (medium)
             if (!entry->unk58) {  // only entries with zero busy count are processed
                 int state = entry->unk80;  // src: GUESS (low)
-                sub_1414c8db0((void*)args->unk00, &state);
+                BSTBTree_Insert((void*)args->unk00, &state);
                 BSScript_Stack_DumpDebugInfo_a0170(((Struct_1414c3070_base_el*)base)[k].unk00, (char*)&base->lock + 0x10 * k, (BSScript__ErrorLogger*)args->unk08);
             }
             head = (head + 1) & 0x7f;  // ring of 128 entries

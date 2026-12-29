@@ -1,4 +1,4 @@
-// name: ShutdownGlobalPointerArray  // src: GUESS (confidence: low) (destroys each element of a global pointer array, frees the buffer, zeroes its count, then runs two c)
+// name: DestroyParticleArrayExcludeList  // src: GUESS (confidence: high) (releases the strings of the static BGSParticleArrayAttach exclude list and frees the array)
 // Clears the global pointer array at DAT_1421a3d88 (count DAT_1421a3d98), then runs the two cleanup calls.
 #include <windows.h>
 

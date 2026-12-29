@@ -39,7 +39,7 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c240
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void ShiftSlotRunUpByOne(char* node, unsigned idx, unsigned count);  // 140211f40
-extern "C" long long sub_140210be0(char* dst, unsigned dstStart, char* src, unsigned srcStart, unsigned count);
+extern "C" long long BTreeNode_CopyKeysAndChildren(char* dst, unsigned dstStart, char* src, unsigned srcStart, unsigned count);  // 140210be0
 
 extern "C" char sub_140212400(Struct_140212400_rightNode* rightNode /* src: GUESS (medium) */, char* leftNode /* src: GUESS (medium) */, s64* key /* src: GUESS (medium) */, long long pendingChild /* src: GUESS (medium) */, unsigned insertIdx /* src: GUESS (medium) */, char* parentNode /* src: GUESS (medium) */, unsigned sepIdx /* src: GUESS (medium) */) {
     unsigned keyCount = rightNode->unk3FC;  // src: GUESS (medium)
@@ -74,7 +74,7 @@ extern "C" char sub_140212400(Struct_140212400_rightNode* rightNode /* src: GUES
         if ((unsigned)leftKeep <= insertIdx) {
             if ((int)leftKeep == (int)insertIdx) {
                 *sepSlot = *key;
-                sub_140210be0((char*)rightNode, 0, leftNode, leftKeep, shiftCount - 1);
+                BTreeNode_CopyKeysAndChildren((char*)rightNode, 0, leftNode, leftKeep, shiftCount - 1);
                 rightNode->unk1F0 = childSave;
             } else {
                 long long idxRight = insertIdx - (unsigned)leftKeep;  // src: GUESS (low)
@@ -82,14 +82,14 @@ extern "C" char sub_140212400(Struct_140212400_rightNode* rightNode /* src: GUES
                 crt_memcpy_s_0c240(parentNode + 8ll * sepIdx, 8, leftNode + 8 * leftKeep, 8);
                 long long upperIdx = (unsigned)(mid + 2);  // src: GUESS (low)
                 rightNode->unk1F0 = *(long long*)(leftNode + 8 * upperIdx + 0x1f0);
-                sub_140210be0((char*)rightNode, 0, leftNode, upperIdx, idxPrev);
+                BTreeNode_CopyKeysAndChildren((char*)rightNode, 0, leftNode, upperIdx, idxPrev);
                 ((long long*)rightNode)[idxPrev] = *key;
                 *(long long*)((char*)rightNode + 8 * idxRight + 0x1f0) = pendingChild;
-                sub_140210be0((char*)rightNode, idxRight, leftNode, insertIdx, 0x3e - insertIdx);
+                BTreeNode_CopyKeysAndChildren((char*)rightNode, idxRight, leftNode, insertIdx, 0x3e - insertIdx);
             }
             goto l20;
         }
-        sub_140210be0((char*)rightNode, 0, leftNode, leftKeep, shiftCount - 1);
+        BTreeNode_CopyKeysAndChildren((char*)rightNode, 0, leftNode, leftKeep, shiftCount - 1);
         rightNode->unk1F0 = *(long long*)(leftNode + 8 * leftKeep + 0x1f0);
         s64* midKey = (s64*)(leftNode + 8 * mid);  // src: GUESS (medium)
         if (sepSlot) {

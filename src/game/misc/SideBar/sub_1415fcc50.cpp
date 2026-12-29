@@ -25,9 +25,9 @@ typedef uint32_t u32;
 
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void sub_1415e6c50(void* self, MenuPageHost* arg);
+extern "C" void UI_bottomBar_Initialize(void* self, MenuPageHost* arg);  // 1415e6c50
 extern "C" void* UI_bottomBar_ctor(char* self, void* parent);  // 1415e6cf0
-extern "C" void sub_1415e7770(char* a, unsigned char b);
+extern "C" void UI_element_SetVisible(char* a, unsigned char b);  // 1415e7770
 extern "C" void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);  // 1415e7a50
 extern "C" void sub_1415ebed0(char* self, char* fn);
 extern "C" void UIFrame_InitLayout(UI_element* self, u32 mode);  // 1415ec240
@@ -127,7 +127,7 @@ extern "C" void sub_1415fcc50(SideBar* self /* src: GUESS (high) */, MenuPageHos
 
     Obj90A* headerPanel = new Obj90A(self);
     self->unk58 = headerPanel;
-    sub_1415e6c50(headerPanel, parent);
+    UI_bottomBar_Initialize(headerPanel, parent);
 
     self->vf11();
 

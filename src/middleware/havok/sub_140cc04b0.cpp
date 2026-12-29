@@ -11,7 +11,7 @@ extern "C" void* sub_140cc04b0(hkIArchive* self, void* a2, bool flag) {
     *(unsigned int*)&p->memSizeAndFlags = 0x1ffff;
     *(void**)p = hkIArchive_vftable;
     p->byteSwap = flag;
-    void* g = DAT_14325a8a0;
+    void* g = hkSingleton_hkFileSystem_s_instance;
     *(void**)&p->streamReader = (*(void* (**)(void*))(*(char**)g + 0x18))(g);
     return self;
 }

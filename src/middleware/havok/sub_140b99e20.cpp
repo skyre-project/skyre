@@ -99,7 +99,7 @@ extern "C" void sub_140b99e20(hkpMouseSpringAction* self, hkStepInfo* stepInfo) 
     hkMatrix3_setMul(tmpA, rHat, invInertia);
     hkMatrix3_setMul(tmpB, tmpA, rHat);
     hkMatrix3_sub(mass, tmpB);
-    if (hkMatrix3_invert(mass, DAT_1419f6ab8) != 0) return;
+    if (hkMatrix3_invert(mass, kFloat_1em7) != 0) return;
 
     __m128 damp = _mm_load_ss(&self->objectDamping);
     linVel = _mm_mul_ps(_mm_shuffle_ps(damp, damp, 0), *(__m128*)(*(unsigned char(*)[16])((Struct_140b99e20_body_2*)body)->unk230));

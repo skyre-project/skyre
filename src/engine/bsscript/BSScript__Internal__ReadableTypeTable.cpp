@@ -99,15 +99,15 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExit_BSFixedString_41290();  // 141741290
-extern "C" unsigned char sub_1414aea00(void* a, void* b, volatile long** out);
+extern "C" unsigned char BSScript_Internal_ReadableTypeTable_FindType(void* a, void* b, volatile long** out);  // 1414aea00
 extern "C" unsigned char sub_1414af250(void* self, unsigned int n);
 extern "C" unsigned char BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(void** a, void* b, void* c);  // 1414ac550
-extern "C" void sub_1414af1d0(volatile long* p);
+extern "C" void BSScript_Internal_ReadableTypeTable_ReleaseType(volatile long* p);  // 1414af1d0
 namespace {
 struct RefGuard {
     volatile long* p;
     RefGuard() : p(nullptr) {}
-    ~RefGuard() { sub_1414af1d0(p); }
+    ~RefGuard() { BSScript_Internal_ReadableTypeTable_ReleaseType(p); }
 };
 }
 namespace {
@@ -144,7 +144,7 @@ extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsi
 namespace {
 struct Cl {
     __int64 p;
-    __forceinline ~Cl() { ((void (*)(void* p))sub_1414af1d0)((void*)p); }
+    __forceinline ~Cl() { ((void (*)(void* p))BSScript_Internal_ReadableTypeTable_ReleaseType)((void*)p); }
 };
 }
 namespace {
@@ -199,7 +199,7 @@ unsigned char BSScript__Internal__ReadableTypeTable::GetTypeIndexArray(void* ctx
     volatile long* outRef = nullptr;  // src: GUESS (medium) mirror of cur passed to lookup
     unsigned char result = 0;  // src: GUESS (high) return value
     if (*owner) {
-        unsigned char found = sub_1414aea00(*owner, ctx, &outRef);  // src: GUESS (medium)
+        unsigned char found = BSScript_Internal_ReadableTypeTable_FindType(*owner, ctx, &outRef);  // src: GUESS (medium)
         cur = (Struct_1414ac250_cur*)outRef;
         if (!found || !outRef)
             goto L13;
@@ -242,7 +242,7 @@ unsigned char BSScript__Internal__ReadableTypeTable::GetTypeIndexArray(void* ctx
                     if (next)
                         _InterlockedIncrement(next);
                     outRef = next;
-                    sub_1414af1d0(prev);
+                    BSScript_Internal_ReadableTypeTable_ReleaseType(prev);
                 }
                 if (!cur)
                     goto L13;
@@ -281,7 +281,7 @@ unsigned char BSScript__Internal__ReadableTypeTable::BuildTypeIndexArrayRecursiv
     unsigned char result = 0;  // src: GUESS (high) — returned success flag
     ptrdiff_t k = (long long)*keyPtr;  // src: GUESS (medium) — key value read from keyPtr
     if (k) {
-        unsigned char found_ok = ((bool (*)(void* key, void* a, void* out))sub_1414aea00)((void*)k, (void*)outerKey, &found);  // src: GUESS (medium)
+        unsigned char found_ok = ((bool (*)(void* key, void* a, void* out))BSScript_Internal_ReadableTypeTable_FindType)((void*)k, (void*)outerKey, &found);  // src: GUESS (medium)
         node = found;
         guard.p = (__int64)node;
         if (found_ok && node &&

@@ -24,7 +24,7 @@ extern "C" void* sub_140e18950(GFxFontDataCompactedGfx* self, int flags) {
     void* r = (void*)p->pTextureGlyphData;
     if (r)
         GRefCountNTSImpl_Release(r);
-    (*(void**)p) = DAT_141a3de90;
+    (*(void**)p) = GFxFont_vftable;
     GRefCountImplCore_dtor_f3100((void**)p);
     if (flags & 1) {
         if (!(flags & 4)) {

@@ -79,8 +79,8 @@ extern "C" long long sub_1405b3080(Struct_140572d50* object /* src: GUESS (low) 
             GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, str_contentId, (char*)&f.v17,
                                                (object->unk08 & 0x8f) == 8);
             const char* v3 = str_Empty_19;
-            if (DAT_143211208)
-                v3 = (const char*)DAT_143211208;
+            if (g_strModsStagingPath)
+                v3 = (const char*)g_strModsStagingPath;
             if (ContentMenu_StartDownloadOfObject(g_ContentMenu, object, 7, v3)) {
                 f.v14 = 0;
                 f.v15 = 3;

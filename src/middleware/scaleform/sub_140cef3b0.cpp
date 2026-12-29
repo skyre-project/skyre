@@ -115,7 +115,7 @@ static __forceinline ButtonEvent* FindButton(InputEvent* events, unsigned device
 // The modifier key has done its work; its own event starts again, so that it does not mean something by itself at the same time.
 static __forceinline void RestartModifier(ButtonEvent* modifier, bool isKeyDown) {
     if (!isKeyDown) {
-        SetUserEvent(modifier, &DAT_143275788);
+        SetUserEvent(modifier, &ControlMap_MapEvents_strSkip);
         return;
     }
     clib::BSFixedString name;
@@ -174,21 +174,21 @@ static __forceinline void MapEvent(const Controls* self, const InputContext* con
         mapping.isLinked = found.isLinked;
         mapping.unk0E = found.unk0E;
         mapping.groups = found.groups;
-        SetUserEvent(event, IsEnabled(self, device, mapping.groups) ? &mapping.eventId : &DAT_143275788);
+        SetUserEvent(event, IsEnabled(self, device, mapping.groups) ? &mapping.eventId : &ControlMap_MapEvents_strSkip);
     }
     BSFixedString_Release(&mapping.eventId);
 }
 
 extern "C" void sub_140cef3b0(Controls* self, InputEvent* events) {
     InitStaticOnce(&DAT_143275790, [] {
-        BSFixedString_ctor_b0f90(&DAT_143275788, "Skip");
+        BSFixedString_ctor_b0f90(&ControlMap_MapEvents_strSkip, "Skip");
         crt_atexit(BSFixedString_Release_On_b12b0);
     });
 
     for (InputEvent* event = events; event; event = event->next) {
         if (event->eventType == kDeviceConnect)
             self->isKeyboardMouseIgnored = ((DeviceConnectEvent*)event)->isConnected;
-        if (!event->HasIDCode() || UserEventOf(event)->data == DAT_143275788.data)
+        if (!event->HasIDCode() || UserEventOf(event)->data == ControlMap_MapEvents_strSkip.data)
             continue;
         const int* context = self->contextStackSize ? self->contextStack + (self->contextStackSize - 1) : nullptr;
         while (BSFixedString_length(UserEventOf(event)) == 0 && context != (self->contextStackSize ? self->contextStack - 1 : nullptr)) {
@@ -199,7 +199,7 @@ extern "C" void sub_140cef3b0(Controls* self, InputEvent* events) {
     }
 
     for (InputEvent* event = events; event; event = event->next) {
-        if (UserEventOf(event)->data != DAT_143275788.data)
+        if (UserEventOf(event)->data != ControlMap_MapEvents_strSkip.data)
             continue;
         InitStaticOnce(&PathFollowerStatePlayIdle_LoadGame_guard, [] {
             BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);

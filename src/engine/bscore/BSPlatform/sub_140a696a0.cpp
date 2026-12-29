@@ -105,13 +105,13 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char DAT_141b58020;
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" long long sub_140a6a940(char* a1);
+extern "C" long long RefreshActivePlugins(char* a1);  // 140a6a940
 extern "C" char BSTArrayBase_CopyAssign(void* p1, void* p2);  // 140a6bbb0
-extern "C" void sub_140a76bb0(Struct_140a6b3e0* a1, char** a2, char a3);
+extern "C" void RemoveInstalledContentEntry(Struct_140a6b3e0* a1, char** a2, char a3);  // 140a76bb0
 extern "C" Struct_140a68fd0* FindEntryByNameAndId(void* a1, void* a2);  // 140a76d00
 extern "C" Struct_140a762e0* sub_140a76dd0(const char* String2, void* a2);
 extern "C" unsigned AppendMatchingStrings(const char* a1, void* a2, void* a3);  // 140a76f60
-extern "C" char sub_140a77390(Struct_140a762e0* a1, char a2);
+extern "C" char SetContentEntryEnabled(Struct_140a762e0* a1, char a2);  // 140a77390
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -199,7 +199,7 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
             if (found) {
                 char flag = inElem->unk30;
                 if ((char)found->unkA9 != flag) {
-                    sub_140a77390(found, flag);
+                    SetContentEntryEnabled(found, flag);
                     changed = 1;
                 }
                 if (!found->unkAC && found->unkA9)
@@ -270,7 +270,7 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
                 if (pos1 != 0xFFFFFFFF)
                     arrNew.data[pos1] = item;
 
-                sub_140a76bb0((Struct_140a6b3e0*)item, (char**)&arrOld, 0);
+                RemoveInstalledContentEntry((Struct_140a6b3e0*)item, (char**)&arrOld, 0);
 
                 PtrArray subArr;
                 BSTArrayHeapAllocator_ctor((char*)&subArr.data);
@@ -287,7 +287,7 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
                         func2.vtbl = vtbl_1417e1408;
                         if (pos2 != 0xFFFFFFFF)
                             arrNew.data[pos2] = subItem;
-                        sub_140a76bb0(subItem, (char**)&arrOld, 0);
+                        RemoveInstalledContentEntry(subItem, (char**)&arrOld, 0);
                     }
                 }
 
@@ -305,7 +305,7 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
     if (arrOld.size) {
         for (uint32_t j = 0; j < arrOld.size; ++j) {
             Struct_140a762e0* remItem = (Struct_140a762e0*)(arrOld.data[j]);
-            sub_140a77390(remItem, 0);
+            SetContentEntryEnabled(remItem, 0);
             IAllocatorFunctor func3;
             func3.vtbl = vtbl_1417e16e8;
             func3.alloc = &arrNew.data;
@@ -321,7 +321,7 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
         listPtr->unk10 = 0;
     }
     BSTArrayBase_CopyAssign(&arrNew, listPtr);
-    sub_140a6a940((char*)self);
+    RefreshActivePlugins((char*)self);
 
     if (arrOld.data) {
         BSTArrayHeapAllocator_Deallocate((void**)&arrOld.data);

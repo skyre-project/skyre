@@ -2,6 +2,7 @@
 // Makes an id from a file: only its name counts.
 #include <string.h>
 #include "bs_game_types.h"
+#include "global_names.h"
 
 struct ContentId {
     unsigned kind;                      // 00
@@ -16,7 +17,7 @@ extern "C" void BSPlatform_MakeContentFolder(ContentId* self, unsigned version, 
 extern "C" void sub_14125af80(ContentId* self, unsigned kind, const char* path) {
     self->kind = kind;
     self->version = 0;
-    const char* separator = strrchr(path, *DAT_1420d4e20);
+    const char* separator = strrchr(path, *g_pszContentIdSeparator);
     BSString_Set_0d710(&self->text, separator ? separator + 1 : path, 0);
     BSPlatform_MakeContentFolder(self, self->version, TextOf(self->text.text), &self->key);
 }

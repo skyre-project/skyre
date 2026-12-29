@@ -16,7 +16,7 @@ extern "C" char DAT_143351620[];
 extern "C" char* DAT_1431e0138;
 
 extern "C" char sub_14129bd70(void* a1, char** a2) {
-    char* rbx = DAT_143351620 + 0xC;
+    char* rbx = g_BSPlatform_MarketplaceCuratedListIds + 0xC;
     unsigned i = 0;
     for (;;) {
         if (*(unsigned*)(rbx - 4) == BSPlatform_GetPlatformKind(a1)) {
@@ -30,6 +30,6 @@ extern "C" char sub_14129bd70(void* a1, char** a2) {
         if (i >= 0xC)
             return 0;
     }
-    BSFixedString_assign_b11e0(a2, (char**)(DAT_143351620 + i * 16));
+    BSFixedString_assign_b11e0(a2, (char**)(g_BSPlatform_MarketplaceCuratedListIds + i * 16));
     return 1;
 }

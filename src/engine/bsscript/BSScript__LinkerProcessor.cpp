@@ -105,7 +105,7 @@ extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
 extern "C" unsigned long long BSScript_ObjectTypeInfo_Clear(char* a1, char a2);  // 141493250
 extern "C" void BSScript_ObjectTypeInfo_CopyFromLinkedData(char* a1, char* a2, u64 a3);  // 141493850
-extern "C" void sub_1414a1360(char* a1);
+extern "C" void BSTScatterTableBase_dtor_a1360(char* a1);  // 1414a1360
 extern "C" char UserFlagTable_InsertOrAssign_a7760(char* tbl, unsigned long long* key, unsigned char* val, void* dummy);  // 1414a7760
 extern "C" bool BSTHashMap_Insert_c5840(Map* m, void** key, long** val, void* dummy);  // 1414c5840
 extern "C" unsigned char BSTHashMap_GetAt_ca0d0(char* self, unsigned long long* a2, volatile long** a3);  // 1414ca0d0
@@ -157,7 +157,7 @@ struct StateObj {
     char v76[0x28];                     // +0x1B8 (rsp+0x1F8)
 };
 
-// UnlinkedTypes::Object (0x1D0, built by sub_1414e2f40). Retail reads a qword at +0x5C (rbp+0x18C), so the
+// UnlinkedTypes::ctor (0x1D0, built by sub_1414e2f40). Retail reads a qword at +0x5C (rbp+0x18C), so the
 // field there is only 4-aligned: pack(4) keeps every member at its retail offset (natural alignment padded
 // v79 to +0x60 and shifted v82/v83/v84 by 4 -> sub_1414df3e0 got +0x90 and v83 read the f98 dword + padding).
 #pragma pack(push, 4)
@@ -505,8 +505,8 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
         BSScript_Array_Clear(st.v68);
         BSScript_Array_Clear(st.v66);
         BSScrapArray_Clear_e33d0(st.v65);
-        sub_1414a1360(st.v64);
-        sub_1414a1360(st.v63);
+        BSTScatterTableBase_dtor_a1360(st.v64);
+        BSTScatterTableBase_dtor_a1360(st.v63);
         BSScrapArray_Clear_e3490(st.v62);
         BSFixedString_Release((clib::BSFixedString*)st.v61);
         BSScrapHashMap_Clear_dc520(st.v56);

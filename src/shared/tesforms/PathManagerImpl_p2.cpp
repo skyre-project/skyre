@@ -99,7 +99,7 @@ struct MapEntry {
 };
 }
 
-// sub_1411f6910  name: PathManagerImpl::FlushPendingEntries  // src: GUESS (confidence: low) (drains a 16-byte entry array under a recursive lock, then erases pending object keys from a hash map)
+// sub_1411f6910  name: PathManagerImpl::ProcessTaskletMessages  // src: LE_MAP (matched by reading the code, confidence: high: drains the array of type and task data messages, then forgets the finished tasks; LE map name)
 // sub_1411f6910 -- flush finished entries: under the recursive lock at self+8, rebuild the pending list at
 // self+0x10c8 from the 16-byte entry array at self+0x10 (state <= 1 with an object -> push a new reference),
 // then release and clear the entry array; under the write lock at self+0x1090 erase every pending object's key

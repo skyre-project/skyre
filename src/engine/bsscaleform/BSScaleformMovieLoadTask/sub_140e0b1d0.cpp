@@ -47,7 +47,7 @@ extern "C" unsigned short GFxLoadProcess_ReadU16(void* self);  // 140d4faa0
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" unsigned int GFxLoadProcess_ReadU32(void* a1);  // 140e0ec50
 extern "C" long long GFxLogBase_GFxLoadProcess_LogError(long long a1, const char* a2, ...);  // 140e0ebb0
-extern "C" unsigned long long sub_140df9620(void* a, const void* b);
+extern "C" unsigned long long GFxLoadStates_GetBindImageCreator(void* a, const void* b);  // 140df9620
 extern "C" GMemoryHeap* GFxMovieDataDef_LoadTaskData_GetImageHeap(void* self);  // 140d80510
 extern "C" int GFxStream_SyncFileStream(GFxStream* self);  // 140d79d80
 extern "C" long long GFxStream_SetPosition(GFxStream* a1, int a2);  // 140d79cc0
@@ -57,6 +57,7 @@ extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// sub_140df9620  name: GFxLoadStates::GetBindImageCreator  // src: GUESS (confidence: medium) (returns the bind states' image creator unless a load flag or the creator says to keep image data)
 extern "C" void sub_140e0b1d0(Struct_140e0ec50* self /* src: GUESS (medium) */) {
     unsigned int charId = GFxLoadProcess_ReadU16(self);  // src: GUESS (medium)
     Struct_140e0b1d0_primaryStream* primaryStream = (Struct_140e0b1d0_primaryStream*)self->unk3E8;  // src: GUESS (medium)
@@ -85,7 +86,7 @@ extern "C" void sub_140e0b1d0(Struct_140e0ec50* self /* src: GUESS (medium) */) 
             GFxLogBase_GFxLoadProcess_LogError((long long)&self->unk20[0], "Error: Jpeg System is not installed - can't load jpeg image data\n");
         } else {
             GMemoryHeap* heap;  // src: GUESS (medium)
-            if (sub_140df9620(stateHolder, (char*)(uintptr_t)self->unk340)) {
+            if (GFxLoadStates_GetBindImageCreator(stateHolder, (char*)(uintptr_t)self->unk340)) {
                 heap = GMemory_pGlobalHeap;
             } else {
                 heap = GFxMovieDataDef_LoadTaskData_GetImageHeap(self->unk38);

@@ -1,4 +1,4 @@
-// name: ForwardToVirtual88  // src: GUESS (confidence: low) (thin thunk: loads target, calls its vtable slot +0x88 with arg1 and a2)
+// name: hkDataObject::Value::operator=  // src: GUESS (confidence: high) (calls the object's int assign slot with the member name; used for int and byte members)
 // sub_140c5aa80: forwards (this->p0, this->p1, arg) to vfunc +0x88 on this->p0
 #include "types/hkDataObjectImpl.h"
 #include <stdint.h>

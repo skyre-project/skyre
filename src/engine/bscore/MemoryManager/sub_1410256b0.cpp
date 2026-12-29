@@ -5,7 +5,7 @@
 #include "skd_ints.h"
 
 extern "C" void DirectX_ComputePitch(int a1, unsigned long long a2, unsigned long long a3, void* a4, void* a5, unsigned int a6);  // 1410203a0
-extern "C" long long sub_141025b60(void* a1);
+extern "C" long long DirectX_SetAlphaChannelToOpaque(void* a1);  // 141025b60
 
 namespace {
 struct Image {
@@ -76,7 +76,7 @@ extern "C" int32_t sub_1410256b0(const uint8_t* src /* src: GUESS (medium) */, s
         }
 
         if (!nonZeroAlpha) {
-            int32_t hr = sub_141025b60(img);  // src: GUESS (medium)
+            int32_t hr = DirectX_SetAlphaChannelToOpaque(img);  // src: GUESS (medium)
             if (hr < 0)
                 return hr;
         }
@@ -118,7 +118,7 @@ extern "C" int32_t sub_1410256b0(const uint8_t* src /* src: GUESS (medium) */, s
         }
 
         if (!nonZeroAlpha) {
-            int32_t hr = sub_141025b60(img);  // src: GUESS (medium)
+            int32_t hr = DirectX_SetAlphaChannelToOpaque(img);  // src: GUESS (medium)
             if (hr < 0)
                 return hr;
         }

@@ -4,11 +4,11 @@
 #include <intrin.h>
 #include <windows.h>
 #include "types/_nested.h"
-extern "C" void BSScript_Array_Clear(void* p);
-extern "C" void sub_1414a1360(void* p);
-extern "C" void BSScrapArray_Clear_e3490(void* p);
-extern "C" void BSScrapArray_Clear_e33d0(void* p);
-extern "C" void SkyrimScript_ObjectBindPolicy_ClearAttachedTable(void* p);
+extern "C" void BSScript_Array_Clear(void* p);  // 1414e3300
+extern "C" void BSTScatterTableBase_dtor_a1360(void* p);  // 1414a1360
+extern "C" void BSScrapArray_Clear_e3490(void* p);  // 1414e3490
+extern "C" void BSScrapArray_Clear_e33d0(void* p);  // 1414e33d0
+extern "C" void SkyrimScript_ObjectBindPolicy_ClearAttachedTable(void* p);  // 1409bffc0
 struct BSScript__ObjectTypeInfo;
 struct ScrapHeap;
 namespace {
@@ -30,12 +30,12 @@ static_assert(sizeof(Struct_1414de1d0_table) == 0x18, "Struct_1414de1d0_table la
 }
 namespace {
 }
-extern "C" void BSScrapArray_Clear_e3260(void* p);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void BSScrapHashMap_Clear_dc520(void* t) noexcept;
-extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);
-extern "C" void operator_delete_sized(void*, unsigned long long);
-extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);
+extern "C" void BSScrapArray_Clear_e3260(void* p);  // 1414e3260
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void BSScrapHashMap_Clear_dc520(void* t) noexcept;  // 1414dc520
+extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);  // 140cdfc60
 // 140cdfc60
 namespace {
 __forceinline void call_eb(char* p) { BSFixedString_Release(p); }
@@ -79,8 +79,8 @@ void BSScript__Internal__LinkedType::Destruct_1414de1d0() {
     BSScript_Array_Clear(&self->emptyState);
     BSScript_Array_Clear(&self->staticFunctions);
     BSScrapArray_Clear_e33d0(&self->properties);
-    sub_1414a1360(&self->variableOrder);
-    sub_1414a1360(&self->variablesFlags);
+    BSTScatterTableBase_dtor_a1360(&self->variableOrder);
+    BSTScatterTableBase_dtor_a1360(&self->variablesFlags);
     BSScrapArray_Clear_e3490(&self->variablesTypes);
     call_eb((char*)&self->unk50);
     BSScrapHashMap_Clear_dc520(&self->userFlagCrossRef);

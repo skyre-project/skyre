@@ -3,6 +3,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a2e370.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d85800_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -34,8 +35,8 @@ extern "C" GVClass_141a2e370* sub_140d85800(char* a1, GASEnvironment* a2) {
     GVClass_141a2e370* v = (GVClass_141a2e370*)(*(char* (**)(char*, int, int))(*(char**)obj + 0x50))(obj, 0x70, 0);
     if (v) {
         GASObject_ctor_10f50(v, a2);
-        *(char**)v = DAT_141a2e370;
-        v->objectInterfaceVtable = DAT_141a2e3e0;
+        *(char**)v = GASMovieClipLoader_vftable;
+        v->objectInterfaceVtable = GASMovieClipLoader_vftable_GASObjectInterface;
         v->unk68 = 0;
         unsigned long long r = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 0x1d);
         (*(void (**)(char*, char*, unsigned long long))((Struct_140d85800_unk20*)v->objectInterfaceVtable)->unk68)((char*)&v->objectInterfaceVtable, (char*)&a2->StringContext_pContext, r);

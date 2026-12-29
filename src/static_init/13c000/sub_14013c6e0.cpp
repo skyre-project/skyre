@@ -1,4 +1,4 @@
-// name: DestroyRecordRange  // src: GUESS (confidence: low) (loops 0x58-stride records, frees each buffer at +0x28 begin/end at +0x38, nulls the three pointers; )
+// name: UI_MarkdownText::DestroyRecordRange  // src: GUESS (confidence: medium) (frees the inner vector of each 0x58-byte record; the class's destructor and clear function call it)
 // sub_14013c6e0 (SkyrimSE.exe 1.7.104.0): range teardown of 0x58-stride records (begin/end at +0x28/+0x38)
 #include <stddef.h>
 

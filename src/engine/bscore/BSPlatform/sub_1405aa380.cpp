@@ -44,9 +44,9 @@ struct Struct_1405aa380_vector {
 static_assert(sizeof(Struct_1405aa380_vector) == 0x18, "Struct_1405aa380_vector layout");
 }
 
-extern "C" bool sub_140591b80(int code);
-extern "C" long long sub_140586e50(void* self);
-extern "C" void sub_1415bb460(unsigned int event, void* arguments, unsigned int unk);
+extern "C" bool BSPlatform_IsErrorResult(int code);  // 140591b80
+extern "C" long long UpdateMarketplaceCollection(void* self);  // 140586e50
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int event, void* arguments, unsigned int unk);  // 1415bb460
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 namespace {
@@ -79,20 +79,20 @@ static __forceinline void FreeVector(Struct_1405aa380_vector* vec) {
 }
 
 extern "C" bool sub_1405aa380(Struct_1405aa380_event* event /* src: GUESS (high) */) {
-    if (sub_140591b80(event->object->code)) {
+    if (BSPlatform_IsErrorResult(event->object->code)) {
         ReleaseShared(event->control);
         return false;
     }
 
     unsigned int code = event->object->code;
     if (code == 0) {
-        sub_140586e50(event->object->unk38);
+        UpdateMarketplaceCollection(event->object->unk38);
     } else {
         Struct_1405aa380_vector arguments;
         arguments.first = nullptr;
         arguments.last = nullptr;
         arguments.end = nullptr;
-        sub_1415bb460(0x3B, &arguments, code == 0x91 ? 0xFFFFFFFCu : 0xFFFFFFF8u);
+        BSPlatform_DispatchListenerEvent(0x3B, &arguments, code == 0x91 ? 0xFFFFFFFCu : 0xFFFFFFF8u);
         FreeVector(&arguments);
     }
 

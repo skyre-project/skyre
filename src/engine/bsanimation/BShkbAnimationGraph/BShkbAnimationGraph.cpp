@@ -625,7 +625,7 @@ struct RefObj_140bc9cf0;
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a1, void* a2);  // 140aa3a70
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
 extern "C" void hkbCharacter_dtor_d7500(char* self);  // 140ad7500
-extern "C" void sub_140bc8620(char* base, long long p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
 extern "C" void BShkbAnimationGraph_KillNonTransControllers(char* a1);  // 140bcbea0
 extern "C" void BSTSmallArray_hkRefPtr_hkReferencedObject_1_dtor(int* a1);  // 140bd7e80
 extern "C" long long BSTEventSource_dtor(char* a1);  // 140bd7fd0
@@ -742,7 +742,7 @@ struct M1F8 {
                 if (observed == 0x30000001) {
                     observed = _InterlockedCompareExchange(&node->rc, 0x40000000, 0x30000001);
                     if (observed == 0x30000001) {
-                        sub_140bc8620((char*)base->unk1F8, (long long)node, *(unsigned int*)&base->unk228 + 1);
+                        BSResource_EntryQueue_Push_c8620((char*)base->unk1F8, (long long)node, *(unsigned int*)&base->unk228 + 1);
                         break;
                     }
                 } else {
@@ -1081,7 +1081,7 @@ extern "C" long long* hkpWorld_addAction(hkpWorld* self, long long* o);  // 140b
 extern "C" __int64 hkpConstraintInstance_setEnabled(hkpConstraintInstance* self, bool flag);  // 140b64290
 extern "C" void* hkpConstraintInstance_isEnabled(void* p1, unsigned char* p2);  // 140b642c0
 extern "C" void sub_140c40e30(char* a);
-extern "C" void sub_140c40e50(char* a, float b);
+extern "C" void hkpEaseConstraintsAction_restoreConstraints(char* a, float b);  // 140c40e50
 extern "C" void* hkpEasePenetrationAction_ctor(char* a1, char* a2, float a3);  // 140c42200
 extern "C" void* hkpSafeEaseConstraintsAction_ctor(void* a1, ArrData* a2, unsigned int a3);  // 1410a0350
 namespace {
@@ -2525,7 +2525,7 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
     Opaque_140bd4870_obj70* obj70 = (Opaque_140bd4870_obj70*)hkpSafeEaseConstraintsAction_ctor(raw70, &arr, 0);
     hkpWorld_addAction(havokWorld, (long long*)obj70);
     sub_140c40e30((char*)obj70);
-    sub_140c40e50((char*)obj70, dt);
+    hkpEaseConstraintsAction_restoreConstraints((char*)obj70, dt);
     hkReferencedObject_RemoveReference((RefObj*)obj70);
 }
 

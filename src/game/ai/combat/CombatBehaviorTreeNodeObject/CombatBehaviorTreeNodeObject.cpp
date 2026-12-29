@@ -445,7 +445,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" Struct_14055f110* ByteBuffer_ReserveAdvance(void** self, Struct_14055f110* out, unsigned n);
 extern "C" long long CombatBehaviorFallbackSelector_NextChildSelector_Enter(long long a);  // 14055f210
 extern "C" void* CombatBehaviorThread_TryExecuteCombatAnimation(void* p);  // 14055dfa0
-extern "C" void sub_140874bc0(void* a, void* out);
+extern "C" void CombatBehaviorStack_Allocate(void* a, void* out);  // 140874bc0
 extern "C" __int64 CombatBehaviorParallel_Enter(void* p);  // 140870250
 extern "C" char* BSTArrayBase_ctor(char* obj /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* obj /* src: GUESS (low) */);  // 140ce0cb0
@@ -677,7 +677,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorParallel(CombatBehaviorTreeNodeObject* apThread /* name src: FO4_PDB */) {
     SKD_FN(140874f00);
     char buf[24];  // scratch output for sub_140874bc0 (src: GUESS (low))
-    sub_140874bc0(apThread, buf);  // src: GUESS (low)
+    CombatBehaviorStack_Allocate(apThread, buf);  // src: GUESS (low)
     // [self] is the vtable pointer; add the uint32 stored at self+0x120
     return CombatBehaviorParallel_Enter(*(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120);
 }

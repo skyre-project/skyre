@@ -31,7 +31,7 @@ struct VecStr {
 extern "C" char DAT_1420bce00[];
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_14325cbc0[];
-extern "C" long long sub_140aefb90(void* a1, void* a2, void* a3, unsigned a4, void* a5);
+extern "C" long long hkbUtils_collectNodesByClass(void* a1, void* a2, void* a3, unsigned a4, void* a5);  // 140aefb90
 extern "C" void* hkStringBuf_ctor_ad370(char* self, const char* src);  // 140aad370
 extern "C" int hkStringBuf_lastIndexOf_ad8d0(char* self, char ch, int a, int b);  // 140aad8d0
 extern "C" void hkStringBuf_slice(char* self, unsigned long long a, int idx);  // 140aae290
@@ -45,7 +45,7 @@ extern "C" void sub_140b2c7a0(void* node /* name src: FO4_PDB */, void* referenc
     arr.data = 0;
     arr.count = 0;
     arr.cap = 0x80000000;
-    sub_140aefb90(hkbBehaviorReferenceGeneratorClass, node, 0, 6, &arr);
+    hkbUtils_collectNodesByClass(hkbBehaviorReferenceGeneratorClass, node, 0, 6, &arr);
     int i = 0;
     if (arr.count > 0) {
         unsigned long long off = 0;

@@ -35,7 +35,6 @@ extern "C" __declspec(dllimport) int connect(unsigned long long, const void*, in
 extern "C" __declspec(dllimport) int WSAGetLastError(void);
 
 // sub_140abb370  name: hkIsDigit  // src: COMMUNITY (CrashLogger; the code agrees: returns whether character is between '0' and '9')
-// sub_140abb370  name: hkIsDigit  // src: COMMUNITY (CrashLogger; the code agrees: returns whether character is between '0' and '9')
 extern "C" int sub_140abac00(hkBsdSocket* a1, const char* a2, unsigned short a3) {
     SockAddrX name;
     char v11;

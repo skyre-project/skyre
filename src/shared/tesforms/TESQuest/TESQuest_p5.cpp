@@ -294,7 +294,7 @@ extern "C" long long sub_1403dc700(char* a1, unsigned char a2, char** a3);
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
 extern "C" char* BaseExtraList_GetComponentByTypeId(char* self, int id);  // 1401571c0
-extern "C" unsigned sub_1403deaf0(char* a1, char* a2);
+extern "C" unsigned CheckRefAgainstConditionsFunc_operator(char* a1, char* a2);  // 1403deaf0
 extern "C" char TESCondition_Compare(TESCondition* a, char* b);  // 1404a6ba0
 extern "C" char BGSLocation_FinishLoadingLocation_9bd10(char* a1, char* a2);  // 14029bd10
 extern "C" char BSTArray_QuestAliasRecord_Assign(char* a1, char* a2);  // 1403db740
@@ -492,7 +492,7 @@ struct Opaque_1403e0760_context;
 // Opaque_1403e0760_callback: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403e0760_callback;
 extern "C" void ClearLinkedList_e0760(void* a1, Opaque_1403e0760_callback* a2, Opaque_1403e0760_context* a3);
-extern "C" void* sub_1403e1560(char* a1);
+extern "C" void* TESQuestStage_dtor(char* a1);  // 1403e1560
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 // Local list node view over the BSSimpleList-style chain  // src: GUESS (medium)
@@ -572,7 +572,7 @@ static_assert(sizeof(Struct_1403d2d10_entry) == 0x10, "Struct_1403d2d10_entry la
 extern "C" void BSTScatterTable_NoOpFunctor();  // 140294250
 extern "C" unsigned int ConditionCheckParams_Clear(char* a);  // 1404a67c0
 extern "C" void TESQuest_ClearPartialAliasFill(void*);  // 1403d4830
-extern "C" void sub_1403df4c0();
+extern "C" void ClearConditionsCache();  // 1403df4c0
 extern "C" char DAT_1431e05a8[];
 extern "C" char DAT_1431e07e0[];
 extern "C" char DAT_1431e07e8[];
@@ -634,7 +634,7 @@ extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void BSTHashMap_Insert_13ed0(long long, unsigned*, long long*, int*);  // 140313ed0
 extern "C" void BGSQuestInstanceText_UpdateValueForAlias(long long, long long, TESQuest*);  // 140399ad0
-extern "C" void sub_1403db930(long long, unsigned*);
+extern "C" void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach(long long, unsigned*);  // 1403db930
 extern "C" long long DAT_1431e0190;
 extern "C" char DAT_14209cc30[];
 extern "C" long long DAT_14209cc40;
@@ -1009,8 +1009,8 @@ struct Struct_1403d0f00_entry {
 };
 static_assert(sizeof(Struct_1403d0f00_entry) == 0x20, "Struct_1403d0f00_entry layout");
 }
-extern "C" void* sub_140385470(void** a1, void* (*a2)(void*, unsigned long long), unsigned long long a3);
-extern "C" void* sub_140395320(void* a1);
+extern "C" void* BSSimpleList_TESQuestStageItem_RemoveAll(void** a1, void* (*a2)(void*, unsigned long long), unsigned long long a3);  // 140385470
+extern "C" void* BSSimpleList_TESQuest_dtor(void* a1);  // 140395320
 namespace {
 
 struct Node_1403d0f00 {
@@ -1041,7 +1041,7 @@ struct SeenList {
             do {
                 Node_1403d0f00* nxt = cur->next;
                 cur->next = nullptr;
-                sub_140395320(cur);
+                BSSimpleList_TESQuest_dtor(cur);
                 operator_delete_sized((__int64)cur);
                 cur = nxt;
             } while (cur);
@@ -1537,7 +1537,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                             TESForm* lref = 0;
                             BSPointerHandleManagerInterface_GetSmartPointer(&lh, (char**)&lref);
                             if (lref)
-                                rc = sub_1403deaf0((char*)&f, (char*)lref);
+                                rc = CheckRefAgainstConditionsFunc_operator((char*)&f, (char*)lref);
                             ReleaseRef((char*)lref);
                         }
                         ++it;
@@ -1989,7 +1989,7 @@ void TESQuest::RemoveListEntry(char* target /* src: GUESS (medium) */) {
             }
         done_unlink:
             if (target) {
-                sub_1403e1560(target);
+                TESQuestStage_dtor(target);
                 operator_delete_sized((__int64)target);
             }
             return;
@@ -2108,7 +2108,7 @@ void TESQuest::ResetQuestSystem() {
     if (*(void**)TESQuest_pCurrPartialQuest) {
         TESQuest_ClearPartialAliasFill(*(void**)TESQuest_pCurrPartialQuest);  // retail 0x1403d2d1f: rcx = [0x1431e05a8]
         *(void**)TESQuest_pCurrPartialQuest = 0;
-        sub_1403df4c0();
+        ClearConditionsCache();
     }
     ConditionCheckParams_Clear(g_ConditionCheckParams);
     *(unsigned long long*)g_InitStaticGlobalContainer_vector = 0;
@@ -2261,7 +2261,7 @@ void TESQuest::ForceLocIntoAlias(unsigned formID /* src: GUESS (high) */, TESFor
             long long instance = this->FindAliasByID(this->currentInstanceID);  // src: GUESS (medium)
             if (instance) {
                 BGSQuestInstanceText_UpdateValueForAlias(instance, (long long)alias, this);
-                sub_1403db930((long long)&this->aliases, &hashOut);  // alias table
+                BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach((long long)&this->aliases, &hashOut);  // alias table
             }
         }
         char* lock = (char*)((long long)this + 0xd0);  // src: GUESS (high)
@@ -2624,7 +2624,7 @@ void TESQuest::GetQuestLog(void* outList__p, void* filterQuest, bool matchFlag, 
         *pNext = nullptr;
         Node_1403d0f00* old = outList->next;
         if (old) {
-            sub_140385470((void**)old, nullptr, 0);
+            BSSimpleList_TESQuestStageItem_RemoveAll((void**)old, nullptr, 0);
             operator_delete_sized((__int64)old);
         }
         outList->next = cur;
@@ -2868,7 +2868,7 @@ void TESQuest::ClearPartialQuestData() {
     if ((*(void**)&TESQuest_pCurrPartialQuest)) {
         ((void (*)(TESQuest*))TESQuest_ClearPartialAliasFill)((TESQuest*)(*(void**)&TESQuest_pCurrPartialQuest));  // retail 0x1403d2ec6: rcx = [0x1431e05a8]
         (*(void**)&TESQuest_pCurrPartialQuest) = 0;
-        sub_1403df4c0();
+        ClearConditionsCache();
     }
     ((unsigned int (*)(void* a))ConditionCheckParams_Clear)(g_ConditionCheckParams);
     (*(void**)&g_TESQuest_ptr) = 0;
@@ -3093,7 +3093,7 @@ void TESQuest::ClearAliasArray() {
         while (!sub_1403df9f0(head)) {
             Opaque_1403daf90_node* node = (Opaque_1403daf90_node*)head->unk00;  // src: GUESS (medium) current node, freed below
             if (node) {
-                ((void* (*)(void* p))sub_1403e1560)(node);
+                ((void* (*)(void* p))TESQuestStage_dtor)(node);
                 ((void (*)(void* block, unsigned long long size))operator_delete_sized)(node, 0x18);
             }
             Struct_1403daf90_head* next = (Struct_1403daf90_head*)head->unk08;  // src: GUESS (medium) following node to relink

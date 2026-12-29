@@ -200,7 +200,7 @@ extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
             StdString tmp1;
             _mm_storeu_si128(reinterpret_cast<__m128i*>(&tmp1.size), _mm_load_si128(&kInt4_0_0_f_0));
             tmp1.buf[0] = 0;
-            std_string_assign_0d1b0(reinterpret_cast<long long*>(&tmp1), DAT_141b588fc, 1);
+            std_string_assign_0d1b0(reinterpret_cast<long long*>(&tmp1), str_DoubleQuote, 1);
 
             size_t len = -1;
             do {
@@ -226,12 +226,12 @@ extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
                 tmp2.size = sz + 1;
                 char* dst = (cap >= 0x10) ? tmp2.ptr : tmp2.buf;
                 dst += sz;
-                crt_memmove(dst, DAT_141b588fc, 1);
+                crt_memmove(dst, str_DoubleQuote, 1);
                 dst[1] = 0;
                 moved = &tmp2;
             } else {
                 moved = reinterpret_cast<StdString*>(
-                    std_string_Reallocate_grow_by_append(reinterpret_cast<const void**>(&tmp2), 1, 0, DAT_141b588fc, 1));
+                    std_string_Reallocate_grow_by_append(reinterpret_cast<const void**>(&tmp2), 1, 0, str_DoubleQuote, 1));
             }
 
             a1->size = 0;
@@ -262,7 +262,7 @@ extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
     result.cap = 0xf;
     result.buf[0] = 0;
     std_string_Reallocate(reinterpret_cast<char*>(&result), initLen * 2 + 3);
-    AppendCharStr(result, DAT_141b588fc, 1);
+    AppendCharStr(result, str_DoubleQuote, 1);
 
     char ch = *v2;
     if (ch != 0) {
@@ -292,7 +292,7 @@ extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
             default:
                 if (static_cast<unsigned char>(ch - 1) <= 0x1eu) {
                     OStringStreamLayout oss;
-                    oss.vbptr = DAT_1419b3e98;
+                    oss.vbptr = std_basic_ostringstream_char_vbtable;
                     new (oss.ios_storage) RawIos();
                     new (&oss) std::basic_ostream<char, std::char_traits<char>>(
                         reinterpret_cast<std::basic_streambuf<char, std::char_traits<char>>*>(&oss.sb_vptr),
@@ -385,7 +385,7 @@ extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
         }
     }
 
-    AppendCharStr(result, DAT_141b588fc, 1);
+    AppendCharStr(result, str_DoubleQuote, 1);
     a1->vec = result.vec;
     _mm_storeu_si128(reinterpret_cast<__m128i*>(&a1->size),
                      _mm_loadu_si128(reinterpret_cast<const __m128i*>(&result.size)));

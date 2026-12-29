@@ -2,6 +2,7 @@
 // sub_1413b87d0: destructor. Clears vtable, releases owned callback target, runs member dtor, tail-calls base dtor.
 #include "types/Struct_141328320.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141b06038[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
@@ -12,7 +13,7 @@ extern "C" void sub_1413b87d0(Struct_141328320* self) {
         char* p;
         ~MemberGuard() { bnet_TextBuffers_Clear((void**)p); }
     };
-    self->unk00 = DAT_141b06038;
+    self->unk00 = bnet_HttpRequest_bool_vftable;
     void (*fp)(void*) = *(void (**)(void*))(&self->unk23030);
     if (fp) {
         fp(self->unk23028);

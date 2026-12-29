@@ -14,7 +14,7 @@
 #include "types/PathingRequestFlyAction.h"
 #include "types/Actor.h"
 #include "types/CombatPathingRequestAdapter.h"
-extern "C" void sub_1408ddef0(void* p, void* w);
+extern "C" void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(void* p, void* w);  // 1408ddef0
 extern "C" void* CombatPathDestinationLocation_SaveGame(void* p, BGSSaveGameBuffer* w);  // 1408db8f0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPath_LoadGame(CombatPath* self, BGSLoadGameBuffer* r);  // 1408d9df0
@@ -24,8 +24,8 @@ extern "C" void CombatPath_Stop(CombatPath* self);  // 1408d91d0
 extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141969a58[];
-extern "C" void sub_1408f0eb0(char* self, BGSSaveGameBuffer* w);
-extern "C" void* sub_1408f0c90(void* self, BGSLoadGameBuffer* r);
+extern "C" void CombatPathRequest_CombatPathingRequestStandard_SaveGame(char* self, BGSSaveGameBuffer* w);  // 1408f0eb0
+extern "C" void* CombatPathRequest_CombatPathingRequestStandard_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408f0c90
 extern "C" void* DAT_143254a80;
 extern "C" bool CombatPathManager_QueueRequest(void* g, char* self, void** out);  // 1408dc9d0
 extern "C" char DAT_141969ac8[];
@@ -33,7 +33,7 @@ extern "C" void CombatPathT_Save(char* self, BGSSaveGameBuffer* w);  // 1408dbf7
 extern "C" void CombatPathDestinationRef_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408dbfe0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" int CombatPathDestinationRef_Update(long long a, long long b);  // 1408dbeb0
-extern "C" void sub_1408da4d0(void* p);
+extern "C" void CombatPath_UpdateRequest(void* p);  // 1408da4d0
 extern "C" char DAT_141969b38[];
 // CombatPathCache::InsertEntry
 extern "C" char DAT_141969ba8[];
@@ -80,7 +80,7 @@ extern "C" void CombatPathRequestHover_SaveGame(char* self, BGSSaveGameBuffer* w
 extern "C" void* sub_1408db5c0(void* self, BGSLoadGameBuffer* r);
 extern "C" void* PathingRequestFlyHover_ctor(void* p);  // 1404f60c0
 extern "C" char DAT_141969fb8[];
-extern "C" void sub_1404f6700(void* p);
+extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* p);  // 1404f6700
 extern "C" void sub_1408db7a0(char* self, BGSSaveGameBuffer* buf /* src: GUESS (medium) */);
 extern "C" long long CombatPathRequestFlyingAttack_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408db7e0
 extern "C" PathingRequestFlyAction* PathingRequestFlyAction_ctor_f58b0(void* p);  // 1404f58b0

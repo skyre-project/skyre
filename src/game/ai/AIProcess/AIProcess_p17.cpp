@@ -757,7 +757,7 @@ extern "C" void* ExtraDataList_GetPackageExtraTarget(void*, void*);  // 140164db
 extern "C" void ActorPackage_InitFromPackage(void*, void*, void*, Actor*);  // 1406e0420
 extern "C" void Actor_AddChangeFlagsForPackage(void*, void*);  // 1406a1bd0
 extern "C" int ExtraDataList_GetPackageExtraIndex(void*);  // 140164d80
-extern "C" int sub_140779d70(int);
+extern "C" int TESPackage_GetProcedureCountForType(int);  // 140779d70
 extern "C" void AIProcess_SetTarget_MiddleHigh(void*, Actor*, void*);  // 140720440
 extern "C" bool ExtraDataList_GetPackageExtraComplete(void*);  // 140164cf0
 extern "C" bool ExtraDataList_GetPackageExtraDoneOnce(void*);  // 1401623e0
@@ -1516,7 +1516,7 @@ static_assert(sizeof(Struct_1407121d0_list) == 0x10, "Struct_1407121d0_list layo
 }
 extern "C" void* DAT_1431df268;
 extern "C" float DAT_141b5be44;
-extern "C" bool sub_1402e8440(TESObjectREFR* actor, unsigned formId);
+extern "C" bool TESObjectREFR_HasObjectId(TESObjectREFR* actor, unsigned formId);  // 1402e8440
 extern "C" char** TESObjectREFR_GetInventoryItem(TESObjectREFR* actor, void* a2, unsigned a3);  // 1402e88f0
 extern "C" void HighProcessData_RefreshHeadTrackTarget(char* hi);  // 14071ea00
 extern "C" void Actor_ClearLookAtTarget(Actor* actor);  // 1406a6c90
@@ -1568,7 +1568,7 @@ extern "C" bool AIProcess_GetCurrentActionComplete(char* proc);  // 1406e96e0
 extern "C" char* BGSDefaultObjectManager_GetDefaultObject(unsigned idx);  // 140154440
 extern "C" unsigned BGSListForm_QSizeOfArray(char* form);  // 140320390
 extern "C" char* BGSListForm_GetItemAtFormListIndex(char* form, unsigned idx);  // 1403202d0
-extern "C" char** sub_14068be20(TESObjectREFR* actor);
+extern "C" char** Actor_GetBestFood(TESObjectREFR* actor);  // 14068be20
 extern "C" void AIProcess_ProcessAcquire_High(AIProcess* proc, TESObjectREFR* actor);  // 140717750
 extern "C" void AIProcessPriv_EvaluateReferenceforAcquire();  // 1406ef320
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(char* mgr, char* loc, void* pos, float radius, void* pos2, float radius2,
@@ -1759,7 +1759,7 @@ void WaitAndMove(char* self, char* actor) {
 }
 }
 struct Tracker;
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" Struct_140339670* ExtraDataList_GetPlayerCrimeList(void* self);  // 140164df0
 extern "C" void* BSSimpleList_delete_7bfd0(char* self, unsigned flags);  // 14017bfd0
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
@@ -1908,7 +1908,7 @@ void AIProcess::LoadPackageFromExtraData(Actor* actor /* src: GUESS (high) */) {
         Actor_AddChangeFlagsForPackage(actor, this->currentPackage.package);
         int stage = ExtraDataList_GetPackageExtraIndex(mid);  // src: GUESS (medium) (procedure stage index)
         int lim = this->currentPackage.package->procedureType;  // src: GUESS (medium) (package stage count)
-        if (lim != -1 && stage >= sub_140779d70(lim)) stage = 0;
+        if (lim != -1 && stage >= TESPackage_GetProcedureCountForType(lim)) stage = 0;
         this->currentPackage.currentProcedureIndex = stage;
         char tmp2[8];  // src: GUESS (low) (out buffer for handle lookup)
         unsigned h = *(unsigned*)ExtraDataList_GetPackageExtraTarget(mid, tmp2);  // src: GUESS (medium) (target handle)
@@ -3937,7 +3937,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
         bool ok = false;
         if (target) {
             char* asRef = (target->formType == 0x3E) ? (char*)target : nullptr;
-            if (asRef || sub_1402e8440(actor, target->formID))
+            if (asRef || TESObjectREFR_HasObjectId(actor, target->formID))
                 ok = true;
         }
         if (!ok) {
@@ -3945,7 +3945,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
             BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&target);
             if (target) {
                 char* asRef = (target->formType == 0x3E) ? (char*)target : nullptr;
-                if (asRef || sub_1402e8440(actor, target->formID))
+                if (asRef || TESObjectREFR_HasObjectId(actor, target->formID))
                     ok = true;
             }
             if (!ok) {
@@ -4085,7 +4085,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                 TESObjectREFR* src = (TESObjectREFR*)PackageLocation_GetLocReference((char*)pkg->packLoc);
                 if (!src)
                     src = (TESObjectREFR*)other;
-                if (src && src->GetCalcLevel()) {
+                if (src && src->GetContainer()) {
                     HighProcessData* hi = this->high;
                     if (!hi->stop) {
                         hi->stop = 1;
@@ -4132,7 +4132,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                         if ((*cur))
                             operator_delete_sized(*cur, 0x28);
                         *cur = nullptr;
-                        if (src && src->GetCalcLevel()) {
+                        if (src && src->GetContainer()) {
                             Actor_PutItemInReference(actor, (TESBoundObject*)(e->unk00), extra, src, pkg->GetInitialTargetCount(), formId);
                         } else {
                             if (e->unk08)
@@ -4246,7 +4246,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
         return;
     }
 
-    Struct_140464650* found = (Struct_140464650*)sub_14068be20(actor);
+    Struct_140464650* found = (Struct_140464650*)Actor_GetBestFood(actor);
     if (found)
         this->itemBeingUsed = found->unk00;
     Struct_1407135d0_target* target = nullptr;
@@ -4902,7 +4902,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
             long long* stolenContainer = merchantFaction ? (long long*)merchantFaction->vendorData.merchantContainer : (long long*)actor;
             long long stolenFormId = item->unk40;
             PlayerCharacter* playerChar = (PlayerCharacter*)(*(long long*)&g_pPlayer);
-            Opaque_1407182a0_v22* seedIndexPtr = (Opaque_1407182a0_v22*)ExtraDataList_GetSeedIndex((char*)playerChar + 0x70);
+            Opaque_1407182a0_v22* seedIndexPtr = (Opaque_1407182a0_v22*)ExtraDataList_GetInventoryChanges((char*)playerChar + 0x70);
             InventoryChanges_RemoveStolenItems((long long*)seedIndexPtr, playerChar, stolenContainer, stolenFormId, 0, 1);
 
             ListNode_1407182a0* next = list->next;

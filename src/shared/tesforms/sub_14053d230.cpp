@@ -1,4 +1,4 @@
-// name: BSTArray<BGSStoryEvent,BSTArrayHeapAllocator>::Add  // src: FO4_PDB (?Add@?$BSTArray@VBGSStoryEvent@@VBSTArrayHeapAllocator@@@@QEAAIAEBVBGSStoryEvent@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 19.1, 8.2 above the next one)
+// name: BSTArray<BGSStoryEvent,BSTArrayHeapAllocator>::Add  // src: GUESS (confidence: high) (grows and appends a 0x38-byte element; called on the event queues of BGSStoryTeller)
 // sub_14053d230: BSTArray index lookup via allocator functor; forwards element[idx] to sub_140532790 when found.
 #include "types/_nested.h"
 #include <windows.h>
@@ -19,7 +19,7 @@ struct Opaque_14053d230_arg;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" QuestAliasLoadContext* sub_140532790(QuestAliasLoadContext* elem, void* arg);
+extern "C" QuestAliasLoadContext* BGSStoryEvent_ctor_32790(QuestAliasLoadContext* elem, void* arg);  // 140532790
 
 namespace {
 struct AllocFn {
@@ -41,7 +41,7 @@ extern "C" unsigned int sub_14053d230(clib::BSTArray<void>* array /* src: GUESS 
         allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         // index 0xFFFFFFFF means not found
         if (index != 0xFFFFFFFFu)
-            sub_140532790((QuestAliasLoadContext*)&((Struct_14053d230_array_el*)(*(char**)array))[(size_t)index], arg);  // src: GUESS (low)
+            BGSStoryEvent_ctor_32790((QuestAliasLoadContext*)&((Struct_14053d230_array_el*)(*(char**)array))[(size_t)index], arg);  // src: GUESS (low)
     } catch (...) {
         throw;
     }

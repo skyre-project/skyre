@@ -54,8 +54,8 @@ extern "C" float hkDataObject_Value_asReal(const havok::DataValue* self);  // 14
 extern "C" const float* hkDataObject_Value_asVec(const havok::DataValue* self, int numReals);  // 140c5ac90: asVec
 extern "C" havok::DataObjectRef* hkDataObject_Value_asObject(const havok::DataValue* self, havok::DataObjectRef* result);  // 140c5ac60: asObject
 extern "C" const char* hkDataObject_Value_asString(const havok::DataValue* self);  // 140c5ac10: asString
-extern "C" void sub_140c5aa80(havok::DataValue* self, int value);                                 // the assignments
+extern "C" void hkDataObject_Value_assign(havok::DataValue* self, int value);  // 140c5aa80: the assignments
 extern "C" void hkDataObject_Value_assign_hkReal(havok::DataValue* self, float value);  // 140c5aac0
 extern "C" void sub_140c5ad30(havok::DataValue* self, const float* values, int numReals);
 extern "C" void hkDataObject_Value_assign_const_hkDataObject(havok::DataValue* self, const havok::DataObjectRef* value);  // 140c5ab70
-extern "C" void sub_140c5ab30(havok::DataValue* self, const char* value);
+extern "C" void hkDataObject_Value_assign_5ab30(havok::DataValue* self, const char* value);  // 140c5ab30

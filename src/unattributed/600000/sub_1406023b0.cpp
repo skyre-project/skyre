@@ -1,4 +1,4 @@
-// name: Actor::SetSlotRecordsByKey  // src: GUESS (confidence: low) (finds 0x70-stride entry by key, writes two 3-dword records into 0x38-stride slot; null key uses a1+0)
+// name: VerletSimulation::SetCapsuleEndpoints  // src: GUESS (confidence: medium) (Finds the actor's geometry entry and writes two points into one capsule; Actor::UpdateRagdollShapes passes both ends)
 // sub_1406023b0: find entry in 0x70-stride table by key a2, copy two 3-dword records into 0x38-stride slot a3; null key writes a1+0x20 table directly.
 #include "types/Struct_140600d60.h"
 extern "C" long long sub_1406023b0(Struct_140600d60* self /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */, unsigned int slot /* src: GUESS (medium) */, unsigned int* recA /* src: GUESS (medium) */, unsigned int* recB /* src: GUESS (medium) */) {

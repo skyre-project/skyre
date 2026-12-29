@@ -30,7 +30,7 @@ extern "C" char DAT_141af1c58[];
 extern "C" char DAT_141af1c98[];
 
 extern "C" long long std_shared_ptr_ctor_45440(long long* a1, long long a2);  // 141345440
-extern "C" void sub_1413486a0(char* a1, int a2, void* a3, void* a4);
+extern "C" void bnet_Client_AddEvent(char* a1, int a2, void* a3, void* a4);  // 1413486a0
 extern "C" int crt_memcpy_s_49690(void* a1, size_t a2, const void* a3, size_t a4);  // 141349690
 
 namespace {
@@ -61,7 +61,7 @@ struct SharedPtr {
 extern "C" void** sub_141347cd0(Struct_141347cd0_a1* a1, void** a2) {
     HMODULE lib = LoadLibraryA(str_secur32Dll);
     if (!lib) {
-        sub_1413486a0((char*)a1, 1, (void*)0x200000000000EULL, str_SystemSecurityDllNotFound);
+        bnet_Client_AddEvent((char*)a1, 1, (void*)0x200000000000EULL, str_SystemSecurityDllNotFound);
         a2[0] = nullptr;
         a2[1] = nullptr;
         return a2;
@@ -92,7 +92,7 @@ extern "C" void** sub_141347cd0(Struct_141347cd0_a1* a1, void** a2) {
     } else {
         errMsg = str_InitSecurityInterfaceNotFoundInSecurity;
     }
-    sub_1413486a0((char*)a1, 1, (void*)0x200000000000EULL, errMsg);
+    bnet_Client_AddEvent((char*)a1, 1, (void*)0x200000000000EULL, errMsg);
     a2[0] = nullptr;
     a2[1] = nullptr;
     return a2;

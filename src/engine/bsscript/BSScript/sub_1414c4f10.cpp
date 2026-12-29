@@ -1,4 +1,4 @@
-// name: BSScript::ClearEntryArray  // src: GUESS (confidence: low) (loops 0x18-byte entries, runs callback and refcount release on live slots, optionally frees buffer, )
+// name: BSTScatterTableBase::KillTable  // src: GUESS (confidence: medium) (calls the functor per live slot, releases the counted value, optionally frees the entries; clears objectTable)
 // sub_1414c4f10: clear an array of 0x18-byte entries (calling a2 and sub_1409c00e0 per live entry); optionally release the buffer via the MM allocator; set count fields.
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names

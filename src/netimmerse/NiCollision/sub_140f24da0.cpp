@@ -1,4 +1,4 @@
-// name: NiCollision::CollideSphereWithRecordPair  // src: GUESS (confidence: low) (takes radius and two records, picks one as the query side, loops its entries running a per-entry tes)
+// name: NiCollisionUtils::TriToBndVolTestIntersect  // src: FO4_PDB (matched by reading the code, confidence: high: tests world triangles of one object against the other's bounding volume, sets the hit flag; FO4 PDB signature agrees)
 // sub_140f24da0: selects a record pair, runs setup + vfunc, loops entries via sub_140f241c0/25dc0/23d90.
 #include "types/CollisionBvhNode.h"
 #include "types/Struct_140f20b20.h"

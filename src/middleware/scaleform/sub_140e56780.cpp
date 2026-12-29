@@ -60,7 +60,7 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" void GFxTextFormat_SetEnabled(char* self, unsigned char v);  // 140e00240
 extern "C" char* GFxTextFormat_SetFontList_003e0(char* a1, const char* a2, unsigned long long a3);  // 140e003e0
 extern "C" void GFxTextFormat_SetItalic(char* self, unsigned char v);  // 140e00740
-extern "C" void sub_140e007d0(char* self, unsigned char v);
+extern "C" void GFxTextFormat_SetKerning(char* self, unsigned char v);  // 140e007d0
 extern "C" void GFxTextFormat_SetUnderline(char* self, unsigned char v);  // 140e00970
 
 extern "C" void sub_140e56780(Struct_140e56780_a1* a1, const char*** a2, char* a3) {
@@ -122,13 +122,13 @@ extern "C" void sub_140e56780(Struct_140e56780_a1* a1, const char*** a2, char* a
         if ((unsigned int)len < 4)
             n1 = (unsigned int)len;
         if (strncmp("true", val, n1) == 0) {
-            sub_140e007d0((char*)&a1->unk10->unk68, 0);
+            GFxTextFormat_SetKerning((char*)&a1->unk10->unk68, 0);
         } else {
             size_t n2 = 5;
             if ((unsigned int)len < 5)
                 n2 = (unsigned int)len;
             if (strncmp("false", val, n2) == 0)
-                sub_140e007d0((char*)&a1->unk10->unk68, 1);
+                GFxTextFormat_SetKerning((char*)&a1->unk10->unk68, 1);
         }
     } else if (strcmp(key, "letterSpacing") == 0) {
         float v = G_strtod(val, &endPtr);

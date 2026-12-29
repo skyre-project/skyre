@@ -7,7 +7,7 @@
 
 PKG_TC(1431ec6d8, 1418c9da8, 14178b500)
 PKG_TC(1431ec738, 1418ca728, 14178b590)
-extern "C" const void* sub_14045ee70();
+extern "C" const void* BGSPackageDataTypeCheck_GetInstance();  // 14045ee70
 extern "C" PkgRec DAT_1420b2268[4];
 
 extern "C" void sub_140085610(void)
@@ -16,10 +16,10 @@ extern "C" void sub_140085610(void)
     DAT_1420b2268[0].flag = 1;
     DAT_1420b2268[0].tc = p_1431ec6d8;
     DAT_1420b2268[0].name = "Preferred Path Only";
-    DAT_1420b2268[1].tc = sub_14045ee70();
+    DAT_1420b2268[1].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b2268[1].name = "RideHorseIfPossible";
     DAT_1420b2268[1].flag = 1;
-    DAT_1420b2268[2].tc = sub_14045ee70();
+    DAT_1420b2268[2].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b2268[2].name = "MinimumDistance";
     DAT_1420b2268[2].flag = 0;
     const void* p_1431ec738 = &GetTC_1431ec738();

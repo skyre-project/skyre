@@ -14,11 +14,11 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void* sub_140ac2240() {
     void* result = DAT_14325bb78;
     if (!result) {
-        if (DAT_14325bb80 > *(int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08)) {
-            crt_Init_thread_header(&DAT_14325bb80);
-            if (DAT_14325bb80 == -1) {
+        if (hkMemoryTracker_getInstance_guard > *(int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08)) {
+            crt_Init_thread_header(&hkMemoryTracker_getInstance_guard);
+            if (hkMemoryTracker_getInstance_guard == -1) {
                 crt_atexit(hkMemoryTracker_dtor_b05d0);
-                crt_Init_thread_footer(&DAT_14325bb80);
+                crt_Init_thread_footer(&hkMemoryTracker_getInstance_guard);
             }
         }
         return g_hkDummyMemoryTrackerImpl;

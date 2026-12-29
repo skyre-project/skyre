@@ -54,7 +54,7 @@ extern "C" void** sub_141111090(Struct_141111090_a1* self, int vertexIndex /* sr
             r = hkOstream_write_unsigned_int(r, triangleData[0]);
             r = (char*)hkOstream_write_char_const(r, str_and);
             r = hkOstream_write_unsigned_int(r, triangleData[1]);
-            hkOstream_write_char_const(r, DAT_1419bee6c);
+            hkOstream_write_char_const(r, str_Dot_2);
             ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xabba1dafu, buf, str_MiscHkGeometryUtilsCpp, 0xad);
             hkOstream_dtor_aeed0(errorStream);
         }

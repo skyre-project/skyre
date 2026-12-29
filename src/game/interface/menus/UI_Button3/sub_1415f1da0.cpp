@@ -11,7 +11,7 @@ struct Opaque_1415f1da0_callbacks;
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_function_call();
 }
-extern "C" void sub_1415c1cc0(unsigned code, const char* name);  // DispatchUIEvent
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, const char* name);  // 1415c1cc0: DispatchUIEvent
 extern "C" char DAT_141b58f80[];  // "UIMenuCancel"
 extern "C" char DAT_141b58f90[];  // "UIMenuOK"
 extern "C" char DAT_141b58fa0[];  // "UIMenuFocus"
@@ -30,7 +30,7 @@ extern "C" unsigned long long sub_1415f1da0(UIButtonControl* self /* src: GUESS 
             } else {
                 soundName = str_UIMenuOK;
             }
-            sub_1415c1cc0(3, soundName);
+            SendMarketplaceEvent_c1cc0(3, soundName);
         }
         // Callback array is re-read each pass because a callback may resize it.
         Opaque_1415f1da0_callbacks* callbacks = (Opaque_1415f1da0_callbacks*)self->owner;  // src: GUESS (medium)

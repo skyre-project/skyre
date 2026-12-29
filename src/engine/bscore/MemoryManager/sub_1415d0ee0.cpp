@@ -18,7 +18,7 @@ struct Struct_1415d0ee0_self {
 };
 static_assert(sizeof(Struct_1415d0ee0_self) == 0x68, "Struct_1415d0ee0_self layout");
 }
-extern "C" void* sub_1415cffd0(int, void*, int, unsigned int);
+extern "C" void* RequestMarketplaceCategoryItems(int, void*, int, unsigned int);  // 1415cffd0
 
 // Checks a flag at +0x60, computes a clamped count from the buffer fill level, and forwards to sub_1415cffd0.
 extern "C" bool sub_1415d0ee0(Struct_1415d0ee0_self* self /* src: GUESS (high) */, unsigned int budget /* src: GUESS (medium) */) {
@@ -38,6 +38,6 @@ extern "C" bool sub_1415d0ee0(Struct_1415d0ee0_self* self /* src: GUESS (high) *
     char* data = (char*)self;  // src: GUESS (low)
     if (self->unk18 >= 0x10)
         data = (char*)self->unk00;  // inline buffer vs heap pointer
-    sub_1415cffd0(self->unk50, data, budget, self->unk64);
+    RequestMarketplaceCategoryItems(self->unk50, data, budget, self->unk64);
     return self->unk60 == 0;
 }

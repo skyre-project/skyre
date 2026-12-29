@@ -73,7 +73,7 @@ typedef void (*GetNearbyFramesFn)(void* self, const __m128* point, float maxDist
 }
 
 extern "C" void hkbClosestLocalFrameCollector_ctor(void* collector, const char* name);  // 140b279a0
-extern "C" void sub_140b27b70(void* collector, void* character, uint16_t boneIndex);
+extern "C" void hkbClosestLocalFrameCollector_setCharacterAndBone(void* collector, void* character, uint16_t boneIndex);  // 140b27b70
 
 extern "C" const __m128 DAT_1419ba670;  // query point
 extern "C" float DAT_141867468;  // query distance
@@ -95,7 +95,7 @@ extern "C" bool sub_140b1eb60(const Struct_140b1eb60_context* context /* src: GU
         __m128 point = kVec4_Zero_copy2;
         Struct_140b1eb60_collector collector;
         hkbClosestLocalFrameCollector_ctor(&collector, localFrameName);
-        sub_140b27b70(&collector, context->character, skeleton->localFrames[i].boneIndex);
+        hkbClosestLocalFrameCollector_setCharacterAndBone(&collector, context->character, skeleton->localFrames[i].boneIndex);
         ((GetNearbyFramesFn)(*(void***)localFrame)[0x30 / 8])(localFrame, &point, kFloat_3p40282e38, &collector);
         if (collector.rigidBody || collector.character) {
             handle->frame = collector.frame;

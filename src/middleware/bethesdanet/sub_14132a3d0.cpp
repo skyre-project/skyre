@@ -87,7 +87,7 @@ void JsonWriter_BeginObject(char* self);
 void JsonWriter_EndObject(Q* self);
 Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);
 const char* bnet_User_GetText_Locked_051c0(void* a1);
-void* sub_141305620(char* a1);
+void* bnet_User_GetPersistentUuid(char* a1);
 bool std_shared_ptr_ReleaseAndTest(SP* p);
 void bnet_DeleteObject_27d30(void* p);
 void bnet_Telemetry_WriteCommonFields(char** a1, void* a2);
@@ -187,7 +187,7 @@ extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned lon
         HeaderData headerData;
         headerData.f0 = a3[0];
         headerData.f8 = bnet_User_GetText_Locked_051c0(result.ptr);
-        headerData.f10 = sub_141305620((char*)result.ptr);
+        headerData.f10 = bnet_User_GetPersistentUuid((char*)result.ptr);
         headerData.f18 = 0;
         headerData.f20 = 0;
 

@@ -27,7 +27,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1420d6498[];
 extern "C" char DAT_1420d649c[];
-extern "C" void sub_140630200(void* p);
+extern "C" void BSScript_BoundScript_DecRef(void* p);  // 140630200
 extern "C" void BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTScrapHashMap_Find_8d460(clib::BSTScatterTable* map, void* key, void* outList);  // 14148d460
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
@@ -79,12 +79,12 @@ struct ScriptPointer {  // BSTSmartPointer<BoundScript>
     __forceinline ScriptPointer() {}
     __forceinline explicit ScriptPointer(BoundScript* other) : script(other) { AddReference(); }
     __forceinline ScriptPointer(const ScriptPointer& other) : script(other.script) { AddReference(); }
-    __forceinline ~ScriptPointer() { sub_140630200(script); }
+    __forceinline ~ScriptPointer() { BSScript_BoundScript_DecRef(script); }
     __forceinline void Set(BoundScript* other) {
         BoundScript* const old = script;
         script = other;
         AddReference();
-        sub_140630200(old);
+        BSScript_BoundScript_DecRef(old);
     }
 
 private:
@@ -115,7 +115,7 @@ struct Scripts {  // BSTSmallSharedArray: a single one is kept in the array itse
     unsigned _pad_4 = 0;
     BoundScript* only;  // or a pointer to all of them
     __forceinline ~Scripts() {
-        if (count == 1) sub_140630200(only);
+        if (count == 1) BSScript_BoundScript_DecRef(only);
     }
     __forceinline BoundScript* operator[](unsigned i) const { return count > 1 ? ((BoundScript* const*)only)[i] : (&only)[i]; }
 };

@@ -128,7 +128,7 @@ extern "C" int BSScript_ObjectTypeInfo_QuickSortEntries(BSScript__ObjectTypeInfo
 extern "C" int BSScript_ObjectTypeInfo_QuickSortRecordsByName(BSScript__ObjectTypeInfo* self, NamedProperty* properties, unsigned int count);  // 141495ad0: likewise
 extern "C" int QuickSortStringKeyedEntries(BSScript__ObjectTypeInfo* self, VariableInfo* variables, unsigned int count);  // 141495ca0: likewise
 extern "C" int BSScript_ObjectTypeInfo_ScriptClassLinker_QuickSortByName(BSScript__ObjectTypeInfo* self, Function** functions, unsigned int count);  // 141495e20: likewise
-extern "C" void* sub_141496330(PropertyInfo* self);  // PropertyTypeInfo()
+extern "C" void* BSScript_PropertyTypeInfo_ctor(PropertyInfo* self);  // 141496330: PropertyTypeInfo()
 extern "C" NamedStateInfo* BSScript_ObjectTypeInfo_FindLinkedState(BSScript__ObjectTypeInfo* self, const char* name);  // 1414966d0: finds a named state
 extern "C" PropertyInfo* BSScript_PropertyLink_assign(PropertyInfo* self, const PropertyInfo* other);  // 1414964b0: PropertyTypeInfo::operator=
 extern "C" void BSScript_ErrorLogger_PostError_99d90(SkyrimScript__Logger* logger, const char* message, unsigned int severity);  // 141499d90: ErrorLogger::RecordError
@@ -355,7 +355,7 @@ __forceinline void CopyProperties(BSScript__ObjectTypeInfo* type, const LinkedTy
     NamedProperty* property = tables.properties;
     ForEach<PropertyEntry>(linked.properties, [&](const PropertyEntry& entry) {
         BSFixedString_ctor_b1040(&property->name, InputEvent_QUserEvent_7eed0());
-        sub_141496330(&property->info);
+        BSScript_PropertyTypeInfo_ctor(&property->info);
         BSFixedString_assign_b11e0(&property->name, &entry.key);
         BSScript_PropertyLink_assign(&property->info, &entry.value);
         ++property;

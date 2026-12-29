@@ -22,10 +22,10 @@ extern "C" void DestroyObject_b1170(void*** a);  // 1412b1170
 
 extern "C" void** sub_1412a9960(void** self, void** a2, void** buffer /* src: GUESS (medium) */, size_t room /* src: GUESS (medium) */) {
     if (room < 0x10) {
-        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkMemory) <= 0)
                 bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, "bnet_std::Functional - allocation! (%zu)", 0x10u);
-            if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
+            if (bnet_Logger_GoesToReport(0, g_bnet_LogCategory_BdkMemory))
                 bnet_ReportLog_bdk_memory(nullptr, "bnet_std::Functional - allocation! (%zu)", 0x10u);
         }
         void** copy = (void**)g_bnet_ModDetails_dtor_pItem(0x10);

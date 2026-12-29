@@ -54,7 +54,7 @@ extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void ScrapHeap_Deallocate(void* self, void* p);  // 140cdfc60
-extern "C" Struct_140629280* sub_140614490(char* a1, const char* a2, int a3);
+extern "C" Struct_140629280* BGSSaveLoadFileEntry_ctor(char* a1, const char* a2, int a3);  // 140614490
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(void** self);  // 140637850
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
@@ -104,7 +104,7 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_140614490* obj = (Struct_140614490*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
         if (obj)
-            entry = sub_140614490((char*)obj, name, entryFlags);
+            entry = BGSSaveLoadFileEntry_ctor((char*)obj, name, entryFlags);
         else
             entry = 0;
 

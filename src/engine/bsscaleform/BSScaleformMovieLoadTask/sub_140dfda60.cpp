@@ -1,4 +1,4 @@
-// name: HashKey  // src: GUESS (confidence: low) (hashes a key record's pascal string plus flag-selected fields; a folder-class hash helper called fro)
+// name: GFxTextFormatPtrWrapper<GFxTextParagraphFormat>::HashFunctor::operator  // src: GUESS (confidence: high) (hashes tab stops, indents, leading, margins and flags of the wrapped paragraph format for the allocator's table)
 // sub_140dfda60 -- hash a form-search key record (*p2): when bit6 of the flags short (+0x1a) is set, djb-style hash
 // (seed 0x1505, multiplier 0x1003f) over the pascal-string at +8; then xor in the optional 16-bit fields selected by flag
 // bits 1..5 (each shifted into its own lane) and fold the flag bits themselves into the result.

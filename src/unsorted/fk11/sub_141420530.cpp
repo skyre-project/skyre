@@ -23,7 +23,7 @@ struct FixedVecByte;
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void* sub_1414189c0(void* a1, void* a2, void* a3, long long a4, long long a5);
+extern "C" void* bnet_WebSocket_Send(void* a1, void* a2, void* a3, long long a4, long long a5);  // 1414189c0
 extern "C" void bnet_WebSocket_LogSentMessage(void* a1, unsigned short a2, unsigned short a3, unsigned long long a4, const void* a5);  // 14141eb40
 extern "C" void bnet_FixedVector_unsigned_char_512_resize(void* self, unsigned long long newSize);  // 141420eb0
 extern "C" int crt_memcpy_s_21070(void* a1, unsigned long long a2, const void* a3, unsigned long long a4);  // 141421070
@@ -93,6 +93,6 @@ extern "C" void* sub_141420530(
     pv.size = buf.size;
     view = _mm_loadu_si128((const __m128i*)&pv);
 
-    sub_1414189c0(object, peer, &view, extraA, extraB);
+    bnet_WebSocket_Send(object, peer, &view, extraA, extraB);
     return peer;
 }

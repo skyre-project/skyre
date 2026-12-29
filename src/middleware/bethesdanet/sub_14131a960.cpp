@@ -39,15 +39,15 @@ extern "C" AuthInfo* sub_14131a960(AuthInfo* self, const unsigned char* ticket, 
         FixedString_Append_1b000(&digits, pair, bnet_StringLength(pair));
     }
 
-    self->vtbl = DAT_141aea358;
+    self->vtbl = bnet_ExternalAuthInfo_vftable;
     self->kind = kSteam;
     FixedString_FixedString_Move_1a670(&self->ticket, &digits);
     bnet::SetEmpty((bnet::Vector<char>*)&self->unk430);
     bnet::ClearString(&self->unk430);
     ((bnet::Vector<char>*)&digits)->FreeBlock();
 
-    self->vtbl = DAT_141aea368;
+    self->vtbl = bnet_SteamExternalAuthInfo_vftable;
     if (bnet_LibrarySettings_GetPlatform(bnet_GetLibrarySettings()) != kSteamPlatform)
-        bnet::Log(DAT_1420d5044, bnet_Log_BDK_User, bnet_ReportLog_bdk_user, 3, "Attempting to use steam-auth-info on non Steam platform");
+        bnet::Log(g_bnet_LogCategory_BdkUser, bnet_Log_BDK_User, bnet_ReportLog_bdk_user, 3, "Attempting to use steam-auth-info on non Steam platform");
     return self;
 }

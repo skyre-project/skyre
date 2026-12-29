@@ -1,4 +1,4 @@
-// name: InitContainerObject  // src: GUESS (confidence: low) (zeroes a 0x600-byte object with three container-like sub-blocks, barrier-separated, returns a1)
+// name: bnet::Catalog::BundleItem::BundleItem  // src: GUESS (confidence: medium) (empties the 0x900 item that a bundle keeps in its list of eight)
 // sub_141452b10: initializes a 0x600-byte object containing three container sub-objects and trailing pointers
 #include <stdint.h>
 #include <intrin.h>

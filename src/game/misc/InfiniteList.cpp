@@ -31,7 +31,7 @@ struct Struct_141613290_elem {
 };
 static_assert(sizeof(Struct_141613290_elem) == 0x58, "Struct_141613290_elem layout");
 }
-extern "C" void sub_141622de0();
+extern "C" void UI_listEntry_HitTest();  // 141622de0
 extern "C" char InfiniteList_HitTest(InfiniteList* self, float* point /* src: GUESS (medium) */, char* result /* src: GUESS (medium) */);  // 141613290
 typedef char (*ElemFn)(void*, float*, void*);
 extern "C" char DAT_141b5b218[];
@@ -41,7 +41,7 @@ extern "C" char DAT_141b5c04c[];
 extern "C" char DAT_1420db8b0[];
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c1cc0_extraArg;
-extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 extern "C" char DAT_141b58fa0[];
 
 // sub_141613290  name: InfiniteList::HitTest  // src: GUESS (confidence: medium) (bounds-checks point against self extents, scans element vector with rect test, writes element and in)
@@ -71,7 +71,7 @@ char InfiniteList::HitTest(float* point /* src: GUESS (medium) */, Struct_141613
         // Fast path: test the element at the cached index first.
         elem = (Struct_141613290_elem*)*(char**)(elems + 8LL * this->unk70);
         elemFn = *(ElemFn*)(elem->unk00)->unk20;
-        if ((void*)elemFn == (void*)sub_141622de0) {
+        if ((void*)elemFn == (void*)UI_listEntry_HitTest) {
             if (pointX <= elem->unk14 && pointX >= elem->unk0C && pointY <= elem->unk18 && pointY >= elem->unk10 && pointX > 20.0f) {
                 result->unk00 = elem;
                 result->unk14 = elem->unk50;
@@ -90,7 +90,7 @@ char InfiniteList::HitTest(float* point /* src: GUESS (medium) */, Struct_141613
     while (1) {
         elem2 = (Struct_141613290_elem*)*(char**)(elems2 + 8 * index);
         elemFn2 = *(ElemFn*)(elem2->unk00)->unk20;
-        if ((void*)elemFn2 == (void*)sub_141622de0) break;
+        if ((void*)elemFn2 == (void*)UI_listEntry_HitTest) break;
         if (elemFn2(elem2, point, result)) goto found;
     next:
         elems2 = (char*)this->unk58;
@@ -167,9 +167,9 @@ InfiniteList* InfiniteList::Construct(void* parent /* src: GUESS (high) */) {
     return this;
 }
 
-// sub_141612f70  name: InfiniteList::SetFocusedIndex  // src: GUESS (confidence: low) (deactivates old element, stores index, activates new element, derives row/col by /4 and %4)
+// sub_141612f70  name: InfiniteList::SetFocusedIndex  // src: GUESS (confidence: high) (takes focus off the old element, stores the index, plays UIMenuFocus, gives focus to the new element)
 // Sets the focused UI menu index: deactivates old element, stores new index, logs, activates new element, updates row/col.
-void InfiniteList::SetFocusedIndex(int newIndex /* src: GUESS (high) */) {
+void InfiniteList::SetFocusedIndex_12f70(int newIndex /* src: GUESS (high) */) {
     SKD_FN(141612f70);
     s64 newIndexWide = newIndex;  // src: GUESS (medium)
     long long oldIndex = this->unk70;  // src: GUESS (medium)
@@ -183,7 +183,7 @@ void InfiniteList::SetFocusedIndex(int newIndex /* src: GUESS (high) */) {
                 (*(void (**)(void*, unsigned char))(*(char**)oldElem + 0x78))(oldElem, 0);
             }
             this->unk70 = newIndex;
-            sub_1415c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
+            SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
             if (this->unk70 >= 0) {
                 char* newElements = (char*)this->unk58;  // src: GUESS (medium)
                 unsigned long long idx = this->unk70;  // src: GUESS (medium)

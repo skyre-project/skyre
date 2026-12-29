@@ -13,7 +13,7 @@ struct Opaque_1404f3370_dstElem2;
 struct Rec;
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
-extern "C" unsigned int sub_1404f3910(void* a, void* b);
+extern "C" unsigned int BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Add(void* a, void* b);  // 1404f3910
 extern "C" bool BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(void* a, unsigned int n);  // 1404f3df0
 extern "C" char DAT_1417e16e8[];
 
@@ -56,7 +56,7 @@ extern "C" char sub_1404f3370(clib::BSTArray<void>* src /* src: GUESS (medium) *
             if ((char*)src->data != srcEnd2) {
                 do {
                     if (index >= size) {
-                        sub_1404f3910(arDestArray, srcCur2);
+                        BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Add(arDestArray, srcCur2);
                     } else {
                         Opaque_1404f3370_dstElem2* dstElem2 = (Opaque_1404f3370_dstElem2*)(*(char**)arDestArray + 0x30 * (size_t)index);  // src: GUESS (medium)
                         index = index + 1;

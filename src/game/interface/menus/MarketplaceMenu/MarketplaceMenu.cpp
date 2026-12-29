@@ -94,7 +94,7 @@ extern "C" bool DAT_1420dac00;
 extern "C" int DAT_1420db898;
 extern "C" float DAT_1420db8b8;
 extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* button);  // 1415f1da0
-extern "C" unsigned long long sub_141609bc0(UIButtonControl* button);
+extern "C" unsigned long long UI_button2_Activate(UIButtonControl* button);  // 141609bc0
 // the same for the buttons of the bottom bar
 namespace {
 
@@ -137,7 +137,7 @@ __forceinline void Click(Struct_1415ef170_menu* menu) {
     if (hit.kind == kKind_Button)
         UI_Button3_Activate((UIButtonControl*)hit.element);
     else if (hit.kind == kKind_BarButton)
-        sub_141609bc0((UIButtonControl*)hit.element);
+        UI_button2_Activate((UIButtonControl*)hit.element);
     else if (!TopDialog(menu))
         Page(menu->unk70)->OnClick(&hit);
 }

@@ -90,7 +90,7 @@ extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src)
 extern "C" void sub_140a6b590(void* a1);
 extern "C" uint64_t sub_140a6b9c0(void* a1);
 extern "C" void sub_140a6d020(void* a1, void* a2);
-extern "C" void sub_140a76bb0(void* a1, BSPlatformNamedEntryArray* a2, char a3);
+extern "C" void RemoveInstalledContentEntry(void* a1, BSPlatformNamedEntryArray* a2, char a3);  // 140a76bb0
 extern "C" void* FindEntryByNameAndId(void* a1, void* a2);  // 140a76d00
 extern "C" BSPlatformNamedEntry* FindEntryByName_76ee0(const char* a1, void* a2);  // 140a76ee0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -245,7 +245,7 @@ extern "C" uint64_t sub_140a6bf00(Struct_140a6bf00_ctx* ctx /* src: GUESS (low) 
             }
             BSPlatform_ContentId_dtor(&temp);
             if (target) {
-                sub_140a76bb0(target, (BSPlatformNamedEntryArray*)(ctx->unk00 + 0x10), 1);
+                RemoveInstalledContentEntry(target, (BSPlatformNamedEntryArray*)(ctx->unk00 + 0x10), 1);
             }
             ++outIdx;
         }

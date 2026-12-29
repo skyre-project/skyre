@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1405e8af0_temp) == 0x38, "Struct_1405e8af0_temp layo
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" float VATS_GetTargetUpdateMult(VATS* self);  // 1408083d0
 extern "C" char* InitPointerHolder(void* a, void* b);  // 140cd48e0
-extern "C" void sub_140cd4b00(void* self, float v);
+extern "C" void BSSoundCategoryHandle_SetFrequency(void* self, float v);  // 140cd4b00
 
 extern "C" char* DAT_1431a5720;
 extern "C" float DAT_1420ccac8;
@@ -37,7 +37,7 @@ extern "C" void sub_1405e8af0() {
         if (temp) {
             char tmp[16];
             InitPointerHolder(tmp, ((Struct_1405e8af0_temp*)temp)->unk30);
-            sub_140cd4b00(tmp, scaled);
+            BSSoundCategoryHandle_SetFrequency(tmp, scaled);
         }
         g_Main_UpdateScaledSettingValue_float = scaled;
     }

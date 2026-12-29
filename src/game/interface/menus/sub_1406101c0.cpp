@@ -1,4 +1,4 @@
-// name: UIManager::IsMenuNameRegistered  // src: GUESS (confidence: medium) (builds a BSFixedString from name, linearly scans global table DAT_143220e70 for it, returns found fl)
+// name: OwnedContent::IsOwned  // src: GUESS (confidence: medium) (looks a content id up in the list of owned content)
 // sub_1406101c0: search global table at DAT_143220e70 for value from sub_140eb0f90(a2); return 1 if found.
 #include "global_names.h"  // global names
 

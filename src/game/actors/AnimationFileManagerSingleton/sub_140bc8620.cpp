@@ -1,4 +1,4 @@
-// name: AnimationFileManagerSingleton::QueueEntry  // src: GUESS (confidence: low) (spin-locks one of two 0x18-byte slots, appends node at tail, advances tail by 0x18)
+// name: BSResource::EntryQueue::Push  // src: GUESS (confidence: medium) (spin locks one of two lists and appends the entry whose last reference has gone, linked at +0x18)
 // sub_140bc8620: push a node onto one of two spin-locked lists (selector = p3 & 1, 0x18-byte slots).
 // Acquire the slot lock (cmpxchg, Sleep(0) on contention), append at the tail, release.
 #include <intrin.h>

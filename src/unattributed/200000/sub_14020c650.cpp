@@ -1,4 +1,4 @@
-// name: ReleasePooledNodeRef  // src: GUESS (confidence: low) (CAS-decrements a refcount at +0xc, then pushes the last-ref node onto a spin-locked pool bucket; the)
+// name: BSModelDB::ReleaseEntry  // src: GUESS (confidence: medium) (drops one reference of a model entry; the last one puts it in the model database's release queue)
 // sub_14020c650 -- release one reference on a pooled node: state word at +0xc; if it is 0x30000001 (last-ref, pooled)
 // CAS it to 0x40000000 and push the node (links at +0x18 stride) onto the pool bucket
 // ((pool->+0x228 + 1)&1) + 0x15 (24-byte buckets) under a spin lock (Sleep(0) while contended); otherwise CAS the

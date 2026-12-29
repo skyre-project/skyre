@@ -25,7 +25,7 @@ namespace {
 struct Variant;
 }
 extern "C" __int64 BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* a1);  // 1409fdef0
-extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag);
+extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag);  // 1409fdfd0
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 struct Struct_14149c7d0;
 namespace {
@@ -144,7 +144,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_1409fe750(int* callTarget /* s
         callResult = 0;
     }
 
-    unsigned long long packedArg = sub_1409fdfd0((unsigned long long*)stackFrame, 1u, tag);  // src: GUESS (low)
+    unsigned long long packedArg = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)stackFrame, 1u, tag);  // src: GUESS (low)
     void(__fastcall * dispatch)(__int64, unsigned int, __int64, __int64, unsigned long long) =  // src: GUESS (medium)
         *(void(__fastcall**)(__int64, unsigned int, __int64, __int64, unsigned long long))((__int64)this + 0x50);
     unsigned char ok = 1;  // src: GUESS (medium)
@@ -201,7 +201,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_Actor_SpellItemTESObjectREFR(i
     SKD_FN(140a10ee0);
     unsigned int tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)handle->parent, (unsigned long long)(handle));  // src: GUESS (medium)
     Opaque_140a10ee0_ptrA* ptrA = (Opaque_140a10ee0_ptrA*)BSScript_NF_util_GetArgument_SpellItem(handle, 0, tag, arg);  // src: GUESS (low)
-    unsigned long long valB = sub_1409fdfd0((unsigned long long*)handle, 1, tag);  // src: GUESS (low)
+    unsigned long long valB = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)handle, 1, tag);  // src: GUESS (low)
     void (*callback)(void*, unsigned int, void*, void*, unsigned long long) =  // src: GUESS (medium)
         *(void (**)(void*, unsigned int, void*, void*, unsigned long long))(&this->stub);
     bool found = true;  // src: GUESS (medium)
@@ -252,7 +252,7 @@ char NativeFunction2::MarshallAndDispatch_Actor_TESIdleFormTESObjectREFR_ToBool(
     SKD_FN(140a120e0);
     unsigned tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)lookup->parent, (unsigned long long)(lookup));  // src: GUESS (medium)
     unsigned long long addr0 = ((unsigned long long (*)(void*, unsigned, unsigned, long long))BSScript_TypeTraits_TESIdleForm_GetFromStackFrame)(lookup, 0, tag, ctx);  // src: GUESS (medium)
-    unsigned long long addr1 = ((unsigned long long (*)(void*, unsigned, unsigned, long long))sub_1409fdfd0)(lookup, 1u, tag, ctx);  // src: GUESS (medium)
+    unsigned long long addr1 = ((unsigned long long (*)(void*, unsigned, unsigned, long long))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)(lookup, 1u, tag, ctx);  // src: GUESS (medium)
     // vfunc stored at this+0x50 of the object (past the last header member, so no named field)
     unsigned char (*vfunc)(long long, unsigned, long long, long long, long long) =  // src: GUESS (medium)
         *(unsigned char (**)(long long, unsigned, long long, long long, long long))(&this->stub);
@@ -317,7 +317,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_BGSBaseAlias_ActorTESObjectREF
     } else {
         result = 0;
     }
-    resolved = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, void*))sub_1409fdfd0)((unsigned long long*)frame, 1, varIdx, stackArg);
+    resolved = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, void*))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)((unsigned long long*)frame, 1, varIdx, stackArg);
     fn_t callback = (fn_t)this->stub;  // src: GUESS (medium)
     ok = 1;
     BGSRefAlias* target = (BGSRefAlias*)BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(refHandle);  // src: GUESS (low)
@@ -392,7 +392,7 @@ unsigned int NativeFunction2::SendScriptEvent(int* argList /* src: GUESS (low) *
     } else {
         resultValue = 0;
     }
-    unsigned long long argValue = sub_1409fdfd0((unsigned long long*)frame, 1, handleId);  // src: GUESS (medium)
+    unsigned long long argValue = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 1, handleId);  // src: GUESS (medium)
     void (*invoke)(unsigned long long, unsigned, unsigned long long, unsigned long long, unsigned long long) =
         *(void (**)(unsigned long long, unsigned, unsigned long long, unsigned long long, unsigned long long))(&this->stub);  // src: GUESS (medium)
     unsigned char ok = 1;  // src: GUESS (medium)

@@ -1,4 +1,4 @@
-// name: bnet::Request::AddSecretToMask  // src: GUESS (confidence: low) (format a log/record string and push it into a fixed ring of up to 11 entries at param_1+0x217d0 (count @+0x217f8))
+// name: bnet::Request::AddMaskedField  // src: GUESS (confidence: high) (adds a quoted JSON key such as token to the list whose values DescribeBody replaces by stars)
 // sub_1413d4330 -- format a log/record string and push it into a fixed ring of
 //   up to 11 entries at param_1+0x217d0 (count @+0x217f8). Builds a message from
 //   a format literal DAT_141b588fc + param_2 (sub_1413d4d20 append, sub_1413d4c70
@@ -58,11 +58,11 @@ extern "C" void sub_1413d4330(Struct_1413d4330_param_1* param_1, void* param_2) 
     s.buf[0] = 0;
     s.a0 = 0;
 
-    unsigned long long n = bnet_StringLength(DAT_141b588fc);
-    FixedString_Append_d4d20(&s, DAT_141b588fc, n);
+    unsigned long long n = bnet_StringLength(str_DoubleQuote);
+    FixedString_Append_d4d20(&s, str_DoubleQuote, n);
     FixedString_Append_d4c70(&s, param_2);
-    n = bnet_StringLength(DAT_141b588fc);
-    FixedString_Append_d4d20(&s, DAT_141b588fc, n);
+    n = bnet_StringLength(str_DoubleQuote);
+    FixedString_Append_d4d20(&s, str_DoubleQuote, n);
 
     void* src = (s.n98 != s.a8) ? s.a8 : (void*)s.buf;
 

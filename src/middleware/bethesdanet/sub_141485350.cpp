@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_141485350_a1) == 0x10, "Struct_141485350_a1 layout")
 }
 
 extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long long* src);  // 141460320
-extern "C" void* sub_14147cf00(void* self, void* src);
+extern "C" void* SSPIChannelHandler_Complete(void* self, void* src);  // 14147cf00
 
 extern "C" void* sub_141485350(Struct_141485350_a1* self /* src: GUESS (medium) */, long long* a2) {
     struct Frame {
@@ -24,5 +24,5 @@ extern "C" void* sub_141485350(Struct_141485350_a1* self /* src: GUESS (medium) 
     f.v5[2] = a2[2];
     FixedString_FixedString_Move_60320((long long*)f.v6, a2 + 3);
     f.v7 = a2[0x47];
-    return sub_14147cf00(&self->unk08, f.v5);
+    return SSPIChannelHandler_Complete(&self->unk08, f.v5);
 }

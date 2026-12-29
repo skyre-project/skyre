@@ -1,4 +1,4 @@
-// name: SharedPtr_CopyWithRef  // src: GUESS (confidence: low) (copies ptr at +0x08 and control block at +0x10, atomically increments refcount at ctrl+8)
+// name: std::shared_ptr::shared_ptr_FromAt8  // src: GUESS (confidence: high) (copies the counted pointer pair at +8 into the result and raises its use count)
 // sub_1413056d0: copies (ptr, refblock) at +0x08/+0x10 into out-param with atomic refcount increment
 #include <intrin.h>
 

@@ -1,4 +1,4 @@
-// name: GArray_DestructFilterArrays  // src: GUESS (confidence: low) (destroys a number of records from the last to the first and frees their blocks)
+// name: GConstructorMov<GFxButtonAction>::DestructArray  // src: GUESS (confidence: high) (destroys n button actions of 0x20 bytes backwards; the ButtonActions array of the button definition uses it)
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
 #include "global_names.h"  // global names

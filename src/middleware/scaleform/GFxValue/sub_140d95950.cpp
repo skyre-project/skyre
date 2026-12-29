@@ -46,7 +46,7 @@ struct Struct_140d95950_r {
 static_assert(sizeof(Struct_140d95950_r) == 0x10, "Struct_140d95950_r layout");
 }
 
-extern "C" void* sub_140d92710(void* arr, void* out, long long idx);
+extern "C" void* GRangeDataArray_GetIteratorAt(void* arr, void* out, long long idx);  // 140d92710
 extern "C" int G_towupper(unsigned short id);  // 140cfc470
 extern "C" int G_towlower(unsigned short id);  // 140cfc3e0
 extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(void* out, void* src, size_t n);  // 140d65850
@@ -95,14 +95,14 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* a1, int a2, int a3) {
         Elem e2;
         char* arr = (char*)a1->unk1A0;
         if (arr) {
-            Struct_140d95950_r* r = (Struct_140d95950_r*)sub_140d92710(arr, &v20, rsi);
+            Struct_140d95950_r* r = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(arr, &v20, rsi);
             long long idx = r->unk08;
             if (idx < 0 || (unsigned long long)idx >= r->unk00->unk08) {
                 int e = G_towupper(rsi);
                 int f = G_towlower(rsi);
                 if ((int)rsi != e) f = e;
                 rsi = f;
-                Struct_140d95950_r* r2 = (Struct_140d95950_r*)sub_140d92710(a1->unk1A0, &v21, f);
+                Struct_140d95950_r* r2 = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(a1->unk1A0, &v21, f);
                 long long idx2 = r2->unk08;
                 if (idx2 < 0 || (unsigned long long)idx2 >= r2->unk00->unk08)
                     return 0;

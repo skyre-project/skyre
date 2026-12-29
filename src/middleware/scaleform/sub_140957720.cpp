@@ -53,7 +53,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, s
 extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
 extern "C" void** TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" void InventoryChanges_VisitInventory(void** a1, void* a2);  // 1402372c0
-extern "C" long long sub_140955810(char* self);
+extern "C" long long BSTHashMap_unsigned_int_ItemChange_dtor(char* self);  // 140955810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -131,7 +131,7 @@ struct Visitor {
           entries(nullptr) {}
 
     __forceinline ~Visitor() {
-        sub_140955810((char*)&pad10);
+        BSTHashMap_unsigned_int_ItemChange_dtor((char*)&pad10);
     }
 };
 

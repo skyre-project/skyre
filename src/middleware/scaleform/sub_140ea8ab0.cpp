@@ -88,7 +88,7 @@ extern "C" long long std_less_std_wstring_call(long long a1, char* a2, char* a3)
 extern "C" char* std_map_std_wstring_Insert_unique(long long* map, char* out, char noDup, unsigned short* key, char unused);  // 140ea5450
 extern "C" int crt_libpadGetBcd(unsigned short version);  // 140ea40b0
 extern "C" unsigned char scePad_IsSupportedDevice(unsigned short vendor, unsigned short product, int version);  // 140ea4850
-extern "C" unsigned char sub_140ea4820(unsigned short vendor, unsigned short product);
+extern "C" unsigned char scePad_IsWirelessAdaptor(unsigned short vendor, unsigned short product);  // 140ea4820
 extern "C" int ReadHidFeatureReport(void* HidDeviceObject, uint8_t* a2, uint8_t a3, uint16_t a4);  // 140ea88b0
 extern "C" long long scePad_LockDeviceTable(void);  // 140ea49b0
 extern "C" void scePad_UnlockDeviceTable();  // 140ea49e0
@@ -189,14 +189,14 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
     rejected.size = 0;
     rejected.head = (Node*)std_Tree_BuyHead((long long)&rejected);
 
-    while (DAT_14327f863) {
+    while (g_bPadEnumerateThreadRunning) {
         if (scePad_IsInitialized()) {
             bool go = true;
             if (!first) {
                 if (!sub_140ea9800())
                     go = false;
                 else
-                    DAT_1420ce93c = first;
+                    g_bPadFirstEnumerationActive = first;
             }
             if (go) {
                 HDEVINFO devs = SetupDiGetClassDevsW(&hidGuid, 0, 0, 0x16);
@@ -204,12 +204,12 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                     DWORD index = 0;
                     if (!first) {
                         libScePad_ForgetOtherPaths();
-                        DAT_1432807f0[0x00] = first;
-                        DAT_1432807f0[0x10] = first;
-                        DAT_1432807f0[0x20] = first;
-                        DAT_1432807f0[0x30] = first;
+                        g_PadOtherPaths[0x00] = first;
+                        g_PadOtherPaths[0x10] = first;
+                        g_PadOtherPaths[0x20] = first;
+                        g_PadOtherPaths[0x30] = first;
                     }
-                    while (DAT_14327f863) {
+                    while (g_bPadEnumerateThreadRunning) {
                         SP_DEVICE_INTERFACE_DATA did;
                         memset(&did, 0, sizeof(did));
                         did.cbSize = 0x20;
@@ -226,9 +226,9 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                             if (SetupDiGetDeviceInterfaceDetailW(devs, &did, detail, required, &required, 0)) {
                                 wchar_t* path = detail->DevicePath;
                                 // already known in the open-slot table?
-                                Struct_140ea8ab0_slot* slot = (Struct_140ea8ab0_slot*)DAT_1432807f0;
+                                Struct_140ea8ab0_slot* slot = (Struct_140ea8ab0_slot*)g_PadOtherPaths;
                                 bool matched = false;
-                                for (; (char*)slot < DAT_1432807f0 + 0x40; ++slot) {
+                                for (; (char*)slot < g_PadOtherPaths + 0x40; ++slot) {
                                     wchar_t* sp = (wchar_t*)slot->unk08;
                                     if (sp) {
                                         long long d = (char*)path - (char*)sp;
@@ -311,8 +311,8 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                                                     break;
                                                             bool fill = true;
                                                             if (i != 6) {
-                                                                Struct_140ea8ab0_r* r = (Struct_140ea8ab0_r*)(DAT_14327f870 + 0x22);
-                                                                for (; (char*)r < DAT_14327f870 + 8 * 0x1e8 + 0x22; ++r) {
+                                                                Struct_140ea8ab0_r* r = (Struct_140ea8ab0_r*)(g_PadDevices + 0x22);
+                                                                for (; (char*)r < g_PadDevices + 8 * 0x1e8 + 0x22; ++r) {
                                                                     if (*(long long*)((char*)r - 0x22) &&
                                                                         scePad_IsSupportedDevice(*(unsigned short*)((char*)r - 2), *(unsigned short*)r,
                                                                                                  *(int*)r->unk02)) {
@@ -324,14 +324,14 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                                                             break;
                                                                     }
                                                                 }
-                                                                if ((char*)r < DAT_14327f870 + 8 * 0x1e8 + 0x22) {
+                                                                if ((char*)r < g_PadDevices + 8 * 0x1e8 + 0x22) {
                                                                     // reconnect of a known pad: remember its path in a free slot
                                                                     fill = false;
-                                                                    Struct_140ea8ab0_slot* s = (Struct_140ea8ab0_slot*)DAT_1432807f0;
-                                                                    for (; (char*)s < DAT_1432807f0 + 0x40; ++s)
+                                                                    Struct_140ea8ab0_slot* s = (Struct_140ea8ab0_slot*)g_PadOtherPaths;
+                                                                    for (; (char*)s < g_PadOtherPaths + 0x40; ++s)
                                                                         if (!s->unk08)
                                                                             break;
-                                                                    if ((char*)s < DAT_1432807f0 + 0x40) {
+                                                                    if ((char*)s < g_PadOtherPaths + 0x40) {
                                                                         unsigned long long len = -1;
                                                                         do
                                                                             ++len;
@@ -380,7 +380,7 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                                         }
                                                     }
                                                     // first pass: close and skip
-                                                } else if (sub_140ea4820(attrs.VendorID, attrs.ProductID)) {
+                                                } else if (scePad_IsWirelessAdaptor(attrs.VendorID, attrs.ProductID)) {
                                                     alignas(16) DevRec rec2;
                                                     memset(&rec2, 0, sizeof(rec2));
                                                     rec2.handle = h;
@@ -397,11 +397,11 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                                     if (!first || dev) {
                                                         if (first) {
                                                             int id = dev->unk08;
-                                                            Struct_140ea8ab0_t* t = (Struct_140ea8ab0_t*)DAT_143280830;
-                                                            for (; (char*)t < DAT_143280830 + 0x20; ++t)
+                                                            Struct_140ea8ab0_t* t = (Struct_140ea8ab0_t*)g_PadFirstAdapters;
+                                                            for (; (char*)t < g_PadFirstAdapters + 0x20; ++t)
                                                                 if (!((char*)t)[0])
                                                                     break;
-                                                            if ((char*)t < DAT_143280830 + 0x20) {
+                                                            if ((char*)t < g_PadFirstAdapters + 0x20) {
                                                                 t->unk04 = id;
                                                                 ((char*)t)[0] = 1;
                                                             }
@@ -415,13 +415,13 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                                 }
                                                 if (haveDev) {
                                                     // LABEL_106
-                                                    if (dev && DAT_14327f862) {
+                                                    if (dev && g_bPadReadThreadsAllowed) {
                                                         void (*proc)(void*) =
-                                                            sub_140ea4820(dev->unk20,
+                                                            scePad_IsWirelessAdaptor(dev->unk20,
                                                                           dev->unk22)
                                                                 ? pad_AdapterThread
                                                                 : pad_ReadThread;
-                                                        if (DAT_14327f862) {
+                                                        if (g_bPadReadThreadsAllowed) {
                                                             uintptr_t th = _beginthread(proc, 0, dev);
                                                             dev->unk18 = th;
                                                             if (th != (uintptr_t)-1) {
@@ -461,10 +461,10 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
         Sleep(0x1f4);
     }
 
-    DAT_1432807f0[0x00] = 0;
-    DAT_1432807f0[0x10] = 0;
-    DAT_1432807f0[0x20] = 0;
-    DAT_1432807f0[0x30] = 0;
+    g_PadOtherPaths[0x00] = 0;
+    g_PadOtherPaths[0x10] = 0;
+    g_PadOtherPaths[0x20] = 0;
+    g_PadOtherPaths[0x30] = 0;
     libScePad_ForgetOtherPaths();
     std_Tree_Erase_a5aa0((long long)&rejected, (char*)rejected.head->parent);
     rejected.head->parent = rejected.head;

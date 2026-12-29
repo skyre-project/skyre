@@ -1,6 +1,7 @@
 // name: GHeapAllocEngine::Realloc  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.828, 3 matched callees agree; declared void * GHeapAllocEngine::Realloc(GHeapSegment *,void *,unsigned __int64))
 // Changes the size of a block, in its place if possible. Returns null if there is no memory; then the old block stays.
 #include "gfx_heap_engine.h"
+#include "global_names.h"
 
 extern "C" const unsigned DAT_141ab79e0[gheap::kTinyBinSize];  // 0, 1, 3, 3, 7, 7, 7, 7
 extern "C" void* GHeapAllocBitSet2_ReallocInPlace(gheap::BitSetAllocator* self, gheap::Segment* segment, void* memory, size_t newSize, size_t* oldSize);  // 1411a6a60: ReallocInPlace
@@ -26,7 +27,7 @@ extern "C" void* sub_1411940b0(gheap::AllocEngine* self, gheap::Segment* segment
         if (newSize <= oldSize)
             return memory;
         // The table has sizes, not shifts, so the new block is aligned more than necessary.
-        return Move(self, segment, memory, oldSize, newSize, DAT_141ab79e0[segment->type] + self->minAlignShift);
+        return Move(self, segment, memory, oldSize, newSize, kGHeapTinyAlignSizeIndex[segment->type] + self->minAlignShift);
     }
     if (segment->type == gheap::kSegmentBitSet) {
         size_t oldSize = 0;

@@ -148,7 +148,7 @@ struct ModRecord {
 static_assert(offsetof(ModRecord, unk088) == 0x88 && offsetof(ModRecord, events) == 0xF8, "ModRecord layout");
 static_assert(offsetof(ModRecord, eventCounts) == 0x148 && sizeof(ModRecord) == 0x150, "ModRecord layout");
 
-extern "C" ModTime* sub_1412869a0(ModTime* self, const ServerTime* time);                 // constructor
+extern "C" ModTime* ModTime_ctor(ModTime* self, const ServerTime* time);  // 1412869a0: constructor
 extern "C" ModName* sub_141286a00(ModName* self, const ServerName* name);                 // constructor
 extern "C" void sub_1412f4070(ModNames* list, ModName* self, ModName* other);             // move constructor
 extern "C" ModName* std_vector_Emplace_reallocate_f2db0(ModNames* self, ModName* place, ModName* name);  // 1412f2db0: _Emplace_reallocate

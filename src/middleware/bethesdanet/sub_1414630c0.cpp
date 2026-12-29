@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::LockedReference::`scalar deleting destructor'_0x28  // src: GUESS (confidence: medium) (scalar deleting dtor; set vtbl, base dtor, conditional free(this, 0x28))
 // sub_1414630c0: scalar deleting dtor; set vtbl, base dtor, conditional free(this, 0x28).
 extern "C" void bnet_Subscription_Cancel(void*);  // 141465bf0
@@ -5,7 +6,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b1c8d8[];
 
 extern "C" void* sub_1414630c0(void* a1, char a2) {
-    *(void**)a1 = DAT_141b1c8d8;
+    *(void**)a1 = bnet_WebSocketJob_Interface_vftable;
     bnet_Subscription_Cancel(a1);
     if ((a2 & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x28);

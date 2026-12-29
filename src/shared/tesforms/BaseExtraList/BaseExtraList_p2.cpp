@@ -217,7 +217,7 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" void* ExtraDataList_GetWaterCurrentActionArray(BaseExtraList* a1, bool a2, unsigned int a3);  // 140174330
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void* a1, int a2, int a3);  // 140fcc8a0
-extern "C" void* sub_140fcb7c0(void* a1, void* a2);
+extern "C" void* BSCurrent_Velocities_SetVel(void* a1, void* a2);  // 140fcb7c0
 extern "C" void* BSCurrent_ActionArray_Add_cc5a0(Struct_1402edbb0* a1, Opaque_140fcc5a0_vecA* a2, Opaque_140fcc5a0_vecB* a3);
 extern "C" void* BSCurrent_ActionArray_ctor_cc280(void* p, unsigned int a3);  // 140fcc280
 extern "C" unsigned DAT_142076f74;

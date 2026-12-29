@@ -1,4 +1,4 @@
-// name: GetThreadLocalStaticInstance  // src: GUESS (confidence: low) (TLS-indexed block via TEB, per-thread init-level guard, atexit-registered destructor, returns a stat)
+// name: GetConsoleCommandQueue  // src: GUESS (confidence: medium) (lazy static queue: Console::ExecuteCommand pushes commands on it, the UI update processes it)
 // sub_140992740: thread-safe lazy-init accessor for TLS-indexed static at 0x143258bc8 (guard 0x143258bd8)
 #include <windows.h>
 #include <intrin.h>

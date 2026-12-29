@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14019c3a0_lockRec) == 0x8, "Struct_14019c3a0_lockRec
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard /* src: GUESS (low) */, void* lock /* src: GUESS (low) */);  // 140199fa0
-extern "C" void* sub_14019cdb0(SynchronizedQueue* slot /* src: GUESS (low) */);
+extern "C" void* SynchronizedQueue_GetThreadInterface_9cdb0(SynchronizedQueue* slot /* src: GUESS (low) */);  // 14019cdb0
 extern "C" void SignalWorkerThread_At50(void* ctx /* src: GUESS (low) */);  // 140fc27b0
 extern "C" void sub_14019d530(void* helper /* src: GUESS (low) */, void** refPtr /* src: GUESS (low) */);
 
@@ -33,7 +33,7 @@ extern "C" void sub_14019c3a0(Struct_140195980* owner /* src: GUESS (low) */, Qu
     SynchronizedQueue* slot = (SynchronizedQueue*)((char**)mgr->queues)[(unsigned char)(flags >> 16)];  // src: GUESS (low)
     Struct_14019c3a0_lockRec* lockState;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor(&lockState, &slot->queueLock);  // src: GUESS (low)
-    void* helper = sub_14019cdb0(slot);  // src: GUESS (low)
+    void* helper = SynchronizedQueue_GetThreadInterface_9cdb0(slot);  // src: GUESS (low)
     sub_14019d530(helper, (void**)&refPtr);  // src: GUESS (low)
     Struct_14019c3a0_lockRec* lockRec = lockState;  // src: GUESS (low)
     if (lockRec) {

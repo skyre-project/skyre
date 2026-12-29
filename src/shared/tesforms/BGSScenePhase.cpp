@@ -52,7 +52,7 @@ struct Struct_1403adcc0_holder {
 static_assert(sizeof(Struct_1403adcc0_holder) == 0xCC0, "Struct_1403adcc0_holder layout");
 }
 struct PlayerCharacter;
-extern "C" void sub_1403ae2b0(void* self, void* a2);
+extern "C" void BSTEventSource_TESScenePhaseEvent_Notify(void* self, void* a2);  // 1403ae2b0
 extern "C" void* ConditionCheckParams_ctor_a6660(void* self, Actor* a, Actor* b, void* p);  // 1404a6660
 struct Actor;
 struct ConditionEvalContext;
@@ -223,7 +223,7 @@ char BGSScenePhase::StartPhase(BGSScene* scene /* src: GUESS (medium) */, int mo
         arg.a = formIdArg;
         arg.b = mode;
         arg.c = 0;
-        sub_1403ae2b0(&holder->unkCB8, &arg);
+        BSTEventSource_TESScenePhaseEvent_Notify(&holder->unkCB8, &arg);
         _A0xa86607c4__ScenePhaseResultsCallBack* old = (_A0xa86607c4__ScenePhaseResultsCallBack*)arg.p;  // previous holder of the callback reference (src: GUESS (low)) [retyped old -> _A0xa86607c4__ScenePhaseResultsCallBack: GUESS (confidence: medium), read off the code]
         if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
             ((void (*)(char*, int))(*(_A0xa86607c4__ScenePhaseResultsCallBack_vtbl**)old)->__vecDelDtor)((char*)old, 1);
@@ -293,7 +293,7 @@ char BGSScenePhase::EndPhase(BGSScene* scene /* src: GUESS (medium) */, int phas
         pr.a = pairFormId;
         pr.b = phaseIndex;
         pr.c = 1;
-        sub_1403ae2b0(&sceneHolder->unkCB8, &pr);
+        BSTEventSource_TESScenePhaseEvent_Notify(&sceneHolder->unkCB8, &pr);
         released = (_A0xa86607c4__ScenePhaseResultsCallBack*)pr.p;
         if (released && !_InterlockedDecrement((volatile long*)&released->_refCount))
             ((void (*)(void*, int))(*(_A0xa86607c4__ScenePhaseResultsCallBack_vtbl**)released)->__vecDelDtor)(released, 1);

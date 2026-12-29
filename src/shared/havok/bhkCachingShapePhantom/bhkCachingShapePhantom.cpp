@@ -93,7 +93,7 @@ struct CountGuard {
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141047be0(bhkSerializable* self /* src: GUESS (high) */, void* obj /* src: GUESS (high) */, __int64 arg /* src: GUESS (high) */);
+extern "C" void bhkWorldObject_CopyMembers(bhkSerializable* self /* src: GUESS (high) */, void* obj /* src: GUESS (high) */, __int64 arg /* src: GUESS (high) */);  // 141047be0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
@@ -198,7 +198,7 @@ NiObject* bhkCachingShapePhantom::CreateClone(void* cloning__p /* src: GUESS (me
         clone = 0;
     }
     SpinLock_Acquire();
-    sub_141047be0(this, clone, (__int64)cloning);  // src: GUESS (low)
+    bhkWorldObject_CopyMembers(this, clone, (__int64)cloning);  // src: GUESS (low)
     SpinLock_Release();
     return clone;  // src: GUESS (low)
 }

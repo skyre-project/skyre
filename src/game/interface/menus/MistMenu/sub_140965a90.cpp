@@ -24,7 +24,7 @@ struct Struct_140965a90_DAT_143258430 {
 static_assert(sizeof(Struct_140965a90_DAT_143258430) == 0xC8, "Struct_140965a90_DAT_143258430 layout");
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void sub_14020c650(void* node);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
@@ -79,7 +79,7 @@ extern "C" void sub_140965a90(const char* key /* src: GUESS (medium) */, int* pa
         Struct_140152b50* node2 = (Struct_140152b50*)(((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->unkC0);  // src: GUESS (low)
         if (node2) {
             ((Struct_140965a90_DAT_143258430*)MistMenu_pMenu)->unkC0 = nullptr;
-            sub_14020c650(node2);
+            BSModelDB_ReleaseEntry(node2);
         }
         {
             FixedStr keyStr2(key);  // src: GUESS (medium)

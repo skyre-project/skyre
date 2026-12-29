@@ -29,7 +29,7 @@ extern "C" char DAT_141b0d0c8[];
 extern "C" char* sub_1413e3580(Struct_1413e3580_self* self, unsigned long long a2) {
     self->unk00 = DAT_141b0d0e0;
     Struct_1413e3580_p* p = (Struct_1413e3580_p*)&self->unk08;
-    p->unk00 = DAT_141b0d0c8;
+    p->unk00 = bnet_FreeLessHeap_vftable;
     void* v = g_bnet_ModDetails_dtor_pItem(a2);
     p->unk08 = v;
     p->unk10 = (void*)a2;

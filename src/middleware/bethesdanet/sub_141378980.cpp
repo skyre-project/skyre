@@ -2,6 +2,7 @@
 // Derived-class destructor: reset vptr, invoke optional callback(ctx), dtor member at +0x21fb8, tail-call base dtor.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" char DAT_141afb810[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
@@ -26,7 +27,7 @@ struct Derived : Base {
 
 extern "C" void sub_141378980(char* p) {
     Derived* self = (Derived*)p;
-    *(void**)p = DAT_141afb810;
+    *(void**)p = bnet_DownloadRequest_Base_vftable;
     void (*f)(void*) = self->fn;
     if (f)
         f(self->ctx);

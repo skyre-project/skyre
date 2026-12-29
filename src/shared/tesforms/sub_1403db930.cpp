@@ -1,4 +1,4 @@
-// name: TESQuest_ProcessLinkedRefAliases  // src: GUESS (confidence: low) (iterates a pointer list, checks vtable/flag/hash table, locks owner, resolves a handle to a ref, and)
+// name: BSTArray<BGSBaseAlias *,BSTArrayHeapAllocator>::ForEach  // src: GUESS (confidence: medium) (walks quest aliases, resets text data of filled reference aliases; FO4 PDB has ForEach with TextDataClearFunc)
 // Iterates a pointer array, filters entries via vtable check + flag/table lookup, performs locked map lookup and refcounted release; returns 1.
 #include "types/BGSBaseAlias.h"
 #include "types/NiRefObject.h"

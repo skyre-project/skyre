@@ -2,7 +2,7 @@
 // Exchanges two functions.
 #include "std_function_ops.h"
 
-extern "C" void sub_14012a9a0(stdfn::Function* self, stdfn::Function* other);  // takes over the callable of other
+extern "C" void std_Func_class_Reset_move(stdfn::Function* self, stdfn::Function* other);  // 14012a9a0: takes over the callable of other
 
 extern "C" void sub_14012a800(stdfn::Function* left, stdfn::Function* right) {
     if (!left->IsInline() && !right->IsInline()) {
@@ -14,7 +14,7 @@ extern "C" void sub_14012a800(stdfn::Function* left, stdfn::Function* right) {
     stdfn::Function temporary;
     temporary.impl = nullptr;
     temporary.TakeFrom(left);
-    sub_14012a9a0(left, right);
-    sub_14012a9a0(right, &temporary);
+    std_Func_class_Reset_move(left, right);
+    std_Func_class_Reset_move(right, &temporary);
     temporary.Destroy();
 }

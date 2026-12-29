@@ -171,7 +171,7 @@ struct Key {
 };
 }
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
-extern "C" bool sub_1404dd310(char* a1, void* a2, void* a3, void* a4);
+extern "C" bool CollectConnectedNavmeshesInBox(char* a1, void* a2, void* a3, void* a4);  // 1404dd310
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_1417ed6a8;
 extern "C" bool ForEachConnectedNavmeshWithinRadiusRecursive(char* a1, void* a2, void* a3, void* a4);  // 1404dd710
@@ -543,7 +543,7 @@ void Pathing::FindConnectedNavmeshesForLocation5(char* location /* src: GUESS (m
     boxMax[1] = ((Struct_1404da7d0_location*)location)->unk04 + radius;
     boxMax[2] = kFloat_Max;
     if (((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(location))
-        sub_1404dd310(((Struct_1404da7d0_location*)location)->unk10, boxMin, boxMax, &navMeshesCopy);
+        CollectConnectedNavmeshesInBox(((Struct_1404da7d0_location*)location)->unk10, boxMin, boxMax, &navMeshesCopy);
 }
 
 namespace {

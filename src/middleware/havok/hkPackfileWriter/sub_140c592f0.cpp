@@ -152,7 +152,7 @@ extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object,
                         stepOffset = offset;
                     } while (index < col.count);
                 }
-                sub_140c592f0(self, v24, hkClassClass, classRegistry, addListener, DAT_1420c8ad8);
+                sub_140c592f0(self, v24, hkClassClass, classRegistry, addListener, g_pszPackfileDataSection);
                 hkRelocationInfo_dtor((char*)&col);
             }
         } else {

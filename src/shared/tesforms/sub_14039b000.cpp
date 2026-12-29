@@ -21,7 +21,7 @@ struct Struct_14039b000_self {
 static_assert(sizeof(Struct_14039b000_self) == 0x20, "Struct_14039b000_self layout");
 }
 
-extern "C" void sub_1403e2a50(void* p);
+extern "C" void TESQuestTarget_dtor(void* p);  // 1403e2a50
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -35,7 +35,7 @@ extern "C" void sub_14039b000(Struct_14039b000_self* self /* src: GUESS (medium)
                 entryArray = (Opaque_14039b000_entryArray*)self->unk10;
                 Opaque_14039b000_entry* entry = (Opaque_14039b000_entry*)((char**)entryArray)[index];  // src: GUESS (medium)
                 if (entry) {
-                    sub_1403e2a50(entry);
+                    TESQuestTarget_dtor(entry);
                     operator_delete_sized(entry, 0x60);  // called with (p, size) in retail; declared without args here
                     entryArray = (Opaque_14039b000_entryArray*)self->unk10;
                 }

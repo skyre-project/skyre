@@ -93,7 +93,7 @@ extern "C" uint64_t sub_1412a4010(uint64_t* a1, Struct_1412a4010_a2* callback /*
             if (*((uint64_t*)v6 + 3) >= 0x10)
                 v6 = *(const char**)v6;
             RequestResult res;
-            bnet_Session_Resume(&res, DAT_1433516e0, v6, &cb);
+            bnet_Session_Resume(&res, g_BSPlatform_BNetUser, v6, &cb);
             if (cb.sub_dtor)
                 cb.sub_dtor(cb.sub_ptr);
             cb.sub_ptr = nullptr;

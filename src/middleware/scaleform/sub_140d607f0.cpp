@@ -5,7 +5,7 @@
 #include "skd_ints.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GFxSprite.h"
-extern "C" long long sub_140d48630(GFxMovieRoot* a1, int a2);
+extern "C" long long GFxMovieRoot_GetLevelMovie(GFxMovieRoot* a1, int a2);  // 140d48630
 
 extern "C" long long sub_140d607f0(GFxSprite* self, s64 a2) {
     GFxSprite* o = self->pParent;
@@ -13,5 +13,5 @@ extern "C" long long sub_140d607f0(GFxSprite* self, s64 a2) {
     if (!(char)a2 && (self->unk348 & 0x30) == 0x30) return (long long)self;
     if (!((*(unsigned char*)&self->Flags >> 4) & 1))
         return ((long long (*)(void*, long long))o->vtbl->vf1A)(o, a2);
-    return sub_140d48630(self->pRoot, 0);
+    return GFxMovieRoot_GetLevelMovie(self->pRoot, 0);
 }

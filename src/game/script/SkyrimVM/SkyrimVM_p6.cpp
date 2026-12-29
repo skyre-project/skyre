@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_1409e1f40_ref) == 0x10, "Struct_1409e1f40_ref layout
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-// sub_1409e1f40  name: SkyrimVM::GetScaledEntryValue  // src: GUESS (confidence: low) (locks table at +0x724, scans for key, refs hit, writes value*0.001 to out-param)
+// sub_1409e1f40  name: SkyrimVM::GetUpdateInterval  // src: GUESS (confidence: high) (interval of the handle in queuedOnUpdateEvents in seconds; callers print it as registered for update every)
 // Scans the 0x724-lock-guarded table at a1 for key a2, refs the hit, writes its scaled value to *a3, releases lock and ref.
-bool SkyrimVM::GetScaledEntryValue(long long key /* src: GUESS (medium) */, float* outScale /* src: GUESS (medium) */) {
+bool SkyrimVM::GetUpdateInterval(long long key /* src: GUESS (medium) */, float* outScale /* src: GUESS (medium) */) {
     SKD_FN(1409e1f40);
     unsigned* lock = (unsigned*)&this->queuedOnUpdateEventLock;  // src: GUESS (high) lock word at +0x724 (not in header)
     Struct_1409e1f40_ref* ref = 0;  // src: GUESS (medium) ref taken on the hit entry
@@ -75,9 +75,9 @@ bool SkyrimVM::GetScaledEntryValue(long long key /* src: GUESS (medium) */, floa
     return hit;  // src: GUESS (low)
 }
 
-// sub_1409e2080  name: SkyrimVM::FindRegisteredSleepEventScale  // src: GUESS (confidence: low) (spin-locked array search by key, addrefs match, writes scaled float to out param)
+// sub_1409e2080  name: SkyrimVM::GetUpdateGameTimeInterval  // src: GUESS (confidence: high) (interval of the handle in queuedOnUpdateGameEvents in hours; callers print it as game-time update every)
 // sub_1409e2080: search array at +0x748 (count +0x758) for key, add ref to entry, write scaled float to *out, release spin lock at +0x724.
-bool SkyrimVM::FindRegisteredSleepEventScale(void* key /* src: GUESS (medium) */, float* outScale /* src: GUESS (medium) */) {
+bool SkyrimVM::GetUpdateGameTimeInterval(void* key /* src: GUESS (medium) */, float* outScale /* src: GUESS (medium) */) {
     SKD_FN(1409e2080);
     Struct_1409e2080_spinLock* spinLock = (Struct_1409e2080_spinLock*)&this->queuedOnUpdateEventLock;  // src: GUESS (high) lock passed to acquire and release
     Struct_1409e1f40_ref* entry = 0;  // src: GUESS (medium) refcounted object returned to caller, released at end

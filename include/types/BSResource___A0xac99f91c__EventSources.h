@@ -42,7 +42,7 @@ struct BSResource___A0xac99f91c__EventSources {
     unsigned char _pad_111[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSResource___A0xac99f91c__EventSources* ArchiveRegistry(); // sub_140ed0130
+    SKD_METHOD BSResource___A0xac99f91c__EventSources* ctor(); // sub_140ed0130
     SKD_METHOD BSResource___A0xac99f91c__EventSources* Destruct_140ed0b00(unsigned int flags /* src: GUESS (medium) */); // sub_140ed0b00
 };
 

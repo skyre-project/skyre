@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_14117a640_self) == 0x30, "Struct_14117a640_self layo
 }
 
 extern "C" void UIMessageQueue_AddScaleformEvent(void* sink /* src: GUESS (medium) */, void* event /* src: GUESS (medium) */);  // 14116eca0
-extern "C" char* sub_141172c40(char* self, int a, int b, float c, float d, float e, int f);
+extern "C" char* BSInputEventPool_AddMouseEvent(char* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
@@ -65,7 +65,7 @@ extern "C" void sub_14117a640(Struct_14117a640_self* self /* src: GUESS (medium)
     self->unk08 = maxY;
 
     InterfaceStrings* eventSink = g_pInterfaceStrings;  // src: GUESS (medium)
-    char* event = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 1, 0, maxX, maxY, 0.0f, 0);  // src: GUESS (medium)
+    char* event = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, maxX, maxY, 0.0f, 0);  // src: GUESS (medium)
     UIMessageQueue_AddScaleformEvent(&eventSink->cursorMenu, event);
 
     // keep hiding the hardware cursor until ShowCursor reports it hidden

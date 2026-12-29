@@ -6,10 +6,10 @@
 struct BSIStream;
 
 extern "C" void* DAT_1432309e0;
-extern "C" long long sub_141562800(void*, BSIStream*, void*, void*);
+extern "C" long long BSShaderPackageManager_LoadShadersFromStream(void*, BSIStream*, void*, void*);  // 141562800
 
 extern "C" char sub_1415666e0(BSUtilityShader* self /* src: GUESS (high) */, BSIStream* currentPass /* src: GUESS (low) */) {
     // Passes the vertex and pixel shader tables of this utility shader to the shared helper.
-    sub_141562800(g_BSShaderManager_Free_ptr, currentPass, &self->vertexShaders, &self->pixelShaders);
+    BSShaderPackageManager_LoadShadersFromStream(g_BSShaderManager_Free_ptr, currentPass, &self->vertexShaders, &self->pixelShaders);
     return 1;
 }

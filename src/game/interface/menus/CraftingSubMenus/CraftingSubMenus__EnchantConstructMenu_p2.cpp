@@ -78,9 +78,9 @@ struct FadeGuard {
 };
 }
 
-// sub_1409262d0  name: CraftingSubMenus::EnchantConstructMenu::SetItemPreview  // src: GUESS (confidence: low) (swaps 3D item buffer at +0x1a0 via LoadInventoryItem, rebuilds string at +0x130, ends in UpdateInter)
+// sub_1409262d0  name: CraftingSubMenus::EnchantConstructMenu::SetItemPreview  // src: LE_MAP (matched by reading the code, confidence: high: replaces craftItemPreview and loads its 3D; LE map lists this method taking an item)
 // sub_1409262d0: swap the buffer at this+0x1a0 (free old via thunk), then rebuild the string buffer at this+0x130/0x138/0x13a and finish via sub_140928890.
-long long CraftingSubMenus__EnchantConstructMenu::SetItemPreview(char* newBuf /* src: GUESS (medium) */, void* unused3__p) {
+long long CraftingSubMenus__EnchantConstructMenu::SetItemPreview_262d0(char* newBuf /* src: GUESS (medium) */, void* unused3__p) {
     SKD_FN(1409262d0);
     Opaque_1409262d0_unused3* unused3 /* src: GUESS (low) */ = (Opaque_1409262d0_unused3*)unused3__p;
     char* buf = (char*)this->craftItemPreview;  // src: GUESS (medium) current buffer at +0x1a0

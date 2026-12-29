@@ -102,7 +102,7 @@ extern "C" void sub_14113b210(Struct_14113b210_tree* tree /* src: GUESS (medium)
                 continue;
             }
             for (int ray = 0; ray < 4; ++ray) {
-                if (DAT_1419bee50[ray] & hits) {
+                if (hkVector4Comparison_s_components[ray] & hits) {
                     Struct_14113b210_collector* collector = collectors[ray];
                     maxT[ray] = ((CollectorHitFn)collector->vtbl[1])(collector, node);
                 }

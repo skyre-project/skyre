@@ -1,4 +1,4 @@
-// name: CreateSizedBufferRecord  // src: GUESS (confidence: low) (allocates 0x18 record and size-byte payload, copies src, registers via manager vtable slot 3; caller)
+// name: BSGraphics::Renderer::CreateVertexBuffer  // src: GUESS (confidence: medium) (CreateBuffer with vertex bind flag, keeps a CPU copy and size; callers pass packed vertices and vertex desc)
 // sub_14100d6f0 -- create a sized blob record: build a request {size, 0, 1, 0} / src on the stack, allocate a 0x18-byte record
 // via the MemoryManager, hand it to the manager at self+0x48 (virtual slot 3), then allocate `size` bytes for the payload,
 // store them in the record (+8 ptr, +0x10 size) and copy `src` in with memcpy_s. Returns the record.

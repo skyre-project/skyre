@@ -28,12 +28,12 @@ struct Struct_1410bd870_out {
 };
 static_assert(sizeof(Struct_1410bd870_out) == 0x48, "Struct_1410bd870_out layout");
 }
-extern "C" void sub_1410ede20(bhkRefObject* a, void* b);
+extern "C" void bhkBinaryAction_CopyCinfo(bhkRefObject* a, void* b);  // 1410ede20
 
 // Copies transform-like float fields from *(a1+0x10) into a2; returns *(a1+0x10).
 extern "C" __int64 sub_1410bd870(bhkRefObject* self, Struct_1410bd870_out* out /* src: GUESS (medium) */) {
     // bhkRefObject::GetExtents fills the base part of out first
-    sub_1410ede20(self, out);
+    bhkBinaryAction_CopyCinfo(self, out);
     Struct_1410bd870_base* base = (Struct_1410bd870_base*)self->referencedObject;  // src: GUESS (medium)
     __m128 xyzw = _mm_setzero_ps();  // src: GUESS (medium)
     if (base)

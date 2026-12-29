@@ -89,7 +89,7 @@ void UIManager_Refresh();
 void Marketplace_RegisterEventHandlers();
 void sub_1415e18d0();
 unsigned BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned a, int b);
-void sub_1415c1c10(unsigned a);
+void SendMarketplaceEvent(unsigned a);
 void MarketplaceEvents_RegisterHandlers();
 void std_vector_8b_Emplace_reallocate(void* vec, void* where, void* val);
 void UIManager_AddScrollingListWidget(void* unused, void* obj);
@@ -381,11 +381,11 @@ extern "C" void sub_1415bbf20(Cfg* cfg) {
         el->unk00 = pa;
         el->unk08 = pb;
     }
-    sub_1415c1c10(0x3d);
+    SendMarketplaceEvent(0x3d);
 
     if (cfg->dw24 != 2) {
         MarketplaceEvents_RegisterHandlers();
-        sub_1415c1c10(0x2d);
+        SendMarketplaceEvent(0x2d);
         {
             PtrVec v;  // src: GUESS (medium) temporary pointer list
             for (unsigned j = 0; j < g_StaticInit_TeardownHolder_BSTArrayBase; ++j) {

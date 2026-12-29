@@ -1,4 +1,4 @@
-// name: ClearAllEntries  // src: GUESS (confidence: low) (loops over list at self+0x10 using count at self+0x8, calls two virtual slots per entry, then zeroes)
+// name: NiTMapBase::RemoveAll  // src: GUESS (confidence: high) (unlinks every item of every bucket, clears its value, deletes it, sets the count to zero; map destructors call it)
 #include "skd_ints.h"
 
 namespace {

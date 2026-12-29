@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1403d8ee0_slotRec) == 0x28, "Struct_1403d8ee0_slotRe
 }
 // TESObjectREFR::GetHandle
 // FindMatchingEntryByType
-extern "C" bool sub_1403dbb90(void* self, void* a2);
+extern "C" bool BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(void* self, void* a2);  // 1403dbb90
 // BSTHashMap::Find
 extern "C" bool BSTHashMap_Find_df8c0(void* t, void* pkey, void* pout);  // 1403df8c0
 
@@ -58,7 +58,7 @@ extern "C" long long sub_1403d8ee0(long long self /* src: GUESS (medium) */, int
             // Keyed lookup in the slot table; run the callback on the resolved entry.
             if (BSTHashMap_Find_df8c0((char*)(self + 0x30LL * f.slotIdx + 0x118), f.key, &ctx)) {
                 if (ctx)
-                    sub_1403dbb90((char*)ctx, &f.callbackArg);
+                    BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach((char*)ctx, &f.callbackArg);
             }
             return f.bytes[1];
         }
@@ -90,7 +90,7 @@ extern "C" long long sub_1403d8ee0(long long self /* src: GUESS (medium) */, int
         while ((unsigned long long)it != end) {
             unsigned long long cb = it->unk08;  // src: GUESS (medium)
             if (cb)
-                sub_1403dbb90((char*)cb, &f.callbackArg);
+                BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach((char*)cb, &f.callbackArg);
             do
                 ++it;
             while ((unsigned long long)it < limit && !it->unk10);
@@ -98,6 +98,6 @@ extern "C" long long sub_1403d8ee0(long long self /* src: GUESS (medium) */, int
     }
     return f.bytes[1];
 LABEL_23:
-    sub_1403dbb90((char*)(self + 8 * (3LL * (unsigned int)(f.slotIdx - 2) + 0x2F)), &f.callbackArg);
+    BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach((char*)(self + 8 * (3LL * (unsigned int)(f.slotIdx - 2) + 0x2F)), &f.callbackArg);
     return f.bytes[1];
 }

@@ -13,7 +13,7 @@ struct RcArr {
     int count;
 };
 
-extern "C" void* sub_140f53810(unsigned int n);
+extern "C" void* NiTNewInterface_NiPointer_NiControllerSequence_Allocate(unsigned int n);  // 140f53810
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" long long NiPointer_Release_20e30(void*);  // 140220e30
@@ -27,7 +27,7 @@ extern "C" __int64 sub_140f534d0(RcArr* arr /* src: GUESS (medium) */, RcObj** s
         if (newCap != (unsigned int)oldCap) {
             RcObj** newData;  // src: GUESS (medium)
             if (newCap) {
-                newData = (RcObj**)sub_140f53810(newCap);
+                newData = (RcObj**)NiTNewInterface_NiPointer_NiControllerSequence_Allocate(newCap);
                 for (unsigned int i = 0; i < (unsigned int)arr->count; ++i) {
                     RcObj* oldSlot = newData[i];  // src: GUESS (low)
                     RcObj* srcObj = arr->data[i];  // src: GUESS (low)

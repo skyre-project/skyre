@@ -1,4 +1,4 @@
-// name: BSScript::Object::GetVariableHandle  // src: GUESS (confidence: low) (bounds-checked table lookup by index, then resolves an object handle via the global policy service a)
+// name: BSScript::TypeTraits<TESObjectREFR *>::GetFromStackFrame  // src: GUESS (confidence: high) (reads a stack frame variable by index and resolves its handle as form type 0x3d)
 // sub_1409fdfd0: bounds-checked lookup into a table of 0x... entries; for entries of kind 1 that
 // carry a non-null sub-object, consult the global service at DAT_1433d3750 and return its result.
 #include "types/BSScript__IObjectHandlePolicy.h"

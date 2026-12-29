@@ -28,10 +28,10 @@ static_assert(sizeof(Struct_140590510_a2) == 0xD0, "Struct_140590510_a2 layout")
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void MarketplaceContentCollection_dtor_bfad0(void* self) noexcept;  // 1415bfad0
-extern "C" void sub_14058bd60(void* a, void* b);
-extern "C" char* sub_1415bfca0(void* a, void* b);
+extern "C" void BSPlatform_BSUserContentCollection_FillRecord(void* a, void* b);  // 14058bd60
+extern "C" char* MarketplaceContentCollection_ctor(void* a, void* b);  // 1415bfca0
 extern "C" bool MarketplaceContentCollection_TryActivateContent(MarketplaceContentCollection* a);  // 1415be1d0
 extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b58020[];
@@ -60,15 +60,15 @@ extern "C" void sub_140590510(Struct_140590510_self* self, Struct_140590510_a2* 
     v7.a = 0;
     *(unsigned*)&v7.b = 0;
     BSString_Set_0d710(&v7, unk20, 0);
-    sub_1415bfca0(record.d, &v7);
+    MarketplaceContentCollection_ctor(record.d, &v7);
     if (MarketplaceContentCollection_TryActivateContent((MarketplaceContentCollection*)record.d)) {
-        sub_14058bd60(object, record.d);
+        BSPlatform_BSUserContentCollection_FillRecord(object, record.d);
         v7.a = 0;
         v7.b = 0;
         v7.c = 0;
         content = record.d;
         vector_void_ptr_Emplace_reallocate(&v7, nullptr, &content);
-        sub_1415bb460(0x3B, &v7, 0);
+        BSPlatform_DispatchListenerEvent(0x3B, &v7, 0);
         long long buffer = v7.a;
         if (v7.a) {
             if ((unsigned long long)(8 * ((v7.c - v7.a) >> 3)) >= 0x1000) {

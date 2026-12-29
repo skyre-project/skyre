@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1405fa160_DAT_1432049c0) == 0x10, "Struct_1405fa160_
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void* BSStringRecord_InitEmpty(void* p);  // 1405fbe40
-extern "C" bool sub_1405f7950(void* obj, void* a2, void* p);
+extern "C" bool BNETRequestList_Take(void* obj, void* a2, void* p);  // 1405f7950
 extern "C" void BNETRequester_QueueStringStringRequest(void* obj, unsigned int a1, void* p, const char* a3, const char* a4);  // 1405f8ba0
 extern "C" void* DAT_1432049c0;
 
@@ -38,6 +38,6 @@ extern "C" void sub_1405fa160(int slot /* src: GUESS (low) */, long long key /* 
     Guard3& recName = o.recName;  // src: GUESS (medium)
     Guard3& recPath = o.recPath;  // src: GUESS (medium)
     BSStringRecord_InitEmpty(&o);
-    if (sub_1405f7950(((Struct_1405fa160_DAT_1432049c0*)g_pRequester)->unk08, (void*)key, &o))
+    if (BNETRequestList_Take(((Struct_1405fa160_DAT_1432049c0*)g_pRequester)->unk08, (void*)key, &o))
         BNETRequester_QueueStringStringRequest(g_pRequester, slot, &o, text1, text2);
 }

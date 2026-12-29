@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1400f4c40_DAT_14324f418) == 0x320, "Struct_1400f4c40
 
 extern "C" void* StrafingController_GetSingleton();  // 14122cac0
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_a3560(long long param_1, long long* param_2, long long* param_3);  // 1407a3560
-extern "C" void sub_141220170(char c, void* a);
+extern "C" void MovementAgent_RegisterSaveType(char c, void* a);  // 141220170
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -55,7 +55,7 @@ extern "C" int sub_1400f4c40() {
     long long* v4 = (long long*)&DAT_143351100;
     BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)v0, (long long*)&v4);
     DAT_143351100 = (void*)AutoRegisterMovementAgentCreator_MovementHandlerAgentStrafing_vftable;
-    sub_141220170((char)8, v0);
+    MovementAgent_RegisterSaveType((char)8, v0);
     return crt_atexit(dtor_1417b75b0);
   } catch (...) {
     throw;

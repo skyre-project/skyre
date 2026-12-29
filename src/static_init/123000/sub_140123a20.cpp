@@ -1,4 +1,4 @@
-// name: CopyConstructRecordAt  // src: GUESS (confidence: low) (copies 0x170-byte record into global array slot idx; member-wise copy-ctor pattern, no owning class )
+// name: BSTArray<MarketplaceContent,BSTArrayHeapAllocator>::ConstructItems  // src: GUESS (confidence: medium) (copy-constructs one 0x170-byte element at a reserved index of the array; method name from LE map)
 // sub_140123a20 -- slot-construct: copy-constructs a 0x170-byte record (same member-wise copy
 // as sub_14011e4b0, inlined here) into element `idx` of the global record array
 // (DAT_14369ade8 + idx * 0x170) from `src`. Record layout:

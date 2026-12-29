@@ -13,7 +13,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void* BSResource_DAP_Allocate(unsigned int size);  // 140ecf950
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
 extern "C" void BSTScatterTable_Compact(void* table);  // 140514fd0
-extern "C" long long* sub_140515810(void* table, const void* key, void* sentinel);
+extern "C" long long* BSResource_EntryDB_BGSBtrDB_DBTraits_FindEntrySlot(void* table, const void* key, void* sentinel);  // 140515810
 
 extern "C" char DAT_1420b3360[];
 extern "C" MemoryManager DAT_14369a810;
@@ -73,7 +73,7 @@ extern "C" Entry* sub_140512f80(Table* self, const uint32_t* key) {
             continue;
         }
 
-        Entry** bucketSlot = (Entry**)sub_140515810(self, key, g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry);  // src: GUESS (medium)
+        Entry** bucketSlot = (Entry**)BSResource_EntryDB_BGSBtrDB_DBTraits_FindEntrySlot(self, key, g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry);  // src: GUESS (medium)
         if (bucketSlot) {
             Entry* occupant = *bucketSlot;  // src: GUESS (medium)
             uint32_t wasTombstone = (occupant == (Entry*)g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry);  // src: GUESS (medium)

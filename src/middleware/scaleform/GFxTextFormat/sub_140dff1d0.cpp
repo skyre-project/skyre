@@ -112,11 +112,11 @@ extern "C" void GFxValue_ctor_fcc30(void* out, long long ctx);  // 140cfcc30
 extern "C" void GFxTextFormat_SetFontList_00300(char* self, void* src);  // 140e00300
 extern "C" char* GFxTextFormat_GetFontList(GFxTextFormatRecord* self);  // 140dfebb0
 extern "C" int GString_CompareNoCase(const char* a, const char* b);  // 140cfe2f0: _stricmp
-extern "C" int* GFxTextFormat_GetImageDesc(GFxTextFormatRecord* a1);  // 140dfeb20
-extern "C" void sub_140d4fb80(int* self);
+extern "C" int* GFxTextFormat_GetFontHandle(GFxTextFormatRecord* a1);  // 140dfeb20
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
-extern "C" long long sub_140dfef80(GFxTextFormatRecord* param_1);
+extern "C" long long GFxTextFormat_GetImageDesc_fef80(GFxTextFormatRecord* param_1);  // 140dfef80
 extern "C" unsigned long long GStringDH_CopyConstructHelper(unsigned long long* out, unsigned long long* in, void* p);  // 140cfe3d0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" char DAT_143275ae0[];
@@ -238,13 +238,13 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
         GFxTextFormat_SetFontList_00300((char*)&L, tmpStr);
     }
     if ((firstFmt->unk42 & 0x800) != 0 && (secondFmt->unk42 & 0x800) != 0) {
-        int* secondObj = GFxTextFormat_GetImageDesc(secondFmt);  // src: GUESS (medium)
-        if (GFxTextFormat_GetImageDesc(firstFmt) == secondObj) {
-            int* secondObjRef = GFxTextFormat_GetImageDesc(secondFmt);  // src: GUESS (medium)
+        int* secondObj = GFxTextFormat_GetFontHandle(secondFmt);  // src: GUESS (medium)
+        if (GFxTextFormat_GetFontHandle(firstFmt) == secondObj) {
+            int* secondObjRef = GFxTextFormat_GetFontHandle(secondFmt);  // src: GUESS (medium)
             if (secondObjRef)
                 ++*secondObjRef;
             if (L.p30)
-                sub_140d4fb80(L.p30);
+                GFxFontHandle_Release(L.p30);
             L.p30 = secondObjRef;
             L.w42 |= 0x800;
         }
@@ -257,9 +257,9 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
         L.w42 |= 0x100;
     }
     if ((firstFmt->unk42 & 0x200) != 0 && (secondFmt->unk42 & 0x200) != 0) {
-        long long secondHandle = sub_140dfef80(secondFmt);  // src: GUESS (medium)
-        if (sub_140dfef80(firstFmt) == secondHandle) {
-            Struct_140dff1d0_secondHandleRef* secondHandleRef = (Struct_140dff1d0_secondHandleRef*)sub_140dfef80(secondFmt);  // src: GUESS (medium)
+        long long secondHandle = GFxTextFormat_GetImageDesc_fef80(secondFmt);  // src: GUESS (medium)
+        if (GFxTextFormat_GetImageDesc_fef80(firstFmt) == secondHandle) {
+            Struct_140dff1d0_secondHandleRef* secondHandleRef = (Struct_140dff1d0_secondHandleRef*)GFxTextFormat_GetImageDesc_fef80(secondFmt);  // src: GUESS (medium)
             if (secondHandleRef)
                 ++secondHandleRef->unk08;
             if (L.p28)
@@ -285,7 +285,7 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
     outFmt->FormatFlags = L.b40;
     outFmt->PresentMask = L.w42;
     if (L.p30)
-        sub_140d4fb80(L.p30);
+        GFxFontHandle_Release(L.p30);
     if (L.p28)
         GRefCountNTSImpl_Release((void*)L.p28);
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dff1d0_xfffffffffffffffcULL*)(L.o2a & 0xfffffffffffffffcULL))->unk08[0], -1) == 1)

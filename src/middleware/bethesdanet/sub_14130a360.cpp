@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Subscription::Owner::~Owner  // src: GUESS (confidence: medium) (Dtor-style thunk: set vtbl 0x1ae87c8, DeleteCriticalSection(this+0x10), set vtbl 0x1ae87c0, return dword [this+8])
 // Dtor-style thunk: set vtbl 0x1ae87c8, DeleteCriticalSection(this+0x10), set vtbl 0x1ae87c0, return dword [this+8].
 
@@ -16,8 +17,8 @@ extern "C" char DAT_141ae87c0[];
 extern "C" void bnet_CriticalSection_dtor(void* cs);  // 1412ed480: DeleteCriticalSection thunk
 
 extern "C" unsigned int sub_14130a360(Struct_14130a360_a1* a1) {
-    a1->unk00 = DAT_141ae87c8;
+    a1->unk00 = bnet_impl_SharedMutex_vftable;
     bnet_CriticalSection_dtor(&a1->unk10);  // the critical section at +0x10 (retail: add rcx,0x10); was called with no argument
-    a1->unk00 = DAT_141ae87c0;
+    a1->unk00 = bnet_impl_RefCount_vftable;
     return a1->unk08;
 }

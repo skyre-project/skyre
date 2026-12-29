@@ -51,7 +51,7 @@ void BSSoundCategoryHandle::UnPause(unsigned short id /* src: GUESS (low) */) {
     }
 }
 
-// sub_140cd4b00  name: BSSoundCategoryHandle::SetFrequency  // src: LE_MAP (?SetFrequency@BSSoundCategoryHandle@@QAEXM@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 4.2 above the next one)
+// sub_140cd4b00  name: BSSoundCategoryHandle::SetFrequency  // src: GUESS (confidence: high) (calls the category's SetCategoryFrequency, then sends the audio manager the new frequency; Papyrus SoundCategory.SetFrequency forwards here)
 // sub_140cd4b00: if *a1 is non-null, call vfunc+0x28, then sub_140ccd150(sub_140cca610(), 0x33, 0xE, (int)(vfunc+0x20()*1000.0f), obj).
 void BSSoundCategoryHandle::SetFrequency(float frequency) {
     SKD_FN(140cd4b00);

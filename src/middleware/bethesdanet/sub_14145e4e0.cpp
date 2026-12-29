@@ -9,6 +9,6 @@ extern "C" void** sub_14145e4e0(void** a1) {
     void** result = (void**)((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x10);
     *result = DAT_141b1d940;
     result[1] = *a1;
-    *result = DAT_141b1d960;
+    *result = bnet_std_Functional_OnPongSent_vftable;
     return result;
 }

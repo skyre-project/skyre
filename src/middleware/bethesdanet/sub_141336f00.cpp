@@ -1,4 +1,4 @@
-// name: bnet::CatalogSearchParams::~CatalogSearchParams  // src: GUESS (confidence: low) (empties its own optional values, then those of sub_141281fb0)
+// name: bnet::Mods::SearchBundlesParams::~SearchBundlesParams  // src: GUESS (confidence: medium) (clears own optional values, then the SearchParams part; the parameters go to SearchBundles and SearchPlayerBundles)
 // Destroys the parameters of a search, the last one first.
 #include "bnet_support.h"
 

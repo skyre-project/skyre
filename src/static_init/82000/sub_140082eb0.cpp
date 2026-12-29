@@ -7,7 +7,7 @@
 
 PKG_TC(1431ec748, 1418ca708, 14178b5a0)
 PKG_TC(1431ec6d8, 1418c9da8, 14178b500)
-extern "C" const void* sub_14045ee70();
+extern "C" const void* BGSPackageDataTypeCheck_GetInstance();  // 14045ee70
 extern "C" const void* GetStaticLocalInstance();  // 140468030
 extern "C" PkgRec DAT_1420b13f8[10];
 
@@ -21,7 +21,7 @@ extern "C" void sub_140082eb0(void)
     DAT_1420b13f8[1].flag = 0;
     DAT_1420b13f8[1].tc = p_1431ec6d8;
     DAT_1420b13f8[1].name = "UseDynamicGoalInstead";
-    DAT_1420b13f8[2].tc = sub_14045ee70();
+    DAT_1420b13f8[2].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b13f8[2].name = "GoalRadius";
     DAT_1420b13f8[2].flag = 1;
     DAT_1420b13f8[3].tc = GetStaticLocalInstance();
@@ -33,15 +33,15 @@ extern "C" void sub_140082eb0(void)
     DAT_1420b13f8[5].tc = GetStaticLocalInstance();
     DAT_1420b13f8[5].name = "RideHorseIfPossible";
     DAT_1420b13f8[5].flag = 1;
-    DAT_1420b13f8[6].tc = sub_14045ee70();
+    DAT_1420b13f8[6].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b13f8[6].name = "ForgetDeadThreats";
     DAT_1420b13f8[6].flag = 0;
-    DAT_1420b13f8[7].tc = sub_14045ee70();
+    DAT_1420b13f8[7].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b13f8[7].name = "Quiet";
     DAT_1420b13f8[7].flag = 0;
-    DAT_1420b13f8[8].tc = sub_14045ee70();
+    DAT_1420b13f8[8].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b13f8[8].name = "CountsAsIsFleeing";
     DAT_1420b13f8[8].flag = 0;
-    DAT_1420b13f8[9].tc = sub_14045ee70();
+    DAT_1420b13f8[9].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b13f8[9].flag = 0;
 }

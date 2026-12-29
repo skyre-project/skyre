@@ -1,4 +1,4 @@
-// name: IsSameKind  // src: GUESS (confidence: low) (compares an id with the current one; 3/4, 5/6 and 7/10 count as the same)
+// name: BSPlatform::IsForCurrentPlatform  // src: GUESS (confidence: medium) (compares a file's platform with the current hardware platform, some pairs count as equal; callers skip other files)
 // Whether the current id is the wanted one or its counterpart.
 extern "C" unsigned long long sub_1412e28b0();  // the current id
 

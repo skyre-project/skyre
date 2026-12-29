@@ -1,4 +1,4 @@
-// name: UIMessageQueue::InvalidateCachedMessageIds  // src: GUESS (confidence: low) (queues one type-3 message via AddMessage, then resets five cached globals to -1)
+// name: HUDMenu::ForceHideHUD  // src: GUESS (confidence: medium) (sends the hide message to the HUD and forgets the cached message ids)
 // Sets TLS tag word to 0x46 around a call to sub_1401b47f0, then resets five globals to -1.
 #include "types/UIMessageQueue.h"
 #include <windows.h>

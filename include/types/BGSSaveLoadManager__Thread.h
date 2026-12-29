@@ -39,7 +39,7 @@ struct BGSSaveLoadManager__Thread : public BSThread {
     unsigned char asyncSaveLoadOperationQueue[0x60];   // 60  BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void WaitAndSignal(Opaque_14062a160_context* context /* src: GUESS (low) */); // sub_14062a160
+    SKD_METHOD void RequestTask(Opaque_14062a160_context* context /* src: GUESS (low) */); // sub_14062a160
     SKD_METHOD void ProcessMessage(char** msgRef /* src: GUESS (medium) */); // sub_14062a300
     SKD_METHOD BGSSaveLoadManager__Thread* Destruct_14062e290(unsigned int freeSelf /* src: GUESS (medium) */); // sub_14062e290
     SKD_METHOD void ProcessRequestQueue();              // sub_14062a230

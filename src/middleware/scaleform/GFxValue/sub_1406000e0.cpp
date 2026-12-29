@@ -39,16 +39,16 @@ static __forceinline void Assign(gfx::PlayerValue* self, const gfx::PlayerValue*
 }
 
 extern "C" void sub_1406000e0(const gfx::PlayerValue* object, Movie** movie) {
-    Assign(&DAT_143211b20, object);
+    Assign(&g_MessageOfTheDay_Receiver_pObjectInterface, object);
     if (*movie)
         RefCountImpl_AddRef(*movie);
-    if (DAT_143211b18)
-        DAT_143211b18->Release();
-    DAT_143211b18 = *movie;
-    if (DAT_143211b40 == 0)
-        sub_141257d20(g_pBSPlatform_BSBethesdaPlatform, &DAT_143211b38);
-    if (DAT_143211b40 != 0)
-        SetMessageOfTheDay(DAT_143211b38 ? DAT_143211b38 : "");
+    if (g_MessageOfTheDay_pMovie)
+        g_MessageOfTheDay_pMovie->Release();
+    g_MessageOfTheDay_pMovie = *movie;
+    if (g_MessageOfTheDay_TextLength == 0)
+        sub_141257d20(g_pBSPlatform_BSBethesdaPlatform, &g_MessageOfTheDay_Text);
+    if (g_MessageOfTheDay_TextLength != 0)
+        SetMessageOfTheDay(g_MessageOfTheDay_Text ? g_MessageOfTheDay_Text : "");
     if (*movie)
         (*movie)->Release();
 }

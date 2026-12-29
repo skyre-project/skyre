@@ -1,4 +1,4 @@
-// name: ListMenu::SelectEntryByKey  // src: GUESS (confidence: low) (linear search of 32-byte entries by 64-bit key, then sets or advances a current index at self+0x40)
+// name: HelpMessageManager::ResetMessage  // src: LE_MAP (matched by reading the code, confidence: high: finds the message of one event name, ends it if showing and marks it completed; LE map name)
 // Array key lookup at a1+0x10 (32-byte entries); clears/advances current index at a1+0x40.
 #include "types/HelpMessageManager.h"
 #include <stdint.h>

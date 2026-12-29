@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_141433750_target) == 0x190, "Struct_141433750_target
 extern "C" void* bnet_DownloadParams_DownloadParams_Move(void* self, void* src) noexcept;  // 1412eea70
 extern "C" void bnet_SharedMutex_lock(void*);  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock(void*);  // 141382250
-extern "C" void sub_1414250e0(void* a1, int a2, unsigned long long a3, const void* a4);
+extern "C" void bnet_SetStepResult(void* a1, int a2, unsigned long long a3, const void* a4);  // 1414250e0
 
 namespace {
 
@@ -99,6 +99,6 @@ extern "C" void sub_141433750(Struct_141433750_a1* owner /* src: GUESS (medium) 
     Cmd local(*command);
     Struct_141433750_target* target = (Struct_141433750_target*)owner->unk08;
     LockGuard guard((char*)&target->unk150);
-    sub_1414250e0(target->unk188, 4, local.f18, local.sub.buf);
+    bnet_SetStepResult(target->unk188, 4, local.f18, local.sub.buf);
     target->unk148 = target->unk14C + target->unk148;
 }

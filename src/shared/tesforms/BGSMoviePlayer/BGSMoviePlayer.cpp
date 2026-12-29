@@ -137,7 +137,7 @@ extern "C" char DAT_14190d2c0[];
 extern "C" char DAT_14190d338[];
 extern "C" char DAT_14190d2a8[];
 extern "C" void BSTEventSource_UnregisterSink_45140(void* a, void* b);  // 140645140
-extern "C" void sub_1405eab40(void* p);
+extern "C" void BSTEventSource_dtor_eab40(void* p);  // 1405eab40
 extern "C" void* MoviePlayer_dtor_b2490(MoviePlayer* self);  // 1411b2490
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
@@ -171,7 +171,7 @@ struct Struct_1406444f0_moviePlayer {
 static_assert(sizeof(Struct_1406444f0_moviePlayer) == 0x60, "Struct_1406444f0_moviePlayer layout");
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -199,7 +199,7 @@ void* BGSMoviePlayer::Destruct() {
     this->__vftable_BSTEventSink_ = BGSMoviePlayer_vftable_BSTEventSink;
     BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, &this->__vftable_BSTEventSink_);
     this->__vftable_BSTEventSink_ = BSTEventSink_InputEvent_Ptr_vftable;
-    sub_1405eab40(&this->sinks);
+    BSTEventSource_dtor_eab40(&this->sinks);
     return MoviePlayer_dtor_b2490(this);
 }
 
@@ -292,7 +292,7 @@ BGSMoviePlayer* BGSMoviePlayer::DeletingDtor(unsigned int freeFlags /* src: GUES
         this->__vftable_BSTEventSink_ = BGSMoviePlayer_vftable_BSTEventSink;
         BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, &this->__vftable_BSTEventSink_);
         this->__vftable_BSTEventSink_ = BSTEventSink_InputEvent_Ptr_vftable;
-        sub_1405eab40(&this->sinks);
+        BSTEventSource_dtor_eab40(&this->sinks);
         this->Destruct_1411b2490();
         // bit 0 requests the sized delete path
         if (freeFlags & 1)

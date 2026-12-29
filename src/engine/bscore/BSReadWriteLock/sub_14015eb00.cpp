@@ -71,7 +71,7 @@ void BSPointerHandleManagerInterface_GetSmartPointer(void* handle, long long* re
 void* RTDynamicCast_a97da(void* p, long delta, void* src, void* dst, int isRef);  // __RTDynamicCast (static CRT)
 void CreateRefHandle(int* out, void* ref);  // id of a reference
 void* BaseExtraList_GetExtraByType(void* list, unsigned type);  // find extra of a type
-void sub_14017f180(void* arr, int* idPtr, int a, int b);  // remove id from array
+void BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(void* arr, int* idPtr, int a, int b);  // remove id from array
 void ExtraDataList_RemoveExtra(void* list, void* extra, int flag);  // remove extra from list
 void BaseExtraList_RemoveLinkedRefChild(void* obj, void* arg);  // notify
 extern int DAT_14219e55c;  // default id
@@ -143,7 +143,7 @@ extern "C" void sub_14015eb00(ExtraList* list, TESObjectREFR* ref) {
                     WLock lk((char*)&((Struct_14015eb00_other_2*)other)->unk88[0]);
                     Struct_14015eb00_arr* arr;
                     if (id != 0 && (arr = (Struct_14015eb00_arr*)BaseExtraList_GetExtraByType((char*)&((Struct_14015eb00_other_2*)other)->unk70[0], 0x37)) != 0) {
-                        sub_14017f180(arr->unk10, &id, 0, 0);
+                        BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(arr->unk10, &id, 0, 0);
                         if (FLD<long long>(arr, 0x18) == 0 && FLD<int>(arr, 0x10) == 0)
                             ExtraDataList_RemoveExtra((char*)&((Struct_14015eb00_other_2*)other)->unk70[0], arr, 1);
                     }

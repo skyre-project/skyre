@@ -3,6 +3,7 @@
 #include "types/Struct_140d16ab0.h"
 #include "types/GASEnvironment.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141a36190[];
 extern "C" char DAT_141a361d8[];
@@ -16,8 +17,8 @@ extern "C" void* sub_140dc2a00(void* a1, GASEnvironment* a2) {
     void** r = (void**)(*(void* (**)(void*, int, int))(*(char**)obj + 0x50))(obj, 0x68, 0);
     if (r) {
         GASObject_ctor_10f50(r, a2);
-        r[0] = DAT_141a36190;
-        r[4] = DAT_141a361d8;
+        r[0] = GASExternalInterface_vftable;
+        r[4] = GASExternalInterface_vftable_GASObjectInterface;
         char* v = (char*)GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 0x1c);
         GASObject_Set_proto(r + 4, (long long*)&a2->StringContext_pContext, v);
         return r;

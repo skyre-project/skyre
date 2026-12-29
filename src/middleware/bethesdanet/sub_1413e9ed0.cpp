@@ -82,11 +82,11 @@ extern "C" unsigned int sub_1413e9ed0(
             if (!a6) {
                 FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], a2);
                 *(uint64_t*)a1[2] = 0x1000000010002ULL;
-                if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+                if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                         bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
                     }
-                    if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                    if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                         bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
                     }
                 }
@@ -95,11 +95,11 @@ extern "C" unsigned int sub_1413e9ed0(
             if (!a5) {
                 FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], a2);
                 *(uint64_t*)a1[2] = 0x1000000010001ULL;
-                if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+                if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                         bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
                     }
-                    if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                    if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                         bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
                     }
                 }

@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_1409b01c0_next) == 0x18, "Struct_1409b01c0_next layo
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString dtor
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" unsigned int sub_1409b2430(SkyrimScript__Internal__CallbackList* obj, void* key);
+extern "C" unsigned int SkyrimScript_Internal_CallbackList_RemoveEvent(SkyrimScript__Internal__CallbackList* obj, void* key);  // 1409b2430
 
 extern "C" void sub_1409b01c0(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) {
     char* entries = (char*)table->entries;  // bucket array, 0x18-byte entries (src: GUESS (low))
@@ -81,7 +81,7 @@ extern "C" void sub_1409b01c0(clib::BSTScatterTableBody* table /* src: GUESS (me
     }
 
     while (entry != end) {
-        sub_1409b2430((SkyrimScript__Internal__CallbackList*)entry[1], (void*)*key);
+        SkyrimScript_Internal_CallbackList_RemoveEvent((SkyrimScript__Internal__CallbackList*)entry[1], (void*)*key);
         unsigned* node = (unsigned*)entry[1];  // src: GUESS (medium)
         if (node[0xE] || node[0x13] != node[0x14]) {
             do {

@@ -45,7 +45,7 @@ struct TaskQueue {  // src: SHAPE
 }
 
 extern "C" const void* vtbl_1418ffd30[];
-extern "C" void sub_1405f7ea0(void* queue, void* result);
+extern "C" void BNETRequester_QueueResponse(void* queue, void* result);  // 1405f7ea0
 
 namespace {
 __forceinline CountedResult::CountedResult(const TaskRecord* record, int code, const char* text) : uses(1), weaks(1) {
@@ -72,6 +72,6 @@ extern "C" void sub_1405f84b0(TaskQueue* self, int code, const TaskRecord* recor
     msvc::RefCount* count = (msvc::RefCount*)counted;
     _InterlockedIncrement(&count->uses);  // the queue takes this one
     const msvc::SharedPointer pointer = {&counted->result, count};
-    sub_1405f7ea0(self->results, (void*)&pointer);
+    BNETRequester_QueueResponse(self->results, (void*)&pointer);
     count->Release();
 }

@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_141220250_bucket) == 0x18, "Struct_141220250_bucket 
 }
 
 extern "C" void BSCRC32_GenerateCRC_e2510(int* out, const char* key, int flag);  // 140ce2510
-extern "C" void sub_1412205b0(Struct_141220250* self);
+extern "C" void BSTScatterTableBase_unsigned_char_BSFixedString_Rehash(Struct_141220250* self);  // 1412205b0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 
@@ -94,7 +94,7 @@ extern "C" char sub_141220250(Struct_141220250* self /* src: GUESS (high) */, ch
 reload:
     buckets = (char*)self->unk318;
     if (!buckets) {
-        sub_1412205b0(self);
+        BSTScatterTableBase_unsigned_char_BSFixedString_Rehash(self);
         goto reload;
     }
     mask = self->unk04 - 1;
@@ -113,7 +113,7 @@ reload:
         count = self->unk08;
         freeNode = 0;
         if (!count) {
-            sub_1412205b0(self);
+            BSTScatterTableBase_unsigned_char_BSFixedString_Rehash(self);
             goto reload;
         }
         freeIdx = self->unk0C;
@@ -127,7 +127,7 @@ reload:
         } while (!cand);
         self->unk08 = count - 1;
         if (!freeNode) {
-            sub_1412205b0(self);
+            BSTScatterTableBase_unsigned_char_BSFixedString_Rehash(self);
             goto reload;
         }
         BSCRC32_GenerateCRC_e2510(&hash2, (char*)bucket, 1);

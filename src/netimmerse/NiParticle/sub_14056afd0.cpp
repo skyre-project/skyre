@@ -9,12 +9,12 @@ using ni_collision::GjkSphere;
 // Opaque_14056afd0_capsule: the capsule shape, only passed on; src: SHAPE (opaque placeholder)
 struct Opaque_14056afd0_capsule;
 
-extern "C" void CapsuleSupportPoint(Point3* out, const Opaque_14056afd0_capsule* capsule, const Point3* direction);  // 140569300
+extern "C" void CombatUtilities_GetConeSupportPoint(Point3* out, const Opaque_14056afd0_capsule* capsule, const Point3* direction);  // 140569300
 
 extern "C" Point3* sub_14056afd0(Point3* out /* src: GUESS (high) */, const Opaque_14056afd0_capsule* capsule /* src: GUESS (high) */,
                                  const GjkSphere* sphere /* src: GUESS (high) */, const Point3* direction /* src: GUESS (high) */) {
     Point3 onCapsule;  // src: GUESS (high)
-    CapsuleSupportPoint(&onCapsule, capsule, direction);
+    CombatUtilities_GetConeSupportPoint(&onCapsule, capsule, direction);
     const Point3 onSphere = Unitized(-*direction) * sphere->radius + sphere->center;  // src: GUESS (high)
     *out = onCapsule - onSphere;
     return out;

@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1415c6dc0_timers) == 0xEC, "Struct_1415c6dc0_timers 
 // I_detailsPage::SetFocusedSlot
 extern "C" char I_detailsPage_SetFocusedSlot(void* parent /* src: GUESS (medium) */, unsigned int newIndex /* src: GUESS (medium) */);  // 1415c51c0
 // UI_Button3::SetComponentMode
-extern "C" void sub_1415f2070(UI_Button3* child /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */);
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* child /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */);  // 1415f2070
 
 extern "C" void sub_1415c6dc0(Struct_1415c6dc0_self* self /* src: GUESS (high) */) {
     unsigned newIndex = 0;  // src: GUESS (medium)
@@ -55,7 +55,7 @@ extern "C" void sub_1415c6dc0(Struct_1415c6dc0_self* self /* src: GUESS (high) *
         if (index < self->unkD4) {
             self->unk88 = 0;
             char** arr = (char**)self->unk70;  // src: GUESS (medium)
-            sub_1415f2070((UI_Button3*)arr[index], 1);
+            UI_Button3_SetHighlighted((UI_Button3*)arr[index], 1);
             // reset the child's animation timers to their default values
             Struct_1415c6dc0_timers* timers = (Struct_1415c6dc0_timers*)self->unk100;  // src: GUESS (low)
             float timerValue = timers->unkD0;  // src: GUESS (low)

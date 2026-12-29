@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dc0fd0: builds a stack context {vtbl, a3, 0x68, ref, a4, 0, 0} and calls sub_140db8f90, with a refcount pin on a5->+0xD0 chain.
 #include "types/GASEnvironment.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dc0fd0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -55,7 +56,7 @@ extern "C" char sub_140dc0fd0(long long a1, GASEnvironment* environment, int mou
             characterHandle = (Struct_140dc0fd0_v9*)GFxASCharacter_CreateCharacterHandle((long long*)ptarget);
         Struct_140dc0fd0_v10* unk18 = (Struct_140dc0fd0_v10*)characterHandle->unk18;
         Ctx c;
-        c.vt = DAT_141a35ea0;
+        c.vt = GASMouseCtorFunction_LocalInvokeCallback_vftable;
         ptarget = (Struct_140dc0fd0_a5*)unk18;
         c.ref = (long long*)&ptarget;
         ++unk18->unk10;
@@ -75,7 +76,7 @@ extern "C" char sub_140dc0fd0(long long a1, GASEnvironment* environment, int mou
         long long globalContext = *(int64_t*)&environment->StringContext_pContext;
         Ctx c;
         c.f8 = mouseIndex;
-        c.vt = DAT_141a35ea0;
+        c.vt = GASMouseCtorFunction_LocalInvokeCallback_vftable;
         long long t = a1 - 0x70;
         long long* pthis = t ? (long long*)(t + 0x20) : nullptr;
         c.fc = 0x68;

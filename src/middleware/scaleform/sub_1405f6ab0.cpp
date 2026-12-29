@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_1405f6ab0_a1) == 0x20, "Struct_1405f6ab0_a1 layout")
 }
 
 extern "C" unsigned char FileStreamRequests_Cancel(char* a);  // 1405fe6a0
-extern "C" void* sub_1405fcc20(void* p, char a2);
-extern "C" void sub_1405fccb0(char* key, void* pair, char* out);
+extern "C" void* BNETRequester_DeleteRequest(void* p, char a2);  // 1405fcc20
+extern "C" void BNETRequestList_AppendCancelled(char* key, void* pair, char* out);  // 1405fccb0
 extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(char* a, char* b);  // 141257f70
 extern "C" char* DAT_1431e0138;
 
@@ -70,7 +70,7 @@ extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (med
             }
             v11[0] = (unsigned long long)unk08->unk38;
             v11[1] = (unsigned long long)unk08->unk40;
-            sub_1405fccb0((char*)unk08->unk30, v11, (char*)((Struct_1405f6ab0_a1*)self)->unk10);
+            BNETRequestList_AppendCancelled((char*)unk08->unk30, v11, (char*)((Struct_1405f6ab0_a1*)self)->unk10);
         } else {
             BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, 0);
         }
@@ -79,7 +79,7 @@ extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (med
             previousEntry->unk48 = unk48;
         else
             self->unk08 = unk48;
-        sub_1405fcc20(unk08, 1);
+        BNETRequester_DeleteRequest(unk08, 1);
         result = 1;
     } else {
     LABEL_5:

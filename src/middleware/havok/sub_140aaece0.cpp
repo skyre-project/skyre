@@ -7,6 +7,6 @@ extern "C" void* DAT_14325a8a0;
 extern "C" hkOstream* sub_140aaece0(hkOstream* p) {
     *(unsigned int*)&p->memSizeAndFlags = 0x1ffff;
     *(void**)p = hkOstream_vftable;
-    *(void**)&p->writer = (*(void* (**)(void*))(*(char**)DAT_14325a8a0 + 0x20))(DAT_14325a8a0);
+    *(void**)&p->writer = (*(void* (**)(void*))(*(char**)hkSingleton_hkFileSystem_s_instance + 0x20))(hkSingleton_hkFileSystem_s_instance);
     return p;
 }

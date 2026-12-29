@@ -1,4 +1,4 @@
-// name: bnet::SharedOperation::GetSession  // src: GUESS (confidence: low) (returns a copy of the shared pointer at +8)
+// name: bnet::SharedOperation::GetUser  // src: GUESS (confidence: medium) (copies the shared pointer at +8; the caller asks that object for its session, as one asks a User)
 // Returns another share of the object that this one holds.
 #include "bnet_shared_ptr.h"
 

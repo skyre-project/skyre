@@ -1,4 +1,4 @@
-// name: PerlinNoise2D_Evaluate  // src: GUESS (confidence: low) (multi-octave loop with persistence scaling over hash-based value noise, params struct with octaves a)
+// name: TESRegionNoiseFunction::GetValue  // src: FO4_PDB (matched by reading the code, confidence: high: evaluates noise at two floats with two bool options; FO4 PDB has this overload in the region noise class)
 // sub_140256520: multi-octave 2D value noise evaluator
 #include <math.h>
 #include <stdint.h>

@@ -10,7 +10,7 @@ struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" int sub_1409b0ce0_i(char* self, unsigned v);
 #pragma comment(linker, "/alternatename:sub_1409b0ce0_i=sub_1409b0ce0")
-extern "C" unsigned int sub_1409eab50(void* self, void* p);
+extern "C" unsigned int SkyrimVM_InventoryFilter_SaveFormIDs(void* self, void* p);  // 1409eab50
 
 extern "C" char sub_1409e82e0(int* ctx /* src: GUESS (low) */, Stream* stream /* src: GUESS (medium) */) {
     unsigned sizeWord = ctx[5] - ctx[6];  // src: GUESS (medium)
@@ -32,8 +32,8 @@ extern "C" char sub_1409e82e0(int* ctx /* src: GUESS (low) */, Stream* stream /*
         void* p;
         char ok;
     } vis = {stream, 1};  // src: GUESS (medium)
-    sub_1409eab50(ctx + 2, &vis.p);
-    sub_1409eab50(ctx + 0xE, &vis.p);
+    SkyrimVM_InventoryFilter_SaveFormIDs(ctx + 2, &vis.p);
+    SkyrimVM_InventoryFilter_SaveFormIDs(ctx + 0xE, &vis.p);
     return vis.ok;
 }
 

@@ -482,10 +482,10 @@ extern "C" char DAT_1418be9d0[];
 extern "C" long long DAT_1431e1178;
 extern "C" void BSResource_RetireQueue_Drain(void* queue, void** ptab);  // 140429970
 extern "C" void JobManager_dtor(void* p);  // 14042ab00
-extern "C" void sub_14042c840(void* q, void* v);
+extern "C" void ModelDatabase_FreeLoadRequest(void* q, void* v);  // 14042c840
 struct FullObj;
 extern "C" void sub_14042adb0(FullObj* a1);
-extern "C" void sub_14042c8e0(unsigned long long base, unsigned long long item);
+extern "C" void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest(unsigned long long base, unsigned long long item);  // 14042c8e0
 extern "C" void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FlushReleases_2d4a0(long long param_1, char param_2);  // 14042d4a0
 extern "C" char DAT_1418be998[];
 extern "C" uint64_t DAT_1431e1180;
@@ -506,11 +506,11 @@ extern "C" void sub_140507050(void* p);
 extern "C" char DAT_1418e1678[];
 extern "C" long long DAT_1431eeb80;
 extern "C" void BSResource_FlushDeferredEntries(void* self, void* pair, void* extra);  // 140506a30
-extern "C" char* sub_140ec7e70(char* self);
+extern "C" char* BSResource_ScopedTableAccess_ctor(char* self);  // 140ec7e70
 extern "C" void sub_140ec7ee0();
 extern "C" void BSResource_Table_FindOrCreateRecord(Struct_140ec8080* self, Struct_140ec9c20* key, void** stream) throw(...);  // 140ec83d0
 extern "C" void BSTScatterTable_Rehash_09b80(char* self) throw(...);  // 140509b80
-extern "C" void* sub_14050a3c0(char* self /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* value /* src: GUESS (medium) */) throw(...);
+extern "C" void* BSResource_EntryDB_BGSBtoDB_DBTraits_FindEntrySlot(char* self /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* value /* src: GUESS (medium) */) throw(...);  // 14050a3c0
 extern "C" char DAT_1420b3328[];
 namespace {
 struct Rel {
@@ -519,15 +519,15 @@ struct Rel {
     ~Rel() { ((void (*)(char*))sub_140ec7ee0)(p); }
 };
 }
-extern "C" void sub_14050e210(void* a, void* b);
+extern "C" void BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(void* a, void* b);  // 14050e210
 extern "C" void BSResourceEntryPool_DrainReleaseSlot(void* self, void* pair, void* extra);  // 14050cec0
-extern "C" void* sub_140510120(void* self, void* a2, void* a3) throw(...);
+extern "C" void* BSResource_EntryDB_BGSBttDB_DBTraits_FindEntrySlot(void* self, void* a2, void* a3) throw(...);  // 140510120
 extern "C" void BSTScatterTable_Rehash_0f920(char* self) throw(...);  // 14050f920
 extern "C" char DAT_1420b3350[];
 namespace {
 struct Guard {
     char d[0xc0];
-    Guard() { sub_140ec7e70(d); }
+    Guard() { BSResource_ScopedTableAccess_ctor(d); }
     ~Guard() { ((void (*)(void*))sub_140ec7ee0)(d); }
 };
 }
@@ -541,7 +541,7 @@ extern "C" char DAT_1418e3928[];
 extern "C" long long DAT_1432035e8;
 extern "C" void BSResource_FlushDeferredBuckets(char* self, unsigned char flag);  // 14051f510
 extern "C" void BSResource_AsyncRequestManager_dtor(void* self);  // 14051e3a0
-extern "C" long long sub_14051eea0(unsigned long long table, u64 value);
+extern "C" long long BSResource_EntryDB_FreeLoadRequest_1eea0(unsigned long long table, u64 value);  // 14051eea0
 namespace {
 struct DrainGuard {
     void* p;
@@ -555,18 +555,18 @@ extern "C" char DAT_1420b3490[];
 namespace {
 struct Buf {
     char d[192];
-    Buf() { sub_140ec7e70(d); }
+    Buf() { BSResource_ScopedTableAccess_ctor(d); }
     ~Buf() { ((void (*)(void*))sub_140ec7ee0)(d); }
 };
 }
 extern "C" void BSResource_LockFreePool_Release(unsigned long long pool, unsigned long long obj);  // 140bc7860
 extern "C" void sub_140bc5c60(void* self, void* pair, void* extra);
-extern "C" void sub_14020b8d0(unsigned long long pool, unsigned long long obj);
+extern "C" void BSResource_EntryDB_FreeLoadRequest(unsigned long long pool, unsigned long long obj);  // 14020b8d0
 extern "C" void BSResource_DrainDeferredQueue_ca1f0(void* self, void* pair, void* extra);  // 140fca1f0
 extern "C" char DAT_141a6b050[];
 extern "C" long long DAT_1431a4fb0;
 extern "C" void ReturnItemToSlotTable(unsigned long long base, unsigned long long item);  // 140fd47d0
-extern "C" void sub_140fd83c0(long long param_1, char param_2);
+extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases(long long param_1, char param_2);  // 140fd83c0
 extern "C" void sub_140fd72c0(void* p);
 namespace {
 struct DrainGuard_140fd76f0 {
@@ -844,7 +844,7 @@ EntryDB* EntryDB::DeletingDtor_14042b4e0(unsigned int flags /* src: GUESS (low) 
                 break;
             Opaque_14042b4e0_payload* payload = (Opaque_14042b4e0_payload*)node->unk10;  // src: GUESS (medium)
             node->unk10 = 0;
-            sub_14042c840(&base->unk238, payload);
+            ModelDatabase_FreeLoadRequest(&base->unk238, payload);
             // clear low 27 bits' high nibble state and set 0x50000000 on the node flags
             unsigned oldFlags = node->unk0C;  // src: GUESS (medium)
             unsigned prevFlags;  // src: GUESS (medium)
@@ -912,7 +912,7 @@ EntryDB* EntryDB::DeletingDtor_14042b680(unsigned int deleteFlags /* src: GUESS 
                     break;
                 uint64_t payload = task->unk10;  // src: GUESS (medium)
                 task->unk10 = 0;
-                sub_14042c8e0((unsigned long long)((uint64_t*)self + 0x47), payload);
+                BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest((unsigned long long)((uint64_t*)self + 0x47), payload);
                 int32_t cur = task->unk0C;  // src: GUESS (low)
                 int32_t expected;  // src: GUESS (low)
                 do {
@@ -951,7 +951,7 @@ void EntryDB::ProcessPendingReleases() {
         while (queue->PopFront(node)) {
             void* data = node->data;
             node->data = nullptr;
-            sub_14042c840(&db->pool, data);
+            ModelDatabase_FreeLoadRequest(&db->pool, data);
             long expected;
             long old = node->flags;
             do {
@@ -982,7 +982,7 @@ void EntryDB::ProcessDeferredReleases() {
         while (queue->PopFront(node)) {
             void* data = node->data;
             node->data = nullptr;
-            sub_14042c8e0((unsigned long long)&db->pool, (unsigned long long)data);
+            BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest((unsigned long long)&db->pool, (unsigned long long)data);
             long expected;
             long old = node->flags;
             do {
@@ -1189,7 +1189,7 @@ namespace {
 // the way from the root of the resource tree down to one record
 struct EntryRecordPath_140509890 {
     char d[0xC0];
-    __forceinline EntryRecordPath_140509890() { sub_140ec7e70(d); }
+    __forceinline EntryRecordPath_140509890() { BSResource_ScopedTableAccess_ctor(d); }
     __forceinline ~EntryRecordPath_140509890() { ((void (*)(void*))sub_140ec7ee0)(d); }
 };
 // the table of loaded entries; a removed entry leaves a mark, so that later entries are still found
@@ -1220,7 +1220,7 @@ struct EntryTableView_140509890 {
     __forceinline void Remove(void* key) {
         Acquire();
         void* removedMark = (void*)g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode;
-        void** slot = (void**)sub_14050a3c0((char*)this, (void*)key, removedMark);
+        void** slot = (void**)BSResource_EntryDB_BGSBtoDB_DBTraits_FindEntrySlot((char*)this, (void*)key, removedMark);
         if (slot && removedMark != *slot) {
             *slot = removedMark;
             ++removedCount;
@@ -1283,7 +1283,7 @@ void EntryDB::DrainBucketQueue() {
         while (queue->PopFront(node)) {
             void* data = node->data;
             node->data = nullptr;
-            sub_14050e210(&db->pool, data);
+            BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(&db->pool, data);
             long expected;
             long old = node->flags;
             do {
@@ -1317,7 +1317,7 @@ namespace {
 // the way from the root of the resource tree down to one record
 struct EntryRecordPath_14050f180 {
     char d[0xC0];
-    __forceinline EntryRecordPath_14050f180() { sub_140ec7e70(d); }
+    __forceinline EntryRecordPath_14050f180() { BSResource_ScopedTableAccess_ctor(d); }
     __forceinline ~EntryRecordPath_14050f180() { ((void (*)(void*))sub_140ec7ee0)(d); }
 };
 // the table of loaded entries; a removed entry leaves a mark, so that later entries are still found
@@ -1348,7 +1348,7 @@ struct EntryTableView_14050f180 {
     __forceinline void Remove(void* key) {
         Acquire();
         char* removedMark = (char*)g_BSResource_EntryDB_FindOrInsertEntry_pEntry;
-        void** slot = (void**)sub_140510120((Struct_14050f180_table*)this, key, removedMark);
+        void** slot = (void**)BSResource_EntryDB_BGSBttDB_DBTraits_FindEntrySlot((Struct_14050f180_table*)this, key, removedMark);
         if (slot && removedMark != *slot) {
             *slot = removedMark;
             ++removedCount;
@@ -1560,7 +1560,7 @@ unsigned long long* EntryDB::DeletingDtor_14051e710(unsigned int flags /* src: G
                 break;
             unsigned long long payload = node->unk10;  // src: GUESS (medium)
             node->unk10 = 0;
-            sub_14051eea0((unsigned long long)((unsigned long long*)self + 0x71), payload);  // BSLockFreeSlotTable::Insert
+            BSResource_EntryDB_FreeLoadRequest_1eea0((unsigned long long)((unsigned long long*)self + 0x71), payload);  // BSLockFreeSlotTable::Insert
             long refBits = node->unk0C;  // src: GUESS (low)
             long prevBits;  // src: GUESS (low)
             do {
@@ -1653,7 +1653,7 @@ void EntryDB::ProcessPendingNodes() {
         while (queue->PopFront(node)) {
             long long data = node->data;
             node->data = 0;
-            sub_14051eea0((unsigned long long)((char*)this + 0x388), data);
+            BSResource_EntryDB_FreeLoadRequest_1eea0((unsigned long long)((char*)this + 0x388), data);
             long expected;
             long old = node->flags;
             do {
@@ -1685,7 +1685,7 @@ unsigned int EntryDB::DoFlushLoads_14051f270(void* arg /* src: GUESS (low) */) {
 // the way from the resource tree's root down to one record
 struct RecordPath_14051fef0 {
     char data[0xC0];
-    RecordPath_14051fef0() { ((void (*)(void*))sub_140ec7e70)(data); }
+    RecordPath_14051fef0() { ((void (*)(void*))BSResource_ScopedTableAccess_ctor)(data); }
     ~RecordPath_14051fef0() { ((void (*)(void*))sub_140ec7ee0)(data); }
     void Refresh(void* key, void* source) { BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)data, (Struct_140ec9c20*)key, (void**)source); }
 };
@@ -1922,7 +1922,7 @@ void EntryDB::DrainSlottedFreeLists() {
         while (queue->PopFront(node)) {
             long long data = node->data;
             node->data = 0;
-            sub_14020b8d0((unsigned long long)((char*)this + 0x238), data);
+            BSResource_EntryDB_FreeLoadRequest((unsigned long long)((char*)this + 0x238), data);
             long expected;
             long old = node->flags;
             do {
@@ -2062,7 +2062,7 @@ unsigned long long* EntryDB::DeletingDtor_140fd76f0(unsigned int flags /* src: G
         }
         --slotsLeft;
     } while (slotsLeft);
-    sub_140fd83c0((long long)self, 1);
+    BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases((long long)self, 1);
     g_BSTSingletonSDMBase_QInstancePtr_pinstanceS = 0;
     sub_140fd72c0((unsigned long long*)self + 0x1A);
     BSResource_IEntryDB_dtor_cd4c0((void**)self);
@@ -2224,7 +2224,7 @@ void EntryDB::DoMergeLoadsFromTo_140fd7f40(unsigned int endIndex /* src: GUESS (
 // the way from the resource tree's root down to one record
 struct RecordPath_140fd8740 {
     char data[0xC0];
-    RecordPath_140fd8740() { ((void (*)(void*))sub_140ec7e70)(data); }
+    RecordPath_140fd8740() { ((void (*)(void*))BSResource_ScopedTableAccess_ctor)(data); }
     ~RecordPath_140fd8740() { ((void (*)(void*))sub_140ec7ee0)(data); }
     void Refresh(void* key, void* source) { BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)data, (Struct_140ec9c20*)key, (void**)source); }
 };

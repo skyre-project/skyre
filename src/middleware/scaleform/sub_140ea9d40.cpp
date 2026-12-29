@@ -8,6 +8,7 @@
 #include <wchar.h>
 #include <windows.h>
 #include "sce_pad_devices.h"
+#include "global_names.h"
 
 extern "C" int scePad_LockDeviceTable(void);  // 140ea49b0: locks the devices; 0 if that worked
 extern "C" void scePad_UnlockDeviceTable(void);  // 140ea49e0: and unlocks them
@@ -42,7 +43,7 @@ extern "C" pad::Device* sub_140ea9d40(pad::Device* device /* src: GUESS (high) *
     memcpy(kept, device->unk30, kKeptBytes);
     scePad_CloseDeviceRecord(device);
 
-    pad::Device* entry = &DAT_14327f870[handle - 1];
+    pad::Device* entry = &g_PadDevices[handle - 1];
     wchar_t*& entryPath = *(wchar_t**)&entry->report;  // the entry's first field: here a copy of its path
     if (entryPath == nullptr) {
         const size_t count = wcslen(path) + 1;

@@ -27,6 +27,6 @@ struct AnimationSystemUtils {
     static SKD_METHOD unsigned char GetClipInfoFromEvent(Actor* self /* src: GUESS (medium) owner object */, void* param_2__p, Struct_140547a50* clipInfoOut /* src: GUESS (medium) verdict context */); // sub_1405477a0
     static SKD_METHOD bool GetTranslationFromClipData(void* self__p, float* accum /* src: GUESS (medium) */); // sub_1405485a0
     static SKD_METHOD void GetTranslationFromClipData_140548d60(void* owner__p, float scale /* src: GUESS (high) */, float* outVec /* src: GUESS (medium) */); // sub_140548d60
-    static SKD_METHOD bool GetEventTimeFromClipData(MovementWeightedPoseTrack* self /* src: GUESS (medium) */, void* query /* src: GUESS (low) */, float* out /* src: GUESS (medium) */); // sub_1405481b0
+    static SKD_METHOD bool GetEventTimeFromClipData_481b0(MovementWeightedPoseTrack* self /* src: GUESS (medium) */, void* query /* src: GUESS (low) */, float* out /* src: GUESS (medium) */); // sub_1405481b0
     static SKD_METHOD unsigned long long BuildFileArrayFromDirectoryFile(void* handle /* src: GUESS (low) */, clib::BSScrapArray<void>* table /* src: GUESS (medium) */); // sub_140549460
 };

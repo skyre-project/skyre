@@ -1,4 +1,4 @@
-// name: Havok_SetFirstFreeEntry  // src: GUESS (confidence: low) (scans 8-byte entries at table+0xc for u16 +2 == 0xffff, writes value into first free slot)
+// name: hkPredGskAgent3::commitPotential  // src: GUESS (confidence: high) (gives the potential contact point with id 0xffff its new id; registered in the agent's commitPotential slot)
 // sub_140c2fa40 -- Havok: in the 8-byte entry table at a2+0x10 (count = byte a2+0xe) put a3 into the u16 at +2 of
 // the first entry whose u16 at +2 is 0xffff (a free slot). a1 is unused. asm2cpp could not translate it: a leaf with no .pdata entry (not in functions_all.csv).
 

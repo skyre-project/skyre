@@ -96,11 +96,11 @@ extern "C" void* sub_140df07d0(GFxDisplayContext* self, GFxStateBag* pstate, GFx
     self->unkD4 = viewportMatrix[4];
     self->unkD8 = viewportMatrix[5];
     *(void**)&self->pParentMatrix = g_MapMenu_GetVisibleRect_vector;
-    *(void**)&self->pParentCxform = DAT_1420cd868;
+    *(void**)&self->pParentCxform = GRenderer_Cxform_Identity;
     self->pChar = 0;
     self->pParentMatrix3D = 0;
     self->Is3D = 0;
     self->pViewMatrix3D = 0;
     self->pPerspectiveMatrix3D = 0;
-    return DAT_1420cd868;
+    return GRenderer_Cxform_Identity;
 }

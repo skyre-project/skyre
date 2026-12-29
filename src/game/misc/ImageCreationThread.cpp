@@ -27,8 +27,8 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned long long* TextureCreator_ConvertAndUpload(unsigned long long* a1, char* a2);  // 14059cc40
-extern "C" void* sub_14059e280(void* a1);
-extern "C" unsigned sub_14059ee10(char* self);
+extern "C" void* SynchronizedQueue_GetThreadInterface_9e280(void* a1);  // 14059e280
+extern "C" unsigned SynchronizedQueue_ReclaimRetiredNodes(char* self);  // 14059ee10
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_140fc27d0(char* a);
 namespace {
@@ -110,7 +110,7 @@ struct HazardCtx {
 __forceinline char* PopItem(char* self /* src: GUESS (high) (passed a1+0x68 context ptr, owner object) */,
                             volatile unsigned long* lockAddr /* src: GUESS (high) (lock passed to SpinLockGuard) */) {
     SpinLockGuard guard(lockAddr);  // src: GUESS (high) (RAII lock over the queue)
-    HazardCtx* ctx = (HazardCtx*)sub_14059e280(self + 0x68);  // src: GUESS (high) (hazard context lookup)
+    HazardCtx* ctx = (HazardCtx*)SynchronizedQueue_GetThreadInterface_9e280(self + 0x68);  // src: GUESS (high) (hazard context lookup)
     unsigned int spins = 0;  // src: GUESS (high) (retry counter before Sleep(1))
     QNode* volatile headSnap = nullptr;  // src: GUESS (high) (snapshot of queue head)
     QNode* volatile nextSnap;  // src: GUESS (high) (snapshot of head->next)
@@ -159,7 +159,7 @@ __forceinline char* PopItem(char* self /* src: GUESS (high) (passed a1+0x68 cont
     retiredNode->data = (char*)ctx->retired;
     ctx->retired = retiredNode;
     if (++ctx->count == ctx->q->threshold) {
-        sub_14059ee10((char*)ctx);
+        SynchronizedQueue_ReclaimRetiredNodes((char*)ctx);
     }
     return item;
 }
@@ -168,7 +168,7 @@ __forceinline char* PopItem(char* self /* src: GUESS (high) (passed a1+0x68 cont
 __forceinline void PushItem(char* self /* src: GUESS (high) (owner object, same as PopItem) */,
                             char* item /* src: GUESS (high) (payload to enqueue) */) {
     SpinLockGuard guard((volatile unsigned long*)(self + 0xDC));  // src: GUESS (high) (RAII lock over the queue)
-    HazardCtx* ctx = (HazardCtx*)sub_14059e280(self + 0xA8);  // src: GUESS (high) (hazard context lookup)
+    HazardCtx* ctx = (HazardCtx*)SynchronizedQueue_GetThreadInterface_9e280(self + 0xA8);  // src: GUESS (high) (hazard context lookup)
     unsigned int oldTag = core1_tlsAllocTag;  // src: GUESS (high) (saved TLS alloc tag, restored at end)
     core1_tlsAllocTag = 4;
     unsigned int spins = 0;  // src: GUESS (high) (retry counter before Sleep(1))

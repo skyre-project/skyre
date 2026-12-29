@@ -149,8 +149,8 @@ extern "C" void BSFaceGenManager_UnloadAllCachedFaceGenData(void*);  // 14043281
 extern "C" void BSFaceGenDB_FlushReleases(unsigned char);  // 1404290e0
 extern "C" void SetCurrentThreadFlag(void*, unsigned char);  // 14064f270
 extern "C" void BGSSaveLoadGame_SetThreadAllowChanges(void*, unsigned char);  // 1402d63b0
-extern "C" void sub_140eec730(unsigned char);
-extern "C" void sub_14019de10(longlong, longlong, uint);
+extern "C" void FlushDeferredReleaseQueue(unsigned char);  // 140eec730
+extern "C" void BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry(longlong, longlong, uint);  // 14019de10
 extern "C" void BSResourceCache_TryRetireEntry(longlong, longlong, uint);  // 140247040
 extern "C" void sub_140bc5540(unsigned char);
 extern "C" void BSResourceDeferredQueue_Flush(void*, unsigned char);  // 14050e550
@@ -219,7 +219,7 @@ struct IMemoryHeap_140cde250 {
 extern "C" long long DAT_1420b43b8;
 extern "C" long long DAT_1432049c0;
 extern "C" unsigned char BNETRequester_CancelRequest(void*, void*);  // 1405f6ab0
-extern "C" long long sub_140597d50(void);
+extern "C" long long ClearMissingContentDownload(void);  // 140597d50
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
@@ -278,18 +278,18 @@ struct Opaque_1415bb9b0_p0;
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
 extern "C" void ReleaseRecordBlockRange(void* first, void* last);  // 140117ce0
-extern "C" void sub_140126bc0(void* a1);
+extern "C" void FreeMarketplaceResources(void* a1);  // 140126bc0
 extern "C" void TESFileContainer_KillAll(void);  // 140129f50
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 extern "C" long long sub_1415bff10();
 extern "C" void MemoryManager_Shutdown_c1290();  // 1415c1290
-extern "C" void sub_1415d4d00(void* slot);
+extern "C" void ReleaseMenuTexture(void* slot);  // 1415d4d00
 extern "C" void sub_1415e18d0();
 extern "C" void MemoryManager_ShutdownGlobalRegistry();  // 1415e3340
 extern "C" void MemoryManager_ShutdownGlobalObjectRegistry();  // 1415e3f40
-extern "C" void sub_1415f0480(void* p);
+extern "C" void UIPageManager_dtor(void* p);  // 1415f0480
 extern "C" uint8_t DAT_1420da570;
 extern "C" uint8_t DAT_14369aca0;
 extern "C" uint8_t DAT_14369aca1;
@@ -330,7 +330,7 @@ struct Slot18 {
     void* p8;
     void* p10;
     ~Slot18() {
-        sub_1415d4d00(&p10);
+        ReleaseMenuTexture(&p10);
     }
     static void operator delete(void* p, size_t s) noexcept {
         operator_delete_sized(p, s);
@@ -605,7 +605,7 @@ int MemoryManager::ProcessMemoryProblemImpl(IMemoryStoreBase* unusedArg /* src: 
     case 3: {
         longlong queueCount = 2;  // src: GUESS (medium)
         if (TlsGetValue(hkMemoryRouter_s_memoryRouter) != 0) {
-            sub_140eec730(1);
+            FlushDeferredReleaseQueue(1);
             Struct_140152970* queueBase = (Struct_140152970*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium)
             longlong queueLimit = BSResource_EntryDB_BSModelDB_D_pInstance + 0xd0;  // src: GUESS (medium)
             do {
@@ -638,7 +638,7 @@ int MemoryManager::ProcessMemoryProblemImpl(IMemoryStoreBase* unusedArg /* src: 
                     *(int*)lockWord = 0;
                     _mm_mfence();
                     if (!popped) break;
-                    sub_14019de10(queueLimit, poppedTask, bucket);
+                    BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry(queueLimit, poppedTask, bucket);
                 }
                 queueCount--;
             } while (queueCount != 0);
@@ -918,7 +918,7 @@ long long MemoryManager::Shutdown() {
         BNETRequester_CancelRequest((char*)g_pRequester, (char*)g_MissingContent_CancelAndClear_qword);
         g_MissingContent_CancelAndClear_qword = -1LL;
     }
-    return sub_140597d50();
+    return ClearMissingContentDownload();
 }
 
 // sub_140cdeaa0  name: MemoryManager::~MemoryManager  // src: GUESS (confidence: medium) (destructs the function-static MemoryManager holder)
@@ -998,7 +998,7 @@ void MemoryManager::Shutdown_1415bb9b0() {
 
     void* pendingBlock = g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (low)
     if (pendingBlock) {
-        sub_1415f0480(pendingBlock);
+        UIPageManager_dtor(pendingBlock);
         operator_delete_sized(pendingBlock, 0xE8);
     }
     g_MemoryManager_Shutdown_bb9b0_pGlobalMgr = nullptr;
@@ -1061,8 +1061,8 @@ void MemoryManager::Shutdown_1415bb9b0() {
 
     sub_1415e18d0();
     MemoryManager_ShutdownGlobalObjectRegistry();
-    sub_140126bc0(&g_pPictureRecord);
-    sub_140126bc0(&g_pListNode_2);
+    FreeMarketplaceResources(&g_pPictureRecord);
+    FreeMarketplaceResources(&g_pListNode_2);
 
     uint32_t slotIdx = 0;  // src: GUESS (high)
     for (uint32_t slotLimit = g_MemoryManager_Shutdown_bb9b0_count; slotIdx < slotLimit; ++slotIdx) {  // src: GUESS (medium)
@@ -1185,7 +1185,7 @@ void MemoryManager::ShutdownGlobalObjects() {
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 (*(MemoryManager*)&MemoryManager_Instance_cbuffer).OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             (*(MemoryManager*)&MemoryManager_Instance_cbuffer).Deallocate(memBlock, false);  // Deallocate
-            ((void (*)(void* slot /* src: GUESS (medium) */))sub_1415d4d00)(&obj->unk10);
+            ((void (*)(void* slot /* src: GUESS (medium) */))ReleaseMenuTexture)(&obj->unk10);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(obj, 0x18);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             n = (*(unsigned int*)&g_MemoryManager_Shutdown_bb9b0_count);
         }

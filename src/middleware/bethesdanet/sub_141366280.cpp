@@ -91,7 +91,7 @@ extern "C" void* bnet_Mods_ContentRequest_StoreErrorMessage(void* self, void* re
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
 extern "C" bool bnet_HttpResponse_HasError(void* response);  // 1413e0e90
 extern "C" void* crt_memset(void* dst, int value, unsigned long long size);  // 1415a97f8: memset
-extern "C" void bnet_ContentDetails_ctor(void* details);  // 14134f4e0
+extern "C" void bnet_Mods_ContentBase_ctor(void* details);  // 14134f4e0
 extern "C" void bnet_Mods_MediaInfo_ctor(void* p);  // 14134ddb0
 extern "C" void std_vector_ctor_4f4c0(void* list);  // 14134f4c0
 extern "C" void std_vector_dtor_6e7a0(void* list);  // 14126e7a0
@@ -136,7 +136,7 @@ extern "C" Struct_141366280_result* sub_141366280(Struct_141366280_request* self
 
     Struct_141366280_content* content = (Struct_141366280_content*)g_bnet_ModDetails_dtor_pItem(sizeof(Struct_141366280_content));
     crt_memset(content, 0, sizeof(Struct_141366280_content));
-    bnet_ContentDetails_ctor(content);
+    bnet_Mods_ContentBase_ctor(content);
     crt_memset(content->unk5750, 0, sizeof(content->unk5750));
     bnet_Mods_MediaInfo_ctor(content->unk5750);
     content->unk5cf8 = nullptr;
@@ -160,10 +160,10 @@ extern "C" Struct_141366280_result* sub_141366280(Struct_141366280_request* self
 
     if (FindJsonMemberDefault(bnet_HttpResponse_GetJson(response), "platform.response", &platformResponse)) {
         SetErrorText(self, "\"platform.response\" not found in Json");
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal(1, "JSON response error in UpdateContentRequest: \"platform.response\" not found");
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal(1, "JSON response error in UpdateContentRequest: \"platform.response\" not found");
         }
         Finish(self, out, 0x1000000010001LL);

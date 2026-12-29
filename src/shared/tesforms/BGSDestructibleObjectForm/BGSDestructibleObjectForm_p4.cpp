@@ -188,7 +188,7 @@ struct Struct_1401d4dd0_entry {
 extern "C" void ExtraDataList_SetModelSwap(char* list, long long a, long long b);  // 14016fab0
 extern "C" float ExtraDataList_GetObjectHealth(void* list);  // 140170dc0
 extern "C" void ExtraDataList_SetObjectHealth(char* list, float v);  // 140170df0
-extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" void* Destructible_QDestructibleObjects(void);  // 1401d6d50
 extern "C" bool NiTMapBase_RemoveAt(long long* self, int* key);  // 1401d6fb0
@@ -242,7 +242,7 @@ extern "C" char vtbl_1417e3398[];
 extern "C" long long TES_GetLODMult(char* a1);  // 1401aa120
 extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self, unsigned prio, QueuedFile* arg);  // 140fc8380
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" void sub_1401d1790(void* self, void* obj, void* x);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
 namespace {
 struct Coll {
@@ -459,7 +459,7 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* ref /* src: G
             float amount = ((float)prevPct * count) * 0.01f;  // src: GUESS (low)
             ExtraDataList_SetObjectHealth((char*)&ref->extraList, amount);
             if (fallbackPtr) {
-                sub_14017fcd0(ref, nullptr, true);
+                TESObjectREFR_TrySet3D(ref, nullptr, true);
                 ExtraDataList_SetModelSwap((char*)&ref->extraList, fallbackPtr, (long long)ref->data.objectReference);
             }
             if (ref->Get3D2()) {
@@ -562,7 +562,7 @@ void BGSDestructibleObjectForm::QueueFiles(TESBoundObject* ctx /* src: GUESS (lo
                         A.ptr = (char*)o;
                     }
                 }
-                sub_1401d1790(held, ((Struct_1401d5820_i_b*)((((Struct_1401d5820_sourceFiles_array*)self_->sourceFiles.array)->unk08)[i]))->unk20, &p);
+                TESModelDB_TESQueuedHandles_AddRequest(held, ((Struct_1401d5820_i_b*)((((Struct_1401d5820_sourceFiles_array*)self_->sourceFiles.array)->unk08)[i]))->unk20, &p);
             }
             hdr = (Struct_1401d5820_hdr*)*(char**)&self_->sourceFiles.array;
             Struct_1401d5820_sub8* sub8 = (Struct_1401d5820_sub8*)((Struct_1401d5820_i_c*)(((char**)hdr->unk08)[i]))->unk08;  // src: GUESS (medium) (sub-record at +8)
@@ -661,7 +661,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* self) {
         if (Vcall380((char*)self)) {
             unsigned char prevFlag = boot_tls670;  // src: GUESS (medium) (saved thread flag, restored below)
             boot_tls670 |= 1;
-            sub_14017fcd0(self, 0, true);
+            TESObjectREFR_TrySet3D(self, 0, true);
             if (prevFlag & 1)
                 boot_tls670 |= 1;
             else

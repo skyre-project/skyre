@@ -80,7 +80,7 @@ extern "C" char BSTHashMap_Insert_b6a90(char* a1, unsigned* a2, volatile long** 
 extern "C" char BSTHashMap_Insert_b6c80(char* a1, unsigned* a2, volatile long** a3, void* a4);  // 1409b6c80
 extern "C" void ClearSharedEntryArray(char* a1);  // 1409b7100
 extern "C" void ReleaseEntryArray_b7200(char* a1);  // 1409b7200
-extern "C" unsigned char sub_1409b7860(char* a1, unsigned* a2, long** a3);
+extern "C" unsigned char BSTHashMapBase_GetAt_b7860(char* a1, unsigned* a2, long** a3);  // 1409b7860
 extern "C" unsigned char BSTHashMap_Lookup_b7930(char* a1, unsigned* a2, volatile signed __int32** a3);  // 1409b7930
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
@@ -255,7 +255,7 @@ extern "C" void sub_1409b2b40(
         Ptr1 levelOneRef;
         unsigned key1 = keyA;  // src: GUESS (medium) first-level key
 
-        if (!sub_1409b7860((char*)table, &key1, (long**)&levelOneRef.p) || !levelOneRef.p) {
+        if (!BSTHashMapBase_GetAt_b7860((char*)table, &key1, (long**)&levelOneRef.p) || !levelOneRef.p) {
             unsigned oldTag2 = *tlsSlot;  // src: GUESS (medium) nested tag save
             *tlsSlot = 0x18;
 

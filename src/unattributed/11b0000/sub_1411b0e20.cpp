@@ -1,4 +1,4 @@
-// name: FindNearestNodeByKey  // src: GUESS (confidence: low) (walks a bit-indexed binary tree via child pointers at +0x30/+0x38, keeps the closest node at or belo)
+// name: GRadixTree<GHeapDualTNode,GHeapAllocLite::AddrAccessor>::FindLeEq  // src: GUESS (confidence: high) (radix tree search for the largest node address not above the key; used on AddrTree)
 // sub_1411b0e20: search a pointer tree for the node nearest to a2 (exact match returns early).
 #include "types/BSFreeBlockTreeNode.h"
 #include "skd_ints.h"

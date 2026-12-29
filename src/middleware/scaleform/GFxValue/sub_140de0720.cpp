@@ -12,8 +12,8 @@ extern "C" void GASBitmapFilterObject_dtor(char* a);  // 140ddd750
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GVClass_141a3a248* sub_140de0720(GVClass_141a3a248* self /* src: GUESS (medium) */, char flags) {
-    *(void**)self = DAT_141a3a248;
-    self->unk20 = DAT_141a3a290;
+    *(void**)self = GASGlowFilterObject_vftable;
+    self->unk20 = GASGlowFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

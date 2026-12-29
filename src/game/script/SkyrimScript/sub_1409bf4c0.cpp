@@ -64,7 +64,7 @@ struct Node30 {
 
 extern "C" void* sub_1409c01e0(void* a, void* b);
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
@@ -91,15 +91,15 @@ extern "C" unsigned char sub_1409bf4c0(Struct_1409bf4c0_table* table /* src: GUE
                     prev->unk28 = sentinel;
                 node->unk28 = 0;
                 if (node->unk08 == 1) {
-                    sub_140630200(node->unk20);
-                    sub_140630200(node->unk18);
+                    BSScript_BoundScript_DecRef(node->unk20);
+                    BSScript_BoundScript_DecRef(node->unk18);
                     BSScript_Object_ReleaseHeld(&node->unk10);
                 }
             } else {
                 node->unk28 = 0;
                 if (node->unk08 == 1) {
-                    sub_140630200(node->unk20);
-                    sub_140630200(node->unk18);
+                    BSScript_BoundScript_DecRef(node->unk20);
+                    BSScript_BoundScript_DecRef(node->unk18);
                     BSScript_Object_ReleaseHeld(&node->unk10);
                 }
                 if (next) {

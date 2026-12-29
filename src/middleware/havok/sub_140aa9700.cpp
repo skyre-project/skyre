@@ -28,19 +28,19 @@ extern "C" void* sub_140aa9700(hkMemoryAllocator* memoryAllocator /* name src: F
         hkMultiThreadCheck_m_criticalSection = hkCriticalSection_ctor(v3, 0x3e8);
     else
         hkMultiThreadCheck_m_criticalSection = 0;
-    void* v4 = DAT_14325b9b0;
+    void* v4 = hkSingleton_hkStackTracer_s_instance;
     if (!v4) {
         v4 = hkStackTracer_getSharedInstance();
-        if (DAT_14325b9b0)
-            RefCountedObject_Release(DAT_14325b9b0);
-        DAT_14325b9b0 = v4;
+        if (hkSingleton_hkStackTracer_s_instance)
+            RefCountedObject_Release(hkSingleton_hkStackTracer_s_instance);
+        hkSingleton_hkStackTracer_s_instance = v4;
     }
-    DAT_14325a8e8 = v4;
-    DAT_14325a8f0 = &DAT_14325a900;
-    DAT_14325a900 = 0;
+    hkMultiThreadCheck_s_stackTracer = v4;
+    hkMultiThreadCheck_s_stackTree = &hkMultiThreadCheck_s_stackTreeStorage;
+    hkMultiThreadCheck_s_stackTreeStorage = 0;
     DAT_14325a908 = 0;
     DAT_14325a90c = 0x80000000;
     DAT_14325a918 = -1;
     DAT_14325a910 = memoryAllocator;
-    return &DAT_14325a900;
+    return &hkMultiThreadCheck_s_stackTreeStorage;
 }

@@ -82,7 +82,7 @@ extern "C" char* NavMeshSearchFlee_ctor(char* self);  // 1404ecdf0
 extern "C" void* NavMeshSearchFlee_dtor(void* self);  // 1404ecef0
 extern "C" bool NavMeshSearchFlee_BuildNodePath(void* self, void* a2, void* a3, void* a4, void* a5);  // 1404ecf40
 extern "C" bool PathBuilderFlee_BuildFleePathNoNavMesh(void** a1, void* a2);  // 1404faa30
-extern "C" unsigned sub_1404fae40(char* a1, float* a2, void* a3);
+extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(char* a1, float* a2, void* a3);  // 1404fae40
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -403,11 +403,11 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
 
         Struct_141204a20* outObj = (Struct_141204a20*)*outPath;
         unsigned long long hStart = BSNavmesh_QNavmeshInfo((char*)startInfo.mesh);
-        sub_1404fae40((char*)outObj, startPos, (void*)hStart);
+        BSPathingSolution_AddVirtualPathingNode((char*)outObj, startPos, (void*)hStart);
 
         outObj = (Struct_141204a20*)*outPath;
         unsigned long long hEnd2 = BSNavmesh_QNavmeshInfo((char*)mesh);
-        sub_1404fae40((char*)outObj, endPos, (void*)hEnd2);
+        BSPathingSolution_AddVirtualPathingNode((char*)outObj, endPos, (void*)hEnd2);
 
         BSPathingSolution_SetLoadedVirtualNodeIndices(*outPath, 0, 1);
 

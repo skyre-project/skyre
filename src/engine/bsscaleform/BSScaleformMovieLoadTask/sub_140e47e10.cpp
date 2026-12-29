@@ -3,7 +3,7 @@
 // two ref-counted handles (AddRef new / Release old), scalar fields, an embedded rect,
 // and two sub-objects assigned through sub_140e47b90.
 extern "C" {
-void sub_140d4fb80(void*);  // release (handle A)
+void GFxFontHandle_Release(void*);  // release (handle A)
 void GRefCountNTSImpl_Release(void*);  // release (handle B)
 void GFxTextParagraph_CharactersIterator_assign(void*, const void*);
 }
@@ -23,7 +23,7 @@ struct HA {
     int* p;
     __forceinline HA& operator=(const HA& o) {
         if (o.p) ++*o.p;
-        if (p) sub_140d4fb80(p);
+        if (p) GFxFontHandle_Release(p);
         p = o.p;
         return *this;
     }

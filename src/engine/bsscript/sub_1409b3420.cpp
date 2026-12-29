@@ -25,12 +25,12 @@ static_assert(sizeof(Struct_1409b3420_self) == 0x70, "Struct_1409b3420_self layo
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" char sub_1409b7520(void* self, void* key, void* out);
+extern "C" char BSTHashMapBase_GetAt_b7520(void* self, void* key, void* out);  // 1409b7520
 
 namespace {
 struct Ptr8 {
@@ -64,12 +64,12 @@ extern "C" __int64 sub_1409b3420(Struct_1409b3420_self* self /* src: GUESS (medi
         BSFixedString_ctor_b1040(&rec.v11, InputEvent_QUserEvent_7eed0());
         BSFixedString_ctor_b1040(&rec.v12, InputEvent_QUserEvent_7eed0());
         // sub_1409b7520 = BSTHashMap_FindEntryByIntKey on self+0x38; a hit with a non-empty name is copied out
-        if (sub_1409b7520(&self->unk38, &keyCopy, &rec) && rec.v11 != *(long long*)GetEmptyUserEvent()) {
+        if (BSTHashMapBase_GetAt_b7520(&self->unk38, &keyCopy, &rec) && rec.v11 != *(long long*)GetEmptyUserEvent()) {
             BSFixedString_assign_b11e0((char**)out, &rec.v11);
             found = 1;
         }
     }
-    sub_140630200(refObj);
+    BSScript_BoundScript_DecRef(refObj);
     // release the recursive lock at self+0x68 (owner tid in low dword, count at +4)
     if (lock) {
         _mm_lfence();

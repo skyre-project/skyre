@@ -6,7 +6,7 @@ struct Opaque_140eab440_data;
 
 // Opaque_140eab440_node: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140eab440_node;
-// name: AppendNewElement  // src: GUESS (confidence: low) (grows pointer array at self+0x18 when index >= cap, allocates 0x100-byte node, stores it at index, b)
+// name: GArrayPagedBase<GFxGlyphFitter::VertexType>::allocatePage  // src: GUESS (confidence: high) (grows the page table by 16 and allocates a 64-vertex page; GFxGlyphFitter's Vertices array uses it)
 // sub_140eab440: grow-if-needed pointer array append (count +0x8, cap +0x10, data +0x18), allocates via global MM vtable.
 
 namespace {

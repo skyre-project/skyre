@@ -28,7 +28,7 @@
 #include "types/NiAlphaProperty.h"
 #include "types/Struct_14151a160.h"
 #include "array_allocator_functor.h"
-extern "C" void sub_14154acd0(void* mgr, unsigned int flags);
+extern "C" void BSLightingShader_ReleaseTechnique(void* mgr, unsigned int flags);  // 14154acd0
 extern "C" void* DAT_143436400;
 extern "C" __int64 BSTHashMap_u32_u32_IncrementCount(__int64 a1, unsigned int a2);  // 1414e8390
 extern "C" void BSLightingShaderProperty_SetRefractionRecurse(NiObject* self, unsigned char a2, float a3, unsigned char a4);  // 141519b70
@@ -143,25 +143,25 @@ struct Struct_14151c3b0_renderPass {
 };
 static_assert(sizeof(Struct_14151c3b0_renderPass) == 0x28, "Struct_14151c3b0_renderPass layout");
 }
-extern "C" unsigned int sub_141569380(BSShaderLightData* a, void* b);
+extern "C" unsigned int BSShaderLightData_CountShadowLights(BSShaderLightData* a, void* b);  // 141569380
 extern "C" long long BSLightingShaderProperty_AddTechniqueBase(BSLightingShaderProperty* a1, int a2);  // 14151d030
 
-// sub_141519380  name: BSLightingShaderProperty::FlushPendingFlags  // src: GUESS (confidence: medium) (flushes unk12C to the BSLightingShader global manager, then resets it to the 0xFFFFFFFF sentinel)
+// sub_141519380  name: BSLightingShaderProperty::ReleaseTechniques  // src: GUESS (confidence: medium) (gives back the property's techniques through BSLightingShader)
 // Clears pending flags in the object at +0x12c, calling sub_14154acd0 on the global manager for each change.
-void BSLightingShaderProperty::FlushPendingFlags() {
+void BSLightingShaderProperty::ReleaseTechniques() {
     SKD_FN(141519380);
     if (BSLightingShader_pInstance && this->baseTechniqueID != 0xFFFFFFFFu) {
-        sub_14154acd0(BSLightingShader_pInstance, this->baseTechniqueID);
+        BSLightingShader_ReleaseTechnique(BSLightingShader_pInstance, this->baseTechniqueID);
         unsigned int flags = this->baseTechniqueID;  // src: GUESS (medium)
         if (flags & 0x200) {
-            sub_14154acd0(BSLightingShader_pInstance, flags & 0xFFFFFDFFu);
+            BSLightingShader_ReleaseTechnique(BSLightingShader_pInstance, flags & 0xFFFFFDFFu);
             flags = this->baseTechniqueID;
         }
         if ((flags & 0x3F000000u) == 0x1000000u) {
             unsigned int maskedFlags = flags & 0xC0FFFFFFu;  // src: GUESS (medium)
-            sub_14154acd0(BSLightingShader_pInstance, maskedFlags);
+            BSLightingShader_ReleaseTechnique(BSLightingShader_pInstance, maskedFlags);
             if (maskedFlags & 0x200)
-                sub_14154acd0(BSLightingShader_pInstance, maskedFlags & 0xFFFFFDFFu);
+                BSLightingShader_ReleaseTechnique(BSLightingShader_pInstance, maskedFlags & 0xFFFFFDFFu);
         }
         // Reset the pending-flags slot to its "nothing pending" sentinel.
         this->baseTechniqueID = 0xFFFFFFFFu;
@@ -425,7 +425,7 @@ bool BSLightingShaderProperty::AcceptsEffectData() {
 char BSLightingShaderProperty::NeedsLightingUpdate() {
     SKD_FN(14151c3b0);
     BSShaderProperty* self = (BSShaderProperty*)this;
-    int lightResult = sub_141569380((BSShaderLightData*)self->lightData, self);  // src: GUESS (medium)
+    int lightResult = BSShaderLightData_CountShadowLights((BSShaderLightData*)self->lightData, self);  // src: GUESS (medium)
     Struct_14151c3b0_renderPass* renderPass = (Struct_14151c3b0_renderPass*)*(char**)&self->renderPassList.head;  // src: GUESS (low) first qword of renderPassList
     bool mismatch = false;  // src: GUESS (medium)
     if (renderPass)

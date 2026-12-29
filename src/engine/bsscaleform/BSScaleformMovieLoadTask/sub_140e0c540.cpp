@@ -48,7 +48,7 @@ extern "C" bool GFxStream_PopulateBuffer(void* stream /* src: GUESS (low) */, in
 extern "C" char* sub_140dd8870(void* owner /* src: GUESS (low) */);
 extern "C" void GFxResource_Release_07fb0(void* ptr /* src: GUESS (medium) */);  // 140d07fb0
 extern "C" unsigned long long* GFxValue_ctor_fcc30(void* out /* src: GUESS (medium) */, GMemoryHeap* p /* src: GUESS (medium) */);  // 140cfcc30
-extern "C" bool sub_140d795c0(void* ctx /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);  // BSScaleform_ReadStringFromBuffer
+extern "C" bool GFxStream_ReadString(void* ctx /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);  // 140d795c0: BSScaleform_ReadStringFromBuffer
 extern "C" bool GFxMovieDataDef_LoadTaskData_GetResourceHandle(void* handle /* src: GUESS (low) */, void* out /* src: GUESS (low) */, const void* keyArg /* src: GUESS (low) */);  // 140d80f70
 extern "C" void sub_140d7f260(GFxMovieDataDef__LoadTaskData* handle /* src: GUESS (low) */, void* node /* src: GUESS (low) */, void* keyPtr /* src: GUESS (low) */, void* val /* src: GUESS (low) */);  // BSScaleform::ValueTable::InsertOrUpdate
 extern "C" long long GFxLogBase_GFxLoadProcess_LogError(long long logCtx /* src: GUESS (low) */, const char* fmt /* src: GUESS (low) */, ...);  // 140e0ebb0: GFx_LogMessage_Variadic
@@ -82,7 +82,7 @@ extern "C" void sub_140e0c540(GFxSwfLoadContext* self /* src: GUESS (medium) */)
             unsigned long long& nodeRaw = nodeRef.unk00;  // src: GUESS (medium) tagged node pointer with low bits
             GFxValue_ctor_fcc30(&nodeRef, (GMemoryHeap*)self->inputStream->unk38);
             Struct_140d271d0* ctx = (Struct_140d271d0*)sub_140dd8870(self);  // src: GUESS (low)
-            sub_140d795c0(ctx, &nodeRef);
+            GFxStream_ReadString(ctx, &nodeRef);
             unsigned int key = loByte | (hiByte << 8);  // src: GUESS (medium)
             GFxLogBase_LogParse_2b8b0(&self->unk20, str_ExportIdDNameS, key, (char*)((nodeRaw & 0xFFFFFFFFFFFFFFFCull) + 0xC));
             Struct_140d7fde0* handle = self->inputStream;  // src: GUESS (low)

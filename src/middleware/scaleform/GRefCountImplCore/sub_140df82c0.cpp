@@ -5,6 +5,7 @@
 #include "types/GFxLoadProcess.h"
 #include "types/GFxDataAllocator.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140df82c0_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -37,9 +38,9 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" unsigned int* sub_140df82c0(GFxLoadProcess* self, unsigned int* handleOut /* src: GUESS (medium) */, unsigned int* rid, char* pfontData) {
     void* resData[2];
     unsigned int resourceId;
-    (*(void (**)(void*, void*))(*(char**)DAT_1420cdfe8 + 8))(DAT_1420cdfe8, pfontData);
+    (*(void (**)(void*, void*))(*(char**)g_GFxFontResourceCreator + 8))(g_GFxFontResourceCreator, pfontData);
     resourceId = *rid;
-    resData[0] = DAT_1420cdfe8;
+    resData[0] = g_GFxFontResourceCreator;
     resData[1] = pfontData;
     GFxLoadProcess_AddDataResource(self, handleOut, &resourceId, resData);
     GFxMovieDataDef__LoadTaskData* o = (GFxMovieDataDef__LoadTaskData*)(void*)self->pLoadData;
@@ -74,6 +75,6 @@ extern "C" unsigned int* sub_140df82c0(GFxLoadProcess* self, unsigned int* handl
         *(void**)&rdi->BindData_pFonts = rb;
     *(char**)&rdi->BindData_pFontsLast = (char*)rb;
     ++self->FontDataCount;
-    (*(void (**)(void*, void*))(*(char**)DAT_1420cdfe8 + 16))(DAT_1420cdfe8, pfontData);
+    (*(void (**)(void*, void*))(*(char**)g_GFxFontResourceCreator + 16))(g_GFxFontResourceCreator, pfontData);
     return handleOut;
 }

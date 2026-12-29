@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GFxPathBuilder_IsOuterContourCCW  // src: GUESS (confidence: low) (glyph builder sub_140e70b50 negates a stroke offset when this returns 0: returns the winding (shoelace area > 0) of the contour whose points push out the running bounding box last)
 // a2: path object; contour records in pages of 64 at +0x40 (count +0x28), 0x20 bytes each {points container
 // (page table of 256 x {x, y} at +0x20), u32 count +8, u32 first index +0xc}. Contours with <= 2 points are skipped.
@@ -65,7 +66,7 @@ inline float* Pt(char* pages, unsigned idx) {
 
 extern "C" char sub_140e72e50(char* a1, Struct_140e72e50_a2* a2) {
     (void)a1;
-    const float big = *(float*)DAT_141a3fe2c;
+    const float big = *(float*)kFloat_1e10;
     const float small = *(float*)DAT_141a3fe30;
     char result = 1;
     float minX = big, minY = big, maxX = small, maxY = small;  // running box

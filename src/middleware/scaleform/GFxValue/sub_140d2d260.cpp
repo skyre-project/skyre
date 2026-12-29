@@ -11,7 +11,7 @@
 extern "C" void GFxStream_ReadToBuffer(char* a, char* b, unsigned int c);  // 140d798a0
 extern "C" unsigned long long GFxStream_GetPLog(char* a);  // 140d78110
 extern "C" bool GFxStream_TestParseFlagsBit1(char* a);  // 140d782b0
-extern "C" void sub_140d2b8f0(char* a, const char* b, unsigned int c);
+extern "C" void GFxLogBase_LogParseAction_2b8f0(char* a, const char* b, unsigned int c);  // 140d2b8f0
 extern "C" long long GFxDisasm_Log(void* a, const char* b);  // 140d2b7d0
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_141a2935c[];
@@ -42,7 +42,7 @@ extern "C" long long sub_140d2d260(GASActionBufferData* self, GFxStream* stream,
             nextOffset = offset + 1;
             if (ch < 0)
                 nextOffset = offset + 3 + (long long)((((unsigned int)(unsigned char)buffer[nextOffset + 1]) << 8) | (unsigned char)buffer[nextOffset]);
-            sub_140d2b8f0((char*)stream, DAT_141a2935c, offset);
+            GFxLogBase_LogParseAction_2b8f0((char*)stream, DAT_141a2935c, offset);
             Hold hold;
             hold.p = GFxStream_GetPLog((char*)stream);
             hold.k = 0x33;

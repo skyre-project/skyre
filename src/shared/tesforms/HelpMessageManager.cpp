@@ -18,7 +18,7 @@ struct Struct_140931ab0_item {
 static_assert(sizeof(Struct_140931ab0_item) == 0x20, "Struct_140931ab0_item layout");
 }
 struct BGSLoadGameBuffer;
-extern "C" void sub_1409321c0(void** a1, unsigned int a2, unsigned int a3);
+extern "C" void BSTArray_ConstructItems_321c0(void** a1, unsigned int a2, unsigned int a3);  // 1409321c0
 extern "C" void sub_140932250(void* a1, unsigned int a2, unsigned int a3);
 extern "C" bool BSTArrayHeapAllocator_Allocate(clib::BSTArray<void>* arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(clib::BSTArray<void>* arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
@@ -57,7 +57,7 @@ void HelpMessageManager::LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: 
                 if ((unsigned int)newCount64 < oldCount2) {
                     sub_140932250(&this->activeArray, newCount64, oldCount2 - (unsigned int)newCount64);
                 } else {
-                    sub_1409321c0((void**)&this->activeArray, oldCount2, (unsigned int)newCount64 - oldCount2);
+                    BSTArray_ConstructItems_321c0((void**)&this->activeArray, oldCount2, (unsigned int)newCount64 - oldCount2);
                 }
                 this->activeArray.size = newCount64;
             } else {
@@ -69,7 +69,7 @@ void HelpMessageManager::LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: 
                     resized = BSTArrayHeapAllocator_Allocate(arrPtr, newCount64, 0x20);
                 if (resized) {
                     oldCount2 = this->activeArray.size;
-                    sub_1409321c0((void**)&this->activeArray, oldCount2, (unsigned int)newCount64 - oldCount2);
+                    BSTArray_ConstructItems_321c0((void**)&this->activeArray, oldCount2, (unsigned int)newCount64 - oldCount2);
                     this->activeArray.size = newCount64;
                 }
             }

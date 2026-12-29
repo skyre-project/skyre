@@ -17,13 +17,13 @@ struct Opaque_1403f5d40_obj;
 extern "C" char DAT_141863d98[];
 extern "C" char DAT_141823fe8[];
 extern "C" void sub_1403f68b0(void* p);
-extern "C" long long sub_1403f67b0(void* p);
+extern "C" long long BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(void* p);  // 1403f67b0
 
 extern "C" void* sub_1403f5d40(Opaque_1403f5d40_obj* obj /* src: GUESS (medium) */) {
     void** self = (void**)obj;  // src: GUESS (high) vtable slot writes at offset 0
     *self = BGSAcousticSpaceListener_vftable;
     sub_1403f68b0(((Struct_1403f5d40_obj*)obj)->unk28);
-    sub_1403f67b0(((Struct_1403f5d40_obj*)obj)->unk10);
+    BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(((Struct_1403f5d40_obj*)obj)->unk10);
     *self = hkpEntityListener_vftable;
     return hkpEntityListener_vftable;
 }

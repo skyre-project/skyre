@@ -32,8 +32,8 @@ struct Struct_141235790_self {
 static_assert(sizeof(Struct_141235790_self) == 0x18, "Struct_141235790_self layout");
 }
 
-extern "C" char sub_1412365f0(void* a, void* b);
-extern "C" void* sub_141236cd0();
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorWorld_BuildSelectionData(void* a, void* b);  // 1412365f0
+extern "C" void* BSTSingletonImplicit_QInstance_36cd0();  // 141236cd0
 extern "C" unsigned int sub_141218bc0(void* a, void* b, void* c, void* d);
 
 namespace {
@@ -57,10 +57,10 @@ extern "C" char sub_141235790(Struct_141235790_self* self /* src: GUESS (low) */
     f.queryFlags = 0;
     f.extra = 0;
     f.tail = 0;
-    if (!sub_1412365f0(self, f.queryBuf))
+    if (!MovementSelectIdleUtils_LargeDeltaIdleSelectorWorld_BuildSelectionData(self, f.queryBuf))
         return 0;
     char* ctxVtbl = (char*)ctx->unk00;  // src: GUESS (medium) (vtable pointer read from ctx)
-    Opaque_141234f40_cdata* ctxResult = (Opaque_141234f40_cdata*)sub_141236cd0();  // src: GUESS (low) (result of GetThreadLocalAIInstance)
+    Opaque_141234f40_cdata* ctxResult = (Opaque_141234f40_cdata*)BSTSingletonImplicit_QInstance_36cd0();  // src: GUESS (low) (result of GetThreadLocalAIInstance)
     if (!(*(unsigned char (**)(char**, void*, void*, int*))(ctxVtbl + 8))((char**)ctx, f.queryBuf, ctxResult, out1))
         return 0;
     sub_141218bc0(out2, out1, self->unk10, self->unk08);

@@ -23,8 +23,8 @@ struct Struct_1405aa160_holder {
 static_assert(sizeof(Struct_1405aa160_holder) == 0x10, "Struct_1405aa160_holder layout");
 }
 
-extern "C" bool sub_140591b80(int);
-extern "C" void sub_1405884e0(void* p);
+extern "C" bool BSPlatform_IsErrorResult(int);  // 140591b80
+extern "C" void MarketplaceContentCollection_UpdateAndNotify(void* p);  // 1405884e0
 
 namespace {
 struct RC {
@@ -49,13 +49,13 @@ struct ReleaseGuard {
 
 // holder: pointer to the object whose first field is the inner object; slot [1] holds the refcounted ptr
 extern "C" char sub_1405aa160(Struct_1405aa160_holder* holder /* src: GUESS (medium) */) {
-    if (sub_140591b80(holder->unk00->unk18)) {
+    if (BSPlatform_IsErrorResult(holder->unk00->unk18)) {
         ReleaseGuard g;  // src: GUESS (high)
         g.p = (RC*)holder->unk08;
         return 0;
     }
     if (holder->unk00->unk18 == 0)
-        sub_1405884e0(&holder->unk00->unk38);
+        MarketplaceContentCollection_UpdateAndNotify(&holder->unk00->unk38);
     ReleaseGuard g;  // src: GUESS (high)
     g.p = (RC*)holder->unk08;
     return 1;

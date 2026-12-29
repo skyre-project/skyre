@@ -127,7 +127,7 @@ struct Struct_14046ef90_rec {
 static_assert(sizeof(Struct_14046ef90_rec) == 0x10, "Struct_14046ef90_rec layout");
 }
 extern "C" char vtbl_1418c8e50[];
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(char* self, unsigned long long* keyPtr);  // 14045d070
 struct Struct_14044bcd0;
 extern "C" char DAT_1431ec800[];
@@ -234,7 +234,7 @@ struct FollowTmp {
 // sub_14046ea10: resolve object via sub_14045adc0/sub_14045d070; if found, tail-call vtable slot 1 on it.
 void* BGSProcedureFollow::CreateExecState_14046ea10() {
     SKD_FN(14046ea10);
-    Opaque_14046ea10_owner* owner = (Opaque_14046ea10_owner*)sub_14045adc0();  // src: GUESS (low)
+    Opaque_14046ea10_owner* owner = (Opaque_14046ea10_owner*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
     // lookup result is an object handle; zero means not found
     BSTDerivedCreator* found = (BSTDerivedCreator*)BSTScatterTable_Lookup_5d070((char*)owner, (unsigned long long*)BGSTypedItem_BGSProcedureFollowExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium)
     if (found)

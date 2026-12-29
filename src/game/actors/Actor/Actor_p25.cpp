@@ -893,7 +893,7 @@ extern "C" float BSRandom_Float(float from, float to);  // 1401d6e40
 extern "C" unsigned int* GetSharedRandomGenerator();  // 1401ea850
 extern "C" unsigned int BSRandom_UnsignedInt(unsigned int* generator, unsigned int limit);  // 140ce44e0
 extern "C" void SendDialogueMenuUpdate();  // 14098e5a0
-extern "C" DialogueResponse* sub_1405edf10(DialogueSpeakerRecord* dialogue);
+extern "C" DialogueResponse* MenuTopic_GetCurrentResponse(DialogueSpeakerRecord* dialogue);  // 1405edf10
 extern "C" void MenuTopicManager_SpeakerShutMenu(MenuTopicManager* manager, TESForm* speaker, bool shutMenu);  // 1405f0ad0
 extern "C" void* BSTHashMap_Find_f2930(TESTopicInfo* info);  // 1403f2930
 extern "C" TESTopic* TESPackage_GetDialogueTopic(const TESPackage* package);  // 140497680
@@ -1944,7 +1944,7 @@ struct Changes;
 struct Entry;
 struct Obj140ccb320;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" InventoryEntryData* InventoryEntryData_ctor(char* self, void* a, unsigned b);  // 140227ef0
 extern "C" long long ItemChange_SetSoul(long long* a1, unsigned int a2);  // 14022a010
 extern "C" void InventoryChanges_AddItem_2c310(void** self, char* a2, void** a3, int a4, long long a5);  // 14022c310
@@ -3270,7 +3270,7 @@ unsigned int Actor::UpdateInDialogue_14068cc00(DialogueResponse* response) {
         AIProcess_SetGreetingFlag(this->currentProcess, nullptr);
         AIProcess_ClearLipAnim(this->currentProcess, this);
     } else if ((this->boolBits & kVoiceFileDone) && IsSpeaking(this) && MenuTopicManager_pInstance->lastSelectedDialogue) {
-        response = sub_1405edf10(MenuTopicManager_pInstance->lastSelectedDialogue);
+        response = MenuTopic_GetCurrentResponse(MenuTopicManager_pInstance->lastSelectedDialogue);
     }
     StopWalking(this);
 
@@ -4293,7 +4293,7 @@ bool Actor::TrapSoul(Actor* target /* src: GUESS (medium) */) {
 
         if (TESSoulGem_GetSoulLevelValue(soulLevel)) {
             bool isPlayer = ((char*)self == (char*)TESObjectREFR_pPlayerRefr);  // src: GUESS (high)
-            Opaque_1406d95d0_changes* changes = (Opaque_1406d95d0_changes*)ExtraDataList_GetSeedIndex(&self->extraList);  // src: GUESS (medium)
+            Opaque_1406d95d0_changes* changes = (Opaque_1406d95d0_changes*)ExtraDataList_GetInventoryChanges(&self->extraList);  // src: GUESS (medium)
             if (changes) {
                 SoulGemVisitor visitor((char*)target);  // src: GUESS (medium)
                 InventoryChanges_VisitInventory((void**)changes, &visitor);

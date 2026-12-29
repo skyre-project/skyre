@@ -1,4 +1,4 @@
-// name: bnet::Sha256State::~Sha256State  // src: GUESS (confidence: low) (Clears three object slots at +0x1a0..+0x1b0, calling a global release hook on the first if set)
+// name: bnet::Md5::~Md5  // src: GUESS (confidence: high) (frees the text at +0x1A0 of the Md5 object, at the end of every hash calculation)
 // Clears three object slots at +0x1a0..+0x1b0, calling a global release hook on the first if set.
 #include <windows.h>
 #include "global_names.h"  // global names

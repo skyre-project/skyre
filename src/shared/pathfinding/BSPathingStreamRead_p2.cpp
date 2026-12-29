@@ -44,7 +44,7 @@ extern "C" char DAT_1431ed920[];
 extern "C" char DAT_1431ed928[];
 extern "C" char DAT_1420b32b0[];
 
-// sub_1411eb040  name: ResolveKeyedHandler  // src: GUESS (confidence: low) (vfunc+0x20 yields a key, hashed table lookup, refcounted swap into outPtr, then callback on self)
+// sub_1411eb040  name: BSPathingStream::Trait<BSTSmartPointer<BSPathingDoor,BSTSmartPointerIntrusiveRefCount>>::Read  // src: LE_MAP (matched by reading the code, confidence: high: reads type id, creates that door through the factory, lets it read itself; LE map)
 // sub_1411eb040: lazily resolves a keyed table entry via vfunc+0x20 and swaps a refcounted pointer into *a2.
 char BSPathingStreamRead::sub_1411eb040(void** outPtr /* src: GUESS (medium) */) {
     SKD_FN(1411eb040);

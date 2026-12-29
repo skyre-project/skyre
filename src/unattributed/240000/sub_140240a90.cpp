@@ -1,4 +1,4 @@
-// name: AppendToValueList  // src: GUESS (confidence: low) (walks to list tail, stores value in empty slot or allocates a new 0x10 node via callback)
+// name: BSSimpleList::AddTail  // src: GUESS (confidence: high) (walks to the last node and adds the item there, or fills the empty list's first node)
 // sub_140240a90 -- append *val to a singly-linked list (value at +0, next at +8): walk to the tail; if the tail slot is
 // empty store the value, else make a new node (via cb(val,arg) when given, else a 0x10-byte allocation).
 #include "types/InventoryExtraDataListNode.h"

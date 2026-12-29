@@ -3,16 +3,16 @@
 #include "types/LoadOrderBox.h"
 #include "types/OfflineLoadOrder.h"
 #include "types/DescriptionBox.h"
-extern "C" long long sub_1415ea740(DescriptionBox* p);
+extern "C" long long DescriptionBox_ScrollUp(DescriptionBox* p);  // 1415ea740
 extern "C" long long LoadOrderBox_SwapLastTwoEntries(LoadOrderBox* p);  // 141602c20
-extern "C" long long sub_1415df9a0(OfflineLoadOrder* p);
+extern "C" long long OfflineLoadOrder_FocusLoadOrderBox(OfflineLoadOrder* p);  // 1415df9a0
 
 extern "C" long long sub_1415df890(OfflineLoadOrder* self /* src: GUESS (high) */) {
     unsigned state = (unsigned)self->unk70;  // src: GUESS (medium) state value at +0x70
     if (state == 1)
-        return sub_1415ea740(self->unk80);
+        return DescriptionBox_ScrollUp(self->unk80);
     if (self->unk74) {
-        sub_1415df9a0(self);
+        OfflineLoadOrder_FocusLoadOrderBox(self);
         return LoadOrderBox_SwapLastTwoEntries(self->loadOrderBox);
     } else if (!state) {
         self->loadOrderBox->UpdateFocusIndex();

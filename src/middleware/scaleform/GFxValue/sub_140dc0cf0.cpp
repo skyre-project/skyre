@@ -4,6 +4,7 @@
 #include "types/GASMouseCtorFunction.h"
 #include "types/GASString.h"
 #include "types/GASEnvironment.h"
+#include "global_names.h"
 
 namespace {
 // Struct_GASEnvironment_StringContext_pContext_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -26,7 +27,7 @@ extern "C" char sub_140dc0cf0(GASMouseCtorFunction* self, GASEnvironment* enviro
         char a8;
     } b;
     b.a3 = mouseIndex;
-    b.vt = DAT_141a35ea0;
+    b.vt = GASMouseCtorFunction_LocalInvokeCallback_vftable;
     b.a4 = eventName;
     b.a5 = (__int64)ptargetName;
     b.a6 = button;

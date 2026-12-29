@@ -1,4 +1,4 @@
-// name: BSPlatform_BuildPlatformKeyList  // src: GUESS (confidence: low) (loops 0x4A static rows, picks variant by global mode, appends keys to outArr when name length >= 0x2)
+// name: GetCreationClubContentIds  // src: GUESS (confidence: medium) (appends the platform's ContentId of each of the 74 Creation Club entries whose id text is long)
 // sub_1406043d0: walk a 0x4A-row static table (stride 0x98, three 0x28-byte variants per row chosen by the
 // global mode at DAT_1431e0138+0x10: 7 -> v0, 6 -> v1, else v2), build a key (ids + 2 strings) from the
 // chosen variant and, when its rendered name is >= 0x20 chars long, append the key to the array outArr.

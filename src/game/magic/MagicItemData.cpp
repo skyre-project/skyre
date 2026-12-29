@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140955a50_this) == 0x38, "Struct_140955a50_this layo
 }
 struct MagicFavorites;
 extern "C" void* DAT_143223e50;
-extern "C" bool sub_140951230(MagicFavorites* self, SpellItem* value);
+extern "C" bool MagicFavorites_IsFavorite(MagicFavorites* self, SpellItem* value);  // 140951230
 extern "C" char vtbl_14197a7b8[];
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
@@ -133,7 +133,7 @@ unsigned int MagicItemData::GetFilterFlag() {
         flags = 0x100;
     }
     // Known as MagicItemData::HasKeyInSet; the |1 is set when it reports a match.
-    if (sub_140951230((MagicFavorites*)g_pMagicFavorites, obj))
+    if (MagicFavorites_IsFavorite((MagicFavorites*)g_pMagicFavorites, obj))
         flags |= 1u;
     return flags;  // src: GUESS (low)
 }
@@ -143,7 +143,7 @@ unsigned int MagicItemData::GetFilterFlag() {
 unsigned int MagicItemData::GetFavorite() {
     SKD_FN(140951e40);
     bool favorite = false;  // src: GUESS (medium)
-    if (sub_140951230((MagicFavorites*)g_pMagicFavorites, (SpellItem*)(*(long long*)&this->baseForm)))
+    if (MagicFavorites_IsFavorite((MagicFavorites*)g_pMagicFavorites, (SpellItem*)(*(long long*)&this->baseForm)))
         favorite = true;
     return (unsigned int)(bool)(favorite);
 }

@@ -120,14 +120,14 @@ extern "C" int sub_141426420(char* a1, char* a2, FixedVectorDouble8* a3) {
                 a3->inline_buf[new_count - 1] = val;
                 ++a3->count;
             } else {
-                if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                    if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_BSPlatform_BNet_FillContentInfo_index)))) <= 3) {
+                if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                    if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkMemory)))) <= 3) {
                         bnet_Logger_Log_bnet_BdkMemoryLogT(
                             reinterpret_cast<void*>(3),
                             "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
                             "FixedVector size exceeded original capacity, memory will be allocated");
                     }
-                    if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                    if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                         bnet_ReportLog_bdk_memory(
                             reinterpret_cast<void*>(3),
                             "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",

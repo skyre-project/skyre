@@ -993,7 +993,7 @@ float InventoryChanges::GetInventoryWeight() {
         actor = 0;
     float total = 0.0f;
     float unitWeight = 0.0f;  // src: GUESS (medium) per-object weight
-    Struct_14023b710_container* container = (Struct_14023b710_container*)(owner ? owner->GetCalcLevel() : 0);  // src: GUESS (medium) owner's base container
+    Struct_14023b710_container* container = (Struct_14023b710_container*)(owner ? owner->GetContainer() : 0);  // src: GUESS (medium) owner's base container
     unsigned int n = container->unk10;
     ContainerObject** objs = (ContainerObject**)container->unk08;
     if (n) {
@@ -1030,8 +1030,8 @@ float InventoryChanges::GetInventoryWeight() {
         if (!item) break;
         char* obj = item->object;
         if (obj) {
-            if (!self->owner || !self->owner->GetCalcLevel() ||
-                !TESContainer_HasItem(self->owner ? (char*)self->owner->GetCalcLevel() : 0, obj)) {
+            if (!self->owner || !self->owner->GetContainer() ||
+                !TESContainer_HasItem(self->owner ? (char*)self->owner->GetContainer() : 0, obj)) {
                 if (!AnyFlagged(item->extra)) {
                     unitWeight = TESWeightForm_GetFormWeight(obj);
                     if (unitWeight > 0.0f) {
@@ -1101,7 +1101,7 @@ long long* InventoryChanges::InitLeveledItems() {
         if (f.vt) InventoryChanges_ProcessEntryArray(((Struct_14023c380_vt*)f.vt)->unk20, &f);
     }
     TESObjectREFR* owner = this->owner;  // src: GUESS (medium) owner reference
-    Struct_14023c380_arr* arr = (Struct_14023c380_arr*)(owner ? (char*)owner->GetCalcLevel() : nullptr);  // src: GUESS (medium) owner's entry array
+    Struct_14023c380_arr* arr = (Struct_14023c380_arr*)(owner ? (char*)owner->GetContainer() : nullptr);  // src: GUESS (medium) owner's entry array
     unsigned count = arr->unk10;  // src: GUESS (high) element count of entry array
     long long* result = (long long*)arr->unk08;  // src: GUESS (high) first element of entry array
     unsigned outer = 0;  // src: GUESS (high) loop counter over entries
@@ -1173,7 +1173,7 @@ void InventoryChanges::InitFromContainerExtra() {
     Struct_14023c660_ownerData* ownerData;  // src: GUESS (low)
     TESObjectREFR* ownerPtr = this->owner;  // src: GUESS (medium)
     if (ownerPtr)
-        ownerData = (Struct_14023c660_ownerData*)ownerPtr->GetCalcLevel();
+        ownerData = (Struct_14023c660_ownerData*)ownerPtr->GetContainer();
     else
         ownerData = 0;
 
@@ -1321,7 +1321,7 @@ void* InventoryChanges::GetBestArmor(TESForm* candidate /* src: GUESS (medium) *
         }
 
         TESObjectREFR* ownerRef = (TESObjectREFR*)(invChanges->owner);
-        ContainerObject_140236360* cont = ownerRef ? (ContainerObject_140236360*)ownerRef->GetCalcLevel() : nullptr;
+        ContainerObject_140236360* cont = ownerRef ? (ContainerObject_140236360*)ownerRef->GetContainer() : nullptr;
         unsigned int count = cont->numItems;
         ContainerItem** items = cont->items;
         float mult = kFloat_0p01_copy3;
@@ -1400,7 +1400,7 @@ void* InventoryChanges::GetBestArmor(TESForm* candidate /* src: GUESS (medium) *
                 Owner* entry = curEntryNode->item;
                 if (armo && entry->countDelta != 0) {
                     TESObjectREFR* oRef = (TESObjectREFR*)(invChanges->owner);
-                    InventoryChanges* oCont = (InventoryChanges*)(oRef ? oRef->GetCalcLevel() : nullptr);
+                    InventoryChanges* oCont = (InventoryChanges*)(oRef ? oRef->GetContainer() : nullptr);
                     if (!((unsigned char (*)(InventoryChanges* self, long long key))TESContainer_HasItem)(oCont, (long long)armo) && slot != 0xFFFFFFFF && BGSBipedObjectForm_FillsBipedSlot(armo->unk1B0, slot)) {
                         float rating = (float)(armo->unk200) * mult;
                         if (actor)

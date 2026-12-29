@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140da0370_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,8 +30,8 @@ extern "C" GVClass_141a30860* sub_140da0370(void* a1, GASEnvironment* a2) {
     GVClass_141a30860* d = (GVClass_141a30860*)(*(void* (**)(void*, int))(*(char**)obj + 0x50))(obj, 0x70);
     if (d) {
         GASObject_ctor_10f50((void**)d, a2);
-        *(void**)d = DAT_141a30860;
-        d->unk20 = DAT_141a308a8;
+        *(void**)d = GASColorObject_vftable;
+        d->unk20 = GASColorObject_vftable_GASObjectInterface;
         d->unk68 = 0;
         char* v5 = (char*)GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 0xb);
         GASObject_Set_proto(&d->unk20, (long long*)&a2->StringContext_pContext, v5);

@@ -1,4 +1,4 @@
-// name: Actors_GetSingleton  // src: GUESS (confidence: low) (thread-safe function-local static init, constructs members once, atexit dtor, returns DAT_143244e30)
+// name: RelationshipChange::GetEventSource  // src: GUESS (confidence: high) (static event source; CheckedAddRelationshipRankChangeEvent sends the actor base with old and new relationship level)
 // sub_14076f150: function-local static accessor: epoch fast path, thread-safe guarded one-time init of
 // three (ctor, ctor) member pairs, zeroed tail, atexit dtor; returns the instance at DAT_143244e30.
 #include "types/Struct_1407705e0.h"

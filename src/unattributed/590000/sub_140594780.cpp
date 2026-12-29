@@ -1,4 +1,4 @@
-// name: CopyKeyedStringRecord  // src: GUESS (confidence: low) (copies key dword, BSString at +8 via sub_14010d710, and dword at +0x18; reads like a copy constructo)
+// name: MarketplaceDataProducer::GetCommandItem  // src: GUESS (confidence: medium) (Copies id, text and number out of the arguments; all callers are cases of MarketplaceDataProducer::HandleCommand)
 // Copies a 0x14-byte record: dword key, BSString-like member at +8 filled via sub_14010d710, dword at +0x18.
 
 namespace {

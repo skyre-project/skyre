@@ -3,6 +3,7 @@
 // query the owner (a2) vtable for a reference point and a packed plane, fill the small result record at a1.
 // Delegates to sub_140c95760 when the flag byte at a3+0x2b is set.
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140c95900_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -90,7 +91,7 @@ extern "C" int sub_140c95900(Struct_140c95900_a1_2* a1, long long* a2, __m128* a
     float s = _mm_cvtss_f32(_mm_shuffle_ps(t, t, 0x55)) + _mm_cvtss_f32(t);
     __m128 z = _mm_shuffle_ps(t, t, 0xAA);
     s = _mm_cvtss_f32(z) + s;
-    n = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(_mm_set_ss(s), _mm_set_ss(s), 0), DAT_1419e6b60), n);
+    n = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(_mm_set_ss(s), _mm_set_ss(s), 0), kMask_AllS_copy4), n);
     Out out;
     (*(void (**)(long long*, __m128*, Out*))(*a2 + 0x70))(a2, &n, &out);
 

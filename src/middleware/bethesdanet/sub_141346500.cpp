@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::JobQueueSet::~JobQueueSet_Base_141346500  // src: GUESS (confidence: medium) (ctor - array-construct 2x0x40 at this+0x10 via CRT_EHVectorDestructorIterator, set vtable at [this], return vtable)
 // sub_141346500: ctor - array-construct 2x0x40 at this+0x10 via sub_1415a7e5c, set vtable at [this], return vtable.
 
@@ -19,6 +20,6 @@ extern "C" void** sub_141346500(Struct_141346500_self* self) {
     } catch (...) {
         throw;
     }
-    *(void**)self = DAT_141ae63e8;
-    return (void**)DAT_141ae63e8;
+    *(void**)self = bnet_IProducerConsumerQueue_Job_vftable;
+    return (void**)bnet_IProducerConsumerQueue_Job_vftable;
 }

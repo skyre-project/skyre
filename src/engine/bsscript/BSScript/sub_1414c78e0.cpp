@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_1414c78e0_self) == 0x48, "Struct_1414c78e0_self layo
 
 // Opaque_1414c78e0_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414c78e0_self;
-extern "C" void sub_1414c7680(void* p);
-extern "C" void sub_141499650(void* p);
+extern "C" void BSTScatterTableBase_KillTable_void_cdecl_c7680(void* p);  // 1414c7680
+extern "C" void BSTBTree_dtor_99650(void* p);  // 141499650
 
 extern "C" void sub_1414c78e0(Opaque_1414c78e0_self* self) {
-    sub_1414c7680(((Struct_1414c78e0_self*)self)->unk40);
-    sub_141499650(((Struct_1414c78e0_self*)self)->unk18);
+    BSTScatterTableBase_KillTable_void_cdecl_c7680(((Struct_1414c78e0_self*)self)->unk40);
+    BSTBTree_dtor_99650(((Struct_1414c78e0_self*)self)->unk18);
 }

@@ -3,6 +3,7 @@
 #include "types/_hk.h"
 #include "types/hkGeometry.h"
 #include "types/hkpCompressedMeshShape.h"
+#include "global_names.h"
 
 namespace {
 struct alignas(16) MeshBuilder {  // hkpCompressedMeshShapeBuilder
@@ -25,9 +26,9 @@ extern "C" hkpCompressedMeshShape* sub_1410e6f30(const hkGeometry* geometry, flo
     sub_1410eb6e0(&builder);
     hkpCompressedMeshShape* mesh = hkpCompressedMeshShapeBuilder_createMeshShape(&builder, radius, materialType, kBitsPerIndex);
     const int subpart = hkpCompressedMeshShapeBuilder_beginSubpart(&builder, mesh);
-    hkpCompressedMeshShapeBuilder_addGeometry(&builder, geometry, &DAT_14325bac0, mesh);
+    hkpCompressedMeshShapeBuilder_addGeometry(&builder, geometry, &hkMatrix4Identity, mesh);
     hkpCompressedMeshShapeBuilder_endSubpart(&builder, mesh);
-    hkpCompressedMeshShapeBuilder_addInstance(&builder, subpart, &DAT_14325bac0, mesh, nullptr);
+    hkpCompressedMeshShapeBuilder_addInstance(&builder, subpart, &hkMatrix4Identity, mesh, nullptr);
     bhkCompressedMeshShapeData_dtor_ab5f0(&builder);
     return mesh;
 }

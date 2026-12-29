@@ -1,4 +1,4 @@
-// name: GetCategoryFlagForType  // src: GUESS (confidence: low) (pure switch mapping type codes 1..8 to flags 1, 2, 4, or 0; no class context)
+// name: BSPlatform::GetPlatformFlag  // src: GUESS (confidence: medium) (maps hardware platform numbers to flags 1, 2 or 4; platform lists of contents go through it)
 // Maps a 64-bit type/code (1..8) to its corresponding category flag (1, 2, 4, or 0).
 #include <stdint.h>
 #include "skd_ints.h"

@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14132cdc0_a1) == 0x10, "Struct_14132cdc0_a1 layout")
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
-extern "C" void sub_141281300(void* a1);
+extern "C" void bnet_Mods_SearchParams_ctor(void* a1);  // 141281300
 extern "C" void bnet_SearchParams_dtor(void* a1);  // 141282420
 extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
@@ -27,7 +27,7 @@ extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned 
 extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* a2, void* a3);  // 1412e5dd0
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_34960(void** self, void* a2, char* src);  // 141334960
 extern "C" void DestroyObject_3b850(void*** a);  // 14133b850
-extern "C" long long sub_14133d920(char* a1);
+extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* a1);  // 14133d920
 
 extern "C" void* vtbl_141ad18c8[];
 extern "C" void* vtbl_141aefd80[];
@@ -59,7 +59,7 @@ struct RequestObj {
     uint16_t f358;
     char pad35a[0x326];
 
-    RequestObj() { sub_141281300(this); }
+    RequestObj() { bnet_Mods_SearchParams_ctor(this); }
     ~RequestObj() { bnet_SearchParams_dtor(this); }
 };
 
@@ -113,7 +113,7 @@ extern "C" long long sub_14132cdc0(Struct_14132cdc0_a1* a1, char* a2) {
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
         RequestObj req;
-        sub_14133d920((char*)&req);
+        bnet_Mods_SearchParams_SetDefaults((char*)&req);
 
         if (*((uint8_t*)&req.f358 + 1)) {
             *(uint8_t*)bnet_Optional_value_841e0((char*)&req.f358) = 1;

@@ -31,7 +31,7 @@ struct TimeLimit {
 
 extern "C" Settings DAT_14219e5a0;
 extern "C" int DAT_14219e5b4;  // its guard
-extern "C" void sub_140664910(Settings* settings);  // its constructor
+extern "C" void MemoryLevelManager_ctor(Settings* settings);  // 140664910: its constructor
 extern "C" void EmptyFunction_3e920(void);  // 14173e920: its destructor
 extern "C" const Collect DAT_143230360[kNumKinds];
 extern "C" unsigned DAT_1432303a0;  // the kind whose turn is next
@@ -75,7 +75,7 @@ static __forceinline void CollectInTurn(GarbageCollector* self, const TimeLimit&
 extern "C" void sub_14064e8a0(GarbageCollector* self) {
     BSRecursiveLock_Lock((clib::BSSpinLock*)self->garbageCollection, 0);
     InitStaticOnce(&PlayerCharacter_PositionPlayerExterior_guard, [] {
-        sub_140664910(&PlayerCharacter_PositionPlayerExterior_static_data);
+        MemoryLevelManager_ctor(&PlayerCharacter_PositionPlayerExterior_static_data);
         crt_atexit(EmptyFunction_3e920);
     });
     float share = PlayerCharacter_PositionPlayerExterior_static_data.usesLargeShare ? kLargeShareOfFrame : kShareOfFrame;

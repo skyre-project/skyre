@@ -1,4 +1,4 @@
-// name: RefCounted_ReleaseAndDestroy  // src: GUESS (confidence: low) (atomic decrement to zero, tears down entry array, then frees 0x68-byte object)
+// name: ReleaseAnimationProjectData  // src: GUESS (confidence: medium) (drops a reference to a project record of AnimationClipDataSingleton; the last frees its clips, bound animations and file names)
 // sub_1403ec3b0: release-on-last-ref teardown (drops array entries, clears holders, final free-thunk call)
 #include "types/MemoryManager.h"
 #include <intrin.h>

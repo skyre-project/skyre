@@ -1,4 +1,4 @@
-// name: ShutdownLazyGlobals  // src: GUESS (confidence: low) (three guarded slots each get a conditional release sequence, then a reset call; a static-teardown sh)
+// name: DestroyActivationEventSource  // src: GUESS (confidence: medium) (frees three sink arrays of the static event source that ActivateRef sends to; registered with atexit)
 // Guarded teardown of three lazily-initialised global slots (sub_141749400).
 #include <windows.h>
 #include "types/_nested.h"

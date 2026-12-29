@@ -35,7 +35,7 @@ struct ArrData {
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void ComputeAABBFromPoints(const __m128* pts, int count, __m128* aabbOut);  // 140aa7bb0
 extern "C" int hkGeometryProcessing_checkTrianglesIntersection(const __m128* triA, const __m128* triB);  // 141120070
-extern "C" long long sub_14113bf30(void* a1, void* a2, long long a3);
+extern "C" long long hkAabbTreeQueryUtils_queryAabb(void* a1, void* a2, long long a3);  // 14113bf30
 
 extern "C" void* vtbl_141a991b0[];
 extern "C" void** DAT_1420bce08[];
@@ -63,7 +63,7 @@ extern "C" void sub_14114def0(hkgpMesh* self, const __m128* a /* name src: FO4_P
 
     __m128 aabb[2];
     ComputeAABBFromPoints(triA, 3, aabb);
-    sub_14113bf30(&self->unk50, aabb, (long long)(&collector));
+    hkAabbTreeQueryUtils_queryAabb(&self->unk50, aabb, (long long)(&collector));
 
     int i = 0;
     if (collector.size > 0) {

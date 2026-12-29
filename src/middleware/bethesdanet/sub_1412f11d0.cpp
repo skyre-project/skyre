@@ -1,4 +1,4 @@
-// name: bnet_ResultWithCode_PostCallback  // src: GUESS (confidence: low) (sets result code a2 on a1, stamps the moved callback, pushes it on the bnet job queue)
+// name: bnet::MakeFailedOperation  // src: GUESS (confidence: medium) (builds the proxy with an error, stores error and id in the callback and queues it for calling)
 // Builds the result a1 with code a2 (sub_1412ed530), stamps the callback object (*a3) with the code (+0x90) and
 // a1's handle (+0x78), moves the {obj, deleter} pair out of a3 and pushes it on the bnet manager's sharded job
 // queue (sub_14133f250 -> queue set; same locking as sub_1412dd9e0). With no manager, the object handles itself

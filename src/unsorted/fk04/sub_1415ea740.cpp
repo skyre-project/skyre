@@ -1,4 +1,4 @@
-// name: TimedInterpolator::StepDown  // src: GUESS (confidence: low) (decrements clamped step index at +0xC8, starts timed lerp toward next*step +0xC4)
+// name: DescriptionBox::ScrollUp  // src: GUESS (confidence: medium) (decrements the scroll step, not below zero, and starts a 0.35 second scroll to it)
 // sub_1415ea740: decrements step index at +0xC8 (clamped >= 0) and updates interpolation state (+0xA8..+0xEC)
 #include "types/DescriptionBox.h"
 #include <stdint.h>

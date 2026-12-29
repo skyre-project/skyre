@@ -332,11 +332,11 @@ extern "C" void BSTArray_NiPointer_NavMesh_dtor(void* p);  // 1402d0f10
 extern "C" void* ExtraDataList_GetRegionList(void* list);  // 14016f540
 extern "C" bool TESDataHandler_GetClearingData(void* dataHandler);  // 1401c2280
 extern "C" void TESWorldSpace_ReleaseCell(TESWorldSpace* p, void* cell);  // 14030ebe0
-extern "C" void* sub_1402d38c0(void* self, unsigned flags);
+extern "C" void* EXTERIOR_DATA_DeletingDtor(void* self, unsigned flags);  // 1402d38c0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* holder);  // 140ce0f30
 extern "C" void ReleaseRefArrayContents(void* p);  // 1402d1050
-extern "C" void sub_1402d0fb0(void* p);
+extern "C" void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(void* p);  // 1402d0fb0
 extern "C" void BSScatterTable_Clear_d1270(void* p);  // 1402d1270
 struct MemoryManager;
 extern "C" void ExtraDataList_dtor_57470(void* list);  // 140157470
@@ -370,7 +370,7 @@ extern "C" int* ExtraDataList_GetMasterRoom(BaseExtraList* list, int* out);  // 
 extern "C" long long ExtraDataList_GetRoomLightingTemplate(BaseExtraList* list);  // 14016bb70
 extern "C" void ExtraDataList_SetRoomLightingTemplate(char* self, BGSLightingTemplate* v);  // 14016bbf0
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
-extern "C" void* sub_1402cb160(void* self);
+extern "C" void* TESObjectCELL_GetMultiboundRefMap(void* self);  // 1402cb160
 extern "C" void* sub_1402cb190(TESObjectCELL* self);
 extern "C" void BSTHashMap_SetAt_dd0b0(void* self, unsigned* key, void* val);  // 1402dd0b0
 extern "C" void BSMultiBoundNode_SetMultiBound(void* self, long long room);  // 1402dd220
@@ -459,7 +459,7 @@ extern "C" bool TESObjectCELL_GetPersistentCell(char* a);  // 1402bb140
 extern "C" void TESObjectCELL_RemoveReference_bfe20(long long* param_1, TESObjectREFR* param_2);  // 1402bfe20
 extern "C" void TESObjectCELL_Lock(char* a);  // 1402cbed0
 extern "C" unsigned BSRecursiveLock_Unlock_cbef0(char* self);  // 1402cbef0
-extern "C" void sub_1402db7c0(long long* self, TESObjectREFR* val);
+extern "C" void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(long long* self, TESObjectREFR* val);  // 1402db7c0
 extern "C" char BSTScatterTable_Insert_dc2d0(Set* s, char** pk);  // 1402dc2d0
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" __declspec(thread) char core1_tls5d8;
@@ -858,7 +858,7 @@ void* TESObjectCELL::ReleaseMembers() {
     if (*(unsigned char*)&this->cellFlags & 1) {
         operator_delete_sized(dataBlock, 0x60);
     } else if (dataBlock) {
-        sub_1402d38c0(dataBlock, 1);
+        EXTERIOR_DATA_DeletingDtor(dataBlock, 1);
     }
     *(void**)&this->cellData = 0;
     this->lightingTemplate = nullptr;
@@ -867,7 +867,7 @@ void* TESObjectCELL::ReleaseMembers() {
     releaseArray((char*)&this->waterfallObjects.data, (char*)&this->waterfallObjects.size);
     ReleaseRefArrayContents(&this->waterObjects);
     releaseArray((char*)&this->autoWater.data, (char*)&this->autoWater.size);
-    sub_1402d0fb0(&this->objectList);
+    BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(&this->objectList);
 
     Struct_1402b7f10_refBlock* refBlock = (Struct_1402b7f10_refBlock*)(*(clib::BSTArray<TESObjectREFR*>*)&this->firstReference).data;  // src: GUESS (medium)
     if (refBlock) {
@@ -899,7 +899,7 @@ int TESObjectCELL::ClearData_1402b8200() {
     if (*(unsigned char*)&this->cellFlags & 1) {
         operator_delete_sized(cellDataBlock, 0x60);
     } else if (cellDataBlock) {
-        sub_1402d38c0(cellDataBlock, 1);
+        EXTERIOR_DATA_DeletingDtor(cellDataBlock, 1);
     }
     *(TESObjectLAND**)&this->cellData = nullptr;
     this->lightingTemplate = nullptr;
@@ -1066,7 +1066,7 @@ void* TESObjectCELL::GetOrCreateRoomForRef(unsigned* handlePtr, bool flag) {
     if (portal)
         _InterlockedIncrement(&portal->refCount);
     unsigned key1 = *handlePtr;
-    void* map1 = sub_1402cb160(this);
+    void* map1 = TESObjectCELL_GetMultiboundRefMap(this);
     BSTHashMap_SetAt_dd0b0(map1, &key1, &portalCopy);
 
     unsigned hval = *handlePtr;
@@ -1124,7 +1124,7 @@ void TESObjectCELL::AddReferenceSimple(TESObjectREFR* ref /* src: GUESS (medium)
         }
         long long form = (long long)ref->data.objectReference;  // src: GUESS (low) -- base form value
         if (form == ((long long)pBoundMarker) || form == ((long long)pRoomMarker)) {
-            sub_1402db7c0((long long*)&container->objectList, ref);
+            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add((long long*)&container->objectList, ref);
         }
         BSRecursiveLock_Unlock_cbef0((char*)container);
 
@@ -1154,7 +1154,7 @@ void TESObjectCELL::AddReferenceSimple(TESObjectREFR* ref /* src: GUESS (medium)
         }
         long long form = (long long)ref->data.objectReference;  // src: GUESS (low) -- base form value
         if (form == ((long long)pBoundMarker) || form == ((long long)pRoomMarker)) {
-            sub_1402db7c0((long long*)&container->objectList, ref);
+            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add((long long*)&container->objectList, ref);
         }
         ref->SetParentCell(container);
         BSRecursiveLock_Unlock_cbef0((char*)container);
@@ -1166,11 +1166,11 @@ void TESObjectCELL::AddReferenceSimple(TESObjectREFR* ref /* src: GUESS (medium)
     }
 }
 
-// sub_1401b5740  name: TESObjectCELL::SetRootFlagForTypedObjects  // src: GUESS (confidence: low) (walks owner slot table under recursive lock, toggles bit 0 of 3D root flags for type-matched objects)
+// sub_1401b5740  name: TESObjectCELL::SetBoundMarkersHidden  // src: GUESS (confidence: medium) (sets or clears the hidden bit on 3D of every reference whose base is pBoundMarker)
 // sub_1401b5740 -- set or clear bit 0 of the flags word (+0xf4) on the 3D root of every
 // live entry in the owner's slot table whose root type matches the global filter.  The
 // table is walked while holding the owner's recursive lock.
-void TESObjectCELL::SetRootFlagForTypedObjects(char setFlag /* src: GUESS (medium) */) {
+void TESObjectCELL::SetBoundMarkersHidden(char setFlag /* src: GUESS (medium) */) {
     SKD_FN(1401b5740);
     TESObjectSTAT* typeFilter = (TESObjectSTAT*)pBoundMarker;  // src: GUESS (high) (global filter token)
     RecLockGuard tableLock((RecLock*)&this->spinLock);  // src: GUESS (medium) (owner recursive lock)

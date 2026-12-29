@@ -196,9 +196,9 @@ void AppendUnicodeEscape(Str* result, char c) {
     // stack note: the emulator check sees a difference 0x74 bytes into basic_ios, which is only 0x68 long: that is the next local (retail
     // has the inline chars of the result string there), and the stream doesn't touch it.
     Struct_140a907f0_ostringstream ss;
-    ss.vbtable = DAT_1419b3e98;
+    ss.vbtable = std_basic_ostringstream_char_vbtable;
     import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ(&ss.ios);
-    DAT_1417c8778(&ss, &ss.bufVtbl, false, 0);
+    import_basic_ostream_char_ctor_streambuf(&ss, &ss.bufVtbl, false, 0);
     SetStreamVtable(&ss);
     import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ(&ss.bufVtbl);
     ss.bufVtbl = vtbl_141840168;

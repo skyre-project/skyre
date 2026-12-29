@@ -20,7 +20,7 @@ struct Struct_141613020_base {
 static_assert(sizeof(Struct_141613020_base) == 0x80, "Struct_141613020_base layout");
 }
 
-extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // DispatchUIEvent
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0: DispatchUIEvent
 extern "C" char DAT_141b58fa0[];
 extern "C" float DAT_141b5c090;
 
@@ -42,7 +42,7 @@ extern "C" void sub_141613020(Struct_141613020_base* self /* src: GUESS (medium)
             base->unk78 = focusStep;
             base->unk74 = focusBase;
             base->unk70 = newFocus;
-            sub_1415c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
+            SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
             if (base->unk70 >= 0) {
                 char* entriesNow = (char*)base->unk58;  // src: GUESS (medium) entry vector begin
                 unsigned long long index = base->unk70;  // src: GUESS (medium) new focus index

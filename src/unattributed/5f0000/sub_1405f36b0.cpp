@@ -12,11 +12,11 @@ struct Struct_1405f36b0_self {
 };
 static_assert(sizeof(Struct_1405f36b0_self) == 0x40, "Struct_1405f36b0_self layout");
 }
-extern "C" void sub_141275170(BSPlatform__BSUserContentCollection* p);
+extern "C" void BSPlatform_BSUserContentCollection_dtor(BSPlatform__BSUserContentCollection* p);  // 141275170
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 
 extern "C" void sub_1405f36b0(Struct_1405f36b0_self* self /* src: GUESS (medium) */) {
-    sub_141275170((BSPlatform__BSUserContentCollection*)&self->unk38);
+    BSPlatform_BSUserContentCollection_dtor((BSPlatform__BSUserContentCollection*)&self->unk38);
     FreeBlockAndNull(&self->unk28);
     return FreeBlockAndNull(&self->unk08);
 }

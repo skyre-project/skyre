@@ -15,7 +15,7 @@ struct ItemNode : msvc::TreeNode {
 
 extern "C" msvc::Tree DAT_14369ae40;  // all entries that the menu knows, by id
 extern "C" MarketplaceItem* MarketplaceContent_ctor_bde20(void* room, BSStringRaw* id);  // 1415bde20: constructor; frees the string (its other two parameters are never read)
-extern "C" char* sub_140125820(void* items, void* unused, void* key);  // std::_Tree::_Buynode: takes the key's text
+extern "C" char* std_Tree_Buynode_25820(void* items, void* unused, void* key);  // 140125820: std::_Tree::_Buynode: takes the key's text
 extern "C" void* std_Tree_Emplace_hint_unique(void* items, void* place, void* hint, void* key, void* node);  // 140125880: std::_Tree::_Insert_hint
 
 namespace {
@@ -31,7 +31,7 @@ __forceinline MarketplaceItem*& ItemOf(msvc::String& key) {
     ItemNode* node = (ItemNode*)msvc::LowerBound(g_pMapNode, key);
     if (node == g_pMapNode.head || msvc::IsLess(key, node->key)) {
         msvc::String* moved = &key;
-        ItemNode* newNode = (ItemNode*)sub_140125820(&g_pMapNode, nullptr, &moved);
+        ItemNode* newNode = (ItemNode*)std_Tree_Buynode_25820(&g_pMapNode, nullptr, &moved);
         ItemNode* place;
         std_Tree_Emplace_hint_unique(&g_pMapNode, &place, node, &newNode->key, newNode);
         node = place;

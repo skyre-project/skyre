@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1413abce0_src) == 0x28, "Struct_1413abce0_src layout
 
 extern "C" void bnet_SharedMutex_lock();  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock();  // 141382250
-extern "C" void sub_1414250e0(void* ctx, int kind, void* p, void* q);
+extern "C" void bnet_SetStepResult(void* ctx, int kind, void* p, void* q);  // 1414250e0
 
 namespace {
 struct LockGuard {
@@ -44,6 +44,6 @@ extern "C" void sub_1413abce0(Struct_1413abce0_self* self, Struct_1413abce0_src*
         ((void (*)(void*))bnet_SharedMutex_lock)(lk);
         g.l = lk;
     }
-    sub_1414250e0(self->unk188, 4, src->unk18, &src->unk20);
+    bnet_SetStepResult(self->unk188, 4, src->unk18, &src->unk20);
     self->unk148 = self->unk14C + self->unk148;
 }

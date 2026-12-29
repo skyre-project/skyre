@@ -1,4 +1,4 @@
-// name: ReleaseDescriptorSlots  // src: GUESS (confidence: low) (walks 8-byte descriptors, releases refcounted slot objects by flag bits, folder class owns it)
+// name: GFxTextLineBuffer::ReleasePartOfLine  // src: GUESS (confidence: medium) (for a run of glyph entries releases the font handles and images stored in the format data)
 // sub_140e336e0: walks `count` 8-byte descriptors (u16 flags at descs+6, stride 8) and releases the
 // objects held in the parallel pointer stream slots: bit 0x4000 = descriptor owns slots; 0x2000 = first
 // slot is a refcounted heap object (destroyed when the count hits zero); 0x1000 = skip one slot;
@@ -16,7 +16,7 @@ typedef uint16_t u16;
 
 extern "C" char DAT_143275ae0[];
 
-extern "C" void sub_140dfc3a0(void* self, void* b);
+extern "C" void GFxFontManager_RemoveFontHandle(void* self, void* b);  // 140dfc3a0
 extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
@@ -39,7 +39,7 @@ extern "C" void sub_140e336e0(char* descs /* src: GUESS (medium) */, unsigned co
                 if ((*(u32*)obj)-- == 1) {
                     u64 owner = ((Struct_140d4fb80*)obj)->unk08;  // src: GUESS (low)
                     if (owner)
-                        sub_140dfc3a0((char*)owner, obj);
+                        GFxFontManager_RemoveFontHandle((char*)owner, obj);
                     u64 child = *(u64*)&((Struct_140d4fb80*)obj)->unk30;  // src: GUESS (low)
                     if (child)
                         GFxResource_Release_07fb0((void**)child);

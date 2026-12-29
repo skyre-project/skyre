@@ -50,7 +50,7 @@ extern "C" unsigned int ReadPackedInt(char* a1);  // 140c68470
 extern "C" unsigned int hkBinaryTagfileReader_ReadPackedInt(char* a1);  // 140c68520
 extern "C" void hkArrayBase_char_append(void* a1, void*** alloc, void* src, int count);  // 140c68d50
 extern "C" int sub_140c69a30(Struct_140c68730* a1);
-extern "C" void* sub_140c69c20(Struct_140c68730* a1, char* a2, int a3, char* a4);
+extern "C" void* hkBinaryTagfileReader_Reader_readObjectTopLevel(Struct_140c68730* a1, char* a2, int a3, char* a4);  // 140c69c20
 extern "C" void hkIArchive_readArrayGeneric(char* self, unsigned char* p, int size, unsigned count);  // 140cc05c0
 
 extern "C" char* sub_140c6a190(Struct_140c68730* a1, char* a2) {
@@ -97,7 +97,7 @@ extern "C" char* sub_140c6a190(Struct_140c68730* a1, char* a2) {
                 if (arr48->size == (arr48->capAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr48, 8);
                 }
-                arr48->data[arr48->size++] = DAT_1419bfc31;
+                arr48->data[arr48->size++] = str_Empty_21;
                 if (arr48->size == (arr48->capAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr48, 8);
                 }
@@ -130,7 +130,7 @@ extern "C" char* sub_140c6a190(Struct_140c68730* a1, char* a2) {
         case 3:
         case 4:
         case 6:
-            sub_140c69c20(a1, u1.refBuf, tag, 0);
+            hkBinaryTagfileReader_Reader_readObjectTopLevel(a1, u1.refBuf, tag, 0);
             if (a1->unk00 < 2) {
                 hkDataObject_ctor_5a910(a2, u1.refBuf);
                 hkRefPtr_Release(u1.refBuf);

@@ -1,5 +1,5 @@
 #include <stddef.h>
-// name: ReleaseElementArrays  // src: GUESS (confidence: low) (destroys two 0x20-byte element arrays, zeroes their counts, frees heap storage via sub_140ce2900)
+// name: DestroyMovementActiveSet  // src: GUESS (confidence: medium) (Destroys two small arrays of string pairs; Main::Shutdown runs it on the sets given to MovementControllerAI::ActivateSet)
 // sub_140660ef0: tears down two inline-or-heap 0x20-byte element arrays and resets their counts.
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 #include "types/_nested.h"

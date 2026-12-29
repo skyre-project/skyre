@@ -146,7 +146,7 @@ struct Sky {
     SKD_METHOD TESWeather* DetermineDefaultWeather(char abNew /* name src: FO4_PDB */); // sub_140415610
     __declspec(noinline) void UpdateHDRValues();                  // sub_140415660
     SKD_METHOD void BlendWeatherImageSpaces(unsigned idx1 /* src: GUESS (medium) (first image space slot) */, unsigned idx2 /* src: GUESS (medium) (second image space slot) */, bool blendTime /* src: GUESS (medium) (blend between two slots) */, float timePct /* src: GUESS (medium) (time blend fraction) */); // sub_1404158d0
-    SKD_METHOD void BlendWeatherPose(unsigned poseIdxA /* src: GUESS (low) */, unsigned poseIdxB /* src: GUESS (low) */, char blendFlag /* src: GUESS (medium) */, float weight /* src: GUESS (medium) */); // sub_140415b80
+    SKD_METHOD void BlendVolumetricLighting(unsigned poseIdxA /* src: GUESS (low) */, unsigned poseIdxB /* src: GUESS (low) */, char blendFlag /* src: GUESS (medium) */, float weight /* src: GUESS (medium) */); // sub_140415b80
     SKD_METHOD void UpdateColorsFromTemplate();         // sub_140415d50
     SKD_METHOD void UpdateFogFromTemplate();            // sub_140416050
     SKD_METHOD void UpdateLightFadeFromTemplate();      // sub_140416240

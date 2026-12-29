@@ -1,4 +1,4 @@
-// name: BSTArray_AppendRecord  // src: GUESS (confidence: low) (reserves a slot via BSTArrayBase::ReserveSlot, copies dword/dword/word record into 12-byte element, )
+// name: BSTArray<BSNavmeshEdgeExtraInfo>::Add  // src: GUESS (confidence: high) (Reserves one 12-byte slot and copies the record; a caller passes BSNavmesh's extraEdgeInfo array)
 // Append 10-byte record (dword,dword,word) into 12-byte-element array at a1 via sub_140ce0a20; returns slot index.
 #include "types/_nested.h"
 #include "global_names.h"  // global names

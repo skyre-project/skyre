@@ -81,7 +81,7 @@ static_assert(sizeof(Struct_14147f580_mem) == 0x2158, "Struct_14147f580_mem layo
 extern "C" void* bnet_SharedMutex_ctor(void* a1);  // 1413821d0
 extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
-extern "C" void** sub_141390450(void** self);
+extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" long long* bnet_Callback_MoveToHeap_65000(long long* a1, long long* a2);  // 141465000
 extern "C" void DestroyObject_86bd0(void*** a);  // 141486bd0
 
@@ -189,7 +189,7 @@ struct Sub40 {
     uint64_t val48;
     char pad[0x18];
     __forceinline Sub40() {
-        sub_141390450(&vtbl);
+        bnet_Subscription_ctor(&vtbl);
     }
     __forceinline ~Sub40() {
         _ReadWriteBarrier();

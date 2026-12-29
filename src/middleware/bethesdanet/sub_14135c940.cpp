@@ -175,10 +175,10 @@ extern "C" Struct_14135c940_out* sub_14135c940(Struct_14135c940_self* self /* sr
 
     if (FindJsonMemberDefault(bnet_HttpResponse_GetJson(response), "platform.response", &member)) {
         self->vtbl->SetError(self, "\"platform.response\" not found in Json");
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal(1, "JSON response error in GetUploadStatusRequest: \"platform.response\" not found");
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal(1, "JSON response error in GetUploadStatusRequest: \"platform.response\" not found");
         }
         self->vtbl->Finish(self, out, 0x1000000010001ull);

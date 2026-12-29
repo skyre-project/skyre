@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::StreamRequest::~StreamRequest  // src: GUESS (confidence: medium) (sets the vtables 141afad30, 141afada8 and 141afadb8, closes the buffer at +0x228 and destroys the downloader base)
 // Derived-object finalizer: sets vptrs, finalizes member at +0x228, tail-calls base finalizer.
 
@@ -24,10 +25,10 @@ extern "C" void bnet_Buffer_Close_434a0(void*);  // 1413434a0
 extern "C" void BaseFileDownloader_dtor(void*);  // 14137a730
 
 extern "C" void sub_141375030(Struct_141375030_self* self) {
-    self->unk00 = DAT_141afad30;
-    self->unk18 = DAT_141afada8;
-    self->unk120 = DAT_141afadb8;
-    self->unk148 = DAT_141afade0;
+    self->unk00 = bnet_StreamRequest_vftable;
+    self->unk18 = bnet_StreamRequest_vftable_for_IJobCollection;
+    self->unk120 = bnet_StreamRequest_vftable_for_Observable;
+    self->unk148 = bnet_StreamRequest_vftable_for_ChunkWriter;
     bnet_Buffer_Close_434a0(&self->unk228);
     BaseFileDownloader_dtor(self);
 }

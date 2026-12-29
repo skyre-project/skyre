@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14034ddd0_obj) == 0x14, "Struct_14034ddd0_obj layout
 }
 
 extern "C" bool TESObjectREFR_GetAction(TESObjectREFR* a, unsigned int aw2);  // 1402e7a20
-extern "C" long long sub_1402e7a40(TESObjectREFR* self, int op);  // UpdateOpenCloseState
+extern "C" long long TESObjectREFR_SetAction(TESObjectREFR* self, int op);  // 1402e7a40: UpdateOpenCloseState
 extern "C" void TESObjectREFR_ClearAction(TESObjectREFR* self, int op);  // 1402e7ac0: UpdateChangeFlags
 extern "C" unsigned long long TESObjectREFR_GetActionRef(void* a);  // 1402e7b50
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0: Script::ParseParameters
@@ -56,8 +56,8 @@ extern "C" bool sub_14034ddd0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
                 if (parsedFlag == 0) {
                     unsigned char prevState = Call_2e7a20((char*)ref, 1);  // src: GUESS (low) (saved prior state)
                     if (!prevState)
-                        sub_1402e7a40(ref, 1);
-                    sub_1402e7a40(ref, 2);
+                        TESObjectREFR_SetAction(ref, 1);
+                    TESObjectREFR_SetAction(ref, 2);
                     ref->ActivateRef(target, 0, 0, 1, false);
                     TESObjectREFR_ClearAction(ref, 2);
                     if (!prevState) {

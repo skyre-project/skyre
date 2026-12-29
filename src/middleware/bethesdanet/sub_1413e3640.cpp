@@ -7,12 +7,12 @@ extern "C" char DAT_141b0d0c8[];
 extern "C" char DAT_141af1a50[];
 
 extern "C" void** sub_1413e3640(void** a1) {
-    a1[0] = DAT_141b0d0c8;
+    a1[0] = bnet_FreeLessHeap_vftable;
     if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
         ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(a1[1]);
-        a1[0] = DAT_141af1a50;
-        return (void**)DAT_141af1a50;
+        a1[0] = bnet_impl_IPool_vftable;
+        return (void**)bnet_impl_IPool_vftable;
     }
-    a1[0] = DAT_141af1a50;
-    return (void**)DAT_141af1a50;
+    a1[0] = bnet_impl_IPool_vftable;
+    return (void**)bnet_impl_IPool_vftable;
 }

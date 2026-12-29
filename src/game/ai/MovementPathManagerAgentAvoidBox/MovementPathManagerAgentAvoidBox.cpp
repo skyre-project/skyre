@@ -234,7 +234,7 @@ extern "C" char DAT_1420d49c8;
 extern "C" void* DAT_143230010;
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
-extern "C" bool sub_141230670(char* src, char* dst);
+extern "C" bool MovementAvoidBoxResultSignal_TryGet(char* src, char* dst);  // 141230670
 extern "C" bool MovementAvoidBoxManager_RemoveOperation(char* a1, int a2);  // 141210d10
 extern "C" void BSPathingLocation_dtor_b6ab0(void* a);  // 1411b6ab0
 namespace {
@@ -290,11 +290,11 @@ struct Guard2 {
     ~Guard2() {}
 };
 }
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void BSFixedString_Release_On_b7800(void);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" void BSFixedString_Release_On_b7800(void);  // 1417b7800
 extern "C" unsigned long long DAT_143351150;
 extern "C" int DAT_143351158;
 extern "C" unsigned long DAT_14369a278;
@@ -351,7 +351,7 @@ void MovementPathManagerAgentAvoidBox::Destruct() {
                 if (!MovementAvoidBoxManager_RemoveOperation((char*)MovementAvoidBoxManager_pInstance, this->unk20)) {
                     handleId = 0xFFFFFFFF;
                     lockRef = 0;
-                    sub_141230670((char*)&this->unk78, (char*)&o);
+                    MovementAvoidBoxResultSignal_TryGet((char*)&this->unk78, (char*)&o);
                     if (lockRef) {
                         if (_InterlockedExchangeAdd((volatile long*)&lockRef->_refCount, -1) == 1)
                             ((PolymorphicObject*)lockRef)->DeletingDtor(1);
@@ -474,7 +474,7 @@ void MovementPathManagerAgentAvoidBox::ClearPath() {
                     Out out;  // src: GUESS (low)
                     out.v3 = 0xFFFFFFFF;
                     out.v4 = 0;
-                    sub_141230670((char*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].unk00[0])->unk78, (char*)&out);  // src: GUESS (low)
+                    MovementAvoidBoxResultSignal_TryGet((char*)&((MovementPathManagerAgentAvoidBox*)&((Struct_14122f8f0_this_b*)this)[-1].unk00[0])->unk78, (char*)&out);  // src: GUESS (low)
                     if (out.v4) {
                         if (_InterlockedExchangeAdd((volatile long*)(out.v4)->unk08, -1) == 1)
                             ((PolymorphicObject*)out.v4)->DeletingDtor(1);

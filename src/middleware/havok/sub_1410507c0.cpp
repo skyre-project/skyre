@@ -11,13 +11,13 @@ struct Struct_1410507c0_a1 {
 };
 static_assert(sizeof(Struct_1410507c0_a1) == 0x18, "Struct_1410507c0_a1 layout");
 }
-extern "C" void sub_1410a20d0(void* p, int n);
+extern "C" void hkpConstraintProjector_ctor(void* p, int n);  // 1410a20d0
 extern "C" void hkpConstraintProjector_project(void* p, void* q, int z, float f);  // 1410a2190
 extern "C" void hkReferencedObject_removeReferences(void* p, unsigned n, unsigned m);  // 140aa29b0
 
 extern "C" void sub_1410507c0(Struct_1410507c0_a1* a1) {
     char v2[72];
-    sub_1410a20d0(v2, 3);
+    hkpConstraintProjector_ctor(v2, 3);
     hkpConstraintProjector_project(v2, &a1->unk08, 0, 0.0f);
     hkReferencedObject_removeReferences(a1->unk08, a1->unk10, 8);
     a1->unk10 = 0;

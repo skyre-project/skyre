@@ -1,4 +1,4 @@
-// name: GetSingleton  // src: GUESS (confidence: low) (thread-safe static guard around a zero-initialized 6-byte global; owning class unidentified)
+// name: NiNPShortPoint3::GetZERO  // src: GUESS (confidence: high) (returns a lazily made static triple of zero shorts copied into object bounds; LE and FO4 name)
 // sub_1402792b0 -- function-local static singleton (zero-init 6-byte struct), hand-expanded thread-safe-static guard (CRT _Init_thread_header/footer by VA).
 #include "global_names.h"  // global names
 

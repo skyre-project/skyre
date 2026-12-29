@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1409b4dd0_slot) == 0x18, "Struct_1409b4dd0_slot layo
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void sub_1409b9000(void* self);
+extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* self);  // 1409b9000
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
@@ -65,7 +65,7 @@ struct EntryPtr {
     volatile long* p;
     __forceinline EntryPtr() : p(nullptr) {}
     __forceinline ~EntryPtr() {
-        sub_1409b9000((void*)p);
+        BSTSmartPointerIntrusiveRefCount_Release_b9000((void*)p);
     }
 };
 
@@ -91,7 +91,7 @@ extern "C" bool sub_1409b4dd0(Struct_1409b4dd0* self /* src: GUESS (medium) */, 
                     foundEntry = (Struct_1409b4dd0_foundEntry*)candidate;
                     _InterlockedIncrement(candidate);
                     entry.p = candidate;
-                    sub_1409b9000(nullptr);
+                    BSTSmartPointerIntrusiveRefCount_Release_b9000(nullptr);
                     __int64 pairNode = foundEntry->unk08;  // src: GUESS (medium)
                     if (pairNode) {
                         found = true;

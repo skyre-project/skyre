@@ -28,6 +28,7 @@ static_assert(sizeof(Struct_140e00f30_entry) == 0x10, "Struct_140e00f30_entry la
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// sub_140e00f30  name: GFxMovieRoot::GetFocusedCharacter  // src: GUESS (confidence: high) (maps the controller index to its focus group and returns the weakly held character there with a reference)
 extern "C" long long* sub_140e00f30(char* self /* src: GUESS (medium) */, long long* outResult /* src: GUESS (medium) */, unsigned int byteOffset /* src: GUESS (low) */) {
     Struct_140e00f30_inner* result = 0;  // src: GUESS (medium)
     unsigned long long slotIndex = *(unsigned char*)(self + byteOffset + 0x2b4c);  // src: GUESS (low)

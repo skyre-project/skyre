@@ -51,7 +51,7 @@ static __forceinline void LogSetupError(const HttpOperation* self) {
     auto write = [self](bnet::LogFunction* log) {
         const HttpRequest* request = self->request;
         long long error = ((const bnet::Operation*)self->operation)->error;
-        const wchar_t* method = DAT_1420d61a0[request->method];
+        const wchar_t* method = g_HttpMethodNames[request->method];
         const wchar_t* url = request->vtbl->GetUrl(request);
         log(0, "Setup error %s in request [%ls %ls]", BNetErrorCodeToString(error), method, url);
     };

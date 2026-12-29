@@ -1,4 +1,4 @@
-// name: SetSkinPartitionFlagsRecursive  // src: GUESS (confidence: low) (recursive child walk; leaf sets every entry of a flag array at +0x90 to 1 and sets a dirty byte)
+// name: BGSBodyPart::UnhideLimb  // src: GUESS (confidence: high) (makes all dismember partitions under the node visible for a limb; ClearDismemberedLimbs calls it, beside other BGSBodyPart code)
 // sub_14038a660: recursive child-tree walk; leaf path marks flag array at +0x90 via vtable lookup.
 #include "types/NiSkinInstance.h"
 #include "types/NiObject.h"

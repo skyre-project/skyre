@@ -27,7 +27,7 @@ extern "C" GVClass_141a2d3c0* sub_140d74ec0(GVClass_141a2d3c0* self /* src: GUES
     self->unk18 = DAT_141a2d3d8;
     GWaitConditionImpl_dtor(((Struct_140d74ec0_self*)self)->unk50);
     GMutex_dtor(((Struct_140d74ec0_self*)self)->unk28);
-    self->unk18 = DAT_141a2d350;
+    self->unk18 = GAcquireInterface_vftable;
     GWaitable_dtor(self);
     if (flags & 1) {
         if (!(flags & 4)) {

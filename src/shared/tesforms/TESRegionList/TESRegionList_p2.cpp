@@ -53,7 +53,7 @@ struct Node_140255320 {
     static void operator delete(void* p) noexcept { ((void (*)(__int64 mem /* src: GUESS (low) */))operator_delete_sized)((__int64)p); }
 };
 }
-extern "C" void sub_140259190(void* p);
+extern "C" void NiPoint2_ctor(void* p);  // 140259190
 extern "C" long long TESRegionList_GetDerivedData_558b0(void* a1, unsigned int a2, float* a3, TESWorldSpace* a4);  // 1402558b0
 namespace {
 // Struct_1402555a0_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -85,7 +85,7 @@ struct Struct_1402556f0_node {
 };
 static_assert(sizeof(Struct_1402556f0_node) == 0x10, "Struct_1402556f0_node layout");
 }
-extern "C" TESRegionData* TESRegionDataList_Find(TESRegionDataList* a, int b);
+extern "C" TESRegionData* TESRegionDataList_Find(TESRegionDataList* a, int b);  // 140251400
 namespace {
 }
 namespace {
@@ -98,9 +98,9 @@ static_assert(sizeof(Struct_1402558b0_reg) == 0x28, "Struct_1402558b0_reg layout
 }
 extern "C" char vtbl_14180a1b8[];
 extern "C" char DAT_1431a5390[];
-extern "C" bool TESRegionList_Add(char* self, TESRegion* item);
-extern "C" void* TESRegionList_ClearNodes(void** a1);
-extern "C" bool TESRegionPointList_IsInsideRegion(long long* self, float* pt);
+extern "C" bool TESRegionList_Add(char* self, TESRegion* item);  // 140255270
+extern "C" void* TESRegionList_ClearNodes(void** a1);  // 140255d20
+extern "C" bool TESRegionPointList_IsInsideRegion(long long* self, float* pt);  // 14025ad80
 // 1415a743c
 namespace {
 
@@ -303,7 +303,7 @@ void TESRegionList::Clear() {
 long long TESRegionList::GetRegionAtPoint(unsigned int flags /* src: GUESS (low) */, float* pos /* src: GUESS (low) */, TESWorldSpace* context /* src: GUESS (low) */) {
     SKD_FN(140255840);
     float pair[2];  // src: GUESS (medium) copy of the two-float input, passed by value
-    sub_140259190(pair);
+    NiPoint2_ctor(pair);
     pair[0] = pos[0];
     pair[1] = pos[1];
     return TESRegionList_GetDerivedData_558b0(this, flags, pair, context);
@@ -329,7 +329,7 @@ TESRegion* TESRegionList::FindRegionByName_140255680(const char* editorID) {
 long long TESRegionList::FindRegionAtPoint(unsigned int flags /* src: GUESS (low) */, float* point /* src: GUESS (medium) */, TESWorldSpace* regionOut /* src: GUESS (low) */) {
     SKD_FN(1402557d0);
     float pointCopy[2];  // src: GUESS (medium) -- local copy of the input point
-    sub_140259190(pointCopy);
+    NiPoint2_ctor(pointCopy);
     pointCopy[0] = point[0];
     pointCopy[1] = point[1];
     return TESRegionList_GetDerivedData_558b0(this, flags, pointCopy, regionOut);

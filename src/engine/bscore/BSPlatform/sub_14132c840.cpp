@@ -74,8 +74,8 @@ extern "C" char DAT_141aeff38[];  // FunctionImpl<...ListContentResponse...>::Ca
 extern "C" char DAT_141aeff60[];  // FunctionImpl<...ListContentResponse...>::CopyableCallable<lambda>
 
 extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(void* platform);  // 141252f90: signed in to Bethesda.net
-extern "C" void sub_141281300(Struct_14132c840_params* self);  // constructor of the parameters
-extern "C" void sub_14133d920(Struct_14132c840_params* self);
+extern "C" void bnet_Mods_SearchParams_ctor(Struct_14132c840_params* self);  // 141281300: constructor of the parameters
+extern "C" void bnet_Mods_SearchParams_SetDefaults(Struct_14132c840_params* self);  // 14133d920
 extern "C" void bnet_SearchParams_dtor(Struct_14132c840_params* self);  // 141282420: their destructor
 extern "C" bool* bnet_Optional_value_841e0(Struct_14132c840_optional<bool>* self);  // 1412841e0: the value; asserts that there is one
 extern "C" size_t bnet_StringLength(const char* text);  // 14128eb90: strlen
@@ -90,7 +90,7 @@ extern "C" void BSPlatform_pagedPlayerContentSearch_ctor(Struct_14132c840_paged*
                                                          unsigned int count, const char* text);  // its constructor; takes onResult by value
 extern "C" unsigned long long BSPlatform_pagedPlayerContentSearch_Start(content_search::Shared<Struct_14132c840_paged>* search);  // 14133ca10: starts it; takes the share by value
 extern "C" void DestroyObject_3b760(void* callable);  // 14133b760: destroys the lambda in its buffer
-extern "C" bnet::AsyncOperationProxy* sub_1412e6950(bnet::AsyncOperationProxy* result, void* client, Struct_14132c840_params* params,
+extern "C" bnet::AsyncOperationProxy* bnet_Mods_SearchPlayerContent(bnet::AsyncOperationProxy* result, void* client, Struct_14132c840_params* params,
                                                     bnet::Callback<bnet::OwnedPointer>* callback);  // bnet::Mods::SearchPlayerContent
 
 namespace {
@@ -124,7 +124,7 @@ __forceinline unsigned long long SearchAll(Struct_14132c840_agent* self, Struct_
     content_search::InitCallback(&callback, vtbl_141ad18c8);
 
     bnet::AsyncOperationProxy proxy;  // src: GUESS (high)
-    sub_1412e6950(&proxy, *sub_1412b71c0(), params, &callback);
+    bnet_Mods_SearchPlayerContent(&proxy, *sub_1412b71c0(), params, &callback);
     content_search::DestroyCallback(&callback);
     BSFixedString_Release(&captured.text);
     return content_search::RememberSearch(&proxy, onResult, "bnet::Mods::SearchPlayerContent");
@@ -137,8 +137,8 @@ extern "C" unsigned long long sub_14132c840(Struct_14132c840_agent* self /* src:
     unsigned long long operation = bnet::kNoOperation;  // src: GUESS (high)
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
         Struct_14132c840_params params;  // src: GUESS (high)
-        sub_141281300(&params);
-        sub_14133d920(&params);
+        bnet_Mods_SearchParams_ctor(&params);
+        bnet_Mods_SearchParams_SetDefaults(&params);
         if (params.unk358.hasValue) {
             *bnet_Optional_value_841e0(&params.unk358) = true;
         } else {

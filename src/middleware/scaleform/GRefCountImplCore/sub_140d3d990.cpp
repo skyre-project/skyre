@@ -27,7 +27,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" GVClass_141a2aa40* sub_140d3d990(GVClass_141a2aa40* self, char* pls /* src: GUESS (medium) */, unsigned long long* level0Path /* src: GUESS (medium) */, unsigned long long* url /* src: GUESS (medium) */, Struct_140d3d990_a5* xmlholder /* src: GUESS (medium) */) {
     self->unk10 = 0x20001;
     *(void* volatile*)self = GRefCountImplCore_vftable;
-    *(void* volatile*)self = DAT_141a2aa40;
+    *(void* volatile*)self = GFxTask_vftable;
     self->unk08 = 1;
     *(void* volatile*)self = DAT_141a2adb8;
     self->unk14 = 0;

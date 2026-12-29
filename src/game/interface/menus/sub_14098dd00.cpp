@@ -8,7 +8,7 @@
 struct IUIMessageData;
 
 extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* key);  // 14062e6a0
-extern "C" long long sub_14098ee00(FaderData* self);
+extern "C" long long MenuManager_ShowFaderMenuMessage(FaderData* self);  // 14098ee00
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
@@ -36,5 +36,5 @@ extern "C" long long sub_14098dd00(char flagInv /* src: GUESS (low) */, char fla
     record->fadeDuration = value20;
     record->minDuration = value1c;
     // submit the filled record (SendConditionalMenuMessage)
-    return sub_14098ee00(record);
+    return MenuManager_ShowFaderMenuMessage(record);
 }

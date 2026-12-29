@@ -1,4 +1,4 @@
-// name: bnet::(unknown)::FindMessageEnd  // src: GUESS (confidence: low) (sub_141466f10 and sub_141467010 ask with it whether a whole HTTP message has come; the header name "Content-Length" is the exe's)
+// name: bnet::FindHttpMessageEnd  // src: GUESS (confidence: high) (looks for the blank line, reads Content-Length and returns the end of the message)
 // sub_141467870: finds the end of the first HTTP message in the received text: none (null) before the empty line that ends its
 // head; else just after that line, or as many bytes further as the head's "Content-Length" says. Null too when the text is
 // shorter than the head and the body (the 4 bytes of the empty line are not counted there, as in retail).

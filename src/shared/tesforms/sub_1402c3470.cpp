@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_1402c3470_self) == 0xB8, "Struct_1402c3470_self layo
 
 extern "C" char DAT_14207bab8;
 extern "C" TES* DAT_1432303b8;
-extern "C" void sub_1401a73c0(TES* a, TESForm* b);
+extern "C" void TES_PreloadInterior(TES* a, TESForm* b);  // 1401a73c0
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);  // 140301090
 extern "C" TESObjectCELL* DoorTeleportData_GetTeleportCell(void* self);  // 1401918a0
@@ -100,7 +100,7 @@ extern "C" void sub_1402c3470(Struct_1402c3470_self* self /* src: GUESS (medium)
                         TESForm* refData = DoorTeleportData_GetTeleportCell(owner);  // src: GUESS (low) -- resolved reference data (ObjectHandle::GetBaseObject)
                         if (refData) {
                             if ((*((unsigned char*)&static_cast<TESObjectCELL*>(refData)->cellFlags) & 1) != 0)
-                                sub_1401a73c0(g_tes, refData);
+                                TES_PreloadInterior(g_tes, refData);
                         }
                     }
                 }

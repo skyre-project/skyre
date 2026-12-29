@@ -206,7 +206,7 @@ struct EventSource;
 }
 extern "C" void BSTEventSource_AddEventSink(EventSource* self, void* sink);  // 1401b5440
 extern "C" void BSScaleformTranslator_TranslateString(void* self, const char* name, void* outStr);  // 140629c20
-extern "C" void sub_14062f900(char* a1, void* a2);
+extern "C" void BSTEventSource_BSSaveDataEvent_RegisterSink(char* a1, void* a2);  // 14062f900
 extern "C" void* sub_140967650(void* a1);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -245,13 +245,13 @@ extern "C" char DAT_14322ffa0[];
 extern "C" char DAT_14322ffb0[];
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void BGSDynamicPersistenceManager_DemoteQueuedActors(unsigned long long a1);  // 140204dd0
-extern "C" void* sub_1404d45c0(void);
+extern "C" void* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" char BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(char* s, int* key);  // 1405503f0
 extern "C" void sub_140619400(void* a1, void* a2);
 extern "C" int BGSSaveLoadHeader_SaveHeader(void* a1);  // 14061e9e0
 extern "C" void BGSSaveLoadManager_VerifySaveHeaderAndLoad(void* a1, void* a2);  // 14061f310
 extern "C" void BGSSaveLoadHistory_Rewind(void* a1, unsigned int a2);  // 14061fd90
-extern "C" void sub_14062a160(void* a1, void* a2);
+extern "C" void BGSSaveLoadManager_Thread_RequestTask(void* a1, void* a2);  // 14062a160
 extern "C" char BSTHashMap_uint_BSFixedString_Insert(char* a1, unsigned* a2, void** a3, ...);  // 14062b200
 extern "C" bgs__saveload__SaveOperationRequest* bgs_saveload_SaveOperationRequest_dtor(void* a1, char a2);  // 14062e240
 extern "C" int BSTEventSource_BGSSaveLoadManagerEvent_Notify(BGSSaveLoadManager* self, short* context);  // 14062f290
@@ -279,8 +279,8 @@ extern "C" bool BSFixedString_NotEqual(const char** self, const char* other);  /
 extern "C" void IOManager_Pause(char* self);  // 140fc7090
 extern "C" void IOManager_Resume(char* self);  // 140fc70d0
 extern "C" bool sub_141169700(char* a1);
-extern "C" void sub_1411f3a00(void* a1);
-extern "C" bool sub_1411f3b30(char** a1);
+extern "C" void BSPathManager_Pause(void* a1);  // 1411f3a00
+extern "C" bool BSPathManager_Resume(char** a1);  // 1411f3b30
 extern "C" bool BSSaveDataSystemUtility_GetCanSave(void*** a);  // 14159ab20
 extern "C" char* BSSaveDataRequest_Ctor(char* a, char* b, char* c, char* d);  // 14159b3b0
 extern "C" void BSSaveDataRequest_SetField8(char* a, unsigned int b);  // 14159b420
@@ -325,7 +325,7 @@ struct GuardDummy {
     ~GuardDummy() {}
 };
 }
-extern "C" void sub_14159b440(__int64 obj, bool flag);
+extern "C" void BSSaveDataRequest_SetIgnoreMissingContent(__int64 obj, bool flag);  // 14159b440
 extern "C" char DAT_1420b5500;
 namespace {
 struct BSStr {
@@ -460,7 +460,7 @@ extern "C" void* DAT_1421a05a8;
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 extern "C" TES* DAT_1432303b8;
 extern "C" SceneGraph* DAT_143230740;
-extern "C" void sub_140197870(long long param_1, char param_2);
+extern "C" void ModelLoader_ClearUnusedModels(long long param_1, char param_2);  // 140197870
 extern "C" void TES_ResumeMasterFileLoads(void* p1);  // 1401a46a0
 extern "C" u64 TES_ShowLoadingMenu(char freeze, BGSLocation* arg, u8 arg3, char flag4);  // 1401a6540
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
@@ -480,7 +480,7 @@ extern "C" void EmptyFunction_6f6b0(char flag);  // 14066f6b0
 extern "C" long long ProcessLists_RebuildActorsCloseToPlayer(char* a1);  // 14077e220
 extern "C" void VATS_ClearCommandList(char* p1);  // 140808760
 extern "C" long long* BSWin32GamerProfile_GetSingleton();  // 140cfac80
-extern "C" void sub_140eec730(char flag);
+extern "C" void FlushDeferredReleaseQueue(char flag);  // 140eec730
 extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long param_1, long long param_2);  // 14150d410
 extern "C" void AtExit_EventSourceHolder();  // 14173f650
 namespace {
@@ -790,7 +790,7 @@ BGSSaveLoadManager* BGSSaveLoadManager::Construct() {
     ConstructQueue(*(RequestQueue*)&this->mainThreadRequestQueue);
     this->tickCount = GetTickCount();
 
-    sub_14062f900((char*)&BSWin32SaveDataSystemUtility::GetSingleton()->sinks, &vtables[0]);
+    BSTEventSource_BSSaveDataEvent_RegisterSink((char*)&BSWin32SaveDataSystemUtility::GetSingleton()->sinks, &vtables[0]);
     BSTEventSource_AddEventSink((EventSource*)&BSWin32SystemUtility_func()->sinks, &((Struct_140621be0_a0*)vtables)->unk10);
     sub_140967650(&((Struct_140621be0_a0*)vtables)->unk08);
     BSThread_Initialize(thread, 0x8000);
@@ -853,7 +853,7 @@ char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) 
                             }
                             SkyrimVM_StartSaveLoad(GameVM_pInstance);
                             sub_14098cad0(g_pUIBlurManager);
-                            sub_1411f3a00(sub_1404d45c0());
+                            BSPathManager_Pause(BSPathManager_GetSingleton());
                             IOManager_Pause(pIOManager);
                             BGSDynamicPersistenceManager_DemoteQueuedActors(BGSDynamicPersistenceManager_pInstance);
                             pSaveLoadGame->CleanupExpiredData();
@@ -862,7 +862,7 @@ char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) 
                             int saveResult = BGSSaveLoadHeader_SaveHeader(saveEntry);  // src: GUESS (low)
                             pSaveLoadGame->SaveGame(saveEntry);
                             IOManager_Resume(pIOManager);
-                            sub_1411f3b30((char**)sub_1404d45c0());
+                            BSPathManager_Resume((char**)BSPathManager_GetSingleton());
                             sub_14098cae0(g_pUIBlurManager);
                             SkyrimVM_EndSaveLoad(GameVM_pInstance);
                             if (g_BGSSaveLoadManager_flag) {
@@ -964,7 +964,7 @@ char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) 
                                 if (req) {
                                     _InterlockedIncrement((volatile long*)&req->unk08);
                                 }
-                                sub_14062a160(&this->saveLoadThread, &reqRef);
+                                BGSSaveLoadManager_Thread_RequestTask(&this->saveLoadThread, &reqRef);
                                 if (reqRef) {
                                     if (_InterlockedExchangeAdd((volatile long*)&reqRef->_refCount, -1) == 1) {
                                         ((PolymorphicObject*)reqRef)->DeletingDtor(1);
@@ -1041,7 +1041,7 @@ char BGSSaveLoadManager::Load_Impl(char* fileName /* src: GUESS (low) */, Opaque
 
     char request[32];
     ((void (*)(char*, unsigned short, unsigned short, u64))BSSaveDataRequest_Ctor)(request, 0, 0, 0);
-    sub_14159b440((__int64)request, forceFlag || !bDisplayMissingContentDialogue_SaveGame);
+    BSSaveDataRequest_SetIgnoreMissingContent((__int64)request, forceFlag || !bDisplayMissingContentDialogue_SaveGame);
     BSSaveDataRequest_SetField8(request, flags);
     device = BSWin32SaveDataSystemUtility::GetSingleton();
     ((void (*)(void*, char*, char*))(*(const BSWin32SaveDataSystemUtility_vtbl**)(device))->vf17)(device, pathBuffer, request);
@@ -1355,7 +1355,7 @@ bool BGSSaveLoadManager::LoadMostRecentSaveGame() {
         char saveConfig[32];  // src: GUESS (low)
         char savePath[280];  // src: GUESS (low)
         BSSaveDataRequest_Ctor(saveConfig, 0, (char*)1, 0);
-        sub_14159b440((__int64)saveConfig, bDisplayMissingContentDialogue_SaveGame == 0);
+        BSSaveDataRequest_SetIgnoreMissingContent((__int64)saveConfig, bDisplayMissingContentDialogue_SaveGame == 0);
         BSSaveDataRequest_SetField8(saveConfig, 0);
         BSWin32SaveDataSystemUtility* utilityForPath = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (low)
         // vfunc 0xB8 (slot 23) fills savePath from saveConfig
@@ -1518,7 +1518,7 @@ char BGSSaveLoadManager::Quicksave() {
     char requestBuffer[32];  // src: GUESS (low)
     ((void (*)(void*, char*, char*, void*, char))(*(BSWin32SaveDataSystemUtility_vtbl**)(saveUtil))->PrepareFileSavePath)(saveUtil, payload, resultBuffer, nullptr, ignoreFlag);
     BSSaveDataRequest_Ctor(requestBuffer, 0, 0, 0);
-    ((void (*)(char* a, unsigned char b))sub_14159b440)(requestBuffer, 1);
+    ((void (*)(char* a, unsigned char b))BSSaveDataRequest_SetIgnoreMissingContent)(requestBuffer, 1);
     BSSaveDataRequest_SetField8(requestBuffer, 0);
     BSWin32SaveDataSystemUtility* saveUtilAgain = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
     ((void (*)(void*, char*, char*))(*(BSWin32SaveDataSystemUtility_vtbl**)(saveUtilAgain))->vf17)(saveUtilAgain, resultBuffer, requestBuffer);
@@ -1667,8 +1667,8 @@ char BGSSaveLoadManager::ClearStrings_140627370(void* target__p) {
 __int64 BGSSaveLoadManager::EndSaveGame() {
     SKD_FN(140627620);
     ((void (*)(IOManager* self))IOManager_Resume)(((IOManager*)pIOManager));
-    Struct_1411f2e50* obj = (Struct_1411f2e50*)((Struct_140650a90 * (*)()) sub_1404d45c0)();  // src: GUESS (low)
-    ((void (*)(Struct_1411f2e50* a))sub_1411f3b30)(obj);
+    Struct_1411f2e50* obj = (Struct_1411f2e50*)((Struct_140650a90 * (*)()) BSPathManager_GetSingleton)();  // src: GUESS (low)
+    ((void (*)(Struct_1411f2e50* a))BSPathManager_Resume)(obj);
     sub_14098cae0(g_pUIBlurManager);
     s64 ret = ((__int64 (*)(char* a))SkyrimVM_EndSaveLoad)(GameVM_pInstance);  // src: GUESS (low)
     if ((g_BGSSaveLoadManager_flag)) {
@@ -1688,7 +1688,7 @@ long long BGSSaveLoadManager::EndLoadGame() {
     int updateFlag;  // src: GUESS (low)
 
     TES_ResumeMasterFileLoads(g_tes);
-    sub_140197870(ModelLoader_pInstance, 1);
+    ModelLoader_ClearUnusedModels(ModelLoader_pInstance, 1);
     g_tes->UpdateFadeNodesForAttachedCells();
     EmptyFunction_6f6b0(1);
     GridCellArray_UpdateDistantLandBlending((char*)g_tes->gridCells);
@@ -1708,11 +1708,11 @@ long long BGSSaveLoadManager::EndLoadGame() {
     ProcessLists_RebuildActorsCloseToPlayer(ProcessLists_pInstance);
     pSaveLoadGame->globalFlags &= ~0x40u;
     NavMeshObstacleManager_ForceUpdateAllObstacles(NavMeshObstacleManager_pInstance);
-    char** loadingHandles = (char**)((Struct_140650a90 * (*)()) sub_1404d45c0)();
-    sub_1411f3b30(loadingHandles);
+    char** loadingHandles = (char**)((Struct_140650a90 * (*)()) BSPathManager_GetSingleton)();
+    BSPathManager_Resume(loadingHandles);
     GarbageCollector_ClearAll(g_pGarbageCollector, 0);
     ShadowSceneNode_ProcessQueuedLights(g_pMainShadowSceneNode, 0);
-    sub_140eec730(0);
+    FlushDeferredReleaseQueue(0);
 
     TESTrapListener* trapListenerRef = (TESTrapListener*)TESTrapListener_GetListener_07aa0(((char*)g_pPlayer));
     if (trapListenerRef) {

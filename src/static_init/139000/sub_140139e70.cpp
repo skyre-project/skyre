@@ -6,11 +6,11 @@ struct Record {
     char unk00[0x58];  // 00  owns a buffer at +0x28
 };
 
-extern "C" void sub_14013c6e0(Record* first, Record* last);  // destroys the records [first, last)
+extern "C" void UI_MarkdownText_DestroyRecordRange(Record* first, Record* last);  // 14013c6e0: destroys the records [first, last)
 
 extern "C" void sub_140139e70(msvc::Vector<Record>* self) {
     if (!self->first)
         return;
-    sub_14013c6e0(self->first, self->last);
+    UI_MarkdownText_DestroyRecordRange(self->first, self->last);
     self->Tidy();
 }

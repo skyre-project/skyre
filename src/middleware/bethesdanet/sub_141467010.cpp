@@ -28,7 +28,7 @@ struct Pair {
 };
 }
 
-extern "C" void* sub_141467870(void* p);
+extern "C" void* bnet_FindHttpMessageEnd(void* p);  // 141467870
 
 extern "C" bool sub_141467010(Struct_141467010_a1* self /* src: GUESS (medium) */) {
     void** vtable = (void**)self->unk08->unk150;
@@ -40,5 +40,5 @@ extern "C" bool sub_141467010(Struct_141467010_a1* self /* src: GUESS (medium) *
     pair.a = a;
     pair.b = b;
     Pair v4 = pair;
-    return sub_141467870(&v4) != 0;
+    return bnet_FindHttpMessageEnd(&v4) != 0;
 }

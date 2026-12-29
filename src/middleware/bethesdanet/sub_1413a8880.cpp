@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::TokenUpgradeTask::~TokenUpgradeTask  // src: GUESS (confidence: medium) (class teardown; sets vtables, releases two callback slots, tail-calls base dtor)
 // sub_1413a8880: class teardown; sets vtables, releases two callback slots, tail-calls base dtor
 
@@ -26,10 +27,10 @@ extern "C" char DAT_141b034f0[];
 extern "C" char DAT_141b03500[];
 
 extern "C" void sub_1413a8880(Struct_1413a8880_self* self) {
-    *(void**)self = DAT_141b034a0;
-    self->unk18 = DAT_141b034f0;
+    *(void**)self = bnet_Legal_AcceptDocumentRequest_vftable;
+    self->unk18 = bnet_Legal_AcceptDocumentRequest_vftable_for_IJobCollection;
     char* p = (char*)&self->unk120;
-    *(void**)p = DAT_141b03500;
+    *(void**)p = bnet_Legal_AcceptDocumentRequest_vftable_for_Observable;
     self->unk140 = self->unk08;
     bnet_Subscription_Detach(p);
     void (*f)(void*) = *(void (**)(void*))(&self->unk1B0);

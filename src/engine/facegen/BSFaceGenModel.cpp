@@ -104,7 +104,7 @@ struct Opaque_140435600_entryOwner;
 extern "C" char vtbl_1418bfa80[];
 extern "C" char vtbl_1417fffb8[];
 extern "C" long DAT_14331c620;
-extern "C" void sub_140435d30(char* obj);
+extern "C" void BSFaceGenModelMeshData_Release(char* obj);  // 140435d30
 namespace {
 struct TryLock {
     long* p;
@@ -211,10 +211,10 @@ void BSFaceGenModel::Destruct() {
     if (this->modelMeshData) {
         ownedMember = this->modelMeshData;
         this->modelMeshData = 0;
-        sub_140435d30((char*)ownedMember);
+        BSFaceGenModelMeshData_Release((char*)ownedMember);
         ownedMember = this->modelMeshData;
     }
-    sub_140435d30((char*)ownedMember);
+    BSFaceGenModelMeshData_Release((char*)ownedMember);
     (*(void**)this) = vtbl_1417fffb8;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
@@ -324,10 +324,10 @@ BSFaceGenModel* BSFaceGenModel::DeletingDtor(unsigned int flags /* src: GUESS (m
     if (child) {
         // Detach the child before releasing it so a re-entrant path sees it as null.
         this->modelMeshData = nullptr;
-        sub_140435d30((char*)child);
+        BSFaceGenModelMeshData_Release((char*)child);
         child = this->modelMeshData;
     }
-    sub_140435d30((char*)child);
+    BSFaceGenModelMeshData_Release((char*)child);
     (*(void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1)
@@ -376,7 +376,7 @@ void BSFaceGenModel::UnloadMeshData() {
         Opaque_140435070_newPtr* payload = (Opaque_140435070_newPtr*)self->modelMeshData;  // src: GUESS (low)
         if (payload) {
             self->modelMeshData = nullptr;
-            ((void (*)(void* p))sub_140435d30)(payload);
+            ((void (*)(void* p))BSFaceGenModelMeshData_Release)(payload);
         }
     }
 }

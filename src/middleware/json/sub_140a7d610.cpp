@@ -9,6 +9,7 @@
 #include <assert.h>
 #include <sstream>
 #include "types/JsonNode.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140a7d610_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -187,7 +188,7 @@ extern "C" Value* sub_140a7d610(Value** a1, unsigned a2) {
             return (Value*)&best->unk30;
     }
 insert: {
-    void* nullValue = DAT_14325a7f0;
+    void* nullValue = Json_Value_nullRef;
     KeyValue kv;
     Json_Value_CZString_ctor(&kv.key, &key);
     Json_Value_ctor_7bad0(&kv.v, nullValue);

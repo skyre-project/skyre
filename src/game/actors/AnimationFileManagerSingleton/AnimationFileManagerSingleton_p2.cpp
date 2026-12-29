@@ -161,7 +161,7 @@ extern "C" int DAT_14369a278;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" unsigned char sub_140bea4f0(char* self, void* out, char* flag);
+extern "C" unsigned char AnimationFileManagerSingleton_LoadAnimationIDs(char* self, void* out, char* flag);  // 140bea4f0
 extern "C" Obj* AnimationFileManagerSingleton_RequestAnimationSet_e7410(char* self, int a, char* src, int key, void* b, void* c, bool limited);  // 140be7410
 namespace {
 struct Buf {
@@ -176,7 +176,7 @@ struct Guard {
     ~Guard() { BSTArrayBase_dtor_e0ca0(); }
 };
 }
-extern "C" void sub_140bebc80(void*);
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(void*);  // 140bebc80
 extern "C" char sub_140beab90(void*, void*);
 namespace {
 struct Dst {
@@ -188,7 +188,7 @@ extern "C" unsigned int* BShkbAnimationGraph_GetProjectDBEntry(BShkbAnimationGra
 extern "C" bool sub_140beb520(char* a1, unsigned* a2, long long* a3);
 extern "C" void hkbHandlePointer_assign(Dst* dst, char** src);  // 140be24f0
 extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);  // 140ecd760
-extern "C" void sub_140bc8620(char* base, long long p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
 namespace {
 struct RefGuard {
     long long ptr;
@@ -203,7 +203,7 @@ struct RefGuard {
                 if (refCount == 0x30000001) {
                     refCount = _InterlockedCompareExchange((volatile long*)&((BSResourceEntry*)refObj)->refCount, 0x40000000, 0x30000001);
                     if (refCount == 0x30000001) {
-                        sub_140bc8620((char*)resTable->unk1F8, refObj, *(unsigned int*)&resTable->unk228 + 1);  // AnimationFileManagerSingleton::QueueEntry
+                        BSResource_EntryQueue_Push_c8620((char*)resTable->unk1F8, refObj, *(unsigned int*)&resTable->unk228 + 1);  // AnimationFileManagerSingleton::QueueEntry
                         break;
                     }
                 } else {
@@ -408,7 +408,7 @@ struct PtrGuard {
     char* p;
     __forceinline PtrGuard() : p(nullptr) {}
     __forceinline ~PtrGuard() {
-        sub_140bebc80(p);
+        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(p);
     }
 };
 }
@@ -436,11 +436,11 @@ namespace {
 struct IAllocatorFunctor_140be7f20;
 struct ScrapArray_140be7f20;
 }
-extern "C" void sub_14071bff0(void* self);
-extern "C" void* GetGlobal_c5160();
-extern "C" long long* BSTArray_T_ctor(void* self, void* src);
-extern "C" long long BSTArray_CtorWithCapacity(void* self, unsigned int n);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);
+extern "C" void BSTArray_dtor_1bff0(void* self);  // 14071bff0
+extern "C" void* GetGlobal_c5160();  // 140bc5160
+extern "C" long long* BSTArray_T_ctor(void* self, void* src);  // 140bea660
+extern "C" long long BSTArray_CtorWithCapacity(void* self, unsigned int n);  // 140bead90
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];
 extern "C" void* vtbl_141a098c8[];
@@ -508,7 +508,7 @@ struct PtrArray {
         BSTArray_CtorWithCapacity(this, n);
     }
     __forceinline ~PtrArray() {
-        sub_14071bff0(this);
+        BSTArray_dtor_1bff0(this);
     }
 };
 
@@ -551,7 +551,7 @@ void* AnimationFileManagerSingleton::CollectAndProcessScrapList(int mode /* src:
         head.c = 0;
         Guard& sizeGuard = scrap.g;  // src: GUESS (low)
         char limited = 0;  // src: GUESS (medium)
-        if (sub_140bea4f0((char*)owner, &scrap, &limited))
+        if (AnimationFileManagerSingleton_LoadAnimationIDs((char*)owner, &scrap, &limited))
             result = AnimationFileManagerSingleton_RequestAnimationSet_e7410(((char*)this), mode, (char*)&scrap, 0, out1, out2, limited);
         if (head.b) {
             BSScrapArrayAllocator_Deallocate((ScrapArray*)&scrap);
@@ -569,7 +569,7 @@ void AnimationFileManagerSingleton::ReleaseAnimationFile(char* obj /* src: GUESS
     if ((char*)this->activeRequest == obj) {
         if (obj) {
             this->activeRequest = nullptr;
-            sub_140bebc80(obj);
+            BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(obj);
         }
     } else if (obj) {
         Opaque_140be8c20_tmp* tmp = (Opaque_140be8c20_tmp*)obj;  // src: GUESS (low) -- address of obj passed to the lookup
@@ -744,7 +744,7 @@ bool AnimationFileManagerSingleton::ReleaseAnimation(int* key /* src: GUESS (med
                         curRc = _InterlockedCompareExchange(pRc, 0x40000000, curRc);
                         if (curRc == 0x30000001) {
                             Struct_140be9260_mgr* mgr = (Struct_140be9260_mgr*)&globals->unk1F8;
-                            sub_140bc8620((char*)mgr, refObj, mgr->unk30 + 1);
+                            BSResource_EntryQueue_Push_c8620((char*)mgr, refObj, mgr->unk30 + 1);
                             break;
                         }
                     } else {
@@ -761,11 +761,11 @@ bool AnimationFileManagerSingleton::ReleaseAnimation(int* key /* src: GUESS (med
     return matchIndex != 0xFFFFFFFF;
 }
 
-// sub_140be94d0  name: AnimationFileManagerSingleton::ProcessCurrentAndQueue  // src: GUESS (confidence: low) (pops queue into current slot, files old current)
+// sub_140be94d0  name: AnimationFileManagerSingleton::ProcessQueuedAnimations  // src: GUESS (confidence: medium) (files the finished current animation in loadedAnimations, then requests the next of queuedAnimations)
 // sub_140be94d0: under TLS alloc tag 0x3a, files the current 0x18-byte record at a1+0x20.. into the array at a1+0x50, then
 // pops 16-byte records off the heap at a1+0x38 (count +0x48) until a record becomes current again (+0x20 is a handle
 // set through sub_140bc5230, which gets the 12-byte {id64, extra32} key as ONE object).
-long long AnimationFileManagerSingleton::ProcessCurrentAndQueue() {
+long long AnimationFileManagerSingleton::ProcessQueuedAnimations() {
     SKD_FN(140be94d0);
     AnimationFileManagerSingleton* const self = this;  // src: GUESS (medium)
     TagScope_140be94d0 tag;  // src: GUESS (medium) saves and restores the alloc tag
@@ -865,7 +865,7 @@ void AnimationFileManagerSingleton::ClearListeners() {
         if (n) {
             u64 k = n;  // src: GUESS (low) remaining release count
             do {
-                sub_140bebc80(*p++);
+                BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(*p++);
                 --k;
             } while (k);  // LoadedAnimation::Release per entry
         }
@@ -939,7 +939,7 @@ unsigned char AnimationFileManagerSingleton::WriteTargetReference(char* target /
                         pinned = (Opaque_140be7dc0_entryPtr*)entryPtr;
                         _InterlockedIncrement((volatile long*)entryPtr);
                         ptrGuard.p = entryPtr;
-                        sub_140bebc80(nullptr);
+                        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(nullptr);
                     }
                     serialized = AnimationFileManagerSingleton_Serialize((char*)pinned, ar);  // src: GUESS (low)
                 }
@@ -972,7 +972,7 @@ long long AnimationFileManagerSingleton::LoadRequest(int id /* src: GUESS (mediu
     BSTArrayBase_ctor((char*)&arrSize);
     long long r = 0;  // src: GUESS (low)
     bool flag = false;  // src: GUESS (medium)
-    if (((bool (*)(AnimationStreamLoadGame* self, ScrapArray_140be82c0* out, bool* flag))sub_140bea4f0)(scanner, &arr, &flag)) {
+    if (((bool (*)(AnimationStreamLoadGame* self, ScrapArray_140be82c0* out, bool* flag))AnimationFileManagerSingleton_LoadAnimationIDs)(scanner, &arr, &flag)) {
         bool lim = flag;  // src: GUESS (medium)
         r = (long long)AnimationFileManagerSingleton_RequestAnimationSet_e75d0(this, id, (char*)&arr, 0, fn, ctx0, ctx1, lim);
     }

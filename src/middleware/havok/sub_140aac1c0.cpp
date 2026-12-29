@@ -2,6 +2,7 @@
 // Finds the full path of a directory, without a slash at its end. Returns the text, or null if that fails.
 #include <windows.h>
 #include "havok_string_buf.h"
+#include "global_names.h"
 
 extern "C" void (*DAT_1420bcee8)(const char* name, hkStringBuf* nativeName);  // makes the name one of the platform
 extern "C" void hkStringBuf_assign(hkStringBuf* self, const char* text);  // 140aad6c0: operator=
@@ -33,7 +34,7 @@ extern "C" const char* sub_140aac1c0(const char* directory, hkStringBuf* fullPat
             hkStringBuf_replace_ae820(&name, '\\', '/', true);
             if (!hkStringBuf_endsWith(&name, "/"))
                 hkStringBuf_add(&name, "/");
-            DAT_1420bcee8(name.string.items, &nativeName);
+            hkNativeFileSystem_s_havokToPlatformConvert(name.string.items, &nativeName);
         }
     }
 

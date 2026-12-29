@@ -2,6 +2,7 @@
 // The handle of an open gamepad. Type and index have to be 0.
 #include <stddef.h>
 #include "sce_pad_status.h"
+#include "global_names.h"
 
 namespace {
 struct PadEntry {
@@ -15,7 +16,7 @@ constexpr int kNoHandle = (int)0x80920008;
 extern "C" PadEntry* fk09_FindEntryByKey(int userId);  // 140ea47f0
 
 extern "C" int sub_140e7b2a0(int userId, int type, int index) {
-    if (!DAT_1432768f6)
+    if (!g_bScePadInitialized)
         return kScePadNotInitialized;
     if ((unsigned)(userId - 1) >= kMaxUserId || type != 0 || index != 0)
         return kScePadInvalidArgument;

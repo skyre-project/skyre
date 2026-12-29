@@ -137,7 +137,7 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MarketplaceContent_dtor_bdb80(char* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, void* p3, void* p4);  // 1415bde20
-extern "C" bool sub_1415bd060(char* a1);
+extern "C" bool MarketplaceContent_RefreshFromLookup(char* a1);  // 1415bd060
 namespace {
 struct Guard {
     char d[0x170];
@@ -177,7 +177,7 @@ struct Guard7 {
 };
 }
 extern "C" void sub_1415bd900(char* a, unsigned char b);
-extern "C" void sub_14058c530(MarketplaceContent* self);
+extern "C" void MarketplaceContent_NotifyChanged(MarketplaceContent* self);  // 14058c530
 namespace {
 struct Scope {
     char d[0x178];
@@ -210,7 +210,7 @@ struct BSStr_14058ae30 {
 };
 extern "C" void sub_1415bd870(char* a, unsigned char b);
 extern "C" void sub_1415bd890(char* a, unsigned char b);
-extern "C" void sub_1415bd8a0(char* a, unsigned char b);
+extern "C" void MarketplaceContentEntry_SetInstalled(char* a, unsigned char b);  // 1415bd8a0
 namespace {
 struct Obj {
     char d[376];
@@ -228,7 +228,7 @@ struct Buf {
     ~Buf() { MarketplaceContent_dtor_bdb80(d); }
 };
 }
-extern "C" void sub_1415bd8d0(char* a, unsigned char b);
+extern "C" void MarketplaceContentEntry_SetOwned(char* a, unsigned char b);  // 1415bd8d0
 namespace {
 struct Guard_14058afd0 {
     char v8[376];
@@ -263,9 +263,9 @@ struct Opaque_140586410_a2;
 namespace {
 struct Rec;
 }
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
-extern "C" void* sub_140ce7930(void* self, int id, void* a3, void* a4);
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void sub_1405898c0(void* self, void* a2);
 extern "C" void* vtbl_1418f1530[];
 extern "C" char str_141b58020[];
@@ -284,7 +284,7 @@ struct Sub08 {
 
 struct Sub50 {
     char pad[0x18];
-    __forceinline Sub50() { sub_140ce7930(this, 0, nullptr, nullptr); }
+    __forceinline Sub50() { BSPlatform_ContentVersion_ctor(this, 0, nullptr, nullptr); }
     __forceinline ~Sub50() { dtor_1405865b0(this); }
 };
 
@@ -401,7 +401,7 @@ struct MarketplaceContent_140586410 {
 };
 
 }
-extern "C" void MarketplaceContent_CopyFrom_89ed0(char* a1, char* a2);
+extern "C" void MarketplaceContent_CopyFrom_89ed0(char* a1, char* a2);  // 140589ed0
 extern "C" void dtor_14125ac80(void*);
 extern "C" void dtor_140ce7930(void*);
 extern "C" void dtor_140ce0cb0(void*);
@@ -421,7 +421,7 @@ struct M08 {
 
 struct M50 {
     char pad[0x18];
-    __forceinline M50() { sub_140ce7930(this, 0, nullptr, nullptr); }
+    __forceinline M50() { BSPlatform_ContentVersion_ctor(this, 0, nullptr, nullptr); }
     __forceinline ~M50() { dtor_140ce7930(this); }
 };
 
@@ -587,9 +587,9 @@ struct Entry {
 }
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" MarketplaceContentEntry* MarketplaceContent_assign(MarketplaceContentEntry* a1, void* a2);
-extern "C" unsigned long long sub_1415e2970(const void* name);
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" MarketplaceContentEntry* MarketplaceContent_assign(MarketplaceContentEntry* a1, void* a2);  // 1415bd0a0
+extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e2970
 namespace {
 __forceinline IAllocatorFunctor::~IAllocatorFunctor() noexcept {
     vtbl = vtbl_1417e1408;
@@ -617,9 +617,9 @@ static_assert(sizeof(Struct_1415bdb80_self) == 0x170, "Struct_1415bdb80_self lay
 struct Opaque_1415bdb80_pooled;
 // Opaque_1415bdb80_vecBegin: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415bdb80_vecBegin;
-extern "C" void MarketplaceContent_InitFields(void*);
-extern "C" void ClearRecordPool(void*, bool);
-extern "C" void vector_Tidy_0cf70(void*);
+extern "C" void MarketplaceContent_InitFields(void*);  // 1415bda90
+extern "C" void ClearRecordPool(void*, bool);  // 14010db70
+extern "C" void vector_Tidy_0cf70(void*);  // 14010cf70
 namespace {
 __forceinline void big_free(char* block /* src: GUESS (medium) */, unsigned long long bytes /* src: GUESS (medium) */) {
     char* base = block;  // src: GUESS (medium)
@@ -673,9 +673,9 @@ struct Struct_1415bde20_self {
 };
 static_assert(sizeof(Struct_1415bde20_self) == 0x170, "Struct_1415bde20_self layout");
 }
-extern "C" void std_basic_string_Tidy_0cad0(void* p);
-extern "C" void VectorPtr_Tidy_0c7d0(void* p);
-extern "C" void vector_Tidy_Thunk(void* p);
+extern "C" void std_basic_string_Tidy_0cad0(void* p);  // 14010cad0
+extern "C" void VectorPtr_Tidy_0c7d0(void* p);  // 14010c7d0
+extern "C" void vector_Tidy_Thunk(void* p);  // 14010ca40
 // ""
 namespace {
 struct Str_1415bdf90 {
@@ -702,7 +702,7 @@ struct PStr : PStrBase {
 struct Obj90 {
     char b[0x80];
     __forceinline Obj90() {
-        ((void (*)(void* p, int a))sub_140ce7930)(this, 0);
+        ((void (*)(void* p, int a))BSPlatform_ContentVersion_ctor)(this, 0);
         *(unsigned*)(b + 0x40) = 0;
     }
     __forceinline ~Obj90() { ((void (*)(void* p))FreeBlockAndNull_Member08)(this); }
@@ -810,7 +810,7 @@ void MarketplaceContent::AssignStringField(clib::BSString* dest /* src: GUESS (m
         name = str_Empty_19;
     BSString_Set_0d710(&bstr, name, 0);
     MarketplaceContent_ctor_bde20(g.d, &bstr, arg3, arg4);
-    if (sub_1415bd060(g.d)) {
+    if (MarketplaceContent_RefreshFromLookup(g.d)) {
         data = g.d;
         if (((Struct_140589260_d*)g.d)->unk18 >= 0x10u)
             data = *(char**)g.d;
@@ -888,7 +888,7 @@ long long MarketplaceContent::ResolveItemFlag() {
     {
         Guard108 guard;  // src: GUESS (medium)
         MarketplaceContent_ctor_bde20(guard.v7, (long long*)&key, nullptr, nullptr);
-        if (sub_1415bd060(guard.v7))
+        if (MarketplaceContent_RefreshFromLookup(guard.v7))
             success = guard.v7[0xDA];
     }
     return success;  // src: GUESS (low)
@@ -913,7 +913,7 @@ unsigned char MarketplaceContent::QueryFlagByName() {
     Opaque_1405894d0_arg3* arg3;  // src: GUESS (low) uninitialised argument passed through
     Opaque_1405894d0_arg4* arg4;  // src: GUESS (low) uninitialised argument passed through
     MarketplaceContent_ctor_bde20(temp.d, &nameData, arg3, arg4);
-    if (sub_1415bd060(temp.d))
+    if (MarketplaceContent_RefreshFromLookup(temp.d))
         result = temp.d[0xDB];
     return result;
 }
@@ -937,7 +937,7 @@ unsigned long long MarketplaceContent::QueryContentFlag() {
     Opaque_140589560_u3* u3;  // src: GUESS (low) unused extra constructor arg slot
     Opaque_140589560_u4* u4;  // src: GUESS (low) unused extra constructor arg slot
     MarketplaceContent_ctor_bde20(scratch, &bstr_data, u3, u4);
-    bool ok = sub_1415bd060(scratch);  // src: GUESS (medium) predicate result
+    bool ok = MarketplaceContent_RefreshFromLookup(scratch);  // src: GUESS (medium) predicate result
     unsigned char byte = scratch[0xDE];  // src: GUESS (low) flag byte read from scratch
     flag = ok ? byte : flag;
     return flag;  // src: GUESS (low)
@@ -958,7 +958,7 @@ unsigned int MarketplaceContent::TestContentFlag() {
     char buf[376];  // src: GUESS (medium) 376-byte object built from tmp
     MarketplaceContent_ctor_bde20(buf, (long long*)&tmp, nullptr, nullptr);
     Guard7 guard{buf};  // src: GUESS (low)
-    if (sub_1415bd060(buf))
+    if (MarketplaceContent_RefreshFromLookup(buf))
         result = buf[0xE3];  // content flag byte at +0xE3
     return (unsigned int)(unsigned char)(result);
 }
@@ -982,10 +982,10 @@ void MarketplaceContent::SetContentState(unsigned char value /* src: GUESS (low)
     Opaque_14058ab80_p3* p3;  // src: GUESS (low)  // uninitialised argument passed through unchanged
     Opaque_14058ab80_p4* p4;  // src: GUESS (low)  // uninitialised argument passed through unchanged
     MarketplaceContent_ctor_bde20(scope.d, &strData, p3, p4);
-    if (sub_1415bd060(scope.d)) {
+    if (MarketplaceContent_RefreshFromLookup(scope.d)) {
         this->unk88 = value;
         sub_1415bd900(scope.d, value);
-        sub_14058c530((MarketplaceContent*)scope.d);
+        MarketplaceContent_NotifyChanged((MarketplaceContent*)scope.d);
     }
 }
 
@@ -1009,10 +1009,10 @@ void MarketplaceContent::SetStatus(unsigned char flag /* src: GUESS (medium) */)
     Opaque_14058ac30_unusedArg3* unusedArg3;  // src: GUESS (low) extra argument slot passed through, never set
     Opaque_14058ac30_unusedArg4* unusedArg4;  // src: GUESS (low) extra argument slot passed through, never set
     MarketplaceContent_ctor_bde20(scope.d, &bstr, unusedArg3, unusedArg4);
-    if (sub_1415bd060(scope.d)) {
+    if (MarketplaceContent_RefreshFromLookup(scope.d)) {
         this->unk89 = flag;
         sub_1415bd8c0(scope.d, flag);
-        sub_14058c530((MarketplaceContent*)scope.d);
+        MarketplaceContent_NotifyChanged((MarketplaceContent*)scope.d);
     }
 }
 
@@ -1037,9 +1037,9 @@ void MarketplaceContent::SetContentFlag(unsigned char flag /* src: GUESS (medium
     BSString_Set_0d710(&bsData, src, 0);
     Opaque_14058ace0_nullArg* nullArg;  // src: GUESS (low)
     MarketplaceContent_ctor_bde20(buf, &bsData, nullArg, nullArg);  // src: GUESS (low)
-    if (sub_1415bd060(buf /* src: GUESS (low) */)) {
+    if (MarketplaceContent_RefreshFromLookup(buf /* src: GUESS (low) */)) {
         sub_1415bd8e0(buf, flag);  // src: GUESS (low)
-        sub_14058c530((MarketplaceContent*)buf);  // src: GUESS (low)
+        MarketplaceContent_NotifyChanged((MarketplaceContent*)buf);  // src: GUESS (low)
     }
 }
 
@@ -1055,9 +1055,9 @@ void MarketplaceContent::ProcessContentRequest(unsigned char mode /* src: GUESS 
     char ctx[376];  // src: GUESS (low) per-call context buffer
     Guard_14058ad90 guard = {ctx};  // src: GUESS (medium) releases ctx on scope exit
     MarketplaceContent_ctor_bde20(ctx, (long long*)&tempStr, nullptr, nullptr);
-    if (sub_1415bd060(ctx)) {
+    if (MarketplaceContent_RefreshFromLookup(ctx)) {
         sub_1415bd860(ctx, mode);
-        sub_14058c530((MarketplaceContent*)ctx);
+        MarketplaceContent_NotifyChanged((MarketplaceContent*)ctx);
     }
 }
 
@@ -1074,15 +1074,15 @@ void MarketplaceContent::RefreshContentEntry(unsigned char flag /* src: GUESS (m
     name.len = 0;
     BSString_Set_0d710(&name, text, 0);
     ((void* (*)(char*, long long*))MarketplaceContent_ctor_bde20)(rec.d, (long long*)&name);
-    if (sub_1415bd060(rec.d)) {
+    if (MarketplaceContent_RefreshFromLookup(rec.d)) {
         // flag is compared against a byte stored in the record
         if ((unsigned char)rec.d[0xDE] != flag) {
-            sub_1415bd8a0(rec.d, flag);
+            MarketplaceContentEntry_SetInstalled(rec.d, flag);
             sub_1415bd890(rec.d, 0);
         }
         if (updateFlag)
             sub_1415bd870(rec.d, 0);
-        sub_14058c530((MarketplaceContent*)rec.d);
+        MarketplaceContent_NotifyChanged((MarketplaceContent*)rec.d);
     }
 }
 
@@ -1100,15 +1100,15 @@ void MarketplaceContent::UpdateContentState(unsigned char flag /* src: GUESS (me
     key.n = 0;
     BSString_Set_0d710(&key, name, 0);
     MarketplaceContent_ctor_bde20(rec.d, (long long*)&key, 0, 0);
-    if (sub_1415bd060(rec.d)) {
+    if (MarketplaceContent_RefreshFromLookup(rec.d)) {
         // update flag byte only when it differs from the requested value
         if ((unsigned char)rec.d[0xdf] != flag) {
             sub_1415bd890(rec.d, flag);
-            sub_1415bd8a0(rec.d, 0);
+            MarketplaceContentEntry_SetInstalled(rec.d, 0);
         }
         if (resetFlags)
             sub_1415bd870(rec.d, 0);
-        sub_14058c530((MarketplaceContent*)rec.d);
+        MarketplaceContent_NotifyChanged((MarketplaceContent*)rec.d);
     }
 }
 
@@ -1133,16 +1133,16 @@ void MarketplaceContent::SetFlag(unsigned char flag /* src: GUESS (medium) */) {
     BSString_Set_0d710(&nameData, name, 0);
     Guard_14058afd0 g;  // src: GUESS (medium) temp object whose dtor runs sub_1415bdb80
     MarketplaceContent_ctor_bde20(g.v8, &nameData, ctx3, ctx4);
-    if (sub_1415bd060(g.v8)) {
-        sub_1415bd8d0(g.v8, flag);
-        sub_14058c530((MarketplaceContent*)g.v8);
+    if (MarketplaceContent_RefreshFromLookup(g.v8)) {
+        MarketplaceContentEntry_SetOwned(g.v8, flag);
+        MarketplaceContent_NotifyChanged((MarketplaceContent*)g.v8);
     }
 }
 
-// sub_14058d370  name: BSPlatform::DispatchToMatchingEntries  // src: GUESS (confidence: low) (iterates global registry, matches name/id from self+0x80, dispatches sub_14058ddc0 on match)
+// sub_14058d370  name: MarketplaceContent::UpdateBundles  // src: GUESS (confidence: medium) (walks the global bundle array, refreshes every bundle that lists this content or is it)
 // sub_14058d370: for each registered entry in the global table (DAT_143210e98/ea8) build a (name,id) key from a1->+0x80 and
 // match it against the entry's sub-list (stride 0x28) or the entry itself; on a match dispatch sub_14058ddc0.
-void MarketplaceContent::DispatchToMatchingEntries() {
+void MarketplaceContent::UpdateBundles() {
     SKD_FN(14058d370);
     if (!this) return;
     unsigned i = 0;  // src: GUESS (medium) loop index over entries
@@ -1177,7 +1177,7 @@ void MarketplaceContent::DispatchToMatchingEntries() {
             if (sub->unk00 == entryKey.id) {
                 BSPlatform_ContentId_dtor((char*)&entryKey);
                 if (MarketplaceContent_AddUniqueEntry(this, *(char**)((char*)g_BSPlatform_DispatchToMatchingEntries_BSTArrayHeapAllocator + byteOff) + 8))
-                    sub_14058c530(this);
+                    MarketplaceContent_NotifyChanged(this);
                 arg = 0;
                 hit = true;
                 break;
@@ -1255,7 +1255,7 @@ void MarketplaceContent::PopulateScrapArray(clib::BSScrapArray<void>* scrapArray
         ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&s, src, 0);
 
         Entry entry(&s);  // src: GUESS (medium)
-        unsigned long long res = sub_1415e2970(entry.sub);  // src: GUESS (low)
+        unsigned long long res = FindMarketplaceItem(entry.sub);  // src: GUESS (low)
         if (res)
             MarketplaceContent_assign((MarketplaceContentEntry*)entry.head, (char*)res);
 
@@ -1341,7 +1341,7 @@ void* MarketplaceContent::Construct_1415bde20(s64* pooled /* src: GUESS (medium)
     self->unk88 = 0;
     unsigned char* src /* src: GUESS (medium) */ = (*pooled != 0) ? (unsigned char*)(*pooled) : ((unsigned char*)str_Empty_19);
     BSString_Set_0d710(&self->unk80, (const char*)src, 0);  // src: GUESS (low)
-    ((void (*)(void*, int))sub_140ce7930)(&self->unk90, 0);  // src: GUESS (low)
+    ((void (*)(void*, int))BSPlatform_ContentVersion_ctor)(&self->unk90, 0);  // src: GUESS (low)
     self->unkD0 = 0;
     self->unk110 = 0;
     self->unk118 = 0;

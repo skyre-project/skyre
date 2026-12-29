@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140940d00_v5) == 0x120, "Struct_140940d00_v5 layout"
 extern "C" void* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" unsigned char TESContainer_IsGold(char* a);  // 1401e0d00
 extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void sub_1401e8420(void* p);
+extern "C" void TESForm_GetFullNameLength(void* p);  // 1401e8420
 extern "C" char* DAT_143230778;
 
 extern "C" char sub_140940d00(InventoryEntryData* inventoryEntryData) {
@@ -52,7 +52,7 @@ extern "C" char sub_140940d00(InventoryEntryData* inventoryEntryData) {
             v6 = (char*)object;
         if ((char)object->formType == 0x2a)
             curObject = (Struct_140940d00_v5*)object;
-        if (reinterpret_cast<unsigned (*)(void*)>(sub_1401e8420)(object) && (!v6 || v6[0x19e] >= 0)) {
+        if (reinterpret_cast<unsigned (*)(void*)>(TESForm_GetFullNameLength)(object) && (!v6 || v6[0x19e] >= 0)) {
             if (!curObject) {
                 goto check_vt;
             }

@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_140e378a0_self) == 0x50, "Struct_140e378a0_self layo
 extern "C" unsigned long long* GFxValue_ctor_fcc30(void* self, GMemoryHeap* src);  // 140cfcc30
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" void sub_140d4fb80(void* self);
-extern "C" void* GFxTextParagraphFormat_assign(void* dst, void* src);
+extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
+extern "C" void* GFxTextParagraphFormat_assign(void* dst, void* src);  // 140dfd750
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -88,7 +88,7 @@ extern "C" void sub_140e378a0(Struct_140e378a0_self* self /* src: GUESS (medium)
     if (refObj)
         ++*refObj;
     if (self->unk30)
-        sub_140d4fb80(self->unk30);
+        GFxFontHandle_Release(self->unk30);
     refObj = (int*)loc.ptrPair[1];
     self->unk30 = refObj;
     self->unk38 = loc.tint;
@@ -98,7 +98,7 @@ extern "C" void sub_140e378a0(Struct_140e378a0_self* self /* src: GUESS (medium)
     self->unk42 = loc.flagWord;
     // Drop the local references; the last release goes through the vtable.
     if (refObj)
-        sub_140d4fb80(refObj);
+        GFxFontHandle_Release(refObj);
     if (loc.ptrPair[0])
         GRefCountNTSImpl_Release((void*)loc.ptrPair[0]);
     if (_InterlockedExchangeAdd((volatile long*)((loc.handleB[0] & 0xFFFFFFFFFFFFFFFCULL) + 8), -1) == 1)

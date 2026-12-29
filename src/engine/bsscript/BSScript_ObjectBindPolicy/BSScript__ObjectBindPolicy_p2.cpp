@@ -72,7 +72,7 @@ extern "C" char DAT_141990e70[];
 extern "C" char DAT_14369ac98[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" void sub_140630200(int* self);
+extern "C" void BSScript_BoundScript_DecRef(int* self);  // 140630200
 extern "C" void EmptyFunction_f1920();  // 1409f1920
 extern "C" void ReleaseRefCountedArray_8d2d0(void* p);  // 14148d2d0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -100,16 +100,16 @@ struct Struct_14148b450_tls {
 };
 static_assert(sizeof(Struct_14148b450_tls) == 0x770, "Struct_14148b450_tls layout");
 }
-extern "C" void* InputEvent_QUserEvent_7eed0(void);
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" long long BSScript_BoundScript_SimpleValue_FromNone(void* a);
-extern "C" __int64 BSScript_BoundScript_SimpleValue_FromObjectHandle(void* a, unsigned __int64 v);
-extern "C" long long BSScript_BoundScript_SimpleValue_FromInt(MemoryManager* a, int v);
-extern "C" __int64 BSScript_BoundScript_SimpleValue_FromFloat(void* a, float v);
-extern "C" __int64 BSScript_BoundScript_SimpleValue_FromBool(void* a, bool v);
-extern "C" bool BSScript_ObjectBindPolicy_ReadString(BSMemStorage* a, void* b);
-extern "C" long long BSScript_BoundScript_SimpleValue_FromString(MemoryManager* a, void* b);
+extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" long long BSScript_BoundScript_SimpleValue_FromNone(void* a);  // 1414972d0
+extern "C" __int64 BSScript_BoundScript_SimpleValue_FromObjectHandle(void* a, unsigned __int64 v);  // 1414972f0
+extern "C" long long BSScript_BoundScript_SimpleValue_FromInt(MemoryManager* a, int v);  // 141497330
+extern "C" __int64 BSScript_BoundScript_SimpleValue_FromFloat(void* a, float v);  // 141497360
+extern "C" __int64 BSScript_BoundScript_SimpleValue_FromBool(void* a, bool v);  // 141497400
+extern "C" bool BSScript_ObjectBindPolicy_ReadString(BSMemStorage* a, void* b);  // 14148aba0
+extern "C" long long BSScript_BoundScript_SimpleValue_FromString(MemoryManager* a, void* b);  // 1414973a0
 
 // sub_141488250  name: BSScript::ObjectBindPolicy::~ObjectBindPolicy  // src: LE_MAP (??1ObjectBindPolicy@BSScript@@UAE@XZ, matched by the vtables it references: BSScript::ObjectBindPolicy)
 // Tears down an ObjectBindPolicy-like object: releases its bound-entry array, guard lock, and second array.
@@ -136,9 +136,9 @@ void BSScript__ObjectBindPolicy::Teardown() {
                     } tmp = {kind, p};  // src: GUESS (medium) (local copy of entry)
                     if (tmp.kind == 1 && p) _InterlockedIncrement((volatile long*)p);
                     ReleaseRefCountedArray_8d2d0(&tmp);
-                    if (tmp.kind == 1) sub_140630200((int*)tmp.p);
+                    if (tmp.kind == 1) BSScript_BoundScript_DecRef((int*)tmp.p);
                     entry->unk08 = 0;
-                    if (((Struct_141488250_entry_b*)entry)[-1].unk00 == 1) sub_140630200(*(int**)entry);
+                    if (((Struct_141488250_entry_b*)entry)[-1].unk00 == 1) BSScript_BoundScript_DecRef(*(int**)entry);
                 }
                 ++entry;
             } while (count);
@@ -175,7 +175,7 @@ void BSScript__ObjectBindPolicy::Teardown() {
                 if (secondEntries->unk18) {
                     ((void (*)(char*, char*))EmptyFunction_f1920)((char*)secondEntries, (char*)&secondEntries->unk08);
                     secondEntries->unk18 = 0;
-                    if (secondEntries->unk08 == 1) sub_140630200((int*)secondEntries->unk10);
+                    if (secondEntries->unk08 == 1) BSScript_BoundScript_DecRef((int*)secondEntries->unk10);
                 }
                 ++secondEntries;
             } while (secondCount);
@@ -240,11 +240,11 @@ __int64 BSScript__ObjectBindPolicy::RemoveAttachedScript_141489930(unsigned long
                                 prev->next = (Node*)sentinel;
                             node->next = nullptr;
                             if (node->refs == 1)
-                                sub_140630200(node->ctl);
+                                BSScript_BoundScript_DecRef(node->ctl);
                         } else {
                             node->next = nullptr;
                             if (node->refs == 1)
-                                sub_140630200(node->ctl);
+                                BSScript_BoundScript_DecRef(node->ctl);
                             if (nextNode) {
                                 *node = *nextNode;
                             } else {
@@ -265,7 +265,7 @@ __int64 BSScript__ObjectBindPolicy::RemoveAttachedScript_141489930(unsigned long
                 ReleaseRefCountedArray_8d2d0(guardSlot);
             }
             if ((unsigned)guardSlot[0] == 1)
-                sub_140630200((int*)guardSlot[1]);
+                BSScript_BoundScript_DecRef((int*)guardSlot[1]);
             volatile long* lk = (volatile long*)lockGuard;
             if (lk) {
                 _mm_lfence();

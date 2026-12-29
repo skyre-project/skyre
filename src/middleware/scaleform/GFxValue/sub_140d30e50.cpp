@@ -51,9 +51,9 @@ __forceinline void MgrCall60(void* arg) {
 
 extern "C" void* sub_140d30e50(GFxASCharacter* self, char flags) {
     void** a = (void**)self;
-    a[0] = DAT_141a29f00;
-    a[3] = DAT_141a2a1c0;
-    a[0x13] = DAT_141a2a1d0;
+    a[0] = GFxASCharacter_vftable;
+    a[3] = GFxASCharacter_vftable_GFxLogBase;
+    a[0x13] = GFxASCharacter_vftable_GASObjectInterface;
 
     GFxCharacterHandle* buttonHandlers = (GFxCharacterHandle*)a[0x1A];
     if (buttonHandlers)

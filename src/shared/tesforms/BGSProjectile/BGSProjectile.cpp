@@ -278,7 +278,7 @@ extern "C" char DAT_14207b160[];
 extern "C" unsigned char DAT_14207b170[];
 extern "C" int TES_GetLODMult(void* self);  // 1401aa120
 extern "C" void* BSAutoQueuedResourceCollection_arrow_b3120(void* p);  // 1401b3120
-extern "C" void sub_1401d1790(void* self, void* obj, void* x);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // Maps the flag bits at +0x80 (& 0x7F0000) to a type code (0x3F..0x45, or 0).
 namespace {
@@ -676,12 +676,12 @@ long long BGSProjectile::QueueModelsImpl(void* queueCollection /* src: GUESS (lo
     TESModel* ptrA = (TESModel*)(((char*)this) - 0x28);  // src: GUESS (low)
     if (!baseMinus68)
         ptrA = 0;
-    sub_1401d1790(vecA->unk00, ptrA, &rec0);
+    TESModelDB_TESQueuedHandles_AddRequest(vecA->unk00, ptrA, &rec0);
     rec0 = 3;
     rec1 = 3;
     rec2 = 0x1010001;
     Struct_1401a83d0* vecB = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120(queueCollection);  // src: GUESS (low)
-    sub_1401d1790(vecB->unk00, &this->data_80.tracerChance, &rec0);
+    TESModelDB_TESQueuedHandles_AddRequest(vecB->unk00, &this->data_80.tracerChance, &rec0);
     Struct_140266630_subObj* subObj = (Struct_140266630_subObj*)this->model.data;  // src: GUESS (low)
     if (subObj)
         return (*(long long (**)(void*, void*, unsigned int, void*))(subObj->unk80)->unk20)(

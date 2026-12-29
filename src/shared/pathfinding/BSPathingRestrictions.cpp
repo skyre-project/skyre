@@ -28,8 +28,8 @@ struct Struct_141244990_self {
 };
 static_assert(sizeof(Struct_141244990_self) == 0x10, "Struct_141244990_self layout");
 }
-extern "C" long long BSPathingAvoidNode_Write(void* elem, BSPathingStreamWrite* obj);
-extern "C" __int64 SaveFourFloats(void* self, PathingStreamSaveGame* obj);
+extern "C" long long BSPathingAvoidNode_Write(void* elem, BSPathingStreamWrite* obj);  // 1411fe750
+extern "C" __int64 SaveFourFloats(void* self, PathingStreamSaveGame* obj);  // 141251df0
 struct BSPathingStreamRead;
 struct MemoryManager;
 namespace {
@@ -53,17 +53,17 @@ static_assert(sizeof(Struct_141244a20_arr) == 0x18, "Struct_141244a20_arr layout
 }
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void BSTArray_dtor_6cf60(void* self);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
-extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);
-extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);
-extern "C" long long BSPathingSearchAreaRestrictions_Read(char* a1, PathingStreamLoadGame* a2);
-extern "C" void operator_delete_sized(__int64 aw1);
-extern "C" void sub_1407bb900(void* arr, int start, unsigned int count);
-extern "C" void BSPathingAvoidNode_Read(void* elem, BSPathingStreamRead* stream);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
+extern "C" void BSTArray_dtor_6cf60(void* self);  // 14046cf60
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
+extern "C" long long BSPathingSearchAreaRestrictions_Read(char* a1, PathingStreamLoadGame* a2);  // 141251e50
+extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" void BSTArray_ConstructDefaultItems_bb900(void* arr, int start, unsigned int count);  // 1407bb900
+extern "C" void BSPathingAvoidNode_Read(void* elem, BSPathingStreamRead* stream);  // 1411fe7f0
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 // 140ce0f30
 namespace {
 struct Mem0 {
@@ -163,7 +163,7 @@ long long BSPathingRestrictions::Read(PathingStreamLoadGame* src /* src: GUESS (
                     if (!grown)
                         goto after_resize;
                     unsigned int curSize2 = arr->unk10;  // src: GUESS (medium)
-                    sub_1407bb900(arr, curSize2, wantCount - curSize2);
+                    BSTArray_ConstructDefaultItems_bb900(arr, curSize2, wantCount - curSize2);
                 } else if (wantCount >= curSize) {
                     unsigned int addCount = wantCount - curSize;  // src: GUESS (medium)
                     char* elemPtr = (char*)((Struct_141244a20_unk00_el*)arr->unk00)[curSize].unk00;  // src: GUESS (medium) first new element

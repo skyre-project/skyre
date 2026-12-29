@@ -29,9 +29,9 @@ static_assert(sizeof(Struct_140fd4b60_out) == 0x8, "Struct_140fd4b60_out layout"
 }
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
-extern "C" unsigned int* BSResource_ConcurrentCache_GetOrCreate(void* tbl, void* key);
+extern "C" unsigned int* BSResource_ConcurrentCache_GetOrCreate(void* tbl, void* key);  // 140fd4430
 extern "C" long long* BSResource_ConcurrentCache_FindSlot(void* tbl, void* key, void* sentinel);  // 140fd5a50
-extern "C" char* sub_140ec7ef0(void* g);
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void* g);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void* g);
 extern "C" bool BSResource_BPlusTree_Cursor_RefreshEntry(BPlusTreeCursorState* g, void* key, void* tmp);  // 140ec8700
 extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState* g, void* tmp, void* slot, void* o);  // 140ec87d0
@@ -41,7 +41,7 @@ namespace {
 struct Builder {
     char a[8];
     char b[224];
-    Builder() { sub_140ec7ef0(a); }
+    Builder() { BSResource_ScopedGlobalRef_ctor(a); }
     ~Builder() { sub_140ec7f60(a); }
 };
 }

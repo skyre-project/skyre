@@ -106,7 +106,7 @@ extern "C" void sub_140e0b3e0(Struct_140e05a40* self /* src: GUESS (medium) */, 
         ((Struct_140e0b3e0_unk38*)self->unk38)->unk38, 0x98, 0);
     if (record) {
         record->unk10 = 0;
-        record->unk00 = DAT_141a2b938;
+        record->unk00 = GFxResource_vftable;
         record->unk08 = 1;
         record->unk18 = 0x40000;
         record->unk00 = DAT_141a3ce18;

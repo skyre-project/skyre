@@ -12,7 +12,7 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve) throw(...);  // 14010d710
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0: the string's destructor
-extern "C" bool sub_1415bd060(void* self) throw(...);
+extern "C" bool MarketplaceContent_RefreshFromLookup(void* self) throw(...);  // 1415bd060
 extern "C" char DAT_141b58020[];
 
 
@@ -44,5 +44,5 @@ struct Buf {
 extern "C" bool sub_1405895f0(MarketplaceContent* self /* src: GUESS (medium) */) throw(...) {
     // Use the per-object name string when set, otherwise the global default.
     Buf record(self);  // src: GUESS (medium)
-    return sub_1415bd060(&record) ? record.flag : false;
+    return MarketplaceContent_RefreshFromLookup(&record) ? record.flag : false;
 }

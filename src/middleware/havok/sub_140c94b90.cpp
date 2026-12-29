@@ -281,7 +281,7 @@ extern "C" void sub_140c94b90(
     __m128 dir = _mm_sub_ps(seg[1], seg[0]);  // rbp-0x70
     bool shared = false;  // rbp+0x108 (byte)
     int idx = 0;  // rbp+0xe8
-    const signed char* tbl = (const signed char*)DAT_141a1b1d8;
+    const signed char* tbl = (const signed char*)hkpCollideTriangleUtil_vertexToEdgeLut;
 
     if ((both & 7) != 7) {
         if (edgeMode != 0) {

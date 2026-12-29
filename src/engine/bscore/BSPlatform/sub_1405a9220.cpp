@@ -17,15 +17,15 @@ struct PtrVec;
 extern "C" unsigned char DAT_141b58020[];
 extern "C" long long DAT_1432049c0;
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
-extern "C" long long ReleaseSharedControlBlock_75800(void* a1);
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" long long ReleaseSharedControlBlock_75800(void* a1);  // 140575800
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" long long BNETRequester_StartRequest_f4380(void* a1, unsigned int a2, const void* a3, void* a4);  // 1405f4380
 extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_552b0(char* a1, char* a2, char* a3);  // 1412552b0
 extern "C" __int64 BSPlatform_BSBethesdaPlatform_UpdateContentPreference_55380(char* a1, char* a2, char* a3);  // 141255380
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
 namespace {
@@ -122,8 +122,8 @@ extern "C" char sub_1405a9220(Struct_140575800* entry /* src: GUESS (medium) */,
             s = str_Empty_19;
         {
             StrObj idStr(s);  // src: GUESS (medium)
-            vec.push_back((unsigned long long)sub_1405869a0(&idStr));
-            sub_1415bb460(3, &vec, 0xFFFFFFF8u);
+            vec.push_back((unsigned long long)FindMarketplaceContent(&idStr));
+            BSPlatform_DispatchListenerEvent(3, &vec, 0xFFFFFFF8u);
         }
     }
 

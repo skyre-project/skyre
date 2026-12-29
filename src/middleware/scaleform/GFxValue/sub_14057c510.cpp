@@ -24,13 +24,13 @@ extern "C" char DAT_143204d0d[];
 extern "C" char DAT_143204da0[];
 extern "C" char DAT_1418efa90[];
 
-extern "C" char sub_141253800(void* self, char dl);
+extern "C" char BSPlatform_BSBethesdaPlatform_ForceProdEnvironment(void* self, char dl);  // 141253800
 extern "C" void BSTArrayRecord0x40_Clear(void* self, char dl);  // 140575e30
 extern "C" long long BNetAccountMenu_SetDefaultEmail(void* self);  // 14057d510
 extern "C" void BNetLogin_LogOutIfLoggedIn();  // 14060f890
 extern "C" long long BNetAccountMenu_ShowLoginPage(unsigned int a);  // 14057d2a0
 extern "C" long long BSPlatform_BSBethesdaPlatform_ListUnacceptedLegalDocuments(void* self, void* fn);  // 141253d20
-extern "C" char sub_140992430(unsigned int a);
+extern "C" char IsLoginError(unsigned int a);  // 140992430
 extern "C" long long BNetAccountMenu_OnLoginError(unsigned int a);  // 14057bcb0
 extern "C" long long BNetAccountMenu_OnLoginFailedByType(unsigned int a);  // 14057c1b0
 extern "C" long long BNetAccountMenu_OnLegalDocuments(long long a1, long long a2, long long* a3);  // 14057d050
@@ -39,7 +39,7 @@ extern "C" void UIMessageQueue_AddMessage(char* self, void* src, int type, void*
 extern "C" long long sub_14057c510(long long a1, unsigned int a2) {
     unsigned int v2 = a2;
     if (a2 == 0) {
-        if (sub_141253800(g_pBSPlatform_BSBethesdaPlatform, 1)) {
+        if (BSPlatform_BSBethesdaPlatform_ForceProdEnvironment(g_pBSPlatform_BSBethesdaPlatform, 1)) {
             BNetLogin_LogOutIfLoggedIn();
             g_BNetAccountMenu_OnLoginAnswer_flag[0] = v2;
             return BNetAccountMenu_ShowLoginPage(0);
@@ -65,10 +65,10 @@ extern "C" long long sub_14057c510(long long a1, unsigned int a2) {
     }
     if (a2 == 0x5d) {
         g_BNetAccountMenu_OnLoginAnswer_flag_2[0] = 1;
-        return BNetAccountMenu_SetDefaultEmail(DAT_1420bb348);
+        return BNetAccountMenu_SetDefaultEmail(sDeveloperEmail_Bethesda_net);
     }
     if (a2 - 0x71 > 1) {
-        if (sub_140992430(a2))
+        if (IsLoginError(a2))
             return BNetAccountMenu_OnLoginFailedByType(v2);
         return BNetAccountMenu_OnLoginError(v2);
     }

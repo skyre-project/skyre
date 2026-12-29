@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1400f44d0_DAT_14324f418) == 0x18, "Struct_1400f44d0_
 
 extern "C" void* MovementAgentPathFollowerFlight_GetName();  // 141227ff0
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_a3560(long long param_1, long long* param_2, long long* param_3);  // 1407a3560
-extern "C" void sub_141220170(char c, void* a);
+extern "C" void MovementAgent_RegisterSaveType(char c, void* a);  // 141220170
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -55,7 +55,7 @@ extern "C" int sub_1400f44d0(void) {
     long long* v4 = (long long*)&DAT_143351058;
     BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)name, (long long*)&v4);
     DAT_143351058 = vtbl_141ac76f0;
-    sub_141220170((char)0xC, name);
+    MovementAgent_RegisterSaveType((char)0xC, name);
     return crt_atexit(sub_1417b74d0);
   } catch (...) {
     throw;

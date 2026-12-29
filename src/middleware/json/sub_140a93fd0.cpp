@@ -212,14 +212,14 @@ extern "C" void sub_140a93fd0(void* writerPtr /* src: GUESS (high) */, void* val
             AppendText(writer, DataOf(result), result->size);
             FreeString(&quoted);
 
-            const char* separator = writer->yamlCompatibilityEnabled ? DAT_141b584c0 : DAT_141b5b0e0;
+            const char* separator = writer->yamlCompatibilityEnabled ? str_ColonSpace : DAT_141b5b0e0;
             AppendText(writer, separator, CStrLen(separator));
 
             const char* keyBegin = DataOf(name);
             const char* keyEnd = keyBegin + name->size;
             void* child = Json_Value_find(value, keyBegin, keyEnd);
             if (!child)
-                child = DAT_14325a7f0;
+                child = Json_Value_nullRef;
             sub_140a93fd0(writer, child);
         }
         AppendBracket(&writer->document, '}');

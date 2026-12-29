@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 struct SkyrimVM;
 
-extern "C" int sub_1409da820(void*, void*, TESForm*);
+extern "C" int SkyrimVM_RemoveInventoryEventFilter(void*, void*, TESForm*);  // 1409da820
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" char DAT_1419ab9a0[];
 
@@ -18,7 +18,7 @@ extern "C" void sub_140a482d0(BSScript__Internal__VirtualMachine* self /* src: G
     if (filterSource) {
         void* filter = self->GetObjectHandlePolicy1();  // src: GUESS (low)
         void* filterData = (*(void* (**)(void*, unsigned int, void*))(*(char**)filter + 0x20))(filter, 0x3D, eventData);  // src: GUESS (low)
-        sub_1409da820(GameVM_pInstance, filterData, filterSource);
+        SkyrimVM_RemoveInventoryEventFilter(GameVM_pInstance, filterData, filterSource);
         return;
     }
     ((void (*)(void*, const char*, unsigned int, int))(*(BSScript__Internal__VirtualMachine_vtbl**)self)->PostErrorToLogger_2)(self, str_CannotRemoveANoneInventoryEventFilterFrom_copy3, flags, 2);

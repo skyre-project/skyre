@@ -71,11 +71,11 @@ static_assert(offsetof(ContentIdResolution, name) == 0x30 && sizeof(ContentIdRes
 
 extern "C" char DAT_14217bd60[];  // type descriptor of the request
 extern "C" void BSPlatform_LogOperationResult_Stripped(unsigned long long operation, long long error, const bnet::HttpResponseInfo* response);  // 1412b1ec0: does nothing
-extern "C" bool sub_1412b4de0(unsigned long long platform);  // IsSameKind: a file for the running platform
-extern "C" VersionRecord* sub_140ce7930(VersionRecord* self, int number);  // constructor
+extern "C" bool BSPlatform_IsForCurrentPlatform(unsigned long long platform);  // 1412b4de0: IsSameKind: a file for the running platform
+extern "C" VersionRecord* BSPlatform_ContentVersion_ctor(VersionRecord* self, int number);  // 140ce7930: constructor
 extern "C" VersionRecord* Rec_ctor_e7ac0(VersionRecord* self, const VersionRecord* other);  // 140ce7ac0: copy constructor
 extern "C" void FreeBlockAndNull_Member08(VersionRecord* self);  // 140ce7b10: destructor
-extern "C" bool sub_140ce7e10(VersionRecord* self, int number, const char* text);  // sets both
+extern "C" bool SetContentVersion(VersionRecord* self, int number, const char* text);  // 140ce7e10: sets both
 extern "C" clib::BSFixedString* BSFixedString_ctor_b0f90(clib::BSFixedString* self, const char* text);  // 140eb0f90: constructor
 extern "C" clib::BSFixedString* BSFixedString_ctor_b1040(clib::BSFixedString* self, const clib::BSFixedString* other);  // 140eb1040: copy constructor
 extern "C" void BSFixedString_Release(clib::BSFixedString* self);  // 140eb1100: BSFixedString::Release
@@ -112,7 +112,7 @@ __forceinline void CopyContentId(ContentData* self, const ContentData* other) {
 __forceinline void FindNewestVersion(const Mod* mod, VersionRecord* newest) {
     long long newestTime = 0;
     for (const ModFile* file = mod->filesFirst; file != mod->filesFirst + (mod->filesLast - mod->filesFirst); ++file) {
-        if (!sub_1412b4de0(file->platform))
+        if (!BSPlatform_IsForCurrentPlatform(file->platform))
             continue;
         VersionList versions = file->versions;
         size_t count = versions.Count();
@@ -123,7 +123,7 @@ __forceinline void FindNewestVersion(const Mod* mod, VersionRecord* newest) {
         for (const ModVersion* version = versions.first; version != versions.first + count; ++version) {
             if (newestTime < version->time) {
                 newestTime = version->time;
-                sub_140ce7e10(newest, (int)(version->time / usercontent::kTicksPerSecond), version->name.Get());
+                SetContentVersion(newest, (int)(version->time / usercontent::kTicksPerSecond), version->name.Get());
             }
         }
     }
@@ -145,7 +145,7 @@ __forceinline void AddResolution(BSTArray<ContentIdResolution>* resolutions, con
     ContentData contentId;
     BSPlatform_ContentId_ctor_5b430(&contentId, mod->contentId.Get());
     VersionRecord newest;
-    sub_140ce7930(&newest, 0);
+    BSPlatform_ContentVersion_ctor(&newest, 0);
     FindNewestVersion(mod, &newest);
     {
         // Retail builds the resolution from copies of the version and the id (its constructor takes them by value).

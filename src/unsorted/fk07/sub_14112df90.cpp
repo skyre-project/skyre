@@ -1,4 +1,4 @@
-// name: ClassifyDirectionVector  // src: GUESS (confidence: low) (maps a 3-float vector to codes 0..12 by thresholding each component at +/-0.1f)
+// name: hkpMoppDefaultAssembler::getSplitCode  // src: GUESS (confidence: high) (maps a split plane direction to one of thirteen split codes that go to addSplit)
 // sub_14112df90: classifies a 3-float direction vector (rdx) against +/-0.1f into codes 0..12
 #include <stdint.h>
 struct Opaque_14112df90_self;

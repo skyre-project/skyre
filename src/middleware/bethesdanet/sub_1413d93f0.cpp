@@ -100,7 +100,7 @@ extern "C" long long* sub_1413d93f0(long long* a1, unsigned long long a2, Catalo
         ((Struct_1413d93f0_ptr*)g1.ptr)->unk4C0 = a2;
         OutGuard og;
         bnet_UserRegistry_Find(&og.val, a2);
-        if (DAT_143359f80 == og.val.ptr) {
+        if (g_bnet_Catalog_NoSession == og.val.ptr) {
             bnet_MakeOperation_AndQueueCallback_d8600(a1, (Pending*)0x3000000000000LL, (__int64)&g1);
         } else {
             char* mem = g_bnet_ModDetails_dtor_pItem(0x23058);

@@ -2,6 +2,7 @@
 // sub_14135b720: vtable store, optional callback at +0x23030, member teardown, conditional sized free.
 #include "types/Struct_141328320.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141af5570[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
@@ -10,7 +11,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_14135b720(void* self, char flags) {
     Struct_141328320* p = (Struct_141328320*)self;
-    p->unk00 = DAT_141af5570;
+    p->unk00 = bnet_Mods_GetReleaseNotesRequest_Base_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&p->unk23030);
     if (fn)
         fn(p->unk23028);

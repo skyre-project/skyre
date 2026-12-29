@@ -17,7 +17,7 @@ extern "C" float DAT_1420baa88;
 extern "C" float DAT_1420baaa0;
 extern "C" float DAT_1420baa40;
 
-extern "C" long long sub_14093e4f0(void* ctx, void* params, float f);
+extern "C" long long Inventory3DManager_SetModelScreenPosition(void* ctx, void* params, float f);  // 14093e4f0
 
 extern "C" long long sub_140916a10() {
     float cornerParams[4];  // src: GUESS (low) array passed as params to sub_14093e4f0
@@ -35,5 +35,5 @@ extern "C" long long sub_140916a10() {
         cornerParams[0] = fCrafting3DItemPosX_Interface;
         cornerParams[1] = fCrafting3DItemPosY_Interface;
     }
-    return sub_14093e4f0(g_pInventory3DManager, cornerParams, f);
+    return Inventory3DManager_SetModelScreenPosition(g_pInventory3DManager, cornerParams, f);
 }

@@ -18,13 +18,13 @@ static_assert(sizeof(Struct_14063f130_lockOwner) == 0x8, "Struct_14063f130_lockO
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" long long BGSCreatedObjectManager_FindOrCreateCreatedObject(void* a, long long b, void* c, bool d);  // 140640850
-extern "C" TESForm* sub_140640050(void*, bool);
+extern "C" TESForm* MagicItemCreationHelpers_CreateNewEnchantment(void*, bool);  // 140640050
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 
 extern "C" EnchantmentItem* /* src: FO4_PDB */ sub_14063f130(Struct_14063e910* self /* src: GUESS (medium) */, Struct_140640850* arEffectDataA /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     Struct_14063f130_lockOwner* guard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&guard, &self->unkC8);
-    __int64 result = BGSCreatedObjectManager_FindOrCreateCreatedObject(&self->unk08, (__int64)arEffectDataA, (void*)sub_140640050, true);
+    __int64 result = BGSCreatedObjectManager_FindOrCreateCreatedObject(&self->unk08, (__int64)arEffectDataA, (void*)MagicItemCreationHelpers_CreateNewEnchantment, true);
     __int64 savedResult = result;  // src: GUESS (medium)
     Struct_14063f130_lockOwner* lockOwner = guard;  // src: GUESS (medium)
     if (lockOwner) {

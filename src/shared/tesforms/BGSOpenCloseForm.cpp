@@ -36,7 +36,7 @@ extern "C" __declspec(thread) void* bsa15_tlsPtr5f8;
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueSetOpenState(void* g, void* self, char a, char b);  // 140668b90
 extern "C" void TESObjectREFR_ClearAction(TESObjectREFR* self, int a);  // 1402e7ac0
-extern "C" void sub_1402e7a40(TESObjectREFR* self, int a);
+extern "C" void TESObjectREFR_SetAction(TESObjectREFR* self, int a);  // 1402e7a40
 struct NiControllerManager;
 extern "C" FixedStrings* FixedStrings_GetSingleton();  // 1401544f0
 extern "C" void PlayOpenCloseAnimHelper(TESObjectREFR* self, void* p, long long a, long long b, char c);  // 1401da760
@@ -83,7 +83,7 @@ bool BGSOpenCloseForm::SetOpenState(char openFlag /* src: GUESS (medium) */, cha
     if (openFlag == 0)
         TESObjectREFR_ClearAction(self, 4);
     else
-        sub_1402e7a40(self, 4);
+        TESObjectREFR_SetAction(self, 4);
     NiAVObject* linkState = self->Get3D2();  // src: GUESS (low) [retyped vcall TESObjectREFR: GUESS (confidence: medium), read off the code]
     NiControllerManager* linkList;  // src: GUESS (low)
     if (linkState != 0 && (linkList = (NiControllerManager*)linkState->controllers) != 0) {

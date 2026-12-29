@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_1408bae30_v1) == 0xD8, "Struct_1408bae30_v1 layout")
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
-extern "C" void sub_1408b8b40(void* a1);
+extern "C" void CombatBehaviorContextMelee_FinishedAttack(void* a1);  // 1408b8b40
 
 extern "C" __declspec(thread) char* tls_slot_6a0;
 
@@ -120,7 +120,7 @@ extern "C" void sub_1408bae30() {
         if (cmd.base) {
             target = (Opaque_1408bae30_v2*)(*cmd.base + cmd.offset);
         }
-        sub_1408b8b40(target);
+        CombatBehaviorContextMelee_FinishedAttack(target);
         CombatBehaviorThread_Ascend(tlsPtr->unk00);
     }
 }

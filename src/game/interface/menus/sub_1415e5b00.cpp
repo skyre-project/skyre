@@ -1,4 +1,4 @@
-// name: MenuLayout_ClearChildFlag0x800  // src: GUESS (confidence: low) (resolves a sizer child by index via sub_1415e56b0, then clears bit 0x800 in its +8 dword; the flag's)
+// name: UI_bottomBar::ShowButton  // src: GUESS (confidence: medium) (clears sizer item bit 0x800 of the n-th button; items with that bit are not drawn)
 // sub_1415e5b00: look up box-sizer child by index, clear flag 0x800 in its +8 dword; returns true on success
 #include "types/Struct_1415e56b0.h"
 #include "global_names.h"  // global names

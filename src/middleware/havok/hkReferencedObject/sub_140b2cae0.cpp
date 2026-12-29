@@ -51,7 +51,7 @@ extern "C" void sub_140b2cae0(hkbCharacterSetup* characterSetup, long long* para
         do {
             unsigned long long uVar6 = ((unsigned long long (*)(void*, void*, unsigned long long, void*))((void**)*(void**)param_2)[0x18 / 8])(param_2, animationName,
                                                                                                                                                ((unsigned long long*)characterStringData->retargetingSkeletonMapperFilenames.data)[index] & ~1ull, hkRootLevelContainerClass);
-            unsigned long long typeName = hkClass_getName(DAT_143270100);
+            unsigned long long typeName = hkClass_getName(hkaSkeletonMapperClass);
             for (Struct_140b2cae0_lVar8* prevObject = (Struct_140b2cae0_lVar8*)hkRootLevelContainer_findObjectByType(uVar6, typeName, 0); prevObject != 0;
                  prevObject = (Struct_140b2cae0_lVar8*)hkRootLevelContainer_findObjectByType(uVar6, typeName, (long long)prevObject)) {
                 int nameOrder = hkString_strCmp((unsigned long long)animationSkeleton->name._data & ~1ull,
@@ -69,7 +69,7 @@ extern "C" void sub_140b2cae0(hkbCharacterSetup* characterSetup, long long* para
                     self_->retargetingSkeletonMappers.size = self_->retargetingSkeletonMappers.size + 1;
                     hkReferencedObject_RemoveReference(prevObject);
                 }
-                typeName = hkClass_getName(DAT_143270100);
+                typeName = hkClass_getName(hkaSkeletonMapperClass);
             }
             ++index;
         } while (index < size);

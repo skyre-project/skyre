@@ -251,11 +251,11 @@ extern "C" int sub_141316430(int a1) {
     case 0x9A55C4F: return 0xB2;
     case 0x9A55D42: return 0x1B;
     default:
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 3)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 3) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 3) {
                 bnet_Log_BDK_Internal((void*)3, "GeoIdToCountryEnum: Unknown GeoId: %ld", a1);
             }
-            if (bnet_Logger_GoesToReport(3, g_bnet_ResultFromCoreError_int)) {
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkInternal)) {
                 bnet_ReportLog_bdk_internal((void*)3, "GeoIdToCountryEnum: Unknown GeoId: %ld", a1);
             }
         }

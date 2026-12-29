@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14042fa60_self) == 0xD8, "Struct_14042fa60_self layo
 extern "C" void (*PTR_FUN_142079500)();
 extern "C" long long BSResource_ID_ctor(void*, long long);  // 140ed3e80
 extern "C" bool BSResource_GlobalTree_LookupEntry(void*, long long, void*, unsigned char);  // 14042dd50
-extern "C" unsigned sub_14042fe60(void*, long long, long long, void*, unsigned, long long);
+extern "C" unsigned BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry(void*, long long, long long, void*, unsigned, long long);  // 14042fe60
 extern "C" unsigned long long sub_14042fa60(Struct_14042fa60_self* self /* src: GUESS (medium) */, long long name /* src: GUESS (low) */, Struct_140427d10* outPtr /* src: GUESS (low) */, unsigned char loadFlag /* src: GUESS (low) */, unsigned unk /* src: GUESS (low) */, Struct_140428120* extra /* src: GUESS (low) */) {
     char* cache = (char*)&self->unkD0;  // src: GUESS (medium) -- cache at obj+0xd0 per the header comment
     char nameBuf[16];  // src: GUESS (medium) -- scratch buffer for the name resolver
@@ -23,7 +23,7 @@ extern "C" unsigned long long sub_14042fa60(Struct_14042fa60_self* self /* src: 
     // sub_14042dd50 = BSResource::GlobalTree::LookupEntry
     if (!BSResource_GlobalTree_LookupEntry(cache, key, &handle, loadFlag)) return 1;
     // sub_14042fe60 = BSResource::EntryDB::AcquireCachedEntry
-    unsigned result = sub_14042fe60(cache, name, handle, outPtr, unk, (long long)extra);  // src: GUESS (medium)
+    unsigned result = BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry(cache, name, handle, outPtr, unk, (long long)extra);  // src: GUESS (medium)
     if (result == 6) PTR_FUN_142079500();
     return result;
 }

@@ -23,7 +23,7 @@ extern "C" char DAT_141b116f0[];
 
 extern "C" char* sub_141414f30(Struct_14134dc00* self, void* a2, void** a3) {
     bnet_Request_ctor_d39a0(self, 0x10, "/upgrade-token", 1, 0, 0);
-    self->unk00 = DAT_141b032b0;
+    self->unk00 = bnet_SessionUpgradeRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a3[0];
     self->unk23030 = a3[1];

@@ -106,7 +106,7 @@ extern "C" i64 DAT_14332fe68;
 extern "C" bool RemoveScabbard_237f0(long long* node);  // 1402237f0
 extern "C" __int64 Inventory3DManager_UnloadModel(Inventory3DManager* a1, __int64 a2);  // 14093eb20
 extern "C" void sub_14093f480(char* a1, __int64 a2, __int64 a3, void* a4, int a5, float a6);
-extern "C" void sub_14093f8d0(char* a1, unsigned int a2, unsigned int a3);
+extern "C" void BSTSmallArray_LoadedInventoryModel_7_DestroyItems(char* a1, unsigned int a2, unsigned int a3);  // 14093f8d0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float a2, float a3, float a4);  // 140ede280
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
@@ -290,11 +290,11 @@ void Inventory3DManager::AddLoadedModel(TESForm* src /* src: GUESS (low) */, TES
             if (cap >= 0)
                 bufField = *(char**)bufField;
             if (bufField) {
-                sub_14093f8d0((char*)&this->loadedModels, 0, 1);
+                BSTSmallArray_LoadedInventoryModel_7_DestroyItems((char*)&this->loadedModels, 0, 1);
                 this->loadedModelCount = 0;
             }
         } else {
-            sub_14093f8d0((char*)&this->loadedModels, idx, 1);
+            BSTSmallArray_LoadedInventoryModel_7_DestroyItems((char*)&this->loadedModels, idx, 1);
             int moveCount = this->loadedModelCount - (unsigned int)idx - 1;  // src: GUESS (medium)
             if (this->loadedModels.unk00 >= 0)
                 bufField = *(char**)bufField;

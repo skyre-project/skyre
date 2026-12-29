@@ -26,12 +26,12 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140dde7d0(Struct_140dde7d0_p* self, char flags) {
     Struct_140dde7d0_p* p = self;
-    p->unk00 = DAT_141a39ec8;
-    p->unk20 = DAT_141a39f10;
-    p->unk108 = DAT_141a39fb8;
+    p->unk00 = GASPrototype_GASDropShadowFilterObject_vftable;
+    p->unk20 = GASPrototype_GASDropShadowFilterObject_vftable_20;
+    p->unk108 = GASPrototype_GASDropShadowFilterObject_vftable_108;
     GASPrototypeBase_dtor((Rec*)&p->unk108);
-    p->unk00 = DAT_141a39dd8;
-    p->unk20 = DAT_141a39e20;
+    p->unk00 = GASDropShadowFilterObject_vftable;
+    p->unk20 = GASDropShadowFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)p);
     if (flags & 1) {
         if (!(flags & 4)) {

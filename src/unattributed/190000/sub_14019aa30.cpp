@@ -1,4 +1,4 @@
-// name: ClearRecordArray  // src: GUESS (confidence: low) (drains 16-byte records at self+8 via per-record call, frees the list, zeroes count at +0x2a8; caller)
+// name: BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,42>::HandleEntry,BSTSmallArrayHeapAllocator>::~BSTArray  // src: GUESS (confidence: high) (releases each 16-byte handle entry and frees the block; inline room for 42, member of the queued collections)
 // sub_14019aa30: conditionally drains an array of 16-byte records at a1+8, clears count at a1+0x2a8, then tail-calls sub_140ce0ca0.
 
 // Opaque_14019aa30_data: an object the code only passes on; src: SHAPE (class not known)

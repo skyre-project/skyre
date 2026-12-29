@@ -146,7 +146,7 @@ struct TextFormat_140dffb60 {  // GFxTextFormat; src: SCALEFORM_SDK (the class's
         said = other.said;
     }
     __forceinline ~TextFormat_140dffb60() {
-        if (font) sub_140d4fb80((gfx::FontHandle*)font);
+        if (font) GFxFontHandle_Release((gfx::FontHandle*)font);
         if (image) GRefCountNTSImpl_Release((gfx::ImageDesc*)image);
         link.Release();
         fontNames.Release();
@@ -154,7 +154,7 @@ struct TextFormat_140dffb60 {  // GFxTextFormat; src: SCALEFORM_SDK (the class's
 
     __forceinline bool Says(unsigned short what) const { return (said & what) != 0; }
     __forceinline void DropFont() {
-        if (font) sub_140d4fb80((gfx::FontHandle*)font);
+        if (font) GFxFontHandle_Release((gfx::FontHandle*)font);
         font = nullptr;
         said &= ~kFont;
     }
@@ -176,8 +176,8 @@ struct TextFormat_140dffb60 {  // GFxTextFormat; src: SCALEFORM_SDK (the class's
         add(object);
     }
     __forceinline void SetFont(FontHandle* other) {
-        Pass(other, [](FontHandle* it) { ++*it; }, [](FontHandle* it) { sub_140d4fb80((gfx::FontHandle*)it); });
-        if (font) sub_140d4fb80((gfx::FontHandle*)font);
+        Pass(other, [](FontHandle* it) { ++*it; }, [](FontHandle* it) { GFxFontHandle_Release((gfx::FontHandle*)it); });
+        if (font) GFxFontHandle_Release((gfx::FontHandle*)font);
         said |= kFont;
         font = other;
     }
@@ -251,7 +251,7 @@ char* GFxTextFormat::sub_140d8e400(GFxTextFormatRecord* src /* src: GUESS (high)
     if (s->unk30)
         ++*(int*)s->unk30;
     if (self->unk30)
-        ((void (*)(void* self))sub_140d4fb80)(self->unk30);
+        ((void (*)(void* self))GFxFontHandle_Release)(self->unk30);
     self->unk30 = s->unk30;
     self->unk38 = s->unk38;
     self->unk3C = s->unk3C;
@@ -278,7 +278,7 @@ void GFxTextFormat::InitByDefaultValues() {
     if (Bit16(self->unk42, 0xb)) {
         u64 len = GString_GetLength(&self->unk08);  // src: GUESS (medium) (length of the current font name)
         if (len != 0xf || StrNICmp(StrData((Struct_140dff030_StrData_s*)&self->unk08), "Times New Roman", len) != 0) {
-            if (self->unk30) ((void (*)(void*))sub_140d4fb80)(self->unk30);
+            if (self->unk30) ((void (*)(void*))GFxFontHandle_Release)(self->unk30);
             self->unk30 = 0;
             self->unk42 &= 0xf7ff;
         }
@@ -362,7 +362,7 @@ void GFxTextFormat::SetFontList(Struct_140cfea00* src /* src: GUESS (high) */) {
         if (nameKeyA != nameKeyB ||
             GString_CompareNoCase((const char*)((self->unk08 & ~3ull) + 0xc),
                                   (const char*)((src->unk00 & ~3ull) + 0xc)) != 0) {
-            if (self->unk30 != 0) ((void (*)(void* p))sub_140d4fb80)(self->unk30);
+            if (self->unk30 != 0) ((void (*)(void* p))GFxFontHandle_Release)(self->unk30);
             self->unk30 = 0;
             *flags = *flags & 0xf7ff;
         }

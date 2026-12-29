@@ -125,7 +125,7 @@ extern "C" void BSFixedString_ctor_b0f90(clib::BSFixedString* self, const char* 
 extern "C" void BSFixedString_ctor_b1040(clib::BSFixedString* self, const void* other);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* self);  // 140eb1100
 extern "C" void BSFixedString_assign_b11e0(clib::BSFixedString* self, const clib::BSFixedString* other);  // 140eb11e0
-extern "C" bool sub_141169810(const UI* ui);
+extern "C" bool UI_IsOnlyCustomRendering(const UI* ui);  // 141169810
 extern "C" void UI_GetTopMenu(UI* ui, IMenu** menu, int maxDepth);  // 141169b40
 extern "C" void sub_14116b9c0(UI* ui, const UIMessage* message);
 extern "C" bool UI_GetMenuOpen_6ba60(UI* ui, IMenu* menu, IMenu*** position);  // 14116ba60
@@ -268,7 +268,7 @@ __forceinline void Announce(UI* ui, const UIMessage* message, bool isOpening, co
         BSTEventSource_ProcessPendingListeners(&ui->__vftable_BSTEventSource_, &modeChange);
         BSFixedString_Release(&modeChange.menuName);
     }
-    const CustomRenderingEvent rendering = {sub_141169810(ui)};
+    const CustomRenderingEvent rendering = {UI_IsOnlyCustomRendering(ui)};
     if (rendering.isOnlyCustomRendering != before.isOnlyCustomRendering)
         BSTEventSource_FlushPendingChanges(&ui->__vftable_BSTEventSource__B8, &rendering);
     BSFixedString_Release(&openClose.menuName);
@@ -431,7 +431,7 @@ __forceinline void PassDown(UI* ui, IMenu* target, UIMessage* message) {
 }
 
 __forceinline void Dispatch(UI* ui, UIMessage* message) {
-    const Before before = {ui->numPausesGame != 0, sub_141169810(ui)};
+    const Before before = {ui->numPausesGame != 0, UI_IsOnlyCustomRendering(ui)};
     MenuPointer target;
     FindTarget(ui, message->menu, &target);
     if (target.menu || message->type == kShow) {

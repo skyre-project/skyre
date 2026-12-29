@@ -3,6 +3,7 @@
 // sub_140b1ecb0 -- copy one animation-graph variable value between the two value sets, by value type (bool/bitfield/int/float/ref/quat)
 #include "types/Struct_140aff450.h"
 #include "mem_tag_ref_rwlock_havok_alloc.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140b1ecb0_unk10_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -172,14 +173,14 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
                 hkString_memSet((long long)l12, 0, u8);
                 l12->unk08 = u8;
                 l12->unk0A = 1;
-                long long* p1 = DAT_143270908;
-                long long l9 = *DAT_143270908;
+                long long* p1 = hkSingleton_hkTypeInfoRegistry_s_instance;
+                long long l9 = *hkSingleton_hkTypeInfoRegistry_s_instance;
                 u13 = hkClass_getName(u13);
                 (*(void (**)(void*, long long, long long))(l9 + 0x20))(p1, (long long)l12, u13);
                 hkbVariableValueSet_setObject(unk18, variableIndex, (long long)l12);
                 hkReferencedObject_RemoveReference(l12);
             }
-            long long* p1 = DAT_143270910;
+            long long* p1 = hkSingleton_hkVtableClassRegistry_s_instance;
             unk18 = ((long long*)(((Struct_140b1ecb0_lVar17*)unk18)->unk30))[(long long)((int*)(((Struct_140b1ecb0_lVar17*)unk18)->unk10))[(long long)variableIndex]];
             long long u13 = hkClass_getName(o->unk08);
             long long u14 = (*(long long (**)(void*, long long))(*p1 + 0x20))(p1, unk18);

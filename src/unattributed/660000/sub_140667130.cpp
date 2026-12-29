@@ -1,4 +1,4 @@
-// name: TaskQueueInterface::RunQueuedTasks  // src: GUESS (confidence: low) (marks the thread as the one that runs tasks, then pops and runs them until the queue is empty)
+// name: TaskQueueInterface::RunQueuedTasks  // src: GUESS (confidence: high) (Resets the task buffer, then pops and runs every task of the queue; called on TaskQueueInterface's instance)
 // Runs every task in the queue. The buffer that new tasks are written to starts over at its beginning.
 #include "bs_spin_lock.h"
 #include "global_names.h"  // global names

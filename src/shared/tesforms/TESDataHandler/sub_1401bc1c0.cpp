@@ -140,11 +140,11 @@ extern "C" void TESObjectREFR_SetRefPersists(TESObjectREFR* reference, char isPe
 extern "C" char TESObjectREFR_MustRefPersist(TESObjectREFR* reference);  // 1402e4c00: whether its kind is always persistent
 extern "C" bool TESObjectREFR_MustBeVisibleDistant(TESObjectREFR* reference);  // 1402e4990
 extern "C" void sub_1402e49f0(TESForm* form, char set);
-extern "C" void sub_1401e6230(TESObjectREFR* reference, bool isOff);
+extern "C" void TESForm_SetFireOff(TESObjectREFR* reference, bool isOff);  // 1401e6230
 extern "C" void TESForm_SetInGameFormFlags(TESForm* form, unsigned short flags, bool set);  // 1401e6b60: SetInGameFormFlags
 extern "C" bool BGSDestructibleObjectForm_IsDestructible(TESBoundObject* form);  // 1401d3420: IsDestructible
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* reference, const float* position);  // 1402f0ef0: SetPosition
-extern "C" void sub_14017fcd0(TESObjectREFR* reference, void* model, bool unk);  // Set3D with a lock
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* reference, void* model, bool unk);  // 14017fcd0: Set3D with a lock
 extern "C" unsigned char TES_IsCellLoaded(TES* world, TESObjectCELL* cell, char unk);  // 1401a2200: whether the cell is loaded
 extern "C" void TESObjectREFR_RefreshInventoryScripts(TESObjectREFR* reference);  // 1402e7400
 extern "C" void bhkNiCollisionObject_ResetSim(void* model, unsigned char isEnabled);  // 14106b550: collision
@@ -154,7 +154,7 @@ extern "C" void AIProcess_Set3DUpdateFlag(AIProcess* process, int updateFlags); 
 extern "C" bool Actor_HasEditorLocation(Actor* actor);  // 1406768c0
 extern "C" bool TESActorBaseData_IsLeveledBase(void* actorBaseData);  // 1401dcb60: its template is a leveled list
 extern "C" TESNPC* Actor_GetActorBase(Actor* actor);  // 14069dcd0: the actor's base form
-extern "C" void sub_1406a0380(Actor* actor, bool set);
+extern "C" void Actor_SetNotShowOnStealthMeter(Actor* actor, bool set);  // 1406a0380
 extern "C" unsigned* Projectile_Launch(unsigned* handle, ProjectileRequest* request);  // 1407f9300: Projectile::Launch
 extern "C" void Projectile_LaunchData_dtor(void* request);  // 1407f71a0: Projectile::LaunchData's destructor
 extern "C" TESObjectREFR* Hazard_Spawn(HazardRequest* request);  // 1407edab0: Hazard::Create
@@ -350,7 +350,7 @@ __forceinline void PrepareCharacter(Actor* actor) {
         actor->CalculateGuard();
         actor->CalculateMount();
         const bool isSet = Actor_GetActorBase(actor) && (*(const unsigned*)&Actor_GetActorBase(actor)->actorData & kDoesntAffectStealthMeter);
-        sub_1406a0380(actor, isSet);
+        Actor_SetNotShowOnStealthMeter(actor, isSet);
     }
     actor->CreateMovementController();
 }
@@ -361,7 +361,7 @@ __forceinline bool IsMarkerWithoutModel(const TESForm* form) {
 }
 
 __forceinline void InitInventory(TESObjectREFR* reference) {
-    if (reference->GetCalcLevel())  // really: the container of the base form
+    if (reference->GetContainer())  // really: the container of the base form
         reference->InitInventoryIfRequired(false);
 }
 
@@ -372,7 +372,7 @@ __forceinline void SetForcedPersistent(TESObjectREFR* reference) {
 
 // Outside of every cell that exists, the world space keeps the reference in its own cell.
 __forceinline void AddToWorld(TESObjectREFR* reference, TESWorldSpace* world, bool isNew) {
-    sub_14017fcd0(reference, nullptr, false);
+    TESObjectREFR_TrySet3D(reference, nullptr, false);
     TESObjectREFR_SetRefPersists(reference, 1);
     if (isNew)
         SetForcedPersistent(reference);
@@ -398,7 +398,7 @@ __forceinline void PlaceModel(TESObjectREFR* reference, NiAVObject* model) {
 __forceinline void AddToCell(TESObjectREFR* reference, TESObjectCELL* cell, const TESForm* form, bool isPersistent, bool isNew) {
     if (TES_IsCellLoaded(g_tes, cell, 0) && IsMarkerWithoutModel(form)) {
         auto* memory = (BSFadeNode*)MemoryManager_Allocate_0b9f0(0x158);
-        sub_14017fcd0(reference, memory ? memory->Construct_1414e5a20() : nullptr, true);
+        TESObjectREFR_TrySet3D(reference, memory ? memory->Construct_1414e5a20() : nullptr, true);
     }
     reference->SetParentCell(cell);
     InitInventory(reference);
@@ -476,7 +476,7 @@ extern "C" unsigned* sub_1401bc1c0(TESDataHandler* /*self*/, unsigned* result, T
             reference = MakeReference(form, primitive, linkedRoom);
             const bool staysPersistent = isPersistent || TESObjectREFR_MustRefPersist(reference);
             if (form->formType == kLight)
-                sub_1401e6230(reference, (((Struct_1401bc1c0_form*)form)->unkEC & kOffByDefault) != 0);
+                TESForm_SetFireOff(reference, (((Struct_1401bc1c0_form*)form)->unkEC & kOffByDefault) != 0);
             PutReference(reference, form, place, staysPersistent, true);
             if (clearsFlag)
                 reference->formFlags &= ~kUnkFlag;

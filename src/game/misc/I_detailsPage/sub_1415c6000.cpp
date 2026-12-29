@@ -57,7 +57,7 @@ extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsig
 extern "C" unsigned long long* std_string_append_14530(void* self, const char* ptr, unsigned long long count);  // 140114530
 extern "C" long long std_vector_EmplaceReallocate_2f9c0(void* vec, void* pos, void** val);  // 14012f9c0
 extern "C" long long UI_DialogYesNo_InitChildWidgets(void* self, void* f1, const void* s, void* f2, void* f3);  // 1415e8080
-extern "C" void sub_1415c5530(void* self);
+extern "C" void I_detailsPage_OnPromptDeclined(void* self);  // 1415c5530
 extern "C" void sub_1415c55a0(void* self);
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
@@ -127,7 +127,7 @@ extern "C" long long sub_1415c6000(Struct_1415c6000_owner* owner /* src: GUESS (
 
     dialogPos = _mm_load_si128((const __m128i*)kVec4_1320_630_2520_1530);
     yesCallbacks[0] = std_detailsPage_Ptr_void_vftable;
-    yesCallbacks[1] = (void*)sub_1415c5530;
+    yesCallbacks[1] = (void*)I_detailsPage_OnPromptDeclined;
     yesCallbacks[2] = owner;
     yesCallbacks[7] = yesCallbacks;
     noCallbacks[0] = std_detailsPage_Ptr_void_vftable;

@@ -12,7 +12,7 @@ struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSResource_DAP_Allocate(unsigned int size);  // 140ecf950
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
-extern "C" long long* sub_14050a3c0(void* table, const void* key, void* tombstone);
+extern "C" long long* BSResource_EntryDB_BGSBtoDB_DBTraits_FindEntrySlot(void* table, const void* key, void* tombstone);  // 14050a3c0
 extern "C" void BSTScatterTable_Rehash_09b80(void* table);  // 140509b80
 
 extern "C" char DAT_1420b3328[];
@@ -90,7 +90,7 @@ extern "C" Node* sub_1405074e0(Table* table /* src: GUESS (medium) */, const Key
             continue;
         }
 
-        Node** slot = (Node**)sub_14050a3c0(table, key, g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode);
+        Node** slot = (Node**)BSResource_EntryDB_BGSBtoDB_DBTraits_FindEntrySlot(table, key, g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode);
         if (slot) {
             Node* existing = *slot;
             uint32_t isTombstone = (existing == (Node*)g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode);

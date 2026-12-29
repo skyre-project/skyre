@@ -1,4 +1,4 @@
-// name: ReleaseObjectWithDeleteFlags  // src: GUESS (confidence: low) (flags bit 0 gates a free of self with size 0x20 via heap/vtable dispatch, so it is a scalar-deleting)
+// name: hkpCompressedMeshShapeBuilder::MappingTree::DeletingDtor  // src: GUESS (confidence: medium) (destroys the two child trees, then frees 0x20 bytes; the shape builder deletes its mapping tree so)
 // sub_1410ebd60: flag-driven post-process of object a1 (TLS-vtable dispatch or sub_141177a80), returns a1
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"

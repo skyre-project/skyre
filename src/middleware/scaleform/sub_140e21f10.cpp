@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140e21f10_a1) == 0x70, "Struct_140e21f10_a1 layout")
 }
 
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
-extern "C" void sub_140e636a0(char* a, float f);
+extern "C" void GCompoundShape_SetCurveTolerance(char* a, float f);  // 140e636a0
 extern "C" void GFxPathData_PathsIterator_AddForTessellation(void* ctx, char* a2);  // 140e25d80
 
 namespace {
@@ -44,7 +44,7 @@ struct Ctx {
 extern "C" unsigned int sub_140e21f10(Struct_140e21f10_a1* self, Struct_140e21f10_a2* out /* src: GUESS (medium) */, float tolerance) {
     Ctx c;
     GCompoundShape_ctor((char*)out);
-    sub_140e636a0((char*)out, tolerance);
+    GCompoundShape_SetCurveTolerance((char*)out, tolerance);
     out->unk68 = (self->unk38 >> 3) & 1;
     c.a1 = (char*)self;
     c.q28 = self->unk58;

@@ -492,7 +492,7 @@ static_assert(sizeof(Struct_14088d8b0_hash_table) == 0x38, "Struct_14088d8b0_has
 }
 extern "C" float DAT_141b5be6c;
 extern "C" char DAT_1420b9e90[];
-extern "C" bool sub_140856750(void* a1);
+extern "C" bool CombatState_CheckTargetEngaged(void* a1);  // 140856750
 namespace {
 struct HashNode {
     void* key;
@@ -626,7 +626,7 @@ extern "C" float DAT_1420a3010;
 extern "C" float DAT_1420a3028;
 extern "C" float Actor_GetHeadTrackConeAngle(Actor* a1);  // 1406a4150
 extern "C" bool Actor_CanSpeakVoiceLine(char* a1);  // 1406cbbf0
-extern "C" unsigned int sub_1406d9250(char* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* a1);  // 1408b4860
 extern "C" unsigned char CombatBehaviorContextMagic_CheckRange(char* a);  // 1408b49e0
 extern "C" unsigned char CombatBehaviorContextMagic_CheckDetection(CombatBehaviorTreeNodeObjectBase* a1);  // 1408b4a00
@@ -1277,7 +1277,7 @@ found:
     if (AITimer_fTimer - *value_ptr >= kFloat_5_copy2) {
         Struct_14088d8b0_flags_obj* flags_obj = timer_ctx->unk70;  // src: GUESS (low) object carrying state flags
         if (flags_obj != nullptr && test_bit(flags_obj->unk3C, 7)) {
-            if (sub_140856750(timer_ctx->unk08)) {
+            if (CombatState_CheckTargetEngaged(timer_ctx->unk08)) {
                 if (!test_bit(flags_obj->unk3C, 5)) {
                     // Timer fired with the clear-flag unset: ascend the current combat thread (CombatBehaviorThread_AscendCurrent).
                     CombatBehaviorAccessors_Fail(nullptr, nullptr);
@@ -1347,7 +1347,7 @@ void CombatBehaviorThread::Update() {
             {
                 HandleEntry helperEntry = GetHandleEntry((Struct_1408731b0_GetHandleEntry_tlsObj*)tlsSlot->unk6A0);  // src: GUESS (medium)
                 RefPair helperGuard(helperEntry);  // src: GUESS (medium)
-                if (!sub_1406d9250(helperGuard.ptr)) {
+                if (!Actor_GetCurrentVoiceState(helperGuard.ptr)) {
                     ok = CombatBehaviorContextMagic_CheckStartCast(target);
                 }
             }
@@ -1414,7 +1414,7 @@ void CombatBehaviorThread::TryAscend() {
         guardTarget = outObj;
         obj = outObj;
     }
-    unsigned int ret = ((unsigned int (*)(char* obj /* src: GUESS (low) */))sub_1406d9250)(obj);  // src: GUESS (low)
+    unsigned int ret = ((unsigned int (*)(char* obj /* src: GUESS (low) */))Actor_GetCurrentVoiceState)(obj);  // src: GUESS (low)
     bool succeeded = (ret == 0);  // src: GUESS (medium)
     {
         // Releases the handle's refcount on scope exit

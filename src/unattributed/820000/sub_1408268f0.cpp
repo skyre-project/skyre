@@ -21,7 +21,7 @@ struct Struct_1408268f0_elem2 {
 };
 static_assert(sizeof(Struct_1408268f0_elem2) == 0x20, "Struct_1408268f0_elem2 layout");
 }
-extern "C" void sub_14082a100();
+extern "C" void CompareCombatInventoryItems();  // 14082a100
 extern "C" void QuickSortPointerArray_2a320(void* arr, void* cmp, unsigned int zero, unsigned int last);  // 14082a320
 
 extern "C" void sub_1408268f0(Struct_1408268f0_self* self) {
@@ -37,7 +37,7 @@ extern "C" void sub_1408268f0(Struct_1408268f0_self* self) {
             idx++;
             elem2->unk18 = value;
         }
-        void (*sort_cmp)() = sub_14082a100;  // src: GUESS (low) comparator passed to the sort
+        void (*sort_cmp)() = CompareCombatInventoryItems;  // src: GUESS (low) comparator passed to the sort
         if (count > 1)
             QuickSortPointerArray_2a320((char*)group_count - 0x10, &sort_cmp, 0, count - 1);  // sort the element array when more than one entry
         group_count += 6;

@@ -6,7 +6,7 @@
 struct TESModel;
 struct TESModelDB__TESQueuedHandles;
 extern "C" char* BSAutoQueuedResourceCollection_arrow_52160(BSAutoQueuedResourceCollection* self /* src: GUESS (medium) */);  // 140152160
-extern "C" void sub_1401d1790(TESModelDB__TESQueuedHandles* self /* src: GUESS (medium) */, TESModel* obj /* src: GUESS (medium) */, void* record /* src: GUESS (medium) */);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(TESModelDB__TESQueuedHandles* self /* src: GUESS (medium) */, TESModel* obj /* src: GUESS (medium) */, void* record /* src: GUESS (medium) */);  // 1401d1790
 
 extern "C" void sub_1401533c0(_A0x569cf5d7__PreloadModelsVisitor* self /* src: GUESS (medium) */, TESModel* obj /* src: GUESS (medium) */) {
     if (obj) {
@@ -16,6 +16,6 @@ extern "C" void sub_1401533c0(_A0x569cf5d7__PreloadModelsVisitor* self /* src: G
         record[1] = 3;
         record[2] = 0x1010001;
         void** handle = (void**)BSAutoQueuedResourceCollection_arrow_52160(child);  // src: GUESS (low) returned pointer to a slot
-        sub_1401d1790((TESModelDB__TESQueuedHandles*)*handle, obj, record);
+        TESModelDB_TESQueuedHandles_AddRequest((TESModelDB__TESQueuedHandles*)*handle, obj, record);
     }
 }

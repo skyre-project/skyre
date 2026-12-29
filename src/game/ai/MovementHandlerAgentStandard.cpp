@@ -40,13 +40,13 @@ struct Struct_1412351c0_vtbl {
 static_assert(sizeof(Struct_1412351c0_vtbl) == 0x10, "Struct_1412351c0_vtbl layout");
 }
 extern "C" long long DAT_143350a00;
-extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_ctor_d25d0(void*);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" char* ZeroInit_0x78(void* ctx /* src: GUESS (low) */);
-extern "C" void EmptyDtor(void* self);
-extern "C" void* sub_141236cd0(void);
-extern "C" char sub_141236380(void*, void*);
-extern "C" char sub_141236100(void*, void*, void*);
+extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_ctor_d25d0(void*);  // 1411d25d0
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" char* ZeroInit_0x78(void* ctx /* src: GUESS (low) */);  // 141218830
+extern "C" void EmptyDtor(void* self);  // 141218890
+extern "C" void* BSTSingletonImplicit_QInstance_36cd0(void);  // 141236cd0
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildSelectionData(void*, void*);  // 141236380
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildCorrectionData(void*, void*, void*);  // 141236100
 // AIProcess_ApplyRotatedOffsetPose
 namespace {
 struct G22 {
@@ -62,9 +62,9 @@ struct G23 {
 struct Opaque_1412356c0_arg4;
 // Opaque_1412356c0_outRecord: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1412356c0_outRecord;
-extern "C" void IMovementState_GetRotation(void* obj, void* mat3);
-extern "C" void NiMatrix3_FromEulerAnglesZXY(void* mat3, float, float, float);
-extern "C" bool NiMatrix3_ToEulerAnglesZXY(void* mat3, void* out0, void* out1, void* out2);
+extern "C" void IMovementState_GetRotation(void* obj, void* mat3);  // 1411d66a0
+extern "C" void NiMatrix3_FromEulerAnglesZXY(void* mat3, float, float, float);  // 140edf900
+extern "C" bool NiMatrix3_ToEulerAnglesZXY(void* mat3, void* out0, void* out1, void* out2);  // 140edf800
 extern "C" unsigned int sub_141218bc0(void* a3, void* a2, void* pos, void* ang);
 namespace {
 // Struct_141236380_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -91,12 +91,12 @@ struct Struct_141236380_record {
 };
 static_assert(sizeof(Struct_141236380_record) == 0x50, "Struct_141236380_record layout");
 }
-extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float z, float x, float y, void* out9);
-extern "C" float MovementUtils_ComputeAngleBetweenVectors(void* a, void* b);
+extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float z, float x, float y, void* out9);  // 14120e350
+extern "C" float MovementUtils_ComputeAngleBetweenVectors(void* a, void* b);  // 14120e620
 extern "C" char DAT_1420d4aa8[];
 extern "C" char DAT_14331c458[];
 
-// sub_1412351c0  name: MovementHandlerAgentStandard::LoadGame  // src: FO4_PDB (?LoadGame@MovementHandlerAgentStandard@@UEAAXAEAVBSPathingStreamRead@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 2.4 above the next one)
+// sub_1412351c0  name: MovementSelectIdleUtils_PlayLargeDeltaIdle  // src: GUESS (confidence: medium) (builds the selection data, picks an idle for the large movement and plays it)
 // sub_1412351c0: visitor dispatch over a vtable object; returns success flag (v5).
 unsigned char MovementHandlerAgentStandard::LoadGame(void** visitor /* src: GUESS (medium) */) {
     SKD_FN(1412351c0);
@@ -123,11 +123,11 @@ unsigned char MovementHandlerAgentStandard::LoadGame(void** visitor /* src: GUES
     _mm_store_ps((float*)(query + 0x30), _mm_setzero_ps());
     ((Struct_1412351c0_query*)query)->unk40 = 0;
     ((Struct_1412351c0_query*)query)->unk48 = 0;
-    if (sub_141236380(self, query)) {
+    if (MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildSelectionData(self, query)) {
         Struct_1412351c0_vtbl_2* vtbl = (Struct_1412351c0_vtbl_2*)*visitor;  // src: GUESS (medium) vtable of visitor
-        Opaque_141234f40_cdata* ctx = (Opaque_141234f40_cdata*)sub_141236cd0();  // src: GUESS (low)
+        Opaque_141234f40_cdata* ctx = (Opaque_141234f40_cdata*)BSTSingletonImplicit_QInstance_36cd0();  // src: GUESS (low)
         if ((*(unsigned char (**)(void*, void*, void*, void*))vtbl->unk08)(visitor, query, ctx, path)) {
-            success = sub_141236100(self, path, ctx23);  // src: GUESS (low)
+            success = MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildCorrectionData(self, path, ctx23);  // src: GUESS (low)
             if (success)
                 (*(void (**)(void*, void*, void*, long long))((char*)*visitor + 0x18))(visitor, strBlock, ctx23, base + 0x28);
             else
@@ -137,10 +137,10 @@ unsigned char MovementHandlerAgentStandard::LoadGame(void** visitor /* src: GUES
     return success;  // src: GUESS (low)
 }
 
-// sub_141236100  name: MovementHandlerAgentStandard::AIProcess_ApplyRotatedOffsetPose  // src: GUESS (confidence: low) (rotates ctx offset by object matrix, multiplies by angle-built matrix, extracts angles, forwards to )
+// sub_141236100  name: MovementSelectIdleUtils::LargeDeltaIdleSelectorControls::BuildCorrectionData  // src: GUESS (confidence: medium) (Second selector step: turns offset and angles into world space and fills the MovementCorrection passed to PlayIdle)
 // Transforms a position by the object's rotation matrix, derives the euler-style angles of (R2 * R1)
 // and forwards (position', angles) to the pose setter sub_141218bc0(a3, a2, ...). Always returns 1.
-char MovementHandlerAgentStandard::AIProcess_ApplyRotatedOffsetPose(void* target__p, void* owner__p) {
+char MovementHandlerAgentStandard::BuildCorrectionData(void* target__p, void* owner__p) {
     SKD_FN(141236100);
     Struct_141236100* self /* src: GUESS (low) */ = (Struct_141236100*)this;
     Opaque_1412356c0_outRecord* target /* src: GUESS (low) */ = (Opaque_1412356c0_outRecord*)target__p;
@@ -173,12 +173,12 @@ char MovementHandlerAgentStandard::AIProcess_ApplyRotatedOffsetPose(void* target
     return 1;
 }
 
-// sub_141236380  name: MovementHandlerAgentStandard::PathSegment_FillLinkRecord  // src: GUESS (confidence: low) (fills a type-2 record from segment end-points, a basis matrix via RotationMatrixToEuler, and a degen)
+// sub_141236380  name: MovementSelectIdleUtils::LargeDeltaIdleSelectorControls::BuildSelectionData  // src: GUESS (confidence: medium) (First selector step: fills the 0x4C IdleSelectionMovementData, kind 2, handed to SelectIdle)
 // sub_141236380: fills a navigation/path-link record (a2) from a segment descriptor (a1): the segment's
 // end-point vectors (a1[2], a1[4]), the object's extra value (vtable +0x30), a basis built from a1[3]
 // and the transformed vector. Returns 0 when the segment is degenerate (no extent and equal-length
 // end-points), 1 once the record has been filled.
-char MovementHandlerAgentStandard::PathSegment_FillLinkRecord(void* record__p) {
+char MovementHandlerAgentStandard::BuildSelectionData(void* record__p) {
     SKD_FN(141236380);
     Struct_141236100* segment /* src: GUESS (medium) */ = (Struct_141236100*)this;
     Struct_141236380_record* record /* src: GUESS (medium) */ = (Struct_141236380_record*)record__p;

@@ -34,12 +34,12 @@ extern "C" void sub_14057fe00();
 extern "C" void EmptyFunction_80650();  // 140580650
 extern "C" void MarketplaceContentCollection_ResolveLocalizedKeys(PtrVec* a1);  // 140580660
 extern "C" void sub_1405808d0();
-extern "C" void sub_140581b00(char a1, unsigned int a2);
+extern "C" void BSPlatform_DispatchBoolEvent(char a1, unsigned int a2);  // 140581b00
 extern "C" unsigned long long std_vector_BSString_EmplaceReallocate(unsigned long long* a1, char** a2, char** a3);  // 140581fb0
 extern "C" bool MarketplaceDataProducer_HandleCommand(void* self, unsigned int cmd, PtrVec* args);  // 140591080
 extern "C" unsigned int GetSetting_bCheckForMissingContentOnStartup_Gameplay();  // 140623d80
 extern "C" void SetSetting_bCheckForMissingContentOnStartup_Gameplay(unsigned char a);  // 140623d90
-extern "C" void sub_14095b0d0(char a1);
+extern "C" void SetMenuMusicEnabled(char a1);  // 14095b0d0
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" void ControlMap_SetTextEntryMode(char* self, bool a2);  // 140cefd60
@@ -148,19 +148,19 @@ extern "C" void sub_1405802c0(unsigned int command /* src: GUESS (medium) */, Pt
     case 0x24:
     case 0x25:
         if (command == 0x22) {
-            sub_140581b00(bMusicOn_CreationsMenu, 0x11);
+            BSPlatform_DispatchBoolEvent(bMusicOn_CreationsMenu, 0x11);
         } else if (command == 0x23) {
             bool b = **inputs->begin != 0;
             bMusicOn_CreationsMenu = b;
-            sub_14095b0d0(b);
-            sub_140581b00(bMusicOn_CreationsMenu, 0x11);
+            SetMenuMusicEnabled(b);
+            BSPlatform_DispatchBoolEvent(bMusicOn_CreationsMenu, 0x11);
         } else if (command == 0x24) {
             unsigned char r = GetSetting_bCheckForMissingContentOnStartup_Gameplay();
-            sub_140581b00(r, 0x12);
+            BSPlatform_DispatchBoolEvent(r, 0x12);
         } else if (command == 0x25) {
             SetSetting_bCheckForMissingContentOnStartup_Gameplay(**inputs->begin != 0);
             unsigned char r = GetSetting_bCheckForMissingContentOnStartup_Gameplay();
-            sub_140581b00(r, 0x12);
+            BSPlatform_DispatchBoolEvent(r, 0x12);
         }
         return;
     case 0x40:

@@ -1,4 +1,4 @@
-// name: LookupStringKeyValue  // src: GUESS (confidence: low) (builds a std::string from a C string, does a map lower_bound walk on the global tree, returns the ma)
+// name: FindMarketplaceItem  // src: GUESS (confidence: medium) (std::map lookup by id text giving the shared MarketplaceItem; 1415d0a20 and GetOrCreate use the same map)
 // sub_1415e2970 -- look a name up in the global std::map<std::string, uint64> (head node
 // DAT_14369ae40; node: left +0, parent +8, right +0x10, isnil byte +0x19, key string +0x20, value
 // +0x40): builds a std::string key from the C string held at *name (a null handle uses the shared empty

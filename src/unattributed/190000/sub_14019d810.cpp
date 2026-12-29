@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) int boot_tls2a08;
 
-extern "C" int* sub_140664910(void* rec);
+extern "C" int* MemoryLevelManager_ctor(void* rec);  // 140664910
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -18,7 +18,7 @@ extern "C" void* sub_14019d810() {
         if (PlayerCharacter_PositionPlayerExterior_guard > boot_tls2a08) {
             crt_Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
             if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
-                sub_140664910(PlayerCharacter_PositionPlayerExterior_static_data);
+                MemoryLevelManager_ctor(PlayerCharacter_PositionPlayerExterior_static_data);
                 crt_atexit(dtor_14173e920);
                 crt_Init_thread_footer(&PlayerCharacter_PositionPlayerExterior_guard);
             }

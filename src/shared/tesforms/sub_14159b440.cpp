@@ -1,4 +1,4 @@
-// name: TESForm::UpdateSystemStatusFlag  // src: GUESS (confidence: low) (queries BSWin32SystemUtility, stores flag-or-result byte at obj+0x10, returns the check result)
+// name: BSSaveDataRequest::SetIgnoreMissingContent  // src: GUESS (confidence: medium) (sets byte +0x10, which the load handler combines with the missing-content dialogue setting being off)
 // sub_14159b440: calls sub_141598ef0, then sub_141599440(result); stores 1 at obj+0x10 when the check succeeds, else flag.
 #include "types/BSWin32SystemUtility.h"
 struct BSWin32SystemUtility;

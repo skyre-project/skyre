@@ -26,7 +26,7 @@ extern "C" void bnet_CriticalSection_Unlock(void* lock);  // 1412ed4a0: LeaveCri
 
 static __forceinline long long RequestChunk(FileChunk* self, void* buffer, size_t size) {
     if (self->isChunkRequested) {
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1,
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1,
                   "GetNextChunk called on FileChunk that already has chunk requested (m_chunkRequested=true)");
         return kAlreadyRequested;
     }

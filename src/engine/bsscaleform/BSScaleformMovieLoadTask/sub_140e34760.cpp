@@ -1,4 +1,4 @@
-// name: ClearMovieTable  // src: GUESS (confidence: low) (walks slot table tearing down live items, releases refcount at table[2], tail-calls a base teardown)
+// name: GFxTextStyleManager::~GFxTextStyleManager  // src: GUESS (confidence: medium) (frees every style in the hash, the hash and a string; embedded at +0x68 of the style sheet objects)
 // sub_140e34760: walk slot table at *a1 tearing down live entries, release refcount at a1[2], tail-call sub_140e346b0.
 #include "types/Struct_140d403b0.h"
 #include "types/Struct_140e346b0.h"

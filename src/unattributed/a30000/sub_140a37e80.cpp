@@ -7,7 +7,7 @@
 
 // Opaque_140a37e80_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a37e80_result;
-extern "C" void* sub_1409da280(SkyrimVM*, void*);
+extern "C" void* SkyrimVM_UnregisterForSleep(SkyrimVM*, void*);  // 1409da280
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" void* sub_140a37e80(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, void* unused /* src: GUESS (high) */, TESForm* params /* src: GUESS (low) */) {
@@ -18,5 +18,5 @@ extern "C" void* sub_140a37e80(BSScript__Internal__VirtualMachine* self /* src: 
     // Byte at params+0x1a is passed as the selector to the second vcall.
     Opaque_140a37e80_result* result = (Opaque_140a37e80_result*)(*(void* (**)(void*, unsigned int, void*))(*(char**)subObj + 0x20))(
         subObj, params->formType, params);  // src: GUESS (medium)
-    return sub_1409da280(globalObj, result);
+    return SkyrimVM_UnregisterForSleep(globalObj, result);
 }

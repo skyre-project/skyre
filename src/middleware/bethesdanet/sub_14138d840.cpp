@@ -60,9 +60,9 @@ extern "C" void* sub_14138d840(long long* a1, void** a2) {
     p->unk00 = DAT_141b00598;
     p->unk18 = unk18;
     p->unk20 = 0;
-    p->unk28 = DAT_141ae7a98;
-    _InterlockedExchangeAdd64(&DAT_1433513f0, 1);
-    p->unk28 = DAT_141ae7aa0;
+    p->unk28 = bnet_Operation_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
+    p->unk28 = bnet_Operation_vftable;
     p->unk30 = 0;
     p->unk38 = 0;
     Struct_14138d840_v6* sessionBlock = (Struct_14138d840_v6*)a2[2];

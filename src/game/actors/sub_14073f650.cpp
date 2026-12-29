@@ -1,4 +1,4 @@
-// name: ResolveSkinOrSelf  // src: GUESS (confidence: low) (returns pointer at +0x18 if non-null, else self; callers are skin/head-part code)
+// name: GetActiveTintingTextureArray  // src: GUESS (confidence: medium) (returns the alternate tint array at 18 if set, else the own one; feeds GenerateFaceTintTexture)
 // sub_14073f650: return the pointer at +0x18, or self if that is null
 #include "types/Struct_1403be3c0.h"
 

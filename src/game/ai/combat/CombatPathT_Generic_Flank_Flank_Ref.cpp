@@ -141,7 +141,7 @@ extern "C" void CombatPathT_Save(float* self, BGSSaveGameBuffer* stream);  // 14
 extern "C" void CombatPathDestinationRef_LoadGame(char* self, BGSLoadGameBuffer* stream);  // 1408dbfe0
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
 extern "C" int CombatPathDestinationRef_Update(void* a, void* b);  // 1408dbeb0
-extern "C" void sub_1408da4d0(void* p);
+extern "C" void CombatPath_UpdateRequest(void* p);  // 1408da4d0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(char* self, char** param_2);  // 1406a56b0
 namespace {
@@ -181,7 +181,7 @@ struct Holder {
 };
 }
 extern "C" void CombatData_Load(char* self, BGSLoadGameBuffer* r);  // 14089e220
-extern "C" void sub_14089c4b0(void* dst, void* src);
+extern "C" void CombatPathingSearchPolicyFlank_ctor(void* dst, void* src);  // 14089c4b0
 extern "C" char DAT_14195c948[];
 namespace {
 struct EhGuard {
@@ -239,7 +239,7 @@ void CombatPathT_Generic_Flank_Flank_Ref::UpdateState_140894c00() {
         this->state = 5;  // kUnreachable: the target is gone (state field at 0x14)
         break;
     case 2:
-        sub_1408da4d0(this);
+        CombatPath_UpdateRequest(this);
         ((CombatPath*)this)->Start();  // CombatPath::Start
         break;
     default:
@@ -334,7 +334,7 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
         if (ref70)
             _InterlockedIncrement((volatile long*)&ref70->unk08);
         request->unk148 = ref70;
-        sub_14089c4b0(&request->unk150, &this->searchPolicy);
+        CombatPathingSearchPolicyFlank_ctor(&request->unk150, &this->searchPolicy);
     } else {
         request = 0;
     }
@@ -380,7 +380,7 @@ void* CombatPathT_Generic_Flank_Flank_Ref::CloneRequest_140894f20() {
         if (refAt148)
             _InterlockedIncrement((volatile long*)&refAt148->unk08);
         newRequest->unk148 = refAt148;
-        sub_14089c4b0(&newRequest->unk150, &srcRequest->unk150);  // src: GUESS (low)
+        CombatPathingSearchPolicyFlank_ctor(&newRequest->unk150, &srcRequest->unk150);  // src: GUESS (low)
     } else {
         newRequest = 0;
     }

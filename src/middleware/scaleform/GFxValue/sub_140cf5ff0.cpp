@@ -4,6 +4,7 @@
 #include "types/GASFnCall.h"
 #include "types/GASUserDefinedFunctionObject.h"
 #include <string.h>
+#include "global_names.h"
 
 namespace {
 // Struct_addref_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -78,7 +79,7 @@ extern "C" void sub_140cf5ff0(GASUserDefinedFunctionObject* self, GASFnCall* fnC
             int t38 = fnCall->NArgs;
             int t3c = fnCall->FirstArgBottomIndex;
             Ctx c;
-            c.vt = DAT_141a23588;
+            c.vt = GASFnCall_vftable;
             c.p1 = (char*)fnCall->Result;
             c.p2 = thisPtr->unk58;
             c.b = 0;

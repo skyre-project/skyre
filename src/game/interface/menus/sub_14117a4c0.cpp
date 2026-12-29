@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
-extern "C" char* sub_141172c40(char* self, int a, int b, float c, float d, float e, int f);
+extern "C" char* BSInputEventPool_AddMouseEvent(char* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float DAT_143275608;
@@ -54,6 +54,6 @@ extern "C" void sub_14117a4c0(float* cursor /* src: GUESS (medium) */, ButtonEve
     cursor[2] = maxY;
 
     InterfaceStrings* mouseSink = g_pInterfaceStrings;  // src: GUESS (low)
-    char* mouseEvt = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 1, 0, maxX, maxY, 0.0f, 0);  // src: GUESS (low)
+    char* mouseEvt = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, maxX, maxY, 0.0f, 0);  // src: GUESS (low)
     UIMessageQueue_AddScaleformEvent(&mouseSink->cursorMenu, mouseEvt);
 }

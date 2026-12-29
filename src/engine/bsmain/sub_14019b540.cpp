@@ -26,7 +26,7 @@ struct BSStringPool__Entry;
 
 // sub_14019b540: spin-acquire a refcount at (*slot)+0xC (state 0x30000001 -> 0x40000000), then tail-call sub_14019d710 with the global table entry.
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void sub_14019d710(void* slotPool, void* item, unsigned int slotIndex);
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(void* slotPool, void* item, unsigned int slotIndex);  // 14019d710
 extern "C" char* DAT_14219dee8;
 
 extern "C" long long sub_14019b540(s64* slot /* src: GUESS (medium) */) {
@@ -48,7 +48,7 @@ extern "C" long long sub_14019b540(s64* slot /* src: GUESS (medium) */) {
             res = _InterlockedCompareExchange(
                 (volatile long*)&objPtr->unk0C, 0x40000000, 0x30000001);
         } while (res != 0x30000001);
-        return ((long long (*)(char*, char*, unsigned int))sub_14019d710)(
+        return ((long long (*)(char*, char*, unsigned int))BSResource_EntryDB_QueueReleasedEntry)(
             (char*)&table->unk1F8, (char*)objPtr, table->unk228 + 1);
     }
     return res;

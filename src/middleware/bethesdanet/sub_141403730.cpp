@@ -5,7 +5,7 @@
 extern "C" char* ReturnArgument_02c80(char* a);  // 141402c80
 extern "C" void sub_141404710(char* a, char* b);
 extern "C" void std_Uninitialized_copy_f8b10(char* b, char* e, char* d, char**);  // 1413f8b10
-extern "C" void sub_1413f4550(char* b, char* e, char** self);
+extern "C" void std_Destroy_range(char* b, char* e, char** self);  // 1413f4550
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -24,7 +24,7 @@ extern "C" char* sub_141403730(char** a1, long long a2) {
         throw;
     }
     if (a1[0]) {
-        sub_1413f4550(a1[0], a1[1], a1);
+        std_Destroy_range(a1[0], a1[1], a1);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(a1[0]);

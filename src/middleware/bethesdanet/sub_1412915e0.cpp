@@ -32,7 +32,7 @@ extern "C" unsigned DAT_1420d50b0;
 extern "C" void* BSWin32SystemUtility_func();  // 141598ef0
 extern "C" bool BSSystemUtility_CallVirtualSlot8(void* self);  // 1415993d0: statistics are allowed
 extern "C" void sub_141291c00(IdentifierText* self, const char* format, ...);  // Format
-extern "C" void sub_1405ec450(const char* format, ...);  // a message for the log
+extern "C" void DebugLogPrintf(const char* format, ...);  // 1405ec450: a message for the log
 extern "C" void crt_memcpy_s_0c240(char* to, size_t room, const char* from, size_t size);  // 14010c240: memcpy_s
 extern "C" INISettingCollection* SettingT_INIPrefSettingCollection_InitCollection();  // 1401b5310: the collection that keeps these settings
 
@@ -65,10 +65,10 @@ static __forceinline Identifier Generate() {
 }
 
 static __forceinline void Remember(const Identifier& id) {
-    DAT_1420d5068 = id.words[0];
-    DAT_1420d5080 = id.words[1];
-    DAT_1420d5098 = id.words[2];
-    DAT_1420d50b0 = id.words[3];
+    uPersistentUuidData0_Bethesda_net = id.words[0];
+    uPersistentUuidData1_Bethesda_net = id.words[1];
+    uPersistentUuidData2_Bethesda_net = id.words[2];
+    uPersistentUuidData3_Bethesda_net = id.words[3];
 }
 
 static __forceinline void SaveSettings() {
@@ -86,15 +86,15 @@ extern "C" void sub_1412915e0(void* self, IdentifierText* text) {
         Clear(text);
         return;
     }
-    if (DAT_1420d5068 != 0) {
-        Write(text, {DAT_1420d5068, DAT_1420d5080, DAT_1420d5098, DAT_1420d50b0});
-        sub_1405ec450("BSBizIntEventHelper: GetPersistentUuid: %s (%08x, %08x, %08x, %08x)", TextOf(text->text), DAT_1420d5068, DAT_1420d5080, DAT_1420d5098,
-                      DAT_1420d50b0);
+    if (uPersistentUuidData0_Bethesda_net != 0) {
+        Write(text, {uPersistentUuidData0_Bethesda_net, uPersistentUuidData1_Bethesda_net, uPersistentUuidData2_Bethesda_net, uPersistentUuidData3_Bethesda_net});
+        DebugLogPrintf("BSBizIntEventHelper: GetPersistentUuid: %s (%08x, %08x, %08x, %08x)", TextOf(text->text), uPersistentUuidData0_Bethesda_net, uPersistentUuidData1_Bethesda_net, uPersistentUuidData2_Bethesda_net,
+                      uPersistentUuidData3_Bethesda_net);
         return;
     }
     Identifier id = Generate();
     Write(text, id);
-    sub_1405ec450("BSBizIntEventHelper: GenerateUuid: %s (%08x, %08x, %08x, %08x)%s", TextOf(text->text), id.words[0], id.words[1], id.words[2], id.words[3],
+    DebugLogPrintf("BSBizIntEventHelper: GenerateUuid: %s (%08x, %08x, %08x, %08x)%s", TextOf(text->text), id.words[0], id.words[1], id.words[2], id.words[3],
                   " [write]");
     Remember(id);
     SaveSettings();

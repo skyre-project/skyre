@@ -64,9 +64,9 @@ void UI::CloseAllMenus() {
     spinlock::Unlock(&g_UI_pFastSpinLock);
 }
 
-// sub_141169810  name: UI::BSGraphics_CheckCountersUnderSpinLock  // src: GUESS (confidence: low) (recursive thread-owned spin lock around a single compare of self+0x174 against self+0x120; owning cl)
+// sub_141169810  name: UI::IsOnlyCustomRendering  // src: GUESS (confidence: medium) (custom rendering menu count equals menu stack size; result fills isOnlyCustomRendering of the UI event)
 // Tells whether the counter at 174 has reached the size of the array at 110.
-bool UI::BSGraphics_CheckCountersUnderSpinLock() {
+bool UI::IsOnlyCustomRendering() {
     SKD_FN(141169810);
     const Struct_1411693c0* self = (const Struct_1411693c0*)this;
     spinlock::Lock(&g_UI_pFastSpinLock);

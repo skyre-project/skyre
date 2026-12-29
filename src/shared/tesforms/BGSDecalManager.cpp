@@ -80,8 +80,8 @@ struct BGSDecalNode;
 typedef void (*VFv)(void*);
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueRemoveDecal(void*, int, unsigned char);  // 1406691f0
-extern "C" char sub_1404a9be0(void*, int);
-extern "C" char FindAndRemoveGlobalEntryByKey(void*, int);  // 1404a9c90
+extern "C" char BSTempEffect_RemoveDecal(void*, int);  // 1404a9be0
+extern "C" char BSTempEffect_RemovePermanentDecal(void*, int);  // 1404a9c90
 extern "C" void BGSDecalNode_RemoveDecal(BGSDecalNode*, void*);  // 140203480
 extern "C" void* DAT_143242650;
 namespace {
@@ -369,7 +369,7 @@ struct Struct_140200340_data_objectReference {
 static_assert(sizeof(Struct_140200340_data_objectReference) == 0x1B, "Struct_140200340_data_objectReference layout");
 }
 extern "C" void BGSDecalManager_RemoveAllDecals(void* self, bool keepLive);  // 1401ff9d0
-extern "C" void sub_14105e2c0();
+extern "C" void DecalCaster_DestroyInstances();  // 14105e2c0
 extern "C" long long sub_1402021e0(void* p);
 extern "C" void sub_140202140(void* p);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -639,9 +639,9 @@ unsigned char BGSDecalManager::RemoveDecal(unsigned formId /* src: GUESS (medium
     handle.p = 0;
     char found;  // src: GUESS (medium)
     if (useAltLookup == 0)
-        found = sub_1404a9be0(&handle, formId);  // src: GUESS (low)
+        found = BSTempEffect_RemoveDecal(&handle, formId);  // src: GUESS (low)
     else
-        found = FindAndRemoveGlobalEntryByKey(&handle, formId);  // src: GUESS (low)
+        found = BSTempEffect_RemovePermanentDecal(&handle, formId);  // src: GUESS (low)
     if (found != 0 && handle.p != 0 && handle.p[0x2e] != 0) {
         BGSDecalNode_RemoveDecal((BGSDecalNode*)handle.p[0x2e], handle.p);
         return 1;
@@ -1020,7 +1020,7 @@ long long BGSDecalManager::ReleaseSharedStateAndSubObjects() {
     SKD_FN(1401fee00);
     Struct_1401fee00* self /* src: GUESS (high) */ = (Struct_1401fee00*)this;
     BGSDecalManager_RemoveAllDecals(self, false);
-    sub_14105e2c0();
+    DecalCaster_DestroyInstances();
     sub_140201c10(&self->unk30, true);
 
     // Release the refcounted object at +0x80 (control block refcount at +8).

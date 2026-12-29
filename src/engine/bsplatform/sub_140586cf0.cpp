@@ -1,4 +1,4 @@
-// name: ResolveMarketplaceContent  // src: GUESS (confidence: low) (builds a two-string plus two-int key from self, looks up a record, falls back if missing, then const)
+// name: MarketplaceContent::AddOrUpdate  // src: GUESS (confidence: medium) (finds the content by id and copies the new details, else adds it; run when a details request finishes)
 // Resolves a keyed record from self's string fields, then dispatches through a RAII-held temp.
 #include "types/MarketplaceContent.h"
 #include "types/MarketplaceContentRecord.h"
@@ -25,15 +25,15 @@ static_assert(sizeof(Struct_140586cf0_self) == 0xF0, "Struct_140586cf0_self layo
 
 extern "C" char DAT_141b58020[];
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, Opaque_1415bde20_arg3* p3, Opaque_1415bde20_arg4* p4);
 extern "C" long long BSPlatform_UpdateMarketplaceContent(MarketplaceContentRecord* self);  // 1405882b0
-extern "C" void sub_14058a1c0(MarketplaceContent* a, MarketplaceContentRecord* b);
-extern "C" bool sub_1415bd060(void* self);
-extern "C" void sub_14058b1d0(void* a, void* b);
-extern "C" void sub_14058c530(MarketplaceContent* self);
+extern "C" void MarketplaceContent_UpdateFromUserContent(MarketplaceContent* a, MarketplaceContentRecord* b);  // 14058a1c0
+extern "C" bool MarketplaceContent_RefreshFromLookup(void* self);  // 1415bd060
+extern "C" void BSPlatform_BSUserContent_FillMarketplaceContent(void* a, void* b);  // 14058b1d0
+extern "C" void MarketplaceContent_NotifyChanged(MarketplaceContent* self);  // 14058c530
 
 namespace {
 struct BSStr {
@@ -67,12 +67,12 @@ extern "C" long long sub_140586cf0(MarketplaceContentRecord* self /* src: GUESS 
     if (!str2) str2 = str_Empty_19;
     BSString_Set_0d710(&key.s2, str2, 0);
 
-    MarketplaceContent* rec = sub_1405869a0(&key);  // src: GUESS (medium) record found by key
+    MarketplaceContent* rec = FindMarketplaceContent(&key);  // src: GUESS (medium) record found by key
     BSPlatform_ContentId_dtor(&key);
     if (!rec)
         return BSPlatform_UpdateMarketplaceContent(self);
 
-    sub_14058a1c0(rec, self);
+    MarketplaceContent_UpdateFromUserContent(rec, self);
     Holder holder;  // src: GUESS (medium) RAII temp, dtor releases d
     const char* str3 = (const char*)rec->unk20;  // src: GUESS (medium) record string
     if (!str3) str3 = str_Empty_19;
@@ -81,9 +81,9 @@ extern "C" long long sub_140586cf0(MarketplaceContentRecord* self /* src: GUESS 
     key3.n = 0;
     BSString_Set_0d710(&key3, str3, 0);
     MarketplaceContent_ctor_bde20(holder.d, (long long*)&key3, 0, 0);
-    if (sub_1415bd060(holder.d)) {
-        sub_14058b1d0(self, holder.d);
-        sub_14058c530((MarketplaceContent*)holder.d);
+    if (MarketplaceContent_RefreshFromLookup(holder.d)) {
+        BSPlatform_BSUserContent_FillMarketplaceContent(self, holder.d);
+        MarketplaceContent_NotifyChanged((MarketplaceContent*)holder.d);
     }
     return 0;
 }

@@ -29,7 +29,7 @@ struct PtrVec {
 
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
 namespace {
@@ -113,7 +113,7 @@ extern "C" bool sub_14059e320(u64 handle /* src: GUESS (low) */, SmartPtr* a2p, 
             flag = 0xFFFFFFF8u;
         }
 
-        sub_1415bb460(0xE, &vec, flag);
+        BSPlatform_DispatchListenerEvent(0xE, &vec, flag);
     }
     a2p->~SmartPtr();  // callee-destroyed by-value parameter (retail +0x15b)
     return true;

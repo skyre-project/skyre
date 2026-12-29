@@ -440,8 +440,8 @@ __forceinline void* MMAlloc(unsigned long long size) {
 extern "C" char DAT_141b47420[];
 extern "C" char DAT_141b47478[];
 extern "C" char DAT_141b47490[];
-extern "C" void sub_14154ad10(BSLightingShader* self, unsigned flags);
-extern "C" void sub_141562bf0(void* p);
+extern "C" void BSLightingShader_ReleasePixelShader(BSLightingShader* self, unsigned flags);  // 14154ad10
+extern "C" void BSShaderPackageManager_FlushPendingShaders(void* p);  // 141562bf0
 extern "C" void BSTHashMap_dtor_93b10(void* p);  // 140293b10
 extern "C" uint32_t DAT_1420cfc04;
 extern "C" uint64_t DAT_1420cfdb0;
@@ -841,21 +841,21 @@ void* BSLightingShader::Shutdown() {
     ((void**)this)[0] = BSLightingShader_vftable;
     ((void**)this)[2] = BSLightingShader_vftable_NiBoneMatrixSetterI;
     ((void**)this)[3] = BSLightingShader_vftable_BSReloadShaderI;
-    sub_14154ad10(this, 1);
-    sub_14154ad10(this, 0x201);
-    sub_14154ad10(this, 5);
-    sub_14154ad10(this, 7);
-    sub_14154ad10(this, 0x8001);
-    sub_14154ad10(this, 0x9000005);
-    sub_14154ad10(this, 0x8000001);
-    sub_14154ad10(this, 0x13000001);
-    sub_14154ad10(this, 0x9040005);
-    sub_14154ad10(this, 0x12040005);
-    sub_14154ad10(this, 0xD040001);
-    sub_14154ad10(this, 0xD048001);
-    sub_14154ad10(this, 0xF040001);
-    sub_14154ad10(this, 0xF048001);
-    sub_141562bf0(g_BSShaderManager_Free_ptr);
+    BSLightingShader_ReleasePixelShader(this, 1);
+    BSLightingShader_ReleasePixelShader(this, 0x201);
+    BSLightingShader_ReleasePixelShader(this, 5);
+    BSLightingShader_ReleasePixelShader(this, 7);
+    BSLightingShader_ReleasePixelShader(this, 0x8001);
+    BSLightingShader_ReleasePixelShader(this, 0x9000005);
+    BSLightingShader_ReleasePixelShader(this, 0x8000001);
+    BSLightingShader_ReleasePixelShader(this, 0x13000001);
+    BSLightingShader_ReleasePixelShader(this, 0x9040005);
+    BSLightingShader_ReleasePixelShader(this, 0x12040005);
+    BSLightingShader_ReleasePixelShader(this, 0xD040001);
+    BSLightingShader_ReleasePixelShader(this, 0xD048001);
+    BSLightingShader_ReleasePixelShader(this, 0xF040001);
+    BSLightingShader_ReleasePixelShader(this, 0xF048001);
+    BSShaderPackageManager_FlushPendingShaders(g_BSShaderManager_Free_ptr);
     BSLightingShader_pInstance = 0;
     BSTHashMap_dtor_93b10(&this->techniqueRefCounts);  // +0xa0 member, reset via base helper
     return this->BSShader::Destruct();
@@ -2139,21 +2139,21 @@ BSLightingShader* BSLightingShader::DeletingDtor(unsigned int freeOnDelete /* sr
     (*(void**)this) = BSLightingShader_vftable;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSLightingShader_vftable_NiBoneMatrixSetterI;
     this->__vftable_BSReloadShaderI_ = BSLightingShader_vftable_BSReloadShaderI;
-    sub_14154ad10(this, 1);  // src: GUESS (low)
-    sub_14154ad10(this, 0x201);  // src: GUESS (low)
-    sub_14154ad10(this, 5);  // src: GUESS (low)
-    sub_14154ad10(this, 7);  // src: GUESS (low)
-    sub_14154ad10(this, 0x8001);  // src: GUESS (low)
-    sub_14154ad10(this, 0x9000005);  // src: GUESS (low)
-    sub_14154ad10(this, 0x8000001);  // src: GUESS (low)
-    sub_14154ad10(this, 0x13000001);  // src: GUESS (low)
-    sub_14154ad10(this, 0x9040005);  // src: GUESS (low)
-    sub_14154ad10(this, 0x12040005);  // src: GUESS (low)
-    sub_14154ad10(this, 0xD040001);  // src: GUESS (low)
-    sub_14154ad10(this, 0xD048001);  // src: GUESS (low)
-    sub_14154ad10(this, 0xF040001);  // src: GUESS (low)
-    sub_14154ad10(this, 0xF048001);  // src: GUESS (low)
-    sub_141562bf0(g_BSShaderManager_Free_ptr);
+    BSLightingShader_ReleasePixelShader(this, 1);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 0x201);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 5);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 7);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 0x8001);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 0x9000005);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 0x8000001);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 0x13000001);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 0x9040005);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 0x12040005);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 0xD040001);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 0xD048001);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 0xF040001);  // src: GUESS (low)
+    BSLightingShader_ReleasePixelShader(this, 0xF048001);  // src: GUESS (low)
+    BSShaderPackageManager_FlushPendingShaders(g_BSShaderManager_Free_ptr);
     BSLightingShader_pInstance = 0;
     BSTHashMap_dtor_93b10(&this->techniqueRefCounts);  // src: GUESS (low)
     this->BSShader::Destruct();  // src: GUESS (low)

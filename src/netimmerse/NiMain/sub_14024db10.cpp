@@ -1,4 +1,4 @@
-// name: GetStaticElementArray  // src: GUESS (confidence: low) (TLS-guarded once-init of a 3-element 8-byte array, atexit teardown via sub_14024dc20, returns the ar)
+// name: BSTSingletonImplicit<ScreenSplatterTextureManager>::QInstance  // src: LE_MAP (matched by reading the code, confidence: high: lazy static with three texture handles and three flags, used only by ScreenSplatter; LE map has it in ScreenSplatter.obj)
 // Magic-static init: TLS-guarded once-init of 3-element array at 0x1431a4fd8, registers atexit dtor.
 #include "types/NiRefObject.h"
 #include <windows.h>

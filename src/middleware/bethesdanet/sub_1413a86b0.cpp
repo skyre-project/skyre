@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::TokenUpgradeTask::~TokenUpgradeTask_Base  // src: GUESS (confidence: medium) (object init thunk; sets two vtable slots, runs member inits, tail-calls bnet::TaskList::~TaskList)
 // sub_1413a86b0: object init thunk; sets two vtable slots, runs member inits, tail-calls sub_1413825b0.
 
@@ -20,10 +21,10 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void sub_1413a86b0(Struct_1413a86b0_self* self) {
     try {
         bnet_Operation_dtor_03f90((void**)self + 0x2B);
-        ((void**)self)[0x24] = DAT_141ae8920;
+        ((void**)self)[0x24] = bnet_impl_Observable_AsyncOperation_vftable;
         bnet_Subscription_Detach((char*)((void**)self + 0x24));
         CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-        ((void**)self)[0x1C] = DAT_141ae63e8;
+        ((void**)self)[0x1C] = bnet_IProducerConsumerQueue_Job_vftable;
     } catch (...) {
         throw;
     }

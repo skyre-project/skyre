@@ -8,7 +8,7 @@
 PKG_TC(1431ec748, 1418ca708, 14178b5a0)
 PKG_TC(1431ec660, 1418c9060, 14178b430)
 PKG_TC(1431ec6d8, 1418c9da8, 14178b500)
-extern "C" const void* sub_14045ee70();
+extern "C" const void* BGSPackageDataTypeCheck_GetInstance();  // 14045ee70
 extern "C" const void* GetStaticLocalInstance();  // 140468030
 extern "C" PkgRec DAT_1420b1298[9];
 
@@ -35,10 +35,10 @@ extern "C" void sub_1400829f0(void)
     DAT_1420b1298[5].tc = GetStaticLocalInstance();
     DAT_1420b1298[5].name = "RideHorseIfPossible";
     DAT_1420b1298[5].flag = 1;
-    DAT_1420b1298[6].tc = sub_14045ee70();
+    DAT_1420b1298[6].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b1298[6].name = "PreferPreferredPath";
     DAT_1420b1298[6].flag = 0;
-    DAT_1420b1298[7].tc = sub_14045ee70();
+    DAT_1420b1298[7].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b1298[7].name = "RunIfBehindDist";
     DAT_1420b1298[7].flag = 0;
     DAT_1420b1298[8].tc = GetStaticLocalInstance();

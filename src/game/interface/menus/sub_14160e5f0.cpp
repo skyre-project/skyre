@@ -28,10 +28,10 @@ static_assert(sizeof(Struct_14160e5f0_a1) == 0x50, "Struct_14160e5f0_a1 layout")
 // Opaque_14160e5f0_node: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14160e5f0_node;
 
-extern "C" unsigned long long sub_1415d3280(void*);
-extern "C" void sub_1415d38f0(void*, UIImageTextureSlot*);
+extern "C" unsigned long long PushMenuViewport(void*);  // 1415d3280
+extern "C" void DrawMenuImage(void*, UIImageTextureSlot*);  // 1415d38f0
 extern "C" long long GFxDrawTextManager_EndDisplay(GFxDrawTextManager*);  // 141181bb0
-extern "C" void sub_1415d3220();
+extern "C" void PopMenuViewport();  // 1415d3220
 
 extern "C" int DAT_14369acb0;
 extern "C" int DAT_14369acb4;
@@ -50,7 +50,7 @@ extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* eventBlock /* src: GUESS (
         rect[1] = centerX - 1.5f;
         rect[3] = centerX + 1.5f;
         rect[2] = fa[3] - 20.0f;
-        sub_1415d3280(eventBlock->unk48);
+        PushMenuViewport(eventBlock->unk48);
         UIMenuListNode* cursor = (UIMenuListNode*)g_pListNode_2;  // src: GUESS (medium) linked-list walk
         UIImageTextureSlot* found = 0;  // src: GUESS (medium) entry with type tag 5
         if (cursor) {
@@ -64,7 +64,7 @@ extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* eventBlock /* src: GUESS (
         l5:
             found = 0;
         }
-        sub_1415d38f0(rect, found);
+        DrawMenuImage(rect, found);
         if (g_MenuManager_UpdateViewportLayout_int_5) {
             if (g_MenuManager_UpdateViewportLayout_int_5 == 1) {
                 void* obj = g_pGRenderer;  // src: GUESS (low)
@@ -95,7 +95,7 @@ extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* eventBlock /* src: GUESS (
         rect[2] = rightEdge - 15.0f;
         rect[3] = rect[1] + width;
         rect[0] = (rightEdge - width) - 15.0f;
-        sub_1415d3280(node);
+        PushMenuViewport(node);
         UIMenuItemNode* cursor2 = (UIMenuItemNode*)g_pPictureRecord;  // src: GUESS (medium) linked-list walk
         if (cursor2) {
             while (cursor2->imageId != 2) {
@@ -106,11 +106,11 @@ extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* eventBlock /* src: GUESS (
             target = cursor2->data;
         }
     l22:
-        sub_1415d38f0(rect, target);
+        DrawMenuImage(rect, target);
         void*** pairPtr = (void***)eventBlock->unk28;  // src: GUESS (low)
         void** second = pairPtr[1];  // src: GUESS (low)
         ((void (*)(void*))((*(void***)second)[2]))(second);
-        sub_1415d3220();
+        PopMenuViewport();
         return 0;
     }
     case 4: {

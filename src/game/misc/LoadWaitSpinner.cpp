@@ -61,7 +61,7 @@ struct Opaque_1405b9090_form;
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void BSTEventSource_AddEventSink(void* self, void* sink);  // 1401b5440
 extern "C" void* BSWin32GamerProfile_GetSingleton(void);  // 140cfac80
-extern "C" void sub_1405b9800(void* self, void* sink);
+extern "C" void BSTEventSource_BSGamerProfileEvent_RegisterSink(void* self, void* sink);  // 1405b9800
 extern "C" char DAT_1418f5140[];
 extern "C" char DAT_1418f5190[];
 extern "C" char DAT_1418f51a8[];
@@ -76,7 +76,7 @@ extern "C" void LoadWaitSpinner_AddRef(char* a1);  // 1405b9170
 extern "C" void LoadWaitSpinner_DecRefCount(char* a1);  // 1405b91b0
 struct IUIMessageData;
 struct UIMessageQueue;
-extern "C" void sub_1405b9680(char* a1, char* a2);
+extern "C" void BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink(char* a1, char* a2);  // 1405b9680
 extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* self, void* src, int type, IUIMessageData* data);  // 1401b47f0
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" unsigned short sub_140cfac60(char* form /* src: GUESS (medium) */);
@@ -86,7 +86,7 @@ extern "C" char DAT_1418f5110[];
 extern "C" char DAT_1417f3e70[];
 extern "C" void** DAT_143275ae0;
 extern "C" void BSTEventSource_UnregisterSink_b9a40(void* a, void* b);  // 1405b9a40
-extern "C" void sub_1405b9bd0(void* a, void* b);
+extern "C" void BSTEventSource_BSGamerProfileEvent_UnregisterSink(void* a, void* b);  // 1405b9bd0
 extern "C" void BSTEventSource_RemoveEventSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
@@ -144,7 +144,7 @@ LoadWaitSpinner* LoadWaitSpinner::Construct() {
         BSWin32SystemUtility* util = BSWin32SystemUtility_func();  // src: GUESS (medium)
         ::BSTEventSource_AddEventSink(&util->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this)));
         BSWin32GamerProfile* eventSource = (BSWin32GamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
-        ::sub_1405b9800(&eventSource->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
+        ::BSTEventSource_BSGamerProfileEvent_RegisterSink(&eventSource->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
     } catch (...) {
         throw;
     }
@@ -202,7 +202,7 @@ unsigned int LoadWaitSpinner::ProcessMessage_1405b8e50(UIMessage* message /* src
                         return 0;
                     }
                     if (subIndex == 1) {
-                        sub_1405b9680(*(char**)pSaveLoadManager + 0x18, (char*)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this));
+                        BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink(*(char**)pSaveLoadManager + 0x18, (char*)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this));
                         return 0;
                     }
                 } else {
@@ -296,7 +296,7 @@ LoadWaitSpinner* LoadWaitSpinner::DeletingDtor(unsigned int flags /* src: GUESS 
         ((Struct_1405b9290_this*)this)->unk40 = LoadWaitSpinner_vftable_BSTEventSink_3;
         BSTEventSource_UnregisterSink_b9a40((*(char**)&pSaveLoadManager) + 0x18, &static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this));
         BSWin32GamerProfile* sinkOwner = (BSWin32GamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
-        sub_1405b9bd0(&sinkOwner->profileEventSource, &static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this));
+        BSTEventSource_BSGamerProfileEvent_UnregisterSink(&sinkOwner->profileEventSource, &static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this));
         BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium)
         BSTEventSource_RemoveEventSink_b5f10((EventSource*)&sysUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
         if ((this->root.type & 0x40) != 0) {
@@ -334,7 +334,7 @@ void LoadWaitSpinner::Destruct_1405b8d40() {
     ((void (*)(void* a, BSTEventSink* b))BSTEventSource_UnregisterSink_b9a40)(&(*(BGSSaveLoadManager**)&pSaveLoadManager)->sinks, (BSTEventSink*)&((Struct_1405b8d40_self*)self)->unk40);
     BSGamerProfile* manager = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low) singleton returned by sub_140cfac80 (BSWin32GamerProfile::GetSingleton)
     // sub_1405b9bd0 = MenuManager::UnregisterMenuPointer
-    sub_1405b9bd0(&manager->profileEventSource, &((Struct_1405b8d40_self*)self)->unk38);
+    BSTEventSource_BSGamerProfileEvent_UnregisterSink(&manager->profileEventSource, &((Struct_1405b8d40_self*)self)->unk38);
     BSWin32SystemUtility* bsSystem = BSWin32SystemUtility_func();  // src: GUESS (medium) returns the Win32 system utility
     // sub_1401b5f10 = BSTEventSource::RemoveEventSink; +8 is the sink array of the system utility
     ((void (*)(void* self, void* sink))BSTEventSource_RemoveEventSink_b5f10)(&bsSystem->sinks, &((Struct_1405b8d40_self*)self)->unk30);
@@ -395,7 +395,7 @@ LoadWaitSpinner* LoadWaitSpinner::Create() {
         BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium)
         BSTEventSource_AddEventSink(&sysUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*spinner));  // src: GUESS (low)
         BSGamerProfile* target = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
-        sub_1405b9800(&target->profileEventSource, &static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*spinner));  // src: GUESS (low)
+        BSTEventSource_BSGamerProfileEvent_RegisterSink(&target->profileEventSource, &static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*spinner));  // src: GUESS (low)
     }
     return spinner;  // src: GUESS (low)
 }

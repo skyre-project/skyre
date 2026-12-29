@@ -1,4 +1,4 @@
-// name: GetMenuStaticRecordTable  // src: GUESS (confidence: low) (thread-safe guard init of static table, atexit-registered teardown, returns table base address)
+// name: HoursPassed::QEventSource  // src: LE_MAP (matched by reading the code, confidence: high: static event source fired by SleepWaitMenu while time passes; LE map has it in SleepWaitMenu)
 // Thread-safe lazy init of the static record table at DAT_1432585f0 (three pointer/value pairs); returns its address.
 #include <intrin.h>
 #include "global_names.h"  // global names

@@ -38,7 +38,7 @@ extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  /
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* p);  // 140385410
 extern "C" unsigned int BSScript_ObjectTypeInfo_GetVariableCount(void* p);  // 141492b90
-extern "C" ScriptObjectHandleEntry* sub_14148f060(ScriptObjectHandleEntry* a, void* b, void* c, int d);
+extern "C" ScriptObjectHandleEntry* BSScript_Object_ctor(ScriptObjectHandleEntry* a, void* b, void* c, int d);  // 14148f060
 extern "C" void BSScript_Object_Construct(void* p);  // 14148f420
 extern "C" unsigned int BSScript_PushBackObjectRef(void* self, void* p);  // 1414c8d30
 
@@ -59,7 +59,7 @@ extern "C" bool sub_1414bd4f0(Struct_1414bd4f0_self* self /* src: GUESS (medium)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ScriptObjectHandleEntry* mem = (ScriptObjectHandleEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ull * (count + 3), 0, false);  // src: GUESS (low)
         if (mem)
-            newRef = (long long)sub_14148f060(mem, &handle, (void*)((long long*)self)[0x12], 0);
+            newRef = (long long)BSScript_Object_ctor(mem, &handle, (void*)((long long*)self)[0x12], 0);
         long long prevRef = (long long)*outRef;  // src: GUESS (medium)
         if (newRef != prevRef) {
             if (newRef)

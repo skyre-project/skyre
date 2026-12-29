@@ -1,7 +1,7 @@
 // name: NiParticle_ComputeOffsetPoint  // src: GUESS (confidence: low) (cross products of dir with vecA and vecB, then a sign-gated offset of the result)
 #include <windows.h>
 
-extern "C" void CombatUtilities_CalculateMovementAngle(float* out, float* a, float* b);  // 1405691d0
+extern "C" void CombatUtilities_GetCapsuleSupportPoint(float* out, float* a, float* b);  // 1405691d0
 
 extern "C" float* sub_140569e50(float* out /* src: GUESS (medium) */,
                                 float* vecA /* src: GUESS (low) */,
@@ -9,7 +9,7 @@ extern "C" float* sub_140569e50(float* out /* src: GUESS (medium) */,
                                 float* dir /* src: GUESS (low) */) {
     float offset[3];  // src: GUESS (medium)
     float delta[8];  // src: GUESS (medium)
-    CombatUtilities_CalculateMovementAngle(offset, vecA + 1, dir);
+    CombatUtilities_GetCapsuleSupportPoint(offset, vecA + 1, dir);
     float ay = vecA[0xB];  // src: GUESS (low)
     float ax = vecA[0xA];  // src: GUESS (low)
     float dirZ = dir[2];  // src: GUESS (low)
@@ -30,7 +30,7 @@ extern "C" float* sub_140569e50(float* out /* src: GUESS (medium) */,
     offset[0] = -dir[0];
     offset[1] = negY;
     offset[2] = -dirZ;
-    CombatUtilities_CalculateMovementAngle(delta, vecB, offset);
+    CombatUtilities_GetCapsuleSupportPoint(delta, vecB, offset);
     float outY = resY - delta[1];  // src: GUESS (low)
     float outZ = resZ - delta[2];  // src: GUESS (low)
     out[0] = resX - delta[0];

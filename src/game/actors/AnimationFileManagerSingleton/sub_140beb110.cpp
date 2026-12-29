@@ -13,7 +13,7 @@ struct Struct_140beb110_self {
 };
 static_assert(sizeof(Struct_140beb110_self) == 0x28, "Struct_140beb110_self layout");
 }
-extern "C" void sub_14071bff0(void* self);
+extern "C" void BSTArray_dtor_1bff0(void* self);  // 14071bff0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -21,7 +21,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 // Offsets fall inside padding and BSSpinLock, so the object stays as char*.
 extern "C" void sub_140beb110(Struct_140beb110_self* self /* src: GUESS (medium) */) {
     try {
-        sub_14071bff0(&self->unk20);
+        BSTArray_dtor_1bff0(&self->unk20);
         if (self->unk08) {
             BSTArrayHeapAllocator_Deallocate(&self->unk08);
             self->unk18 = 0;

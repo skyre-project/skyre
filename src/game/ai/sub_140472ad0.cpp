@@ -1,4 +1,4 @@
-// name: GetSingleton  // src: GUESS (confidence: low) (thread-local init guard, one-time atexit dtor registration, returns a static object pointer)
+// name: BGSPackageDataTypeCheck<IAITarget,BGSPackageDataRef>::QInstanceS  // src: LE_MAP (matched by reading the code, confidence: high: lazy static instance of this type check; LE map name from the package procedures)
 // sub_140472ad0: function-local static accessor with TLS-indexed init guard; registers atexit dtor on first init
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block

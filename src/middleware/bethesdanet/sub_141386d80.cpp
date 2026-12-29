@@ -1,6 +1,7 @@
 // name: bnet::Task::`scalar deleting destructor'_141386d80  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members; by the flag frees 0x230 bytes)
 // Vtable-init member teardown with refcount release and conditional sized free (sub_141386d80).
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141386d80_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -42,22 +43,22 @@ extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 
 extern "C" void* sub_141386d80(void* self, char flags) {
     Struct_141386d80_b* b = (Struct_141386d80_b*)self;
-    b->unk00 = DAT_141afdff0;
-    b->unk18 = DAT_141afe040;
-    b->unk178 = DAT_141afe050;
-    b->unk198 = DAT_141afe090;
+    b->unk00 = bnet_UserProcessor_vftable;
+    b->unk18 = bnet_UserProcessor_vftable_for_IJobCollection;
+    b->unk178 = bnet_UserProcessor_vftable_for_UserTimers;
+    b->unk198 = bnet_UserProcessor_vftable_for_CounterBase;
     sub_1413875b0(&b->unk178);
     std_shared_ptr_dtor_84e80((void**)&b->unk1F0);
     std_shared_ptr_dtor_84e80((void**)&b->unk1C8);
     volatile long* v = (volatile long*)b->unk1A8;
     if (v && _InterlockedExchangeAdd(v + 3, -1) == 1)
         (*(void (**)(volatile long*))(*(char**)v + 8))(v);
-    b->unk198 = DAT_141afdfe8;
-    _InterlockedExchangeAdd64(&DAT_143351408, -1);
-    b->unk178 = DAT_141afdf70;
+    b->unk198 = bnet_UserProcessor_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_UserProcessorCount, -1);
+    b->unk178 = bnet_UserTimers_Base_vftable;
     sub_1413875b0(&b->unk178);
     CRT_EHVectorDestructorIterator(&b->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    b->unkE8 = DAT_141ae63e8;
+    b->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x230);

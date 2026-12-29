@@ -1,4 +1,4 @@
-// name: TryRetireTableEntry  // src: GUESS (confidence: low) (try-locks table header at +0x5c, probes and clears the node slot, frees its refs, else re-queues)
+// name: BSResource::EntryDB<BSModelDB::DBTraits>::TryDestroyEntry  // src: GUESS (confidence: medium) (when releasable, takes the entry out of the table and destroys it; otherwise puts it back in the release queue)
 // sub_14019de10 -- remove/retire an entry from an open-addressed table (quadratic probe
 // i = i*5+1) under a try-lock word at +0x5c; on success frees the entry, else re-queues it.
 #include "polymorphic_object.h"
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_14019de10_node) == 0x30, "Struct_14019de10_node layo
 }
 extern "C" char BSModelDB_DBTraits_IsReleasable(void*, void*);  // 140fc8ac0
 extern "C" void BSModelDB_DBTraits_Destroy(void*);  // 140fc8a90
-extern "C" void sub_14019d710(void*, void*, unsigned int);
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(void*, void*, unsigned int);  // 14019d710
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_142077698[];
 
@@ -91,5 +91,5 @@ extern "C" void sub_14019de10(Struct_14019de10_self* self /* src: GUESS (medium)
             return;
         }
     }
-    sub_14019d710(&self->unk128, node, depth + 1);
+    BSResource_EntryDB_QueueReleasedEntry(&self->unk128, node, depth + 1);
 }

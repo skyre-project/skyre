@@ -160,7 +160,7 @@ extern "C" void* DAT_1431ec8d8;
 extern "C" char vtbl_141868420[];
 extern "C" char vtbl_141868408[];
 extern "C" bool BSPathing_DoAABBsOverlap(void* a1, float* a2, float* a3, float* a4, float* a5);  // 1411bc2c0
-extern "C" bool sub_1411f27c0(float* a1, float** a2, float a3, float a4);
+extern "C" bool IsPointInBox(float* a1, float** a2, float a3, float a4);  // 1411f27c0
 extern "C" char BSNavmeshMath_Find2DIntersection_fb320(float* a1, float* a2, float* a3, float* a4, float* a5);  // 1411fb320
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 namespace {
@@ -355,7 +355,7 @@ void BSNavmesh::CollectTrianglesOverlappingObject(float** objRef /* src: GUESS (
                             Scratch sc;
                             sc.tri = rec;
                             bool accept = false;
-                            if (sub_1411f27c0(cen, objRef, zPadHi, zPadLo)) {
+                            if (IsPointInBox(cen, objRef, zPadHi, zPadLo)) {
                                 accept = true;
                             } else if (this->IsPointInsideTriangle(list[entryIndex], (unsigned*)(*(char**)objRef + 0x20), (long long*)&qbox.filter, (float*)sc.out)) {
                                 accept = true;

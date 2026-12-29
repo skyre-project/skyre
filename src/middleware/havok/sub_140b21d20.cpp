@@ -167,7 +167,7 @@ extern "C" long long hkbGeneratorOutput_FillMissingBones(char** a1, long long a2
 extern "C" int hkbGeneratorOutput_CountMaskedElements(char** a1);  // 140aedb30
 extern "C" long long hkbGeneratorOutput_resetTracks(char** a1);  // 140aeb9c0
 extern "C" void hkString_memSet(void* dst, int v, unsigned n);  // 140aa5f90
-extern "C" float sub_140b236f0(hkbBlenderGenerator* self, long long idx);
+extern "C" float hkbBlenderGeneratorUtils_getGeneratorWeight(hkbBlenderGenerator* self, long long idx);  // 140b236f0
 extern "C" void hkbBlenderGeneratorUtils_accumulatePose(__m128* pose, float* sums, void* bits, void* childBits, unsigned char* anyPartial,
                                                         int n, char* childPose, float w, float* boneWeights, int numWeights);
 extern "C" void hkbBlenderGeneratorUtils_accumulatePoseAdditive(__m128* pose, float* sums, void* bits, void* childBits, unsigned char* anyPartial,
@@ -469,7 +469,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
             cb.size = (n + 1 + 0x1f) >> 5;
             cb.capAndFlags = (unsigned)cb.size | 0x80000000u;
             Struct_140b21d20_info* info = (Struct_140b21d20_info*)((char**)self->children.data)[idx];
-            float w = sub_140b236f0(self, idx);
+            float w = hkbBlenderGeneratorUtils_getGeneratorWeight(self, idx);
             int cnt = 0;
             float* bw = 0;
             Struct_140b21d20_bwRec* bwRec = (Struct_140b21d20_bwRec*)info->unk38;
@@ -576,9 +576,9 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
             Struct_140b21d20_o* o = (Struct_140b21d20_o*)*a3;
             if (o->unk04 > 1) {
                 __m128* m = (__m128*)((char*)o + o->unk24);
-                __m128 i1 = _mm_load_ps((const float*)DAT_14325a8c0);
-                m[0] = _mm_add_ps(_mm_mul_ps(b, _mm_load_ps((const float*)DAT_14325a8b0)), m[0]);
-                m[2] = _mm_add_ps(_mm_mul_ps(b, _mm_load_ps((const float*)DAT_14325a8d0)), m[2]);
+                __m128 i1 = _mm_load_ps((const float*)hkQsTransformIdentity_rotation);
+                m[0] = _mm_add_ps(_mm_mul_ps(b, _mm_load_ps((const float*)hkQsTransformIdentity)), m[0]);
+                m[2] = _mm_add_ps(_mm_mul_ps(b, _mm_load_ps((const float*)hkQsTransformIdentity_scale)), m[2]);
                 __m128 t = SignedWeight(m[1], i1, b);
                 m[1] = _mm_add_ps(_mm_mul_ps(t, i1), m[1]);
             }

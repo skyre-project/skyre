@@ -33,8 +33,8 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" unsigned long long sub_1415e2cc0(void* s);
-extern "C" char sub_1415d0480(void* entry, void* obj);
+extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* s);  // 1415e2cc0
+extern "C" char MarketplaceCategory_Contains(void* entry, void* obj);  // 1415d0480
 extern "C" void MarketplaceCategory_Remove(void* entry, void* obj);  // 1415d02e0
 
 extern "C" char DAT_141b58020[];
@@ -52,7 +52,7 @@ extern "C" void sub_1415ceb00(Opaque_1415ceb00_ctx* ctx /* src: GUESS (low) */, 
         key.data = 0;
         key.len = 0;
         BSString_Set_0d710(&key, name, 0);
-        Opaque_1415ceb00_found* found = (Opaque_1415ceb00_found*)sub_1415e2cc0(&key);  // src: GUESS (medium)
+        Opaque_1415ceb00_found* found = (Opaque_1415ceb00_found*)FindMarketplaceItem_e2cc0(&key);  // src: GUESS (medium)
         if (found) {
             Struct_1415ceb00_entry* handler = 0;  // src: GUESS (medium)
             unsigned count = g_StaticInit_TeardownHolder_BSTArrayBase;  // src: GUESS (medium)
@@ -65,7 +65,7 @@ extern "C" void sub_1415ceb00(Opaque_1415ceb00_ctx* ctx /* src: GUESS (low) */, 
                     break;
                 }
             }
-            if (sub_1415d0480(handler, found))
+            if (MarketplaceCategory_Contains(handler, found))
                 MarketplaceCategory_Remove(handler, found);
         }
     }

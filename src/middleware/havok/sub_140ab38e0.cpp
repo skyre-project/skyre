@@ -54,14 +54,14 @@ extern "C" int sub_140ab38e0(void* memoryRouter, ErrorReportFunction errorReport
     constexpr int kSuccess = 0;  // HK_SUCCESS
     constexpr int kDefaultErrorBytes = 0x40;
     constexpr int kProductFeaturesBytes = 0x10;
-    if (DAT_14325ba68)
+    if (hkBaseSystemIsInitialized)
         return kSuccess;
     hkBaseSystem_initThread(memoryRouter);
-    Replace(DAT_14325a8a0, NewNativeFileSystem());
+    Replace(hkSingleton_hkFileSystem_s_instance, NewNativeFileSystem());
     Replace(hkSingleton_hkError_s_instance, hkDefaultError_ctor(havok::AllocateObject<kDefaultErrorBytes>(), errorReportFunction, errorReportObject));
     hkBaseSystem_initSingletons();
     DAT_14325ba60->Initialize();
     Replace(DAT_143337ad0, hkProductFeatures_ctor(havok::AllocateObject<kProductFeaturesBytes>()));
-    DAT_14325ba68 = true;
+    hkBaseSystemIsInitialized = true;
     return kSuccess;
 }

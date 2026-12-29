@@ -130,7 +130,7 @@ struct Opaque_1415509a0_effectParam4;
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void crt_NiFree(void* p);  // 140eaca30
 extern "C" void EHVectorConstructorIterator(void* base, unsigned long long, unsigned long long, void* ctor, void* dtor);  // 1415a7fc4
-extern "C" void sub_14043df10();
+extern "C" void ImageSpaceTexture_ctor();  // 14043df10
 extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** a1);  // 141554ed0
 extern "C" char vtbl_141b47fb0[];
 extern "C" char vtbl_141b48018[];
@@ -193,7 +193,7 @@ extern "C" char DAT_143331f40[];
 extern "C" char DAT_143335600[];
 extern "C" ImageSpaceManager* DAT_1433d40a0;  // class: ImageSpaceManager (te: EVID1: alloc 0x220 + ctor 0x1414ed370 stored here; COMMONLIB ImageSpaceManager::GetSingleton, sizeof 0x220)
 extern "C" {
-long long sub_141553df0(void* pass, unsigned n);
+long long ImageSpaceEffect_SetEffectCount(void* pass, unsigned n);
 void ImageSpaceShaderParam_SetBlurClearMode(void* t);
 void* ImageSpaceShaderParam_SetPixelConstant_2b1b0(void* t, int idx, const void* src, int n);
 long long ImageSpaceEffect_SetEffect(void* pass, long long idx, long long tex, void* target, unsigned flag);
@@ -323,7 +323,7 @@ ImageSpaceEffectDepthOfField* ImageSpaceEffectDepthOfField::Construct() {
         *(unsigned long long*)&this->maskBuffer.depthBuffer = 0;
         this->maskBuffer.clampMode = 0;
         *(char*)&this->maskBuffer.isAcquired = 0;
-        EHVectorConstructorIterator(this->buffers, 0x20, 4, (void*)sub_14043df10, (void*)ReleaseRefCountedSlot_54ed0);
+        EHVectorConstructorIterator(this->buffers, 0x20, 4, (void*)ImageSpaceTexture_ctor, (void*)ReleaseRefCountedSlot_54ed0);
         *(char*)&this->enabled = 1;
 
         // effect pointer array SetSize(7)
@@ -501,7 +501,7 @@ void ImageSpaceEffectDepthOfField::Render(BSTriShape* shape /* src: GUESS (high)
 void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEffectParam* param) {
     SKD_FN(141550d20);
     long long manager = (long long)a2__p;
-    sub_141553df0(this, 5);
+    ImageSpaceEffect_SetEffectCount(this, 5);
     ImageSpaceShaderParam* target = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
     ImageSpaceShaderParam_SetBlurClearMode(target);
     s64 srcEntry = Entry((Struct_1415504c0_Entry_a2*)manager, 58);  // src: GUESS (medium)

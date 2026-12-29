@@ -27,14 +27,14 @@ extern "C" char DAT_1433406b0[];
 extern "C" bool sub_14117e0a0(Opaque_14117e0a0_a1* a1, Opaque_14117e0a0_a2* a2) {
     if (!Scaleform_HeapPT_GlobalPageTable && !Scaleform_HeapPT_GlobalRoot) {
         GHeapGlobalPageTable_Init();
-        GSysAllocWrapper_ctor((unsigned long long*)DAT_14333fe00, (char*)a1);
-        GHeapStarter_ctor(DAT_14333ff68, DAT_14333fe00, (void*)0x8000, (void*)0x2000);
-        GHeapBookkeeper_ctor((long long*)DAT_143340030, (long long)DAT_14333fe00, 0x8000);
+        GSysAllocWrapper_ctor((unsigned long long*)g_GHeap_SysAllocWrapper, (char*)a1);
+        GHeapStarter_ctor(g_GHeap_Starter, g_GHeap_SysAllocWrapper, (void*)0x8000, (void*)0x2000);
+        GHeapBookkeeper_ctor((long long*)DAT_143340030, (long long)g_GHeap_SysAllocWrapper, 0x8000);
         GLock_ctor(DAT_143340688, 0);
         *(__m128i*)DAT_1433406b0 = _mm_setzero_si128();
-        *(void**)Scaleform_HeapPT_GlobalPageTable = DAT_14333ff68;  // the page-table root's allocator is the heap engine (rdi is
+        *(void**)Scaleform_HeapPT_GlobalPageTable = g_GHeap_Starter;  // the page-table root's allocator is the heap engine (rdi is
             // reloaded with &DAT_14333ff68 before this store), not a1
-        Scaleform_HeapPT_GlobalRoot = DAT_14333fe00;
+        Scaleform_HeapPT_GlobalRoot = g_GHeap_SysAllocWrapper;
     }
     return GMemoryHeap_CreateRootHeapPT_7cc60(a2) != 0;
 }

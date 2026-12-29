@@ -430,7 +430,7 @@ struct LockHold {
 };
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void* sub_1404d45c0(void);
+extern "C" void* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
 extern "C" bool BSPathManager_BuildPath(void** self, char** src, char** dst, bool immediate);  // 1411f30e0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -987,7 +987,7 @@ LABEL_17: {
             } while (i < (((Struct_1411d3920_self_2*)self)->unk20));
         }
         self->agentsA.capacity = 1;
-        Struct_1411f2e50* mgr = (Struct_1411f2e50*)sub_1404d45c0();  // src: GUESS (low)
+        Struct_1411f2e50* mgr = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low)
         if (BSPathManager_BuildPath((void**)mgr, (char**)&(*(void**)&self->agentsA.size), (char**)&(*(unsigned char(*)[8])(&self->state)), true)) {
             result = 1;
         } else {
@@ -1094,7 +1094,7 @@ int MovementPathManagerArbiter::UpdatePathRecord() {
                     ++index;
                 } while (index < (unsigned int)self->unk20);
             }
-            Struct_1411f2e50* mgr = (Struct_1411f2e50*)sub_1404d45c0();  // src: GUESS (low) manager singleton
+            Struct_1411f2e50* mgr = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) manager singleton
             bool registered = BSPathManager_BuildPath((void**)mgr, (char**)&((MovementPathManagerArbiter*)((char*)this - 0x18))->request, (char**)&self->state, true);  // src: GUESS (medium) registration result
             if (registered) {
                 ((MovementPathManagerArbiter*)((char*)this - 0x18))->state = 1;
@@ -1328,7 +1328,7 @@ long long MovementPathManagerArbiter::LoadGame(PathingStreamLoadGame* visitor /*
                 operator_delete_sized((void*)oldNode, 0x30);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             }
         }
-        Struct_1411f2e50* singleton = (Struct_1411f2e50*)sub_1404d45c0();  // src: GUESS (low) shared manager object
+        Struct_1411f2e50* singleton = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) shared manager object
         status = BSPathManager_BuildPath((void**)singleton, (char**)&this->request, (char**)&this->messageQueue, true);  // src: GUESS (low)
         if (!(char)status) {
             MovementPathManagerArbiter_ClearPath(this, true);

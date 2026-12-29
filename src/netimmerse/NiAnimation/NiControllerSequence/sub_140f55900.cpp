@@ -6,7 +6,7 @@
 using SequencePointer = ni::Pointer<NiRefObject>;
 
 extern "C" void NiControllerSequence_CreateSequenceFromFile_55750(void* stream, unsigned index, SequencePointer* sequence);  // 140f55750: makes the sequence of one top object
-extern "C" void sub_140f53d80(void* array, unsigned capacity);  // NiTObjectArray::SetSize
+extern "C" void NiTArray_SetSize_53d80(void* array, unsigned capacity);  // 140f53d80: NiTObjectArray::SetSize
 extern "C" void ReleaseGlobalRefCountedObject_b2090();  // 1417b2090: the destructor of the empty pointer below
 extern "C" NiRefObject* DAT_14331dd68;  // the empty pointer that marks a free slot
 extern "C" int DAT_14331dd70;  // its guard
@@ -28,7 +28,7 @@ extern "C" bool sub_140f55900(Stream* stream, ni::ObjectArray<NiRefObject>* sequ
             continue;
         const unsigned index = sequences->size;
         if (index >= sequences->capacity)
-            sub_140f53d80(sequences, sequences->growBy + index);
+            NiTArray_SetSize_53d80(sequences, sequences->growBy + index);
         ni::SetAt(*sequences, index, sequence, ni::EmptySlot(NiControllerSequence_CreateAllSequencesFromFile_55900_guard, g_pNiRefObject_2, ReleaseGlobalRefCountedObject_b2090));
     }
     return true;

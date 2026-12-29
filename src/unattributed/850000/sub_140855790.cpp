@@ -1,4 +1,4 @@
-// name: ResolveKeyedRef  // src: GUESS (confidence: low) (addrefs ctl, calls sub_140855240 with self+8, key and ctl, then releases; shape only, caller ReadTag)
+// name: CombatObjectSaveLoadManager::SetObject  // src: GUESS (confidence: high) (inserts id and ref-counted CombatObject into the table; CombatObject::Save and the loader register objects with it)
 #include <intrin.h>
 // sub_140855790: shared-ref wrapper: addref ctl, call BSTScatterTable::Insert (sub_140855240) on self+8, release ctl.
 #include <windows.h>

@@ -137,7 +137,7 @@ extern "C" float BGSWorldLocation_GetDistanceSquared(const Location* a, const Lo
 extern "C" float sub_1402eebc0(TESObjectREFR* reference);
 extern "C" float TESObjectREFR_GetCurrentCharge(TESObjectREFR* reference);  // 1402ffa90
 extern "C" float Actor_GetBoundRadius(TESObjectREFR* actor);  // 140685900
-extern "C" unsigned char sub_14068ac70(TESObjectREFR* actor, TESObjectWEAP* weapon, char unk);
+extern "C" unsigned char Actor_CanUseWeapon(TESObjectREFR* actor, TESObjectWEAP* weapon, char unk);  // 14068ac70
 extern "C" float sub_140824f60(CombatInventory* inventory, int index);
 extern "C" float CombatInventory_CalculateItemScore(CombatInventory* inventory, TESObjectWEAP* weapon, TESAmmo* ammo);  // 140824f90
 extern "C" void sub_140825150(CombatInventory* inventory);
@@ -287,7 +287,7 @@ __forceinline bool IsSuitable(const Fighter& fighter, const Objects& weapons, TE
         return false;
     if (type == kStaff && !IsCharged(weapons, weapon, fighter.actor))
         return false;
-    return sub_14068ac70(fighter.actor, weapon, 0) != 0;
+    return Actor_CanUseWeapon(fighter.actor, weapon, 0) != 0;
 }
 
 // Is the weapon near enough, and not too near to the enemy?

@@ -24,7 +24,7 @@ struct IAllocatorFunctor {
 }
 
 extern "C" void ExtraCannotWear_ctor(char* list, bool set);  // 1401604f0
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" void* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" unsigned long long InventoryChanges_GetLeveledCalculatedBaseObject(InventoryChanges* p1, void* p2);  // 140233e80
 extern "C" BaseExtraList* InventoryChanges_WearingObject(LNode** list, void* key, unsigned char flagA, unsigned char flagB);  // 140234260
@@ -108,7 +108,7 @@ extern "C" bool sub_14034d330(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
     TESObjectMISC* form = (TESObjectMISC*)itemForm;
 
     if (form->formType == 0x35) {
-        InventoryChanges* extra = (InventoryChanges*)ExtraDataList_GetSeedIndex(&container->extraList);
+        InventoryChanges* extra = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&container->extraList);
         if (extra)
             item = (void*)InventoryChanges_GetLeveledCalculatedBaseObject(extra, form);
         form = (TESObjectMISC*)itemForm;

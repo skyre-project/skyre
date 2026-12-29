@@ -51,7 +51,7 @@ struct SmallBuf {
 extern "C" long long* sub_1413a3680(long long* a1, long long* a2, long long a3, const char* a4, char* a5, long long* a6) {
     try {
         bnet_Request_ctor_d39a0(a1, 0x13, str_walletServerlessDebit, 1, 0, 0);
-        *a1 = (long long)DAT_141b01ef0;
+        *a1 = (long long)bnet_Wallet_ServerlessRequest_Base_vftable;
         void* w = a1 + 0x43f7;
         JsonWriter_ctor_ffec0(w);
         a1[0x4605] = a6[0];

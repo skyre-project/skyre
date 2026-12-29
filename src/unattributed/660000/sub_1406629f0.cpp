@@ -1,4 +1,4 @@
-// name: BSTEventSource<MainStatus::StageEvent>::Notify  // src: FO4_PDB (?Notify@?$BSTEventSource@UStageEvent@MainStatus@@@@QEAAXAEBUStageEvent@MainStatus@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 13.9, 5.3 above the next one)
+// name: BSTEventSource<MainStatus::StageEvent>::Notify  // src: GUESS (confidence: high) (Notifying flag, pending merges and ProcessEvent loop; Main::Init and Main::Shutdown send the stage number)
 // Lock-guarded sweep over two pointer arrays on the object (+0x10/+0x18, +0x30/+0x40), then recursive-lock release.
 #include "types/BSTEventSink.h"
 #include "types/BSTEventSource.h"

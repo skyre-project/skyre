@@ -22,10 +22,10 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GVClass_141a356c0* sub_140dbef50(GVClass_141a356c0* self, char flags) {
-    *(void**)self = DAT_141a356c0;
-    self->unk20 = DAT_141a35708;
+    *(void**)self = GASPrototype_GASKeyObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASKeyObject_GASEnvironment_vftable_20;
     char* sub = (char*)((Struct_140dbef50_self*)self)->unk68;
-    *(void**)sub = DAT_141a357b0;
+    *(void**)sub = GASPrototype_GASKeyObject_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor((Rec*)sub);
     GASObject_dtor((char*)self);
     if ((flags & 1) != 0) {

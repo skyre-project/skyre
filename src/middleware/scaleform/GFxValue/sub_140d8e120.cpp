@@ -18,8 +18,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 
 extern "C" void sub_140d8e120(GASTextFieldObject* self) {
-    *(char**)self = DAT_141a2f730;
-    self->unk20 = DAT_141a2f778;
+    *(char**)self = GASTextFieldObject_vftable;
+    self->unk20 = GASTextFieldObject_vftable_GASObjectInterface;
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->pIMECompositionStringStyles);
     Struct_140d8e120_p* p = (Struct_140d8e120_p*)self->pTextField;
     if (p) {

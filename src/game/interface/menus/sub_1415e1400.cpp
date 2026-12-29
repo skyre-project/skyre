@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1415e1400_vec) == 0x18, "Struct_1415e1400_vec layout
 extern "C" char* DAT_14369ade8;
 extern "C" unsigned DAT_14369adf8;
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent*);  // 1415bdb80
-extern "C" char* sub_14011e4b0(MarketplaceContent*, const char*);
+extern "C" char* MarketplaceContent_ctor(MarketplaceContent*, const char*);  // 14011e4b0
 extern "C" char* vector_Emplace_reallocate_1de30(void*, MarketplaceContent*, MarketplaceContent*);  // 14011de30
 extern "C" void sub_1415e1400(Struct_1415e1400_vec* vec /* src: GUESS (medium) */) {
     char* end = (char*)vec->unk08;  // src: GUESS (medium)
@@ -41,7 +41,7 @@ extern "C" void sub_1415e1400(Struct_1415e1400_vec* vec /* src: GUESS (medium) *
                     // at capacity: grow and copy in one step
                     vector_Emplace_reallocate_1de30(vec, (MarketplaceContent*)dst, (MarketplaceContent*)srcRec);
                 } else {
-                    sub_14011e4b0((MarketplaceContent*)dst, srcRec);
+                    MarketplaceContent_ctor((MarketplaceContent*)dst, srcRec);
                     *(char**)&vec->unk08 += 0x170;
                 }
             }

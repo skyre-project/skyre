@@ -8,7 +8,7 @@ extern "C" clib::BSTScatterTable DAT_143254340[2];
 extern "C" int DAT_1432543a0;  // their guard
 extern "C" char DAT_1420b96e4[];  // end markers of the two tables' chains
 extern "C" char DAT_1420b96e8[];
-extern "C" void sub_1417a12e0(void);  // their destructor
+extern "C" void DestroyCombatBlackboardKeyTables(void);  // 1417a12e0: their destructor
 
 static __forceinline void MakeEmpty(clib::BSTScatterTable* table, void* sentinel) {
     table->capacity = 0;
@@ -22,7 +22,7 @@ extern "C" clib::BSTScatterTable* sub_140810fc0() {
     InitStaticOnce(&CombatBlackboardKey_ctor_f3270_guard, [] {
         MakeEmpty(&g_CombatBlackboardKey[0], CombatBlackboardKey_ctor_f3270_static_data_2);
         MakeEmpty(&g_CombatBlackboardKey[1], CombatBlackboardKey_ctor_f3270_static_data);
-        crt_atexit(sub_1417a12e0);
+        crt_atexit(DestroyCombatBlackboardKeyTables);
     });
     return g_CombatBlackboardKey;
 }

@@ -83,7 +83,7 @@ extern "C" unsigned int DAT_14219e55c;
 extern "C" void ExtraDataList_AddFollower(char* list, const int* key, float value);  // 1401628a0
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" unsigned long long* TESPackage_CreatePackage(unsigned param_1, void* param_2, void* param_3, void* param_4);  // 140496a80
-extern "C" void sub_1404973e0(TESPackage* a, bool b);
+extern "C" void TESPackage_SetScriptPackage(TESPackage* a, bool b);  // 1404973e0
 extern "C" TESPackage* Actor_GetCurrentEditorPackage(char* self);  // 14067f5b0
 extern "C" unsigned int AIProcess_ComputeLastTimeProcessed(char* a);  // 1406e8370
 extern "C" void AIProcess_SetActionHeadtrackTarget(char* a, char* b);  // 1406fe6b0
@@ -291,7 +291,7 @@ void Actor::InitiateSummonCreatureDefendPackage(TESForm* form /* src: GUESS (hig
 
     PackageProcedureNodeState* procFlags = AIProcess_GetActorPackage(this->currentProcess);  // src: GUESS (low) process flag block
     if (procFlags && procedure) {
-        sub_1404973e0(procedure, true);
+        TESPackage_SetScriptPackage(procedure, true);
         uint16_t flags = procFlags->unk28;
         volatile uint16_t m;
         m = 0xFFFE;

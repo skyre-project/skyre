@@ -1,4 +1,4 @@
-// name: hkConstraintCinfo_CloneData_TagHeap  // src: GUESS (confidence: low) (Sets TLS tag word to 0x32 around a vtable-driven object call sequence; returns the created object's field)
+// name: bhkConstraintManager::Clone  // src: LE_MAP (matched by reading the code, confidence: high: clones constraint data through the Cinfo of its type; LE map: ClonehkpConstraintData, NiCloningProcess)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Sets TLS tag word to 0x32 around a vtable-driven object call sequence; returns the created object's field.
 #include <windows.h>
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1410cf530_v8) == 0x10, "Struct_1410cf530_v8 layout")
 }
 
 extern "C" unsigned DAT_14369a278;
-extern "C" char* hkConstraintCinfo_CreateOfType(unsigned int v);  // 1410cf960
+extern "C" char* bhkConstraintManager_GetInfo(unsigned int v);  // 1410cf960
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 
@@ -37,7 +37,7 @@ extern "C" long long sub_1410cf530(char* a1, char* a2) {
     {
         TagScope tag;
         unsigned int constraintType = (*(unsigned int (**)(char*))(*(char**)a1 + 0x58))(a1);
-        Struct_1410cf530_v8* ofType = (Struct_1410cf530_v8*)hkConstraintCinfo_CreateOfType(constraintType);
+        Struct_1410cf530_v8* ofType = (Struct_1410cf530_v8*)bhkConstraintManager_GetInfo(constraintType);
         if (ofType) {
             hkConstraintCinfo_SetData((char*)ofType, a1);
             (*(void (**)(char*, int, char*))(*(char**)ofType + 8))((char*)ofType, 0, a2);

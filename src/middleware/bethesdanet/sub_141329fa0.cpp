@@ -83,7 +83,7 @@ extern "C" void* bnet_UserRegistry_Find(void* out, unsigned long long key);  // 
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" char* bnet_MakeErrorResult_0003000000000000_db5d0(void* self, void* h);  // 1412db5d0
 extern "C" const char* bnet_User_GetText_Locked_051c0(void* a1);  // 1413051c0
-extern "C" void* sub_141305620(void* self);
+extern "C" void* bnet_User_GetPersistentUuid(void* self);  // 141305620
 extern "C" void* JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void bnet_Telemetry_WriteCommonFields(char** a1, void* a2);  // 141328900
@@ -132,7 +132,7 @@ extern "C" void* sub_141329fa0(void* a1, unsigned long long a2, Struct_141329fa0
     Ctx ctx;
     ctx.a3_0 = a3->unk00;
     ctx.f08 = (void*)bnet_User_GetText_Locked_051c0(sp.obj);
-    ctx.f10 = sub_141305620(sp.obj);
+    ctx.f10 = bnet_User_GetPersistentUuid(sp.obj);
     ctx.f18 = 0;
     ctx.f20 = 0;
     void* req3[2] = {0, 0};

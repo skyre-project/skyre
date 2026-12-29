@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_1405f9bc0_obj) == 0x30, "Struct_1405f9bc0_obj layout
 struct BSStr;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void sub_1405f7ea0(void* dst, void* src);
+extern "C" void BNETRequester_QueueResponse(void* dst, void* src);  // 1405f7ea0
 extern "C" void* BNETRequester_CreateImageRequestResponse(void* out, const void* a3, const void* pv, const void* pi, const void* a4, const void* va);  // 1405fb510
 extern "C" char DAT_141b58020[];
 
@@ -111,7 +111,7 @@ extern "C" void sub_1405f9bc0(Opaque_1405f9bc0_dst* dst /* src: GUESS (low) */, 
     if (rc)
         _InterlockedIncrement((volatile long*)&rc->unk08);
     copy = pairOut;
-    sub_1405f7ea0(((Struct_1405f9bc0_dst*)dst)->unk48, &copy);
+    BNETRequester_QueueResponse(((Struct_1405f9bc0_dst*)dst)->unk48, &copy);
     // Drop the local pair's refs; the last strong ref destroys the object.
     if (rc) {
         if (_InterlockedExchangeAdd((volatile long*)&rc->unk08, -1) == 1) {

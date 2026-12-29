@@ -1,4 +1,4 @@
-// name: BSPointerHandleManagerInterface<Hazard,HandleManager>::GetSmartPointer  // src: FO4_PDB (?GetSmartPointer@?$BSPointerHandleManagerInterface@VHazard@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VHazard@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VHazard@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 16.5, 9.8 above the next one)
+// name: BSPointerHandleManagerInterface<Hazard,HandleManager>::GetSmartPointer  // src: GUESS (confidence: high) (checks the handle's slot and age, fills the counted pointer; every caller resolves hazard handles)
 // sub_1405c8c10 -- refresh a (handle, cached ptr) pair: look the handle up in the global slot table
 // (DAT_1421a4280, 16-byte slots), swap the cached counted pointer (add-ref new / release old), and
 // invalidate the handle when the slot is dead or its generation/index doesn't match. Returns cached!=0.

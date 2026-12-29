@@ -1,4 +1,4 @@
-// name: FreeEntryList  // src: GUESS (confidence: low) (walks a linked list via next at +0x30, frees each 0x38-byte node, nulls the head pointer)
+// name: FreeMarketplaceResources  // src: GUESS (confidence: medium) (frees the list nodes that LoadMarketplaceResource builds: name, file buffer, registered image)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Walks a singly linked list at *a1, releasing each node's owned blocks and the node itself (size 0x38), then nulls *a1.
 #include "types/MemoryManager.h"
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140126bc0_v2) == 0x38, "Struct_140126bc0_v2 layout")
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_1415d4d00(void** slot);
+extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
 extern "C" void sub_140126bc0(void** a1) {
     Struct_140126bc0_v2* object = (Struct_140126bc0_v2*)*a1;
@@ -34,7 +34,7 @@ extern "C" void sub_140126bc0(void** a1) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(unk18, false);
-            sub_1415d4d00((void**)&object->unk28);
+            ReleaseMenuTexture((void**)&object->unk28);
             char* unk08 = object->unk08;
             if (unk08) {
                 if (MemoryManager_Instance_uiinitFence != 2)

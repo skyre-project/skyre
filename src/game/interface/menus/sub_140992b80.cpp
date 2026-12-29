@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140992b80_unk20) == 0x10, "Struct_140992b80_unk20 la
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" UIMessageQueueNode* UIMessageQueue_PopMessage(void* p);
+extern "C" UIMessageQueueNode* ConsoleCommandQueue_Pop(void* p);  // 140992a70
 extern "C" __int64 FreeCircularListNodes(void* p);  // 140992cc0
 
 namespace {
@@ -72,7 +72,7 @@ extern "C" __int64 sub_140992b80(Struct_140992a70* messageQueue /* src: GUESS (l
             Release((LockRef*)innerGuard);
             if (listEmpty)
                 break;
-            UIMessageQueueNode* item = UIMessageQueue_PopMessage(messageQueue);  // src: GUESS (medium) node returned by sub_140992a70
+            UIMessageQueueNode* item = ConsoleCommandQueue_Pop(messageQueue);  // src: GUESS (medium) node returned by sub_140992a70
             if (item) {
                 Struct_1409928f0* holder = item->next;  // src: GUESS (low) refcounted holder at +8
                 if (holder) {

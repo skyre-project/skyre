@@ -1,4 +1,4 @@
-// name: TESForm::ClearEntryArray  // src: GUESS (confidence: low) (releases live 0x18-stride entries, frees buffer via MemoryManager::Deallocate, resets count and capa)
+// name: BSTHashMap<BSFixedString,TESForm *>::~BSTHashMap  // src: LE_MAP (matched by reading the code, confidence: high: releases string keys and frees the forms-by-editor-ID table; LE map has it in TESForm.obj)
 // Clears a 0x18-stride entry array owned by this (releasing each live entry), then resets the array header.
 #include "types/MemoryManager.h"
 #include <stdint.h>

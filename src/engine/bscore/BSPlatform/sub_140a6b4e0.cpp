@@ -8,7 +8,7 @@ struct Rec;
 extern "C" char DAT_141b58020[];
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst /* src: GUESS (low) */, const void* src /* src: GUESS (low) */);  // 140584b00
 extern "C" void sub_14057fb30(void* p /* src: GUESS (low) */);
-extern "C" void sub_140a76bb0(void* ent /* src: GUESS (low) */, BSPlatformNamedEntryArray* arr /* src: GUESS (low) */, char flag /* src: GUESS (low) */);
+extern "C" void RemoveInstalledContentEntry(void* ent /* src: GUESS (low) */, BSPlatformNamedEntryArray* arr /* src: GUESS (low) */, char flag /* src: GUESS (low) */);  // 140a76bb0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a6b4e0(Struct_140a6aac0* ctx /* src: GUESS (low) */, const char** nameKey /* src: GUESS (medium) */, BSPlatformNamedEntryArray* entries /* src: GUESS (medium) */) {
@@ -32,7 +32,7 @@ extern "C" void sub_140a6b4e0(Struct_140a6aac0* ctx /* src: GUESS (low) */, cons
             char copyBuf[56];  // src: GUESS (low)
             BSPlatform_ContentId_ContentId_Copy(copyBuf, entry + 9);
             sub_14057fb30(copyBuf);
-            sub_140a76bb0(entry, entries, true);
+            RemoveInstalledContentEntry(entry, entries, true);
         }
     }
 }

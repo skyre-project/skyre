@@ -42,9 +42,9 @@ static_assert(sizeof(Struct_1405f6070_a6) == 0x10, "Struct_1405f6070_a6 layout")
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
 extern "C" long long sub_141257a40(char* a1, void* a2, long long a3, long long a4, char* a5);
-extern "C" void sub_1405f72e0(char* a1, unsigned a2, void* a3, void* a4, const char* a5);
+extern "C" void BNETRequestList_AddWithText(char* a1, unsigned a2, void* a3, void* a4, const char* a5);  // 1405f72e0
 extern "C" void BNETRequestList_SetCallback(char* p1, long long p2, void* p3);  // 1405f74e0
-extern "C" void sub_1405f9ea0(int a1, void* a2);
+extern "C" void BNETRequester_OnRequestDone(int a1, void* a2);  // 1405f9ea0
 extern "C" char DAT_1418efac8[];
 extern "C" void* DAT_1431e0138;
 
@@ -59,13 +59,13 @@ extern "C" unsigned __int64 sub_1405f6070(Struct_1405f6070_a1* self /* src: GUES
     if (((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         FnGuard f;
         f.d[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
-        f.d[1] = (void*)sub_1405f9ea0;
+        f.d[1] = (void*)BNETRequester_OnRequestDone;
         f.d[7] = f.d;
         long long result = sub_141257a40((char*)g_pBSPlatform_BSBethesdaPlatform, a5, object->unk00, a7, (char*)f.d);
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, a2, a3, 2);
         } else {
-            sub_1405f72e0((char*)&self->unk08, a2, a3, (void*)result, (const char*)a4);
+            BNETRequestList_AddWithText((char*)&self->unk08, a2, a3, (void*)result, (const char*)a4);
             long long cb = object->unk08;
             if (cb) {
                 _InterlockedIncrement((volatile long*)&((Struct_1405f6070_unk08*)cb)->unk08[0]);

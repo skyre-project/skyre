@@ -1,4 +1,4 @@
-// name: BSShaderMaterial::CopyMembers  // src: GUESS (confidence: low) (copies strings, flags, and arrays from source a1 into dest a2 with refcounted members)
+// name: BSPlatform::BSUserContentCollection::FillRecord  // src: GUESS (confidence: medium) (copies titles, version, tags and id of the collection into the marketplace record the menu gets)
 // sub_14058bd60: populates shader/material output structure from source descriptor
 #include "types/Struct_140588720.h"
 #include "types/Struct_1415bf5f0.h"
@@ -85,7 +85,7 @@ extern "C" char DAT_141b58020[];
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" long long sub_14058a840(char* a1, unsigned char c, Str* out);
+extern "C" long long MakeContentImageName(char* a1, unsigned char c, Str* out);  // 14058a840
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -196,7 +196,7 @@ extern "C" void sub_14058bd60(Struct_140588720* source /* src: GUESS (low) */, S
         tmp.s2.data = nullptr;
         tmp.s2.size = 0;
         BSString_Set_0d710(&tmp.s2, base_desc.s2.data ? base_desc.s2.data : str_Empty_19, 0);
-        sub_14058a840((char*)&tmp, j, &temp_str);
+        MakeContentImageName((char*)&tmp, j, &temp_str);
         char* s_arg = (temp_str.cap >= 0x10) ? temp_str.ptr : temp_str.buf;
         sub_1415bf470((char*)dest, s_arg);
     }
@@ -224,7 +224,7 @@ extern "C" void sub_14058bd60(Struct_140588720* source /* src: GUESS (low) */, S
         tmp.s2.data = nullptr;
         tmp.s2.size = 0;
         BSString_Set_0d710(&tmp.s2, base_desc.s2.data ? base_desc.s2.data : str_Empty_19, 0);
-        sub_14058a840((char*)&tmp, 0x50u, &temp_str);
+        MakeContentImageName((char*)&tmp, 0x50u, &temp_str);
         char* s_arg = (temp_str.cap >= 0x10) ? temp_str.ptr : temp_str.buf;
         sub_1415bf550((char*)dest, s_arg);
     }
@@ -247,7 +247,7 @@ extern "C" void sub_14058bd60(Struct_140588720* source /* src: GUESS (low) */, S
             tmp.s2.data = nullptr;
             tmp.s2.size = 0;
             BSString_Set_0d710(&tmp.s2, base_desc.s2.data ? base_desc.s2.data : str_Empty_19, 0);
-            sub_14058a840((char*)&tmp, 0x42u, &temp_str);
+            MakeContentImageName((char*)&tmp, 0x42u, &temp_str);
             char* s_arg = (temp_str.cap >= 0x10) ? temp_str.ptr : temp_str.buf;
             sub_1415bf520(dest, s_arg);
         }

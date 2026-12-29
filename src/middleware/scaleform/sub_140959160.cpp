@@ -14,7 +14,7 @@ extern "C" unsigned char TESDataHandler_CheckModsLoaded(void* a, unsigned b);  /
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" char BSSystemUtility_CallVirtualSlot8(void*** a);  // 1415993d0
 extern "C" void* BSWin32GamerProfile_GetSingleton(void);  // 140cfac80
-extern "C" void sub_140935710(void);
+extern "C" void HUDMenu_ShowHUD(void);  // 140935710
 extern "C" void sub_140608070(char* a);
 
 extern "C" void* DAT_1420bb2a0;
@@ -58,6 +58,6 @@ extern "C" void sub_140959160() {
         void* gamerProfile = BSWin32GamerProfile_GetSingleton();
         (*(void (**)(void*, int, void*))(*(char**)gamerProfile + 0x10))(gamerProfile, 1, sPresencePlayingLevel);
     }
-    sub_140935710();
+    HUDMenu_ShowHUD();
     sub_140608070((char*)g_pInstalledContent);
 }

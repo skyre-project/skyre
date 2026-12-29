@@ -36,10 +36,10 @@ extern "C" void crt_global_delete(void*);  // 141177a80
 
 extern "C" void* sub_140d87830(GVClass_141a2e9e0* self, char flags) {
     GVClass_141a2e9e0* p = self;
-    *(void**)p = DAT_141a2e9e0;
-    p->unk20 = DAT_141a2ea28;
+    *(void**)p = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable;
+    p->unk20 = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_20;
     Struct_140d87830_m* m = (Struct_140d87830_m*)((Struct_140d87830_p*)p)->unk78;
-    m->unk00 = DAT_141a2ead0;
+    m->unk00 = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_78;
     GASPrototypeBase_dtor((Rec*)m);
     GASObject_dtor((char*)p);
     if ((flags & 1) != 0) {

@@ -19,7 +19,7 @@ struct Struct_141609e40_target {
 static_assert(sizeof(Struct_141609e40_target) == 0x20, "Struct_141609e40_target layout");
 }
 extern "C" char* GRenderer_Cxform_ctor(void* a);  // 140d6dcf0
-extern "C" long long sub_1415d3460();
+extern "C" long long BeginMenuDisplay();  // 1415d3460
 extern "C" void DrawFrameImage_four_borders(void* a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9);  // 1415d54d0
 extern "C" void DrawFrameImage(void* a1, float a2, float a3, float a4, float a5);  // 1415d5770
 extern "C" void* DAT_14369ae18;
@@ -94,7 +94,7 @@ static_assert(sizeof(Struct_141609e00_out) == 0x18, "Struct_141609e00_out layout
 void UI_image2::Render() {
     SKD_FN(141609e40);
     if (this->unkB0 && this->visible) {
-        sub_1415d3460();
+        BeginMenuDisplay();
 
         TransformBlock tf;  // src: GUESS (medium) transform block passed to renderer
         GRenderer_Cxform_ctor(&tf);

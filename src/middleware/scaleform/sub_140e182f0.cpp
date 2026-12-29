@@ -34,6 +34,6 @@ extern "C" void** sub_140e182f0(GFxFontDataCompactedSwf* a1) {
     Opaque_140e182f0_v* v = (Opaque_140e182f0_v*)(a1->pTextureGlyphData);
     if (v)
         GRefCountNTSImpl_Release(v);
-    (*(void**)a1) = DAT_141a3de90;
+    (*(void**)a1) = GFxFont_vftable;
     return GRefCountImplCore_dtor_f3100((void**)a1);
 }

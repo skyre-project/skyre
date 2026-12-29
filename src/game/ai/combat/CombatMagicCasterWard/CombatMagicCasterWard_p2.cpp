@@ -36,7 +36,7 @@ extern "C" float Actor_GetActorValuePercentage(Actor* p, unsigned int n);  // 14
 extern "C" char CombatMagicCaster_CheckAlreadyCast_338f0(Actor* a, MagicItem* b);  // 1408338f0
 extern "C" bool CombatMagicCaster_CheckTargetValid_33780(void* a, Actor* b, void* c);  // 140833780
 extern "C" bool CombatUtilities_IsInAttackRange(Actor* a, TESObjectREFR* b, float f);  // 14086b3d0
-extern "C" bool sub_140856750(void* a);
+extern "C" bool CombatState_CheckTargetEngaged(void* a);  // 140856750
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" float DAT_1420a2cb0;
 extern "C" float DAT_1420a2a28;
@@ -115,7 +115,7 @@ unsigned char CombatMagicCasterWard::CheckShouldEquip(CombatController* apCombat
                 if (x > fCombatMagicDefaultLongDuration) {
                     result = ((Struct_1408341b0_state*)apCombatController->state)->unk05;
                 } else if (x > fCombatMagicDefaultShortDuration) {
-                    result = sub_140856750(apCombatController->state);
+                    result = CombatState_CheckTargetEngaged(apCombatController->state);
                 } else {
                     result = weaponObj->IsPointInViewCone((float*)&((TESObjectREFR*)targetObj)->data.location.x, kFloat_2p094395);
                 }

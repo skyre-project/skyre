@@ -36,7 +36,7 @@ struct Struct_1409c43f0_e {
 static_assert(sizeof(Struct_1409c43f0_e) == 0x18, "Struct_1409c43f0_e layout");
 }
 extern "C" char DAT_14198c2e0[];
-extern "C" void sub_140ce3e00(void* p);
+extern "C" void BSTimer_dtor(void* p);  // 140ce3e00
 extern "C" void SkyrimScript_Profiler_ClearEntries_c5400(void* p);  // 1409c5400
 extern "C" void SkyrimScript_Profiler_Clear_c5340(void* p);  // 1409c5340
 extern "C" void SkyrimScript_Profiler_ClearEntries_c5280(void* p);  // 1409c5280
@@ -173,7 +173,7 @@ void SkyrimScript__Profiler::Destruct_1409c3200() {
     SKD_FN(1409c3200);
     *((void**)this) = SkyrimScript_Profiler_vftable;  // reset vptr to Profiler vtable
     this->Clear();
-    sub_140ce3e00(&this->timer);
+    BSTimer_dtor(&this->timer);
     SkyrimScript_Profiler_ClearEntries_c5400(&this->objectLogs.pad08);
     SkyrimScript_Profiler_Clear_c5340(&this->scriptLogs.pad08);
     SkyrimScript_Profiler_ClearEntries_c5280(&this->stackLogs.pad08);
@@ -346,7 +346,7 @@ SkyrimScript__Profiler* SkyrimScript__Profiler::Destruct_1409c55a0(char flags /*
     SKD_FN(1409c55a0);
     (*(void**)this) = SkyrimScript_Profiler_vftable;
     this->Clear();  // Clear (base state)
-    sub_140ce3e00(&this->timer);  // Script::ReleaseCompiledBuffer on timer
+    BSTimer_dtor(&this->timer);  // Script::ReleaseCompiledBuffer on timer
     SkyrimScript_Profiler_ClearEntries_c5400((char*)SCATTER_BODY(&this->objectLogs));  // ClearEntries on objectLogs table
     SkyrimScript_Profiler_Clear_c5340((char*)SCATTER_BODY(&this->scriptLogs));  // Clear on scriptLogs table
     SkyrimScript_Profiler_ClearEntries_c5280((char*)SCATTER_BODY(&this->stackLogs));  // ClearEntries on stackLogs table

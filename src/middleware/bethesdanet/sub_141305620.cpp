@@ -1,4 +1,4 @@
-// name: bnet::User::GetText48_Locked  // src: GUESS (confidence: low) (Shared-lock bracket on this+8 (acquire then release, if non-null); returns this+0x48)
+// name: bnet::User::GetPersistentUuid  // src: GUESS (confidence: high) (returns the text at 48 under the lock; telemetry requests write it as persistent_uuid)
 // Shared-lock bracket on this+8 (acquire then release, if non-null); returns this+0x48.
 
 namespace {

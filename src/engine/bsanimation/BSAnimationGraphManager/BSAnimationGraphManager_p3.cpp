@@ -41,7 +41,7 @@ void BSTSmallSharedArray_Clear_Thunk(void*);
 void RefCountedPtrArray_dtor(void*);
 void BSAnimationGraphManager_ctor_ebd90(void*, void*, unsigned);
 void DestroyElementArrayAndReleaseRef(void*);
-void sub_140bebe90(void*, void*);
+void BSAnimationGraphVariableCache_SetAnimationGraph(void*, void*);
 void BSTSmallArray_NiPointer8_Assign(void*, void*);
 void BSAutoLock_BSSpinLock_ctor(void*, void*);
 void BSTEventSource_UnregisterSink_c2dd0(void*, void*);
@@ -133,7 +133,7 @@ struct Obj : Base {
         if (index < d->unk50) {
             BSTEventSource_UnregisterSink_c2dd0(((char**)(arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40)))[d->unkB0] + 0x68, this);
             BSTEventSource_BSAnimationGraphEvent_AddEventSink(((char**)(arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40)))[index] + 0x68, this);
-            sub_140bebe90(d->unk70, arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40) + 8ull * index);
+            BSAnimationGraphVariableCache_SetAnimationGraph(d->unk70, arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40) + 8ull * index);
             d->unkB0 = index;
         }
     }

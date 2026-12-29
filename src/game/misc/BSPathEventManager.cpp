@@ -55,15 +55,15 @@ struct Guard {
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-extern "C" void sub_141211e00(BSTEventSource* a1);
-extern "C" void sub_141211ec0(void* self) noexcept;
+extern "C" void BSTEventSource_BSPathEvent_dtor(BSTEventSource* a1);  // 141211e00
+extern "C" void BSTScatterTableBase_dtor_11ec0(void* self) noexcept;  // 141211ec0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" char vtbl_141ac3c18[];
 namespace {
 struct Sub10 {
     char pad[0x60];
     __forceinline ~Sub10() {
-        sub_141211e00((BSTEventSource*)this);
+        BSTEventSource_BSPathEvent_dtor((BSTEventSource*)this);
     }
 };
 
@@ -76,7 +76,7 @@ struct Sub70 {
     void* entries;
     char pad28[0x8];
     __forceinline ~Sub70() {
-        sub_141211ec0(this);
+        BSTScatterTableBase_dtor_11ec0(this);
     }
 };
 
@@ -153,11 +153,11 @@ static_assert(sizeof(Struct_141211750_entries) == 0x18, "Struct_141211750_entrie
 namespace {
 struct Member10 {
     char pad[0x60];
-    ~Member10() { ((void (*)(BSTEventSource* self /* src: GUESS (medium) */))sub_141211e00)((BSTEventSource*)this); }
+    ~Member10() { ((void (*)(BSTEventSource* self /* src: GUESS (medium) */))BSTEventSource_BSPathEvent_dtor)((BSTEventSource*)this); }
 };
 struct Member70 {
     char pad[0x28];
-    ~Member70() { ((void (*)(void* self /* src: GUESS (medium) */))sub_141211ec0)(this); }
+    ~Member70() { ((void (*)(void* self /* src: GUESS (medium) */))BSTScatterTableBase_dtor_11ec0)(this); }
 };
 struct EntryObj {
     void* p0;
@@ -208,11 +208,11 @@ struct Struct_141211840_bucket {
 };
 static_assert(sizeof(Struct_141211840_bucket) == 0x18, "Struct_141211840_bucket layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" void BSScatterTable_Insert_11bc0(char* self, void* key, void* val, void* hashp);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+extern "C" void BSScatterTable_Insert_11bc0(char* self, void* key, void* val, void* hashp);  // 141211bc0
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1417e16e8[];
@@ -304,8 +304,8 @@ void BSPathEventManager::Destruct_141211750() {
     }
     this->pathingCallbacks.free = count;
     this->pathingCallbacks.good = count;
-    ((void (*)(void* self /* src: GUESS (medium) */))sub_141211ec0)(&this->pathingCallbacks.pad08);
-    ((void (*)(BSTEventSource* self /* src: GUESS (medium) */))sub_141211e00)((BSTEventSource*)&this->eventSource);
+    ((void (*)(void* self /* src: GUESS (medium) */))BSTScatterTableBase_dtor_11ec0)(&this->pathingCallbacks.pad08);
+    ((void (*)(BSTEventSource* self /* src: GUESS (medium) */))BSTEventSource_BSPathEvent_dtor)((BSTEventSource*)&this->eventSource);
     (*(void**)&BSPathEventManager_pInstance) = nullptr;
 }
 

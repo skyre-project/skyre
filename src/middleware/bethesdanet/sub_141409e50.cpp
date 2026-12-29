@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::CustomData::Value::CopyInto_Bool  // src: GUESS (confidence: medium) (Copies a source object (vptr, dword @+8, byte @+0x10) into dest after a virtual call at +0x28 on src; returns dest)
 // Copies a source object (vptr, dword @+8, byte @+0x10) into dest after a virtual call at +0x28 on src; returns dest.
 
@@ -27,9 +28,9 @@ extern "C" char DAT_141b105b8[];
 
 extern "C" void* sub_141409e50(Struct_141409e50_a1* a1, Struct_141409e50_a2* a2) {
     (*(void (**)(void*))(*(char**)a1 + 0x28))(a1);
-    a2->unk00 = DAT_141b10480;
+    a2->unk00 = bnet_CustomData_Value_vftable;
     a2->unk08 = a1->unk08;
-    a2->unk00 = DAT_141b105b8;
+    a2->unk00 = bnet_CustomData_BoolValue_vftable;
     *(char*)&a2->unk10 = *(char*)&a1->unk10;
     return a2;
 }

@@ -2,6 +2,7 @@
 // sub_141351390: vtable-set, callback+member teardown, optional sized delete (flag bit 0)
 #include "types/Struct_141328320.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141af34b8[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
@@ -10,7 +11,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_141351390(Struct_141328320* self, char a2) {
     void (*fn)(void*);
-    self->unk00 = DAT_141af34b8;
+    self->unk00 = bnet_Mods_CreateReleaseNotesRequest_Base_vftable;
     fn = *(void (**)(void*))(&self->unk23030);
     if (fn)
         fn(self->unk23028);

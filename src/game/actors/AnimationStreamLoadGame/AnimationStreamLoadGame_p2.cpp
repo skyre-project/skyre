@@ -33,7 +33,7 @@ struct Key {
 };
 }
 
-// sub_140bd58f0  name: BSAnimation_CopyKeyValuesIntoHashMap  // src: GUESS (confidence: low) (loops count times calling vtable slots 0x60/0x30 for key/value, hashes key, inserts into map)
+// sub_140bd58f0  name: AnimationStreamLoadGame::LoadStringMap  // src: GUESS (confidence: medium) (reads count string keys with number values from the stream and inserts them in a hash map)
 // sub_140bd58f0 -- bulk-read n (key, value) pairs through virtual accessors and insert them into a hash map.
 void AnimationStreamLoadGame::sub_140bd58f0(clib::BSTScatterTable* map /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     SKD_FN(140bd58f0);

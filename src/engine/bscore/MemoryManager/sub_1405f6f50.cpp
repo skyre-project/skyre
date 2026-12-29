@@ -51,7 +51,7 @@ extern "C" bool BSString_Set_0d710(void*, const char*, unsigned int);  // 14010d
 struct MemoryManager;
 extern "C" void FreeBlockAndNull(void*);  // 14010d6a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void sub_1405f7ea0(void*, void*);
+extern "C" void BNETRequester_QueueResponse(void*, void*);  // 1405f7ea0
 extern "C" unsigned char DAT_141b58020[];
 extern "C" long long DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -106,7 +106,7 @@ extern "C" void sub_1405f6f50(Struct_1405f3c30* queue /* src: GUESS (low) */, un
     refs[1] = (long long*)requestObj;
     refs[2] = refs[0];
     refs[3] = (long long*)requestObj;
-    sub_1405f7ea0(&queue->unk48, refs);
+    BNETRequester_QueueResponse(&queue->unk48, refs);
 
     if (requestObj != 0) {
         int oldStrong = _InterlockedExchangeAdd((long*)&requestObj->unk08, -1);  // src: GUESS (medium)

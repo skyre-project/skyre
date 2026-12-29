@@ -11,11 +11,11 @@ struct Struct_1405fd990_p {
 };
 static_assert(sizeof(Struct_1405fd990_p) == 0x50, "Struct_1405fd990_p layout");
 }
-extern "C" void sub_1405fc5c0(void* p);
+extern "C" void BSPlatform_ModDetails_dtor(void* p);  // 1405fc5c0
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
 extern "C" void sub_1405fd990(Struct_1405fd990_p* p) {
-    sub_1405fc5c0(&p->unk48);
+    BSPlatform_ModDetails_dtor(&p->unk48);
     FreeBlockAndNull((void**)&p->unk38);
     FreeBlockAndNull((void**)&p->unk18);
 }

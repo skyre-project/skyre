@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_140e41ca0_table) == 0x40, "Struct_140e41ca0_table la
 }
 extern "C" GMemoryHeap* DAT_143275ae0;  // Scaleform memory-heap object (vtable +0x60 = Free)
 
-extern "C" void sub_140e405e0(void* node, void* cursor, unsigned long long offset);
+extern "C" void GFxTextParagraph_GetIteratorAt(void* node, void* cursor, unsigned long long offset);  // 140e405e0
 extern "C" void GFxTextFormat_dtor(void* rc);  // 140d403b0
 extern "C" long long* GFxTextParagraph_StyledTextRun_Set(void* cursor, long long p, long long a, long long b, void* c);  // 140e45020
 
@@ -126,7 +126,7 @@ extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUES
     {
         Struct_140e41ca0_node* node = (Struct_140e41ca0_node*)((char**)arr[0])[matchIdx];
         Cursor cur;
-        sub_140e405e0(node, &cur, offset);
+        GFxTextParagraph_GetIteratorAt(node, &cur, offset);
         unsigned long long textLen = cur.text[1];
         if (cur.pos >= textLen) {
             rcOut = cur.rc;

@@ -30,9 +30,9 @@ struct Struct_1411dd1f0_self {
 };
 static_assert(sizeof(Struct_1411dd1f0_self) == 0x30, "Struct_1411dd1f0_self layout");
 }
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void operator_delete_array_sized(void* block, unsigned long long size);
-extern "C" void BSTArray_dtor_de8a0(void*);
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
+extern "C" void BSTArray_dtor_de8a0(void*);  // 1411de8a0
 namespace {
 // Struct_1411dd270_grid: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411dd270_grid {
@@ -91,15 +91,15 @@ struct Struct_1411dd7d0_grid {
 };
 static_assert(sizeof(Struct_1411dd7d0_grid) == 0x30, "Struct_1411dd7d0_grid layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" char* sub_1411de870(char* a1);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" char* BSTArray_ctor_de870(char* a1);  // 1411de870
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
 
 struct GridCell {
     char data[0x18];
-    GridCell() { sub_1411de870((char*)this); }
+    GridCell() { BSTArray_ctor_de870((char*)this); }
     ~GridCell() { BSTArray_dtor_de8a0(this); }
     static void* operator new[](size_t size) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -152,13 +152,13 @@ struct Struct_1411de020_cell {
 };
 static_assert(sizeof(Struct_1411de020_cell) == 0x18, "Struct_1411de020_cell layout");
 }
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" char BSTArrayBase_InitialReserve(void* unused, void* obj, unsigned int n, unsigned int a);
-extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* a);
-extern "C" void QuickSortUInt16Array(void* arr, void* dummy, unsigned int lo, unsigned int hi);
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* unused, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
+extern "C" void QuickSortUInt16Array(void* arr, void* dummy, unsigned int lo, unsigned int hi);  // 1404bec80
 extern "C" char DAT_141b5be28[];
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];

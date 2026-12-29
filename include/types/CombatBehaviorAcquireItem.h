@@ -19,7 +19,7 @@ struct CombatBehaviorAcquireItem {
     void* path;                              // 00  // src: GUESS (confidence: high) (CombatPath created to the item, started, updated and released)
     uint32_t itemRefHandle;                  // 08  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::Item.hRef (item reference resolved in Enter to build the path, as in FO4)
     unsigned char _pad_C[0x4];
-    void* itemObject;                        // 10  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::Item.Object (base object of the item, after the handle, used when picking it up)
+    void* itemObject;                        // 10  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::Item.ctor (base object of the item, after the handle, used when picking it up)
     float itemRadius;                        // 18  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::Item.fRadius (added to the actor radius in Enter and set or tested around zero in Update)
     unsigned char _pad_1C[0x4];
     clib::AITimer pickupTimer;                // 20  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::PickupTimer (timer started with the pick up animation; item is taken when it runs out)

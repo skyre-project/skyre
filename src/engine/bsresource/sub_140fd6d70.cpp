@@ -46,8 +46,8 @@ struct DrainDispatcher {
 };
 }
 
-extern "C" void sub_140fd4180(void* queue, void* list, void* arg3);
-extern "C" void sub_140fd4e50(void* object, void* node);
+extern "C" void BSResource_EntryQueue_SortEntries(void* queue, void* list, void* arg3);  // 140fd4180
+extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_HandleRequest(void* object, void* node);  // 140fd4e50
 
 // body: MUDCRAB (unmapped/support/FreeFunction_fd6d70.cpp)
 extern "C" void sub_140fd6d70(DrainQueuePool* pool, DrainDispatcher* dispatcher, void* sortContext /* src: GUESS (low) */) {
@@ -68,12 +68,12 @@ extern "C" void sub_140fd6d70(DrainQueuePool* pool, DrainDispatcher* dispatcher,
             *tail = moreHead;
             tail = moreTail;
         }
-        sub_140fd4180(queue, &list, sortContext);
+        BSResource_EntryQueue_SortEntries(queue, &list, sortContext);
         DrainNode* node = list;
         while (node) {
             DrainNode* following = node->next;
             node->next = 0;
-            sub_140fd4e50(dispatcher->object, node);
+            BSResource_EntryDB_BSTextureDB_DBTraits_HandleRequest(dispatcher->object, node);
             DrainNotify* notify = dispatcher->notify;
             if (notify)
                 notify->Notify();

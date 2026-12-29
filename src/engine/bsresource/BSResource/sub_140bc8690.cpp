@@ -8,7 +8,7 @@
 
 extern "C" void sub_140bc8920(void* a1) throw(...);  // BSResource::RebuildHashTable
 extern "C" long long HashTable_FindSlot(void* t, void* key, void* sentinel) throw(...);  // 140bc93d0: HashTable::FindSlot
-extern "C" char* sub_140ec7e70(void* self) throw(...);  // BSResource::ScopedTableAccess::ScopedTableAccess
+extern "C" char* BSResource_ScopedTableAccess_ctor(void* self) throw(...);  // 140ec7e70: BSResource::ScopedTableAccess::ScopedTableAccess
 extern "C" void sub_140ec7ee0(void*);
 extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0: BSResource::Table::FindOrCreateRecord
 extern "C" char DAT_1420c5a50[];
@@ -17,7 +17,7 @@ namespace {
 // scoped table access: taken by the constructor for the whole removal, released by the destructor on every exit
 struct ScopedTable_140bc8690 {
     char b[192];
-    ScopedTable_140bc8690() { sub_140ec7e70(b); }
+    ScopedTable_140bc8690() { BSResource_ScopedTableAccess_ctor(b); }
     ~ScopedTable_140bc8690() { sub_140ec7ee0(b); }  // dtor takes this (retail lea rcx,[rsp+0x30])
 };
 }

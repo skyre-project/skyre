@@ -19,7 +19,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // Vtable reset + member releases + conditional virtual-release / free of this object.
 extern "C" void* sub_140d40eb0(GFxLoadQueueEntryMT_LoadVars* a1, char flags) {
     GFxLoadQueueEntryMT_LoadVars* self = a1;
-    (*(void**)self) = DAT_141a2ad70;
+    (*(void**)self) = GFxLoadQueueEntryMT_LoadVars_vftable;
     Opaque_140d40eb0_v4* unk30 = (Opaque_140d40eb0_v4*)((void*)self->pLoadStates);
     if (unk30)
         RefCountImpl_Release(unk30);
@@ -27,7 +27,7 @@ extern "C" void* sub_140d40eb0(GFxLoadQueueEntryMT_LoadVars* a1, char flags) {
     if (unk28)
         RefCountImpl_Release(unk28);
     Opaque_140d40eb0_v6* unk20 = (Opaque_140d40eb0_v6*)((void*)self->pQueueEntry);
-    (*(void**)self) = DAT_141a2ad10;
+    (*(void**)self) = GFxLoadQueueEntryMT_vftable;
     if (unk20)
         GFxLoadStates_delete_40be0(unk20, 1);
     if (flags & 1) {

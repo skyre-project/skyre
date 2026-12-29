@@ -17,7 +17,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void** sub_140dd3780(GFxIMEManager* self, char flags) {
     Struct_140dd3650* impl = (Struct_140dd3650*)self->pImpl;
-    ((void**)self)[0] = DAT_141a389d0;
+    ((void**)self)[0] = GFxIMEManager_vftable;
     if (impl) {
         if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)impl->unk20 & ~(uintptr_t)3) + 8), -1) == 1) {
             void* m = GMemory_pGlobalHeap;

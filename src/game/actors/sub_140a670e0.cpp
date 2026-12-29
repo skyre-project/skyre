@@ -43,7 +43,7 @@ extern "C" __declspec(dllimport) unsigned long strtoul(const char*, char**, int)
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" unsigned long long Actor_GetEquippedShout(void* a);  // 1406d7070
 extern "C" unsigned long long Actor_GetEquippedPower(void* a);  // 1406d7090
-extern "C" unsigned int sub_1406d9250(void* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(void* a);  // 1406d9250
 extern "C" void ActorEquipManager_EquipShout(void* a, Actor* b, TESShout* c);  // 1406dc5d0
 extern "C" char Actor_Shout(Actor* a, TESShout* b, int c, Actor*);  // 1406d8df0
 extern "C" int TESShout_GetHighestUnlockedVariation(TESShout* a);  // 140387df0
@@ -69,7 +69,7 @@ extern "C" __int64 sub_140a670e0(Struct_140a670e0_outState* outState /* src: GUE
         ++scanIndex;
     } while (!found);
     unsigned char success = 0;  // src: GUESS (medium) result flag passed to sub_14098e7b0
-    if (found && (((Struct_140a670e0_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 0x840) == 0x840 && !g_pMenuControls[0x81] && ((char*)found->variations[0].word)[0x12] & 1 && !sub_1406d9250(g_pPlayer)) {
+    if (found && (((Struct_140a670e0_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 0x840) == 0x840 && !g_pMenuControls[0x81] && ((char*)found->variations[0].word)[0x12] & 1 && !Actor_GetCurrentVoiceState(g_pPlayer)) {
         outState->unk30 = found;
         int mode = -1;  // src: GUESS (low) selected from digit
         int step1 = digit - 1;  // src: GUESS (low)

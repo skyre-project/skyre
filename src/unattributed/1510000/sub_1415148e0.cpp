@@ -9,7 +9,7 @@
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" unsigned int sub_140ec0d80(const void* a);
+extern "C" unsigned int BSSystemDir_MakeDir(const void* a);  // 140ec0d80
 extern "C" long long BSResource_LooseFileLocation_DeleteFileA(void* a1, const char* a2);  // 140ed4940
 extern "C" long long BSIOStreamTraits_Write(void* self, void* a2, unsigned int a3);  // 140fe4600
 extern "C" BSOStream* BSOStream_ctor_e4900(void* a1, const char* a2, void* a3);  // 140fe4900
@@ -66,8 +66,8 @@ extern "C" void sub_1415148e0(clib::BSTScatterTable* table /* src: GUESS (low) *
     }
 
     BSResource_LooseFileLocation_DeleteFileA(g_BSResource_LooseFileLocation, path);
-    sub_140ec0d80("data\\");
-    sub_140ec0d80(dest);
+    BSSystemDir_MakeDir("data\\");
+    BSSystemDir_MakeDir(dest);
 
     StreamHolder stream(path, g_BSResource_LooseFileLocation);  // src: GUESS (medium) (output stream for key text)
 

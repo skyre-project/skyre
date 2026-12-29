@@ -99,7 +99,7 @@ struct Struct_140486200_ctxPair {
 static_assert(sizeof(Struct_140486200_ctxPair) == 0x28, "Struct_140486200_ctxPair layout");
 }
 typedef uint64_t u64;
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec960[];
 extern "C" unsigned* TESObjectREFR_GetMarkerUser(TESObjectREFR* self, unsigned* out, unsigned a, unsigned char flag);  // 1402ff140
@@ -190,7 +190,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 // sub_140486190  name: BGSProcedureSleep::CreateExecState  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of IProcedure; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
 uint64_t BGSProcedureSleep::GetDefaultObject() {
     SKD_FN(140486190);
-    Opaque_140486190_manager* manager = (Opaque_140486190_manager*)sub_14045adc0();  // src: GUESS (low) (singleton fetched first, passed as lookup owner)
+    Opaque_140486190_manager* manager = (Opaque_140486190_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low) (singleton fetched first, passed as lookup owner)
     u64 result = BSTScatterTable_Lookup_5d070((char*)manager, (u64*)BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low) (keyed lookup result)
     if (result)
         return (unsigned long long)((IBSTCreator*)result)->CreateImpl();  // vtable slot 1 on the lookup result

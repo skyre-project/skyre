@@ -28,7 +28,7 @@ void UI_MarkdownText_ClassifyLine(void*, Str*);
 void MarkupParser_ParseEmphasisSpans(void*, Str*);
 void* UI_Text_ctor_f4e80(void*, void*, Str, void*, Rect);
 void std_vector_void_Emplace_reallocate_3c130(void*, void*, void*);
-void sub_14160b6e0(void*, int);
+void UI_MarkdownText_SetLineFontSize(void*, int);
 extern char DAT_141b584c4[];
 }
 
@@ -87,5 +87,5 @@ extern "C" void sub_14160e190(Parser* self, const char* text /* src: GUESS (high
             ++v->last;
         }
     }
-    sub_14160b6e0(self, self->line);
+    UI_MarkdownText_SetLineFontSize(self, self->line);
 }

@@ -22,7 +22,7 @@ __forceinline int call_1402395c0(void* a, void* b) {
 
 extern "C" int sub_140a56fa0(TESObjectREFR* container /* src: GUESS (medium) */, TESObjectMISC* item /* src: GUESS (medium) */, BSScript__Internal__VirtualMachine* obj /* src: GUESS (low) */, unsigned int ctx /* src: GUESS (low) */) {  // src: GUESS (confidence: medium) (read off the code: vcall BSScript__Internal__VirtualMachine)
     unsigned count = 0;  // src: GUESS (low)
-    if (!container->GetCalcLevel()) {
+    if (!container->GetContainer()) {
         // Not a container: report through the script dispatcher and bail out.
         SkyrimScript_LogFormError((const TESForm*)container, "is not a container", obj, ctx, 2);
         return 0;

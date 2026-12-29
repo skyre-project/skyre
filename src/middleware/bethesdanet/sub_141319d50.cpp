@@ -55,7 +55,7 @@ extern "C" unsigned int bnet_User_GetBaseLanguage_Locked(char* a1);  // 14130585
 extern "C" void* bnet_DeleteObject_193b0(void* p);  // 1413193b0
 extern "C" void* bnet_Client_QueueTask_19670(char* a1, void** a2, void** a3);  // 141319670
 extern "C" long long* bnet_client_MakeErrorResult_19700(long long* a1, long long a2, long long* a3);  // 141319700
-extern "C" char* sub_1413a4ac0(char* a1, unsigned int a2, int a3, char* a4, char a5, void** a6, void** a7);
+extern "C" char* bnet_Legal_ListUnacceptedLegalDocumentsRequest_ctor_a4ac0(char* a1, unsigned int a2, int a3, char* a4, char a5, void** a6, void** a7);  // 1413a4ac0
 
 extern "C" char* DAT_143358f58;
 extern "C" char* (*DAT_143356368)(size_t);
@@ -71,14 +71,14 @@ extern "C" long long* sub_141319d50(long long* object /* src: GUESS (low) */, un
         ((Struct_141319d50_ptr*)u20.ptr)->unk4C0 = a2;
         Out out;
         bnet_UserRegistry_Find(&out, a2);
-        if (DAT_143358f58 == out.ptr) {
+        if (g_bnet_Legal_NoSession == out.ptr) {
             bnet_client_MakeErrorResult_19700(object, 0x3000000000000LL, (long long*)&u20);
         } else {
             unsigned int state = bnet_User_GetState_Locked((long long)out.ptr);
             unsigned int baseLanguage = bnet_User_GetBaseLanguage_Locked(out.ptr);
             void* ctx = (void*)(*(unsigned long long*)(bnet_GetGlobalContext() + 0x1A70) + 0x6B0ULL);
             char* mem = g_bnet_ModDetails_dtor_pItem(0x170);
-            char* obj = sub_1413a4ac0(mem, baseLanguage, state, a3, a4, &ctx, &u20.ptr);
+            char* obj = bnet_Legal_ListUnacceptedLegalDocumentsRequest_ctor_a4ac0(mem, baseLanguage, state, a3, a4, &ctx, &u20.ptr);
             Unique u22 = {obj, (void (*)(void*))bnet_DeleteObject_193b0};
             char* mgr = *(char**)(bnet_GetGlobalContext() + 0x1A70);
             bnet_Client_QueueTask_19670(mgr, (void**)object, &u22.ptr);

@@ -6,6 +6,7 @@
 // as a variant (name slot = a2+0xd8).  Returns a1.  No EH frame in retail.
 #include "types/GRefCountBaseGC_323.h"
 #include "types/GASFunctionRef.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140db7eb0_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -136,8 +137,8 @@ extern "C" GASFunctionRef* sub_140db7eb0(GASFunctionRef* functionRef, Struct_140
     if (v7) {
         Struct_140db7eb0_v8* prototype = (Struct_140db7eb0_v8*)GASGlobalContext_GetPrototype((char*)object, 1);
         GASObject_ctor_10ff0(v7, (void**)&stringContext);
-        v7->unk00 = DAT_141a341b8;
-        v7->unk20 = DAT_141a34200;
+        v7->unk00 = GASMath_vftable;
+        v7->unk20 = GASMath_vftable_GASObjectInterface;
         if (v7->unk30 == 0) {
             unsigned char mode = 3;
             v20.type = 0xA;
@@ -156,9 +157,9 @@ extern "C" GASFunctionRef* sub_140db7eb0(GASFunctionRef* functionRef, Struct_140
         v7->unk88 = 0;
         v7->unk90 = 0;
         v7->unkA0 = 0;
-        v7->unk00 = DAT_141a342a8;
-        v7->unk20 = DAT_141a342f0;
-        v7->unk68 = DAT_141a34398;
+        v7->unk00 = GASPrototype_GASMath_GASEnvironment_vftable;
+        v7->unk20 = GASPrototype_GASMath_GASEnvironment_vftable_20;
+        v7->unk68 = GASPrototype_GASMath_GASEnvironment_vftable_68;
         GASObject_SetConstMemberRaw((char*)&v7->unk68, (char*)v7, (long long**)&stringContext, functionRef);
         v7->unk00 = DAT_141a343a0;
         v7->unk20 = DAT_141a343e8;

@@ -7,7 +7,7 @@
 
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
-extern "C" void* sub_1412f6be0(void* a1, void* a2, void* a3);
+extern "C" void* bnet_Telemetry_SendGameStop(void* a1, void* a2, void* a3);  // 1412f6be0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" char* bnet_GetPlayerMap();  // 1412fc9c0
 extern "C" char* sub_1412fd130();
@@ -170,11 +170,11 @@ extern "C" char sub_141306510(SharedPtr* a1) {
     tmp.ptr = v1->ptr;
     tmp.rep = r2;
 
-    _InterlockedExchangeAdd64(&DAT_1433513f0, 1);
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
 
     ReqObj req;
-    req.vtbl = DAT_141ae7a98;
-    req.vtbl = DAT_141ae7aa0;
+    req.vtbl = bnet_Operation_CounterBase_vftable;
+    req.vtbl = bnet_Operation_vftable;
     req.ptr = nullptr;
     req.rep = nullptr;
 
@@ -212,7 +212,7 @@ extern "C" char sub_141306510(SharedPtr* a1) {
     ResultHolder res1;
     uint64_t mgr = *reinterpret_cast<uint64_t*>(bnet_GetGlobalContext() + 0x1A70);
     if (mgr && *reinterpret_cast<uint8_t*>(mgr + 0xB958) && !*reinterpret_cast<uint8_t*>(mgr + 0xB959)) {
-        sub_1412f6be0(&res1, v5, &cb_ev);
+        bnet_Telemetry_SendGameStop(&res1, v5, &cb_ev);
     } else {
         bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(res1.head);
     }

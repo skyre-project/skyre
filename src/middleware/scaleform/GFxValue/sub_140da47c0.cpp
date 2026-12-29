@@ -2,6 +2,7 @@
 // sub_140da47c0: ctor -- base init, set vptrs at +0 and +0x20, init +0x68 member, lookup key from ctx+0xf0 and init +0x20 member.
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a31270.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140da47c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -20,8 +21,8 @@ extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 
 extern "C" void** sub_140da47c0(GVClass_141a31270* self, GASEnvironment* environment) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
-    ((void**)self)[0] = DAT_141a31270;
-    self->unk20 = DAT_141a312b8;
+    ((void**)self)[0] = GASColorTransformObject_vftable;
+    self->unk20 = GASColorTransformObject_vftable_GASObjectInterface;
     GRenderer_Cxform_ctor((char*)((Struct_140da47c0_a1*)self)->unk68);
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)(void*)environment->StringContext_pContext, 0x10);
     GASObject_Set_proto(&self->unk20, (long long*)(void**)&environment->StringContext_pContext, (char*)protoObj);

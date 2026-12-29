@@ -1,4 +1,4 @@
-// name: bnet::Sha256State::Sha256State  // src: GUESS (confidence: low) (clears the three pointers at +0x1A0 and the state)
+// name: bnet::Md5::Md5  // src: GUESS (confidence: high) (clears the state and calls md5_init; callers go on with md5_process and Md5 Finish)
 #include <string.h>
 
 namespace {

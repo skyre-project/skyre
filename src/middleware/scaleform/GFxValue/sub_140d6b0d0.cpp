@@ -14,8 +14,8 @@ extern "C" void GASArrayObject_Resize(char* self, int flag);  // 140d6d6a0
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 
 extern "C" void sub_140d6b0d0(GVClass_141a2c670* self) {
-    *(char**)self = DAT_141a2c670;
-    self->unk20 = DAT_141a2c6b8;
+    *(char**)self = GASArrayObject_vftable;
+    self->unk20 = GASArrayObject_vftable_GASObjectInterface;
     GASArrayObject_Resize((char*)self, 0);
     volatile long* rc = (volatile long*)(((uintptr_t)self->unk88 & ~(uintptr_t)3) + 8);
     if (_InterlockedExchangeAdd(rc, -1) == 1) {

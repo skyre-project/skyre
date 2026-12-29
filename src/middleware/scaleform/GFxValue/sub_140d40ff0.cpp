@@ -40,7 +40,7 @@ extern "C" void** sub_140d40ff0(GVClass_141a2ad58* self, char flags) {
     Opaque_140d40ff0_v4* unk18 = (Opaque_140d40ff0_v4*)(self->unk18);
     if (unk18)
         RefCountImpl_Release(unk18);
-    *(void**)self = DAT_141a2aa40;
+    *(void**)self = GFxTask_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

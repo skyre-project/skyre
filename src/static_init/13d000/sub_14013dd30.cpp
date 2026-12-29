@@ -10,7 +10,7 @@ struct Struct_14013dd30_a1 {
 };
 static_assert(sizeof(Struct_14013dd30_a1) == 0x10, "Struct_14013dd30_a1 layout");
 }
-extern "C" void sub_14013c6e0(char* first, char* last);
+extern "C" void UI_MarkdownText_DestroyRecordRange(char* first, char* last);  // 14013c6e0
 // Relocates 0x58-byte records [a1,a2) to a3 (zeroing sources), then finalizes via sub_14013c6e0; returns end of output.
 extern "C" char* sub_14013dd30(Struct_14013dd30_a1* begin /* src: GUESS (medium) */, char* a2, char* a3) {
   if ((char*)begin != a2) {
@@ -50,6 +50,6 @@ extern "C" char* sub_14013dd30(Struct_14013dd30_a1* begin /* src: GUESS (medium)
       *(int*)(unk0C + distance - 0x14) = *(int*)(unk0C - 0x14);
     } while (unk0C - 0xC != a2);
   }
-  sub_14013c6e0(a3, a3);
+  UI_MarkdownText_DestroyRecordRange(a3, a3);
   return a3;
 }

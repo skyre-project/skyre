@@ -1,4 +1,4 @@
-// name: bnet::Request::AddSessionIdHeader  // src: GUESS (confidence: low) (fetch g_state->+0x1a70 chain, pick slot (+0xd9d0 or +0xd9f0), forward to bnet::Request::AddHeader_FixedString)
+// name: bnet::Request::AddGameSessionHeader  // src: GUESS (confidence: high) (adds the header X-Game-Session with the session text kept by the client)
 // sub_1413d3e40: fetch g_state->+0x1a70 chain, pick slot (+0xd9d0 or +0xd9f0), forward to sub_1413d32b0.
 
 namespace {

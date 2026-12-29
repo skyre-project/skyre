@@ -13,7 +13,7 @@ struct Struct_1409c1920_array {
 static_assert(sizeof(Struct_1409c1920_array) == 0x20, "Struct_1409c1920_array layout");
 }
 // name: BSTArrayPtr::RemoveRange  // src: GUESS (confidence: low) (releases elements, shifts tail, shrinks count)
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" __int64 sub_1409c1920(Struct_1409c1920_array* array /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
@@ -26,7 +26,7 @@ extern "C" __int64 sub_1409c1920(Struct_1409c1920_array* array /* src: GUESS (me
             if (size) {
                 ptrdiff_t remaining = size;  // src: GUESS (medium)
                 do {
-                    sub_140630200(*data++);
+                    BSScript_BoundScript_DecRef(*data++);
                     --remaining;
                 } while (remaining);
             }
@@ -38,7 +38,7 @@ extern "C" __int64 sub_1409c1920(Struct_1409c1920_array* array /* src: GUESS (me
         if (count) {
             s64 remaining = count;  // src: GUESS (medium)
             do {
-                sub_140630200(*elem++);
+                BSScript_BoundScript_DecRef(*elem++);
                 --remaining;
             } while (remaining);
             size = array->unk18;

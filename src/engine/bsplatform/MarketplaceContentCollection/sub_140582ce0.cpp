@@ -32,7 +32,7 @@ void BSTArrayHeapAllocator_Deallocate(void** holder);
 void BSTArrayHeapAllocator_dtor(void* a);
 int sub_1412560d0(void* mgr, void* arr);
 void operator_delete_sized(void* p, size_t size) noexcept;
-void sub_1415bb460(unsigned code, void* arg2, unsigned arg3);
+void BSPlatform_DispatchListenerEvent(unsigned code, void* arg2, unsigned arg3);
 __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 extern char DAT_141b58020[];
@@ -149,7 +149,7 @@ extern "C" void sub_140582ce0() {
 
     // on failure, dispatch event 0x23 (BSPlatform::DispatchListenerEvent) with the error payload
     if (sub_1412560d0(g_pBSPlatform_BSBethesdaPlatform, &arr)) {
-        sub_1415bb460(0x23, &ptrVec, 0xfffffff8u);
+        BSPlatform_DispatchListenerEvent(0x23, &ptrVec, 0xfffffff8u);
     } else {
         sub_140582b10();
         uint32_t count = arr.size;
@@ -204,6 +204,6 @@ extern "C" void sub_140582ce0() {
         }
 
         // success path: dispatch event 0x23 with the collected string vector
-        sub_1415bb460(0x23, &ptrVec, 0);
+        BSPlatform_DispatchListenerEvent(0x23, &ptrVec, 0);
     }
 }

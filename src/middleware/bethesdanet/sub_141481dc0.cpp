@@ -1,5 +1,6 @@
 // name: bnet::SSPIChannelHandler::~SSPIChannelHandler  // src: GUESS (confidence: medium) (sets the vtables 141b20d30, 141b20d80 and 141b20d90, detaches the subscription and releases the members)
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141481dc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -85,10 +86,10 @@ extern "C" void sub_141481dc0(Struct_141481dc0_self* self) {
     }
 
     bnet_OwnedPointer_dtor_79b50((char*)&self->unk1A0);
-    self->unk178 = DAT_141ae8920;
+    self->unk178 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk178);
 
     CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    self->unkE8 = DAT_141ae63e8;
+    self->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
     return bnet_TaskList_dtor((void**)self);
 }

@@ -147,13 +147,13 @@ __forceinline int NextEdge(int index) {
 // The function-local static null edge, thread-safe initialised.
 __forceinline Edge NullEdge() {
     char* tlsBlock = ((char**)__readgsqword(0x58))[g_tls_index];
-    Edge* nullEdge = (Edge*)DAT_14333ad00;
-    if (DAT_14333ad10 > ((Struct_NullEdge_tlsBlock*)tlsBlock)->unk2A08) {
-        crt_Init_thread_header(&DAT_14333ad10);
-        if (DAT_14333ad10 == -1) {
+    Edge* nullEdge = (Edge*)hkgpConvexHullImpl_Edge_null_e;
+    if (hkgpConvexHullImpl_Edge_null_guard > ((Struct_NullEdge_tlsBlock*)tlsBlock)->unk2A08) {
+        crt_Init_thread_header(&hkgpConvexHullImpl_Edge_null_guard);
+        if (hkgpConvexHullImpl_Edge_null_guard == -1) {
             nullEdge->tri = nullptr;
             nullEdge->index = 0;
-            crt_Init_thread_footer(&DAT_14333ad10);
+            crt_Init_thread_footer(&hkgpConvexHullImpl_Edge_null_guard);
         }
     }
     return *nullEdge;

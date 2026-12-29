@@ -58,7 +58,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* hand
 // CombatBehaviorThread::Ascend
 extern "C" void CombatBehaviorThread_Ascend(void* self /* src: GUESS (medium) */);  // 140872fa0
 // Actor::UpdateMovementAnimationScale
-extern "C" void sub_1408b8b40(void* actor /* src: GUESS (medium) */);
+extern "C" void CombatBehaviorContextMelee_FinishedAttack(void* actor /* src: GUESS (medium) */);  // 1408b8b40
 
 namespace {
 struct HandleOrPtr {
@@ -126,7 +126,7 @@ extern "C" void sub_1408b9770() {
         if (paramIter.base) {
             paramValue = (Opaque_1408b9770_paramValue*)(*paramIter.base + paramIter.offset);
         }
-        sub_1408b8b40(paramValue);
+        CombatBehaviorContextMelee_FinishedAttack(paramValue);
         CombatBehaviorThread_Ascend(*ctxSlot);
     }
 }

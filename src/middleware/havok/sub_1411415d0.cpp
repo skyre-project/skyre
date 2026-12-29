@@ -5,7 +5,7 @@
 using havok::GpTriangle;
 
 extern "C" bool hkgpMesh_updatePlane(havok::GpMesh* self, GpTriangle* triangle);  // 141140480: updatePlane
-extern "C" void sub_141157e20(void* triangles, GpTriangle* triangle);  // removes a triangle from the list
+extern "C" void hkgpAbstractMeshDefinitions_List_release_57e20(void* triangles, GpTriangle* triangle);  // 141157e20: removes a triangle from the list
 
 namespace {
 // The triangles on the other two sides of one that goes away become neighbours.
@@ -59,8 +59,8 @@ extern "C" void sub_1411415d0(havok::GpMesh* self, havok::GpEdge* edge, bool upd
         if (GpTriangle* const neighbour = havok::TriangleOfLink(back))
             neighbour->links[havok::IndexOfLink(back)] = 0;
         other->links[otherIndex] = 0;
-        sub_141157e20(&self->triangleBlocks, other);
+        hkgpAbstractMeshDefinitions_List_release_57e20(&self->triangleBlocks, other);
     }
     CloseGap(edge->triangle, (int)edge->index);
-    sub_141157e20(&self->triangleBlocks, edge->triangle);
+    hkgpAbstractMeshDefinitions_List_release_57e20(&self->triangleBlocks, edge->triangle);
 }

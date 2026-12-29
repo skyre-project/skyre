@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Messages::ListRequest::Base::`scalar deleting destructor'  // src: GUESS (confidence: medium) (slot 0 of the vtable 141afc710: destroys the object and by the flag frees it; class as in its named functions)
 // sub_14137d5a0: deleting-dtor-style teardown; vptr set, virtual release, member dtors, optional sized free.
 
@@ -18,7 +19,7 @@ extern "C" void operator_delete_sized(void* p, unsigned int size);  // 1415a743c
 
 extern "C" void** sub_14137d5a0(void** self, char a2) {
     Struct_14137d5a0_p* p = (Struct_14137d5a0_p*)self;
-    *self = DAT_141afc710;
+    *self = bnet_Messages_ListRequest_Base_vftable;
     void (*v)(void*) = *(void (**)(void*))(&p->unk23030);
     if (v)
         v(p->unk23028);

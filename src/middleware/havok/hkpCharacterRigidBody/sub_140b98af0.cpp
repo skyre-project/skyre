@@ -233,7 +233,7 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  /
 extern "C" void hkArrayUtil_reserve(void*** alloc, void* d, int count, int elemSize);  // 140aa36f0
 extern "C" char* hkpLinkedCollidable_GetCollisionEntriesAddress_03970(char* a);  // 140c03970
 extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, void* a2);  // 140c03870
-extern "C" void sub_140c2cf30(void* a1, void* a2);
+extern "C" void hkSimplexSolverSolve(void* a1, void* a2);  // 140c2cf30
 
 namespace {
 inline float sum3(__m128 v) {
@@ -464,7 +464,7 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &A, v63, 0x40);
     }
     A.size = count;
-    sub_140c2cf30(&io, &io.out0);
+    hkSimplexSolverSolve(&io, &io.out0);
 
     unsigned result;
     if ((_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(io.out1, downVelocity), *(const __m128*)kMask_AllA_copy2),

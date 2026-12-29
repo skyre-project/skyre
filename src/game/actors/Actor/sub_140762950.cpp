@@ -1,4 +1,4 @@
-// name: SetDebugMountMode  // src: GUESS (confidence: low) (stores mode global, positions a looked-up ref 1000 above player, then evaluates the player's mount p)
+// name: PlayerCharacter::MoveDragonPatrolMarker  // src: GUESS (confidence: medium) (stores the mode, moves iDragonPatrolMarkerReference 1000 units above the player's height, re-evaluates the mount's package)
 #include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
 #include "types/Actor.h"

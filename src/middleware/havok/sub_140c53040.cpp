@@ -30,11 +30,11 @@ __forceinline int* ThreadInitEpoch() {
 
 // Copies the scale in on the first call, under the once-init guard, and returns it.
 __forceinline float QuantizeScale() {
-    if (DAT_143272f70 > *ThreadInitEpoch()) {
-        crt_Init_thread_header(&DAT_143272f70);
-        if (DAT_143272f70 == -1) {
+    if (PackSmallestThreeQuaternion40_guard > *ThreadInitEpoch()) {
+        crt_Init_thread_header(&PackSmallestThreeQuaternion40_guard);
+        if (PackSmallestThreeQuaternion40_guard == -1) {
             DAT_143272f6c = DAT_141a162ec;
-            crt_Init_thread_footer(&DAT_143272f70);
+            crt_Init_thread_footer(&PackSmallestThreeQuaternion40_guard);
         }
     }
     return DAT_143272f6c;

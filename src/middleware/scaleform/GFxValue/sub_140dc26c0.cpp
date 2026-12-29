@@ -1,6 +1,7 @@
 // name: GASExternalInterfaceProto::GASExternalInterfaceProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASExternalInterfaceProto)
 // sub_140dc26c0: object constructor, sets vtables, zeroes state fields, calls 4 init helpers, returns this.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dc26c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -42,8 +43,8 @@ extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long
 extern "C" char* sub_140dc26c0(Struct_140dc26c0_a1* self, long long* stringContext /* src: GUESS (medium) */, char* prototype /* src: GUESS (medium) */, long long* constructor /* src: GUESS (medium) */) {
     char flags;
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = DAT_141a36190;
-    self->unk20 = DAT_141a361d8;
+    self->unk00 = GASExternalInterface_vftable;
+    self->unk20 = GASExternalInterface_vftable_GASObjectInterface;
     GASObject_Set_proto(&self->unk20, stringContext, prototype);
     self->unk80 = 0;
     long long z = 0;
@@ -53,9 +54,9 @@ extern "C" char* sub_140dc26c0(Struct_140dc26c0_a1* self, long long* stringConte
     self->unk88 = z;
     self->unk90 = z;
     self->unkA0 = z;
-    self->unk00 = DAT_141a36280;
-    self->unk20 = DAT_141a362c8;
-    self->unk68 = DAT_141a36370;
+    self->unk00 = GASPrototype_GASExternalInterface_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASExternalInterface_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASExternalInterface_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a36378;

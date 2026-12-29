@@ -31,7 +31,7 @@ extern void* vtbl_141a44c70[];  // BSResource::{anon}::LocationTree vftable
 extern void* vtbl_1417ff5b8[];  // BSResource::Location vftable
 extern void* DAT_14331b550;
 void* BSResource_ID_ctor(void* key /* src: GUESS (low) */, void* loc /* src: GUESS (low) */);
-void sub_140ec7ef0(void* holder /* src: GUESS (low) */);  // lock-holder ctor
+void BSResource_ScopedGlobalRef_ctor(void* holder /* src: GUESS (low) */);  // lock-holder ctor
 void sub_140ec7f60(void* holder /* src: GUESS (low) */);  // lock-holder dtor
 char sub_140ec8a60(void* probe /* src: GUESS (low) */, void* key /* src: GUESS (low) */, void* pout /* src: GUESS (low) */, int* res /* src: GUESS (low) */);  // cache probe
 }
@@ -70,7 +70,7 @@ struct StreamRef {
 
 struct LockHolder {
     char body[0xc0];  // src: GUESS (low)
-    LockHolder() { sub_140ec7ef0(this); }
+    LockHolder() { BSResource_ScopedGlobalRef_ctor(this); }
     ~LockHolder() { sub_140ec7f60(this); }
 };
 

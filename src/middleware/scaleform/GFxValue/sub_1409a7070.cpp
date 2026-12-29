@@ -40,7 +40,7 @@ extern "C" char DAT_141b58020[];
 extern "C" void* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" char TESDescription_GetDescription(char* a1, BSStr* a2, char* a3, int a4);  // 1401e1380
 extern "C" long long BGSListForm_GetItemAtIndex_20210(char* self, unsigned idx);  // 140320210
-extern "C" bool sub_140611be0(void* self);
+extern "C" bool Upsell_IsAvailable(void* self);  // 140611be0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -124,7 +124,7 @@ struct BSStringHolder {
 }  // namespace
 
 extern "C" void sub_1409a7070(Struct_1409a7070_a1* a1) {
-    bool isNotFlag = !sub_140611be0(g_ReleaseHeldObjectAndClearGlobal_pMainMenu);
+    bool isNotFlag = !Upsell_IsAvailable(g_ReleaseHeldObjectAndClearGlobal_pMainMenu);
     GFxValue* args = (GFxValue*)a1->unk28;
 
     GFxValue arg0(args[0]);

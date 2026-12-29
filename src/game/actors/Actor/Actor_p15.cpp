@@ -136,7 +136,7 @@ extern "C" unsigned BSRandom_UnsignedInt(void*, int);  // 140ce44e0
 extern "C" float MagicFormulas_CalcDiseaseTransferChance(int);  // 140422080
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
-extern "C" void* sub_1406d1660();
+extern "C" void* ContractedDisease_GetEventSource();  // 1406d1660
 extern "C" void sub_1406d0eb0(void*, void*);
 extern "C" float sub_140727e50(AIProcess* p);
 struct AlchemyItem;
@@ -233,7 +233,7 @@ extern "C" float Actor_GetAimLooking(Actor* actor);  // 1406add70
 extern "C" float Actor_GetAimHeading(Actor* actor);  // 1406add10
 extern "C" NiAVObject* AIProcess_GetWeaponBone_21330(AIProcess* process);  // 140721330
 extern "C" NiAVObject* AIProcess_GetWeaponBone_21400(AIProcess* process, void* biped);  // 140721400
-extern "C" NiAVObject* AIProcess_GetQuiverBone(AIProcess* process, void* biped);  // 140721640
+extern "C" NiAVObject* AIProcess_GetRightHandMagicNode(AIProcess* process, void* biped);  // 140721640
 extern "C" const void* MagicSystem_GetMagicNodeName(unsigned int source);  // 140153670
 extern "C" NiAVObject* BSUtilities_GetObjectByName(NiAVObject* root, const void* name, bool a3);  // 140fddac0
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(const clib::NiMatrix3* rotation, float* first, float* second, float* third);  // 140edf800
@@ -346,7 +346,7 @@ __forceinline void AimArrow(LaunchData& data, Actor* attacker, TESObjectWEAP* we
             if (type == kBow)
                 node = AIProcess_GetWeaponBone_21400(process, attacker->GetCurrentBiped());
             else if (type == kCrossbow)
-                node = AIProcess_GetQuiverBone(process, attacker->GetCurrentBiped());
+                node = AIProcess_GetRightHandMagicNode(process, attacker->GetCurrentBiped());
         }
         if (IsPlayerInFirstPerson(attacker))
             firstPersonNode = AIProcess_GetWeaponBone_21400(process, attacker->GetBiped1(false));
@@ -734,7 +734,7 @@ struct Struct_1406d8ac0_result {
 static_assert(sizeof(Struct_1406d8ac0_result) == 0x28, "Struct_1406d8ac0_result layout");
 }
 extern "C" void Actor_RemoveSpell(Actor* a, void* b);  // 1406d3f70
-extern "C" int sub_1404973e0(TESPackage* a, int b);
+extern "C" int TESPackage_SetScriptPackage(TESPackage* a, int b);  // 1404973e0
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_676c0(void*, void*);  // 1402676c0
 extern "C" void MagicTarget_VisitEffects(long long, void*);  // 1405d2ed0
 extern "C" char vtbl_14191df78[];
@@ -900,9 +900,9 @@ struct Struct_1406c8d50_refObj {
 static_assert(sizeof(Struct_1406c8d50_refObj) == 0x100, "Struct_1406c8d50_refObj layout");
 }
 
-// sub_1406cbab0  name: Actor::IsAttacking  // src: GUESS (confidence: low) (high nibble of +0xC8 compared to weapon-type codes 4 or 0xD via GetCurrentWeapon; else-branch virtua)
+// sub_1406cbab0  name: Actor::IsAttackReady  // src: GUESS (confidence: medium) (next attack state for the held weapon, or graph variable isAttackReady when not attacking)
 // sub_1406cbab0: returns false if flag 0x100000 set at +0x204; else tests high nibble of +0xC8 (nonzero: compare against a type-code lookup via sub_140720660), or (zero: virtual query at +0x90 of this+0x38 with out-byte).
-bool Actor::IsAttacking() {
+bool Actor::IsAttackReady() {
     SKD_FN(1406cbab0);
     if ((this->boolFlags >> 20) & 1)
         return false;
@@ -1059,7 +1059,7 @@ void Actor::DoCombatSpellApply(SpellItem* actor /* src: GUESS (medium) */, TESFo
         const char* name = nameComp->GetFullName();
         crt_sprintf_s_18990(msgBuf, 0x200, "%s %s.", sContractedDisease, name);
         SendHUDMessage_ShowHUDMessage(msgBuf, 0, true);
-        Opaque_1406cc990_uiObj* uiObj = (Opaque_1406cc990_uiObj*)sub_1406d1660();  // src: GUESS (low)
+        Opaque_1406cc990_uiObj* uiObj = (Opaque_1406cc990_uiObj*)ContractedDisease_GetEventSource();  // src: GUESS (low)
         sub_1406d0eb0(uiObj, scratch);
     }
 }
@@ -1856,7 +1856,7 @@ long long Actor::CleanupCommandedActor(ActiveEffect* apActiveEffect /* name src:
     if (result) {
         TESPackage* obj = (TESPackage*)(((Struct_1406d8ac0_result*)result)->unk20);  // src: GUESS (low)
         if (obj)
-            result = (unsigned)sub_1404973e0(obj, 0);
+            result = (unsigned)TESPackage_SetScriptPackage(obj, 0);
     }
     this->boolBits |= 0x10000u;
     return result;

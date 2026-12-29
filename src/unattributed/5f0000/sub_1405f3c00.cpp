@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_1405f3c00_self) == 0x40, "Struct_1405f3c00_self layo
 // Opaque_1405f3c00_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405f3c00_self;
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" void sub_1405fc5c0(void* p);
+extern "C" void BSPlatform_ModDetails_dtor(void* p);  // 1405fc5c0
 
 extern "C" void sub_1405f3c00(Opaque_1405f3c00_self* self) {
-    sub_1405fc5c0(((Struct_1405f3c00_self*)self)->unk38);
+    BSPlatform_ModDetails_dtor(((Struct_1405f3c00_self*)self)->unk38);
     FreeBlockAndNull(&((Struct_1405f3c00_self*)self)->unk28);
     FreeBlockAndNull(&((Struct_1405f3c00_self*)self)->unk08);
 }

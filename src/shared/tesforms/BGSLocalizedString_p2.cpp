@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_14020d3d0_srcSlot) == 0x8, "Struct_14020d3d0_srcSlot
 }
 extern "C" __declspec(dllimport) int strncmp(const char*, const char*, unsigned long long);
 
-// sub_14020d060  name: BGSLocalizedString::BGSLocalizedString  // src: FO4_PDB (??0BGSLocalizedString@@QEAA@PEBD@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.8, 5.8 above the next one)
+// sub_14020d060  name: BGSLocalizedString::BGSLocalizedString  // src: LE_MAP (matched by reading the code, confidence: high: constructor from a C string, empty text gives the shared empty string; LE map)
 // sub_14020d060 -- out = 0; under alloc tag 100 build the string handle from `name` (or default)
-void* BGSLocalizedString::Construct_14020d060(const char* name /* src: GUESS (medium) */) {
+void* BGSLocalizedString::ctor(const char* name /* src: GUESS (medium) */) {
     SKD_FN(14020d060);
     clib::BSFixedString* out /* src: GUESS (medium) */ = (clib::BSFixedString*)this;
     out->data = 0;

@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_141212ca0_slot) == 0x8, "Struct_141212ca0_slot layou
 // sub_141212ca0: release a refcounted object held via *a1; on last ref, destroy members and free (tail thunk, size 0x2f8).
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
-extern "C" void sub_141212bf0(void*);
+extern "C" void BSTArray_dtor_12bf0(void*);  // 141212bf0
 
 extern "C" long long sub_141212ca0(Struct_141212ca0_slot* slot /* src: GUESS (medium) */) {
     Struct_141212ca0_obj* obj = (Struct_141212ca0_obj*)slot->unk00;  // src: GUESS (medium) (refcounted object pointer loaded from slot)
@@ -30,7 +30,7 @@ extern "C" long long sub_141212ca0(Struct_141212ca0_slot* slot /* src: GUESS (me
         prevRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)obj, -1);
         if ((int)prevRefCount == 1) {
             BSPathingLocation_dtor_b6ab0(&obj->unk2C0);
-            sub_141212bf0(&obj->unk08);
+            BSTArray_dtor_12bf0(&obj->unk08);
             return ((long long (*)(void*, unsigned int))operator_delete_sized)(obj, 0x2f8);
         }
     }

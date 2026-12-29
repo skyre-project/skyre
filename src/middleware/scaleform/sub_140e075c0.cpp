@@ -9,6 +9,7 @@
 #include "gfx_state.h"
 #include "gfx_matrix.h"
 #include "types/GFxTextFilter.h"
+#include "global_names.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" char DAT_141a3c9a0[];  // the vtable of GFxStaticTextCharacter
@@ -151,7 +152,7 @@ extern "C" void* GFxGenericCharacter_ctor(void* character, void* def, void* pare
 extern "C" void* GFxTextLineBuffer_ctor(void* lineBuffer);  // 140e2f610: GFxTextLineBuffer::GFxTextLineBuffer
 extern "C" void GMatrix2D_SetInverse(gfx::Matrix2D* result, const gfx::Matrix2D* matrix);  // 140d03ac0: GMatrix2D::SetInverse
 extern "C" void GMatrix2D_EncloseTransform(const gfx::Matrix2D* matrix, gfx::Rect* result, const gfx::Rect* rect);  // 140d035f0: EncloseTransform
-extern "C" unsigned* sub_140e33360(void* lineBuffer, unsigned index, unsigned glyphCount, unsigned formatDataCount, int longFormat);  // InsertNewLine
+extern "C" unsigned* Scaleform_Render_Text_LineBuffer_InsertNewLine(void* lineBuffer, unsigned index, unsigned glyphCount, unsigned formatDataCount, int longFormat);  // 140e33360: InsertNewLine
 extern "C" FormatDataEntry* GFxTextLineBuffer_Line_GetFormatData(const unsigned* line);  // 140e331c0: Line::GetFormatData
 extern "C" uintptr_t* GStringLH_ctor_fd1b0(gfx::String* text);  // 140cfd1b0: GString::GString
 extern "C" void GFxLogBase_GFxLog_LogWarning(void* logBase, const char* format, ...);  // 140d816c0: GFxLogBase::LogWarning
@@ -204,8 +205,8 @@ extern "C" StaticTextCharacter* sub_140e075c0(StaticTextCharacter* self, StaticT
                                               void* parent /* src: SCALEFORM_SDK */, const int* id /* src: SCALEFORM_SDK */) {
     const int characterId = *id;
     GFxGenericCharacter_ctor(self, def, parent, &characterId);
-    self->vtbl = DAT_141a3c9a0;
-    self->vtbl18 = DAT_141a3cb30;
+    self->vtbl = GFxStaticTextCharacter_vftable;
+    self->vtbl18 = GFxStaticTextCharacter_vftable_GFxLogBase;
     GFxTextLineBuffer_ctor(self->textGlyphRecords);
     self->filter.__vftable = vtbl_1418ef390;  // GFxTextFilter::GFxTextFilter
     self->filter.RefCount = 1;
@@ -291,7 +292,7 @@ extern "C" StaticTextCharacter* sub_140e075c0(StaticTextCharacter* self, StaticT
 
         const unsigned glyphCount = (unsigned)record->glyphCount;
         const bool hasLayout = (font->font->flags & kFontFlagHasLayout) != 0;
-        unsigned* const line = sub_140e33360(self->textGlyphRecords, lineIndex, glyphCount, 2, glyphCount > 0xFF || hasLayout);
+        unsigned* const line = Scaleform_Render_Text_LineBuffer_InsertNewLine(self->textGlyphRecords, lineIndex, glyphCount, 2, glyphCount > 0xFF || hasLayout);
         Line8* const line8 = (Line8*)line;
         Line32* const line32 = (Line32*)line;
         const bool isData8 = (*line & kLineFlagsData8) != 0;
@@ -387,7 +388,7 @@ extern "C" StaticTextCharacter* sub_140e075c0(StaticTextCharacter* self, StaticT
                 bounds.bottom = bottom;
         }
         if (fontHandle)
-            sub_140d4fb80(fontHandle);
+            GFxFontHandle_Release(fontHandle);
         gfx::ReleaseResource(bound.resource);
     }
 

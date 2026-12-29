@@ -7,6 +7,7 @@
 // deadline this+0x68 = DAT_1420d6040 * 1e9 + a3.
 // The retail EH unwind states (8) only destroy these temporaries on throw; they are not reproduced.
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141388810_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -87,10 +88,10 @@ extern "C" void sub_141388810(Struct_141388810_a1* a1, SharedPair* a2, long long
     }
     char* ptr = a2->ptr;
 
-    if (!bnet_Logger_IsMuted(DAT_1420d5044, 1)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(DAT_1420d5044) <= 1)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkUser, 1)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkUser) <= 1)
             bnet_Log_BDK_User(1, "User - SessionRefresh: Attempting session refresh");
-        if (bnet_Logger_GoesToReport(1, DAT_1420d5044))
+        if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkUser))
             bnet_ReportLog_bdk_user(1, "User - SessionRefresh: Attempting session refresh");
     }
 

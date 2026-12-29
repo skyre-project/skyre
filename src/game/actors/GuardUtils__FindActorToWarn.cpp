@@ -35,7 +35,7 @@ struct TESForm;
 struct TESObjectREFR;
 extern "C" unsigned int PackageTarget_GetTargType(void*);  // 1404a5b10
 extern "C" TESForm* PackageTarget_GetTargObject(void*);  // 1404a5b20
-extern "C" unsigned int sub_1404a5b60(const void*);
+extern "C" unsigned int PackageTarget_GetTargRefAlias(const void*);  // 1404a5b60
 extern "C" BGSKeyword* PackageTarget_GetTargLinkedRefKeyword(const void*);  // 1404a5bb0
 extern "C" unsigned int* PackageTarget_GetRef(void*, void*, void*);  // 1404a5a30
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
@@ -121,7 +121,7 @@ bool GuardUtils__FindActorToWarn::CheckSuspicions(TESObjectREFR* candidate /* sr
     }
     case 4: {
         if (!secondRef) break;
-        int aliasID = sub_1404a5b60(nestedSpec);  // src: GUESS (medium)
+        int aliasID = PackageTarget_GetTargRefAlias(nestedSpec);  // src: GUESS (medium)
         int outTag;  // src: GUESS (low)
         void* aliasRef = secondRef->GetAliasedRef((unsigned*)&outTag, aliasID);  // src: GUESS (medium)
         Ref handleRef;  // src: GUESS (low)

@@ -22,24 +22,24 @@ static_assert(sizeof(Struct_1405f50c0_a3) == 0x10, "Struct_1405f50c0_a3 layout")
 }
 extern "C" char DAT_1419000d8[];
 extern "C" long long DAT_1431e0138;
-extern "C" void sub_1405fa6f0(int a1, void* a2, void* a3);
+extern "C" void BNETRequester_OnRequestDone_fa6f0(int a1, void* a2, void* a3);  // 1405fa6f0
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
-extern "C" void sub_1405f7250(long long p1, unsigned p2, unsigned char* p3, long long p4, int p5);
+extern "C" void BNETRequestList_AddWithValue(long long p1, unsigned p2, unsigned char* p3, long long p4, int p5);  // 1405f7250
 
 extern "C" unsigned long long sub_1405f50c0(long long a1, unsigned int a2, Struct_1405f50c0_a3* a3, int a4) {
     void* callbackStorage[9];
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         long long platformObject = g_pBSPlatform_BSBethesdaPlatform + a3->unk08;
         callbackStorage[0] = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable;
-        callbackStorage[1] = (void*)sub_1405fa6f0;
+        callbackStorage[1] = (void*)BNETRequester_OnRequestDone_fa6f0;
         callbackStorage[7] = callbackStorage;
         long long handle = (*(long long (**)(long long, void*))a3)(platformObject, callbackStorage);
         long long result = handle;
         if (handle == -1LL)
             BNETRequester_QueueRequestResponse(a1, a2, nullptr, 2);
         else
-            sub_1405f7250(a1 + 8, a2, nullptr, handle, a4);
+            BNETRequestList_AddWithValue(a1 + 8, a2, nullptr, handle, a4);
         return result;
     }
     BNETRequester_QueueRequestResponse(a1, a2, nullptr, 0x30);

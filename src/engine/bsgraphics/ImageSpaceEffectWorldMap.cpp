@@ -61,7 +61,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420d91b0;
-extern "C" void sub_141553df0(ImageSpaceEffect* self, int n);
+extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, int n);  // 141553df0
 extern "C" void* crt_NiMalloc(long long);  // 140eac790
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -140,7 +140,7 @@ long long ImageSpaceEffectWorldMap::Setup(char* srcObj__p /* src: GUESS (low) */
     ImageSpaceManager* srcObj = (ImageSpaceManager*)srcObj__p;
     SKD_FN(14156a140);
     try {
-        sub_141553df0(this, 1);
+        ImageSpaceEffect_SetEffectCount(this, 1);
         if (this->effectTextures.capacity != 3) {
             if (this->effectTextures.freeIdx > 3) {
                 unsigned short slot = 3;  // src: GUESS (low)

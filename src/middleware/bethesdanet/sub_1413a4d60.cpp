@@ -2,6 +2,7 @@
 // sub_1413a4d60: vtable-chain destructor body (member callback release, array dtor, tail-call base dtor).
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413a4d60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -36,18 +37,18 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
 extern "C" void sub_1413a4d60(Struct_1413a4d60_self* self) {
-    *(void**)self = DAT_141b02548;
-    self->unk18 = DAT_141b02598;
-    self->unk120 = DAT_141b025a8;
+    *(void**)self = bnet_Legal_ListUnacceptedLegalDocumentsRequest_vftable;
+    self->unk18 = bnet_Legal_ListUnacceptedRequest_vftable_for_IJobCollection;
+    self->unk120 = bnet_Legal_ListUnacceptedRequest_vftable_for_Observable;
     self->unk140 = self->unk08;
     bnet_Subscription_Detach((char*)&self->unk120);
     void (*f)(void*) = *(void (**)(void*))(&self->unk158);
     if (f)
         f(self->unk150);
     self->unk150 = nullptr;
-    self->unk120 = DAT_141ae8920;
+    self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = DAT_141ae63e8;
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     return bnet_TaskList_dtor((void**)self);
 }

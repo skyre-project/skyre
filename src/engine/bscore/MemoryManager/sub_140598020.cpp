@@ -1,4 +1,4 @@
-// name: ResetStringState  // src: GUESS (confidence: low) (resets global string buffer and default-string globals from cfg, sets stamp, then calls sub_140597ee)
+// name: SetMissingContentDownload  // src: GUESS (confidence: medium) (MissingContent_DownloadNext stores the started request's ContentId, name and id here, then reports status)
 // sub_140598020: resets the global string/tag state (DAT_143210f18/f22/f20/f28/f2c/f30/f40), then tail-calls sub_140597ee0(0x16,-1).
 #include "types/MarketplaceContent.h"
 #include "types/Struct_1405869a0.h"
@@ -28,7 +28,7 @@ struct BSStr;
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_ReportStatusEvent(unsigned int, unsigned int);  // 140597ee0
 
@@ -120,7 +120,7 @@ extern "C" void sub_140598020(Struct_1405869a0* cfg /* src: GUESS (low) */, s64 
         defStr = (char*)cfg->unk18;
     BSString_Set_0d710(g_strCSUNKNOWN, defStr, 0);
     g_MissingContent_CancelAndClear_qword = stamp;
-    obj = sub_1405869a0(cfg);
+    obj = FindMarketplaceContent(cfg);
     if (obj)
         ((void (*)(void*, char**))(*(MarketplaceContent_vtbl**)obj)->vf3)(obj, &g_RefreshSharedStringBuffer_data);
     MemoryManager_ReportStatusEvent(0x16, 0xFFFFFFFF);

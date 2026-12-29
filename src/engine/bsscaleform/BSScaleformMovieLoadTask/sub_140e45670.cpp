@@ -1,4 +1,4 @@
-// name: InsertRangeEntryCoalesced  // src: GUESS (confidence: low) (sorted 0x18-byte range array with refcounted ptr; splits, drops covered entries, merges equal-ptr ne)
+// name: GRangeDataArray::SetRange  // src: GUESS (confidence: high) (inserts a format range, removes what it covers, joins equal neighbours; the paragraph SetFormat uses it)
 // Gives a stretch of text a format. Ranges that were there are cut, split or removed to make room, and ranges with the same format
 // that now touch each other become one.
 #include "gfx_text.h"

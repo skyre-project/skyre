@@ -95,7 +95,7 @@ extern "C" long long* sub_141342b60(long long* self, long long a2, long long a3,
         d2 = s2.begin;
     Struct_141342b60_obj* obj = (Struct_141342b60_obj*)g_bnet_ModDetails_dtor_pItem(0x21fd8);
     bnet_HttpTransportBase_ctor_dba50(obj, 2, d2, port, d1, (void*)a4, a6);
-    obj->unk00 = DAT_141af1010;
+    obj->unk00 = bnet_UploadChunkRequest_vftable;
     (*(void (**)(long long*, void*))(*(char**)a5 + 0x18))(a5, &obj->unk21FC0);
     ((long long*)obj)[0x43FA] = a3;
     if (a7)

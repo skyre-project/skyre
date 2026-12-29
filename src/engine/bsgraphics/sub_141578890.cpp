@@ -1,4 +1,4 @@
-// name: ClearRefcountedNodeList  // src: GUESS (confidence: low) (drains intrusive list, releases refcounted +0x10 payload, frees 0x18 nodes, resets head; owner uncle)
+// name: NiTListBase::RemoveAll  // src: GUESS (confidence: high) (frees all nodes, releases their pointers, zeroes head, tail and count; BSLight destructor uses it on geomList)
 // sub_141578890: drain intrusive list at a1 (release refcounted +0x10 per node, free 0x18-byte nodes), clear head.
 #include "types/Struct_1415787b0.h"
 #include "types/NiRefObject.h"

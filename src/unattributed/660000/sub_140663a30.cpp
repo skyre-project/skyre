@@ -1,4 +1,4 @@
-// name: ProcessList::RemoveItem  // src: GUESS (confidence: low) (takes spinlock at +0x48, searches two arrays, erases item from array at +0x30)
+// name: BSTEventSource<TESSleepStopEvent>::RegisterSink  // src: GUESS (confidence: high) (Locked add to sinks; callers pass the script event holder's source at 0xDC0, TESSleepStopEvent)
 // Guarded list remove: search-or-insert in primary array, erase from secondary array, release guard lock.
 #include "types/_nested.h"
 #include <windows.h>

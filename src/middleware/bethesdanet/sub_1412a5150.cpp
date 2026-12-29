@@ -17,7 +17,7 @@ extern "C" void* DAT_1433516e0;  // the user's session
 extern "C" char DAT_141ad8a40[];  // vtables of the functional and of the callback
 extern "C" char DAT_141ad7fb0[];
 extern "C" void DestroyObject_b1160(void* functional);  // 1412b1160: its destructor
-extern "C" bool sub_1412904a0(void* session);  // is signed in
+extern "C" bool bnet_Account_IsLoggedIn(void* session);  // 1412904a0: is signed in
 extern "C" bnet::AsyncOperationProxy* bnet_Account_IsLinked(bnet::AsyncOperationProxy* result, void* session, const int* linkType, const Callback* callback);  // 141325130
 extern "C" AsyncRequest* BSPlatform_BSAsyncRequest_ctor_99a70(AsyncRequest* self, const bnet::AsyncOperationProxy* operation, msvc::Function* onResult);  // 141299a70: constructor
 
@@ -48,13 +48,13 @@ static __forceinline void Construct(Callback* self) {
 }
 
 static __forceinline unsigned long long Start(AccountManager* self, int kind, msvc::Function* onResult) {
-    if (!self->platform || !self->platform->unk0a || !sub_1412904a0(DAT_1433516e0))
+    if (!self->platform || !self->platform->unk0a || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser))
         return bnet::kNoOperation;
     int linkType = LinkTypeOf(kind);
     Callback callback;
     Construct(&callback);
     bnet::AsyncOperationProxy proxy;
-    bnet_Account_IsLinked(&proxy, DAT_1433516e0, &linkType, &callback);
+    bnet_Account_IsLinked(&proxy, g_BSPlatform_BNetUser, &linkType, &callback);
     callback.callable.Reset();
     unsigned long long operation = proxy.operation;
     if (operation != bnet::kNoOperation) {

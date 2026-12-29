@@ -357,7 +357,7 @@ extern "C" void Actor_SetCurrentTarget(Actor* self, TESObjectREFR* form);  // 14
 extern "C" void* TESObjectREFR_GetWorldSpace(char* self);  // 1402f3e00
 extern "C" void AIProcess_ClearAll3DUpdateFlags(char* a);  // 140724640
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
-extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" void ModelLoader_QueueReference(Struct_140195980* p1, TESObjectREFR* p2, unsigned p3, char p4);  // 140195c90
 extern "C" bool Actor_IsTalking(Actor* self);  // 1406754b0
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
@@ -458,7 +458,7 @@ extern "C" void AIProcess_ProcessGreetDead_High(char* a1, Actor* a2);  // 140716
 extern "C" void AIProcess_ProcessWarning_High(char* a1, Actor* a2);  // 140718750
 extern "C" bool AIProcess_ProcessGetUp(char* a1, Actor* a2);  // 140722e10
 extern "C" void sub_140729dd0(char* a, char* b);
-extern "C" unsigned char sub_140725ba0(char* a);
+extern "C" unsigned char AIProcess_GetReadyForFurniture(char* a);  // 140725ba0
 extern "C" void AIProcess_SetMiddleHigh32E(char* a, char* b);  // 140725bc0
 extern "C" void Actor_HideShield(TESObjectREFR* self, unsigned char flag);  // 140691fe0
 extern "C" unsigned char Actor_Mount(Actor* a1, char* a2, unsigned char a3);  // 1406d34a0
@@ -619,7 +619,7 @@ L19f: {
         AIProcess_ClearAll3DUpdateFlags(self);
         TESObjectCELL* actorCell = (TESObjectCELL*)(*(char**)&actor->parentCell);
         if (actorCell && TES_IsCellLoaded((long long)g_tes, actorCell, 0)) {
-            sub_14017fcd0(actor, 0, false);
+            TESObjectREFR_TrySet3D(actor, 0, false);
             Struct_140195980* q = (Struct_140195980*)(*(char**)ModelLoader_pInstance);
             int e = g_tes->GetCellPriority(actorCell, 0);
             ModelLoader_QueueReference(q, actor, e, 0);
@@ -1136,7 +1136,7 @@ L19f: {
                 AIProcess_SetMiddleHigh32E(self, 0);
                 break;
             }
-            if (!sub_140725ba0(self))
+            if (!AIProcess_GetReadyForFurniture(self))
                 break;
             if (actor->GetEquippedShieldObject())
                 Actor_HideShield(actor, 1);

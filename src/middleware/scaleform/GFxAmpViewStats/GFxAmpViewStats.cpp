@@ -119,7 +119,7 @@ struct Struct_140de9a10_node_ptr {
 static_assert(sizeof(Struct_140de9a10_node_ptr) == 0x40, "Struct_140de9a10_node_ptr layout");
 }
 extern "C" void FuncTreeItem_Visit_FuncStatsVisitor(void*, long long*);  // 140de6330
-extern "C" void sub_140debb00(void*, void*, unsigned int, long long);
+extern "C" void GFxAmpViewStats_UpdateStats(void*, void*, unsigned int, long long);  // 140debb00
 
 // sub_140de8470  name: GFxAmpViewStats::ClearAmpFunctionStats  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.831; declared void GFxAmpViewStats::ClearAmpFunctionStats(void))
 // sub_140de8470: lock this+0x70, invalidate entry array at this+0x10, release it via vtable, reset state, unlock.
@@ -224,7 +224,7 @@ void GFxAmpViewStats::CollectTimingStats(long long param /* src: GUESS (low) */)
     if (this->FunctionRoots_Size) {
         for (;;) {
             node_ptr = (Struct_140de9a10_node_ptr*)((char**)this->FunctionRoots)[idx];
-            sub_140debb00(this, node_ptr->unk10,
+            GFxAmpViewStats_UpdateStats(this, node_ptr->unk10,
                           node_ptr->unk20 - node_ptr->unk18,
                           ctx[0]);
             for (j = 0; j < node_ptr->unk38; ++j)
@@ -250,7 +250,7 @@ void GFxAmpViewStats::CollectTimingStats(long long param /* src: GUESS (low) */)
         cur = (Struct_140de9a10_cur*)*tail;
         if (!cur || (long long)slot > cur->unk08)
             break;
-        sub_140debb00(this, *(void**)((long long)cur + 0x30 * slot + 0x28),
+        GFxAmpViewStats_UpdateStats(this, *(void**)((long long)cur + 0x30 * slot + 0x28),
                       *(unsigned int*)((long long)cur + 0x30 * slot + 0x38), param);
         last = *(unsigned long long*)(*tail + 8);
         if ((long long)slot <= (long long)last && ++slot <= last) {
@@ -266,11 +266,11 @@ void GFxAmpViewStats::CollectTimingStats(long long param /* src: GUESS (low) */)
     LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140de9a10_self*)this)->unk70);
 }
 
-// sub_140debb00  name: GFxAmpViewStats::FuncStatsVisitor_AddFunctionTime  // src: GUESS (confidence: low) (adds a function's time from the Scaleform profiler's call tree to the counter of its category)
+// sub_140debb00  name: GFxAmpViewStats::UpdateStats  // src: GUESS (confidence: high) (adds a function's time to the profile frame's category; called with FunctionId and EndTime - BeginTime)
 // Called for each function of the profiler's call tree: adds its time to the total of the category the function belongs to.
 // Native functions have 1 in the upper half of their id and a number in the lower half; others are not counted. What the
 // individual numbers and categories stand for is not known.
-void GFxAmpViewStats::FuncStatsVisitor_AddFunctionTime(uint64_t functionId, int time, int* totals) {
+void GFxAmpViewStats::UpdateStats(uint64_t functionId, int time, int* totals) {
     SKD_FN(140debb00);
     if ((uint32_t)(functionId >> 32) != 1)
         return;

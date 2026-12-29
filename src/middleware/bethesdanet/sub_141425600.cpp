@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Task::`scalar deleting destructor'_141425600  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members; by the flag frees 0x368 bytes)
 // sub_141425600: deleting destructor for object with vtables at +0x0/+0x18, members at +0x18/+0x40/+0x78/+0x348; frees (size 0x368) when flag bit0 set; returns this.
 
@@ -25,15 +26,15 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void bnet_Callback_dtor_03d50(void** self);  // 141303d50
 
 extern "C" void* sub_141425600(Struct_141425600_self* self, char a2) {
-    self->unk00 = DAT_141b13bd8;
-    self->unk18 = DAT_141b13c10;
+    self->unk00 = bnet_ListenOperation_vftable;
+    self->unk18 = bnet_ListenOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
     std_shared_ptr_dtor_84e80((void**)&self->unk348);
     bnet_Callback_dtor_03d50((void**)&self->unk78);
     bnet_Operation_dtor_03f90((void**)&self->unk40);
-    self->unk18 = DAT_141ae8920;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    self->unk00 = DAT_141afd3e0;
+    self->unk00 = bnet_Job_vftable;
     if ((a2 & 1) != 0)
         ((void (*)(char*, unsigned int))operator_delete_sized)((char*)self, 0x368);
     return self;

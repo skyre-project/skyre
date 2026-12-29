@@ -3,6 +3,7 @@
 // sub_140dbcb80: init object at a1 from ctx a2 (vtable setup, zeroed fields, virtual dispatch on a2+0xf0), then sub_140dbd9c0(a1,a3); returns a1.
 #include "types/GASEnvironment.h"
 #include "types/GASDate.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dbcb80_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -20,8 +21,8 @@ extern "C" void GASDate_SetFromMilliseconds(char* self, char* ctx);  // 140dbd9c
 
 extern "C" GASDate* sub_140dbcb80(GASDate* self, GASEnvironment* environment, char* a3) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
-    *(char**)self = DAT_141a35058;
-    self->unk20 = DAT_141a350a0;
+    *(char**)self = GASDate_vftable;
+    self->unk20 = GASDate_vftable_GASObjectInterface;
     self->Date = 0;
     self->Time = 0;
     self->JDate = 0;

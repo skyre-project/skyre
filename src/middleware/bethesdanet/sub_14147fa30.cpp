@@ -49,19 +49,19 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141afd3e0[];
 extern "C" char DAT_141b20b78[];
 extern "C" char DAT_141b20bb0[];
-extern "C" void** sub_141390450(void** self);
+extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
 
 extern "C" void* sub_14147fa30(long long a1, long long a2, long long a3, long long a4,
                                __m128i* a5, long long* timeoutPtr /* src: GUESS (medium) */, void* onDone /* src: GUESS (medium) */) {
     Struct_14147fa30_c* c = (Struct_14147fa30_c*)g_bnet_ModDetails_dtor_pItem(0x10D8);
     __m128i bufferCopy = *a5;
-    c->unk00 = DAT_141afd3e0;
+    c->unk00 = bnet_Job_vftable;
     c->unk08 = 0;
     c->unk10 = 0;
-    sub_141390450(&c->unk18);
-    c->unk00 = DAT_141b20b78;
-    c->unk18 = DAT_141b20bb0;
+    bnet_Subscription_ctor(&c->unk18);
+    c->unk00 = bnet_SecureSocket_SendOp_vftable;
+    c->unk18 = bnet_SecureSocket_SendOp_vftable_for_Observable;
     c->unk40 = a1;
     c->unk48 = a2;
     c->unk50 = a3;

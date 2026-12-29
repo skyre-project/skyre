@@ -16,7 +16,7 @@ extern "C" char DAT_141b11218[];
 extern "C" char DAT_141b111d8[];
 extern "C" char DAT_141afaa60[];
 extern "C" void SessionTokenRequest_ctor(void* self, void* s, int z, void* p, int n);  // 14145a330
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
@@ -25,7 +25,7 @@ extern "C" void* sub_141414190(Struct_141414190_a1* self, void* a2, void* a3) {
     try {
         SessionTokenRequest_ctor(self, str_loginTokenLogin, 0, a3, 0x10);
         self->unk00 = DAT_141b11218;
-        sub_1413d4330((long long)self, str_token);
+        bnet_Request_AddMaskedField_d4330((long long)self, str_token);
         JsonWriter_BeginObject((char*)&self->unk21FB8);
         JsonWriter_WriteTextMember(&self->unk21FB8, str_token, a2);
         JsonWriter_EndObject((Q*)&self->unk21FB8);

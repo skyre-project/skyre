@@ -18,8 +18,8 @@ struct Struct_1415fa700_entry {
 };
 static_assert(sizeof(Struct_1415fa700_entry) == 0x10, "Struct_1415fa700_entry layout");
 }
-extern "C" float sub_1415fa350(Struct_1415f9d60* rec);
-extern "C" float sub_1415fa3e0(Struct_1415f9d60* self);
+extern "C" float Sizing_GetItemHeight(Struct_1415f9d60* rec);  // 1415fa350
+extern "C" float Sizing_GetItemWidth(Struct_1415f9d60* self);  // 1415fa3e0
 extern "C" void Sizing_PlaceChildInRect(void* item /* src: GUESS (medium) */, void* rect /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */);  // 1415f9df0
 namespace {
 
@@ -113,7 +113,7 @@ float Sizing__mpBoxSizer::GetTotalSize() {
         int* entry = *(int**)(entries + 8 * index);  // src: GUESS (medium) element pointer; flags at +8
         // flag bit 0x400 marks entries to skip
         if ((entry[2] & 0x400) == 0)
-            sum = sum + sub_1415fa350((Struct_1415f9d60*)entry);  // src: GUESS (low)
+            sum = sum + Sizing_GetItemHeight((Struct_1415f9d60*)entry);  // src: GUESS (low)
         entries = (char*)this->unk58;  // vector may be reallocated during the call
     }
     return sum;  // src: GUESS (low)
@@ -131,7 +131,7 @@ float Sizing__mpBoxSizer::ComputeTotalSize() {
     for (; idx < (size_t)((char*)this->unk60 - elems) >> 3; ++idx) {
         Struct_1415f9d60* elem = (Struct_1415f9d60*)*(void**)(elems + 8 * idx);  // src: GUESS (medium)
         if (((elem->unk08 >> 10) & 1) == 0)
-            sum = sum + sub_1415fa3e0(elem);  // src: GUESS (low)
+            sum = sum + Sizing_GetItemWidth(elem);  // src: GUESS (low)
         elems = (char*)this->unk58;
     }
     return sum;  // src: GUESS (low)
@@ -181,7 +181,7 @@ void Sizing__mpBoxSizer::RecalcSizes() {
                     if (item->weight) {
                         totalWeight += (float)item->weight;
                     } else {
-                        availWidth -= sub_1415fa3e0((Struct_1415f9d60*)item);
+                        availWidth -= Sizing_GetItemWidth((Struct_1415f9d60*)item);
                     }
                 }
                 ++j;
@@ -234,7 +234,7 @@ void Sizing__mpBoxSizer::RecalcSizes() {
                     if (item->weight) {
                         totalWeight += (float)item->weight;
                     } else {
-                        availHeight -= sub_1415fa350((Struct_1415f9d60*)item);
+                        availHeight -= Sizing_GetItemHeight((Struct_1415f9d60*)item);
                     }
                 }
                 ++j;

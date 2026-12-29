@@ -1,4 +1,4 @@
-// name: ItemList::UpdateEntries  // src: GUESS (confidence: low) (under a spinlock, adds pending items at +0x18, visits the primary list via a callback, then removes )
+// name: BSTEventSource<ItemCrafted::Event>::Notify  // src: LE_MAP (matched by reading the code, confidence: high: calls ProcessEvent on every sink; all callers use the ItemCrafted source; LE map name)
 // sub_1409242d0: lock-guarded reconcile of object lists at +0x00/+0x18/+0x30, then guard release
 #include "types/_A0x76ca921f__ItemCraftedToMiscStatHandler.h"
 #include "types/BSTEventSource.h"

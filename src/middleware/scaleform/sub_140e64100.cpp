@@ -22,7 +22,7 @@ __forceinline void ReleaseVF(void* arg) {
 }
 
 extern "C" void* sub_140e64100(GFxMeshSet* self) {
-    *(char**)self = DAT_141a3fbb0;
+    *(char**)self = GFxMeshSet_vftable;
     void* verticesCache = self->VerticesCache;
     if (verticesCache)
         (*(void (**)(void*, void*, int))(*(char**)verticesCache + 0xE8))(verticesCache, &self->VerticesCache, 1);

@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 extern "C" long long BSResource_EntryDB_Clear_2a780(void* a1);  // 14042a780
-extern "C" void sub_14042c8e0(void* base, unsigned long long item);
+extern "C" void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest(void* base, unsigned long long item);  // 14042c8e0
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void dtor_14042b060(void*);
@@ -90,7 +90,7 @@ struct FullObj : BaseObj {
                     break;
                 uint64_t it = node->item;
                 node->item = 0;
-                sub_14042c8e0(pool, it);
+                BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest(pool, it);
                 long st = node->state;
                 long prev;
                 do {
@@ -132,7 +132,7 @@ struct FullObj : BaseObj {
                     break;
                 uint64_t it = node->item;
                 node->item = 0;
-                sub_14042c8e0(pool, it);
+                BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest(pool, it);
                 long st = node->state;
                 long prev;
                 do {

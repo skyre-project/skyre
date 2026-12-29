@@ -4,6 +4,7 @@
 #include <math.h>
 #include <intrin.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140cf8170_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -97,7 +98,7 @@ extern "C" bool sub_140cf8170(void** a1, void* a2, float* a3) {
     TransformData td;
     GFxMatrix2D_SetIdentity(td.f20);
 
-    __m128 c100 = DAT_14183f3d0;
+    __m128 c100 = kDefaultScalePercentXY;
     _mm_store_sd(&td.f40, _mm_castps_pd(c100));
     td.f18 = 0.0;
     td.f38 = 0.0;
@@ -119,8 +120,8 @@ extern "C" bool sub_140cf8170(void** a1, void* a2, float* a3) {
     float yaw = 0.0f;
     GMatrix3D_GetEulerAngles(a3, &pitch, &yaw, nullptr);
 
-    td.f48 = (double)pitch * DAT_141987510 / DAT_141a237f8;
-    td.f50 = (double)yaw * DAT_141987510 / DAT_141a237f8;
+    td.f48 = (double)pitch * kDouble_180 / kDouble_Pi;
+    td.f50 = (double)yaw * kDouble_180 / kDouble_Pi;
 
     GFxASCharacter_SetGeomData((char*)v4, (char*)&td);
     return true;

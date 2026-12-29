@@ -1,4 +1,4 @@
-// name: ForEachLiveEntry  // src: GUESS (confidence: low) (walks 16-byte entries at +0x28 with count at +0xC, skips null payload at +8, calls a visitor per liv)
+// name: BSTHashMapBase::ForEach  // src: GUESS (confidence: high) (visits every live entry of the table; its functor inserts key and value into another map)
 #include "skd_ints.h"
 
 namespace {

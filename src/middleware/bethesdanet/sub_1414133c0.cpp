@@ -64,10 +64,10 @@ extern "C" int sub_1414133c0(__m128* Buf2) {
     if (!Buf2)
         crypt_argchk(str_hashNULL, str_eProjectsSkyrimhdSkyrim10Sdk10, 0x19);
     for (i = 0; i < 0x20; ++i) {
-        if (crt_memcmp(DAT_14335a5c0 + ((long long)i << 7), Buf2, 0x80) == 0)
+        if (crt_memcmp(hash_descriptor + ((long long)i << 7), Buf2, 0x80) == 0)
             return i;
     }
-    char* p = DAT_14335a5c0;
+    char* p = hash_descriptor;
     while (*(long long*)p) {
         ++v2;
         p += 0x80;
@@ -75,7 +75,7 @@ extern "C" int sub_1414133c0(__m128* Buf2) {
             return -1;
     }
     long long v6 = (long long)(int)v2 << 7;
-    Struct_1414133c0_dst* dst = (Struct_1414133c0_dst*)(DAT_14335a5c0 + v6);
+    Struct_1414133c0_dst* dst = (Struct_1414133c0_dst*)(hash_descriptor + v6);
     _mm_storeu_ps(&((Struct_1414133c0_dst_2*)dst)->unk00, _mm_loadu_ps((float*)((Struct_1414133c0_Buf2*)Buf2)->unk00));
     _mm_storeu_ps(&dst->unk10, _mm_loadu_ps((float*)((Struct_1414133c0_Buf2*)Buf2)->unk10));
     _mm_storeu_ps(&dst->unk20, _mm_loadu_ps((float*)((Struct_1414133c0_Buf2*)Buf2)->unk20));

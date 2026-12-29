@@ -23,9 +23,9 @@ IUIMessageData* IUIMessageData::DeletingDtor(unsigned int flags /* src: GUESS (m
     return this;  // src: GUESS (low)
 }
 
-// sub_14098ee00  name: MenuManager::SendConditionalMenuMessage  // src: GUESS (confidence: low) (two DAT-global gated checks compute a flag, then tail-calls UIMessageQueue::AddMessage with it)
+// sub_14098ee00  name: MenuManager::ShowFaderMenuMessage  // src: LE_MAP (confidence: medium) (sends the show message of the fader menu)
 // sub_14098ee00: two-stage probe on DAT globals, then tail-dispatch to sub_1401b47f0 with computed type flag.
-void IUIMessageData::SendConditionalMenuMessage() {
+void IUIMessageData::ShowFaderMenuMessage() {
     SKD_FN(14098ee00);
     FaderData* self /* src: GUESS (medium) */ = (FaderData*)this;
     // Flag is 1 only when neither probe reports a match; the 0xc0 offset is the same sub-object in both calls.

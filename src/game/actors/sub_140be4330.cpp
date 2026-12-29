@@ -79,7 +79,7 @@ static_assert(sizeof(Struct_140be4330_page) == 0x10, "Struct_140be4330_page layo
 }
 
 extern "C" char* DAT_1432045f0;
-extern "C" void sub_140bc8620(void* base, void* p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
 extern "C" void sub_140be6e90(void* self, char flag);
 extern "C" long long DeallocateFromScrapHeap(char* self, char* page);  // 140ce3f90
 
@@ -109,7 +109,7 @@ extern "C" long long sub_140be4330(Struct_140be4330_queue* queue /* src: GUESS (
                     count = _InterlockedCompareExchange((volatile long*)&page->unk0C, 0x40000000, 0x30000001);
                 } while (count != 0x30000001);
                 if (!released)
-                    sub_140bc8620(&pool->unk1F8, page, pool->unk228 + 1);
+                    BSResource_EntryQueue_Push_c8620(&pool->unk1F8, page, pool->unk228 + 1);
             }
             Struct_140be4330_headPage* headPage = (Struct_140be4330_headPage*)*(char**)&self_->unk08;  // src: GUESS (medium)
             *(char**)&self_->unk30 += 0x10;

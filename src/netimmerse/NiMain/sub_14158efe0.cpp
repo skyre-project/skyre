@@ -1,4 +1,4 @@
-// name: GeometryBatch::AppendGeometry  // src: GUESS (confidence: low) (appends rebased indices and verts/attrs in lockstep; flushes shape property on 16-bit overflow)
+// name: BSNiTriShapeConstructor::AddTriangles  // src: GUESS (confidence: medium) (the second overload: appends triangles to the constructor's shape and flushes when full)
 // sub_14158efe0: Geometry batch append with overflow flush
 #include "types/NiRefObject.h"
 #include "types/Struct_14158ed40.h"
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_14158efe0_vtbl_2) == 0x10, "Struct_14158efe0_vtbl_2 
 typedef unsigned long long u64;
 
 extern "C" void* DAT_14331d7c0;
-extern "C" unsigned long long sub_14158f1e0(void* a1);
+extern "C" unsigned long long BSNiTriShapeConstructor_CreateGeometry(void* a1);  // 14158f1e0
 
 namespace {
 
@@ -67,7 +67,7 @@ extern "C" void sub_14158efe0(
     // Batch would overflow 16-bit vertex indices or the index budget: flush the shape's property
     if (batch->vertCount + posArr->size > 0xFFFF ||
         idxArr->size + batch->idxCount > 0x2FFFD) {
-        Struct_14158ed40* shape = (Struct_14158ed40*)sub_14158f1e0(&batch->vertCount);  // src: GUESS (medium) [retyped shape -> Struct_14158ed40: GUESS (confidence: low), read off the code]
+        Struct_14158ed40* shape = (Struct_14158ed40*)BSNiTriShapeConstructor_CreateGeometry(&batch->vertCount);  // src: GUESS (medium) [retyped shape -> Struct_14158ed40: GUESS (confidence: low), read off the code]
         if (shape) {
             BSShaderResourceManager* propMgr = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (medium)
             RefObj* prop = ((RefObj * (*)(void*, bool))(*(BSShaderResourceManager_vtbl**)(propMgr))->vf20)(propMgr, true);  // src: GUESS (medium)

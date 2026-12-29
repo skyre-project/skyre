@@ -2,6 +2,7 @@
 // Destroys the object and, if the flags ask for it, frees its memory.
 #include "gfx_action_object.h"
 #include "gfx_object.h"
+#include "global_names.h"
 
 namespace {
 struct UserDefinedFunctionObject {
@@ -18,7 +19,7 @@ extern "C" char DAT_141a235b8[], DAT_141a23640[];
 extern "C" void sub_140d163d0(void* function);  // ~GASFunctionObject
 
 extern "C" UserDefinedFunctionObject* sub_140cf35a0(UserDefinedFunctionObject* self, unsigned flags) {
-    self->object.SetVtables(DAT_141a235b8, DAT_141a23640);
+    self->object.SetVtables(GASUserDefinedFunctionObject_vftable, GASUserDefinedFunctionObject_vftable_GASObjectInterface);
     gfx::ReleaseShared(self->unk68);
     sub_140d163d0(self);
     gfx::FinishDelete(self, flags, sizeof(UserDefinedFunctionObject));

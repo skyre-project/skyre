@@ -70,12 +70,12 @@ extern "C" long long DAT_14325a7f0;
 extern "C" long long sub_140a7da10(Struct_140a7da10_a1* a1, unsigned int a2) {
     unsigned char v3 = a1->unk08;
     if (!v3)
-        return DAT_14325a7f0;
+        return Json_Value_nullRef;
     if (v3 != 6) {
         char ss[0xf8];
         char* ostr = ss + 0x10;
         ((void (*)(void*))(*(void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ))(ss + 0x98);
-        ((void (*)(void*, void*, int, int))(*(void**)DAT_1417c8778))(ostr, ss + 0x18, 0, 0);
+        ((void (*)(void*, void*, int, int))(*(void**)import_basic_ostream_char_ctor_streambuf))(ostr, ss + 0x18, 0, 0);
         int off = *(int*)(*(char**)ostr + 4);
         *(void**)(ostr + off) = std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_vftable_at_88;
         int off2 = *(int*)(*(char**)ostr + 4);
@@ -123,6 +123,6 @@ extern "C" long long sub_140a7da10(Struct_140a7da10_a1* a1, unsigned int a2) {
     if ((long long*)v5 == v7 || a2 < v5->unk28)
         v5 = (Struct_140a7da10_v5*)v7;
     if ((long long*)v5 == *v4)
-        return DAT_14325a7f0;
+        return Json_Value_nullRef;
     return (long long)((long long*)v5 + 6);
 }

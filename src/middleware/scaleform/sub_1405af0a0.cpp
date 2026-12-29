@@ -41,7 +41,7 @@ extern "C" void ModManagerMenu_Close();  // 1405b5240
 extern "C" void sub_1405f3ce0();
 extern "C" void ControlMap_SetTextEntryMode(void* a, int b);  // 140cefd60
 extern "C" void MenuControls_UnregisterHandler(void* a, void* b);  // 14095f580
-extern "C" void* sub_141172c40(void* a, int b, int c, float d, float e, float f, int g);
+extern "C" void* BSInputEventPool_AddMouseEvent(void* a, int b, int c, float d, float e, float f, int g);  // 141172c40
 extern "C" void UIMessageQueue_AddScaleformEvent(void* a, void* b);  // 14116eca0
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
@@ -66,7 +66,7 @@ extern "C" void sub_1405af0a0(void** self) {
         ModManager_ClearStateFlags(g_ContentMenu, (char*)0x10);
     }
     ((void (*)(void*))sub_1405f3ce0)(g_pRequester);
-    void* v4 = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 3, 0,
+    void* v4 = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0,
                              ((Struct_1405af0a0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk04,
                              ((Struct_1405af0a0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk08,
                              0.0f, 0);

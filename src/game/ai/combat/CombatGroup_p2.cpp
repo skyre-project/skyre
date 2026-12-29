@@ -1737,7 +1737,7 @@ struct Struct_14081f4d0_entry {
 static_assert(sizeof(Struct_14081f4d0_entry) == 0x10, "Struct_14081f4d0_entry layout");
 }
 extern "C" unsigned int CombatController_IsFleeing(char* a);  // 140561300
-extern "C" float sub_14068c020(char* self);
+extern "C" float Actor_GetCachedDPS(char* self);  // 14068c020
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_1420a51b0;
 namespace {
@@ -2146,7 +2146,7 @@ struct Struct_140821a60_entry {
 };
 static_assert(sizeof(Struct_140821a60_entry) == 0x90, "Struct_140821a60_entry layout");
 }
-extern "C" void sub_1405651c0(HighProcessData* a1, void* a2, void* a3, int a4);
+extern "C" void ScriptEventSourceHolder_SendCombatEvent(HighProcessData* a1, void* a2, void* a3, int a4);  // 1405651c0
 extern "C" Actor* CombatGroup_FindClosestMemberToLocation(CombatGroup* a1, void* a2, Actor* a3, float a4);  // 14081bac0
 extern "C" void CombatGroup_RemoveTarget_21480(CombatGroup* a1, unsigned int a2);  // 140821480
 extern "C" bool CombatGroup_CheckRemoveCombatTarget(CombatGroup* a1, void* a2);  // 140821560
@@ -4032,7 +4032,7 @@ void CombatGroup::UpdateCombatStrength() {
                 if (actor) {
                     bool skipAdd = false;
                     if ((char*)actor == (*(char**)&g_pPlayer)) {
-                        float playerStrength = sub_14068c020((*(char**)&g_pPlayer));  // src: GUESS (confidence: medium)
+                        float playerStrength = Actor_GetCachedDPS((*(char**)&g_pPlayer));  // src: GUESS (confidence: medium)
                         entry->unk04 = playerStrength;
                         entry->unk08 = ((Actor*)(*(char**)&g_pPlayer))->CalculateCombatStrength(playerStrength);
                     } else {
@@ -4941,7 +4941,7 @@ void CombatGroup::UpdateTargets() {
                         RefGuard17 guard3(target->GetHandle(&handle21));  // src: GUESS (low) keeps target handle alive
                         int combatState = target->GetCombatState();  // src: GUESS (low) combat state of target
                         HighProcessData* eventSourceHolder = (HighProcessData*)(ScriptEventSourceHolder::GetSingleton());  // src: GUESS (medium) ScriptEventSourceHolder singleton
-                        sub_1405651c0(eventSourceHolder, &guard3.p, &guard2.p, combatState);  // src: GUESS (low) transfers handle pair
+                        ScriptEventSourceHolder_SendCombatEvent(eventSourceHolder, &guard3.p, &guard2.p, combatState);  // src: GUESS (low) transfers handle pair
                     }
                 }
                 CombatGroup_RemoveTarget_21480(self_, index--);

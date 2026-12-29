@@ -1,4 +1,4 @@
-// name: ClearEntryArray  // src: GUESS (confidence: low) (loops over 0x18-byte entries at self+0x20 clearing slots, then deallocates the array via MemoryManag)
+// name: BSTScatterTableBase<unsigned int,BGSConstructFormsMap *>::~BSTScatterTableBase  // src: GUESS (confidence: medium) (clears entries and frees the table, always after ClearHashMap on the same map)
 // sub_1401fd730: clear per-entry slots of the array at a1+0x20, then reset the array under the once-guarded allocator.
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names

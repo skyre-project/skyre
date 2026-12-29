@@ -26,7 +26,7 @@ struct Struct_1410b2870_a2 {
 static_assert(sizeof(Struct_1410b2870_a2) == 0x18, "Struct_1410b2870_a2 layout");
 }
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
-extern "C" void* sub_1410ec5f0(void* a1);
+extern "C" void* hkpMoppCompilerInput_ctor(void* a1);  // 1410ec5f0
 extern "C" void* hkpMoppUtility_buildCode(void* a1, char* a2, void* a3);  // 1410ec6c0
 extern "C" char vtbl_141826ec8[];
 extern "C" char vtbl_141865eb0[];
@@ -90,7 +90,7 @@ bhkMoppBvTreeShape* bhkMoppBvTreeShape::Construct(void* sourceData /* src: GUESS
         cd.f8 = ((Struct_1410b2870_a2*)sourceData)->unk10;
 
         char buf[0x30];
-        sub_1410ec5f0(buf);
+        hkpMoppCompilerInput_ctor(buf);
         buf[0x1e] = buildFlag;
 
         Struct_1410b2870_inner* inner = (Struct_1410b2870_inner*)*(char**)&((Struct_1410b2870_a2*)sourceData)->unk10;

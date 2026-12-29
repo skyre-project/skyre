@@ -8,12 +8,12 @@
 
 using platform::SharedEvent;
 
-extern "C" bool sub_140591b80(int result);  // true for the results that count as failure
+extern "C" bool BSPlatform_IsErrorResult(int result);  // 140591b80: true for the results that count as failure
 extern "C" ContentData* BSPlatform_ContentId_ContentId_FromPath(ContentData* self, const char* text);  // 14125ac30: ContentData from a text
 extern "C" void sub_140589130(ContentData* content, bool unk);
 extern "C" void sub_140589030(ContentData* content, bool unk);
 extern "C" long long sub_1405999a0(ContentData* content);  // resolves it, -1: not found; by value: the callee destroys it
-extern "C" void sub_1405971f0(ContentData* content, int value);  // by value: the callee destroys it
+extern "C" void NotifyContentInstallResult(ContentData* content, int value);  // 1405971f0: by value: the callee destroys it
 extern "C" void ReleaseSharedControlBlock_75800(SharedEvent* event);  // 140575800: ~shared_ptr, out of line
 
 namespace {
@@ -52,7 +52,7 @@ __forceinline void CopyContent(ContentData* self, const ContentData* other) {
 
 extern "C" bool sub_14059ab70(SharedEvent* event /* src: GUESS (high) */) {
     const platform::Event* const object = event->object;  // src: GUESS (high)
-    if (sub_140591b80(object->result)) {
+    if (BSPlatform_IsErrorResult(object->result)) {
         platform::Release(event);
         return false;
     }
@@ -60,7 +60,7 @@ extern "C" bool sub_14059ab70(SharedEvent* event /* src: GUESS (high) */) {
         ContentData content;  // src: GUESS (high)
         BSPlatform_ContentId_ContentId_FromPath(&content, TextOf(object->name.text));
         ContentData copy;  // src: GUESS (high)
-        sub_1405971f0(BSPlatform_ContentId_ContentId_Copy(&copy, &content), kPassedOnValue);
+        NotifyContentInstallResult(BSPlatform_ContentId_ContentId_Copy(&copy, &content), kPassedOnValue);
         BSPlatform_ContentId_dtor(&content);
         ReleaseSharedControlBlock_75800(event);
         return true;

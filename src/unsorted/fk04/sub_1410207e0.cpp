@@ -1,4 +1,4 @@
-// name: GetStaticEntryForIndex  // src: GUESS (confidence: low) (switch maps indices 1..7 to fixed static data addresses, with a default entry)
+// name: DirectX::GetWICCodec  // src: GUESS (confidence: high) (maps codec enum 1 to 6 to the WIC container format GUIDs, else the null GUID)
 // sub_1410207e0: returns pointer to a static data entry for indices 1..7, or default entry
 #include "global_names.h"  // global names
 extern "C" char DAT_141a75598[];

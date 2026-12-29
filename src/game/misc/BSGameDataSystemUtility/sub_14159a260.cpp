@@ -1,4 +1,4 @@
-// name: BSGameDataSystemUtility::IsPluginNameFiltered  // src: GUESS (confidence: medium) (checks built-in names, prefix blocklist, and BSFixedString list; caller WritePluginsFile suggests pl)
+// name: BSGameDataSystemUtility::IsDLCMasterOrCCFile  // src: FO4_PDB (matched by reading the code, confidence: high: a master file of a DLC, or a file on the Creation Club list)
 // sub_14159a260: check if string matches built-in names, prefix filter list, or BSFixedString list
 #include <string.h>
 #include <stdint.h>

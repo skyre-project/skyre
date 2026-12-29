@@ -2,6 +2,7 @@
 // Constructor: initializes object at a1 from context a2 and returns a1.
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a2c670.h"
+#include "global_names.h"
 // Opaque_140d6aaf0_v4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d6aaf0_v4;
 extern "C" void GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
@@ -14,8 +15,8 @@ extern "C" char DAT_141a2c6b8[];
 
 extern "C" GVClass_141a2c670* sub_140d6aaf0(GVClass_141a2c670* self, GASEnvironment* environment) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
-    *(void**)self = DAT_141a2c670;
-    self->unk20 = DAT_141a2c6b8;
+    *(void**)self = GASArrayObject_vftable;
+    self->unk20 = GASArrayObject_vftable_GASObjectInterface;
     self->unk68 = ((void* (*)(char*))GASEnvironment_GetLog)((char*)environment);
     self->unk70 = 0;
     self->unk78 = 0;

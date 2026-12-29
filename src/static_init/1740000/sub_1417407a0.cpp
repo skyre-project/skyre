@@ -1,4 +1,4 @@
-// name: ShutdownGlobalEntryArray  // src: GUESS (confidence: low) (loops over N global array entries calling a per-entry destructor, then resets the count and releases)
+// name: DestroyPreloadedMasterList  // src: GUESS (confidence: high) (releases the strings of the static preloaded master list and frees the array; registered by its static initialiser)
 // sub_1417407a0: if the global array pointer is set, call sub_140eb1100 on each of the N entries, release the holder, reset N, run cleanup calls, then call sub_140ce0f30 on the holder.
 #include <windows.h>
 #include "types/_nested.h"

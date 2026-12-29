@@ -61,10 +61,10 @@ static_assert(offsetof(Struct_1405aafa0_content, unkF0) == 0xF0, "Struct_1405aaf
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void SetFlag_At49(void* menu);  // 14057f9f0
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
-extern "C" void* sub_140589070(void* a1, unsigned char a2);
-extern "C" unsigned int sub_1405ad990(void* a1, void* a2);
-extern "C" unsigned char sub_140a69070(void* obj, void* rec);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
+extern "C" void* SetMarketplaceContentEnabled(void* a1, unsigned char a2);  // 140589070
+extern "C" unsigned int BSScrapArray_BSPlatform_ContentId_Add(void* a1, void* a2);  // 1405ad990
+extern "C" unsigned char IsContentEnabled(void* obj, void* rec);  // 140a69070
 extern "C" int sub_140a690f0(void* a1, void* a2, unsigned char a3);
 extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -107,7 +107,7 @@ extern "C" void sub_1405aafa0(Opaque_1405aafa0_contentKey* key /* src: GUESS (hi
     entries.capacity = 0;
     BSTArrayBase_ctor(&entries.size);
 
-    Struct_1405aafa0_content* content = (Struct_1405aafa0_content*)sub_1405869a0(key);
+    Struct_1405aafa0_content* content = (Struct_1405aafa0_content*)FindMarketplaceContent(key);
     if (content && ContentReady(content)) {
         unsigned int count = content->unkF0;
         if (count) {
@@ -127,7 +127,7 @@ extern "C" void sub_1405aafa0(Opaque_1405aafa0_contentKey* key /* src: GUESS (hi
             }
         }
     } else {
-        sub_1405ad990(&entries, key);
+        BSScrapArray_BSPlatform_ContentId_Add(&entries, key);
     }
 
     unsigned char allMatch = 1;
@@ -140,11 +140,11 @@ extern "C" void sub_1405aafa0(Opaque_1405aafa0_contentKey* key /* src: GUESS (hi
             CopyEntry(&current, entry);
             Struct_1405aafa0_entry arg;  // passed by value, the callee destroys it
             CopyEntry(&arg, &current);
-            unsigned char state = sub_140a69070(g_Main_Init_ptr, &arg);
+            unsigned char state = IsContentEnabled(g_Main_Init_ptr, &arg);
             if (state != wanted) {
                 CopyEntry(&arg, &current);
                 if (sub_140a690f0(g_Main_Init_ptr, &arg, wanted) == 0) {
-                    sub_140589070(&current, wanted);
+                    SetMarketplaceContentEnabled(&current, wanted);
                     if (g_SetGlobal_a7770_ptr)
                         SetFlag_At49(g_SetGlobal_a7770_ptr);
                     state = wanted;
@@ -156,7 +156,7 @@ extern "C" void sub_1405aafa0(Opaque_1405aafa0_contentKey* key /* src: GUESS (hi
     }
 
     if (content && ContentReady(content))
-        sub_140589070(key, allMatch);
+        SetMarketplaceContentEnabled(key, allMatch);
 
     Struct_1405aafa0_entry* data = entries.data;
     if (data) {

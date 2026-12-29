@@ -124,20 +124,20 @@ struct IAllocatorFunctor {
     void* ctx;
 };
 }
-extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);
-extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);
-extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);
-extern "C" void BSTArray_ReleaseRefEntries(void* a1, bool a2);
-extern "C" void* std_shared_ptr_assign_8eec0(void** a1, void** a2);
-extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);
-extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);
-extern "C" void FreeBlockAndNull_Member08(char* a);
-extern "C" void BSPlatform_ContentId_dtor(char* self);
-extern "C" void* sub_14125dfb0(char* self, unsigned long long* out, unsigned int idx);
+extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
+extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" void BSTArray_ReleaseRefEntries(void* a1, bool a2);  // 140575d80
+extern "C" void* std_shared_ptr_assign_8eec0(void** a1, void** a2);  // 14058eec0
+extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
+extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0
+extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
+extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
+extern "C" void* BSPlatform_BSUserContent_GetImage(char* self, unsigned long long* out, unsigned int idx);  // 14125dfb0
 extern "C" void* sub_14125e360(char* a1, void** a2);
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14369a810[];
@@ -340,7 +340,7 @@ void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* source /* src
     uint32_t count = source->unk1C0;
     for (uint32_t i = 0; i < count; ++i) {
         RefPair item;
-        uint64_t* srcPair = (uint64_t*)sub_14125dfb0((char*)source, (unsigned long long*)&item.ptr, i);
+        uint64_t* srcPair = (uint64_t*)BSPlatform_BSUserContent_GetImage((char*)source, (unsigned long long*)&item.ptr, i);
         IAllocatorFunctor fn;
         fn.vtbl = &vtbl_1417e16e8;
         fn.ctx = arr;

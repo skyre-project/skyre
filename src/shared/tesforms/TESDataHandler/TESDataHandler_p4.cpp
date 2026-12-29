@@ -97,7 +97,7 @@ using namespace h11;
 extern "C" void EffectSettingCollection_RemoveEffect(void* effect);  // 14014d330
 extern "C" void BSTArrayBase_RemoveFirstMatch(void* bucket, void** pItem);  // 1401c5a20
 extern "C" void TESWorldSpace_ReleaseCell(void* owner, void* cell);  // 14030ebe0
-extern "C" void sub_1401c7a60(void* ring);
+extern "C" void NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact(void* ring);  // 1401c7a60
 extern "C" void sub_1403f2470(void* info, void* list);
 extern "C" void ActorValue_RegisterActorValues(void* actorValues);  // 140443660
 extern "C" void BGSCameraPathManager_CreateDefaultPath(void* cameraPathManager);  // 140317f10
@@ -463,7 +463,7 @@ __forceinline void EnsureImageSpaceModifier(TESDataHandler* manager, unsigned fo
 typedef clib::BSTArray<TESFile*> FileArray;
 extern "C" bool BSTArray_void_ptr_RemoveItem(FileArray* files, TESFile** file);  // 1401c58c0
 extern "C" void InventoryChanges_ClearAllChangeItems(void* tracker);  // 14023dfb0
-extern "C" long long ExtraDataList_GetSeedIndex(void* p);  // 140164c20
+extern "C" long long ExtraDataList_GetInventoryChanges(void* p);  // 140164c20
 extern "C" void InventoryChanges_CreateCopyofList(long long a, void* tracker, void* ref, int z);  // 14023d080
 extern "C" void TESFaction_TryResetVendorContainer(void* proc);  // 1403b4780
 extern "C" long long PackageLocation_GetLocReference(void* p);  // 1404a3550
@@ -514,7 +514,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
                                 handler->unkD1A = (short)i + 1;
                             }
                             ((long long*)handler->unkD10)[i] = 0;
-                            sub_1401c7a60(&handler->unkD08);
+                            NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact(&handler->unkD08);
                             break;
                         }
                         i = (uint)i + 1;
@@ -746,7 +746,7 @@ void TESDataHandler::CreateBarterContainer(TESObjectREFR* ref /* src: GUESS (med
         InventoryChanges_ClearAllChangeItems(FLD<void*>(this, 0xdb8));
     }
     tlsAllocTag = 0x62;
-    InventoryChanges_CreateCopyofList(ExtraDataList_GetSeedIndex(&ref->extraList), FLD<void*>(this, 0xdb8), ref, 0);
+    InventoryChanges_CreateCopyofList(ExtraDataList_GetInventoryChanges(&ref->extraList), FLD<void*>(this, 0xdb8), ref, 0);
 
     // formType byte at 0x1A; '>' (0x3E) is the actor form type
     TESObjectREFR* actor = 0;  // src: GUESS (high)

@@ -154,7 +154,7 @@ struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" void NiBound_SaveBinary(char* self, NiStream* stream);  // 140eff500
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void __cdecl sub_140efce00(void* p);
+extern "C" void __cdecl NiPointer_NiProperty_ctor(void* p);  // 140efce00
 extern "C" void __cdecl ReleaseRefCountedObject_21bb0(void* p);  // 140321bb0
 extern "C" char DAT_141a4a138[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -198,9 +198,9 @@ struct Struct_140efc040_vt {
 };
 static_assert(sizeof(Struct_140efc040_vt) == 0x140, "Struct_140efc040_vt layout");
 }
-extern "C" NiObject* NiObject_CreateSharedClone(NiObject* p, NiCloningProcess* ctx);
+extern "C" NiObject* NiObject_CreateSharedClone(NiObject* p, NiCloningProcess* ctx);  // 140edc970
 extern "C" char vtbl_141a4a138[];
-extern "C" void NiAVObject_dtor_e0890(void* self);
+extern "C" void NiAVObject_dtor_e0890(void* self);  // 140ee0890
 // 1415a7e5c
 namespace {
 
@@ -249,7 +249,7 @@ struct BSGeometry_140efce40 : BaseObj {
 };
 
 }
-extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
+extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);  // 140ef2640
 extern "C" char DAT_14331c4a8[];
 extern "C" char DAT_14331d7c8[];
 namespace {
@@ -288,13 +288,13 @@ struct Struct_140fea5d0_s1 {
 };
 static_assert(sizeof(Struct_140fea5d0_s1) == 0x18, "Struct_140fea5d0_s1 layout");
 }
-extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);
-extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);
-extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
+extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
+extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
+extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_140feaf60(void* unused, void** p2, void** p3);
-extern "C" Struct_14100bac0* sub_14100d6f0(char* self, unsigned size, void* src, unsigned stride, unsigned long long desc, bool flag);
-extern "C" void DestroySkinPartitionNode(void* a1, long long* node);
+extern "C" Struct_14100bac0* BSGraphics_Renderer_CreateVertexBuffer(char* self, unsigned size, void* src, unsigned stride, unsigned long long desc, bool flag);  // 14100d6f0
+extern "C" void DestroySkinPartitionNode(void* a1, long long* node);  // 14100d8d0
 extern "C" char DAT_143331f40[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -340,12 +340,12 @@ struct PartEntry {
 };
 
 }
-extern "C" char NiSkinPartition_GetLevelActive(void* p, unsigned edx, unsigned r8);
-extern "C" int BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(BSGeometry* self, unsigned a2, unsigned a4);
+extern "C" char NiSkinPartition_GetLevelActive(void* p, unsigned edx, unsigned r8);  // 140f085b0
+extern "C" int BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(BSGeometry* self, unsigned a2, unsigned a4);  // 14158a970
 
-// sub_1403cc770  name: BSGeometry::UpdateDismemberPartitionVisibility  // src: GUESS (confidence: low) (gates on AsGeometry, RTTI-matches attached object, loops calling UpdateDismemberPartion, else toggle)
+// sub_1403cc770  name: HideHeadPartGeometry  // src: GUESS (confidence: medium) (hides geometry, or only its hair partition when dismemberable; inlined in LE map's HideHeadPartFunctor, same three arguments)
 // sub_1403cc770 -- if the object at this+0x130 derives from the class identified by DAT_14331d760 (RTTI chain via vcall 0x10), call sub_14021fe10 for each (code - bias) entry in its list with a flag derived from `flag` and other+0x130+0x1e; else toggle bit 0 of this+0xf4.
-void BSGeometry::UpdateDismemberPartitionVisibility(TESRace* other /* src: GUESS (medium) form whose +0x130 value is compared */, unsigned char flag /* src: GUESS (low) set/clear selector */) {
+void BSGeometry::HideHeadPartGeometry(TESRace* other /* src: GUESS (medium) form whose +0x130 value is compared */, unsigned char flag /* src: GUESS (low) set/clear selector */) {
     SKD_FN(1403cc770);
     BSGeometry* self /* src: GUESS (high) object whose flags are toggled */ = this;
     if (self && ((NiAVObject*)self)->AsGeometry() != 0) {  // vslot 007 (AsGeometry) gates the update
@@ -501,7 +501,7 @@ BSGeometry* BSGeometry::Construct_140efc4b0() {
     this->modelBound.center.y = g_HighProcessData_ctor_float;
     this->modelBound.center.z = g_HighProcessData_ctor_float_2;
     *(int*)&this->modelBound.radius = 0;
-    EHVectorConstructorIterator(&this->alphaProperty, 8, 2, sub_140efce00, ReleaseRefCountedObject_21bb0);
+    EHVectorConstructorIterator(&this->alphaProperty, 8, 2, NiPointer_NiProperty_ctor, ReleaseRefCountedObject_21bb0);
     this->skinInstance = 0;
     this->rendererData = 0;
     this->particleDataBlock = 0;
@@ -775,7 +775,7 @@ BSGeometry* BSGeometry::Construct_140efcbe0(BSGraphicsBufferPairRecord* renderer
     this->modelBound.center.y = g_HighProcessData_ctor_float;
     this->modelBound.center.z = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->modelBound.radius = 0;
-    EHVectorConstructorIterator(&this->alphaProperty, 8, 2, sub_140efce00, ReleaseRefCountedObject_21bb0);
+    EHVectorConstructorIterator(&this->alphaProperty, 8, 2, NiPointer_NiProperty_ctor, ReleaseRefCountedObject_21bb0);
     this->skinInstance = 0;
     *(void**)&this->rendererData = rendererData;
     this->particleDataBlock = 0;
@@ -963,7 +963,7 @@ bool BSGeometry::InterpolateSkinPartitions(BSGeometry* other /* src: GUESS (medi
                 } while (--rem);
             }
 
-            Struct_14100bac0* node = sub_14100d6f0(BSGraphics_gRenderer, totalSize, (void*)buf.ptr, stride, desc, true);
+            Struct_14100bac0* node = BSGraphics_Renderer_CreateVertexBuffer(BSGraphics_gRenderer, totalSize, (void*)buf.ptr, stride, desc, true);
             if (count) {
                 unsigned long long rem = count;
                 do {

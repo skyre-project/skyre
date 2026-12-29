@@ -14,7 +14,7 @@ struct NiObject;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" long long NiTArray_char_ptr64_NiTMallocInterface_char_ptr64_SetSize(void* a1, unsigned int a2);  // 140f87ec0
-extern "C" long long sub_140f87fc0(void* self, unsigned int n);
+extern "C" long long NiTArray_SetSize_87fc0(void* self, unsigned int n);  // 140f87fc0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a5b798[];
@@ -51,7 +51,7 @@ struct Obj {
         F(unsigned long long, 0x10) = 0;
         NiTArray_char_ptr64_NiTMallocInterface_char_ptr64_SetSize(d + 0x18, 0xc);
         F(unsigned short, 0x2e) = 0xc;
-        sub_140f87fc0(d + 0x30, 0xc);
+        NiTArray_SetSize_87fc0(d + 0x30, 0xc);
         F(unsigned short, 0x46) = 0xc;
         RefObj* r = F(RefObj*, 0x48);
         if (r) {

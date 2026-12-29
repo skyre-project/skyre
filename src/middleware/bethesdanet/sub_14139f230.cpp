@@ -25,7 +25,7 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void* sub_14139f230(void* self, int a2, void* a3, int a4, unsigned long long* a5, unsigned char a6, unsigned char a7) {
     Struct_14139f230_s* s = (Struct_14139f230_s*)self;
     bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
-    s->unk00 = DAT_141b015f8;
+    s->unk00 = bnet_Wallet_ListWalletsRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&s->unk21FB8);
     s->unk23028 = a5[0];
     s->unk23030 = a5[1];

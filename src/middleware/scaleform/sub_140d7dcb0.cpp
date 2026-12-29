@@ -678,7 +678,7 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
             ((void (*)(void*, void*, int))VT(unk20, 0xD0))(unk20, packerEntry, 2);
             GFxResource_Release_07fb0((void**)unk20);
             char* imagePacker = (char*)A->pImagePacker;
-            packerEntry[0] = (unsigned long long)DAT_141a2dc58;
+            packerEntry[0] = (unsigned long long)GFxMovieDef_ResourceVisitor_vftable;
             if (imagePacker) ((void (*)(void*))VT(imagePacker, 0x20))(imagePacker);
         }
         ((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unk70 = 1;

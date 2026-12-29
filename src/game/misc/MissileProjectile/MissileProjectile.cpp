@@ -372,7 +372,7 @@ struct Struct_1407f2c00_srcVec {
 struct Node1402fa190;
 extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
 extern "C" long long TESHavokUtilities_AddVelocity(NiObject* a, float* p, bool flag);  // 140404e40
-extern "C" void sub_140404f90(void* a, float* p, bool flag);
+extern "C" void TESHavokUtilities_AddAngularVelocity(void* a, float* p, bool flag);  // 140404f90
 extern "C" void NiPoint3_Normalize_ece60(float* v);  // 1407ece60
 extern "C" void MissileProjectile_AddCollisionObjectToWorld(TESObjectREFR* self, Node1402fa190* node);  // 1407f4c80
 extern "C" void NiMatrix3_Inverse(void* mat, float* outMat);  // 1407f5390
@@ -1022,7 +1022,7 @@ bool MissileProjectile::ProcessBounce() {
             angVel.y = ay * gScale;
             angVel.z = az * gScale;
 
-            sub_140404f90(avObj, &angVel.x, true);
+            TESHavokUtilities_AddAngularVelocity(avObj, &angVel.x, true);
 
             Node1402fa190* hitNode = bhkCollisionObject_func(collObj);  // src: GUESS (medium)
             if (hitNode) {

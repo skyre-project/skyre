@@ -30,10 +30,10 @@ extern "C" char DAT_141a35da0[];
 extern "C" char* DAT_143275ae0;
 
 extern "C" GVClass_141a35cb0* sub_140dbff90(GVClass_141a35cb0* self, char flags) {
-    *(char**)self = DAT_141a35cb0;
-    self->unk20 = DAT_141a35cf8;
+    *(char**)self = GASPrototype_GASMouse_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASMouse_GASEnvironment_vftable_20;
     Struct_140dbff90_v* v = (Struct_140dbff90_v*)((Struct_140dbff90_self*)self)->unk68;
-    v->unk00 = DAT_141a35da0;
+    v->unk00 = GASPrototype_GASMouse_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor((Rec*)v);
     GASObject_dtor((char*)self);
     if (flags & 1) {

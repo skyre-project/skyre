@@ -61,7 +61,7 @@ struct UI {
     SKD_METHOD void AddPause();                         // sub_141169920
     static SKD_METHOD void RenderMenus_1415ef5b0();     // sub_1415ef5b0
     SKD_METHOD long long RemoveMenuEntry(Struct_141169d20* key /* src: GUESS (medium) */); // sub_14116b9c0
-    SKD_METHOD bool BSGraphics_CheckCountersUnderSpinLock(); // sub_141169810
+    SKD_METHOD bool IsOnlyCustomRendering(); // sub_141169810
     SKD_METHOD void MenuControls_UpdateMenus_14116b270(); // sub_14116b270
     SKD_METHOD void UpdateFocusedEntry(void* target__p); // sub_14116bbf0
 };

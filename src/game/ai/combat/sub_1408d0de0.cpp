@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1408d0de0_tls_6a0) == 0x160, "Struct_1408d0de0_tls_6
 extern "C" __declspec(thread) char* tls_6a0;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" unsigned int sub_1406d9250(void* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(void* a);  // 1406d9250
 extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* a1);  // 1408b4860
 
 namespace {
@@ -69,7 +69,7 @@ extern "C" unsigned char sub_1408d0de0(CombatBehaviorTreeNodeObjectBase* callbac
         guard.ptr = ptr;
     }
 
-    if (sub_1406d9250(ptr) == 0) {
+    if (Actor_GetCurrentVoiceState(ptr) == 0) {
         result = CombatBehaviorContextMagic_CheckStartCast(callbackArg);
     }
 

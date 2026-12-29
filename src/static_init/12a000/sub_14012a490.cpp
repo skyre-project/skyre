@@ -22,7 +22,7 @@ struct Struct_14012a490_a3 {
 static_assert(sizeof(Struct_14012a490_a3) == 0x40, "Struct_14012a490_a3 layout");
 }
 
-extern "C" void sub_1415e4910(unsigned a, long long* obj, unsigned b, long long c);
+extern "C" void RegisterEventCallbackIfReady(unsigned a, long long* obj, unsigned b, long long c);  // 1415e4910
 
 typedef void* (*CloneFn)(void*, void*);
 typedef void (*ReleaseFn)(void*, bool);
@@ -73,7 +73,7 @@ extern "C" unsigned* sub_14012a490(Struct_14012a490_a1* object /* src: GUESS (lo
     }
     {
         ObjGuard g{f.v16, f.v15};
-        sub_1415e4910(*(unsigned*)object, (long long*)f.v17, a4, (long long)object);
+        RegisterEventCallbackIfReady(*(unsigned*)object, (long long*)f.v17, a4, (long long)object);
     }
     char* c = (char*)a3->unk38;
     if (c) {

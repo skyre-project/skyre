@@ -60,7 +60,7 @@ extern "C" const char* BSPlatform_ContentId_GetText(const ContentId* self);  // 
 extern "C" ContentId* BSPlatform_ContentId_ContentId_FromPath(ContentId* self, const char* text);  // 14125ac30: ContentId(const char*)
 extern "C" void BSPlatform_ContentId_dtor(ContentId* self);  // 14125ad10: ~ContentId
 extern "C" bool sub_140604670(ContentId* content, void* filter);  // src: GUESS (confidence: low) (whether the content is in the platform's table of known content)
-extern "C" const char* sub_140604300(const char* name);  // src: GUESS (confidence: low) (the table entry whose name starts the given name)
+extern "C" const char* GetCreationClubTitle(const char* name);  // 140604300: src: GUESS (confidence: low) (the table entry whose name starts the given name)
 
 namespace {
 
@@ -191,7 +191,7 @@ __forceinline bool ReadRecord(Struct_1405ff9e0_download* self, Reader& reader) {
         bool allowed;  // src: GUESS (high)
         {
             TempContentId content(BSPlatform_ContentId_GetText(&self->content));  // src: GUESS (high)
-            allowed = sub_140604670(&content, nullptr) || !sub_140604300(fileName);
+            allowed = sub_140604670(&content, nullptr) || !GetCreationClubTitle(fileName);
         }
         if (!allowed) {
             self->status = kRefused;

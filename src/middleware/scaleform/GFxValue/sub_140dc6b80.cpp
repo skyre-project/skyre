@@ -13,9 +13,9 @@ extern "C" char DAT_141a36f38[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GVClass_141a36f40* sub_140dc6b80(GVClass_141a36f40* a1, char a2) {
-    *(void**)a1 = DAT_141a36e48;
-    a1->unk20 = DAT_141a36e90;
-    a1->unk68 = DAT_141a36f38;
+    *(void**)a1 = GASPrototype_GASAmpMarker_GASEnvironment_vftable;
+    a1->unk20 = GASPrototype_GASAmpMarker_GASEnvironment_vftable_20;
+    a1->unk68 = GASPrototype_GASAmpMarker_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor((Rec*)&a1->unk68);
     GASObject_dtor((char*)a1);
     if (a2 & 1) {

@@ -1,4 +1,4 @@
-// name: hkGeometryUtils_CalcObbForAxes  // src: GUESS (confidence: medium) (sub_141114f30 multiplies the extents to a volume)
+// name: makeOBBUsingAxes  // src: LE_MAP (matched by reading the code, confidence: high: the box around the points for given axes)
 // The box around points with the given axes: half its size and its centre. A count that three does not go into is cut off.
 #include "havok_simd.h"
 

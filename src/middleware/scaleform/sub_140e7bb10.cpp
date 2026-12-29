@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: scePadResetOrientation  // src: GUESS (confidence: low) (checks library and handle, looks the controller up and resets a part of it)
 // sub_140e7bb10: gated init/query wrapper; calls sub_140ea4380 for a pointer at +0x118 and releases via sub_140ea4a30.
 extern "C" char DAT_1432768f6[];
@@ -9,7 +10,7 @@ extern "C" void libpadGiantUnlock();  // 140ea4a30
 
 extern "C" unsigned int sub_140e7bb10(unsigned int a1) {
     long long v4 = 0;
-    if (!DAT_1432768f6[0])
+    if (!g_bScePadInitialized[0])
         return 0x80920005u;
     if (libpadGiantLock())
         return 0x809200ffu;

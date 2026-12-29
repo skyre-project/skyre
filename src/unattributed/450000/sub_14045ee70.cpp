@@ -1,4 +1,4 @@
-// name: GetThreadSafeStaticSingleton  // src: GUESS (confidence: low) (function-local static guarded by TLS index, vtable object, atexit-registered destructor; owning clas)
+// name: BGSPackageDataTypeCheck<BGSPackageDataBool,BGSPackageDataBool>::GetInstance  // src: GUESS (confidence: high) (returns the static type check object for bool package data; procedure input tables use it for yes/no inputs)
 // sub_14045ee70: thread-safe static local accessor (vftable object at DAT_1431ec650, guard DAT_1431ec658)
 #include <intrin.h>
 #include "global_names.h"  // global names

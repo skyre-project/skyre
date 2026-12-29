@@ -10,7 +10,7 @@ struct Struct_140128470_n {
 };
 static_assert(sizeof(Struct_140128470_n) == 0x1A, "Struct_140128470_n layout");
 }
-extern "C" long long sub_140129370(void*, void*, void*);
+extern "C" long long std_Tree_Buynode_29370(void*, void*, void*);  // 140129370
 extern "C" void std_Tree_Emplace_hint(void*, void*, void*, void*, long long);  // 1401293a0
 extern "C" unsigned long long* sub_140128470(long long* tree, unsigned long long* key) {
   long long* head = (long long*)*tree;
@@ -30,7 +30,7 @@ extern "C" unsigned long long* sub_140128470(long long* tree, unsigned long long
     if (best != head && (unsigned long long)best[4] <= *key) return (unsigned long long*)(best + 5);
   }
   unsigned long long* slot = key;
-  long long node = sub_140129370(tree, key, &slot);
+  long long node = std_Tree_Buynode_29370(tree, key, &slot);
   std_Tree_Emplace_hint(tree, &slot, best, (void*)(node + 0x20), node);
   return slot + 5;
 }

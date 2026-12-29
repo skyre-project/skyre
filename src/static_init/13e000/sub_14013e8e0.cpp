@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_14013e8e0_v5) == 0x40, "Struct_14013e8e0_v5 layout")
 }
 
 struct Vec8;
-extern "C" void sub_14013c6e0(char* first, char* last);
+extern "C" void UI_MarkdownText_DestroyRecordRange(char* first, char* last);  // 14013c6e0
 extern "C" Vec8* std_vector_T8_ctor(Vec8* self, Vec8* src);  // 14013edd0
 
 namespace {
@@ -91,7 +91,7 @@ extern "C" char* sub_14013e8e0(int* a1, int* a2, char* a3, char* a4) {
                 v5 += 0x16;
             } while (v5 - 3 != a2);
         }
-        sub_14013c6e0((char*)p, (char*)p);
+        UI_MarkdownText_DestroyRecordRange((char*)p, (char*)p);
     } catch (...) {
         throw;
     }

@@ -124,9 +124,9 @@ bool NiBlendInterpolator__InterpArrayItem::IsEqual(void* rhs__p) {
     return rhs->weight == lhs->weight && rhs->normalizedWeight == lhs->normalizedWeight && lhs->priority == rhs->priority && rhs->easeSpinner == lhs->easeSpinner;
 }
 
-// sub_140f5d440  name: NiBlendInterpolator::InterpArrayItem::InterpArrayItem  // src: FO4_PDB (??0InterpArrayItem@NiBlendInterpolator@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 3.9 above the next one)
+// sub_140f5d440  name: NiBlendInterpolator::InterpArrayItem::InterpArrayItem  // src: GUESS (confidence: high) (element constructor of the 0x20-byte interpArray in LoadBinary, CopyMembers and ReallocateArrays)
 // sub_140f5d440: zero first qword of *a1 and return a1 (EH-framed leaf).
-void** NiBlendInterpolator__InterpArrayItem::InterpArrayItem() {
+void** NiBlendInterpolator__InterpArrayItem::ctor() {
     SKD_FN(140f5d440);
     void** slot /* src: GUESS (medium) */ = (void**)this;
     try {

@@ -36,7 +36,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void SkyrimScript_LogFormError(char* item, void* a2, VObj* obj, int a4, unsigned a5);  // 1409cf6e0
-extern "C" void sub_140a535d0(void* a, void* b, void* c);
+extern "C" void BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_535d0(void* a, void* b, void* c);  // 140a535d0
 namespace {
 // Releases a refcounted object when the scope exits.
 struct RelGuard {
@@ -94,7 +94,7 @@ long long SkyrimScript___A0xa72c052e__DropObjectFunctor::Drop(long long returnVa
     } else {
         ((BSScript__IVirtualMachine*)this->vm)->PostErrorToLogger_2("Cannot drop from a None object", this->stackID, 2);  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    sub_140a535d0((void*)returnValue, droppedRef, this->vm);  // src: GUESS (low)
+    BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_535d0((void*)returnValue, droppedRef, this->vm);  // src: GUESS (low)
     guard.p = dropOwner;
     return returnValue;  // src: GUESS (low)
 }

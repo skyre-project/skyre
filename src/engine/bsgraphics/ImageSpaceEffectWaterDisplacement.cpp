@@ -69,7 +69,7 @@ extern "C" char DAT_143486988[];
 extern "C" void ImageSpaceEffect_ctor_53950(ImageSpaceEffect* self);  // 141553950
 extern "C" void NiTArray_SetSize(void* arr, unsigned newCap);  // 14150b8f0
 extern "C" void ImageSpaceEffect_dtor_53a30(ImageSpaceEffect* self);  // 141553a30
-extern "C" void sub_141553df0(char* self, unsigned n);
+extern "C" void ImageSpaceEffect_SetEffectCount(char* self, unsigned n);  // 141553df0
 extern "C" void ImageSpaceShaderParam_AllocateConstantGroups(void* self, int a, int b);  // 14150b630
 extern "C" void ImageSpaceEffect_SetEffect(char* self, unsigned idx, void* a, void* b, unsigned flags);  // 141554150
 extern "C" void* ImageSpaceShaderParam_ctor(void* self);  // 14152ae10
@@ -88,7 +88,7 @@ extern "C" void NiObjectNET_SetName(void* a, void* b);  // 140eeac80
 extern "C" unsigned BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* a1, unsigned int a2, unsigned int a3, unsigned int a4, char a5);  // 141015670
 extern "C" void* BSTriShape_Create(int a1, const void* a2, unsigned a3, long long a4, long long a5, long long a6, long long a7, long long a8, long long a9, long long a10, long long a11, int* a12, long long a13, long long a14, long long a15);  // 141017bb0
-extern "C" void sub_14152b0e0(void* a1, unsigned int a2, float a3, float a4, float a5, float a6);
+extern "C" void ImageSpaceShaderParam_SetVertexConstant(void* a1, unsigned int a2, float a3, float a4, float a5, float a6);  // 14152b0e0
 extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b170(ImageSpaceShaderParam* a1, unsigned int a2, float a3, float a4, float a5, float a6);  // 14152b170
 extern "C" void ImageSpaceEffect_SetEffectTexture(ImageSpaceEffect* a1, unsigned int a2, void* a3, unsigned int a4);  // 141554640
 extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** a1);  // 141554ed0
@@ -194,7 +194,7 @@ void ImageSpaceEffectWaterDisplacement::Setup(char* ctxArg /* src: GUESS (low) *
     Struct_14155b0f0_ctx* ctx = (Struct_14155b0f0_ctx*)ctxArg;
     SKD_FN(14155b0f0);
     ImageSpaceEffectWaterDisplacement* self /* src: GUESS (high) */ = (ImageSpaceEffectWaterDisplacement*)this;
-    sub_141553df0((char*)self, 9);
+    ImageSpaceEffect_SetEffectCount((char*)self, 9);
     NiTArray_SetSize(&this->effectTextures, 2);
     {
         Shared* obj = new Shared;
@@ -458,8 +458,8 @@ __forceinline void AddRipple(const Step& step, BSTriShape* strip, int index) {
     g_ImageSpaceEffectWaterDisplacement_Render_float_2 = isLine ? part * dy : 0.0f;
     g_ImageSpaceEffectWaterDisplacement_Render_float_6 = isLine ? dx * part : 0.0f;
     g_ImageSpaceEffectWaterDisplacement_Render_float_7 = from[1];
-    sub_14152b0e0(step.parameters, 0, g_ImageSpaceEffectWaterDisplacement_Render_float, g_ImageSpaceEffectWaterDisplacement_Render_float_2, g_ImageSpaceEffectWaterDisplacement_Render_float_3, g_ImageSpaceEffectWaterDisplacement_Render_float_4);
-    sub_14152b0e0(step.parameters, 1, g_ImageSpaceEffectWaterDisplacement_Render_float_5, g_ImageSpaceEffectWaterDisplacement_Render_float_6, g_ImageSpaceEffectWaterDisplacement_Render_float_7, g_ImageSpaceEffectWaterDisplacement_Render_float_8);
+    ImageSpaceShaderParam_SetVertexConstant(step.parameters, 0, g_ImageSpaceEffectWaterDisplacement_Render_float, g_ImageSpaceEffectWaterDisplacement_Render_float_2, g_ImageSpaceEffectWaterDisplacement_Render_float_3, g_ImageSpaceEffectWaterDisplacement_Render_float_4);
+    ImageSpaceShaderParam_SetVertexConstant(step.parameters, 1, g_ImageSpaceEffectWaterDisplacement_Render_float_5, g_ImageSpaceEffectWaterDisplacement_Render_float_6, g_ImageSpaceEffectWaterDisplacement_Render_float_7, g_ImageSpaceEffectWaterDisplacement_Render_float_8);
     step.Render(strip);
     ++g_ImageSpaceEffectWaterDisplacement_Render_count;
 }

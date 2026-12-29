@@ -57,7 +57,7 @@ struct Struct_14013d4f0_dst {
 static_assert(sizeof(Struct_14013d4f0_dst) == 0x60, "Struct_14013d4f0_dst layout");
 }
 struct Vec8;
-extern "C" void sub_14013c6e0(char* first, char* last);
+extern "C" void UI_MarkdownText_DestroyRecordRange(char* first, char* last);  // 14013c6e0
 extern "C" Vec8* std_vector_T8_ctor(Vec8* self, Vec8* src);  // 14013edd0
 
 namespace {
@@ -100,5 +100,5 @@ extern "C" void sub_14013d4f0(void* a1, char* first, char* last, char* out) {
         throw;
     }
     char* end = s.b;
-    return sub_14013c6e0(end, end);
+    return UI_MarkdownText_DestroyRecordRange(end, end);
 }

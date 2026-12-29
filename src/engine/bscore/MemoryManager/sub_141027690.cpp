@@ -7,7 +7,7 @@
 struct MemoryManager;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" bool sub_1410208c0(int fmt, void* guid);
+extern "C" bool DirectX_DXGIToWIC(int fmt, void* guid);  // 1410208c0
 extern "C" long long sub_141020970(void* a1);
 extern "C" void* DirectX_GetWIC(void);  // 141020aa0
 
@@ -74,7 +74,7 @@ extern "C" int sub_141027690(const ImageDesc* img, unsigned int flags, IUnknownL
         return 0x80004003;
 
     GUID16 pfGuid;
-    if (!sub_1410208c0(img->format, &pfGuid))
+    if (!DirectX_DXGIToWIC(img->format, &pfGuid))
         return 0x80070032;
 
     int hr = (*(int(__fastcall**)(void*, void*))(frame->vtbl + 3))(frame, props);

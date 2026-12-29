@@ -6,7 +6,7 @@ extern "C" void hkDataObject_Value_assign_const_hkDataObjectImpl(havok::DataValu
 extern "C" void sub_140c68880(havok::BinaryReader* self, havok::DataValue* member) {
     if (self->version < havok::kVersionWithObjectIndices) {
         havok::DataObjectRef object;
-        sub_140c69c20(self, &object, 0, 0);
+        hkBinaryTagfileReader_Reader_readObjectTopLevel(self, &object, 0, 0);
         hkDataObject_Value_assign_const_hkDataObject(member, &object);
         hkRefPtr_Release(&object);
         return;

@@ -49,7 +49,7 @@ extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" char sub_140d0d810(char* a1, char* a2);
+extern "C" char GASValue_SetAsObjectInterface(char* a1, char* a2);  // 140d0d810
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, long long ctx);  // 140d0df40
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
@@ -82,7 +82,7 @@ extern "C" void sub_140d1dfd0(GASExecutionContext* self) {
                     long long targetObject = GASValue_ToObject(v24, (long long*)self->environment);
                     if ((*(unsigned char (**)(void*, long long, long long, unsigned char))(*(char**)v7 + 0x90))(
                             (void*)v7, (long long)self->environment, targetObject, 1)) {
-                        sub_140d0d810(buffer, (char*)v7);
+                        GASValue_SetAsObjectInterface(buffer, (char*)v7);
                     }
                 }
                 GASValue_dtor(v24);

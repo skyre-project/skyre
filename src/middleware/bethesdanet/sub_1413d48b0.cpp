@@ -48,7 +48,7 @@ struct Client {
 }
 
 extern "C" void bnet_User_GetSession_Locked_05930(void*, SP*);  // 141305930
-extern "C" void* sub_141305380(void*);
+extern "C" void* bnet_UserRegistry_FindKey(void*);  // 141305380
 extern "C" void AddSessionTokenHeader(Client*, SP, int);  // 1413d49e0
 extern "C" char str_141b0bc00[];
 
@@ -56,7 +56,7 @@ extern "C" void sub_1413d48b0(Client* self, SP sp, bool flag) {
     SP local;
     bnet_User_GetSession_Locked_05930(sp.ptr, &local);
     if (local.ptr) {
-        ((Struct_1413d48b0_self*)self)->unk21FA0 = sub_141305380(sp.ptr);
+        ((Struct_1413d48b0_self*)self)->unk21FA0 = bnet_UserRegistry_FindKey(sp.ptr);
         AddSessionTokenHeader(self, local, 0);
     } else if (!flag) {
         ((void (*)(Client*, long long))self->vt[0x80 / 8])(self, 0x3000000000001LL);

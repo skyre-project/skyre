@@ -1,4 +1,4 @@
-// name: ReleaseRefCountedNode  // src: GUESS (confidence: low) (atomic decrement on node+0xC; at sentinel 0x30000001 it frees the node via sub_14042edf0 into a mana)
+// name: BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>::Release  // src: GUESS (confidence: high) (drops an entry reference and queues the last one for release in the FG database instance)
 // sub_14042f150: atomic refcount release on node+0xC; frees via sub_14042edf0 when hitting 0x30000001
 #include "types/Struct_14042fb00.h"
 #include <intrin.h>

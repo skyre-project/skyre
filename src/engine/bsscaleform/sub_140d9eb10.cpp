@@ -1,4 +1,4 @@
-// name: BSTHashMap::Resize  // src: GUESS (confidence: low) (rebuilds power-of-two bucket array, rehashes live entries, and clears or frees when count is zero)
+// name: GHashSetBase::setRawCapacity  // src: GUESS (confidence: high) (allocates a power of two table, re-adds string keyed entries, frees the old table; zero clears)
 // sub_140d9eb10: refcounted hash table rebuild/clear (a3==0 clears and frees, else grows/rehashes)
 #include "types/GMemoryHeap.h"
 #include <intrin.h>

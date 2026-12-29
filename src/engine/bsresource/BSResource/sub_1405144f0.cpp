@@ -1,4 +1,4 @@
-// name: BSResource::AcquireSlot  // src: GUESS (confidence: low) (swaps refcounted slot at owner+0x20 into out-slot)
+// name: BSResource::EntryDB<BGSBtrDB::DBTraits>::OpenEntryStream  // src: GUESS (confidence: medium) (cached stream of the entry, else archive's by ID, else location opens it; callers then load terrain chunks)
 #include "polymorphic_object.h"
 #include "types/Struct_140514060.h"
 #include "types/Struct_1405137e0.h"

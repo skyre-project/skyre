@@ -1,4 +1,4 @@
-// name: hkpSimpleContactConstraint::Init  // src: GUESS (confidence: low) (copies contact arrays from a source constraint, maps two bodies via callback or AddReference, calls )
+// name: hkpSaveContactPointsUtil::serializeCollisionEntry  // src: GUESS (confidence: high) (fills an hkpSerializedAgentNnEntry from an agent entry; all saveContactPoints variants call it per entry)
 // sub_140ba9a60: populates contact constraint data, copying arrays and referencing/mapping rigid bodies
 #include <stddef.h>
 #include <stdint.h>

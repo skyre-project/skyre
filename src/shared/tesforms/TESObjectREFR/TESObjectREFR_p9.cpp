@@ -240,7 +240,7 @@ static_assert(sizeof(Struct_1401d4dd0_entry) == 0x28, "Struct_1401d4dd0_entry la
 extern "C" void ExtraDataList_SetModelSwap(char* list, long long a, long long b);  // 14016fab0
 extern "C" float ExtraDataList_GetObjectHealth(void* list);  // 140170dc0
 extern "C" void ExtraDataList_SetObjectHealth(char* list, float v);  // 140170df0
-extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 namespace {
 // Struct_1401d4fe0_outArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d4fe0_outArray {
@@ -338,7 +338,7 @@ extern "C" char vtbl_1417e3398[];
 extern "C" long long TES_GetLODMult(char* a1);  // 1401aa120
 extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self, unsigned prio, QueuedFile* arg);  // 140fc8380
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" void sub_1401d1790(void* self, void* obj, void* x);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
 namespace {
 struct Coll {
@@ -379,7 +379,7 @@ struct Struct_1401d5c60_entryList {
 };
 static_assert(sizeof(Struct_1401d5c60_entryList) == 0x10, "Struct_1401d5c60_entryList layout");
 }
-extern "C" float sub_140261290(void* p);
+extern "C" float BGSExplosion_GetOuterRadius(void* p);  // 140261290
 extern "C" char DAT_1420a4610[];
 extern "C" char DAT_1420a45f8[];
 // Opaque_1401d5d00_out: an object the code only passes on; src: SHAPE (class not known)
@@ -458,7 +458,7 @@ extern "C" void AIProcess_CreateFollownoEscort(char* a1, char* a2, bool a3, bool
 extern "C" unsigned char AIProcess_GetGreetingFlag(char* a);  // 1406f5250
 extern "C" void SubtitleManager_ShowSubtitle(char* self, Actor* ref, const DialogueSoundQueueNode* name, bool flag);  // 140983e80
 extern "C" void DialogueItem_FirstResponse(DialogueItem* self);  // 1405ec750
-extern "C" char* sub_1406f4030(char* a);
+extern "C" char* AIProcess_GetSubtitleItem(char* a);  // 1406f4030
 extern "C" char TESForm_SetHasSpokenFlag(TESForm* self, bool flag);  // 1401e5f10
 extern "C" long long DAT_143230778;
 extern "C" unsigned int DAT_143230774;
@@ -1175,7 +1175,7 @@ char TESObjectREFR::HasQualifyingListEntry() {
         BGSExplosion* object = (BGSExplosion*)entry->unk08;  // src: GUESS (medium) (object held by the entry)
         if (object) {
             float minValue = *(float*)fDangerousObjectExplosionRadius;  // src: GUESS (low) (lower bound for first test)
-            if (sub_140261290(object) >= minValue && *(float*)fDangerousObjectExplosionDamage <= object->data.damage)
+            if (BGSExplosion_GetOuterRadius(object) >= minValue && *(float*)fDangerousObjectExplosionDamage <= object->data.damage)
                 return 1;
         }
         index = (unsigned int)(index + 1);
@@ -1221,7 +1221,7 @@ float TESObjectREFR::FindDestructionStage(unsigned char lvl /* src: GUESS (mediu
     Struct_1401d5de0_cont* cont = (Struct_1401d5de0_cont*)self->sourceFiles.array;  // src: GUESS (medium) child table container
     for (unsigned i = 0; i < cont->unk04;) {  // src: GUESS (high) loop index
         Struct_1401d5de0_e* e = (Struct_1401d5de0_e*)(((char**)cont->unk08))[i];  // src: GUESS (medium) child entry
-        if (e->unk01 < lvl && e->unk08 != nullptr && sub_140261290(e->unk08) >= a &&
+        if (e->unk01 < lvl && e->unk08 != nullptr && BGSExplosion_GetOuterRadius(e->unk08) >= a &&
             b <= e->unk08->unkCC) {
             Opaque_1401d5de0_pl* pl = (Opaque_1401d5de0_pl*)e->unk08;  // src: GUESS (medium) payload pointer
             float r = (float)(int)e->unk01 * 0.01f * (float)(unsigned long long)*(unsigned*)self->sourceFiles.array;  // src: GUESS (low) scaled result
@@ -1263,12 +1263,12 @@ unsigned TESObjectREFR::RemoveHandleReference(int* key /* src: GUESS (low) */) {
     return tag.old;
 }
 
-// sub_1402dd640  name: TESObjectREFR::ClearElementArray  // src: GUESS (confidence: low) (frees each 8-byte element via sub_1415a743c, then the buffer via sub_140ce2900, zeroes count; name i)
+// sub_1402dd640  name: LOADED_REF_DATA::ClearReplayDelayA  // src: GUESS (confidence: medium) (frees 0x10-byte items and buffer of the first array of loadedData; only clear method in LE map)
 // sub_1402dd640: container clear. Each element (8-byte ptr) is released via
 // thunk sub_1415a743c(ptr, 0x10); then the owned buffer is freed through
 // sub_140ce2900 and count is zeroed. Layout: int cap @+0 (sign set = inline
 // storage at +8), data ptr @+8, int count @+0x10.
-void TESObjectREFR::ClearElementArray() {
+void TESObjectREFR::ClearReplayDelayA() {
     SKD_FN(1402dd640);
     int count = this->formFlags;  // src: GUESS (medium) (element count at +0x10)
     if (count == 0) return;
@@ -1339,7 +1339,7 @@ char TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* ctx /* src: GUESS 
             }
             if (AIProcess_GetGreetingFlag((char*)gateRef->currentProcess)) {
                 Opaque_1402e0660_soundList* soundList = (Opaque_1402e0660_soundList*)SubtitleManager_pInstance;  // src: GUESS (medium) (passed to SoundCallBackList::AddEntry)
-                DialogueSoundQueueNode* entryName = (DialogueSoundQueueNode*)sub_1406f4030((char*)gateRef->currentProcess);  // src: GUESS (low)
+                DialogueSoundQueueNode* entryName = (DialogueSoundQueueNode*)AIProcess_GetSubtitleItem((char*)gateRef->currentProcess);  // src: GUESS (low)
                 SubtitleManager_ShowSubtitle((char*)soundList, gateRef, entryName, true);
             }
         }
@@ -1608,9 +1608,9 @@ void TESObjectREFR::RefreshInventoryScripts(void* unusedParam2 /* src: GUESS (lo
     }
 }
 
-// sub_1402e7640  name: TESObjectREFR::SetThirdPersonNodeVisibility  // src: GUESS (confidence: low) (toggles bit 0 on two named nodes, second one inverted, so likely a view-mode swap)
+// sub_1402e7640  name: TESObjectREFR::SetLightNodesOn  // src: GUESS (confidence: medium) (hides the lightOff node and shows lightOn, or the reverse; mines blink with it)
 // Toggles bit 0 of the dword at +0xF4 on two lookups (offsets 0x258 and 0x220) under a2, set/clear by a3.
-void TESObjectREFR::SetThirdPersonNodeVisibility(void* refr__p, bool show /* src: GUESS (medium) */) {
+void TESObjectREFR::SetLightNodesOn(void* refr__p, bool show /* src: GUESS (medium) */) {
     SKD_FN(1402e7640);
     Obj* refr /* src: GUESS (medium) */ = (Obj*)refr__p;
     if (refr) {
@@ -1951,9 +1951,9 @@ finish:
     return 0;
 }
 
-// sub_1401e64c0  name: TESObjectREFR::SetLoadStateFlag  // src: GUESS (confidence: low) (sets or clears bit 0x2000 at +0x10; only callers are LoadGame and Revert)
+// sub_1401e64c0  name: TESForm::SetEmpty  // src: LE_MAP (matched by reading the code, confidence: high: sets flag 0x2000 on harvested flora; LE map and FO4 PDB name, same place among flag setters)
 // Sets or clears bit 13 of the flags field at +0x10.
-void TESObjectREFR::SetLoadStateFlag(bool isActive /* src: GUESS (high) */) {
+void TESObjectREFR::SetEmpty(bool isActive /* src: GUESS (high) */) {
     SKD_FN(1401e64c0);
     unsigned int* flags = &this->formFlags;
     if (isActive)

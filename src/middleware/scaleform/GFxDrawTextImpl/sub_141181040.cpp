@@ -44,7 +44,7 @@ extern "C" long long sub_141181040(BSScaleformMovieLoadTask* self) {
     cfg.f14 = 0;
     cfg.q4 = 0;
     cfg.f1c = kFloat_4;
-    cfg.o.vt = (void**)DAT_141a2f218;
+    cfg.o.vt = (void**)GFxTextFilter_vftable;
     cfg.f18 = kFloat_45_copy3;
     cfg.o.a8 = 1;
     cfg.o.a10 = 0x80100000;

@@ -135,9 +135,9 @@ extern "C" void hkSolver_SolveChain3Rows(void* info, void* step, void* accs, voi
 extern "C" void hkSolver_SolvePoweredChain6Rows(void* info, void* step, void* accs, void* schema, float* temps);  // 140c1e4b0
 
 extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
-    if (!DAT_143271420) {
-        hkpProcessFlyingColors(&DAT_143271420);
-        if (!DAT_143271420)
+    if (!HK_flyingcolors_solver) {
+        hkpProcessFlyingColors(&HK_flyingcolors_solver);
+        if (!HK_flyingcolors_solver)
             return 0;
     }
 
@@ -188,7 +188,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                 __m128 lt1 = _mm_cmplt_ps(m11, m00);
                 __m128 lt2 = _mm_cmplt_ps(m00, m22);
                 __m128 sc = _mm_mul_ps(
-                    DAT_1419ba760,
+                    kVec4_0p5_copy3,
                     _mm_mul_ps(_mm_sub_ps(kVec4_3, _mm_mul_ps(_mm_mul_ps(rs, tr), rs)), _mm_mul_ps(rs, hkQuadRealHalf)));
                 __m128 sx = SP(sc, 0x00);
                 __m128 r0 = _mm_mul_ps(c0, sx);
@@ -255,7 +255,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
             __m128 nr = _mm_mul_ps(_mm_sub_ps(kVec4_3, e), rh);
             __m128 lt1 = _mm_cmplt_ps(m11, m00);
             __m128 lt2 = _mm_cmplt_ps(m00, m22);
-            __m128 sc = _mm_mul_ps(nr, DAT_1419ba760);
+            __m128 sc = _mm_mul_ps(nr, kVec4_0p5_copy3);
             __m128 szt = SP(sc, 0xAA);
             __m128 sz = SP(szt, 0x00);
             __m128 k46 = _mm_and_ps(neg, lt1);
@@ -359,7 +359,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             t[0] = L0(SP(acc0, 0x00));
                             int8_t ty = TYPE(s);
                             s += 0x30;
-                            t += DAT_1420c8aa8[ty];
+                            t += g_hkpSolverResultsPerSchemaType[ty];
                         } while (TYPE(s) == 5);
                         continue;
                     case 6:
@@ -391,7 +391,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             t[0] = L0(SP(acc0, 0x00));
                             int8_t ty = TYPE(s);
                             s += 0x30;
-                            t += DAT_1420c8aa8[ty];
+                            t += g_hkpSolverResultsPerSchemaType[ty];
                         } while (TYPE(s) == 6);
                         continue;
                     case 7:
@@ -427,7 +427,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             t[0] = L0(SP(acc0, 0x00));
                             int8_t ty = TYPE(s);
                             s += 0x40;
-                            t += DAT_1420c8aa8[ty];
+                            t += g_hkpSolverResultsPerSchemaType[ty];
                         } while (TYPE(s) == 7);
                         continue;
                     case 8: {
@@ -468,7 +468,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                                 B[2] = _mm_add_ps(B[2], ab);
                                 t[0] = L0(SP(acc0, 0x00));
                             }
-                            t += DAT_1420c8aa8[TYPE(s)];
+                            t += g_hkpSolverResultsPerSchemaType[TYPE(s)];
                             nx = TYPE((char*)&((Struct_140c12e20_s*)s)->unk40[0]);
                             s += 0x40;
                         } while (nx == 8);
@@ -502,7 +502,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             A[2] = _mm_add_ps(A[2], _mm_mul_ps(ia, Q(1)));
                             B[2] = _mm_add_ps(ab, B[2]);
                             t[0] = L0(SP(acc0, 0x00));
-                            t += DAT_1420c8aa8[TYPE(s)];
+                            t += g_hkpSolverResultsPerSchemaType[TYPE(s)];
                             nx = TYPE((char*)&((Struct_140c12e20_s*)s)->unk40[0]);
                             s += 0x40;
                         } while (nx == 9);
@@ -555,7 +555,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             t[0] = L0(SP(acc0, 0x00));
                             int8_t ty = TYPE(s);
                             s += 0x50;
-                            t += DAT_1420c8aa8[ty];
+                            t += g_hkpSolverResultsPerSchemaType[ty];
                             nx = TYPE(s);
                         } while (nx == 0xA);
                         continue;
@@ -599,7 +599,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             t[0] = L0(SP(acc0, 0x00));
                             int8_t ty = TYPE(s);
                             s += 0x20;
-                            t += DAT_1420c8aa8[ty];
+                            t += g_hkpSolverResultsPerSchemaType[ty];
                         } while (TYPE(s) == 0xC);
                         continue;
                     case 0xD:
@@ -641,7 +641,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             }
                             int8_t ty = TYPE(s);
                             s += 0x30;
-                            t += DAT_1420c8aa8[ty];
+                            t += g_hkpSolverResultsPerSchemaType[ty];
                         } while (TYPE(s) == 0xD);
                         continue;
                     case 0xE:
@@ -667,7 +667,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             t[0] = L0(SP(acc0, 0x00));
                             int8_t ty = TYPE(s);
                             s += 0x30;
-                            t += DAT_1420c8aa8[ty];
+                            t += g_hkpSolverResultsPerSchemaType[ty];
                         } while (TYPE(s) == 0xE);
                         continue;
                     case 0xF: {
@@ -709,7 +709,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             t[0] = L0(SP(acc0, 0x00));
                             int8_t ty = TYPE(s);
                             s += 0x40;
-                            t += DAT_1420c8aa8[ty];
+                            t += g_hkpSolverResultsPerSchemaType[ty];
                             nx = TYPE(s);
                         } while (nx == 0xF);
                         continue;
@@ -724,7 +724,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                         __m128 wa = _mm_add_ps(A[2], wa5);
                         __m128 posA = _mm_add_ps(A[7], pa);  // [rbp+0x60]
                         __m128 posB = _mm_add_ps(B[7], pb);  // [rbp+0x80]
-                        __m128 hk = _mm_mul_ps(kk, DAT_1419ba760);
+                        __m128 hk = _mm_mul_ps(kk, kVec4_0p5_copy3);
                         __m128 ha = _mm_mul_ps(hk, wa);
                         __m128 hb = _mm_mul_ps(hk, wb);
                         __m128 dqB = _mm_shuffle_ps(hb, _mm_unpackhi_ps(hb, kVec4_1_copy3), 0xC4);  // [rbp-0x20]
@@ -786,11 +786,11 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                         __m128 sB = _mm_mul_ps(SP(aBw, 0x00), q3w);
                         __m128 aAd2 = SP(aA, 0xD2);
                         __m128 iB = _mm_mul_ps(imB, SP(sB, 0x00));
-                        __m128 e1d2 = SP(DAT_1419ba7f0, 0xD2);
-                        __m128 e2d2 = SP(DAT_1419ba800, 0xD2);
+                        __m128 e1d2 = SP(kVec4_0_1_0_0_copy3, 0xD2);
+                        __m128 e2d2 = SP(kVec4_0_0_1_0_copy3, 0xD2);
                         __m128 e0c9 = SP(kVec4_1_0_0_0_copy2, 0xC9);
-                        __m128 e1c9 = SP(DAT_1419ba7f0, 0xC9);
-                        __m128 e2c9 = SP(DAT_1419ba800, 0xC9);
+                        __m128 e1c9 = SP(kVec4_0_1_0_0_copy3, 0xC9);
+                        __m128 e2c9 = SP(kVec4_0_0_1_0_copy3, 0xC9);
                         __m128 cA0 = _mm_sub_ps(_mm_mul_ps(e0d2, aAc9), _mm_mul_ps(e0c9, aAd2));
                         __m128 cA1 = _mm_sub_ps(_mm_mul_ps(e1d2, aAc9), _mm_mul_ps(e1c9, aAd2));
                         __m128 cA2 = _mm_sub_ps(_mm_mul_ps(e2d2, aAc9), _mm_mul_ps(e2c9, aAd2));
@@ -923,8 +923,8 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                         __m128 cimp = _mm_mul_ps(SP(cl, 0x00), imp);
                         __m128 cx0 = SP(cimp, 0x00);
                         __m128 cy0 = SP(cimp, 0x55);
-                        __m128 lin = _mm_add_ps(_mm_mul_ps(iz, DAT_1419ba800),
-                                                _mm_add_ps(_mm_mul_ps(iy, DAT_1419ba7f0), _mm_mul_ps(kVec4_1_0_0_0_copy2, ix)));
+                        __m128 lin = _mm_add_ps(_mm_mul_ps(iz, kVec4_0_0_1_0_copy3),
+                                                _mm_add_ps(_mm_mul_ps(iy, kVec4_0_1_0_0_copy3), _mm_mul_ps(kVec4_1_0_0_0_copy2, ix)));
                         __m128 cz0 = SP(cimp, 0xAA);
                         __m128 t446 = _mm_mul_ps(cy0, JA1);
                         __m128 acc0 = _mm_add_ps(ix, SET(t[0]));
@@ -973,7 +973,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             t[0] = L0(SP(acc0, 0x00));
                             int8_t ty = TYPE(s);
                             s += 0x30;
-                            t += DAT_1420c8aa8[ty];
+                            t += g_hkpSolverResultsPerSchemaType[ty];
                         } while (TYPE(s) == 0x11);
                         continue;
                     case 0x13:
@@ -1004,7 +1004,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             t[0] = L0(SP(acc0, 0x00));
                             int8_t ty = TYPE(s);
                             s += 0x30;
-                            t += DAT_1420c8aa8[ty];
+                            t += g_hkpSolverResultsPerSchemaType[ty];
                         } while (TYPE(s) == 0x13);
                         continue;
                     case 0x15:
@@ -1343,7 +1343,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                         t[1] = L0(SP(acc1, 0x00));
                         int8_t ty = TYPE(s);
                         s += 0x60;
-                        t += DAT_1420c8aa8[ty];
+                        t += g_hkpSolverResultsPerSchemaType[ty];
                         int8_t nx = TYPE(s);
                         if (nx == 0x18)
                             goto s18;

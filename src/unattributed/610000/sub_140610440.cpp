@@ -27,7 +27,7 @@ struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 
-extern "C" void sub_140610d20(void* a1);
+extern "C" void ClearPendingEntitlement(void* a1);  // 140610d20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSFixedString_Release(void* elem);  // 140eb1100
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -38,7 +38,7 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" long long sub_140610440(Struct_140610230* self /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: self -> Struct_140610230)
     void* allocCtx[6];  // src: GUESS (medium) allocator functor context
     long long ret;  // src: GUESS (medium) return value
-    sub_140610d20(self);
+    ClearPendingEntitlement(self);
     Struct_140610440_arr* arr = (Struct_140610440_arr*)(&self->unk08);  // src: GUESS (medium) BSTArray member at +8
     void** entry = (void**)arr->unk00;  // src: GUESS (high) first element
     if (entry) {

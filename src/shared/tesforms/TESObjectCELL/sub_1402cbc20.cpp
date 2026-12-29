@@ -66,7 +66,7 @@ extern "C" void BSTEventSource_SendEvent_d4c90(void*, void*);  // 1402d4c90
 extern "C" void TESObjectREFR_RemoveLight(void*, int);  // 1402e7930
 extern "C" void TESObjectREFR_ReleaseTriggers(void*);  // 1402e99f0
 extern "C" void TESObjectREFR_RemoveMasterParticleAddonNodes(void*);  // 1402e5f10
-extern "C" void sub_140296720(void*, void*);
+extern "C" void BGSLoadedReferenceCollection_RemoveReference(void*, void*);  // 140296720
 extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);  // 140ce0a20
 extern "C" void TESObjectREFR_RemoveWaterRefFromWaterSystem(void*);  // 1402f57f0
 extern "C" bool TESObjectREFR_IsDragonCrashMarker(void*);  // 1402e66e0
@@ -173,7 +173,7 @@ extern "C" void sub_1402cbc20(TESObjectCELL* self /* src: GUESS (medium) */, voi
         NiNode* obj3d = (NiNode*)(CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, r));  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
         if (obj3d && r->loaded && ((unsigned char)(r->loaded->unk28 >> 1) & 1))
             TESObjectREFR_RemoveMasterParticleAddonNodes(CallSlot<void*>(&NiObject_vtbl::AsNode, obj3d));  // class: RECORDED (receiver seen in the original game)
-        sub_140296720(pLoadedReferenceCollection, r);
+        BGSLoadedReferenceCollection_RemoveReference(pLoadedReferenceCollection, r);
         char** base = &r->base;  // src: GUESS (medium)
         if (((unsigned char)(((Struct_1402cbc20_base*)(*base))->unk10 >> 6) & 1) || ((Struct_1402cbc20_base*)(*base))->unk1A == 0x26)
             *outFlag = 1;

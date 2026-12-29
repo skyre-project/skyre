@@ -1,4 +1,4 @@
-// name: VisitEntriesRecursive  // src: GUESS (confidence: low) (recurses into parent per a3 mode, iterates 0x48-byte entries from data30 calling a visitor)
+// name: BSScript::ObjectTypeInfo::ForEachProperty  // src: GUESS (confidence: high) (runs the property type check over all property records, with parents first or last by argument)
 // sub_1414e1fb0: recursive table/member entry visitor
 #include <stdint.h>
 

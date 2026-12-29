@@ -447,7 +447,7 @@ static_assert(sizeof(Struct_14028c450_projBase) == 0x90, "Struct_14028c450_projB
 extern "C" {
 float Actor_GetAimLooking(void*);
 float Actor_GetAimHeading(void*);
-void* AIProcess_GetQuiverBone(void*, void*);
+void* AIProcess_GetRightHandMagicNode(void*, void*);
 void* AIProcess_GetWeaponBone_21400(void*, void*);
 void TaskQueueInterface_QueueNodeRemoveAllChildren(void*, void*);
 FixedStrings* FixedStrings_GetSingleton();
@@ -604,7 +604,7 @@ struct FireEvent {
 };
 __forceinline void playDryFire(char* weap, char* ref, void* ai) {
     void* q = TaskQueueInterface_pInstance;
-    NiNode* d = (NiNode*)((char)((TESObjectWEAP*)weap)->weaponData.animationType == 9 ? AIProcess_GetQuiverBone(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetBiped2, ref))  // class: GUESS (confidence: medium) (read, not recorded)
+    NiNode* d = (NiNode*)((char)((TESObjectWEAP*)weap)->weaponData.animationType == 9 ? AIProcess_GetRightHandMagicNode(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetBiped2, ref))  // class: GUESS (confidence: medium) (read, not recorded)
                                                                                       : AIProcess_GetWeaponBone_21400(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetBiped2, ref)));  // class: GUESS (confidence: medium) (read, not recorded)
     TaskQueueInterface_QueueNodeRemoveAllChildren(q, d);
 }
@@ -706,7 +706,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
     }
     Struct_14028c450_fireNode* fireNode;  // src: GUESS (medium)
     if (ai) {
-        fireNode = (Struct_14028c450_fireNode*)(this->weaponData.animationType == 9 ? AIProcess_GetQuiverBone(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetCurrentBiped, (char*)ref))  // class: GUESS (confidence: medium) (read, not recorded)
+        fireNode = (Struct_14028c450_fireNode*)(this->weaponData.animationType == 9 ? AIProcess_GetRightHandMagicNode(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetCurrentBiped, (char*)ref))  // class: GUESS (confidence: medium) (read, not recorded)
                                                                                     : AIProcess_GetWeaponBone_21400(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetCurrentBiped, (char*)ref)));  // class: GUESS (confidence: medium) (read, not recorded)
     } else {
         fireNode = (Struct_14028c450_fireNode*)this->GetFireNode((TESObjectREFR*)(isPlayer ? CallSlot<void*>(&PlayerCharacter_vtbl::GetCurrent3D, g_pPlayer) : CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, (char*)ref)));  // class: GUESS (confidence: medium) (read, not recorded)
@@ -842,12 +842,12 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
     if (shots && CallSlot<void*>(&TESObjectREFR_vtbl::GetCurrentAmmo, (char*)ref) && ai) {  // class: GUESS (confidence: medium) (read, not recorded)
         void* d;  // src: GUESS (low)
         if (!isPlayer) {
-            d = this->weaponData.animationType == 9 ? AIProcess_GetQuiverBone(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetBiped2, (char*)ref)) : AIProcess_GetWeaponBone_21400(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetBiped2, (char*)ref));  // class: GUESS (confidence: medium) (read, not recorded)
+            d = this->weaponData.animationType == 9 ? AIProcess_GetRightHandMagicNode(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetBiped2, (char*)ref)) : AIProcess_GetWeaponBone_21400(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetBiped2, (char*)ref));  // class: GUESS (confidence: medium) (read, not recorded)
         } else {
-            d = this->weaponData.animationType == 9 ? AIProcess_GetQuiverBone(ai, CallSlot<void*>(&PlayerCharacter_vtbl::GetBiped1, g_pPlayer, 0))  // class: GUESS (confidence: medium) (read, not recorded)
+            d = this->weaponData.animationType == 9 ? AIProcess_GetRightHandMagicNode(ai, CallSlot<void*>(&PlayerCharacter_vtbl::GetBiped1, g_pPlayer, 0))  // class: GUESS (confidence: medium) (read, not recorded)
                                                     : AIProcess_GetWeaponBone_21400(ai, CallSlot<void*>(&PlayerCharacter_vtbl::GetBiped1, g_pPlayer, 0));  // class: GUESS (confidence: medium) (read, not recorded)
             TaskQueueInterface_QueueNodeRemoveAllChildren(TaskQueueInterface_pInstance, d);
-            d = this->weaponData.animationType == 9 ? AIProcess_GetQuiverBone(ai, CallSlot<void*>(&PlayerCharacter_vtbl::GetBiped1, g_pPlayer, 1))  // class: GUESS (confidence: medium) (read, not recorded)
+            d = this->weaponData.animationType == 9 ? AIProcess_GetRightHandMagicNode(ai, CallSlot<void*>(&PlayerCharacter_vtbl::GetBiped1, g_pPlayer, 1))  // class: GUESS (confidence: medium) (read, not recorded)
                                                     : AIProcess_GetWeaponBone_21400(ai, CallSlot<void*>(&PlayerCharacter_vtbl::GetBiped1, g_pPlayer, 1));  // class: GUESS (confidence: medium) (read, not recorded)
         }
         TaskQueueInterface_QueueNodeRemoveAllChildren(TaskQueueInterface_pInstance, d);

@@ -32,7 +32,7 @@ extern "C" const char* GetGlobal_90ea0();  // 141290ea0: the library's version
 extern "C" const char* bnet_GetPlatformNameOrUnknown(int platform);  // 141382270: its name
 extern "C" unsigned long long sub_1412e28b0();  // the hardware
 extern "C" const char* GetPlatformName_d2850(unsigned long long hardwarePlatform);  // 1413d2850: its name
-extern "C" int sub_1412f6200();  // where the game comes from
+extern "C" int bnet_Telemetry_GetPlatformId();  // 1412f6200: where the game comes from
 extern "C" const char* bnet_TextOrEmpty(const Identifier* identifier);  // 14128efa0: its text
 extern "C" bool bnet_IsNullOrEmpty(const char* text);  // 14128eed0: it is null or empty
 extern "C" void JsonWriter_WriteTextMember(JsonWriter* json, const char* name, const char* value);  // 14128ab20
@@ -48,7 +48,7 @@ extern "C" void sub_141328900(const EventSource* self, JsonWriter* json) {
     JsonWriter_WriteTextMember(json, "platform", bnet_GetPlatformNameOrUnknown(platform));
     unsigned long long hardware = self->hardwarePlatform ? self->hardwarePlatform : sub_1412e28b0();
     JsonWriter_WriteTextMember(json, "hardware_platform", GetPlatformName_d2850(hardware));
-    bnet_Telemetry_WideToJsonText(json, "logging_platform_id", sub_1412f6200());
+    bnet_Telemetry_WideToJsonText(json, "logging_platform_id", bnet_Telemetry_GetPlatformId());
     JsonWriter_WriteTextMember(json, "session_id", bnet_GetGlobalContext()->service->sessionId.Get());
     JsonWriter_WriteTextMember(json, "persistent_uuid", bnet_TextOrEmpty(self->device));
 }

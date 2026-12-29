@@ -1,5 +1,6 @@
 // name: bnet::Task::~Task_1414625c0  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members)
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1414625c0_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -55,8 +56,8 @@ extern "C" void* sub_1414625c0(Struct_1414625c0_self* self) {
                 (*(void (**)(char*))(rb->unk00 + 8))((char*)rb);
         }
     }
-    self->unk18 = DAT_141ae8920;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    self->unk00 = DAT_141afd3e0;
-    return DAT_141afd3e0;
+    self->unk00 = bnet_Job_vftable;
+    return bnet_Job_vftable;
 }

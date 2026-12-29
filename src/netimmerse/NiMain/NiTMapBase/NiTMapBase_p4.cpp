@@ -27,7 +27,7 @@ extern "C" char DAT_1418250f8[];
 extern "C" void NiTMapBase_RemoveAll_dcf20(char* self /* src: GUESS (medium) */);  // 1402dcf20
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_1402dc4a0(char** self);
+extern "C" void QueuedAttachRecord_dtor(char** self);  // 1402dc4a0
 extern "C" char** QueuedAttachRecord_assign(char** s, char** o);  // 1402dc530
 
 // sub_1402dc930  name: QueuedAttachMap::~QueuedAttachMap  // src: GUESS (confidence: low) (sets vtable, calls base dtor, frees member at +0x10, conditionally frees self scalar deleting dtor)
@@ -55,5 +55,5 @@ void NiTMapBase::SetValue(char** owner /* src: GUESS (medium) */, BSFadeNode* va
     } catch (...) {
         throw;
     }
-    sub_1402dc4a0(other);
+    QueuedAttachRecord_dtor(other);
 }

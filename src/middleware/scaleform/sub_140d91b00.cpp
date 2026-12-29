@@ -2,6 +2,7 @@
 // Reads the tag of a file that defines a text field, and adds the field to the movie.
 #include "gfx_object.h"
 #include "gfx_stream.h"
+#include "global_names.h"
 
 extern "C" char DAT_141a2b938[];  // vtable of GFxCharacterDef
 extern "C" char DAT_141a2f288[];  // vtable of GFxEditTextCharacterDef
@@ -58,10 +59,10 @@ extern "C" void GFxMovieDataDef_LoadTaskData_AddResource(MovieLoadData* data, co
 __forceinline void EditTextCharacterDef::Init() {
     constexpr unsigned kInvalidId = 0x40000;
     library = nullptr;
-    vtbl = DAT_141a2b938;
+    vtbl = GFxResource_vftable;
     refCount = 1;
     id = kInvalidId;
-    vtbl = DAT_141a2f288;
+    vtbl = GFxEditTextCharacterDef_vftable;
     unk20 = 0;
     unk28 = nullptr;
     unk30 = 0;

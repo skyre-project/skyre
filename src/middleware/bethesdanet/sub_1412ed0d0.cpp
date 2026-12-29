@@ -42,7 +42,7 @@ extern "C" unsigned char sub_1412ed0d0(long long translations /* src: GUESS (med
     unsigned long long v17[5];
     const char* v4 = sLanguage_General;
     int index = 0;
-    const char** cursor = (const char**)DAT_1433563a0;
+    const char** cursor = (const char**)g_BSPlatform_LanguageTable;
     const char* v7 = str_Empty_19;
     void* languageKey;
     for (;;) {
@@ -50,13 +50,13 @@ extern "C" unsigned char sub_1412ed0d0(long long translations /* src: GUESS (med
         if (*cursor)
             v8 = *cursor;
         if (!_stricmp(v4, v8)) {
-            languageKey = DAT_1433563a0[3 * index];
+            languageKey = g_BSPlatform_LanguageTable[3 * index];
             break;
         }
         ++index;
         cursor += 3;
-        if ((char*)cursor >= DAT_143356568) {
-            languageKey = DAT_1433563a0[0];
+        if ((char*)cursor >= g_BSPlatform_Translations) {
+            languageKey = g_BSPlatform_LanguageTable[0];
             break;
         }
     }

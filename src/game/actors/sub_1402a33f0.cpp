@@ -1,4 +1,4 @@
-// name: RemoveObjectFromGlobalList  // src: GUESS (confidence: low) (loops over a BSSimpleList of NiPointers at a global's +0x108 and removes every match of the argument)
+// name: ImageSpaceModifierInstance::Stop  // src: GUESS (confidence: high) (removes the instance from TES activeImageSpaceModifiers; callers then null their stored modifier)
 // sub_1402a33f0 -- remove every occurrence of `obj` from the BSSimpleList<NiPointer<T>> embedded
 //   at (*DAT_1432303b8)+0x108. Each hit takes a temporary NiPointer to the object and runs the
 //   inlined BSSimpleList::Remove (head-node case pulls the second node into the head; other

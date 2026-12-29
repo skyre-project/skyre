@@ -5,6 +5,7 @@
 #include "types/Struct_140d0f0b0.h"
 #include "types/GASFnCall.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d5f910_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,8 +36,8 @@ extern "C" void* sub_140d5f910(GASFnCall* fnCall) {
     visitorStorage[2] = sprite;
     (*(void (**)(char*, long long, void*, long long, long long))(*(char**)initObject + 0x40))(
         initObject, (long long)(Struct_140d67a50**)&environment->StringContext_pContext, visitorStorage, 0, 0);
-    visitorStorage[0] = DAT_141a23598;
+    visitorStorage[0] = GASObjectInterface_MemberVisitor_vftable;
     if (sprite)
         return GRefCountNTSImpl_Release(sprite);
-    return DAT_141a23598;
+    return GASObjectInterface_MemberVisitor_vftable;
 }

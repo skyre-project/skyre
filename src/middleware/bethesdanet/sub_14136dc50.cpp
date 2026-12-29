@@ -1,6 +1,7 @@
 // name: bnet::UpdateContentRequest::UpdateContentRequest  // src: GUESS (confidence: medium) (puts new data to "/ugcmods/v2/content/<id>")
 // Constructs the request that changes the description of a mod. The session is passed by value and released here.
 #include "bnet_content_url.h"
+#include "global_names.h"
 
 struct ContentChange {
     const char* contentId;  // 00
@@ -18,7 +19,7 @@ extern "C" bnet::Request* sub_14136dc50(bnet::Request* self, msvc::SharedPointer
         bnet::LocalUrl url;
         const bnet::Url* path = bnet_Url_ctor(&url, "/ugcmods/v2/content/");
         bnet_Url_AppendPath(&url, contentId);
-        bnet::ConstructJsonRequest(self, DAT_141af30b0, bnet::kModsService, path->text.Get(), bnet::kPut, false, false, callback, bnet_Request_AddAgentHeader_4ffd0);
+        bnet::ConstructJsonRequest(self, bnet_Mods_ContentRequest_Base_vftable, bnet::kModsService, path->text.Get(), bnet::kPut, false, false, callback, bnet_Request_AddAgentHeader_4ffd0);
     }
     bnet::SetVtbl(self, DAT_141af9500);
     bnet_Request_AddStandardHeaders(self);

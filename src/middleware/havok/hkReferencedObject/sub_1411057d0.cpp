@@ -42,7 +42,7 @@ const unsigned long long kStringOwnedFlag = 1;  // src: HAVOK_SDK (hkStringPtr::
 const char* NameText(unsigned long long name) { return (const char*)(name & ~kStringOwnedFlag); }
 }
 
-extern "C" Struct_1411057d0_character* sub_141104fb0(Struct_1411057d0_client* client, unsigned long long id);  // finds a character by id
+extern "C" Struct_1411057d0_character* hkbBehaviorClient_getCharacterStateById(Struct_1411057d0_client* client, unsigned long long id);  // 141104fb0: finds a character by id
 extern "C" unsigned long long* hkStringPtr_ctor_a7740(unsigned long long* self, const unsigned long long* other);  // 140aa7740: hkStringPtr copy constructor
 extern "C" void hkStringPtr_dtor(unsigned long long* self);  // 140aa77d0: hkStringPtr::~hkStringPtr
 extern "C" void hkReferencedObject_AddReference(void* object);  // 140aa26b0: hkReferencedObject::addReference
@@ -51,7 +51,7 @@ extern "C" void hkReferencedObject_RemoveReference(void* object);  // 140aa2770:
 extern "C" void sub_1411057d0(Struct_1411057d0_client* client /* src: GUESS (high) */, const Struct_1411057d0_command* command /* src: GUESS (high) */) {
     switch (command->kind) {
     case 0: {
-        Struct_1411057d0_character* character = sub_141104fb0(client, command->characterId);
+        Struct_1411057d0_character* character = hkbBehaviorClient_getCharacterStateById(client, command->characterId);
         if (!character) {
             havok::ReportWarning("Character does not exist in client.", 0x4FDA0113, "VisualDebugger\\Client\\hkbBehaviorClient.cpp", 0x209);
             return;
@@ -81,7 +81,7 @@ extern "C" void sub_1411057d0(Struct_1411057d0_client* client /* src: GUESS (hig
         return;
     }
     case 1: {
-        Struct_1411057d0_character* character = sub_141104fb0(client, command->characterId);
+        Struct_1411057d0_character* character = hkbBehaviorClient_getCharacterStateById(client, command->characterId);
         if (!character)
             return;
         character->active = true;
@@ -90,7 +90,7 @@ extern "C" void sub_1411057d0(Struct_1411057d0_client* client /* src: GUESS (hig
         return;
     }
     case 2: {
-        Struct_1411057d0_character* character = sub_141104fb0(client, command->characterId);
+        Struct_1411057d0_character* character = hkbBehaviorClient_getCharacterStateById(client, command->characterId);
         if (!character)
             return;
         character->active = false;

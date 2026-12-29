@@ -44,8 +44,8 @@ extern "C" void InstalledContent_RemoveNamedEntry(InstalledContent* a1, void* a2
 extern "C" unsigned int InstalledContent_ProcessDataFileNames(InstalledContent* a1, void* a2);  // 14060a220
 extern "C" long long LoadBSAWithTextures(InstalledContent* a1, void* a2);  // 14060a720
 extern "C" unsigned int BSResource_EnumerateLooseFileNames(const void* a1, long long a2, void* a3);  // 140647fd0
-extern "C" void sub_140a682f0(void* a1, void* a2);
-extern "C" unsigned int sub_140a6a800(void* a1, void* a2, void* a3);
+extern "C" void RemoveInstalledContent(void* a1, void* a2);  // 140a682f0
+extern "C" unsigned int GetContentFiles(void* a1, void* a2, void* a3);  // 140a6a800
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -88,6 +88,7 @@ __forceinline void ScrapArray::destroy() {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140a6a800  name: GetContentFiles  // src: GUESS (confidence: medium) (forwards to the catalog, which copies the entry's file name list for that ContentId; InstalledContent then loads those files)
 extern "C" unsigned sub_1406089e0(InstalledContent* owner /* src: GUESS (low) */,
                                   const char* path /* src: GUESS (medium) */,
                                   const Rec* srcRec /* src: GUESS (medium) */,
@@ -115,7 +116,7 @@ extern "C" unsigned sub_1406089e0(InstalledContent* owner /* src: GUESS (low) */
     {
         ScrapArray arr1;
         unsigned checkRes;
-        if (sub_140a6a800(g_Main_Init_ptr, rowRec, &arr1)) {
+        if (GetContentFiles(g_Main_Init_ptr, rowRec, &arr1)) {
             checkRes = InstalledContent_ProcessDataFileNames(owner, &arr1);
         } else {
             if (!obj) {
@@ -135,7 +136,7 @@ extern "C" unsigned sub_1406089e0(InstalledContent* owner /* src: GUESS (low) */
     skip_clear:
         if (!hasExisting) {
             Rec* cleanupRec = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp48, rowRec);
-            sub_140a682f0(g_Main_Init_ptr, cleanupRec);
+            RemoveInstalledContent(g_Main_Init_ptr, cleanupRec);
         }
     }
 
@@ -173,7 +174,7 @@ extern "C" unsigned sub_1406089e0(InstalledContent* owner /* src: GUESS (low) */
         if (result) {
             if (hasExisting && !state) {
                 Rec* reseatRec = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp48, srcRec);
-                sub_140a682f0(g_Main_Init_ptr, reseatRec);
+                RemoveInstalledContent(g_Main_Init_ptr, reseatRec);
             }
         } else {
             Rec* copiedA4 = (Rec*)Rec_ctor_e7ac0(&tmp58, outRec);

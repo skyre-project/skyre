@@ -32,8 +32,8 @@ extern "C" void BSFixedString_Release(void* str /* src: GUESS (low) */);  // 140
 extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
 extern "C" void* MovementPlannerArbiter_GetSingleton(void);  // 141224a00
 extern "C" void* MovementAgentPathFollowerFlight_GetName(void);  // 141227ff0
-extern "C" unsigned int sub_1407a2010(void* self /* src: GUESS (low) */, void* arg /* src: GUESS (low) */);
-extern "C" unsigned int sub_1407a20d0(void* self /* src: GUESS (low) */, void* arg /* src: GUESS (low) */);
+extern "C" unsigned int BSTArray_Add_a2010(void* self /* src: GUESS (low) */, void* arg /* src: GUESS (low) */);  // 1407a2010
+extern "C" unsigned int BSTArray_Add_a20d0(void* self /* src: GUESS (low) */, void* arg /* src: GUESS (low) */);  // 1407a20d0
 extern "C" char DAT_143350a10[];
 extern "C" char DAT_14192f2f8[];
 extern "C" char* DAT_143242338;
@@ -74,15 +74,15 @@ extern "C" int* sub_1407a0630(int* obj /* src: GUESS (medium) */) {
     ActiveSetForMotionDrivenFlightLo_pInstance = backRef ? backRef - 0x520 : 0;
     {
         Record r(MovementPathManagerArbiter_GetStaticName());  // src: GUESS (low) stack record for the first append
-        sub_1407a2010(obj, &r);  // src: GUESS (low)
+        BSTArray_Add_a2010(obj, &r);  // src: GUESS (low)
     }
     {
         Record r(MovementPlannerArbiter_GetSingleton());  // src: GUESS (low) stack record for the second append
-        sub_1407a2010(obj, &r);  // src: GUESS (low)
+        BSTArray_Add_a2010(obj, &r);  // src: GUESS (low)
     }
     {
         Record r(MovementAgentPathFollowerFlight_GetName());  // src: GUESS (low) stack record for the third append
-        sub_1407a20d0(second, &r);
+        BSTArray_Add_a20d0(second, &r);
     }
     return obj;  // src: GUESS (low)
 }

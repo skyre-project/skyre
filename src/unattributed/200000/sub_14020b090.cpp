@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_14020b090_chunk_hdr) == 0x208, "Struct_14020b090_chu
 }
 
 extern "C" int DAT_1421a3e68;
-extern "C" char* sub_140ec7e70(void* self);
+extern "C" char* BSResource_ScopedTableAccess_ctor(void* self);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void*);
 extern "C" void BSResource_ArchiveIndex_AddEntry(void* a1, void* a2, void* a3);  // 140ec8360
 extern "C" char* BSResource_FileID_ctor_d3d40(void* a, void* b, void* c);  // 140ed3d40
@@ -43,7 +43,7 @@ extern "C" long long sub_14020b090(Struct_14020aca0* list /* src: GUESS (medium)
     Struct_14020b090_chunk_hdr* chunk_hdr;  // src: GUESS (medium) header block at list[3]
     Struct_14020b090_it* it;  // src: GUESS (high) current entry cursor
     Struct_14020b090_chunk* chunk;  // src: GUESS (high) current chunk base
-    sub_140ec7e70(table);
+    BSResource_ScopedTableAccess_ctor(table);
     end = list->unk28;
     chunk_hdr = (Struct_14020b090_chunk_hdr*)list->unk18;
     if ((long long)list->unk30 == (long long)end) {

@@ -1,4 +1,4 @@
-// name: ReleaseRefCountedHandle  // src: GUESS (confidence: low) (decrements refcount at obj+0xc, last release hands object to sub_140509820 for teardown; caller is a)
+// name: BGSBtoDB::ReleaseEntry  // src: GUESS (confidence: medium) (Drops one count of the entry in the slot; last one goes to the BGSBtoDB database's release queue)
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names

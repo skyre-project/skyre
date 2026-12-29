@@ -12,6 +12,7 @@
 #include <string.h>
 #include "sce_pad_devices.h"
 #include "sce_pad_hid.h"
+#include "global_names.h"
 
 namespace {
 
@@ -90,8 +91,8 @@ extern "C" long HidP_GetValueCaps_b941e(int reportType, ValueCaps* valueCaps, un
 extern "C" void scePad_CloseDeviceRecord(void* pad);  // 140ea5ba0: forgets the pad (with the devices locked)
 extern "C" void scePad_RemoveDevice(void* pad);  // 140ea7fd0: the same, locking them itself
 extern "C" int crt_libpadDeleteDevice(int handle);  // 140ea4000: _libpadDeleteDevice
-extern "C" void sub_140ea9c90(void* pad, const void* report);  // keeps what the firmware report says
-extern "C" unsigned sub_140ea5cf0(HANDLE file, bool isOn);
+extern "C" void scePad_StoreFirmwareInfo(void* pad, const void* report);  // 140ea9c90: keeps what the firmware report says
+extern "C" unsigned scePad_SendControlReport(HANDLE file, bool isOn);  // 140ea5cf0
 extern "C" unsigned short libScePad_ReadUInt16(const unsigned char* bytes);  // 140ea3ab0: a number of two bytes, the lower one first
 extern "C" void* scePad_AddDevice(const PadInfo* info, const void* path, bool isBehindAdapter);  // 140ea7b40: opens a pad::Device like `info`
 extern "C" void libScePad_SwitchOrDeletePad(void* pad);  // 140eaa200: the pad goes on by its other path
@@ -126,8 +127,8 @@ __forceinline bool HasValue(const ValueCaps* caps, unsigned short count, unsigne
 // 140ea8000: the thread is not the pad's any more.
 __forceinline void ForgetThread(HANDLE thread) {
     for (int i = 0; i < pad::kMaxDevices; ++i) {
-        if (DAT_1432807b0[i] == thread) {
-            DAT_1432807b0[i] = nullptr;
+        if (g_PadDeviceThreads[i] == thread) {
+            g_PadDeviceThreads[i] = nullptr;
             return;
         }
     }
@@ -142,7 +143,7 @@ __forceinline void ForgetPad(PadInfo* device) {
 
 // The adapter is no longer one of the first ones.
 __forceinline void ForgetFirstAdapter(int handle) {
-    for (FirstAdapter* adapter = DAT_143280830; adapter < DAT_143280830 + kMaxFirstAdapters; ++adapter) {
+    for (FirstAdapter* adapter = g_PadFirstAdapters; adapter < g_PadFirstAdapters + kMaxFirstAdapters; ++adapter) {
         if (adapter->handle == handle) {
             adapter->handle = 0;
             adapter->isUsed = false;
@@ -164,9 +165,9 @@ __forceinline bool GetFeature(HANDLE file, unsigned char* report, unsigned size)
 }
 
 __forceinline void SleepAMoment() {
-    timeBeginPeriod(DAT_1420ce938);
+    timeBeginPeriod(g_uiPadThreadTimerResolutionMs);
     Sleep(2);
-    timeEndPeriod(DAT_1420ce938);
+    timeEndPeriod(g_uiPadThreadTimerResolutionMs);
 }
 
 // The pad behind the adapter has gone: it goes on by its other path, or it is forgotten.
@@ -197,13 +198,13 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
     bool hasPad = false;  // a pad behind the adapter is registered
     bool isWaiting = false;  // until the pad (open by another way, or with old firmware) leaves the adapter
     PadInfo* pad = nullptr;
-    bool isFirstAdapter = DAT_1420ce93c;
+    bool isFirstAdapter = g_bPadFirstEnumerationActive;
     unsigned long long previous = 0;
 
     void* preparsedData;
     if (!HidD_GetPreparsedData_b9430(device->file, &preparsedData)) {
         ForgetPad(device);
-        if (DAT_14327f862)
+        if (g_bPadReadThreadsAllowed)
             ForgetThread(thread);
         _endthread();
         return;
@@ -212,7 +213,7 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
     if (HidP_GetCaps_b9418(preparsedData, &capabilities) != pad::kHidSuccess) {
         HidD_FreePreparsedData_b9436(preparsedData);
         ForgetPad(device);
-        if (DAT_14327f862)
+        if (g_bPadReadThreadsAllowed)
             ForgetThread(thread);
         _endthread();
         return;
@@ -231,7 +232,7 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
         HidD_FreePreparsedData_b9436(preparsedData);
         scePad_RemoveDevice(device);
         pad::Free(valueCaps);
-        if (DAT_14327f862)
+        if (g_bPadReadThreadsAllowed)
             ForgetThread(thread);
         _endthread();
         return;
@@ -269,14 +270,14 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
         if (!GetFeature(device->file, report, 0x31))
             goto close;
         if (scePad_LockDeviceTable() == 0) {
-            sub_140ea9c90(device, report);
+            scePad_StoreFirmwareInfo(device, report);
             scePad_UnlockDeviceTable();
         }
         if (!scePad_IsInitialized())
             goto close;
 
         do {
-            if (!DAT_14327f862 || !ReadFile(device->file, input, readSize, &bytesRead, nullptr))
+            if (!g_bPadReadThreadsAllowed || !ReadFile(device->file, input, readSize, &bytesRead, nullptr))
                 goto close;
             if (bytesRead < kReportSize)
                 continue;
@@ -334,7 +335,7 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
 
                 PadInfo* other = nullptr;
                 if (pad::IsKnownAddress(info.address)) {
-                    for (pad::Device* known = DAT_14327f870; known < DAT_14327f870 + pad::kMaxDevices; ++known) {
+                    for (pad::Device* known = g_PadDevices; known < g_PadDevices + pad::kMaxDevices; ++known) {
                         if (known->report && scePad_IsSupportedDevice(known->vendorId, known->productId, known->versionNumber) &&
                             pad::IsSameAddress(known->address, info.address)) {
                             other = (PadInfo*)known;
@@ -344,7 +345,7 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
                 }
                 if (other) {
                     // The pad is open by another way already: it stays there.
-                    if (sub_140ea5cf0(device->file, true)) {
+                    if (scePad_SendControlReport(device->file, true)) {
                         GetLastError();
                         goto close;
                     }
@@ -353,7 +354,7 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
                 } else {
                     pad = (PadInfo*)scePad_AddDevice(&info, device->report, true);
                     if (!pad) {
-                        if (sub_140ea5cf0(device->file, true)) {
+                        if (scePad_SendControlReport(device->file, true)) {
                             GetLastError();
                             goto close;
                         }
@@ -367,11 +368,11 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
                         if (!GetFeature(device->file, report, 0x31))
                             goto close;
                         if (scePad_LockDeviceTable() == 0) {
-                            sub_140ea9c90(pad, report);
+                            scePad_StoreFirmwareInfo(pad, report);
                             scePad_UnlockDeviceTable();
                         }
                         if (pad->firmwareVersion < kMinFirmwareVersion) {
-                            sub_140ea5cf0(pad->file, pad->isClosed);
+                            scePad_SendControlReport(pad->file, pad->isClosed);
                             isWaiting = true;
                             SleepAMoment();
                             continue;
@@ -388,7 +389,7 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
                     }
                 }
             }
-            if (DAT_1420ce93c && isFirstAdapter) {
+            if (g_bPadFirstEnumerationActive && isFirstAdapter) {
                 ForgetFirstAdapter(device->handle);
                 isFirstAdapter = false;
             }
@@ -397,7 +398,7 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
     }
 
 close:
-    if (DAT_1420ce93c && isFirstAdapter)
+    if (g_bPadFirstEnumerationActive && isFirstAdapter)
         ForgetFirstAdapter(device->handle);
     if (input)
         pad::Free(input);
@@ -409,7 +410,7 @@ close:
     if (hasPad)
         LetPadGo(pad, false);
     ForgetPad(device);
-    if (DAT_14327f862)
+    if (g_bPadReadThreadsAllowed)
         ForgetThread(thread);
     _endthread();
 }

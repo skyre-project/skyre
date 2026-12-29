@@ -76,12 +76,12 @@ struct Provider;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" void sub_1405b9680(char* a1, char* a2);
+extern "C" void BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink(char* a1, char* a2);  // 1405b9680
 extern "C" void BSTEventSource_UnregisterSink_b9a40(char* a1, void* a2);  // 1405b9a40
 extern "C" void sub_14095f6f0(char* a, char* b, char* c);
 extern "C" void sub_14095f710(char* a, float b, float c);
 extern "C" void TutorialMenu_OpenTutorialMenu(int a1);  // 140987240
-extern "C" void sub_14098ddd0(float a1, void* a2, float a3);
+extern "C" void StartLoadingScreenFadeIn(float a1, void* a2, float a3);  // 14098ddd0
 extern "C" char UISaveLoadManager_Menu_HandleUIResponse(char* a1, BSUIMessageData* a2, long long* a3);  // 14098f170
 extern "C" void UISaveLoadManager_assign_MenuName(char* a, __int64 aw2);  // 14098f470
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
@@ -405,7 +405,7 @@ unsigned int JournalMenu::ProcessMessage_1409abe30(UIMessage* message /* src: GU
                 EmptyFunction_a6450(&this->systemTab);
             } else if (str == g_strLoadGame) {
                 FadeThenLoadCallback* cb = new FadeThenLoadCallback((*(unsigned int*)&msgData->data));
-                sub_14098ddd0(fLoadGameFadeSecs_General, cb, 0.0f);
+                StartLoadingScreenFadeIn(fLoadGameFadeSecs_General, cb, 0.0f);
             } else {
                 if (!UISaveLoadManager_Menu_HandleUIResponse(UISaveLoadManager_pInstance, msgData, (long long*)&this->uiMovie)) {  // src: GUESS (confidence: low) (read off the code: member none)
                     result = 2;
@@ -418,7 +418,7 @@ unsigned int JournalMenu::ProcessMessage_1409abe30(UIMessage* message /* src: GU
     case 1: {
         UISaveLoadManager_assign_MenuName(UISaveLoadManager_pInstance, (__int64)(&g_pInterfaceStrings->journalMenu));
         char* saveLoad = UISaveLoadManager_pInstance;
-        sub_1405b9680((char*)&pSaveLoadManager->sinks, saveLoad ? (saveLoad + 8) : nullptr);
+        BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink((char*)&pSaveLoadManager->sinks, saveLoad ? (saveLoad + 8) : nullptr);
         if (message->data) {
             FxResponseArgs<2> resp(vtbl_14196f548);
             int savedSetting = *(unsigned char*)((BSUIMessageData*)message->data)->data ? g_JournalMenu_ProcessMessage_int : 0;

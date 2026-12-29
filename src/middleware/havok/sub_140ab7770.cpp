@@ -9,7 +9,7 @@ extern "C" hkOArchive* sub_140ab7770(hkOArchive* self, void* unusedArg /* src: G
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
     *(void**)self = hkOArchive_vftable;
     *(char*)&self->byteSwap = swapBytes;
-    void* obj = DAT_14325a8a0;
+    void* obj = hkSingleton_hkFileSystem_s_instance;
     *(void**)&self->writer = (*(void* (**)(void*))(*(char**)obj + 0x20))(obj);
     return self;
 }

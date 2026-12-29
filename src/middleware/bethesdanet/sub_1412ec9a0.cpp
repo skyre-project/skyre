@@ -62,10 +62,10 @@ extern "C" char sub_1412ec9a0(char* a1, char* a2) {
     }
     unsigned long long v10[4];
     v10[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    v10[1] = (unsigned long long)&DAT_143356568;
-    unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)DAT_143356578, (IAllocatorFunctor*)v10, DAT_143356570, 8u);
+    v10[1] = (unsigned long long)&g_BSPlatform_Translations;
+    unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)g_BSPlatform_TranslationsSize, (IAllocatorFunctor*)v10, DAT_143356570, 8u);
     if (slotIndex != 0xFFFFFFFFu) {
-        ((void**)DAT_143356568)[slotIndex] = v7;
+        ((void**)g_BSPlatform_Translations)[slotIndex] = v7;
     }
-    return (char)(unsigned long long)DAT_143356568;
+    return (char)(unsigned long long)g_BSPlatform_Translations;
 }

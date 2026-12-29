@@ -4,10 +4,10 @@
 
 // Opaque_14073e6f0_ref: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14073e6f0_ref;
-extern "C" BSTEventSource* sub_14076f330(void* a1);
+extern "C" BSTEventSource* ShoutMastered_GetEventSource(void* a1);  // 14076f330
 extern "C" __int64 BSTEventSource_RemoveListener_74380(void* a, Opaque_14073e6f0_ref* b);  // 140774380
 
 extern "C" __int64 sub_14073e6f0(Opaque_14073e6f0_ref* ref /* src: GUESS (low) */) {
-    BSTEventSource* resolved = sub_14076f330(ref);  // src: GUESS (low)
+    BSTEventSource* resolved = ShoutMastered_GetEventSource(ref);  // src: GUESS (low)
     return BSTEventSource_RemoveListener_74380(resolved, ref);
 }

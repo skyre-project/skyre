@@ -26,7 +26,7 @@ struct IAllocatorFunctor;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* self, void* dst, unsigned n, unsigned cap);  // 140637e70
 extern "C" int Actor_GetSex(char* a);  // 140675bc0
-extern "C" void sub_14073f430(long long a1, long long a2);
+extern "C" void SetAlternateTintingTextureArray(long long a1, long long a2);  // 14073f430
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -293,7 +293,7 @@ extern "C" BGSTextureSet* sub_14073ead0(SelfObj* tintState /* src: GUESS (low) *
         tintState->data[i] = tv;
     }
 
-    sub_14073f430((long long)tintState, 0);
+    SetAlternateTintingTextureArray((long long)tintState, 0);
 
     BGSLoadGameBuffer_LoadDataEndian(stream, &count, 4u, 4u);
     if (count) {

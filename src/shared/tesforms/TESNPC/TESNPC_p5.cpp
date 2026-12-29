@@ -88,7 +88,7 @@ struct Obj5C {
 extern "C" {
 char TESNPC_GetNumBaseOverlays(void*);
 char TESNPC_QueueHead(void*, void*, void*);
-void sub_1403c14a0(void*);
+void TESNPC_ClearHead(void*);
 void QueueNiRefObjectForDeferredRelease(void*);
 long long TESRace_CreateHead(void*, void*, void*, bool, int);
 extern char DAT_1420b06b8;
@@ -275,7 +275,7 @@ long long TESNPC::InitHead(BSFaceGenNiNode* heldRef__p, Struct_140fcb560* arg /*
                 *heldRef = 0;
                 Release(heldObj);
             }
-            sub_1403c14a0(this);
+            TESNPC_ClearHead(this);
         }
     }
     return TESRace_CreateHead(this->race, heldRef, target, true, 0);

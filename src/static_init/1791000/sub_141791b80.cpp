@@ -10,7 +10,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143211208;
 
 extern "C" void sub_141791b80() {
-  Opaque_141791b80_p* p = (Opaque_141791b80_p*)(DAT_143211208);
+  Opaque_141791b80_p* p = (Opaque_141791b80_p*)(g_strModsStagingPath);
   if (p) {
     try {
       if (MemoryManager_Instance_uiinitFence != 2)
@@ -19,6 +19,6 @@ extern "C" void sub_141791b80() {
     } catch (...) {
       throw;
     }
-    DAT_143211208 = 0;
+    g_strModsStagingPath = 0;
   }
 }

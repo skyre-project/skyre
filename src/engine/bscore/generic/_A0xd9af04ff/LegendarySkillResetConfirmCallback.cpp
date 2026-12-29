@@ -33,7 +33,7 @@ struct BSStr {
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void BSTArray_BSString_dtor(void* self);  // 140144690
 extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
-extern "C" char* sub_1404469c0(void* a1);
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(void* a1);  // 1404469c0
 extern "C" long long ActorValueInfo_FreeEntryArray(void* a1);  // 140446b20
 extern "C" void sub_14078e200(void* a1, int a2);
 extern "C" unsigned char MessageBoxMenu_Create_62940(MessageBoxMenu* p1, void* p2, bool p3, unsigned int p4, int p5, void* p6);  // 140962940
@@ -125,7 +125,7 @@ struct PerkVisitorData {
     char sub[40];
     char* ptr;
     __forceinline PerkVisitorData(char* b) {
-        sub_1404469c0(base);
+        BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(base);
         ptr = b;
     }
     __forceinline ~PerkVisitorData() {

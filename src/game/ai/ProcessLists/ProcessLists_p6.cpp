@@ -68,7 +68,7 @@ struct Struct_14077f8d0_item {
 };
 static_assert(sizeof(Struct_14077f8d0_item) == 0x10, "Struct_14077f8d0_item layout");
 }
-extern "C" void* sub_140701340(AIProcess* comp);
+extern "C" void* AIProcess_GetCrimeReaction(AIProcess* comp);  // 140701340
 extern "C" void AIProcess_SetCrimeReaction(void* comp, char*);  // 140701320
 extern "C" void Crime_RemoveActorKnowList(void* item, unsigned* h);  // 1407b72f0
 extern "C" void BSSimpleList_delete_7bfd0(void* node, int flags);  // 14017bfd0
@@ -481,7 +481,7 @@ void ProcessLists::NullOutActorInCrimeList(TESForm* who /* src: GUESS (medium) *
                         if (who->formType == FormType::kActorCharacter) player = (Actor*)who;
                         if (player) {
                             AIProcess* comp = player->currentProcess;  // src: GUESS (medium)
-                            if (comp && sub_140701340(comp) == item) AIProcess_SetCrimeReaction(player->currentProcess, 0);
+                            if (comp && AIProcess_GetCrimeReaction(comp) == item) AIProcess_SetCrimeReaction(player->currentProcess, 0);
                             unsigned h;  // src: GUESS (medium)
                             if ((player->_refCount & 0x3ff) != 0)
                                 BSPointerHandleManager_GetHandle(&h, player);

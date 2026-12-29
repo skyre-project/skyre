@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1405fa470_DAT_1432049c0) == 0x10, "Struct_1405fa470_
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void* BSStringRecord_InitEmpty(void* p);  // 1405fbe40
-extern "C" bool sub_1405f7950(void* a, void* b, void* c);
+extern "C" bool BNETRequestList_Take(void* a, void* b, void* c);  // 1405f7950
 extern "C" void sub_1405f9000(void* obj, int a, void* p, void* q);
 extern "C" void* DAT_1432049c0;
 
@@ -40,6 +40,6 @@ extern "C" void sub_1405fa470(int heapSlot /* src: GUESS (low) */, long long tar
     } o;
     static_assert(sizeof(o) >= 0x30, "retail record");
     BSStringRecord_InitEmpty(&o);
-    if (sub_1405f7950(((Struct_1405fa470_DAT_1432049c0*)g_pRequester)->unk08, (void*)target, &o))
+    if (BNETRequestList_Take(((Struct_1405fa470_DAT_1432049c0*)g_pRequester)->unk08, (void*)target, &o))
         sub_1405f9000(g_pRequester, heapSlot, &o, (void*)extra);
 }

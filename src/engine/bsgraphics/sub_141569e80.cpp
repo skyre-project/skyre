@@ -1,4 +1,4 @@
-// name: EraseNodeFromRefList  // src: GUESS (confidence: low) (unlinks a doubly-linked node, releases its ref-counted payload, frees the node, decrements count)
+// name: NiTListBase::RemovePos  // src: GUESS (confidence: high) (unlinks the node at the iterator, advances the iterator, lowers count, returns the counted element)
 // sub_141569e80 -- erase a node from an intrusive doubly-linked list of ref-counted pointers.
 // list: +0 head, +8 tail, +0x10 count; node: +0 next, +8 prev, +0x10 ref (vtable slot 1 = destroy).
 // *it is advanced to the next node; the erased node's ref is returned (add-ref'd) through *out.

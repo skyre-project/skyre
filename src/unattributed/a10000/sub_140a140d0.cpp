@@ -7,7 +7,7 @@
 
 // Opaque_140a140d0_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a140d0_unused2;
-extern "C" unsigned int sub_1409d95b0(SkyrimVM* a, void* b);
+extern "C" unsigned int SkyrimVM_UnregisterForUpdate(SkyrimVM* a, void* b);  // 1409d95b0
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 // Headers for this class are not available, so types stay as raw void* with casts.
@@ -15,5 +15,5 @@ extern "C" unsigned int sub_140a140d0(BSScript__Internal__VirtualMachine* self /
     void* subObj = self->GetObjectHandlePolicy1();  // src: GUESS (low)
     SkyrimVM* global = GameVM_pInstance;  // src: GUESS (medium)
     void* result = (*(void* (**)(void*, unsigned int, void*))(*(char**)subObj + 0x20))(subObj, 0x8b, param);  // src: GUESS (low)
-    return sub_1409d95b0(global, result);
+    return SkyrimVM_UnregisterForUpdate(global, result);
 }

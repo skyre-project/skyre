@@ -48,13 +48,13 @@ extern "C" void*** sub_140e1b1d0(Struct_140e1b1d0_a1* self, unsigned int glyphIn
         return (void***)(self->unk28)[glyphIndex].unk00;
     unsigned long long idx = (unsigned int)g_tls_index;
     Struct_140e1b1d0_tp* tp = (Struct_140e1b1d0_tp*)*(char**)((char*)__readgsqword(0x58) + idx * 8);
-    if (DAT_143276818 <= tp->unk2A08)
-        return (void***)g_GRefCountImplCore;
-    crt_Init_thread_header(&DAT_143276818);
-    if (DAT_143276818 != -1)
-        return (void***)g_GRefCountImplCore;
-    *(void**)g_GRefCountImplCore = DAT_141a3cca8;
+    if (GFxTextureGlyphData_GetTextureGlyph_guard <= tp->unk2A08)
+        return (void***)GFxTextureGlyphData_emptyGlyph;
+    crt_Init_thread_header(&GFxTextureGlyphData_GetTextureGlyph_guard);
+    if (GFxTextureGlyphData_GetTextureGlyph_guard != -1)
+        return (void***)GFxTextureGlyphData_emptyGlyph;
+    *(void**)GFxTextureGlyphData_emptyGlyph = GFxTextureGlyph_vftable;
     crt_atexit(GRefCountImplCore_Init);
-    crt_Init_thread_footer(&DAT_143276818);
-    return (void***)g_GRefCountImplCore;
+    crt_Init_thread_footer(&GFxTextureGlyphData_GetTextureGlyph_guard);
+    return (void***)GFxTextureGlyphData_emptyGlyph;
 }

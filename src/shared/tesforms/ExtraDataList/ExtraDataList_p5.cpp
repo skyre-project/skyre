@@ -144,7 +144,7 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" void* ExtraDataList_GetWaterCurrentActionArray(BaseExtraList* a1, bool a2, unsigned int a3);  // 140174330
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void* a1, int a2, int a3);  // 140fcc8a0
-extern "C" void* sub_140fcb7c0(void* a1, void* a2);
+extern "C" void* BSCurrent_Velocities_SetVel(void* a1, void* a2);  // 140fcb7c0
 extern "C" void* BSCurrent_ActionArray_Add_cc5a0(void* a1, void* a2, void* a3);  // 140fcc5a0
 extern "C" void* BSCurrent_ActionArray_ctor_cc280(void* p, unsigned int a3);  // 140fcc280
 namespace {
@@ -198,7 +198,7 @@ struct LockRelease {
 };
 }
 struct BSExtraData;
-extern "C" void ExtraDataList_AddExtraCopy(void* dst, BSExtraData* x);
+extern "C" void ExtraDataList_AddExtraCopy(void* dst, BSExtraData* x);  // 140157900
 
 // sub_1401722f0  name: ExtraDataList::SetForcedTarget  // src: FO4_PDB (ExtraDataList::SetForcedTarget, vtref sim 0.63)
 // TLS-tagged lock-guarded find-or-create of a 0x18-byte ExtraForcedTarget record on the object at a1.
@@ -286,7 +286,7 @@ void ExtraDataList::SetWaterCurrentLinearVelocity(float* pos /* src: GUESS (medi
             __m128 zero = _mm_setzero_ps();  // the other velocity of the new entry starts at zero
             BSCurrent_ActionArray_Add_cc5a0(handle, &velocity, &zero);
         } else {
-            sub_140fcb7c0(&velocity, record);
+            BSCurrent_Velocities_SetVel(&velocity, record);
         }
     }
 }

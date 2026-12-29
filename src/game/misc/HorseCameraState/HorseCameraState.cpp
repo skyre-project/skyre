@@ -130,8 +130,8 @@ struct Rel {
 }
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
 extern "C" unsigned char sub_1407ae0e0(char* a);
-extern "C" float sub_1407ae130(char* a);
-extern "C" float sub_1407ae110(char* a);
+extern "C" float PlayerControls_GetSmoothedHeadingDelta(char* a);  // 1407ae130
+extern "C" float PlayerControls_GetSixaxisPitchDelta(char* a);  // 1407ae110
 extern "C" unsigned char PlayerCamera_GetCameraTarget(char* a, char** out);  // 1408fb240
 extern "C" char* DAT_1431a5698;
 extern "C" float DAT_1420ba588;
@@ -154,7 +154,7 @@ struct RefGuard_1408f71e0 {
 };
 }
 extern "C" float Actor_GetCurrentMovementSpeed_Process(char* a);  // 1406af0d0
-extern "C" char sub_1406ab930(Actor* self);
+extern "C" char Actor_UsesHorseControls(Actor* self);  // 1406ab930
 extern "C" void WrapAngleToRange(float* a1, float a2, float a3);  // 14055d520
 extern "C" void NiQuaternion_FromEulerAnglesXYZ(float* q, float a, float b, float c);  // 140ef9110
 extern "C" float DAT_141b5be64;
@@ -383,9 +383,9 @@ void HorseCameraState::HandleLookInput(clib::NiPoint2* input /* src: GUESS (high
     g.p = 0;
     if (PlayerCamera_GetCameraTarget((char*)this->camera, &g.p)) {
         if (sub_1407ae0e0(PlayerControls_pInstance)) {
-            float stickX = sub_1407ae130(PlayerControls_pInstance);  // src: GUESS (low)
+            float stickX = PlayerControls_GetSmoothedHeadingDelta(PlayerControls_pInstance);  // src: GUESS (low)
             this->freeRotation.x = stickX + this->freeRotation.x;
-            float stickY = sub_1407ae110(PlayerControls_pInstance);  // src: GUESS (low)
+            float stickY = PlayerControls_GetSixaxisPitchDelta(PlayerControls_pInstance);  // src: GUESS (low)
             pitch = this->freeRotation.y - stickY;
         } else {
             // input vector is read as two packed floats (x, y) in one 8-byte load
@@ -430,7 +430,7 @@ void HorseCameraState::UpdateRotation_1408f7360() {
         horseGuard.p = target;
         if (ok) {
             float ang = obj->GetHeading(0);  // src: GUESS (medium) target yaw
-            if (Actor_GetCurrentMovementSpeed_Process((char*)obj) != 0.0f && sub_1406ab930(obj)) {
+            if (Actor_GetCurrentMovementSpeed_Process((char*)obj) != 0.0f && Actor_UsesHorseControls(obj)) {
                 float diff = this->horseCurrentDirection - ang;  // src: GUESS (medium)
                 float pi = kFloat_3p141593;  // src: GUESS (low) half-period constant
                 if (diff > pi) {

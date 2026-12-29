@@ -1,4 +1,4 @@
-// name: hkConstraintCinfo_SaveWrappedData  // src: GUESS (confidence: medium) (writes the type of a wrapped constraint and lets the cinfo of that type save it; the malleable and breakable ones use it)
+// name: bhkConstraintManager::SaveBinary  // src: GUESS (confidence: medium) (saves the wrapped constraint's data)
 // Queries type ID (+0x58) on a2, creates wrapper, writes ID to stream at +0x2a0, saves (+0x18), and deletes wrapper.
 #include <stdint.h>
 
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1410cf6d0_stream) == 0x20, "Struct_1410cf6d0_stream 
 }
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void* hkConstraintCinfo_CreateOfType(int a1);  // 1410cf960
+extern "C" void* bhkConstraintManager_GetInfo(int a1);  // 1410cf960
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 
 namespace {
@@ -44,7 +44,7 @@ struct TagScope {
 extern "C" void sub_1410cf6d0(Struct_1410cf6d0_a1* a1, char* a2) {
     TagScope scope(0x32);
     int id = (*(int (**)(void*))(*(char**)a2 + 0x58))(a2);
-    char* wrapper = (char*)hkConstraintCinfo_CreateOfType(id);
+    char* wrapper = (char*)bhkConstraintManager_GetInfo(id);
     hkConstraintCinfo_SetData(wrapper, a2);
     Struct_1410cf6d0_stream* stream = (Struct_1410cf6d0_stream*)a1->unk2A0;
     int elemSize = 4;

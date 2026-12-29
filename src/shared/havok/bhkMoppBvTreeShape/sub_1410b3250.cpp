@@ -32,11 +32,11 @@ struct Struct_1410b3250_ref {
 };
 static_assert(sizeof(Struct_1410b3250_ref) == 0x78, "Struct_1410b3250_ref layout");
 }
-extern "C" long long sub_14108a330(bhkRefObject* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);
+extern "C" long long bhkBvTreeShape_CopyCinfo(bhkRefObject* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 14108a330
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1410b3250(bhkRefObject* self /* src: GUESS (medium) */, Struct_14108a330* dest /* src: GUESS (low) */) {
-    sub_14108a330(self, dest);
+    bhkBvTreeShape_CopyCinfo(self, dest);
     // hkReferencedObject layout not available here; accessed by raw offset
     Struct_1410b3250_refObj* refObj = (Struct_1410b3250_refObj*)self->referencedObject;  // src: GUESS (medium)
     long long auxValue;  // src: GUESS (medium)

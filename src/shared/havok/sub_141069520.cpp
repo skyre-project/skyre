@@ -73,7 +73,7 @@ static_assert(sizeof(Struct_141069520_sink) == 0x30, "Struct_141069520_sink layo
 
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" void* sub_1402fa1f0(bhkRefObject* p);
+extern "C" void* bhkWorldObject_GetShape(bhkRefObject* p);  // 1402fa1f0
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1433376c8[];
 
@@ -121,7 +121,7 @@ extern "C" __int64 sub_141069520(Struct_141069520_sink* sink /* src: GUESS (low)
         }
         return 0;
     }
-    Struct_141069520_geomData* geomData = (Struct_141069520_geomData*)((Struct_141069520_shape*)(sub_1402fa1f0(shape)))->unk10;  // src: GUESS (low)
+    Struct_141069520_geomData* geomData = (Struct_141069520_geomData*)((Struct_141069520_shape*)(bhkWorldObject_GetShape(shape)))->unk10;  // src: GUESS (low)
     if (geomData && geomData->unk18 == 5) {
         if (sink->unk20) {
             sink->unk28 = 1;

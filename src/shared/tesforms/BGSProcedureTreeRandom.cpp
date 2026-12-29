@@ -99,7 +99,7 @@ struct ConditionEvalParams {
 };
 }
 typedef unsigned long long u64;
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" void BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(char* p, unsigned int v);  // 14048d360
 
@@ -220,7 +220,7 @@ char* BGSProcedureTreeRandom::GetTreeEntry() {
     SKD_FN(14048c740);
     char* keyPtr = (char*)((u64(*)(char*))(*(const BGSProcedureTreeRandom_vtbl**)(this))->vf6)((char*)this);  // src: GUESS (medium) key from vf6 result
     Struct_14048c740_entry* entry = 0;  // src: GUESS (medium) returned sub-object
-    Opaque_14048c740_mgr* mgr = (Opaque_14048c740_mgr*)sub_14045adc0();  // src: GUESS (low) global manager handle
+    Opaque_14048c740_mgr* mgr = (Opaque_14048c740_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low) global manager handle
     u64 found = BSTScatterTable_Lookup_5d070((char*)mgr, (u64*)keyPtr);  // src: GUESS (medium) lookup result
     if (found)
         entry = (Struct_14048c740_entry*)((IBSTCreator*)found)->CreateImpl();

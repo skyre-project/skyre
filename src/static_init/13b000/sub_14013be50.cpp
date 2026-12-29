@@ -9,7 +9,7 @@ __declspec(noreturn) void std_vector_Xlength_3cce0();                           
 void  Fk04Entry_MoveConstruct(Empty al, void* slot, void* args);                 // construct new element (alloc ref unused)
 void  std_vector_T8_ctor(void* dstVec, void* srcVec);                       // pointer-vector copy ctor
 void  UninitializedMoveRecords(void* vec, void* first, void* last, void* dest);   // _Umove range
-void  sub_14013c6e0(void* first, void* last);                          // _Destroy_range
+void  UI_MarkdownText_DestroyRecordRange(void* first, void* last);                          // _Destroy_range
 }
 
 struct Rec58Ops {
@@ -32,7 +32,7 @@ struct Rec58Ops {
         FLD<unsigned>(d, 0x50) = FLD<unsigned>(s, 0x50);
     }
     static void Umove(Vec3* v, char* f, char* l, char* dst) { UninitializedMoveRecords(v, f, l, dst); }
-    static void Destroy(char* first, char* last) { sub_14013c6e0(first, last); }
+    static void Destroy(char* first, char* last) { UI_MarkdownText_DestroyRecordRange(first, last); }
 };
 
 H8_DEFINE_EMPLACE_REALLOC(sub_14013be50, 0x58, 0x2e8ba2e8ba2e8ba, Rec58Ops)

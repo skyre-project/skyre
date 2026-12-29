@@ -110,7 +110,7 @@ extern "C" void sub_140b13000(Struct_140b13000_modifier* self /* src: GUESS (hig
     const float cosAngle = _mm_cvtss_f32(Dot3(rotated, target));
 
     alignas(16) __m128 delta = kVec4_0_0_0_1_copy2;
-    if (!(cosAngle - kFloat_1_copy10 >= DAT_1419e3fa0)) {
+    if (!(cosAngle - kFloat_1_copy10 >= kNegFloatEpsilon)) {
         float angle;
         float absCos = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(cosAngle), _mm_loadu_ps((const float*)kMask_AllA)));
         if (absCos >= kFloat_1_copy10) {

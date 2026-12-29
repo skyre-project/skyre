@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: InitHkpStorageSampledHeightFieldShapeClass  // src: GUESS (confidence: medium) (static thunk passes the class name string, parent descriptor, and size 0x90 to the hkClass construct)
 // sub_1400d6d30 -- static-initializer thunk: build the Havok reflection class descriptor "hkpStorageSampledHeightFieldShape"
 // by calling the hkClass constructor helper (sub_140ab1660) on its global descriptor.
@@ -14,7 +15,7 @@ extern "C" char DAT_143262880[];
 extern "C" void sub_1400d6d30(void) {
   hkClass_ctor(DAT_143262880,
       "hkpStorageSampledHeightFieldShape",
-      DAT_143262830,
+      hkpSampledHeightFieldShapeClass,
       0x90,
       0,
       0,

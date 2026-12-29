@@ -212,7 +212,7 @@ extern "C" float DAT_141b5be44;
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* self, unsigned* out);  // 1402f60c0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void TESObjectDOOR_HandlePlayerTeleport(const char* a, int* b);  // 140283ad0
-extern "C" void sub_14098ddd0(float x, void* rdx, float y);
+extern "C" void StartLoadingScreenFadeIn(float x, void* rdx, float y);  // 14098ddd0
 extern "C" void ProcessLists_AlertActorsToDoorOpen(void* a, TESObjectREFR* b);  // 140786780
 extern "C" char DAT_1418185e8[];
 extern "C" ProcessLists* DAT_14219e570;
@@ -1085,7 +1085,7 @@ void TESObjectDOOR::HandleOpen_140283f00(TESObjectREFR* target /* src: GUESS (me
                 } else {
                     callbackArg = 0;
                 }
-                sub_14098ddd0(*(float*)fNormalDoorFadeSecs_General, callbackArg, *(float*)fNormalDoorFadeWait_General);
+                StartLoadingScreenFadeIn(*(float*)fNormalDoorFadeSecs_General, callbackArg, *(float*)fNormalDoorFadeWait_General);
             }
         } else if (target->Get3D2()) {
             ProcessLists_AlertActorsToDoorOpen(ProcessLists_pInstance, target);
@@ -1596,7 +1596,7 @@ long long TESObjectDOOR::AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (l
                                                 } else {
                                                     payloadOrNull = 0;
                                                 }
-                                                sub_14098ddd0(fAutoDoorFadeSecs_General, payloadOrNull, 0.0f);
+                                                StartLoadingScreenFadeIn(fAutoDoorFadeSecs_General, payloadOrNull, 0.0f);
                                             }
                                         } else {
                                             useDefault = forceFlag;

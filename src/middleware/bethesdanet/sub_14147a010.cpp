@@ -1,6 +1,7 @@
 // name: `scalar deleting destructor'  // src: GUESS (confidence: high) (lets the proxies go, destroys the members in reverse order; bit 0 of the flags frees the object's 0x1E8 bytes)
 // Destroys an operation that proxies may still point to, and frees it if the flags say so.
 #include "bnet_b_async_operation.h"
+#include "global_names.h"
 
 struct Operation {
     const void* vtbl;                   // 000
@@ -40,10 +41,10 @@ extern "C" Operation* sub_14147a010(Operation* self, unsigned int flags) {
         self->unk1E0Deleter(self->unk1E0);
     self->unk1B8.Reset();
     self->unk1A8.Reset();
-    self->async.vtbl = DAT_141ae8920;
+    self->async.vtbl = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach(&self->async);
     CRT_EHVectorDestructorIterator(self->queues, sizeof(self->queues[0]), 2, bnet_JobShard_dtor_f9f20);
-    self->memberVtbl = DAT_141ae63e8;
+    self->memberVtbl = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor(self);
     if (flags & 1)
         operator_delete_sized(self, sizeof(*self));

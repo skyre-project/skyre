@@ -4,7 +4,7 @@
 #include "bs_string_raw.h"
 #include "msvc_shared_ptr.h"
 
-extern "C" void sub_1405f7ea0(void* queue, void* response);  // appends to the queue, drops the reference
+extern "C" void BNETRequester_QueueResponse(void* queue, void* response);  // 1405f7ea0: appends to the queue, drops the reference
 
 extern "C" char vtbl_1418ffd08[];  // std::_Ref_count_obj<BNETRequester::IntRequestResponse>
 
@@ -68,7 +68,7 @@ extern "C" void sub_1405f8320(char* requester /* src: GUESS (medium) */, int res
         _InterlockedIncrement(&count->uses);
     msvc::SharedPointer queued = {response, count};  // src: GUESS (high)
     constexpr int kResponseQueue = 0x48;  // src: GUESS (high) its place in the requester
-    sub_1405f7ea0(requester + kResponseQueue, &queued);
+    BNETRequester_QueueResponse(requester + kResponseQueue, &queued);
     if (count)
         count->Release();
 }

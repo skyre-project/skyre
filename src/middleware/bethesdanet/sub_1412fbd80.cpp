@@ -60,7 +60,7 @@ extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 
 extern "C" void bnet_Log_BDK_Engine_State(void* a1, char* a2, ...);  // 1412f8130
 extern "C" void bnet_ReportLog_bdk_engine_state(void* a1, const char* a2, ...);  // 1412f81b0
 extern "C" void bnet_Service_Update(void* a);  // 1412fd140
-extern "C" void sub_141348890(void* a);
+extern "C" void bnet_Network_SignalStop(void* a);  // 141348890
 extern "C" void EmptyFunction_88ef0();  // 141388ef0
 extern "C" long long crt_Query_perf_counter();  // 1415a6ee4
 extern "C" long long crt_Query_perf_frequency();  // 1415a6eea
@@ -87,10 +87,10 @@ __forceinline long long now_ns() {
 }  // namespace
 
 extern "C" int sub_1412fbd80(Struct_1412fbd80_a1* a1) {
-    if (!bnet_Logger_IsMuted(DAT_143351354, 2)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)DAT_143351354) <= 2)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, 2)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkEngineState) <= 2)
             bnet_Log_BDK_Engine_State((void*)2, "BDK Destroying");
-        if (bnet_Logger_GoesToReport(2, DAT_143351354))
+        if (bnet_Logger_GoesToReport(2, g_bnet_LogCategory_BdkEngineState))
             bnet_ReportLog_bdk_engine_state((void*)2, "BDK Destroying");
     }
     if (!a1->unk1A50)
@@ -102,36 +102,36 @@ extern "C" int sub_1412fbd80(Struct_1412fbd80_a1* a1) {
     while (a1->unk1A52 && !a1->unk1A54) {
         if (now_ns() >= deadline)
             break;
-        int c = ++DAT_143356638;
+        int c = ++g_bnet_PumpDepth;
         if (c > 2) {
-            if (!bnet_Logger_IsMuted(DAT_143351354, 3)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)DAT_143351354) <= 3)
-                    bnet_Log_BDK_Engine_State((void*)3, "BDK Pump() Recurse [%d] detected", DAT_143356638);
-                if (bnet_Logger_GoesToReport(3, DAT_143351354))
-                    bnet_ReportLog_bdk_engine_state((void*)3, "BDK Pump() Recurse [%d] detected", DAT_143356638);
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, 3)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkEngineState) <= 3)
+                    bnet_Log_BDK_Engine_State((void*)3, "BDK Pump() Recurse [%d] detected", g_bnet_PumpDepth);
+                if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkEngineState))
+                    bnet_ReportLog_bdk_engine_state((void*)3, "BDK Pump() Recurse [%d] detected", g_bnet_PumpDepth);
             }
-            c = DAT_143356638;
+            c = g_bnet_PumpDepth;
         }
         void* p = a1->unk1A70;
         if (p) {
             bnet_Service_Update(p);
-            c = DAT_143356638;
+            c = g_bnet_PumpDepth;
         }
-        DAT_143356638 = c - 1;
+        g_bnet_PumpDepth = c - 1;
     }
 
     if (a1->unk1A52 && !a1->unk1A54) {
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal((void*)1, "BDK Stop timed-out!");
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal((void*)1, "BDK Stop timed-out!");
         }
         Struct_1412fbd80_v11* v11 = (Struct_1412fbd80_v11*)a1->unk1A70;
-        if (!bnet_Logger_IsMuted(DAT_143351354, 1)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)DAT_143351354) <= 1)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkEngineState) <= 1)
                 bnet_Log_BDK_Engine_State((void*)1, "BDK Terminate Now!");
-            if (bnet_Logger_GoesToReport(1, DAT_143351354))
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkEngineState))
                 bnet_ReportLog_bdk_engine_state((void*)1, "BDK Terminate Now!");
         }
         Struct_1412fbd80_s1* s1 = (Struct_1412fbd80_s1*)&v11->unkB7C0;
@@ -141,19 +141,19 @@ extern "C" int sub_1412fbd80(Struct_1412fbd80_a1* a1) {
         if (!_InterlockedExchange8((char*)&s2->unk11, 1))
             (*(void (**)(void*))(*(char**)s2 + 0x20))(s2);
         v11->unkB960 = 5;
-        sub_141348890(v11);
+        bnet_Network_SignalStop(v11);
     }
 
     EmptyFunction_88ef0();
     bnet_Logger_Stop();
     sub_14128ead0();
-    (void)DAT_143351400;
-    (void)DAT_143356648;
-    (void)DAT_1433513f8;
-    (void)DAT_1433513f0;
-    (void)DAT_1433514b0;
-    (void)DAT_143351408;
-    (void)DAT_143356640;
-    (void)DAT_143351410;
+    (void)g_bnet_NetworkLoopCount;
+    (void)g_bnet_NotificationConnectionCount;
+    (void)g_bnet_PlayerCount;
+    (void)g_bnet_OperationCount;
+    (void)g_bnet_UserCount;
+    (void)g_bnet_UserProcessorCount;
+    (void)g_bnet_SecureSocketCount;
+    (void)g_bnet_PlainSocketCount;
     return 0;
 }

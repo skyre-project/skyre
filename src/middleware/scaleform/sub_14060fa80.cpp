@@ -14,7 +14,7 @@ extern "C" char DAT_1418efac8[];  // vtable of the callback
 extern "C" void MessageOfTheDay_Register(int);  // 140600210
 extern "C" void MessageOfTheDay_Request();  // 140600300
 extern "C" bool ReturnFalse_74e20();  // 141274e20
-extern "C" void sub_14060f8d0(int result);
+extern "C" void BNetLogin_NotifyWaiters(int result);  // 14060f8d0
 extern "C" void BNetLogin_OnResult_Thunk(int result);  // 14060f9f0
 extern "C" long long sub_141253100(BethesdaPlatform* platform, bethesda::Callback* callback);
 
@@ -28,13 +28,13 @@ extern "C" void sub_14060fa80(unsigned state) {
     else
         MessageOfTheDay_Register(0);
 
-    DAT_1420b5240 = bethesda::kNoOperation;
+    g_BNetLogin_PendingRequestId = bethesda::kNoOperation;
     if (ReturnFalse_74e20()) {
-        sub_14060f8d0(kRequestDone);
+        BNetLogin_NotifyWaiters(kRequestDone);
         return;
     }
     bethesda::Callback callback(std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int, BNetLogin_OnResult_Thunk);
-    DAT_1420b5240 = sub_141253100(g_pBSPlatform_BSBethesdaPlatform, &callback);
-    if (DAT_1420b5240 == bethesda::kNoOperation)
-        sub_14060f8d0(kRequestFailed);
+    g_BNetLogin_PendingRequestId = sub_141253100(g_pBSPlatform_BSBethesdaPlatform, &callback);
+    if (g_BNetLogin_PendingRequestId == bethesda::kNoOperation)
+        BNetLogin_NotifyWaiters(kRequestFailed);
 }

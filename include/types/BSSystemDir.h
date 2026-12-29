@@ -13,5 +13,5 @@ struct BSSystemDir {
     static SKD_METHOD bool MakePartialDirPath(char* path /* src: GUESS (medium) */, long long startOffset /* src: GUESS (medium) */); // sub_140ec0b50
     SKD_METHOD unsigned NextEntry(bool* done /* src: GUESS (medium) (no more files flag) */); // sub_140ec0ce0
     SKD_METHOD int DoOpen(const char* path);            // sub_140ec0db0
-    static SKD_METHOD unsigned int MakeDir(Struct_14060a920* arg /* src: GUESS (low) */); // sub_140ec0d80
+    static SKD_METHOD unsigned int MakeDir_c0d80(Struct_14060a920* arg /* src: GUESS (low) */); // sub_140ec0d80
 };

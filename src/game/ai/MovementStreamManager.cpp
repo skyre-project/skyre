@@ -10,20 +10,20 @@
 #include "global_names.h"  // global names
 namespace {
 }
-extern "C" unsigned int sub_1407a2010(void* a1, void* a2);
-extern "C" unsigned int sub_1407a20d0(void* a1, void* a2);
-extern "C" char** MovementTweenerAgentNodeFollower_GetAgentType_ab640(void);
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void* MovementPathManagerArbiter_GetStaticName(void);
-extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* a1, char** a2);
-extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);
-extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton();
-extern "C" void* MovementPlannerArbiter_GetSingleton(void);
-extern "C" void* MovementTweenerArbiter_GetSingleton();
+extern "C" unsigned int BSTArray_Add_a2010(void* a1, void* a2);  // 1407a2010
+extern "C" unsigned int BSTArray_Add_a20d0(void* a1, void* a2);  // 1407a20d0
+extern "C" char** MovementTweenerAgentNodeFollower_GetAgentType_ab640(void);  // 1407ab640
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
+extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* a1, char** a2);  // 1411ebaf0
+extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
+extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton();  // 141223840
+extern "C" void* MovementPlannerArbiter_GetSingleton(void);  // 141224a00
+extern "C" void* MovementTweenerArbiter_GetSingleton();  // 141230c40
 extern "C" void* vtbl_14192fac8[];
 extern "C" void (*DAT_14192fae8)(void*, unsigned);
 extern "C" void* DAT_143242380;
@@ -176,42 +176,42 @@ unsigned* MovementStreamManager::Construct_14079db30() {
         StrGuard typeGuard(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
         slot.e.fn = str_Empty_6;
         slot.e.flags = 4;
-        sub_1407a2010(mgr, &slot);  // src: GUESS (low)
+        BSTArray_Add_a2010(mgr, &slot);  // src: GUESS (low)
     }
     {
         StrGuard nameGuard(&slot.e.a0, MovementPlannerArbiter_GetSingleton());
         StrGuard typeGuard(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
         slot.e.fn = str_Empty_6;
         slot.e.flags = 4;
-        sub_1407a2010(mgr, &slot);  // src: GUESS (low)
+        BSTArray_Add_a2010(mgr, &slot);  // src: GUESS (low)
     }
     {
         StrGuard nameGuard(&slot.e.a0, MovementHandlerArbiter_GetSingleton());
         StrGuard typeGuard(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
         slot.e.fn = base520;
         slot.e.flags = 0x100;
-        sub_1407a2010(mgr, &slot);  // src: GUESS (low)
+        BSTArray_Add_a2010(mgr, &slot);  // src: GUESS (low)
     }
     {
         StrGuard nameGuard(&slot.e.a0, MovementPostUpdateArbiter_GetArbiterType_1b970());
         StrGuard typeGuard(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
         slot.e.fn = str_Empty_6;
         slot.e.flags = 4;
-        sub_1407a2010(mgr, &slot);  // src: GUESS (low)
+        BSTArray_Add_a2010(mgr, &slot);  // src: GUESS (low)
     }
     {
         StrGuard nameGuard(&slot.e.a0, MovementTweenerArbiter_GetSingleton());
         StrGuard typeGuard(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
         slot.e.fn = str_Empty_6;
         slot.e.flags = 4;
-        sub_1407a2010(mgr, &slot);  // src: GUESS (low)
+        BSTArray_Add_a2010(mgr, &slot);  // src: GUESS (low)
     }
     {
         StrGuard nameGuard(&slot.e.a0, MovementTweenerAgentNodeFollower_GetAgentType_ab640());
         StrGuard typeGuard(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
         slot.e.fn = str_Empty_6;
         slot.e.flags = 4;
-        sub_1407a20d0(m2_ptr, &slot);
+        BSTArray_Add_a20d0(m2_ptr, &slot);
     }
 
     return (unsigned*)mgr;  // src: GUESS (low)

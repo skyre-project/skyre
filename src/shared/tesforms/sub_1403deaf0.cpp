@@ -1,4 +1,4 @@
-// name: TESFormQueue::TryEnqueueForm  // src: GUESS (confidence: low) (inserts form into array at self+0x38 under a rate-limited perf-counter timer; returns 0 when budget )
+// name: CheckRefAgainstConditionsFunc::operator  // src: LE_MAP (matched by reading the code, confidence: high: tests a reference against alias conditions and flags, adds its handle, stops on timeout; LE map functor for aliases)
 // sub_1403deaf0: conditional insert of a2 into a1's pending-object array with a rate-limited timer check.
 #include "types/TESObjectREFR.h"
 #include "types/ConditionEvalContext.h"

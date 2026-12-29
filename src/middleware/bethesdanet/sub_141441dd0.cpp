@@ -55,7 +55,7 @@ extern "C" void std_vector_dtor_6dc90(void* p);  // 14126dc90
 extern "C" void std_vector_dtor_d8900(void* p);  // 1413d8900
 extern "C" void std_Destroy_range_0x60_42c00(void* p, char* first, char* last);  // 141442c00
 extern "C" void bnet_FixedVector_bnet_Catalog_PriceInfo_Destroy_Inline_42c80(void* p, char* first, char* last);  // 141442c80
-extern "C" void sub_14126ef60(void* p);
+extern "C" void bnet_Catalog_Price_dtor_6ef60(void* p);  // 14126ef60
 extern "C" void std_vector_dtor_73040(void* p);  // 141473040
 extern "C" unsigned long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
@@ -197,14 +197,14 @@ extern "C" void sub_141441dd0(Struct_141441dd0_a1* a1) {
             if (a1->unk18) {
                 char* p = (char*)&a1->unk20;
                 do {
-                    sub_14126ef60(p);
+                    bnet_Catalog_Price_dtor_6ef60(p);
                     ++i;
                     p += 0x380;
                 } while (i < a1->unk18);
             }
         } else {
             do {
-                if (b) sub_14126ef60(b);
+                if (b) bnet_Catalog_Price_dtor_6ef60(b);
                 b += 0x380;
             } while (b != e);
             a1->unk08 = a1->unk00;
@@ -215,7 +215,7 @@ extern "C" void sub_141441dd0(Struct_141441dd0_a1* a1) {
             char* de = a1->unk08;
             if (d != de) {
                 do {
-                    if (d) sub_14126ef60(d);
+                    if (d) bnet_Catalog_Price_dtor_6ef60(d);
                     d += 0x380;
                 } while (d != de);
                 d = a1->unk00;

@@ -99,7 +99,7 @@ extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsi
 extern "C" void BSTArray_ConstructDefaultItems_1fc10(Struct_14121fc10* arr, unsigned front, unsigned count);
 extern "C" long long MovementAvoidancePriority_Read(char* a1, PathingStreamLoadGame* a2);  // 14121ffe0
 
-// sub_14079adb0  name: AIPackage_RefreshCachedHandle  // src: GUESS (confidence: low) (virtual key lookup, TLS-guarded hash probe, refcounted swap into cachedRef, then virtual call on res)
+// sub_14079adb0  name: BSPathingStream::Trait<BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount>>::Read  // src: LE_MAP (matched by reading the code, confidence: high: reads type id, creates that MovementMessage through its factory, lets it read itself; LE map)
 // Lazy-init TLS-guarded hash lookup with refcounted result swap (sub_14079adb0).
 char PathingStreamLoadGame::sub_14079adb0(void** cachedRef /* src: GUESS (medium) */) {
     SKD_FN(14079adb0);

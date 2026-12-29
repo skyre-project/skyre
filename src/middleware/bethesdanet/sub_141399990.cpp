@@ -72,7 +72,7 @@ extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250
 extern "C" void* bnet_FixedVector_ctor_8a740(void* self, const unsigned short* first, const unsigned short* last);  // 14138a740
 extern "C" char* bnet_FlatMap_find(void* self, const unsigned short* key);  // 14138ab20
 extern "C" void std_sort(void* self);  // 14138dc70
-extern "C" void sub_14138ee20(char* first, char* last, char* dst);
+extern "C" void std_Move_unchecked_8ee20(char* first, char* last, char* dst);  // 14138ee20
 extern "C" void bnet_SmallVector_bnet_OwnedPointer_dtor(__int64* a1);  // 141390c40
 extern "C" unsigned long long bnet_NotificationUser_SendRecord_Locked(char* a1, void* a2);  // 141393c30
 extern "C" void sub_141399800(char* entry, __int64 user);
@@ -195,7 +195,7 @@ extern "C" void sub_141399990(
                     base = (char*)(vec + 4);
                 __int64 idxOffset = (((char*)found - base) / 0x130) * 0x130;
                 Struct_141399990_dst* dst = (Struct_141399990_dst*)((char*)vec[0] + idxOffset);
-                sub_14138ee20((char*)&dst->unk130, (char*)vec[1], (char*)dst);
+                std_Move_unchecked_8ee20((char*)&dst->unk130, (char*)vec[1], (char*)dst);
                 if (vec[1] != 0x130)
                     bnet_SmallVector_bnet_OwnedPointer_dtor((__int64*)(vec[1] - 0x130 + 0x10));
                 __int64 newEnd = vec[1] - 0x130;

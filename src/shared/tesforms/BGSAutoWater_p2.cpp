@@ -86,7 +86,7 @@ extern "C" char* TESObjectLAND_GetWorldOffsetForBlock(char* a1, char* a2);  // 1
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);  // 1402bee00
 extern "C" void* TESObjectREFR_ctor(void* param_1, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" TESObjectACTI* TESWaterForm_GetProceduralWater(char* a1);  // 140307300
-extern "C" void sub_1406683b0(void* a, long long obj);
+extern "C" void TaskQueueInterface_QueueInitHavok(void* a, long long obj);  // 1406683b0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
@@ -249,7 +249,7 @@ after_lock:
     cell->AddReference(placeable, 0);
     ((TESForm*)placeable)->SetTemporary();
     if (TaskQueueInterface_ShouldUseTaskQueue())
-        sub_1406683b0(TaskQueueInterface_pInstance, (long long)placeable);
+        TaskQueueInterface_QueueInitHavok(TaskQueueInterface_pInstance, (long long)placeable);
     else
         placeable->InitHavokForPlaceableWater();
 }

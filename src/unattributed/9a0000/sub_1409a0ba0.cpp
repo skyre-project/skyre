@@ -1,4 +1,4 @@
-// name: ReleaseDeferredEntries  // src: GUESS (confidence: low) (walks a global linked list releasing payloads, then finalizes one selected object; owner class uncle)
+// name: WorldCameraMode::ReturnWorldToNormal  // src: GUESS (confidence: high) (shows the terrain nodes again and takes the map world's terrain manager out of map mode; undo of SwitchWorldToLOD)
 // sub_1409a0ba0: walk global list at DAT_143230778+0x638 releasing entries, then finalize selected object.
 #include "types/TESWorldSpace.h"
 #include "types/BGSTerrainNode.h"

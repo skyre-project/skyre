@@ -13,7 +13,7 @@ struct Operation {
 };
 static_assert(offsetof(Operation, results) == 0x188, "Operation layout");
 
-extern "C" void sub_1414250e0(void* results, int step, long long error, const bnet::HttpResponseInfo* response);  // stores a step's result
+extern "C" void bnet_SetStepResult(void* results, int step, long long error, const bnet::HttpResponseInfo* response);  // 1414250e0: stores a step's result
 
 struct Parameter : bnet::CallbackParams<bnet::OwnedPointer> {
     __forceinline explicit Parameter(bnet::CallbackParams<bnet::OwnedPointer>* other) {
@@ -35,6 +35,6 @@ extern "C" void sub_1413aa8c0(const bnet::PointerCallable* self, bnet::CallbackP
     Parameter parameter(result);
     Operation* operation = (Operation*)self->target;
     bnet::WriteLock lock(operation->lock);
-    sub_1414250e0(operation->results, kFifthStep, parameter.error, &parameter.response);
+    bnet_SetStepResult(operation->results, kFifthStep, parameter.error, &parameter.response);
     operation->progress += operation->stepWeight;
 }

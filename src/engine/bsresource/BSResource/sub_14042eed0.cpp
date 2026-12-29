@@ -27,7 +27,7 @@ struct Struct_14042eed0_table {
 static_assert(sizeof(Struct_14042eed0_table) == 0x20, "Struct_14042eed0_table layout");
 }
 
-extern "C" char* sub_140ec7e70(void* self) throw(...);
+extern "C" char* BSResource_ScopedTableAccess_ctor(void* self) throw(...);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void*);
 extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0
 extern "C" void** BSResource_FindEntrySlot(char* a1, void* a2, void* a3) throw(...);  // 140430500
@@ -38,7 +38,7 @@ namespace {
 // Scratch_14042eed0: the 192-byte scratch buffer, initialised on entry and cleaned up on return
 struct Scratch_14042eed0 {
     char buf[192];
-    Scratch_14042eed0() { sub_140ec7e70(buf); }
+    Scratch_14042eed0() { BSResource_ScopedTableAccess_ctor(buf); }
     ~Scratch_14042eed0() { sub_140ec7ee0(buf); }
 };
 

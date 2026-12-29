@@ -1,4 +1,4 @@
-// name: BSFaceGenKeyframeMultiple::SampleFrame17  // src: GUESS (confidence: low) (samples 30 fps frames with offset and fade-out, writes 17 floats, sibling of sub_140243790)
+// name: LipSynchAnim::SampleFrame  // src: GUESS (confidence: medium) (same record as 140245630 and 1402441a0; blends the 17 values of the frame at 30 frames per second)
 // sub_140243af0: 17-float variant of sub_140243790.  self = {u32 count +0, i32 offset +4, frames** +0x18, u8 enabled +0x20}.
 // Samples the frame at time (30 fps, shifted by -offset/30), fades the last frame out over 0.2 s, writes 17 floats to out
 // (the retail memcpy_s(out, 0x44, frame, 0x44) is inlined with its EINVAL handling).  Returns true if out changed.

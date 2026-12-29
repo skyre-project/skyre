@@ -1,4 +1,4 @@
-// name: InitStaticObjectPair  // src: GUESS (confidence: low) (calls one init routine on a global, then tail-calls another on a second global; no names pin it down)
+// name: DestroyCombatBlackboardKeyTables  // src: GUESS (confidence: medium) (atexit function that clears the two static tables of combat blackboard keys)
 // sub_1417a12e0: calls sub_140810d20 on DAT_143254378, then tail-calls sub_140810ea0 on DAT_143254348.
 #include <windows.h>
 extern "C" void ClearCountedArray_10d20(void*);  // 140810d20

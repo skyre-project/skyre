@@ -1,4 +1,4 @@
-// name: BSString::BSString  // src: GUESS (confidence: low) (placement-new move-constructs a small-buffer string from another instance; the folder class is unkno)
+// name: std::allocator::construct  // src: GUESS (confidence: high) (copy-constructs one 0x88-byte string item in place for vector growth and range copies)
 // sub_1412bbc60: move-initializes a small-buffer string/array member from another instance
 #include <intrin.h>
 #include <new>

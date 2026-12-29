@@ -1,4 +1,4 @@
-// name: BSResource::ResolveEntry  // src: GUESS (confidence: low) (flag-word claim/publish state machine on obj+0xc, cached ref swap, pool return, *outRef replacement;)
+// name: BSModelDB::DemandEntry  // src: GUESS (confidence: medium) (claims or waits for the entry, creates its model through the model database traits now, returns the entry)
 // sub_14020b970 -- resolve/load-once state machine on an entry's flag word (obj+0xc): spin while another thread holds it, otherwise claim it (0xa0000000), swap the cached ref (obj+0x20), build the payload via sub_140152e60/sub_140fc86e0, return the old pooled block to the lock-free pool, publish the final state, then replace *out with obj and release the local ref.
 #include "types/Struct_14020b970.h"
 #include "polymorphic_object.h"
@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_14020b970_outRef) == 0x8, "Struct_14020b970_outRef l
 extern "C" __declspec(dllimport) void Sleep(unsigned long);
 extern "C" unsigned long long BSResource_ResolveQueuedRequest(void*, void*, const void*, void*, void*);  // 140152e60
 extern "C" void BSModelDB_DBTraits_Create(void*, const char*, BSResourceOpenContext*, void*, void*);  // 140fc86e0
-extern "C" void sub_14020c650(void*);
+extern "C" void BSModelDB_ReleaseEntry(void*);  // 14020c650
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 
 namespace {
@@ -163,7 +163,7 @@ done: {
     Struct_140152b50* old = (Struct_140152b50*)outRef->unk00;  // src: GUESS (medium)
     if (obj != old) {
         outRef->unk00 = obj;
-        sub_14020c650(old);
+        BSModelDB_ReleaseEntry(old);
     }
 }
     if (cachedRef) release(cachedRef);

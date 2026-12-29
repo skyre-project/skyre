@@ -76,7 +76,7 @@ extern "C" const char* bnet_Session_GetText_Locked_08740(bnet::ConnectionUser* s
 extern "C" void* sub_141308c80(bnet::ConnectionUser* self);                                            // its queue
 extern "C" msvc::SharedPointer* std_weak_ptr_lock(const msvc::SharedPointer* self, msvc::SharedPointer* result);  // 14139cb90: weak_ptr::lock
 extern "C" msvc::SharedPointer* std_weak_ptr_ctor(msvc::SharedPointer* self, msvc::SharedPointer* shared);  // 141413240: makes a weak pointer; takes the share over
-extern "C" void* sub_141390450(void* async);                                                         // AsyncOperation's constructor
+extern "C" void* bnet_Subscription_ctor(void* async);  // 141390450: AsyncOperation's constructor
 extern "C" bnet::ShortText* FixedString_ctor_60a70(bnet::ShortText* self, const char* text);  // 141360a70: the constructor
 extern "C" void* FixedString_FixedString_Clear(void* self, const char* first, const char* last);  // 14138a690: the constructor from a range
 extern "C" bnet::MessageOperation* bnet_TaskQueue_Add(void* queue, bnet::MessageOperation* result, bnet::OwnedPointer* operation);  // 14138dbf0
@@ -111,7 +111,7 @@ __forceinline MessageOperation* SendMessage(Connection* self, MessageOperation* 
         const msvc::SharedPointer* const source = std_weak_ptr_ctor(&owner, std_weak_ptr_lock(&self->user->weakOwner, &locked));
         auto* const request = (MessageRequest*)DAT_143356368(sizeof(MessageRequest));
         ConstructBase((RequestOperation*)request);
-        sub_141390450(&request->asyncVtbl);
+        bnet_Subscription_ctor(&request->asyncVtbl);
         request->vtbl = vtbl_141b004c0;
         request->asyncVtbl = vtbl_141b004f8;
         request->names = names;

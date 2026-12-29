@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_1404682f0_link) == 0x18, "Struct_1404682f0_link layo
 }
 
 extern "C" char* DAT_14219e5c0;
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void InventoryChanges_VisitItems(void* self, void* cb, void* ud, unsigned flags);  // 14023e550
@@ -81,7 +81,7 @@ extern "C" void BGSProcessContext_SetNodeSucceeded(void* a);  // 1404965e0
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" unsigned int PackageTarget_GetTargType(char* a);  // 1404a5b10
 extern "C" unsigned int PackageTarget_GetTargObjectType(char* a);  // 1404a5b40
-extern "C" unsigned int sub_1404a5b60(char* a);
+extern "C" unsigned int PackageTarget_GetTargRefAlias(char* a);  // 1404a5b60
 extern "C" unsigned* PackageTarget_GetTargReference(char* self, unsigned* out);  // 1404a6610
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
@@ -215,7 +215,7 @@ __forceinline unsigned int HandleOfTarget(const Context& context, unsigned int t
     if (type == kLinkedReference)
         return HandleOf(((TESObjectREFR * (*)(void*, void*)) TESObjectREFR_GetLinkedRef)(context.params->actor, nullptr));
     if (TESQuest* const quest = context.params->quest) {
-        const unsigned int alias = sub_1404a5b60(target);  // GetTargRefAlias
+        const unsigned int alias = PackageTarget_GetTargRefAlias(target);  // GetTargRefAlias
         return *quest->GetAliasedRef(&handle, alias);
     }
     return BSUntypedPointerHandle_16_10_hNull;
@@ -299,7 +299,7 @@ __forceinline bool TrySearchPlace(Context& context, Search& search) {
 
 __forceinline void SearchInventory(const Context& context, char* target, char* found) {
     Search search = {context.params->actor, target, found, true};
-    if (void* const inventory = ExtraDataList_GetSeedIndex(&search.actor->extraList))  // GetInventoryChanges
+    if (void* const inventory = ExtraDataList_GetInventoryChanges(&search.actor->extraList))  // GetInventoryChanges
         InventoryChanges_VisitItems(inventory, (void*)&sub_140469070, &search, 0);  // FindInventoryItem
 }
 

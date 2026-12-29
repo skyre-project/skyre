@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Derives a tag byte from *a1 (if a4 is 0), writes it to *a2, builds a local helper object, and returns a 32-bit result from it.
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" void sub_140d70770(void** a);
 extern "C" char* sub_140d729b0(char* a);
@@ -40,7 +41,7 @@ extern "C" unsigned int sub_140d07aa0(unsigned int* self, char* pbuffer, long lo
     (*(void (**)(void*))(*(char**)&o + 0x18))(&o);
     sub_140d72a10((char*)&o.slot, pbuffer + 1, bufferSize);
     unsigned int result = (unsigned int)(uintptr_t)sub_140d729b0((char*)&o);
-    o.slot = DAT_141a279a8;
+    o.slot = vftable_GString_InitStruct;
     sub_140d70770((void**)&o);
     return result;
 }

@@ -7,6 +7,7 @@
 // at manager+0x14) when the manager's threaded flag (+0x10 == 1) is set.  When the previous
 // count was 1 the object is destroyed via vtable slot 0 (arg 1 = free memory).
 #include "types/Struct_140aa26b0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140aa2770_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -41,21 +42,21 @@ extern "C" void sub_140aa2770(RefObj* obj) {
         obj->Destroy(1);
         return;
     }
-    Struct_140aa26b0* mgr = (Struct_140aa26b0*)DAT_14325a808;
+    Struct_140aa26b0* mgr = (Struct_140aa26b0*)hkSingleton_hkReferencedObjectLock_s_instance;
     short old;
-    if (mgr->unk10 == 1 && (int)(size_t)TlsGetValue(DAT_14325a840) != 0x23DF4554) {
-        if ((int)(size_t)TlsGetValue(DAT_14325a840) == 0x23DF4554) {
+    if (mgr->unk10 == 1 && (int)(size_t)TlsGetValue(hkReferencedObjectLock_s_lockedAll) != 0x23DF4554) {
+        if ((int)(size_t)TlsGetValue(hkReferencedObjectLock_s_lockedAll) == 0x23DF4554) {
             ++mgr->unk14;
         } else {
             EnterCriticalSection((PCS)((Struct_140aa2770_mgr*)mgr)->unk28);
             mgr->unk14 = 1;
-            TlsSetValue(DAT_14325a840, (void*)0x23DF4554);
+            TlsSetValue(hkReferencedObjectLock_s_lockedAll, (void*)0x23DF4554);
         }
         old = obj->refCount;
         obj->refCount = old - 1;
         --mgr->unk14;
         if (mgr->unk14 <= 0) {
-            TlsSetValue(DAT_14325a840, 0);
+            TlsSetValue(hkReferencedObjectLock_s_lockedAll, 0);
             LeaveCriticalSection((PCS)((Struct_140aa2770_mgr*)mgr)->unk28);
         }
     } else {

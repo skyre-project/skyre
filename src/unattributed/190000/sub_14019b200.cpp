@@ -17,7 +17,7 @@ struct Struct_14019b200_self {
 static_assert(sizeof(Struct_14019b200_self) == 0x10, "Struct_14019b200_self layout");
 }
 
-extern "C" void sub_14019e980(Struct_14019c840* p);
+extern "C" void LockFreeQueue_FreeRetiredNodes(Struct_14019c840* p);  // 14019e980
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -30,7 +30,7 @@ extern "C" BOOL sub_14019b200(Struct_14019b200_self* self /* src: GUESS (medium)
         if (entry) {
             // wait until the entry's busy counter at +0x18 drains
             while (entry->unk18)
-                sub_14019e980(entry);
+                LockFreeQueue_FreeRetiredNodes(entry);
             operator_delete_sized(entry, 0x28);
         }
     }

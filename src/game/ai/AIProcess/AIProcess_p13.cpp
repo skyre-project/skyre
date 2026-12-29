@@ -831,7 +831,7 @@ struct Struct_140717eb0_aiProcess {
 };
 static_assert(sizeof(Struct_140717eb0_aiProcess) == 0x23, "Struct_140717eb0_aiProcess layout");
 }
-extern "C" bool sub_1402e8440(TESObjectREFR* self, int x);
+extern "C" bool TESObjectREFR_HasObjectId(TESObjectREFR* self, int x);  // 1402e8440
 extern "C" int TESPackage_GetEscortFollowDistance(long long a1);  // 14049cf90
 extern "C" void ActorState_DoSetMoveMode(char* self, unsigned int val);  // 1406e1490
 extern "C" unsigned short ActorState_DoGetMoveMode(char* a);  // 1406e14f0
@@ -914,7 +914,7 @@ extern "C" void PathingRequest_dtor(void** a);  // 1404e3290
 extern "C" PathingRequestClosePoint* PathingRequestClosePoint_ctor_f2240(char* self);  // 1404f2240
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" unsigned int Actor_GetActorBaseEnergyLevel(TESObjectREFR* self);  // 140679c80
-extern "C" void* sub_14068be20(TESObjectREFR* p1);
+extern "C" void* Actor_GetBestFood(TESObjectREFR* p1);  // 14068be20
 extern "C" float NiPoint3_Normalize_c2d40(float* v);  // 1406c2d40
 extern "C" void AIProcess_SetCurrentActionComplete(AIProcess* a1, char flag);  // 1406e96b0
 extern "C" unsigned char ActorMover_IsPathingComplete(ActorMover* self);  // 140791800
@@ -1385,7 +1385,7 @@ extern "C" void BipedAnim_ClearDroppedWeapons(char* mgr);  // 14021aaa0
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" unsigned long long RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call(char* flag, long long** pobj);  // 140555f80
 extern "C" void Actor_TryMoveToMiddleLow_75b90(Actor* ref);  // 140675b90
-extern "C" void sub_1406b8190(void* self, void* arg);
+extern "C" void IAnimationGraphManagerHolder_InitRagdoll(void* self, void* arg);  // 1406b8190
 extern "C" void PlayerCamera_StopBleedoutMode(char* self, unsigned char flag);  // 1408f9eb0
 extern "C" char* DAT_1431a5478;
 extern "C" void* DAT_1431df300;
@@ -3323,7 +3323,7 @@ void AIProcess::ProcessAccompany_High(TESObjectREFR* target /* src: GUESS (mediu
             return;
         }
         TESObjectREFR* validTarget2 = (TESObjectREFR*)((targetRef->formType == 0x3E) ? (char*)targetRef : nullptr);  // src: GUESS (low)
-        if (!validTarget2 && !sub_1402e8440(target, targetRef->formID)) {
+        if (!validTarget2 && !TESObjectREFR_HasObjectId(target, targetRef->formID)) {
             this->AddToProcedureIndexRunning((Actor*)target, 1);
             Actor_IsPathingComplete((Actor*)target);
             return;
@@ -3421,7 +3421,7 @@ void AIProcess::ProcessWander_High(Actor* actor /* src: GUESS (medium) */, float
             break;
         }
         case 3: {
-            Struct_140464650* furn = (Struct_140464650*)sub_14068be20(actor);
+            Struct_140464650* furn = (Struct_140464650*)Actor_GetBestFood(actor);
             PkgCheckFn fn = *(PkgCheckFn*)(*(long long*)pkg + 0x1D8);
             if (!fn((long long)pkg, (char*)actor, 0, negOne, 0)) {
                 this->AddToProcedureIndexRunning(actor, -2);
@@ -4145,7 +4145,7 @@ void AIProcess::ClearKnockState(Actor* knockedActor /* src: GUESS (medium) */) {
     } else {
         havokObj->UpdateRigidConstraints(0, 1, 1);
         char clearFlag = 0;  // src: GUESS (low) (out-param for sub_1406b8190)
-        sub_1406b8190(&static_cast<IAnimationGraphManagerHolder&>(*knockedActor), &clearFlag);
+        IAnimationGraphManagerHolder_InitRagdoll(&static_cast<IAnimationGraphManagerHolder&>(*knockedActor), &clearFlag);
     }
 
     volatile long** pMgr = (volatile long**)(((volatile long*** (*)(char*, void*))(*(const Actor_vtbl**)(knockedActor))->GetBiped1)((char*)knockedActor, nullptr));
@@ -5379,7 +5379,7 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
             return;
         }
         TESObjectREFR* refActor = (TESObjectREFR*)((refr->formType == 0x3E) ? (char*)refr : nullptr);
-        if (!refActor && !sub_1402e8440(target, refr->formID)) {
+        if (!refActor && !TESObjectREFR_HasObjectId(target, refr->formID)) {
             this->AddToProcedureIndexRunning((Actor*)target, 1);
             Actor_IsPathingComplete((Actor*)target);
             return;
@@ -5457,7 +5457,7 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
                     locRef = (TESObjectREFR*)arrestRef.p;
                     reference = locRef;
                 }
-                if (locRef && locRef->GetCalcLevel()) {
+                if (locRef && locRef->GetContainer()) {
                     TESBoundObject* boundObject = (TESBoundObject*)(packageTargetForm->unk00);
                     int initialTargetCount = pkg->GetInitialTargetCount();
                     Actor_PutItemInReference(target, boundObject, unk00, reference, initialTargetCount, unk14);

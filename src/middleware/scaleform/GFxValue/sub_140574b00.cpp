@@ -81,7 +81,7 @@ extern "C" void sub_140574b00(Struct_140570af0* object /* src: GUESS (low) */, E
     Struct_140574b00_v6* data = (Struct_140574b00_v6*)a2.data;
     unsigned int code = data->unk18;
     if (code == 0) {
-        DAT_1420b3f7c = 1;
+        g_bContentMenuHandleNextImageFailure = 1;
         const char* str = (const char*)data->unk28;
         const char* name = &str_Empty_19;
         if (str) {
@@ -89,8 +89,8 @@ extern "C" void sub_140574b00(Struct_140570af0* object /* src: GUESS (low) */, E
         }
         ImageLoader_MoveEntryToRemoveList((char*)((Struct_140574b00_a1*)object)->unk160, name);
     } else if (code == 2 || code == 0x17) {
-        if (DAT_1420b3f7c != 0) {
-            DAT_1420b3f7c = 0;
+        if (g_bContentMenuHandleNextImageFailure != 0) {
+            g_bContentMenuHandleNextImageFailure = 0;
             GFxValue pval;
             const char* str = (const char*)data->unk08;
             const char* key = &str_Empty_19;

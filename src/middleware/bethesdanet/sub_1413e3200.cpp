@@ -20,7 +20,7 @@ constexpr int kLogError = 1;
 constexpr int kLogWarning = 3;
 
 static __forceinline void LogInternal(int level, const char* text, int error) {
-    bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, level, text, error);
+    bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, level, text, error);
 }
 
 extern "C" unsigned long long sub_1413e3200(int error) {

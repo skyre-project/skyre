@@ -89,13 +89,13 @@ struct Opaque_141582c10_oldIdx0;
 struct Opaque_141582c10_oldIdx1;
 struct PtrArr16;
 extern "C" char DAT_141b4ea48[];
-extern "C" void sub_14043df10(void* p);
+extern "C" void ImageSpaceTexture_ctor(void* p);  // 14043df10
 extern "C" void ReleaseRefCountedSlot_54ed0(void* p);  // 141554ed0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiTArray_SetSize(void* arr, unsigned newCap);  // 14150b8f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void sub_141553df0(ImageSpaceEffect* self, unsigned n);
+extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, unsigned n);  // 141553df0
 extern "C" void* ImageSpaceShaderParam_ctor(void* self);  // 14152ae10
 namespace {
 struct Shared {
@@ -159,7 +159,7 @@ ImageSpaceEffectGetHit* ImageSpaceEffectGetHit::Construct() {
         this->ImageSpaceEffect::Construct();
         // store the class vtable pointer at offset 0
         (*(void**)this) = ImageSpaceEffectGetHit_vftable;
-        EHVectorConstructorIterator(this->buffers, 0x20, 3, sub_14043df10, ReleaseRefCountedSlot_54ed0);
+        EHVectorConstructorIterator(this->buffers, 0x20, 3, ImageSpaceTexture_ctor, ReleaseRefCountedSlot_54ed0);
         // +0x40 is the effectTextures array member
         NiTArray_SetSize(&this->effectTextures, 5u);
     } catch (...) {
@@ -242,7 +242,7 @@ void ImageSpaceEffectGetHit::Setup(ImageSpaceManager* mgr__p /* src: GUESS (medi
     ImageSpaceManager* mgr = mgr__p;
     char* obj /* src: GUESS (medium) */ = (char*)this;
     ImageSpaceEffectGetHit* const self = (ImageSpaceEffectGetHit*)obj;  // src: GUESS (high)
-    sub_141553df0(self, 4);
+    ImageSpaceEffect_SetEffectCount(self, 4);
     NiTArray_SetSize((char*)&((ImageSpaceEffectGetHit*)obj)->effectTextures.__vftable, 5);
     SLOT(0, 1);
     self->SetEffectInputs(0, 1, 0);

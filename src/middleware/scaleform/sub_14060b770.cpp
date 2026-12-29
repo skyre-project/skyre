@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_14060b770_a1) == 0x40, "Struct_14060b770_a1 layout")
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" void sub_14060ca70(char* a1);
+extern "C" void ClearContentFileEntries(char* a1);  // 14060ca70
 extern "C" unsigned int BSPlatform_CollectManifestFiles(const char* a1, __int64* a2, char a3);  // 14060cd50
-extern "C" void sub_14060d660(void* a1);
+extern "C" void EnsureDirectoryExists(void* a1);  // 14060d660
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -111,7 +111,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     p3.ptr = nullptr;
     p3.len = 0;
 
-    sub_14060ca70((char*)&a1->unk08);
+    ClearContentFileEntries((char*)&a1->unk08);
     a1->unk38 = ~0ULL;
 
     BSWin32GameDataSystemUtility* base1 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
@@ -121,7 +121,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     const char* s1 = defStr;
     if (p3.ptr)
         s1 = p3.ptr;
-    sub_14060d660((void*)s1);
+    EnsureDirectoryExists((void*)s1);
 
     PathBuf p1;
     p1.ptr = nullptr;
@@ -133,7 +133,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     const char* s2 = defStr;
     if (p1.ptr)
         s2 = p1.ptr;
-    sub_14060d660((void*)s2);
+    EnsureDirectoryExists((void*)s2);
 
     PathBuf p2;
     p2.ptr = nullptr;
@@ -145,7 +145,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     const char* s3 = defStr;
     if (p2.ptr)
         s3 = p2.ptr;
-    sub_14060d660((void*)s3);
+    EnsureDirectoryExists((void*)s3);
 
     ObjArray arr;
 

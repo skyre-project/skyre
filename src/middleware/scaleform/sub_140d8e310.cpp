@@ -44,7 +44,7 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
 extern "C" void* sub_140d8e310(Struct_140d8e310_p* p) {
     uintptr_t variableText = *(uintptr_t*)&p->unk68;
-    p->unk00 = DAT_141a2f288;
+    p->unk00 = GFxEditTextCharacterDef_vftable;
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d8e310_uintptr_t*)(variableText & ~(uintptr_t)3))->unk08[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(variableText & ~(uintptr_t)3));
     uintptr_t defaultText = *(uintptr_t*)&p->unk60;
@@ -55,6 +55,6 @@ extern "C" void* sub_140d8e310(Struct_140d8e310_p* p) {
         if (unk28)
             GFxResource_Release_07fb0((void**)unk28);
     }
-    p->unk00 = DAT_141a2b938;
-    return DAT_141a2b938;
+    p->unk00 = GFxResource_vftable;
+    return GFxResource_vftable;
 }

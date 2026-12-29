@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140a93840_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -236,7 +237,7 @@ extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* a1, Struct_140a9384
                 }
                 long long* child = Json_Value_find((long long**)a2, p2, p1 + len);
                 if (!child) {
-                    child = (long long*)DAT_14325a7f0;
+                    child = (long long*)Json_Value_nullRef;
                 }
                 Json_BuiltStyledStreamWriter_writeCommentBeforeValue(a1, child);
                 {

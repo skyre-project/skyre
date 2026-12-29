@@ -1,5 +1,6 @@
 // name: bnet::Mods::PurchaseRequest::Base::~Base  // src: GUESS (confidence: medium) (sets the vtable 141afa730, releases the kept answer and destroys the base request; class named after the one behind it, PurchaseRequest)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413733a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -23,7 +24,7 @@ struct MemberGuard {
 extern "C" void sub_1413733a0(Struct_1413733a0_self* self) {
     {
         MemberGuard g{(char*)self};
-        *(void**)self = DAT_141afa730;
+        *(void**)self = bnet_Mods_PurchaseRequest_Base_vftable;
         void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
         if (fn)
             fn(self->unk23028);

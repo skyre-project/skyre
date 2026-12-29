@@ -13,11 +13,11 @@ static_assert(sizeof(Item) == 0x5768, "item size");
 }  // namespace
 
 extern "C" void std_vector_dtor_4fe40(void* vector);  // 14134fe40: ~vector of the last member
-extern "C" void sub_14126eab0(void* service);  // destructor of the rest
+extern "C" void bnet_Mods_ContentBase_dtor(void* service);  // 14126eab0: destructor of the rest
 
 extern "C" void sub_1414025c0(bnet::Vector<Item>* vector, Item* items, size_t size, size_t capacity) {
     bnet::ReplaceStorage(vector, items, size, capacity, [](Item* item) {
         std_vector_dtor_4fe40(&item->unk5750);
-        sub_14126eab0(item->service);
+        bnet_Mods_ContentBase_dtor(item->service);
     });
 }

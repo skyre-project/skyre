@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <xmmintrin.h>
 
-extern "C" long long sub_14105c370(long long a1, void* out);
+extern "C" long long BSVisit_TraverseScenegraphAVObjectsPostOrder(long long a1, void* out);  // 14105c370
 
 extern "C" long long sub_14105a510(NiNode* ctx /* src: GUESS (low) */, float* outVec /* src: GUESS (medium) */, int* outFlag /* src: GUESS (medium) */) {
     *outFlag = 0;
@@ -13,7 +13,7 @@ extern "C" long long sub_14105a510(NiNode* ctx /* src: GUESS (low) */, float* ou
     __m128 vec = _mm_setzero_ps();  // src: GUESS (medium)
     args[1] = outFlag;
     args[0] = &vec;
-    long long result = sub_14105c370((long long)ctx, args);  // src: GUESS (low)
+    long long result = BSVisit_TraverseScenegraphAVObjectsPostOrder((long long)ctx, args);  // src: GUESS (low)
     float x = _mm_cvtss_f32(vec);  // src: GUESS (medium)
     float y = _mm_cvtss_f32(_mm_shuffle_ps(vec, vec, 0x55));  // src: GUESS (medium)
     float z = _mm_cvtss_f32(_mm_shuffle_ps(vec, vec, 0xAA));  // src: GUESS (medium)

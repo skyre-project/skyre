@@ -117,14 +117,14 @@ struct FuncBox {
 }  // namespace
 
 extern "C" long long sub_1412fba10(Struct_1412fba10_a1* a1, Struct_1412fba10_a2* a2) {
-    _InterlockedExchange64(&DAT_143351400, 0);
-    _InterlockedExchange64(&DAT_143356648, 0);
-    _InterlockedExchange64(&DAT_1433513f8, 0);
-    _InterlockedExchange64(&DAT_1433513f0, 0);
-    _InterlockedExchange64(&DAT_1433514b0, 0);
-    _InterlockedExchange64(&DAT_143351408, 0);
-    _InterlockedExchange64(&DAT_143356640, 0);
-    _InterlockedExchange64(&DAT_143351410, 0);
+    _InterlockedExchange64(&g_bnet_NetworkLoopCount, 0);
+    _InterlockedExchange64(&g_bnet_NotificationConnectionCount, 0);
+    _InterlockedExchange64(&g_bnet_PlayerCount, 0);
+    _InterlockedExchange64(&g_bnet_OperationCount, 0);
+    _InterlockedExchange64(&g_bnet_UserCount, 0);
+    _InterlockedExchange64(&g_bnet_UserProcessorCount, 0);
+    _InterlockedExchange64(&g_bnet_SecureSocketCount, 0);
+    _InterlockedExchange64(&g_bnet_PlainSocketCount, 0);
 
     Struct_1412fba10_src1* src1 = (Struct_1412fba10_src1*)&a2->unk80;
     Struct_1412fba10_dst1* dst1 = (Struct_1412fba10_dst1*)&a1->unk70;
@@ -156,10 +156,10 @@ extern "C" long long sub_1412fba10(Struct_1412fba10_a1* a1, Struct_1412fba10_a2*
         bnet_Logger_Start(&box1, a2->unkF0);
     }
 
-    if (!bnet_Logger_IsMuted(DAT_143351354, 2)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)DAT_143351354) <= 2)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, 2)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkEngineState) <= 2)
             bnet_Log_BDK_Engine_State((void*)2, str_BDKCreating);
-        if (bnet_Logger_GoesToReport(2, DAT_143351354))
+        if (bnet_Logger_GoesToReport(2, g_bnet_LogCategory_BdkEngineState))
             bnet_ReportLog_bdk_engine_state((void*)2, str_BDKCreating);
     }
 

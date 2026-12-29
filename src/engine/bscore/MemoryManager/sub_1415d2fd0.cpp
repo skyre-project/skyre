@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" long long sub_1415d3460();
+extern "C" long long BeginMenuDisplay();  // 1415d3460
 extern "C" int DAT_14369acb0;
 extern "C" void* DAT_14369ae18;
 extern "C" char DAT_1420cce50[];
@@ -45,7 +45,7 @@ extern "C" void sub_1415d2fd0(const __m128* pos /* src: GUESS (medium) */,
                               float f4 /* src: GUESS (low) */,
                               RefObj** resourceSlot /* src: GUESS (medium) */) {
     if (g_MenuManager_UpdateViewportLayout_int_5 != 1) {
-        sub_1415d3460();
+        BeginMenuDisplay();
     }
     if (resourceSlot) {
         DrawData drawData;  // src: GUESS (medium)

@@ -5,7 +5,7 @@
 #include "gfx_tessellator.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-extern "C" unsigned sub_140e8e3c0(gfx::Tessellator* self, const gfx::TessPoint* point);  // returns the number of an event vertex
+extern "C" unsigned GTessellator_addEventVertex(gfx::Tessellator* self, const gfx::TessPoint* point);  // 140e8e3c0: returns the number of an event vertex
 extern "C" void GArrayPagedBase_allocatePage_8edc0(gfx::PagedArray<gfx::TessPoint, 10>* array, size_t page);  // 140e8edc0: makes a new page
 extern "C" void sub_140e8df10(gfx::PagedArray<gfx::TessPoint, 10>* array, const gfx::TessPoint* item);  // Append
 extern "C" void GTessellator_connectStarting(gfx::Tessellator* self, gfx::ScanChain* chain, gfx::BaseLine* base);  // 140e8fc30: connectStarting
@@ -200,11 +200,11 @@ static __forceinline unsigned VertexOnLine(gfx::Tessellator* self, const gfx::Mo
     const gfx::TessEdge* edge = chain->edge;
     const gfx::TessPoint* lower = &self->vertices[edge->lower];
     if (lower->y == y)
-        return sub_140e8e3c0(self, lower);
+        return GTessellator_addEventVertex(self, lower);
     if (chain->flags & kHasUpperEnd) {
         const gfx::TessPoint* upper = &self->vertices[edge->upper];
         if (upper->y == y)
-            return sub_140e8e3c0(self, upper);
+            return GTessellator_addEventVertex(self, upper);
     }
 
     const float x = (y - lower->y) * edge->slope + lower->x;
@@ -226,7 +226,7 @@ static __forceinline unsigned VertexOfCommon(gfx::Tessellator* self, const gfx::
     if (chain->flags & kBeginsHere) {
         const gfx::TessPoint* lower = &self->vertices[chain->edge->lower];
         if (lower->y == y)
-            return sub_140e8e3c0(self, lower);
+            return GTessellator_addEventVertex(self, lower);
     }
     return gfx::kNoVertex;
 }

@@ -162,7 +162,7 @@ extern "C" NiObject* NiStream_ResolveLinkID(NiStream* self);  // 140ee5310
 struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
-extern "C" long long sub_140f53d80(char* self, unsigned n);
+extern "C" long long NiTArray_SetSize_53d80(char* self, unsigned n);  // 140f53d80
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_141a4ab00[];
 extern "C" char DAT_1420cf08c[];
@@ -171,7 +171,7 @@ extern "C" bool BSFixedString_IsEmpty(char* a);  // 140eb1270
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void NiTArray_NiPointer_NiTNewInterface_AddLastEmpty(void* a, void* b);  // 140f53620
 extern "C" void BSTScatterTable_BSFixedString_insert_or_assign(void* a, void* b, void* c, void* d);  // 140f52e00
-extern "C" void* sub_140f53810(unsigned int count);
+extern "C" void* NiTNewInterface_NiPointer_NiControllerSequence_Allocate(unsigned int count);  // 140f53810
 extern "C" long long NiPointer_Release_20e30(void** a1);  // 140220e30
 extern "C" void CRT_EHVectorDestructorIterator(void* arr, unsigned long long elemSize, unsigned long long count, void* dtor);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* p, unsigned long long size);  // 1415a7f50
@@ -216,7 +216,7 @@ void appendRef(char* objArg, char** srcp) {
         if (newCap != cap) {
             char** arr = 0;
             if (newCap) {
-                arr = (char**)sub_140f53810(newCap);
+                arr = (char**)NiTNewInterface_NiPointer_NiControllerSequence_Allocate(newCap);
                 for (unsigned n = 0; n < obj->unkBC; ++n) {
                     char* dst = arr[n];
                     char* src = (obj->unkB0)[n];
@@ -394,7 +394,7 @@ void NiControllerManager::LinkObject(NiStream* stream /* src: GUESS (medium) */)
     SKD_FN(140f4f420);
     this->NiTimeController::LinkObject(stream);
     unsigned count = NiStream_GetNumberOfLinkIDs(stream);  // src: GUESS (medium)
-    long long status = sub_140f53d80((char*)&this->sequenceArray, count);  // src: GUESS (low)
+    long long status = NiTArray_SetSize_53d80((char*)&this->sequenceArray, count);  // src: GUESS (low)
     if (count) {
         do {
             // one serialized sequence per iteration

@@ -30,7 +30,7 @@ struct Struct_141569470_self {
 };
 static_assert(sizeof(Struct_141569470_self) == 0x20, "Struct_141569470_self layout");
 }
-extern "C" void sub_141569cc0(void*, BSGeometry*, void*);
+extern "C" void NiTListBase_Remove(void*, BSGeometry*, void*);  // 141569cc0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned long long, unsigned, unsigned, int);  // 140ce0980
 namespace {
 // the light array of this object: entries, and the count in the block at +0x10
@@ -59,7 +59,7 @@ extern "C" void sub_141569470(Struct_141569470_self* self /* src: GUESS (low) */
     for (unsigned int i = lights.size - 1; lights.size != 0 && i >= *(unsigned int*)&self->unk18 && i != 0xffffffffu; --i) {
         Struct_141569470_entry* const entry = lights.data[i];  // src: GUESS (medium)
         if (entry->unk46 == 0) {
-            sub_141569cc0((void*)&entry->unk18[0], context, 0);
+            NiTListBase_Remove((void*)&entry->unk18[0], context, 0);
             lights.Erase(i);
         }
     }

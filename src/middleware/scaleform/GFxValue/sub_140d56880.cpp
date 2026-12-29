@@ -93,9 +93,9 @@ extern "C" long long sub_140d56880(GASFnCall* fnCall) {
         rec.z00[1] = 0;
         depth += 0x4000;
         rec.depth = depth;
-        memcpy(rec.m28, DAT_1420cd878, 16);
+        memcpy(rec.m28, GRenderer_Cxform_Identity_BlueAlpha, 16);
         rec.f4c = g_MapMenu_GetVisibleRect_float_2;
-        memcpy(rec.m18, DAT_1420cd868, 16);
+        memcpy(rec.m18, GRenderer_Cxform_Identity, 16);
         memcpy(rec.m38, g_MapMenu_GetVisibleRect_vector, 16);
         rec.f48 = g_MapMenu_GetVisibleRect_float;
         rec.f50 = 0.0f;

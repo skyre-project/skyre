@@ -65,7 +65,7 @@ extern "C" void sub_1412af690(Struct_1412af690_a1* self /* src: GUESS (medium) *
     ((void (*)(unsigned long long, unsigned long long, int*))BSPlatform_LogOperationResult_Stripped)(unk00, unk10, v10);
     void* result = BSPlatform_BSAsyncRequestMap_Find(unk00);
     if (!result) return;
-    Struct_1412af690_v5* typedRequest = (Struct_1412af690_v5*)RTDynamicCast_a97da(result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_14217e940, 0);
+    Struct_1412af690_v5* typedRequest = (Struct_1412af690_v5*)RTDynamicCast_a97da(result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
     if (typedRequest) {
         int status = BSPlatform_GetBNetResultFromError(unk10);
         char* unk80 = typedRequest->unk80;

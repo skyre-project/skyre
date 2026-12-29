@@ -49,11 +49,11 @@ struct SpinG {
 };
 }
 
-// sub_1406b7d50  name: IAnimationGraphManagerHolder::VisitOwnedRefList  // src: GUESS (confidence: low) (fetches a counted owner via vtable, locks its recursive lock, and visits each array entry until a ca)
+// sub_1406b7d50  name: IAnimationGraphManagerHolder::UpdateRagdollConstraints  // src: GUESS (confidence: medium) (runs RagdollSystemUtils::UpdateRagdollConstraints over every graph; called after moving or adding the ragdoll)
 // sub_1406b7d50 -- fetch a counted owner object through virtual +0x10(&ref); if it succeeds, under alloc-tag 0x3a and the
 // owner's recursive lock (+0xa0, thread-id owner) feed each entry of its inline/heap array (+0x48, count +0x50) to
 // sub_140556140(arg, &entry) until one returns != 1. The lock and the ref are released on exit.
-void IAnimationGraphManagerHolder::VisitOwnedRefList(void* arg /* src: GUESS (low) */) {
+void IAnimationGraphManagerHolder::UpdateRagdollConstraints_b7d50(void* arg /* src: GUESS (low) */) {
     SKD_FN(1406b7d50);  // src: GUESS (confidence: low) (read off the code: this -> IAnimationGraphManagerHolder)
     u64 idx = 0;  // src: GUESS (medium)
     Ref19 ref;  // src: GUESS (medium)

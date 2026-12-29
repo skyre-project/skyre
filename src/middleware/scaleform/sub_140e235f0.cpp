@@ -135,7 +135,7 @@ extern "C" void GCompoundShape_BeginPath_628b0(gfx::CompoundShape* self, int lef
 extern "C" void GCompoundShape_ClosePath(gfx::CompoundShape* self);  // 140e62c80: ClosePath
 extern "C" void GCompoundShape_ExpandPathBounds(const gfx::ShapePath* path, float* minX, float* minY, float* maxX, float* maxY);  // 140e62d40: ExpandPathBounds
 extern "C" void GCompoundShape_PerceiveBounds(const gfx::CompoundShape* self, float* minX, float* minY, float* maxX, float* maxY);  // 140e62fa0: PerceiveBounds
-extern "C" void sub_140e68270(GFxMeshSet* self, void* const* imageMatrices);
+extern "C" void GFxMeshSet_SetImgAdjustMatrices(GFxMeshSet* self, void* const* imageMatrices);  // 140e68270
 extern "C" void ComputeQuantizationScale(GFxMeshSet* self, const float* bounds, float unk);  // 140e68470: sets the size of the numbers of the vertices
 
 static __forceinline bool AreNineImages(Shape* self) {
@@ -227,7 +227,7 @@ static __forceinline bool AddNineImagesAsOne(Shape* self, GFxMeshSet* meshSet, g
 extern "C" void sub_140e235f0(Shape* self, GFxMeshSet* meshSet, float tolerance, DisplayContext* context, Scale9Grid* grid, float unk) {
     gfx::CompoundShape* shape = &context->meshCacheManager->originalShape->shape;
     GCompoundShape_ctor(shape);
-    sub_140e636a0(shape, tolerance);
+    GCompoundShape_SetCurveTolerance(shape, tolerance);
     shape->isNonZeroFill = (self->flags & gfx::kNonZeroFill) != 0;
     if (self->flags & gfx::kValidBounds)
         ComputeQuantizationScale(meshSet, self->bounds, unk);
@@ -256,6 +256,6 @@ extern "C" void sub_140e235f0(Shape* self, GFxMeshSet* meshSet, float tolerance,
     GCompoundShape_ctor(shape);
     if (grid && grid->numImageMatrices != 0) {
         GFxScale9GridInfo_ComputeImgAdjustMatrices(grid);
-        sub_140e68270(meshSet, &grid->imageMatrices);
+        GFxMeshSet_SetImgAdjustMatrices(meshSet, &grid->imageMatrices);
     }
 }

@@ -1,4 +1,4 @@
-// name: BSTHashMap-like lookup by 64-bit key  // src: GUESS (confidence: low) (scatter table, refcounted value release)
+// name: BSTHashMap::GetAt  // src: GUESS (confidence: medium) (hash lookup that copies the counted dependency node to the out pointer and returns whether it was found)
 // Scatter table lookup by 64-bit key, updating a smart pointer at *outVal
 #include "types/_nested.h"
 #include <stdint.h>

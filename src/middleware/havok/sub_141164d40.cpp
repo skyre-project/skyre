@@ -141,7 +141,7 @@ extern "C" bool* sub_141164d40(bool* result /* src: GUESS (high) */, const Struc
     _mm_store_ps(extentA, extent);
     _mm_store_ps(minA, aabbMin);
     _mm_store_ps(startA, rayStart);
-    _mm_store_ps(planeScaleA, _mm_mul_ps(_mm_mul_ps(invDir, extent), DAT_141a10040));
+    _mm_store_ps(planeScaleA, _mm_mul_ps(_mm_mul_ps(invDir, extent), kVec4_Inv65532));
     _mm_store_ps(planeOffsetA, _mm_mul_ps(_mm_sub_ps(aabbMin, rayStart), invDir));
 
     float tMin = 0.0f;
@@ -156,7 +156,7 @@ extern "C" bool* sub_141164d40(bool* result /* src: GUESS (high) */, const Struc
             bool culled = false;
             while ((int32_t)node < 0) {
                 const int axis = (int)(node & 3);
-                const int axisBit = DAT_1419bee50[axis];
+                const int axisBit = hkVector4Comparison_s_components[axis];
                 const uint64_t* left = (const uint64_t*)((const char*)nodePtr + ((uint32_t)node & 0x7FFFFFFC));
                 const uint64_t* right = left + 1;
                 const float planeLo = (float)(uint16_t)(node >> 32);
@@ -166,8 +166,8 @@ extern "C" bool* sub_141164d40(bool* result /* src: GUESS (high) */, const Struc
                     const float ext = extentA[axis];
                     const float mn = minA[axis];
                     const float origin = startA[axis];
-                    const bool inLeft = planeHi * DAT_141a995ec * ext + mn + kFloat_0p0001 >= origin;
-                    const bool inRight = origin >= planeLo * DAT_141a995ec * ext + mn - kFloat_0p0001;
+                    const bool inLeft = planeHi * kKdTreePlaneDequantScale * ext + mn + kFloat_0p0001 >= origin;
+                    const bool inRight = origin >= planeLo * kKdTreePlaneDequantScale * ext + mn - kFloat_0p0001;
                     if (inLeft && inRight) {
                         top->tMin = tMin;
                         top->tMax = tMax;
@@ -229,7 +229,7 @@ extern "C" bool* sub_141164d40(bool* result /* src: GUESS (high) */, const Struc
                 const Struct_141164d40_leaf* leaf = leaves + ((uint32_t)node & 0x7FFFFFFF);
                 const __m128 invZero = _mm_cmpeq_ps(zero, invDir);
                 const __m128 farFill = _mm_and_ps(invZero, kVec4_3p40282e38);
-                const __m128 quantScale = _mm_mul_ps(DAT_141a10040, extent);
+                const __m128 quantScale = _mm_mul_ps(kVec4_Inv65532, extent);
                 const __m128 maxTV = _mm_set1_ps(maxT);
                 const __m128 nearFill = _mm_and_ps(invZero, kVec4_Neg3p40282e38);
                 const __m128 invPositive = _mm_cmple_ps(zero, invDir);

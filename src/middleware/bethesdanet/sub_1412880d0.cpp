@@ -15,7 +15,7 @@ constexpr size_t kMaxSize = ~(size_t)0 / sizeof(Item);
 
 extern "C" void* MemoryManager_AllocAligned_0ec50(size_t bytes);  // 14010ec50: allocate
 extern "C" __declspec(noreturn) void std_vector_Xlen_8a790(ItemVector* self);  // _Xlength
-extern "C" void sub_1412883d0(ItemVector* self, Item* to, const Item* value);  // copies one item
+extern "C" void BSPlatform_Vccs_BundlePreviewInfo_Item_ctor(ItemVector* self, Item* to, const Item* value);  // 1412883d0: copies one item
 extern "C" void std_Uninitialized_copy_0x40(ItemVector* self, Item* first, Item* last, Item* to);  // 14128a660: moves a range
 extern "C" void std_Uninitialized_move_8a460(ItemVector* self, Item* first, Item* last, Item* to);  // 14128a460: copies a range
 extern "C" void std_vector_0x40_Change_array(ItemVector* self, Item* block, size_t size, size_t capacity);  // 141289a00: _Change_array
@@ -42,7 +42,7 @@ extern "C" Item* sub_1412880d0(ItemVector* self, Item* where, const Item* value)
     Item* constructedLast = block + position + 1;
     Item* constructedFirst = constructedLast;
     try {
-        sub_1412883d0(self, block + position, value);
+        BSPlatform_Vccs_BundlePreviewInfo_Item_ctor(self, block + position, value);
         constructedFirst = block + position;
         if (where == self->last) {
             std_Uninitialized_copy_0x40(self, self->first, self->last, block);

@@ -21,7 +21,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);
 void* GUnopenedFile::sub_140cf8ed0(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140cf8ed0);
     Struct_140cf8ed0_self* self /* src: GUESS (medium) */ = (Struct_140cf8ed0_self*)this;
-    self->unk00 = GUnopenedFile_vftable;
+    self->unk00 = GMemoryHeap_vftable;
     GLock_dtor(&self->unk98);
     if ((deleteFlags & 1) != 0)
         operator_delete_sized(self, 0xc8);

@@ -19,7 +19,7 @@ extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned lon
 extern "C" void ExtraDataList_RemoveExtra(void* self, void* a, bool b);  // 14017fa30
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
-extern "C" void sub_14017f180(void* self, void* a, int b, Opaque_14017f180_callbackArg* c);
+extern "C" void BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(void* self, void* a, int b, Opaque_14017f180_callbackArg* c);
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 
@@ -40,7 +40,7 @@ extern "C" void sub_140165fe0(Struct_140165fe0_self* self /* src: GUESS (medium)
     if (*flagPtr) {
         ExtraAttachRefChildren* found = (ExtraAttachRefChildren*)BaseExtraList_GetExtraByType(self, 0xAD);  // src: GUESS (medium)
         if (found) {
-            sub_14017f180(&found->children, flagPtr, 0, 0);
+            BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(&found->children, flagPtr, 0, 0);
             if (!found->children.next && !found->children.item) {
                 ExtraDataList_RemoveExtra(self, found, true);
             }

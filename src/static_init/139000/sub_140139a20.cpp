@@ -26,8 +26,8 @@ static inline void msvc_free_block(char* p, size_t n) {
     operator_delete_sized(q, n);
 }
 
-extern "C" void sub_14013c6e0(void* first, void* last);
+extern "C" void UI_MarkdownText_DestroyRecordRange(void* first, void* last);  // 14013c6e0
 extern "C" void sub_140139a20(void** v) {
-    sub_14013c6e0(v[0], v[1]);
+    UI_MarkdownText_DestroyRecordRange(v[0], v[1]);
     v[1] = v[0];
 }

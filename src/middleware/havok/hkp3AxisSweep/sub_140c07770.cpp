@@ -97,7 +97,7 @@ extern "C" char* sub_140c07770(hkp3AxisSweep* a1, const __m128* a2, const __m128
     __m128 scale = kVec4_1;
     __m128 maxVal = hkp3AxisSweep_MaxVal;
     __m128 bitAdd = g_hkp3AxisSweep_vector;
-    float fHighInit = DAT_141a0d850;
+    float fHighInit = kFloat_11;
     float fLow = kFloat_10;
     float fHigh = fHighInit;
     float fHalf = kFloat_0p5_copy3;

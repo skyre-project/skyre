@@ -1,4 +1,4 @@
-// name: ClearOwnedEntryArray  // src: GUESS (confidence: low) (loops 0x38-byte records, destroys owned entry via TESFullName dtor and frees it, resets count at +0x)
+// name: BSTArray<MapMarker,BSTArrayHeapAllocator>::~BSTArray  // src: GUESS (confidence: high) (destroys 0x38-byte map markers with their MapMarkerData and description; mapMarkers of MapMenu and LocalMapMenu)
 // sub_140995b10: clear a container of 0x38-byte records (release each entry), reset count at +0x10, then tail-call sub_140ce0f30.
 #include "types/_nested.h"
 #include "types/TESFullName.h"

@@ -1,4 +1,4 @@
-// name: ContentMenu_LoginStepDone  // src: GUESS (confidence: low) (clears the wait flag at +0xFE, tells the global state and goes on with sub_140572ee0)
+// name: ContentMenu::Reset  // src: GUESS (confidence: medium) (clears a flag, open requests, loaded images and login state when the mod manager menu closes)
 // Conditional flag clear at +0xFE, then sub_1405f3ce0/sub_140576940 calls and tail-jump to sub_140572ee0.
 #include "global_names.h"  // global names
 

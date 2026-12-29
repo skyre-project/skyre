@@ -21,7 +21,7 @@ struct Rec {
 struct BSStr;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src /* src: GUESS (medium) */, unsigned int reserve /* src: GUESS (low) */);  // 14010d710
-extern "C" void* sub_140ce7930(void* self, int id /* src: GUESS (low) */, void* extra3 /* src: GUESS (low) */, void* extra4 /* src: GUESS (low) */);
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id /* src: GUESS (low) */, void* extra3 /* src: GUESS (low) */, void* extra4 /* src: GUESS (low) */);  // 140ce7930
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o /* src: GUESS (medium) */);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* rec /* src: GUESS (medium) */);  // 140ce7b10
 extern "C" void* FindNamedEntry(const char* ctx /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */);  // 140a77060
@@ -36,7 +36,7 @@ struct Scratch {
 
 extern "C" unsigned* sub_140a68e60(char* table /* src: GUESS (medium) */, unsigned* outRec /* src: GUESS (high) */, void* lookupCtx /* src: GUESS (low) */) {
     // r8/r9 are dead in sub_140ce7930 (r8 overwritten, r9 only home-spilled by the "%d" formatter)
-    sub_140ce7930(outRec, -1, nullptr, nullptr);  // src: GUESS (low)
+    BSPlatform_ContentVersion_ctor(outRec, -1, nullptr, nullptr);  // src: GUESS (low)
     Struct_140a68e60_rec* rec = (Struct_140a68e60_rec*)FindNamedEntry((const char*)lookupCtx, table + 0x10);  // src: GUESS (medium)
     if (!rec)
         rec = (Struct_140a68e60_rec*)FindNamedEntry((const char*)lookupCtx, table + 0x28);

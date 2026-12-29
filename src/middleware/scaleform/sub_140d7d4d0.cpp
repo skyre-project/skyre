@@ -12,7 +12,7 @@ extern "C" GFxPlaceObjectUnpacked* sub_140d7d4d0(GFxPlaceObjectUnpacked* self, c
     *(void**)self = DAT_141a2df90;
     GMemoryHeap* g = GMemory_pGlobalHeap;
     g->vtbl->Free(g, self->Pos_Filters);
-    *(void**)self = DAT_141a28d18;
+    *(void**)self = GASExecuteTag_vftable;
     if ((a2 & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x68);
     return self;

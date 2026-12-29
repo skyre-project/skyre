@@ -1,4 +1,4 @@
-// name: NiGeometryData::AppendVertexPair  // src: GUESS (confidence: low) (appends two 12-byte positions, two 16-byte entries and two flags, bumps count by 2, swaps a refcount)
+// name: BSNiLinesConstructor::AddLine  // src: LE_MAP (matched by reading the code, confidence: high: appends two points, one colour and strip flags to BSGeometryConstructor's linesConstructor; flushes when full; LE map name)
 // Appends two 12-byte records, two 16-byte entries and two flag bytes to a table, bumping the count by 2; swaps a refcounted object at +0x128 when the count overflows 0xFFFF.
 #include "types/Struct_14158f5b0.h"
 #include "types/BSShaderResourceManager.h"
@@ -17,12 +17,12 @@ struct Struct_14158f5b0_table {
 static_assert(sizeof(Struct_14158f5b0_table) == 0x20, "Struct_14158f5b0_table layout");
 }
 
-extern "C" unsigned long long sub_14158f9d0(void*);
+extern "C" unsigned long long BSNiLinesConstructor_CreateGeometry(void*);  // 14158f9d0
 extern "C" void* DAT_14331d7c0;
 
 extern "C" __int64 sub_14158f5b0(Struct_14158f5b0_table* table /* src: GUESS (medium) */, int* rec12a /* src: GUESS (medium) */, int* rec12b /* src: GUESS (medium) */, __m128* entry16 /* src: GUESS (medium) */) {
     if (*(unsigned int*)table + 2 > 0xFFFF) {
-        Struct_14158f5b0* owner = (Struct_14158f5b0*)sub_14158f9d0(table);  // src: GUESS (medium)
+        Struct_14158f5b0* owner = (Struct_14158f5b0*)BSNiLinesConstructor_CreateGeometry(table);  // src: GUESS (medium)
         if (owner) {
             BSShaderResourceManager* obj = (BSShaderResourceManager*)IRendererResourceManager_pInstance;
             char* iface = ((char* (*)(void*, bool))(*(BSShaderResourceManager_vtbl**)(obj))->vf20)(obj, true);  // src: GUESS (low)

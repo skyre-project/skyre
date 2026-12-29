@@ -22,12 +22,12 @@ static_assert(sizeof(Struct_1406b7e60_container) == 0xA8, "Struct_1406b7e60_cont
 }
 extern "C" unsigned long long RagdollSystemUtils_SetPhysicsWorldFunctor_call(void*, void*);  // 140556020
 
-// sub_1406b7e60  name: Actor::VisitCountedContainerElements  // src: GUESS (confidence: low) (fetches a counted container via vslot 2, locks it, walks elements calling visitor while it returns 1)
+// sub_1406b7e60  name: IAnimationGraphManagerHolder::SetRagdollPhysicsWorld  // src: GUESS (confidence: medium) (runs RagdollSystemUtils::SetPhysicsWorldFunctor over every graph; callers pass the cell's bhkWorld)
 // sub_1406b7e60 -- fetch a counted container via virtual slot 2 (this, &out); if present, under
 // alloc tag 0x3a and the container's lock (+0xa0) feed each element of its array (count at +0x50,
 // data inline at +0x48 when +0x40 < 0 else pointed to) to sub_140556020(arg, &elem) while it
 // keeps returning 1. The counted ref is released at scope exit.
-void IAnimationGraphManagerHolder::VisitCountedContainerElements(Struct_140556020* visitor /* src: GUESS (low) */) {
+void IAnimationGraphManagerHolder::SetRagdollPhysicsWorld(Struct_140556020* visitor /* src: GUESS (low) */) {
     SKD_FN(1406b7e60);
     Ref8 ref;  // src: GUESS (medium) counted handle filled by slot 2
     ref.p = 0;

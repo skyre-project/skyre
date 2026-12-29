@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db48b0: constructs object at a1 (vtables, sub-objects, refcounted slot at +0x30), returns a1.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140db48b0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -75,9 +76,9 @@ extern "C" char* sub_140db48b0(Struct_140db48b0_a1* self, long long* stringConte
     char flags;
 
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = DAT_141a33800;
+    self->unk00 = GASNumberObject_vftable;
     self->unk68 = 0;
-    self->unk20 = DAT_141a33848;
+    self->unk20 = GASNumberObject_vftable_GASObjectInterface;
     GStringLH_ctor_fd1b0((char*)&self->unk70);
     if (self->unk30 == 0) {
         unk20 = (long long)self->unk20;
@@ -105,9 +106,9 @@ extern "C" char* sub_140db48b0(Struct_140db48b0_a1* self, long long* stringConte
     self->unk98 = 0;
     self->unkA0 = 0;
     self->unkB0 = 0;
-    self->unk00 = DAT_141a338f0;
-    self->unk20 = DAT_141a33938;
-    self->unk78 = DAT_141a339e0;
+    self->unk00 = GASPrototype_GASNumberObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASNumberObject_GASEnvironment_vftable_20;
+    self->unk78 = GASPrototype_GASNumberObject_GASEnvironment_vftable_78;
     GASObject_SetConstMemberRaw((char*)&self->unk78, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a339e8;

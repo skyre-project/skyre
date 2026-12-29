@@ -21,7 +21,7 @@ extern "C" void EmptyFunction_66a90(void*, bool);  // 140a66a90
 struct Struct_141169d20;
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* lookupKey);  // 141169530
-extern "C" bool sub_141169810(UI* self);
+extern "C" bool UI_IsOnlyCustomRendering(UI* self);  // 141169810
 extern "C" void* DAT_1432113e8;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_1431a5720;
@@ -57,7 +57,7 @@ void KinectMenu::UpdateDisabledState() {
             EmptyFunction_66a90(g_MainInitializeAfterDataLoad_ptr, true);
             return;
         }
-        bool wasSet = sub_141169810((UI*)UI_pInstance) != 0;  // src: GUESS (low)
+        bool wasSet = UI_IsOnlyCustomRendering((UI*)UI_pInstance) != 0;  // src: GUESS (low)
         void* movie = this->uiMovie;  // src: GUESS (high)
         // vfunc slot 8 on the movie object: show/enable
         ((GFxMovieView*)movie)->vtbl->SetVisible((GFxMovieView*)movie, true);  // class: GUESS (confidence: medium) (read, not recorded)

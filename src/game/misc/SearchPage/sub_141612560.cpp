@@ -101,9 +101,9 @@ static_assert(sizeof(Struct_141612560_self) == 0xE8, "Struct_141612560_self layo
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" void sub_1415e6c50(void* self, void* arg);
+extern "C" void UI_bottomBar_Initialize(void* self, void* arg);  // 1415e6c50
 extern "C" void* UI_bottomBar_ctor(char* self, void* parent);  // 1415e6cf0
-extern "C" void sub_1415e7770(char* a, unsigned char b);
+extern "C" void UI_element_SetVisible(char* a, unsigned char b);  // 1415e7770
 extern "C" void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);  // 1415e7a50
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 extern "C" void MissingContent_SetupUI(void* self, void* arg);  // 141621fb0
@@ -222,7 +222,7 @@ extern "C" void sub_141612560(Struct_141612560_self* self /* src: GUESS (medium)
 
     Obj90* panel = new Obj90(((char*)self));  // src: GUESS (medium)
     self->unk58 = panel;
-    sub_1415e6c50(panel, parent);
+    UI_bottomBar_Initialize(panel, parent);
     (*(void (**)(char*))(self->unk00)->unk88)((char*)self);
 
     MissingContent* content = new MissingContent();  // src: GUESS (medium)

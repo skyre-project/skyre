@@ -103,7 +103,7 @@ extern "C" void** sub_141321280(void** object /* src: GUESS (low) */, unsigned l
         (*(void (**)(void*, void*))(*(char**)a4 + 0x18))(a4, &s.v20);
         ((Struct_141321280_v20*)s.v20)->unk19E8 = a2;
         bnet_UserRegistry_Find((Out*)&s.v22, a2);
-        if (DAT_143358f98 == s.v22.lo) {
+        if (g_bnet_Account_NoSession == s.v22.lo) {
             bnet_MakeOperation_AndQueueCallback_1f0b0((Proxy*)object, 0x3000000000000LL, &s.v20);
         } else {
             long long network = *(long long*)((char*)bnet_GetGlobalContext() + 0x1a70);

@@ -61,7 +61,7 @@ struct BSStr {
 };
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
-extern "C" void* sub_1406041b0(void* a1, const char* a2);
+extern "C" void* GetCreationClubContentId(void* a1, const char* a2);  // 1406041b0
 extern "C" void BSPlatform_PopulateContentIDsAndResolve_Thunk(__int64 aw1);  // 14060b760
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" char DAT_141b58020;
@@ -95,7 +95,7 @@ struct RawItemData {
     BSStr s2;
 
     __forceinline RawItemData(const char* key) {
-        sub_1406041b0(this, key);
+        GetCreationClubContentId(this, key);
     }
     __forceinline ~RawItemData() {
         BSPlatform_ContentId_dtor((char*)this);
@@ -134,10 +134,10 @@ extern "C" void TESFile_AddToDataHandler(char* a1);  // 1401cc730
 extern "C" void TESFile_StartGroup(char* a1, int a2);  // 1401cc840
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
 extern "C" bool IsPluginFileExtension(const char* a1);  // 14060ba90
-extern "C" bool sub_14060bb10(const char* p);
+extern "C" bool BSPlatform_IsCreationClubFile(const char* p);  // 14060bb10
 extern "C" long long sub_140a683f0(char* a1, void* a2, unsigned char a3, unsigned char a4);
 extern "C" unsigned int sub_140a68fd0(char* self, Rec_140608d30* a2);
-extern "C" __int64 sub_140a69070(char* a1, char* a2);
+extern "C" __int64 IsContentEnabled(char* a1, char* a2);  // 140a69070
 extern "C" void sub_140a6a3a0(void* a1, const Rec_140608d30* a2, const Rec_140608d30* a3, void* a4, InputArray* a5, char a6);
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
@@ -331,7 +331,7 @@ unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* 
     unsigned int val16 = 0;
     if (hasObj) {
         Rec_140608d30 tr;
-        sub_140a69070(g_Main_Init_ptr, (char*)((Rec_140608d30 * (*)(Rec_140608d30 * dst, const Rec_140608d30* src)) BSPlatform_ContentId_ContentId_Copy)(&tr, srcRec));
+        IsContentEnabled(g_Main_Init_ptr, (char*)((Rec_140608d30 * (*)(Rec_140608d30 * dst, const Rec_140608d30* src)) BSPlatform_ContentId_ContentId_Copy)(&tr, srcRec));
         sub_140a68fd0(g_Main_Init_ptr, ((Rec_140608d30 * (*)(Rec_140608d30 * dst, const Rec_140608d30* src)) BSPlatform_ContentId_ContentId_Copy)(&tr, srcRec));
         val16 = sub_140a68fd0(g_Main_Init_ptr, ((Rec_140608d30 * (*)(Rec_140608d30 * dst, const Rec_140608d30* src)) BSPlatform_ContentId_ContentId_Copy)(&tr, srcRec));
     }
@@ -424,7 +424,7 @@ unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* 
 
         sub_140a6a3a0(g_Main_Init_ptr, srcRec, (const Rec_140608d30*)extra, ctx, inputs, flag);
 
-        bool isB = sub_14060bb10(entry->s0);
+        bool isB = BSPlatform_IsCreationClubFile(entry->s0);
         IAllocatorFunctor fn;
         fn.vftable = &vtbl_1417e16e8;
         if (isB) {

@@ -122,7 +122,7 @@ extern "C" unsigned TES_GetLODMult(void* form);  // 1401aa120
 extern "C" int TESObject_GetScaledModelFileName(TESForm* form, TESObjectREFR* ref, char* outName);  // 1402760a0
 extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(void* node, void* transform, void* extra, float scale);  // 141533d80
 extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* p, unsigned id, bool flag);  // 1414e7ef0
-extern "C" void sub_140279200(TESObjectREFR* ref, void** handle);
+extern "C" void TESObjectREFR_SetModelHandle(TESObjectREFR* ref, void** handle);  // 140279200
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* dst, unsigned long long n, const char* src);
 extern "C" __declspec(dllimport) int __cdecl strcat_s(char* dst, unsigned long long n, const char* src);
@@ -436,7 +436,7 @@ char* TESObject::LoadGraphics(TESObjectREFR* ref /* src: GUESS (high) */) {
     }
 
     if (ref)
-        sub_140279200(ref, (void**)&handle);
+        TESObjectREFR_SetModelHandle(ref, (void**)&handle);
     NiPointer_Release_9adc0((char**)&handle);
     *tlsSlot = oldTag;
     return (char*)node;

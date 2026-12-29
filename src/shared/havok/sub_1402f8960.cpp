@@ -78,7 +78,7 @@ extern "C" char DAT_1433379f0[];
 extern "C" char DAT_1433377f8[];
 extern "C" float DAT_141b5be28;  // 1.0f
 extern "C" void* bhkCollisionObject_func(void* o);  // 1402fa190
-extern "C" void* sub_1402fa1f0(bhkRefObject* o);
+extern "C" void* bhkWorldObject_GetShape(bhkRefObject* o);  // 1402fa1f0
 extern "C" BSDismemberSkinInstance* NiDynamicCast(void* table, BSDismemberSkinInstance* key);  // 1402163f0
 extern "C" void NiTransform_ToHavokMatrix(void* xf, void* pos);  // 1402fa390
 extern "C" bool sub_141088ce0(bhkRefObject* table, void* obj, void* xf, void* out);
@@ -122,7 +122,7 @@ extern "C" unsigned long long sub_1402f8960(Struct_1402f8960_query* query /* src
         }
     }
 
-    BSDismemberSkinInstance* key = (BSDismemberSkinInstance*)sub_1402fa1f0(owner);  // src: GUESS (medium)
+    BSDismemberSkinInstance* key = (BSDismemberSkinInstance*)bhkWorldObject_GetShape(owner);  // src: GUESS (medium)
     if (!key)
         return 0;
     bhkRefObject* table = (bhkRefObject*)NiDynamicCast(g_bhkClosestHit_SelectCandidate_data, key);  // src: GUESS (medium)

@@ -15,7 +15,7 @@ extern "C" unsigned char BSPathingLocation_HasNavMeshData(void* a);  // 1411b708
 extern "C" void CombatPathBuilderOpen_BuildDetailedPath(void* a);  // 1408e18b0
 extern "C" bool CombatRayCastPath_GetResult(void* a, void* b);  // 1408de880
 extern "C" unsigned char CombatPathBuilder_FindCloseEdges(void* a, void* b, float f, void* out);  // 1408def00
-extern "C" bool sub_1408de410(void* a, const void* b, void* out);
+extern "C" bool CombatRayCastPath_BuildPath_de410(void* a, const void* b, void* out);  // 1408de410
 namespace {
 struct V3 {
     unsigned long long lo;
@@ -81,7 +81,7 @@ void CombatPathBuilderOpen::Update() {
     scrapHead.n = 0;
     ScrapGuard& g = sa.g;  // src: GUESS (medium) size block guard
     if (CombatPathBuilder_FindCloseEdges(this, &this->startLocation[0], *(float*)fCombatPathingStartRayCastPathDistance, &sa)) {
-        unsigned char res = sub_1408de410(&this->rayCastPathRequest, &this->startLocation[0], &sa);  // src: GUESS (low) call result
+        unsigned char res = CombatRayCastPath_BuildPath_de410(&this->rayCastPathRequest, &this->startLocation[0], &sa);  // src: GUESS (low) call result
         this->state = 2 - (res != 0);
     } else {
         this->state = 4;

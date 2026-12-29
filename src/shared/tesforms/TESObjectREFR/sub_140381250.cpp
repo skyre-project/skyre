@@ -79,7 +79,7 @@ extern "C" const char* Actor_GetRaceFullName(char* a1);  // 140676760
 extern "C" int TESObjectREFR_GetGoldAmount(char* p1);  // 14068be50
 extern "C" float ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
 extern "C" unsigned char BSTimer_SetGlobalTimeMultiplier(char* self, float scale, bool force);  // 140ce3970
-extern "C" BSWin32AwardsSystemUtility* sub_14159a840(void);
+extern "C" BSWin32AwardsSystemUtility* BSWin32AwardsSystemUtility_QInstance(void);  // 14159a840
 
 extern "C" void* DAT_1431dfb70;
 extern "C" PlayerCharacter* DAT_143230778;
@@ -265,7 +265,7 @@ extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
     if (FindSubstrCI("award", 6, buf1)) {
         if (strlen(buf2) != 0) {
             int id = atoi(buf2);
-            BSWin32AwardsSystemUtility* mgr = sub_14159a840();
+            BSWin32AwardsSystemUtility* mgr = BSWin32AwardsSystemUtility_QInstance();
             mgr->DoUnlockAward(id);
         }
         return 1;

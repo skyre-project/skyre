@@ -2,6 +2,7 @@
 // Constructs a loader that opens files, unpacks zlib data and reads JPEG images with the caller's objects; each may be null.
 #include "types/GFxLoader.h"
 #include "gfx_object.h"
+#include "global_names.h"
 
 namespace {
 struct LoaderConfig {  // GFxLoader::LoaderConfig
@@ -27,7 +28,7 @@ static __forceinline void* AddReference(void* const* pointer) {
 extern "C" GFxLoader* sub_140df24a0(GFxLoader* self, void* const* fileOpener, void* const* zlibSupport, void* const* jpegSupport) {
     LoaderConfig config;
     config.flags = 0;
-    self->__vftable = DAT_141a3bce0;
+    self->__vftable = GFxLoader_vftable;
     config.fileOpener = AddReference(fileOpener);
     config.zlibSupport = AddReference(zlibSupport);
     config.jpegSupport = AddReference(jpegSupport);

@@ -3,10 +3,10 @@
 #include "types/MiscStatIncrementer.h"
 #include "types/BSTEventSource.h"
 struct MiscStatIncrementer;
-extern "C" char* sub_140986760(MiscStatIncrementer* a1);
+extern "C" char* TimesTrained_QEventSource(MiscStatIncrementer* a1);  // 140986760
 extern "C" __int64 sub_140986850(BSTEventSource* a1, __int64 a2);
 
 extern "C" __int64 sub_140985330(MiscStatIncrementer* incrementer /* src: GUESS (medium) */) {
-    BSTEventSource* eventSource = (BSTEventSource*)sub_140986760(incrementer);  // src: GUESS (confidence: medium)
+    BSTEventSource* eventSource = (BSTEventSource*)TimesTrained_QEventSource(incrementer);  // src: GUESS (confidence: medium)
     return sub_140986850(eventSource, (__int64)incrementer);
 }

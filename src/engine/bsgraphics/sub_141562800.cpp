@@ -1,4 +1,4 @@
-// name: LoadCountedRecords  // src: GUESS (confidence: low) (reads two counts from a stream, then loops calling two per-record helpers)
+// name: BSShaderPackageManager::LoadShadersFromStream  // src: GUESS (confidence: high) (reads two counts, creates that many vertex and pixel shaders into the tables; called on the package manager)
 // Loops over two counts read via sub_140fe45a0, calling sub_141562d10 and sub_141562db0.
 #include "types/Struct_141562af0.h"
 #include "types/BSIStream.h"
@@ -6,7 +6,7 @@
 
 extern "C" unsigned int BSIOStreamTraits_Read(void* s, void* a, unsigned int b);  // 140fe45a0
 extern "C" __int64 sub_141562d10(Struct_141562af0* a, BSIStream* b, __int64 c);
-extern "C" __int64 sub_141562db0(Struct_141562af0* a, __int64 b, __int64 c, __int64 d);
+extern "C" __int64 BSShaderPackageManager_LoadPixelShader(Struct_141562af0* a, __int64 b, __int64 c, __int64 d);  // 141562db0
 
 // Signature has four arguments; firstCount and secondCount are read into locals, not parameters.
 extern "C" __int64 sub_141562800(Struct_141562af0* self /* src: GUESS (low) */, BSIStream* reader /* src: GUESS (low) */, __int64 ctx /* src: GUESS (low) */, __int64 arg4 /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: self -> Struct_141562af0)
@@ -23,7 +23,7 @@ extern "C" __int64 sub_141562800(Struct_141562af0* self /* src: GUESS (low) */, 
         result = sub_141562d10(self, reader, ctx);
     if (secondCount) {
         do {
-            result = sub_141562db0(self, (__int64)reader, (__int64)self + 8, arg4);
+            result = BSShaderPackageManager_LoadPixelShader(self, (__int64)reader, (__int64)self + 8, arg4);
             ++secondIndex;
         } while (secondIndex < secondCount);
     }

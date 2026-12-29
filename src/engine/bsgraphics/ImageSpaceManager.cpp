@@ -60,7 +60,7 @@ extern "C" char DAT_1433d40a8[];
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock /* src: GUESS (medium) */);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p /* src: GUESS (medium) */);  // 140ce3510
 extern "C" unsigned int sub_141536f50(char* a /* src: GUESS (low) */);
-extern "C" void sub_141536f80(void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);
+extern "C" void ImageSpaceData_SetBaseData(void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 141536f80
 namespace {
 struct LockGuard {
     char* lock;
@@ -1144,7 +1144,7 @@ void ImageSpaceManager::ResetToBaseData() {
     Opaque_1414eec10_target* target = (Opaque_1414eec10_target*)this->overrideBaseData;  // src: GUESS (low)
     if (!target)
         target = (Opaque_1414eec10_target*)this->currentBaseData;
-    sub_141536f80(&(this->data.baseData.hdr.eyeAdaptSpeed), target);
+    ImageSpaceData_SetBaseData(&(this->data.baseData.hdr.eyeAdaptSpeed), target);
     sub_141536f50((char*)&(this->data.baseData.hdr.eyeAdaptSpeed));
 }
 
@@ -1490,7 +1490,7 @@ unsigned ImageSpaceManager::Initialize() {
             long long fallbackValue = (long long)this->overrideBaseData;  // src: GUESS (low) (value passed to sub_141536f80)
             if (!fallbackValue)
                 fallbackValue = (long long)*(void**)&this->currentBaseData;
-            ((void (*)(void* p, const void* v))sub_141536f80)(&this->data, (const void*)fallbackValue);
+            ((void (*)(void* p, const void* v))ImageSpaceData_SetBaseData)(&this->data, (const void*)fallbackValue);
             ((unsigned int (*)(void* p))sub_141536f50)(&this->data);
         }
         ((*(long long*)&this->rect)) = -1;

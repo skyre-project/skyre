@@ -1,4 +1,4 @@
-// name: CreateStaticInitRecord  // src: GUESS (confidence: low) (allocates via sub_140125d90, inits fields, copies from a3, cleanup and rethrow on exception)
+// name: std::_Tree::_Buynode  // src: GUESS (confidence: high) (allocates and links a node of a second map type and constructs its key and value)
 // sub_140125820: allocate-and-init record via sub_140125d90/sub_14010cbc0, zero +0x40, return record; cleanup+rethrow on EH.
 #include <stdint.h>
 

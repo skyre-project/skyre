@@ -1,4 +1,4 @@
-// name: ClearLinkedNodes  // src: GUESS (confidence: low) (recursively frees child nodes at list[1], clears head and count, called from MenuTopicManager destru)
+// name: BSSimpleList::~BSSimpleList  // src: GUESS (confidence: high) (Destroys and frees each following 16-byte node and clears the item; MenuTopicManager's destructor runs it on dialogueList)
 // Recursive teardown of a singly linked list at a1+8: unlink each node, free children with size 0x10, clear head.
 struct Opaque_1405f2130_ret;
 

@@ -266,7 +266,7 @@ extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" float TESForm_GetTemperedFormSkillAdvanceAmount(void* a1, float a2, float a3);  // 140421960
 extern "C" void* BGSCraftItemEvent_ctor(void* a1, TESObjectREFR* a2, long long a3, long long a4);  // 140530710
-extern "C" int sub_1409242d0(BSTEventSource* a1, void* a2);
+extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* a1, void* a2);  // 1409242d0
 extern "C" void UIUtils_PlayMenuSound_920a0(Struct_1401bb0c0* arg);  // 1409920a0
 extern "C" void InventoryChanges_SetHealthOnItem(void* a1, void* a2, ExtraDataList* a3, float a4);  // 14023ee00
 extern "C" unsigned int sub_14025e640(void* a1, unsigned int a2);
@@ -494,7 +494,7 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" float* DAT_1420770b0;
 extern "C" float InventoryEntryData_GetMaxHealthPercent(char* p1);  // 1402287c0
-extern "C" bool sub_14025e420(char* a1);
+extern "C" bool BGSConstructibleObject_PlayerHasRequiredItems(char* a1);  // 14025e420
 struct TESObjectREFR;
 extern "C" char BGSConstructibleObject_PlayerPassesConditions(char* a1);  // 14025e600
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
@@ -815,7 +815,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     itemEvent.unk8 = 0;
     itemEvent.unkA = 0;
     BSTEventSource* eventSource = (BSTEventSource*)ItemCrafted_GetEventSource();  // src: GUESS (medium)
-    sub_1409242d0(eventSource, &itemEvent);
+    BSTEventSource_ItemCrafted_Event_Notify(eventSource, &itemEvent);
 
     CraftingSubMenus_SmithingMenu_RefreshItemList(self);
 
@@ -995,7 +995,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
 
         ((Struct_1409217e0_DAT_143230778*)g_pPlayer)->unkBA8 = entry;
         slot->unk18 = InventoryEntryData_GetMaxHealthPercent((char*)slot->unk00);
-        slot->unk28 = sub_14025e420((char*)slot->unk10);
+        slot->unk28 = BGSConstructibleObject_PlayerHasRequiredItems((char*)slot->unk10);
         slot->unk29 = BGSConstructibleObject_PlayerPassesConditions((char*)slot->unk10);
 
         ActorValueOwner* avOwner = (ActorValueOwner*)((Struct_1409217e0_DAT_143230778*)g_pPlayer)->unkB8;  // src: GUESS (confidence: low) (read off the code: avOwner -> ActorValueOwner)

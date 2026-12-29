@@ -1,4 +1,4 @@
-// name: DispatchPackedRequest  // src: GUESS (confidence: low) (packs key, payload, flags into a 3-element vector, then calls DAT_14369ae98 with handle and the vect)
+// name: RequestMarketplaceCategoryItems  // src: GUESS (confidence: medium) (sends the category's own request event with its key, name and the number of items wanted)
 // Builds a 3-element int64 vector {a1, a2, a3}, forwards it to the callback in DAT_14369ae98 together with a4,
 // then frees the vector storage (MSVC std::vector<long long> big-block deallocation: sized free, with the
 // aligned-allocation header check for blocks >= 0x1000).

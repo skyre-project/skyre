@@ -1,4 +1,4 @@
-// name: GArrayDataBase<GFxMeshSet_StyleRecord0x14>::Reserve  // src: GUESS (confidence: low) (allocates, moves or frees the block of 0x14-byte elements for a new capacity)
+// name: GArrayDataBase<GFxMeshSet::MeshSubShape>::Reserve  // src: GUESS (confidence: high) (0x14-byte items; the mesh set's shape and stroke functions grow their Shapes array with it)
 // sub_140e67c30 -- GArray<T> capacity setter for 0x14-byte elements ({data at +0, capacity at +0x10}); a2 = heap owner,
 // a3 = requested count (rounded up to a multiple of 4). Global allocator: +0x58 realloc, +0x60 free, +0x70 alloc(owner, size, &flags).
 #include "types/GMemoryHeap.h"

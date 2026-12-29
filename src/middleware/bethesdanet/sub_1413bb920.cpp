@@ -60,7 +60,7 @@ extern "C" void* sub_1413bb920(void* a1, void* a2, void** a3) {
         arg = &url->unk20;
     }
     CALL(bnet_Request_ctor_d39a0(self, 1, arg, 0, 0, 0));
-    *(void**)self = DAT_141af2038;
+    *(void**)self = bnet_HttpRequest_void_t_vftable;
     CALL(JsonWriter_ctor_ffec0(self + 0x21fb8));
     ((Struct_1413bb920_self*)self)->unk23028 = a3[0];
     ((Struct_1413bb920_self*)self)->unk23030 = a3[1];

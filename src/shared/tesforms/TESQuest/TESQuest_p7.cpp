@@ -191,7 +191,7 @@ Struct_14038ce30* TESQuest::GetTopicArray(int index /* src: GUESS (medium) */, B
     return (Struct_14038ce30*)node->unk08;  // src: GUESS (low)
 }
 
-// sub_1403d3220  name: TESQuest::FindEntryByKey  // src: GUESS (confidence: low) (linear scan of pointer array at +0x58 comparing 64-bit key; returns first match)
+// sub_1403d3220  name: TESQuest::GetAlias  // src: LE_MAP (matched by reading the code, confidence: high: searches alias array by alias name string; LE map has this overload right after GetAlias by ID)
 // sub_1403d3220: finds an entry in the array at +0x58 matching the 64-bit key at *a2
 void* TESQuest::FindEntryByKey(const u64* key) {
     SKD_FN(1403d3220);

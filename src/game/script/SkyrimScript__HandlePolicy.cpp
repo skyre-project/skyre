@@ -47,7 +47,7 @@ extern "C" void BGSDynamicPersistenceManager_ProcessPendingReferences(void* self
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" unsigned char BSTHashMap_Erase_bbb20(void* a1, unsigned long long* a2);  // 1409bbb20
 extern "C" bool ScatterTable_Insert_bb160(void* self, const uint64_t* key, const uint8_t* val);  // 1409bb160
-extern "C" void sub_1409bb380(char* self);
+extern "C" void BSTHashMap_unsigned_int64_bool_dtor(char* self);  // 1409bb380
 extern "C" char DAT_1420bca00[];
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -179,7 +179,7 @@ unsigned SkyrimScript__HandlePolicy::DrainPendingTable() {
         }
         ReleaseGuard(guardB);
     }
-    sub_1409bb380((char*)&L);
+    BSTHashMap_unsigned_int64_bool_dtor((char*)&L);
     core1_tlsAllocTag = savedTag;
     return savedTag;
 }

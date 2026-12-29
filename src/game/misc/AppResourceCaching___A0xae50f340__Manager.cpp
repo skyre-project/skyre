@@ -40,7 +40,7 @@ extern "C" void* DAT_143230100;
 extern "C" void BSResource_UnregisterNameFoundEventSink(char* a);  // 140ecf260
 extern "C" void sub_140ecf7b0(char* a);
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
-extern "C" void sub_14063e1e0(void* a, char* b);
+extern "C" void BSTEventSource_RemoveEventSink(void* a, char* b);  // 14063e1e0
 extern "C" void sub_14063c660(char* a);
 extern "C" void BSResourceEntryArray_Clear_3c8a0(char* a);  // 14063c8a0
 extern "C" void BSResource_EntryDB_Clear_3c7e0(char* a);  // 14063c7e0
@@ -59,7 +59,7 @@ AppResourceCaching___A0xae50f340__Manager* AppResourceCaching___A0xae50f340__Man
     if (this->enabled) {
         sub_140ecf7b0((char*)this);  // src: GUESS (low)
         BSResource_UnregisterNameFoundEventSink((char*)&this->__vftable_BSTEventSink);  // src: GUESS (low)
-        sub_14063e1e0(TESDataHandlerPostBuildFileListS_pInstance, (char*)&this->__vftable_BSTEventSink_10);  // src: GUESS (low)
+        BSTEventSource_RemoveEventSink(TESDataHandlerPostBuildFileListS_pInstance, (char*)&this->__vftable_BSTEventSink_10);  // src: GUESS (low)
     }
     Struct_14063cd20_owner* owner = (Struct_14063cd20_owner*)this->task;  // src: GUESS (low) (refcounted member at 0x110)
     // drop one reference; destroy the object when this was the last one

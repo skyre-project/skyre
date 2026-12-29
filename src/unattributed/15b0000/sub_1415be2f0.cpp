@@ -9,7 +9,7 @@ struct BSStr {
     unsigned len;
 };
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" long long sub_1415becb0(void* self);
+extern "C" long long FindMarketplaceCollection(void* self);  // 1415becb0
 extern "C" NamedObjectRecord* GetOrCreateNamedRecord(void* self);  // 1415be800
 extern "C" char DAT_141b58020[];
 
@@ -22,7 +22,7 @@ extern "C" void* sub_1415be2f0(NamedObjectRecord* self /* src: GUESS (medium) */
     key.data = 0;
     key.len = 0;
     BSString_Set_0d710(&key, text, 0);
-    Opaque_1415be2f0_found* found = (Opaque_1415be2f0_found*)(sub_1415becb0(&key));  // src: GUESS (medium)
+    Opaque_1415be2f0_found* found = (Opaque_1415be2f0_found*)(FindMarketplaceCollection(&key));  // src: GUESS (medium)
     if (!found) {
         // Not found: rebuild the key from the same source and create the object.
         const char* name = (char*)self->name;  // src: GUESS (medium)

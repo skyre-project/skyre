@@ -30,7 +30,7 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_ae2a0(void* self);  // 1413ae2a0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
-extern "C" void sub_1413d45f0(void* self, const char* name);
+extern "C" void bnet_Request_AddMaskedResponseField(void* self, const char* name);  // 1413d45f0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
 
@@ -52,7 +52,7 @@ struct RefRel {
 
 extern "C" char* sub_1413addd0(Struct_14134dc00* self, void** a2, void** a3) {
     bnet_Request_ctor_d39a0(self, 1, DAT_1420d6090, 0, 0, 1);
-    self->unk00 = DAT_141b03ee8;
+    self->unk00 = bnet_Account_AccountInfoRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = *a3;
     self->unk23030 = a3[1];
@@ -63,16 +63,16 @@ extern "C" char* sub_1413addd0(Struct_14134dc00* self, void** a2, void** a3) {
     const wchar_t* v11 = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&v11);
     self->unk00 = DAT_141b03f70;
-    sub_1413d45f0(self, str_firstName);
-    sub_1413d45f0(self, str_lastName);
-    sub_1413d45f0(self, str_loginUsername);
-    sub_1413d45f0(self, str_id);
-    sub_1413d45f0(self, str_mergeTarget);
-    sub_1413d45f0(self, str_username);
-    sub_1413d45f0(self, str_emailAddress);
-    sub_1413d45f0(self, str_serviceEmail);
-    sub_1413d45f0(self, str_externalAccountId);
-    sub_1413d45f0(self, str_externalSecondaryId);
+    bnet_Request_AddMaskedResponseField(self, str_firstName);
+    bnet_Request_AddMaskedResponseField(self, str_lastName);
+    bnet_Request_AddMaskedResponseField(self, str_loginUsername);
+    bnet_Request_AddMaskedResponseField(self, str_id);
+    bnet_Request_AddMaskedResponseField(self, str_mergeTarget);
+    bnet_Request_AddMaskedResponseField(self, str_username);
+    bnet_Request_AddMaskedResponseField(self, str_emailAddress);
+    bnet_Request_AddMaskedResponseField(self, str_serviceEmail);
+    bnet_Request_AddMaskedResponseField(self, str_externalAccountId);
+    bnet_Request_AddMaskedResponseField(self, str_externalSecondaryId);
     bnet_Request_AddStandardHeaders(self);
     SP sp = {0, 0};
     volatile long* c = (volatile long*)a2[1];

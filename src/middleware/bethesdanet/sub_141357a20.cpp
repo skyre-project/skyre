@@ -49,7 +49,7 @@ extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14
 extern "C" void* bnet_Mods_MediaInfo_ctor(char* a1);  // 14134ddb0
 extern "C" void* bnet_Mods_DeleteContentResponse(char* a1);  // 14134f2d0
 extern "C" char* std_vector_ctor_4f4c0(char* a);  // 14134f4c0
-extern "C" char* bnet_ContentDetails_ctor(char* a1);  // 14134f4e0
+extern "C" char* bnet_Mods_ContentBase_ctor(char* a1);  // 14134f4e0
 extern "C" void* bnet_Mods_ContentRequest_StoreErrorMessage(unsigned long long* a1, char* a2);  // 141350950
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
@@ -78,7 +78,7 @@ struct MidMember {
 struct ContentBase {
     char data[0x5750];
     __forceinline ContentBase() {
-        bnet_ContentDetails_ctor(reinterpret_cast<char*>(this));
+        bnet_Mods_ContentBase_ctor(reinterpret_cast<char*>(this));
     }
     __forceinline ~ContentBase() {
         bnet_Mods_DeleteContentResponse(reinterpret_cast<char*>(this));
@@ -164,11 +164,11 @@ extern "C" unsigned long long* sub_141357a20(unsigned long long* a1, unsigned lo
         if (FindJsonMemberDefault(jsonRoot, "platform.response", &respNode)) {
             (*reinterpret_cast<void (**)(unsigned long long*, const char*)>(*a1 + 0x30))(
                 a1, "\"platform.response\" not found in Json");
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_ResultFromCoreError_int)))) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {
                     bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in GetContentRequest: \"platform.response\" not found");
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in GetContentRequest: \"platform.response\" not found");
                 }
             }

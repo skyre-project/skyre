@@ -44,7 +44,7 @@ static __forceinline const HttpOperationVtbl* VtblOf(const HttpOperation* self) 
 static __forceinline void WriteFailure(const HttpOperation* self, bnet::LogFunction* log) {
     HttpRequest* request = self->request;
     const long long error = self->error;
-    const wchar_t* method = DAT_1420d61a0[request->method];
+    const wchar_t* method = g_HttpMethodNames[request->method];
     const wchar_t* url = request->vtbl->GetUrl(request);
     log(0, "Connection error %s in request [%ls %ls]", BNetErrorCodeToString(error), method, url);
 }

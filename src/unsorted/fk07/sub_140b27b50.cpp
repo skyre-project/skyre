@@ -1,4 +1,4 @@
-// name: fk07_InitState58  // src: GUESS (confidence: low) (zeroes +0x58 and +0x68, stores arg2 at +0x60, sets uint16 +0x70 to 0xFFFF; no class or caller names)
+// name: hkbClosestLocalFrameCollector::setRigidBody  // src: GUESS (confidence: high) (stores the rigid body, clears character and frame, bone index -1; called right after the collector's constructor)
 // sub_140b27b50: initializes fields at +0x58..+0x70
 #include <stdint.h>
 struct Opaque_140b27b50_arg2;

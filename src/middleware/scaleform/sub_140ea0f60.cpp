@@ -1,4 +1,4 @@
-// name: GFxGlyphSlotQueue::splitSlot  // src: GUESS (confidence: low) (cuts a slot that is much larger than the glyph into two and packs the glyph into one)
+// name: GFxGlyphSlotQueue::packGlyph  // src: GUESS (confidence: high) (splits the slot or its glyph when far too wide, then calls the recursive packGlyph, counts failures)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ea0f60: GFx glyph/texture-packer slot allocate; optionally splits the parent node, then
 // recurses into the rectangle tree (sub_140ea0dc0). Offsets are byte offsets into the packer / nodes.

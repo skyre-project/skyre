@@ -29,19 +29,19 @@ __forceinline void Delete(Image* image) {
 }
 
 extern "C" ScaleformRenderer* DAT_14369b060;
-extern "C" Image* sub_14059e110(int width, int height, const void* pixels);  // a new image; null: noise
+extern "C" Image* CreateImage_9e110(int width, int height, const void* pixels);  // 14059e110: a new image; null: noise
 extern "C" void sub_14059fc90(Image* to, const Image* from);  // scales and centres
 extern "C" void BoxBlurVertical25(Image* to, const Image* from);  // 14059fa30: blurs the columns
 extern "C" void BoxBlurHorizontal25(Image* to, const Image* from);  // 14059f7d0: blurs the rows
 extern "C" void sub_1405a0680(Image* background, const Image* picture);  // puts the picture in the middle and fades its sides
-extern "C" void sub_141173510(void* imageLoader, void** result, const void* pixels, int width, int height);
+extern "C" void BSScaleformImageLoader_CreateImageFromPixels(void* imageLoader, void** result, const void* pixels, int width, int height);  // 141173510
 
 extern "C" void** sub_14059ca00(void** result, const void* pixels, int width, int height, int frameWidth, int frameHeight) {
     constexpr int kBlurs = 2;
-    Image* original = sub_14059e110(width, height, pixels);
-    Image* frame = sub_14059e110(frameWidth, frameHeight, nullptr);
-    Image* blurred = sub_14059e110(frameWidth, frameHeight, nullptr);
-    Image* picture = sub_14059e110(frameHeight * width / height, frameHeight, nullptr);
+    Image* original = CreateImage_9e110(width, height, pixels);
+    Image* frame = CreateImage_9e110(frameWidth, frameHeight, nullptr);
+    Image* blurred = CreateImage_9e110(frameWidth, frameHeight, nullptr);
+    Image* picture = CreateImage_9e110(frameHeight * width / height, frameHeight, nullptr);
     sub_14059fc90(frame, original);
     sub_14059fc90(picture, original);
     for (int i = 0; i < kBlurs; ++i) {
@@ -49,7 +49,7 @@ extern "C" void** sub_14059ca00(void** result, const void* pixels, int width, in
         BoxBlurHorizontal25(frame, blurred);
     }
     sub_1405a0680(frame, picture);
-    sub_141173510(BSScaleformManager_pInstance->imageLoader, result, frame->pixels, frame->width, frame->height);
+    BSScaleformImageLoader_CreateImageFromPixels(BSScaleformManager_pInstance->imageLoader, result, frame->pixels, frame->width, frame->height);
     Delete(original);
     Delete(frame);
     Delete(blurred);

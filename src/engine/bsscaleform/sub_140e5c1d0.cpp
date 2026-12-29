@@ -23,8 +23,8 @@ struct RefObj;
 
 extern "C" long RefCountImpl_AddRef(void* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" void sub_140deb120(void* a1, void* a2, long long a3);
-extern "C" void sub_140e5f8c0(void* a1, unsigned long long a2);
+extern "C" void GArrayDataBase_Reserve_eb120(void* a1, void* a2, long long a3);  // 140deb120
+extern "C" void GArrayData_Resize(void* a1, unsigned long long a2);  // 140e5f8c0
 extern "C" void BSTArray_Resize_5fe30(void* a1, void* a2, unsigned long long a3);  // 140e5fe30
 
 extern "C" char vtbl_1418ef390[];
@@ -115,10 +115,10 @@ extern "C" void sub_140e5c1d0(Container* dstContainer /* src: GUESS (medium) */,
                                 if (newSize >= innerSize) {
                                     if (newSize >= cap) {
                                         uint64_t newCap = (newSize >> 2) + newSize;
-                                        sub_140deb120(dstInner, dstInner, newCap);
+                                        GArrayDataBase_Reserve_eb120(dstInner, dstInner, newCap);
                                     }
                                 } else if (newSize < (cap >> 1)) {
-                                    sub_140deb120(dstInner, dstInner, newSize);
+                                    GArrayDataBase_Reserve_eb120(dstInner, dstInner, newSize);
                                 }
                                 InnerElem* dstInnerData = dstInner->data;
                                 dstInner->size = newSize;
@@ -163,7 +163,7 @@ extern "C" void sub_140e5c1d0(Container* dstContainer /* src: GUESS (medium) */,
             newEntry->f10 = srcEntry->f10;
             newEntry->f14 = srcEntry->f14;
             newEntry->f18 = srcEntry->f18;
-            sub_140e5f8c0(&newEntry->arr, srcEntry->arr.size);
+            GArrayData_Resize(&newEntry->arr, srcEntry->arr.size);
 
             u64 idx = 0;
             if (newEntry->arr.size != 0) {

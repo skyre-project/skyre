@@ -14,16 +14,16 @@ extern "C" char DAT_141ae7c10[];
 
 extern "C" void sub_1413e27d0(long long a1, unsigned long long a2) {
     if (a2 > 4) {
-        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
                 bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_FixedStringSizeExceededOriginalCapacity);
-            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
                 bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_FixedStringSizeExceededOriginalCapacity);
         }
-        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
                 bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_ENABLEOVERFLOWIsNotEnabledTheStringIs);
-            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
                 bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_ENABLEOVERFLOWIsNotEnabledTheStringIs);
         }
     }

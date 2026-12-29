@@ -42,8 +42,8 @@ struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" long long sub_1409b5ed0(void* self, int a2, void* out);
-extern "C" void sub_1409b9000(void* p);
+extern "C" long long SkyrimScript_FragmentSystem_GetOrCreatePackageFragments(void* self, int a2, void* out);  // 1409b5ed0
+extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* p);  // 1409b9000
 
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -68,7 +68,7 @@ extern "C" unsigned int sub_1409b48c0(Struct_1409b48c0_self* self /* src: GUESS 
     BSRecursiveLock_Lock(lockWord, 0);
     void* slots[3];  // src: GUESS (medium)
     slots[0] = 0;
-    sub_1409b5ed0(self, flags, &slots[0]);
+    SkyrimScript_FragmentSystem_GetOrCreatePackageFragments(self, flags, &slots[0]);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1409b48c0_node* node = (Struct_1409b48c0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
@@ -95,7 +95,7 @@ extern "C" unsigned int sub_1409b48c0(Struct_1409b48c0_self* self /* src: GUESS 
             }
         }
     }
-    sub_1409b9000(slots[0]);
+    BSTSmartPointerIntrusiveRefCount_Release_b9000(slots[0]);
     if (lockWord) {
         _mm_lfence();
         if (lockWord->unk00 == GetCurrentThreadId()) {

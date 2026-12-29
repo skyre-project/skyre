@@ -1,4 +1,4 @@
-// name: DownloadStates::SetResult  // src: GUESS (confidence: low) (stores the HTTP state and a number for one of the steps and marks the step as finished)
+// name: bnet::SetStepResult  // src: GUESS (confidence: medium) (stores response and error in results[step] and marks it set; called by login and session steps)
 // Notes the result of one step of an operation.
 #include "bnet_callback.h"
 

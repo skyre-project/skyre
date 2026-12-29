@@ -1484,7 +1484,7 @@ struct ScrapArray_140a5db60 {
 };
 }
 extern "C" void ExtraCannotWear_ctor(BaseExtraList* list, bool set);  // 1401604f0
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" unsigned long long InventoryChanges_GetLeveledCalculatedBaseObject(void** p1, void* p2);  // 140233e80
 extern "C" bool TESObjectREFR_IsCellLoaded(char* self);  // 1402e4a60
 extern "C" bool TESObjectREFR_WearingObject(char* self, TESBoundObject* key);  // 1402e83b0
@@ -1845,9 +1845,9 @@ void TESForm::AddCompileIndex(TESFile* ctx /* src: GUESS (medium) */) {
     }
 }
 
-// sub_1401e8420  name: TESForm::GetFullNameID  // src: GUESS (confidence: low) (dynamic_casts to TESFullName, then virtual slot 4 returns an unsigned int; exact name is a guess)
+// sub_1401e8420  name: TESForm::GetFullNameLength  // src: GUESS (confidence: high) (casts form to TESFullName and returns its GetFullNameLength, 0 without one; callers test for a name)
 // sub_1401e8420 -- dynamic_cast<TESFullName*>(TESForm*) via the RTTI helper, then tail-call vtbl[4] on the result.
-unsigned int TESForm::GetFullNameID() {
+unsigned int TESForm::GetFullNameLength() {
     SKD_FN(1401e8420);
     // RTTI cast of form to its name-carrying interface; null if the form has no such base.
     TESFullName* fullName = (TESFullName*)RTDynamicCast_a97da(this, 0, rtti_1420db9f8, rtti_1420db9d0, 0);  // src: GUESS (medium)
@@ -2594,7 +2594,7 @@ void TESForm::RemoveItem(TESObjectMISC* miscItem /* src: GUESS (medium) */, unsi
     if (miscItem->IsBoundObject()) {
         singleItem = miscItem;
     } else if (miscItem->formType == 0x35) {
-        InventoryChanges* changes = (InventoryChanges*)ExtraDataList_GetSeedIndex(((Struct_1402e4d50_this*)this)->unk70);
+        InventoryChanges* changes = (InventoryChanges*)ExtraDataList_GetInventoryChanges(((Struct_1402e4d50_this*)this)->unk70);
         if (changes) {
             singleItem = (TESObjectMISC*)InventoryChanges_GetLeveledCalculatedBaseObject((void**)changes, miscItem);
         }

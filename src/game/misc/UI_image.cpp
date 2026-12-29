@@ -15,9 +15,9 @@ struct Struct_1415f5af0_ref {
 static_assert(sizeof(Struct_1415f5af0_ref) == 0xC, "Struct_1415f5af0_ref layout");
 }
 extern "C" char* GRenderer_Cxform_ctor(void* a);  // 140d6dcf0
-extern "C" unsigned long long sub_1415d3280(void*);
-extern "C" void sub_1415d3460();
-extern "C" void sub_1415d3220();
+extern "C" unsigned long long PushMenuViewport(void*);  // 1415d3280
+extern "C" void BeginMenuDisplay();  // 1415d3460
+extern "C" void PopMenuViewport();  // 1415d3220
 extern "C" void DrawFrameImageIn(void*, const void*, float, float, float, float);  // 1415d5470
 extern "C" void DrawFrameImageIn_four_borders(void*, const void*, float, float, float, float, float, float, float, float);  // 1415d53c0
 extern "C" void* DAT_14369ae18;
@@ -52,8 +52,8 @@ struct RefHold {
 void UI_image::sub_1415f5af0() {
     SKD_FN(1415f5af0);
     if (this->unkB0 && this->visible) {
-        sub_1415d3280((void*)this->unk20);  // QueueDeferredRequest
-        sub_1415d3460();  // BeginDrawRecord
+        PushMenuViewport((void*)this->unk20);  // QueueDeferredRequest
+        BeginMenuDisplay();  // BeginDrawRecord
         V8 xform;  // src: GUESS (medium) transform block filled below
         GRenderer_Cxform_ctor(&xform);
         xform.f0 = this->unkA0;
@@ -92,6 +92,6 @@ void UI_image::sub_1415f5af0() {
                 (*(void (**)(void*, void*, int, int, int, void*, const void*, long long))(*(char**)g_pGRenderer + 0x130))(g_pGRenderer, &blk, 1, 0, 1, ref, g_MapMenu_GetVisibleRect_vector, 0);
             }
         }
-        sub_1415d3220();  // ProcessPendingOperations
+        PopMenuViewport();  // ProcessPendingOperations
     }
 }

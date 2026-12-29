@@ -12,16 +12,16 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void crt_global_delete();  // 141177a80
-extern "C" void sub_140e34760(void* p);
+extern "C" void GFxTextStyleManager_dtor(void* p);  // 140e34760
 
 extern "C" void* sub_140e55a90(GVClass_141a3f640* self, char a2) {
     GVClass_141a3f640* p = self;
-    *(void**)p = DAT_141a3f640;
-    p->unk20 = DAT_141a3f688;
+    *(void**)p = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable;
+    p->unk20 = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_20;
     char* sub = (char*)&p->unk88;
-    *(void**)sub = DAT_141a3f730;
+    *(void**)sub = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_88;
     GASPrototypeBase_dtor((Rec*)sub);
-    sub_140e34760(&p->unk68);
+    GFxTextStyleManager_dtor(&p->unk68);
     GASObject_dtor((char*)p);
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {

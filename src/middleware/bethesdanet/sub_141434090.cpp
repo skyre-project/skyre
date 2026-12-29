@@ -73,12 +73,12 @@ constexpr int kMustAcceptDocuments = 3;
 constexpr int kAsHtml = 1;
 
 extern "C" size_t bnet_StringLength(const char* text);  // 14128eb90: strlen
-extern "C" bool sub_141433430(SessionLogin* self);
+extern "C" bool bnet_SessionSteps_HasSession(SessionLogin* self);  // 141433430
 extern "C" void bnet_SessionSteps_RefreshSession(SessionLogin* self);  // 141432830: the next step
-extern "C" void sub_1414250e0(StepResult* results, int step, long long error, const bnet::HttpResponseInfo* response);  // SetResult
+extern "C" void bnet_SetStepResult(StepResult* results, int step, long long error, const bnet::HttpResponseInfo* response);  // 1414250e0: SetResult
 extern "C" void FixedString_Append_2e690(bnet::FixedString<96>* self, const char* text, size_t length);  // 14142e690: Append
 extern "C" void FixedString_Append_ae090(bnet::FixedString<32>* self, const char* text, size_t length);  // 1412ae090: Append
-extern "C" void sub_1413090b0(void* session, bnet::OwnedPointer* data);  // SetData; takes the data over
+extern "C" void bnet_Session_SetAuthInfo_Locked(void* session, bnet::OwnedPointer* data);  // 1413090b0: SetData; takes the data over
 extern "C" int bnet_Session_GetNumber7F0_Locked(void* session);  // 141308b50: GetState
 extern "C" const char* bnet_Legal_GetFormatName(int format);  // 141318050: the name of a format
 extern "C" bnet::OwnedPointer* bnet_OwnedPointer_assign_246a0(bnet::OwnedPointer* self, bnet::OwnedPointer* other);  // 1414246a0: move assignment
@@ -106,7 +106,7 @@ static __forceinline void AppendText(bnet::FixedString<kRoom>* self, const char*
 
 static __forceinline void SetResult(SessionLogin* self, long long error, const bnet::HttpResponseInfo* response) {
     self->callback->error = error;
-    sub_1414250e0(self->callback->results, 0, error, response);
+    bnet_SetStepResult(self->callback->results, 0, error, response);
 }
 
 static __forceinline void* NewDocumentsRequest(SessionLogin* self, bnet::OwnedPointer* callback) {
@@ -139,7 +139,7 @@ static __forceinline void SkipDocuments(SessionLogin* self) {
 
 static __forceinline void RequestToken(SessionLogin* self) {
     bnet::TemporaryPointer callback;
-    callback.object = bnet::NewCallback<TokenCallback>(DAT_141ae9230, {DAT_141b15e00, bnet_std_detail_FunctionImpl_DestroyInBuffer_34900}, self);
+    callback.object = bnet::NewCallback<TokenCallback>(bnet_Callback_FixedString_40_vftable, {DAT_141b15e00, bnet_std_detail_FunctionImpl_DestroyInBuffer_34900}, self);
     callback.deleter = bnet_DeleteObject_0b6e0;
     msvc::SharedPointer session;
     bnet_unknown_GetShared(&self->session, &session);
@@ -149,7 +149,7 @@ static __forceinline void RequestToken(SessionLogin* self) {
 
 extern "C" void sub_141434090(SessionLogin* self, LoginResult* result) {
     bnet::WriteLock locked(&self->lock);
-    sub_141433430(self);
+    bnet_SessionSteps_HasSession(self);
     SetResult(self, result->error, &result->response);
 
     const bool isIncomplete = result->error == kNoSession || result->error == kNoToken;
@@ -166,7 +166,7 @@ extern "C" void sub_141434090(SessionLogin* self, LoginResult* result) {
         AppendText(kept, account, FixedString_Append_2e690);
     }
     if (result->error != kNoSession)
-        sub_1413090b0(bnet::BorrowedSession(&self->session).Get(), &result->answer);
+        bnet_Session_SetAuthInfo_Locked(bnet::BorrowedSession(&self->session).Get(), &result->answer);
 
     if (bnet_Session_GetNumber7F0_Locked(bnet::BorrowedSession(&self->session).Get()) == kMustAcceptDocuments) {
         SetResult(self, kDocumentsNotAccepted, &result->response);

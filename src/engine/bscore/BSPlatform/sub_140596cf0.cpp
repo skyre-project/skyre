@@ -16,20 +16,20 @@ extern "C" bool sub_14059a760(SharedEvent* event);  // ResolveNamedRecordAndLoad
 extern "C" bool sub_14059a920(SharedEvent* event);  // ProcessRecordKeyTable
 extern "C" bool sub_140599280(SharedEvent* event);
 extern "C" int InstallContent(SharedEvent* event);  // 140599040: InstallContent
-extern "C" int sub_14059a2f0(SharedEvent* event, ContentData* content, const char** path);  // ResolvePlatformPath; takes its own copy of the event
+extern "C" int GetDownloadFromResponse(SharedEvent* event, ContentData* content, const char** path);  // 14059a2f0: ResolvePlatformPath; takes its own copy of the event
 extern "C" ContentData* BSPlatform_ContentId_ctor_5ac80(ContentData* self);  // 14125ac80: constructor
-extern "C" long long sub_140597320(ContentData* content, unsigned int kind, unsigned int nextKind);  // StartContentRequest; -1: none
+extern "C" long long RequestContentDownload(ContentData* content, unsigned int kind, unsigned int nextKind);  // 140597320: StartContentRequest; -1: none
 extern "C" void sub_1405988a0(ContentData* content, long long request);  // LoadingProgress_SetCurrentFile; takes the content by value
-extern "C" void sub_140598020(ContentData* content, long long request);  // ResetStringState
+extern "C" void SetMissingContentDownload(ContentData* content, long long request);  // 140598020: ResetStringState
 extern "C" void ReleaseSharedControlBlock_75800(SharedEvent* event);  // 140575800: ~shared_ptr
 extern "C" void MarketplaceMenu_ShowError(void* listener, unsigned int state);  // 14057f5d0
-extern "C" void sub_1405985d0();
-extern "C" void sub_140597d50();
-extern "C" void sub_140598f10();  // the next download
-extern "C" void sub_140598e00();
+extern "C" void ClearContentDownload();  // 1405985d0
+extern "C" void ClearMissingContentDownload();  // 140597d50
+extern "C" void MissingContent_LoadNext();  // 140598f10: the next download
+extern "C" void MissingContent_DownloadNext();  // 140598e00
 extern "C" void sub_140598cd0(int status);
-extern "C" void sub_140598330();
-extern "C" void sub_140598760(unsigned int code, int value);  // reports to the progress display
+extern "C" void NotifyMissingContentFinished();  // 140598330
+extern "C" void ReportDownloadProgress(unsigned int code, int value);  // 140598760: reports to the progress display
 extern "C" void MemoryManager_ReportStatusEvent(unsigned int code, int value);  // 140597ee0
 
 namespace {
@@ -62,7 +62,7 @@ __forceinline bool OnDownloadDone(const SharedEvent* original, Kind kind) {
     ContentData content;
     BSPlatform_ContentId_ctor_5ac80(&content);
     const char* path;
-    const int status = platform::Pass(&event, [&](SharedEvent* copy) { return sub_14059a2f0(copy, &content, &path); });
+    const int status = platform::Pass(&event, [&](SharedEvent* copy) { return GetDownloadFromResponse(copy, &content, &path); });
     if (status == kPathGone) {
         BSPlatform_ContentId_dtor(&content);
         ReleaseSharedControlBlock_75800(&event);
@@ -71,7 +71,7 @@ __forceinline bool OnDownloadDone(const SharedEvent* original, Kind kind) {
     if (status == kPathFailedB || status == kPathFailedA) {
         kind.OnFailed(g_MissingContent_CancelAndClear_pNode != nullptr);
     } else if (status == kPathFound) {
-        const long long request = sub_140597320(&content, kind.kind, kind.nextKind);
+        const long long request = RequestContentDownload(&content, kind.kind, kind.nextKind);
         if (request != -1) {
             kind.Start(&content, request);
         } else if (g_MemoryManager_InitWithRootPath_ptr) {
@@ -89,17 +89,17 @@ struct DownloadA {
     unsigned int nextKind = kInstallA;
     __forceinline void OnFailed(bool moreToDownload) {
         if (moreToDownload)
-            sub_140598f10();
+            MissingContent_LoadNext();
         else
             sub_140598cd0(-11);
-        sub_140598760(kProgressCode, -1);
+        ReportDownloadProgress(kProgressCode, -1);
     }
     __forceinline void Start(ContentData* content, long long request) {
         ContentData argument;  // by value: the callee destroys it
         BSPlatform_ContentId_ContentId_Copy(&argument, content);
         sub_1405988a0(&argument, request);
     }
-    __forceinline void OnNoRequest() { sub_1405985d0(); }
+    __forceinline void OnNoRequest() { ClearContentDownload(); }
 };
 
 struct DownloadB {
@@ -107,13 +107,13 @@ struct DownloadB {
     unsigned int nextKind = kInstallB;
     __forceinline void OnFailed(bool moreToDownload) {
         if (moreToDownload)
-            sub_140598e00();
+            MissingContent_DownloadNext();
         else
-            sub_140598330();
+            NotifyMissingContentFinished();
         MemoryManager_ReportStatusEvent(kProgressCode, -1);
     }
-    __forceinline void Start(ContentData* content, long long request) { sub_140598020(content, request); }
-    __forceinline void OnNoRequest() { sub_140597d50(); }
+    __forceinline void Start(ContentData* content, long long request) { SetMissingContentDownload(content, request); }
+    __forceinline void OnNoRequest() { ClearMissingContentDownload(); }
 };
 
 // Installs the content, then goes on with the next one.
@@ -151,10 +151,10 @@ extern "C" bool sub_140596cf0(SharedEvent* event)  // by value: this function le
         handled = platform::Pass(event, sub_140599280);
         break;
     case kInstallA:
-        handled = OnInstall(event, sub_140598f10);
+        handled = OnInstall(event, MissingContent_LoadNext);
         break;
     case kInstallB:
-        handled = OnInstall(event, sub_140598e00);
+        handled = OnInstall(event, MissingContent_DownloadNext);
         break;
     }
     platform::Release(event);

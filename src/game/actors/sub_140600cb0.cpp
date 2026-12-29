@@ -1,4 +1,4 @@
-// name: Actor::ReleaseCachedSubobjects  // src: GUESS (confidence: low) (releases a global ref with atomic decrement, tears down self+0x8 and self+0x20, clears globals)
+// name: VerletSimulation::~VerletSimulation  // src: GUESS (confidence: medium) (drops the instance and frees the two arrays)
 #include "types/NiRefObject.h"
 #include <intrin.h>
 // sub_140600cb0: release cached global ref, tear down a1+0x8 / a1+0x20 subobjects, clear DAT_143211b68.
@@ -35,7 +35,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void sub_140603420(void* arrayField /* src: GUESS (low) */);
-extern "C" void sub_1406039d0(void* arrayField /* src: GUESS (low) */, unsigned int zero /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */);
+extern "C" void BSTArray_DestroyItems(void* arrayField /* src: GUESS (low) */, unsigned int zero /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */);  // 1406039d0
 
 namespace {
 struct TailClear {
@@ -54,7 +54,7 @@ extern "C" void sub_140600cb0(Struct_140600cb0_self* self /* src: GUESS (medium)
     sub_140603420(&self->unk20);
     Struct_140600cb0_member8* member8 = (Struct_140600cb0_member8*)&self->unk08;  // src: GUESS (low) subobject at +0x8
     if (member8->unk00) {
-        sub_1406039d0(member8, 0, member8->unk10);
+        BSTArray_DestroyItems(member8, 0, member8->unk10);
         BSTArrayHeapAllocator_Deallocate(member8);
         self->unk18 = 0;
     }

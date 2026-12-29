@@ -138,15 +138,15 @@ struct Struct_141617230_target {
 };
 static_assert(sizeof(Struct_141617230_target) == 0x20, "Struct_141617230_target layout");
 }
-extern "C" void sub_1415f2070(UI_Button3* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* self, char flag);  // 1415f2070
 extern "C" char DAT_141b59cc8[];
 extern "C" char DAT_141b59790[];
 extern "C" void I_bottomBar_ResetButtonComponentModes(void* self);  // 1415e4f90
 extern "C" char DAT_141b58f80[];
 extern "C" char DAT_141b58fa0[];
 extern "C" void UI_Button3_Activate(void* p /* src: GUESS (low) */);  // 1415f1da0
-extern "C" void sub_1415ee420(void* self /* src: GUESS (low) */, int edx /* src: GUESS (low) */, void* r8 /* src: GUESS (low) */, bool r9 /* src: GUESS (low) */);
-extern "C" void sub_1415c1cc0(unsigned code /* src: GUESS (low) */, void* a2 /* src: GUESS (low) */, void* a3 /* src: GUESS (low) */, void* a4 /* src: GUESS (low) */);
+extern "C" void UIPageManager_NavigateToPage_ee420(void* self /* src: GUESS (low) */, int edx /* src: GUESS (low) */, void* r8 /* src: GUESS (low) */, bool r9 /* src: GUESS (low) */);  // 1415ee420
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code /* src: GUESS (low) */, void* a2 /* src: GUESS (low) */, void* a3 /* src: GUESS (low) */, void* a4 /* src: GUESS (low) */);  // 1415c1cc0
 extern "C" void I_bottomBar_UpdateLayout(void*);  // 1415e4ea0
 extern "C" char DAT_141b59880[];
 extern "C" char DAT_141b5b450[];
@@ -167,10 +167,10 @@ struct CtorGuard {
     ~CtorGuard() {}
 };
 }
-extern "C" const char* StringInternMap_GetOrInsert(const char* key);
-extern "C" void* UI_DialogYesNo_Create(LoadOrderArchive* archive, const char* text, ui::Callback yes, ui::Callback no);
-extern "C" void LoadOrderArchive_Load(LoadOrderArchive* archive);
-extern "C" void EmptyFunction_17ab0(LoadOrderArchive* archive);
+extern "C" const char* StringInternMap_GetOrInsert(const char* key);  // 1415c0f90
+extern "C" void* UI_DialogYesNo_Create(LoadOrderArchive* archive, const char* text, ui::Callback yes, ui::Callback no);  // 141617af0
+extern "C" void LoadOrderArchive_Load(LoadOrderArchive* archive);  // 141617420
+extern "C" void EmptyFunction_17ab0(LoadOrderArchive* archive);  // 141617ab0
 extern "C" char vtbl_141b5b500[];
 extern "C" void sub_141617920(LoadOrderArchive* archive);
 
@@ -183,12 +183,12 @@ void LoadOrderArchive::SetSelectedSlot(int* request /* src: GUESS (medium) */) {
         void** slots = (void**)this->unkC0;  // src: GUESS (medium) slot table
         int cur = this->unkD8;  // src: GUESS (medium) current slot index
         // Deselect the current slot before switching.
-        sub_1415f2070((UI_Button3*)slots[cur], 0);
+        UI_Button3_SetHighlighted((UI_Button3*)slots[cur], 0);
         int newSlot = request[3];  // src: GUESS (medium) requested slot index
         this->unkD8 = newSlot;
         slots = (void**)this->unkC0;
         // Select the newly requested slot.
-        sub_1415f2070((UI_Button3*)slots[newSlot], 1);
+        UI_Button3_SetHighlighted((UI_Button3*)slots[newSlot], 1);
     }
 }
 
@@ -208,7 +208,7 @@ char LoadOrderArchive::HitTestButtons(float* point /* src: GUESS (medium) */, Op
                 if (((char*)button)[8] && ((char*)button)[9] && ((char*)button)[0xA] &&
                     point[0] <= button->unk14 && point[0] >= button->unk0C &&
                     point[1] <= button->unk18 && point[1] >= button->unk10) {
-                    sub_1415f2070((UI_Button3*)*(char**)(buttons + 8 * i), 1);
+                    UI_Button3_SetHighlighted((UI_Button3*)*(char**)(buttons + 8 * i), 1);
                     result->data = button;
                     result->pad14 = button->unk50;
                     result->pad0C = (int)i;
@@ -217,7 +217,7 @@ char LoadOrderArchive::HitTestButtons(float* point /* src: GUESS (medium) */, Op
                     this->unkD8 = i;
                     goto next;
                 }
-                sub_1415f2070((UI_Button3*)*(char**)(buttons + 8 * i), 0);
+                UI_Button3_SetHighlighted((UI_Button3*)*(char**)(buttons + 8 * i), 0);
             } else if ((*(unsigned char(__fastcall**)(char*, float*, char*))(button->unk00)->unk20)((char*)button, point, (char*)result)) {
                 result->pad0C = (int)i;
                 hit = 1;
@@ -287,10 +287,10 @@ void LoadOrderArchive::HandleMenuFocusInput(char* menu /* src: GUESS (low) */) {
         if (count > 1)
             lastValue = *(int*)((char*)list->unk00 + 4 * count - 8);
         Opaque_141616f70_r8Arg* r8Arg = nullptr;  // src: GUESS (low)
-        sub_1415ee420(list, lastValue, r8Arg, true);
+        UIPageManager_NavigateToPage_ee420(list, lastValue, r8Arg, true);
         void* r9Arg;  // src: GUESS (low)
         void* r10Arg;  // src: GUESS (low)
-        sub_1415c1cc0(3, str_UIMenuCancel, r9Arg, r10Arg);
+        SendMarketplaceEvent_c1cc0(3, str_UIMenuCancel, r9Arg, r10Arg);
         return;
     }
 
@@ -321,14 +321,14 @@ void LoadOrderArchive::HandleMenuFocusInput(char* menu /* src: GUESS (low) */) {
         entry = *(char**)(entries + 8 * curIdx);
     }
     // deselect the old entry, select the new one
-    sub_1415f2070((UI_Button3*)entry, 0);  // src: GUESS (low)
+    UI_Button3_SetHighlighted((UI_Button3*)entry, 0);  // src: GUESS (low)
     this->unkD8 = newIndex;
-    sub_1415f2070((UI_Button3*)((char**)this->unkC0)[newIndex], 1);  // src: GUESS (low)
+    UI_Button3_SetHighlighted((UI_Button3*)((char**)this->unkC0)[newIndex], 1);  // src: GUESS (low)
 
 LABEL_19: {
     void* r9Arg;  // src: GUESS (low)
     void* r10Arg;  // src: GUESS (low)
-    sub_1415c1cc0(3, str_UIMenuFocus_copy2, r9Arg, r10Arg);
+    SendMarketplaceEvent_c1cc0(3, str_UIMenuFocus_copy2, r9Arg, r10Arg);
 }
 }
 

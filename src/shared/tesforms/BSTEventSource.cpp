@@ -1260,9 +1260,9 @@ void BSTEventSource::RemoveTargetFromPointerArrays(BSTEventSink* target /* src: 
     }
 }
 
-// sub_1403dfc60  name: BSTEventSource::FlushPendingAndDispatch  // src: GUESS (confidence: low) (spinlock at +0x48, reentry flag, deferred add/remove lists at +0x18/+0x30, virtual callback dispatch)
+// sub_1403dfc60  name: BSTEventSource<TESQuestStartStopEvent>::Notify  // src: LE_MAP (matched by reading the code, confidence: high: calls every sink's ProcessEvent with quest id and started flag, holder source 0xB00; LE map spelling)
 // Flushes pending add/remove entry lists on self under a per-object lock, then releases the lock.
-int BSTEventSource::FlushPendingAndDispatch(void* context__p) {
+int BSTEventSource::Notify_dfc60(void* context__p) {
     SKD_FN(1403dfc60);
     Opaque_1403dfc60_context* context /* src: GUESS (low) */ = (Opaque_1403dfc60_context*)context__p;
     LockRel_1403dfc60 lr;
@@ -1422,10 +1422,10 @@ struct ThreeArrayHolders_1405eab40 {
 };
 }
 
-// sub_1405eab40  name: BSTEventSource::ReleaseThreeArrayHolders  // src: GUESS (confidence: low) (three ptr+count holders freed in sequence; called from BGSMoviePlayer destructor)
+// sub_1405eab40  name: BSTEventSource::~BSTEventSource  // src: GUESS (confidence: high) (frees the three sink arrays of an event source; shared by BGSMoviePlayer and BGSPlayerMusicChanger)
 // sub_1405eab40: teardown of three {ptr, ..., dword count} holders at self+{0x30,0x18,0x0}
 // body: MUDCRAB (leaves/EhBSTMultiArrayDtor.cpp)
-void BSTEventSource::ReleaseThreeArrayHolders() {
+void BSTEventSource::dtor_eab40() {
     SKD_FN(1405eab40);
     ((ThreeArrayHolders_1405eab40*)this)->~ThreeArrayHolders_1405eab40();
 }
@@ -1527,12 +1527,12 @@ L27: {
 }
 }
 
-// sub_140485650  name: BSTEventSource::AddActiveRef  // src: GUESS (confidence: low) (Under a recursive lock, appends a pointer to an active array if absent and removes it from a pending)
+// sub_140485650  name: BSTEventSource<TESSpellCastEvent>::RegisterSink  // src: GUESS (confidence: high) (adds the sink to the holder's source 0xE18; callers pass their TESSpellCastEvent sinks)
 // flags: -EHs
 // sub_140485650: array removal. Under the recursive spin lock at this+0x48 (guard taken via sub_140199fa0), make sure
 // in the active pointer array (this+0x18 when the flag at +0x50 is set, else this+0x00; appended via sub_140485460
 // when absent), then remove it from the pending array (this+0x30/+0x40, compacted via sub_140ce0980) if present.
-void BSTEventSource::AddActiveRef(BSTEventSink* val /* src: GUESS (high) */) {
+void BSTEventSource::RegisterSink_85650(BSTEventSink* val /* src: GUESS (high) */) {
     SKD_FN(140485650);
     if (!val)
         return;

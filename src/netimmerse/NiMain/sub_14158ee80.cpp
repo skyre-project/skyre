@@ -1,4 +1,4 @@
-// name: NiSkinPartition::AppendGeometry  // src: GUESS (confidence: medium) (appends 12-byte positions, 16-byte weights and offset 16-bit triangle indices; splits to a new parti)
+// name: BSNiTriShapeConstructor::AddTriangles  // src: GUESS (confidence: medium) (appends triangles to the constructor's shape and flushes when full)
 #include "types/Struct_14158ed40.h"
 #include "types/NiRefObject.h"
 #include "types/BSShaderResourceManager.h"
@@ -29,7 +29,7 @@ struct Struct_14158ee80_partition {
 static_assert(sizeof(Struct_14158ee80_partition) == 0x20, "Struct_14158ee80_partition layout");
 }
 
-extern "C" unsigned long long sub_14158f1e0(void* partition /* src: GUESS (medium) */);
+extern "C" unsigned long long BSNiTriShapeConstructor_CreateGeometry(void* partition /* src: GUESS (medium) */);  // 14158f1e0
 extern "C" void* crt_memcpy(void* dst /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned long long n /* src: GUESS (medium) */);  // 1415a97ec
 extern "C" void* DAT_14331d7c0;
 
@@ -38,7 +38,7 @@ extern "C" void* sub_14158ee80(Struct_14158ee80_partition* partition /* src: GUE
     unsigned int addVerts = vertexCount;  // src: GUESS (medium)
     // Split to a fresh buffer set when either 16-bit vertex or triangle limit would overflow.
     if (vertexCount + partition->unk00 > 0xFFFF || triCount + partition->unk04 > 0x2FFFD) {
-        Struct_14158ed40* newParts = (Struct_14158ed40*)sub_14158f1e0(partition);  // src: GUESS (medium)
+        Struct_14158ed40* newParts = (Struct_14158ed40*)BSNiTriShapeConstructor_CreateGeometry(partition);  // src: GUESS (medium)
         if (newParts) {
             BSShaderResourceManager* device = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (medium)
             Struct_14158ee80_newBuf* newBuf = (Struct_14158ee80_newBuf*)((void* (*)(void*, bool))(*(BSShaderResourceManager_vtbl**)(device))->vf20)(device, true);  // src: GUESS (medium)

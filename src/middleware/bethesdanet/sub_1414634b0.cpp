@@ -3,6 +3,7 @@
 #include <intrin.h>
 // sub_1414634b0: teardown of a callback/refcounted-holder object; optional delete (a2 & 1), returns this.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1414634b0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -52,7 +53,7 @@ extern "C" void* sub_1414634b0(Struct_1414634b0_a1* result, char flags) {
                 (*(void (**)(void*))(*(char**)controlBlock + 8))(controlBlock);
         }
     }
-    *(void**)result = DAT_141afd3e0;
+    *(void**)result = bnet_Job_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(result, 0x90);
     return result;

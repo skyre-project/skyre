@@ -36,13 +36,13 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140de0620(Struct_140de0620_self* a1, char flags) {
     Struct_140de0620_self* self = a1;
-    self->unk00 = DAT_141a3a338;
-    self->unk20 = DAT_141a3a380;
+    self->unk00 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_20;
     Struct_140de0620_sub* sub = (Struct_140de0620_sub*)&self->unk108;
-    sub->unk00 = DAT_141a3a428;
+    sub->unk00 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_108;
     GASPrototypeBase_dtor((Rec*)sub);
-    self->unk00 = DAT_141a3a248;
-    self->unk20 = DAT_141a3a290;
+    self->unk00 = GASGlowFilterObject_vftable;
+    self->unk20 = GASGlowFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

@@ -237,7 +237,7 @@ struct BaseDtor {
 };
 }
 
-// sub_1410dd3d0  name: bhkCharacterPointCollector::bhkCharacterPointCollector  // src: FO4_PDB (??0bhkCharacterPointCollector@@QEAA@UhknpBodyId@@PEAVbhkWorld@@PEAV0@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 6.0 above the next one)
+// sub_1410dd3d0  name: bhkCharacterPointCollector::bhkCharacterPointCollector  // src: GUESS (confidence: high) (installs the class's vtable and empties its point arrays)
 // sub_1410dd3d0: bhkCharacterPointCollector-style ctor; inits self-buffer, vptr, stores a2 at +0x220, constructs subobjects at +0x228.
 bhkCharacterPointCollector* bhkCharacterPointCollector::Construct(bhkCharacterPointCollector* target /* src: GUESS (low) */) {
     SKD_FN(1410dd3d0);

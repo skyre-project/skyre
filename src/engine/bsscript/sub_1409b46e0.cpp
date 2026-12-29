@@ -53,7 +53,7 @@ struct Opaque_1409b46e0_out2;
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" long long sub_1409b8f50(void* a1);
+extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(void* a1);  // 1409b8f50
 extern "C" void ReleaseRefCountedObject_b90e0(void* a1);  // 1409b90e0
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
@@ -93,7 +93,7 @@ struct Ptr2 {
     char* p;
     __forceinline Ptr2() : p(nullptr) {}
     __forceinline ~Ptr2() {
-        sub_1409b8f50(p);
+        BSTSmartPointerIntrusiveRefCount_Release(p);
     }
 };
 
@@ -151,7 +151,7 @@ extern "C" bool sub_1409b46e0(Struct_1409b4500* self /* src: GUESS (medium) */,
                             _InterlockedIncrement((volatile long*)val);
                             char* old = secondaryRef.p;
                             secondaryRef.p = val;
-                            sub_1409b8f50(old);
+                            BSTSmartPointerIntrusiveRefCount_Release(old);
                             Struct_1409b46e0_inner* inner = (Struct_1409b46e0_inner*)((Struct_1409b46e0_p_2*)secondaryRef.p)->unk10;
                             if (inner) {
                                 res = true;

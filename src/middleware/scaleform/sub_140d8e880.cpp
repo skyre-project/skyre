@@ -10,8 +10,8 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GASTextFieldObject* sub_140d8e880(GASTextFieldObject* self, char a2) {
-    *(void**)self = DAT_141a2f730;
-    self->unk20 = DAT_141a2f778;
+    *(void**)self = GASTextFieldObject_vftable;
+    self->unk20 = GASTextFieldObject_vftable_GASObjectInterface;
     GMemoryHeap* mgr = GMemory_pGlobalHeap;
     mgr->vtbl->Free(mgr, self->pIMECompositionStringStyles);
     unsigned* rc = (unsigned int*)self->pTextField;

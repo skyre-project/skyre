@@ -1,4 +1,4 @@
-// name: MenuEntry::BindWidget  // src: GUESS (confidence: low) (stores arg at +0x58, finds type-7 list node, sets widget +0xb0 and resizes it via v8)
+// name: UI_bottomBar::Initialize  // src: GUESS (confidence: medium) (stores the page host, gives the background image texture 7 and lays out; called right after the constructor)
 // sub_1415e6c50 -- binds a scene/UI object to the widget at +0x60: store arg at +0x58, clear the
 // flag at +0x68, find the first node of type 7 in the global list (DAT_14369aea8, next at +0x30,
 // payload at +0x28), record it in the widget (+0xb0) and call widget->vfunc[8]({0}, w, h) with the

@@ -244,7 +244,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" long long bhkBvTreeShape_CopyMembers(bhkBvTreeShape* shape /* src: GUESS (medium) */, bhkMoppBvTreeShape* childIndex /* src: GUESS (low) */, char* child /* src: GUESS (low) */);  // 14108a0e0
 typedef uint64_t u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" long long sub_14108a330(bhkRefObject* shape /* src: GUESS (medium) */, void* info /* src: GUESS (medium) */);
+extern "C" long long bhkBvTreeShape_CopyCinfo(bhkRefObject* shape /* src: GUESS (medium) */, void* info /* src: GUESS (medium) */);  // 14108a330
 namespace {
 struct TagScope_1410b2b60 {
     unsigned old;
@@ -264,7 +264,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141820be0[];
 extern "C" char DAT_141a8d948[];
-extern "C" void sub_1410ec5f0(void* p);
+extern "C" void hkpMoppCompilerInput_ctor(void* p);  // 1410ec5f0
 extern "C" void* hkpMoppUtility_buildCode(void* a1, char* a2, void* a3);  // 1410ec6c0
 extern "C" void hkpMoppBvTreeShape_ctor_41320(void* self, void* a, void* b);  // 140b41320
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
@@ -357,9 +357,9 @@ struct Opaque_1402b4e20_ref49b0Again;
 namespace {
 }
 struct Mopp;
-extern "C" void hkpMoppCode_dtor_b6050(void* s);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" long long NiPointerRelease_b5fc0(void* slot /* src: GUESS (low) */);
+extern "C" void hkpMoppCode_dtor_b6050(void* s);  // 1402b6050
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" long long NiPointerRelease_b5fc0(void* slot /* src: GUESS (low) */);  // 1402b5fc0
 // 1402b5fc0
 namespace {
 // Drops one reference on a refcounted object; calls its vtable slot 1 when the count hits zero.
@@ -520,7 +520,7 @@ bhkSerializable* bhkMoppBvTreeShape::GetOrCreateMoppInfo(bool* isNewInfo /* src:
         block->unk18 = 1.0f;
         *(void**)&this->serializable = block;
         if (this->referencedObject != nullptr) {
-            sub_14108a330(this, block);
+            bhkBvTreeShape_CopyCinfo(this, block);
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
             *(void**)&block->unk10 = refObj ? ((Struct_1410b2b60_refObj*)refObj)->unk70 : nullptr;
             Struct_1410b2b60_p2* sourceRef = (Struct_1410b2b60_p2*)this->referencedObject;  // src: GUESS (low)
@@ -574,7 +574,7 @@ long long bhkMoppBvTreeShape::Init(void* input /* src: GUESS (medium) */) {
     hkpMoppCode* moppCode = (hkpMoppCode*)rec->unk10;  // src: GUESS (medium)
     if (!moppCode) {
         char buf[48];  // src: GUESS (low)
-        sub_1410ec5f0(buf);
+        hkpMoppCompilerInput_ctor(buf);
         Struct_1410b2d60_owner* owner = (Struct_1410b2d60_owner*)rec->unk08;  // src: GUESS (medium)
         char* ctx = owner ? (char*)&owner->unk20 : 0;  // src: GUESS (low)
         ownedRef = (RefObj*)hkpMoppUtility_buildCode(ctx, buf, 0);
@@ -725,7 +725,7 @@ void bhkMoppBvTreeShape::Init_1410b30e0(void* ctx__p, bool flag /* src: GUESS (l
     desc.field8 = ctx->unk10;
 
     char info[0x30];  // src: GUESS (medium) this-info buffer
-    ((void* (*)(void* a1))sub_1410ec5f0)(info);
+    ((void* (*)(void* a1))hkpMoppCompilerInput_ctor)(info);
     info[0x1E] = flag;
 
     Struct_1410b30e0_inner* inner = (Struct_1410b30e0_inner*)ctx->unk10;  // src: GUESS (low)

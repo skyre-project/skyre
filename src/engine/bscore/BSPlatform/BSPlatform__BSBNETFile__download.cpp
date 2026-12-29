@@ -6,8 +6,8 @@
 #include <stddef.h>
 extern "C" char DAT_141ad3d28[];
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
-extern "C" void* sub_140ce7930(void* self, int id, void* a3, void* a4);
-extern "C" void sub_141292e50(void* self);
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* a3, void* a4);  // 140ce7930
+extern "C" void BSPlatform_BSBNETFile_download_Clear(void* self);  // 141292e50
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -33,18 +33,18 @@ BSPlatform__BSBNETFile__download* BSPlatform__BSBNETFile__download::download() {
     base->fileName.data = nullptr;
     *(unsigned int*)&base->fileName.size = 0;
     BSPlatform_ContentId_ctor_5ac80(&base->contentId[0]);
-    sub_140ce7930(&base->unk40[0], 0, nullptr, nullptr);  // BSPlatform::BSPlatformRecord::BSPlatformRecord
+    BSPlatform_ContentVersion_ctor(&base->unk40[0], 0, nullptr, nullptr);  // BSPlatform::BSPlatformRecord::BSPlatformRecord
     base->unk58.data = nullptr;
     *(unsigned int*)&base->unk58.size = 0;
     base->unk70.data = nullptr;
     *(unsigned int*)&base->unk70.size = 0;
-    sub_141292e50(base);  // BSPlatform::BSBNETFile::SetRequestStrings
+    BSPlatform_BSBNETFile_download_Clear(base);  // BSPlatform::BSBNETFile::SetRequestStrings
     return self;
 }
 
-// sub_141292e50  name: BSPlatform::BSBNETFile::SetRequestStrings  // src: GUESS (confidence: low) (three ptr/len/cap string blocks reset and assigned, sub-objects re-inited, called from download wrap)
+// sub_141292e50  name: BSPlatform::BSBNETFile::download::Clear  // src: GUESS (confidence: high) (sets the strings to empty, clears contentId and version; run by constructor and destructors, its extra arguments are unused)
 // Resets three string-like fields of a1 (ptr/len/flag blocks at +0x8, +0x58, +0x70) and re-inits sub-objects at +0x18/+0x40.
-void BSPlatform__BSBNETFile__download::SetRequestStrings(bool flag /* src: GUESS (low) */, char* src /* src: GUESS (low) */, unsigned long long srcCount /* src: GUESS (low) */) {
+void BSPlatform__BSBNETFile__download::Clear(bool flag /* src: GUESS (low) */, char* src /* src: GUESS (low) */, unsigned long long srcCount /* src: GUESS (low) */) {
     SKD_FN(141292e50);
     unsigned len = 0;  // src: GUESS (low) (0xFFFFFFFF on allocation failure)
     char* oldBuf = this->fileName.data;  // src: GUESS (medium)
@@ -196,7 +196,7 @@ BSPlatform__BSBNETFile__download* BSPlatform__BSBNETFile__download::download_141
     bool freeSelf = shouldFree;  // copy kept so the flag is read once before the sub-object teardown (src: GUESS (low))
     try {
         *self = BSPlatform_BSBNETFile_download_vftable;  // install the BSBNETFile vtable
-        ((void (*)(void** self, bool a2, void* a3, void* a4))sub_141292e50)(self, shouldFree, arg3, arg4);  // SetRequestStrings (known name)
+        ((void (*)(void** self, bool a2, void* a3, void* a4))BSPlatform_BSBNETFile_download_Clear)(self, shouldFree, arg3, arg4);  // SetRequestStrings (known name)
         FreeBlockAndNull(self + 0xE);  // FreeBlockAndNull on sub-object
         FreeBlockAndNull(self + 0xB);  // FreeBlockAndNull on sub-object
         FreeBlockAndNull_Member08(self + 8);

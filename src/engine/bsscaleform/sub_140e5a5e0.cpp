@@ -9,7 +9,7 @@ struct Struct_140e5a5e0_self {
 };
 static_assert(sizeof(Struct_140e5a5e0_self) == 0x30, "Struct_140e5a5e0_self layout");
 }
-// name: BSScaleformObject::~BSScaleformObject  // src: GUESS (confidence: low) (flag bit 1 frees the object with size 0x30 deleting-destructor pattern; releases a global manager fi)
+// sub_140e5a5e0  name: BSScaleformObject::~BSScaleformObject  // src: GUESS (confidence: low) (flag bit 1 frees the object with size 0x30 deleting-destructor pattern; releases a global manager fi)
 // sub_140e5a5e0: flag-driven object teardown (vcall on global, optional free path with size 0x30); returns self.
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80

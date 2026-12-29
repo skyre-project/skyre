@@ -118,7 +118,7 @@ extern "C" void SetGlobal_4df40(char flag);  // 14104df40
 extern "C" char* Actor_GetCharController(char* actor);  // 140675310
 extern "C" char* NiAVObject_GetCollisionObject(char* root);  // 140405a50
 extern "C" char* TESObjectCELL_GetbhkWorld(char* cell);  // 1402be9b0
-extern "C" char* sub_141048090(char* obj, int a);
+extern "C" char* bhkWorldObject_GetAVObject_48090(char* obj, int a);  // 141048090
 extern "C" int bhkShape_func(char* shape, int key);  // 141082f40
 extern "C" char* bhkUtilFunctions_GetNiAVObject(char* collidable);  // 141051de0
 extern "C" char* TESObjectREFR_FindReferenceFor3D(char* node);  // 1402eece0
@@ -362,7 +362,7 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* ref, BGSImpactDataSet* im
                     Struct_140642960_owner* owner = (Struct_140642960_owner*)((char*)hitBody + hitBody->unk20);
                     bhkRefObject* user;
                     if (owner && (user = (bhkRefObject*)owner->unk18) != nullptr) {
-                        Struct_140642960_o* o = (Struct_140642960_o*)sub_141048090((char*)user, 0);
+                        Struct_140642960_o* o = (Struct_140642960_o*)bhkWorldObject_GetAVObject_48090((char*)user, 0);
                         hitNode = (char*)o;
                         if (o && o->unk30) hitNode = o->unk30;
                     }

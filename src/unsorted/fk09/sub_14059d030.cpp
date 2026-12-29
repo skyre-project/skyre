@@ -73,7 +73,7 @@ extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void ImageCreationThread_Queue(void* a1, unsigned int a2, const void* a3);  // 14059ef30
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b58020[];
 
@@ -137,6 +137,6 @@ extern "C" bool sub_14059d030(TaskSharedPtr taskRef /* src: GUESS (low) */, bool
     if (status == 2 || status == 23) {
         res = true;
     }
-    sub_1415bb460(14, &vec, 0xFFFFFFFF);
+    BSPlatform_DispatchListenerEvent(14, &vec, 0xFFFFFFFF);
     return res;
 }

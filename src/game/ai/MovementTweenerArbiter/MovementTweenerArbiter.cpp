@@ -218,7 +218,7 @@ extern "C" char DAT_143351160[];
 struct Struct_141232870;
 extern "C" void IMovementState_GetTransform(MovementTweenerArbiter* self, char* out);  // 1411d66f0
 extern "C" long long MovementTweenerArbiter_SetInitialAgentXForms(MovementTweenerArbiter* self, Struct_141232870* record__p);
-extern "C" void sub_141218990(void*, void*);
+extern "C" void MovementCorrection_assign(void*, void*);  // 141218990
 extern "C" void sub_141218ca0(char* a);
 extern "C" unsigned char DAT_1420d4a30;
 extern "C" char DAT_143350fa8[];
@@ -249,7 +249,7 @@ struct Functor {
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool sub_141232a20(char* a, char* b);
 extern "C" void MovementCorrection_Write(void* a, PathingStreamSaveGame* b);  // 141218cf0
-extern "C" void sub_141232b80(PathingStreamSaveGame* a, void* b);
+extern "C" void NiTransform_SaveBinary_32b80(PathingStreamSaveGame* a, void* b);  // 141232b80
 namespace {
 // Writes one float through the sink's vtable slot 1.
 __forceinline void VF8(void* obj /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
@@ -372,7 +372,7 @@ long long MovementTweenerArbiter::Reset() {
 char MovementTweenerArbiter::SetupTweenerForNextAnim(Opaque_141230e50_a2* arCorrection /* name src: FO4_PDB */) {
     SKD_FN(141230e50);
     IMovementSetTweener* self = (IMovementSetTweener*)this;
-    sub_141218990(((Struct_141230e50_self*)self)->unkBC, arCorrection);
+    MovementCorrection_assign(((Struct_141230e50_self*)self)->unkBC, arCorrection);
     return 1;
 }
 
@@ -572,9 +572,9 @@ long long MovementTweenerArbiter::SaveGame(PathingStreamSaveGame* sink /* src: G
         VF8(sink, rec->unk30);
     }
     MovementCorrection_Write(&this->unkD4[0], sink);  // AIData::Save
-    sub_141232b80(sink, &this->accumulatedTweenTransform[0]);  // ApplyCoefficientsToObject
-    sub_141232b80(sink, &this->accumulatedInputTransform[0]);  // ApplyCoefficientsToObject
-    sub_141232b80(sink, &this->unk90[0]);  // ApplyCoefficientsToObject
+    NiTransform_SaveBinary_32b80(sink, &this->accumulatedTweenTransform[0]);  // ApplyCoefficientsToObject
+    NiTransform_SaveBinary_32b80(sink, &this->accumulatedInputTransform[0]);  // ApplyCoefficientsToObject
+    NiTransform_SaveBinary_32b80(sink, &this->unk90[0]);  // ApplyCoefficientsToObject
     VF8(sink, this->stateLastFrameSpeedVector.x);
     VF8(sink, this->stateLastFrameSpeedVector.y);
     VF8(sink, this->stateLastFrameSpeedVector.z);

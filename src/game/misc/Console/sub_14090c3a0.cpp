@@ -1,4 +1,4 @@
-// name: Console::DispatchCommandToEntries  // src: GUESS (confidence: low) (walks a 16-byte-stride table under a recursive lock, matches command name, runs script on each hit)
+// name: Console::ExecuteCommandOnCellReferences  // src: GUESS (confidence: high) (walks a cell's references except the player, checks the condition script, prints and runs the queued command on each)
 // sub_14090c3a0: scan entry table at this+0xB0 (16-byte stride), log/dispatch matching entries, then release recursive lock guard.
 #include "types/ConsoleLog.h"
 #include "types/TESForm.h"

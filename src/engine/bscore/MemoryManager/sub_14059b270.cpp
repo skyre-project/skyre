@@ -1,4 +1,4 @@
-// name: BSString::AssignFromTempRecord  // src: GUESS (confidence: low) (clears a BSString buffer, reallocs via MemoryManager, notifies temp arg vfunc +0x18, destroys temp a)
+// name: InitDownloadEntry  // src: GUESS (confidence: medium) (fills a download queue entry with path text, request id and display name from a ContentId)
 // Initialize record, clear BSString, notify vfunc +0x18, and destroy temporary arg
 #include "types/MarketplaceContent.h"
 #include "types/MemoryManager.h"
@@ -28,11 +28,11 @@ struct Rec {
 struct BSStr;
 
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void sub_140588950(void* self, void* out);
+extern "C" void GetContentIdPath(void* self, void* out);  // 140588950
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0: memmove_s
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240: memcpy_s
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);  // FindNamedEntry
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0: FindNamedEntry
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
 extern "C" char DAT_141b58020;
@@ -52,7 +52,7 @@ extern "C" void sub_14059b270(Struct_14059b270_str* str /* src: GUESS (low) */, 
     *(__int64*)&self_->allowOtherContextAllocs = value;
     Rec tmpRec;  // src: GUESS (low)
     Rec* rec = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmpRec, tempArg);  // src: GUESS (low)
-    sub_140588950(rec, str);  // src: GUESS (low)
+    GetContentIdPath(rec, str);  // src: GUESS (low)
     str->unk28 = 0;
 
     unsigned int nulIndex = 0;  // src: GUESS (medium)
@@ -103,7 +103,7 @@ extern "C" void sub_14059b270(Struct_14059b270_str* str /* src: GUESS (low) */, 
         }
     }
 
-    MarketplaceContent* notifyObj = sub_1405869a0(tempArg);  // src: GUESS (medium)
+    MarketplaceContent* notifyObj = FindMarketplaceContent(tempArg);  // src: GUESS (medium)
     if (notifyObj) {
         ((void (*)(void*, char*))(*(MarketplaceContent_vtbl**)notifyObj)->vf3)(notifyObj, (char*)&str->unk18);
     }

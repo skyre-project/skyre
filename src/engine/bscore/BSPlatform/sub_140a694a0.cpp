@@ -1,4 +1,4 @@
-// name: BSPlatform_CopyEntriesToArray  // src: GUESS (confidence: low) (loops over source entries at +0x10/+0x20, appends a 0x88-byte copy to dst BSTArray, returns its size)
+// name: GetInstalledContentList  // src: GUESS (confidence: medium) (appends a 0x88-byte copy of every entry with id, version, title and enabled flags; menus list them)
 // Copies each entry's fields into a new 0x88-byte record appended to the BSTArray at dst; returns its count.
 #include "types/Struct_140a67fa0.h"
 #include "types/_nested.h"

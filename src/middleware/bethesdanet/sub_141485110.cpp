@@ -17,7 +17,7 @@ struct EhScope {
 };
 }
 
-extern "C" void sub_141480c10(void* dst, long long* src);
+extern "C" void bnet_SecureSocket_SecurityBuffers_ctor(void* dst, long long* src);  // 141480c10
 extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long long* src);  // 141460320
 extern "C" long long bnet_SecureSocket_ReceiveOperation_OnDecrypted(long long a, long long* b);  // 141486230
 extern "C" long long DAT_143356368;
@@ -34,7 +34,7 @@ extern "C" long long sub_141485110(Struct_141485110_a1* a1, long long* a2) {
     using slf_v6_t1 = long long;
     slf_v6_t1& v7 = *reinterpret_cast<slf_v6_t1*>(slf_v6 + 0x0 + 0x50);
     static_assert(sizeof(slf_v6_t1) <= 0x8, "splitlocal_fix: v7 overruns its retail slot");
-    sub_141480c10(v6, a2 + 1);
+    bnet_SecureSocket_SecurityBuffers_ctor(v6, a2 + 1);
     v7 = a2[0xB];
     long long v8[70];
     FixedString_FixedString_Move_60320(v8, a2 + 0xC);

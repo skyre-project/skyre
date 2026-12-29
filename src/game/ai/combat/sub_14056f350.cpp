@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_14056f350_state) == 0x28, "Struct_14056f350_state la
 }
 
 extern "C" unsigned int DAT_1432049a4;
-extern "C" bool sub_14056cbd0(void* blk, float* p);
+extern "C" bool CombatMathUtilities_CheckIntersection(void* blk, float* p);  // 14056cbd0
 
 namespace {
 struct Blk {
@@ -54,5 +54,5 @@ extern "C" unsigned int sub_14056f350(Struct_14056f350_state* state /* src: GUES
     b.dx = dx;
     b.dz = dz;
     b.d2 = (float)((float)(dy * dy) + (float)(dx * dx)) + (float)(dz * dz);
-    return (unsigned int)(bool)(sub_14056cbd0(&b, target + 1));
+    return (unsigned int)(bool)(CombatMathUtilities_CheckIntersection(&b, target + 1));
 }

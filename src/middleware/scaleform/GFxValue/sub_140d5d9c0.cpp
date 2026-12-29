@@ -11,7 +11,7 @@ struct MovieClipInterface {  // the GASObjectInterface part of GASMovieClipObjec
 static_assert(offsetof(MovieClipInterface, buttonEventMask) == 0x50, "GASMovieClipObject layout");
 }  // namespace
 
-extern "C" unsigned short sub_140d60db0(gfx::StringContext* strings, gfx::ActionStringNode* const* name);  // the bit of an event's name
+extern "C" unsigned short GASMovieClipObject_GetButtonEventNameMask(gfx::StringContext* strings, gfx::ActionStringNode* const* name);  // 140d60db0: the bit of an event's name
 extern "C" bool GASObject_DeleteMember(MovieClipInterface* self, gfx::StringContext* strings, gfx::ActionStringNode* const* name);  // 140d12240: GASObject::DeleteMember
 
 extern "C" bool sub_140d5d9c0(MovieClipInterface* self, gfx::StringContext* strings, gfx::ActionStringNode* const* name) {
@@ -20,7 +20,7 @@ extern "C" bool sub_140d5d9c0(MovieClipInterface* self, gfx::StringContext* stri
         gfx::Value value;
         value.type = gfx::kUndefined;
         if (gfx::GetMemberRaw(self, strings, name, &value)) {
-            const unsigned short eventBit = sub_140d60db0(strings, name);
+            const unsigned short eventBit = GASMovieClipObject_GetButtonEventNameMask(strings, name);
             if (eventBit != 0)
                 self->buttonEventMask &= ~eventBit;
         }

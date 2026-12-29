@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_14041edd0_owner) == 0x160, "Struct_14041edd0_owner l
 
 extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void*, char*, TESAmmo*);  // 14041ec50
 extern "C" char* Actor_GetCombatStyle(void*);  // 1406c8000
-extern "C" int sub_14028c260(TESObjectWEAP*);
+extern "C" int TESObjectWEAP_GetCombatWeaponType(TESObjectWEAP*);  // 14028c260
 extern "C" char TESRace_QCanUseMeleeWeapons(void*);  // 1403e8300
 extern "C" float DAT_1420a7100;
 extern "C" float DAT_1420a7c28;
@@ -61,7 +61,7 @@ float CombatFormulas::CalcCombatWeaponDPS(TESObjectREFR* self_14041edd0, TESObje
         if (dataBlock == 0) dataBlock = (TESCombatStyle*)Actor_GetCombatStyle(self);
     }
     if (actorState != 0) {
-        int stateKind = sub_14028c260(actorState);  // src: GUESS (low)
+        int stateKind = TESObjectWEAP_GetCombatWeaponType(actorState);  // src: GUESS (low)
         if (stateKind == 3)
             magnitude = magnitude * 0.1f;
         else if (stateKind == 4)

@@ -4,11 +4,11 @@
 #include <stdlib.h>
 #include "global_names.h"  // global names
 
-extern "C" void* sub_140111580(void);
+extern "C" void* std_Tree_Buyheadnode(void);  // 140111580
 extern "C" void sub_14173ba60(void);
 extern "C" void* DAT_14369ad10;
 
 extern "C" void sub_1400078b0(void) {
-  g_pNode_2 = sub_140111580();
+  g_pNode_2 = std_Tree_Buyheadnode();
   atexit((void (*)(void))sub_14173ba60);
 }

@@ -17,7 +17,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void** sub_140d1d710(GVClass_141a28c78* self, char flags) {
     *(void**)self = DAT_141a28c78;
     GRefCountCollector_Collect(self, 0);
-    self->unk38 = DAT_141a27c18;
+    self->unk38 = GRefCountBaseGC_323_vftable;
     GArrayPagedBase_GRefCountBaseGC_10_5_GAllocatorPagedLH_POD_ClearAndRelease((void**)self + 2);
     GRefCountImplCore_dtor_f3100((void**)self);
     if ((flags & 1) != 0) {

@@ -26,9 +26,9 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 
 // Teardown: reset vtables, release sub-object at +0x78, drop tagged refcount at +0x70, tail-dtor base.
 extern "C" void sub_140db4a40(GVClass_141a338f0* self) {
-    *(char**)self = DAT_141a338f0;
-    self->unk20 = DAT_141a33938;
-    self->unk78 = DAT_141a339e0;
+    *(char**)self = GASPrototype_GASNumberObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASNumberObject_GASEnvironment_vftable_20;
+    self->unk78 = GASPrototype_GASNumberObject_GASEnvironment_vftable_78;
     GASPrototypeBase_dtor((Rec*)&self->unk78);
     uintptr_t p = (uintptr_t)self->unk70 & ~(uintptr_t)3;
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140db4a40_140db4a40*)p)->unk08[0], -1) == 1) {

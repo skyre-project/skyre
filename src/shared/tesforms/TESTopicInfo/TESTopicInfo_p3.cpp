@@ -1009,7 +1009,7 @@ void TESTopicInfo::ClearEntryArray_1403f4370() noexcept {
     ((ScatterTable403f4370*)this)->ClearEach(true);
 }
 
-// sub_1403f4a40  name: TESTopicInfo_FindByKey  // src: GUESS (confidence: low) (64-bit key hashed via CRC32, bucket chain walked, value at node+8 returned or 0)
+// sub_1403f4a40  name: TESTopicInfo::QLinkToList  // src: LE_MAP (matched by reading the code, confidence: high: finds this info's list of linked topics, filled from TCLT; LE map name)
 // sub_1403f4a40: hash-table lookup (key -> value at node+8), returns 0 if absent
 TESTopicKeyEntry* TESTopicInfo::sub_1403f4a40() {
     SKD_FN(1403f4a40);
@@ -1082,10 +1082,10 @@ unsigned int TESTopicInfo::RemoveDataInfo(unsigned long long* key /* src: GUESS 
     return (unsigned char)(removed);
 }
 
-// sub_1403f5a10  name: TESTopicInfo::UpdateFormKeyMapping  // src: GUESS (confidence: low) (inserts when value is nonzero, else removes the key from a global scatter table under the object's +)
+// sub_1403f5a10  name: TESTopicInfo::SetSpeaker  // src: GUESS (confidence: high) (stores or removes this info's actor base in the speaker map, called for ANAM; LE and FO4 name)
 // Updates or removes an entry in scatter table DAT_14209dee0 under object spinlock (+0x44).
 // Known callees: sub_140199fa0 = BSAutoLock<BSSpinLock>::BSAutoLock, sub_1403f3c00 = BSTScatterTable<u64,u64>::Insert, sub_140ce25f0 = CRC32Calculator::SizeOf64.
-void TESTopicInfo::UpdateFormKeyMapping(unsigned long long value /* src: GUESS (low) */) {
+void TESTopicInfo::SetSpeaker(unsigned long long value /* src: GUESS (low) */) {
     SKD_FN(1403f5a10);
     Val val;  // src: GUESS (medium)
     val.v = value;
@@ -1134,11 +1134,11 @@ void TESTopicInfo::UpdateFormKeyMapping(unsigned long long value /* src: GUESS (
     }
 }
 
-// sub_1403f5b80  name: TESTopicInfo::UpdateInfoLookupEntry  // src: GUESS (confidence: medium) (Inserts when value nonzero, erases when zero, on a global u64-keyed hash table; TESTopicInfo ctor/Cr)
+// sub_1403f5b80  name: TESTopicInfo::SetWalkAwayTopic  // src: LE_MAP (matched by reading the code, confidence: high: called for the field TWAT)
 // sub_1403f5b80 -- table at DAT_14209df10 (chained hash map, 0x18-stride nodes {key64@0, val@8, next@0x10}):
 // a2 != 0 inserts (a1 -> a2) through sub_1403f3da0; a2 == 0 erases key a1 (unlinks / pulls the next node
 // into the bucket head, bumping the free counter at +8).
-void TESTopicInfo::UpdateInfoLookupEntry(unsigned long long value /* src: GUESS (medium) */) {
+void TESTopicInfo::SetWalkAwayTopic(unsigned long long value /* src: GUESS (medium) */) {
     SKD_FN(1403f5b80);
     unsigned long long slot = value;  // src: GUESS (low) reused as bucket index on erase
     if (value) {

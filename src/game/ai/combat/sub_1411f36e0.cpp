@@ -1,4 +1,4 @@
-// name: FindEntryByKeyAndDispatch  // src: GUESS (confidence: low) (locked hash-bucket walk by 64-bit key, refcounted entry, then forwards to sub_1411f4e90)
+// name: BSPathManager::GetRayCastPathToNavMesh  // src: LE_MAP (matched by reading the code, confidence: high: finds the request's PathingTaskData under the lock and forwards to GetRayCastPathToNavmesh; LE map signature agrees)
 // sub_1411f36e0: locked hash-table lookup; dispatches to sub_1411f4e90 with a refcounted entry under a TLS alloc tag
 #include "polymorphic_object.h"
 #include "types/Struct_141207fd0.h"

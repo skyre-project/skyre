@@ -41,10 +41,10 @@ static_assert(sizeof(Struct_1413a5df0_v3) == 0x190, "Struct_1413a5df0_v3 layout"
 }
 
 extern "C" void* std_shared_ptr_shared_ptr_FromAt18(void* self, void* out);  // 141305a30
-extern "C" void sub_141309140(void* a1, void* a2);
+extern "C" void bnet_Session_SetAccountInfo_Locked(void* a1, void* a2);  // 141309140
 extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250
-extern "C" void sub_1414250e0(void* a1, int a2, unsigned long long a3, const void* a4);
+extern "C" void bnet_SetStepResult(void* a1, int a2, unsigned long long a3, const void* a4);  // 1414250e0
 
 namespace {
 
@@ -103,10 +103,10 @@ extern "C" void sub_1413a5df0(Struct_1413a5df0_a1* owner /* src: GUESS (low) */,
         {
             SharedPtr sp1 = GetShared((char*)&unk00->unk158);
         }
-        sub_1414250e0(unk00->unk188, 3, object->unk18, &object->unk20);
+        bnet_SetStepResult(unk00->unk188, 3, object->unk18, &object->unk20);
         if (object->unk18 == 0) {
             SharedPtr secondShared = GetShared((char*)&unk00->unk158);
-            sub_141309140(secondShared.ptr, &object->unk08);
+            bnet_Session_SetAccountInfo_Locked(secondShared.ptr, &object->unk08);
         }
         unk00->unk148 = unk00->unk14C + unk00->unk148;
     }

@@ -411,10 +411,10 @@ unsigned char TESFileArray::GetIndexOf(s64 needle /* src: GUESS (medium) */) {
     return foundIndex;
 }
 
-// sub_1401e2690  name: TESFileArray::IndexInArray  // src: FO4_PDB (?IndexInArray@TESFileArray@@IEBAIPEAVTESFile@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 7.0 above the next one)
+// sub_1401e2690  name: TESFileArray::IndexInArray  // src: GUESS (confidence: medium) (linear search of a form's source file array for a file; callers compare result with count)
 // sub_1401e2690 -- linear search of a pointer array {data (+0), count u32 (+8)} for `key`; returns the index of
 // the first match, or the count when absent (0 for an empty array).
-unsigned TESFileArray::IndexInArray(TESFile* key /* src: GUESS (medium) */) {
+unsigned TESFileArray::IndexInArray_e2690(TESFile* key /* src: GUESS (medium) */) {
     SKD_FN(1401e2690);
     Struct_1401e2690_arr* arr /* src: GUESS (medium) */ = (Struct_1401e2690_arr*)this;
     unsigned count = arr->unk08;  // src: GUESS (high) element count at +8

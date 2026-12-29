@@ -295,7 +295,7 @@ struct Struct_140645ef0;
 struct Struct_1411b6ab0;
 extern "C" void BGSProcedureSandboxExecState_ReleaseReservations(BGSProcedureSandboxExecState* self /* src: GUESS (high) */);  // 140482320
 extern "C" void* BSTSingletonImplicit_QInstance();  // 140449860
-extern "C" void* sub_14045adc0();
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance();  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, u64* keyPtr);  // 140461a70
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -746,7 +746,7 @@ void** BGSProcedureSandboxExecState::Destruct() {
     IProcedureTreeExecState* handler = this->procedureExecState;  // src: GUESS (low)
     if (handler) {
         u64* key = ((u64 * (*)(void*))(*(IProcedureTreeExecState_vtbl**)handler)->QType)(handler);  // src: GUESS (medium)
-        Opaque_14047df30_mgr* mgr = (Opaque_14047df30_mgr*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_14047df30_mgr* mgr = (Opaque_14047df30_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         char* found = (char*)BSTScatterTable_Lookup_5d070((char*)mgr, key);  // src: GUESS (low)
         if (found)
             (*(void (**)(void*, void*))(*(char**)found + 0x10))(found, handler);
@@ -806,7 +806,7 @@ unsigned long long BGSProcedureSandboxExecState::RecycleChildren() {
     IProcedureTreeExecState* ownedA = this->procedureExecState;  // src: GUESS (medium)
     if (ownedA) {
         Opaque_14047e0d0_keyA* keyA = (Opaque_14047e0d0_keyA*)((void* (*)(void*))(*(IProcedureTreeExecState_vtbl**)ownedA)->QType)(ownedA);  // src: GUESS (low)
-        Opaque_14047e0d0_lookupA* lookupA = (Opaque_14047e0d0_lookupA*)sub_14045adc0();  // src: GUESS (medium)
+        Opaque_14047e0d0_lookupA* lookupA = (Opaque_14047e0d0_lookupA*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium)
         lastResult = BSTScatterTable_Lookup_5d070((char*)lookupA, (unsigned long long*)keyA);  // src: GUESS (low)
         if (lastResult)
             lastResult = (*(unsigned long long (**)(void*, void*))(*(char**)lastResult + 0x10))((void*)lastResult, ownedA);
@@ -1348,7 +1348,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
         IProcedureTreeExecState* cur2 = self->procedureExecState;  // src: GUESS (medium) (re-read after teardown call)
         if (cur2) {
             u64* key = ((unsigned long long* (*)(char*))(*(const IProcedureTreeExecState_vtbl**)cur2)->QType)((char*)cur2);  // src: GUESS (low) (key from old state)
-            char* mgr = (char*)sub_14045adc0();  // src: GUESS (medium) (state manager singleton)
+            char* mgr = (char*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (state manager singleton)
             u64 fac = BSTScatterTable_Lookup_5d070(mgr, key);  // src: GUESS (medium) (factory lookup result)
             if (fac) {
                 ((IBSTCreator*)fac)->Destroy(cur2);
@@ -1371,7 +1371,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
     case 0:
     case 3:
     case 6: {
-        char* mgr = (char*)sub_14045adc0();  // src: GUESS (medium) (state manager singleton)
+        char* mgr = (char*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (state manager singleton)
         u64 fac = BSTScatterTable_Lookup_5d070(mgr, &BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) (factory lookup result)
         char* obj = fac ? ((char* (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac) : nullptr;  // src: GUESS (medium) (new state object)
         self->procedureExecState = (IProcedureTreeExecState*)obj;
@@ -1379,7 +1379,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
         break;
     }
     case 1: {
-        char* mgr = (char*)sub_14045adc0();  // src: GUESS (medium) (state manager singleton)
+        char* mgr = (char*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (state manager singleton)
         u64 fac = BSTScatterTable_Lookup_5d070(mgr, &BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) (factory lookup result)
         char* obj = fac ? ((char* (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac) : nullptr;  // src: GUESS (medium) (new state object)
         self->procedureExecState = (IProcedureTreeExecState*)obj;
@@ -1387,7 +1387,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
         break;
     }
     case 2: {
-        char* mgr = (char*)sub_14045adc0();  // src: GUESS (medium) (state manager singleton)
+        char* mgr = (char*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (state manager singleton)
         u64 fac = BSTScatterTable_Lookup_5d070(mgr, &BGSTypedItem_BGSProcedureEatExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) (factory lookup result)
         char* obj = fac ? ((char* (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac) : nullptr;  // src: GUESS (medium) (new state object)
         self->procedureExecState = (IProcedureTreeExecState*)obj;
@@ -1395,7 +1395,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
         break;
     }
     case 4: {
-        char* mgr = (char*)sub_14045adc0();  // src: GUESS (medium) (state manager singleton)
+        char* mgr = (char*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (state manager singleton)
         u64 fac = BSTScatterTable_Lookup_5d070(mgr, &BGSTypedItem_BGSProcedureWanderExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) (factory lookup result)
         char* obj = fac ? ((char* (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac) : nullptr;  // src: GUESS (medium) (new state object)
         self->procedureExecState = (IProcedureTreeExecState*)obj;
@@ -1412,7 +1412,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
         break;
     }
     case 5: {
-        char* mgr = (char*)sub_14045adc0();  // src: GUESS (medium) (state manager singleton)
+        char* mgr = (char*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (state manager singleton)
         u64 fac = BSTScatterTable_Lookup_5d070(mgr, &BGSTypedItem_BGSProcedureUseIdleMarkerExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) (factory lookup result)
         char* obj = fac ? ((char* (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac) : nullptr;  // src: GUESS (medium) (new state object)
         self->procedureExecState = (IProcedureTreeExecState*)obj;
@@ -1962,7 +1962,7 @@ void BGSProcedureSandboxExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS
 
     char* formKey = nullptr;  // src: GUESS (medium)
     buf->LoadStringA_140637c30(&formKey);
-    Opaque_140481b10_tbl2* tbl2 = (Opaque_140481b10_tbl2*)sub_14045adc0();
+    Opaque_140481b10_tbl2* tbl2 = (Opaque_140481b10_tbl2*)BGSProcedureTreeExecStateFactory_QInstance();
     unsigned formHash;
     BSCRC32_CRC_8Bytes(&formHash, (unsigned long long)formKey);
     BSTDerivedCreator* hit2 = (BSTDerivedCreator*)lookup((char*)tbl2, 0x1820, (unsigned long long)formKey, formHash);
@@ -2222,7 +2222,7 @@ BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::DeletingDtor(unsigne
     IProcedureTreeExecState* heldRef = this->procedureExecState;  // src: GUESS (medium) -- object released via vcall 0x28
     if (heldRef) {
         char* keyPtr = (char*)((void* (*)(void*))(*(IProcedureTreeExecState_vtbl**)heldRef)->QType)(heldRef);  // src: GUESS (medium)
-        Opaque_140482bc0_mgr* mgr = (Opaque_140482bc0_mgr*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_140482bc0_mgr* mgr = (Opaque_140482bc0_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         BSTDerivedCreator* entry = (BSTDerivedCreator*)BSTScatterTable_Lookup_5d070((char*)mgr, (unsigned long long*)keyPtr);  // src: GUESS (low)
         if (entry)
             entry->Destroy(heldRef);

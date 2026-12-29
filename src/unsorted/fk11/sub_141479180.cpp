@@ -17,7 +17,7 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(void* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long wcslen16(const void* s);  // 14128ebf0
-extern "C" void* sub_141390450(void* self);
+extern "C" void* bnet_Subscription_ctor(void* self);  // 141390450
 extern "C" void* bnet_Callback_MoveToHeap_65000(const void* a1, void* a2);  // 141465000
 extern "C" void FixedString_Append_7a210(void* self, const void* src, unsigned long long n);  // 14147a210
 extern "C" void sub_14147a540(char* a);
@@ -98,7 +98,7 @@ struct SubBase {
         vptr = vtbl_141afd3e0;
         f8 = 0;
         f10 = 0;
-        sub_141390450(sub18);
+        bnet_Subscription_ctor(sub18);
     }
     __forceinline ~SubBase() {}
 };
@@ -122,15 +122,15 @@ struct FixedStr {
             unsigned long long len = wcslen16(s);
             FixedString_Append_7a210(this, s, len);
         } else {
-            int cat = g_BSPlatform_BNet_FillContentInfo_index;
+            int cat = g_bnet_LogCategory_BdkMemory;
             if (!bnet_Logger_IsMuted(cat, 3)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkMemory) <= 3) {
                     bnet_Logger_Log_bnet_BdkMemoryLogT(
                         (void*)3,
                         "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                         "Appending FixedString with nullptr");
                 }
-                if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                     bnet_ReportLog_bdk_memory(
                         (void*)3,
                         "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",

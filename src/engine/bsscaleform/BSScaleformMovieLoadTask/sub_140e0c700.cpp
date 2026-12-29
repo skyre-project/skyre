@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140e0c700_imports) == 0x18, "Struct_140e0c700_import
 }
 
 extern "C" void GString_ctor_fc9d0(long long* s);  // 140cfc9d0
-extern "C" void sub_140d795c0(char* stream, long long* s);
+extern "C" void GFxStream_ReadString(char* stream, long long* s);  // 140d795c0
 extern "C" void GFxStream_PopulateBuffer(char* stream, int n);  // 140d78540
 extern "C" void GFxLogBase_LogParse_2b8b0(void* ctx, const char* fmt, ...);  // 140d2b8b0
 extern "C" void GFxLoadProcess_ReadU16(void* a1);  // 140d4faa0
@@ -131,7 +131,7 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
         stream = (Struct_140d271d0*)&loader->unk48;
     long long sourceUrl;  // src: GUESS (medium) URL string handle
     GString_ctor_fc9d0(&sourceUrl);
-    sub_140d795c0((char*)stream, &sourceUrl);
+    GFxStream_ReadString((char*)stream, &sourceUrl);
     unsigned importCount = ReadU16((char*)stream);  // src: GUESS (medium) number of imports
     const char* msgFmt = str_ImportAssets2SourceUrlSCountD;  // src: GUESS (medium) ImportAssets2 vs ImportAssets message
     if (*tagPtr != 0x47)
@@ -165,7 +165,7 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
             long long importName;  // src: GUESS (medium) import name handle
             GString_ctor_fc9d0(&importName);
             unsigned importId = ReadU16((char*)stream);  // src: GUESS (medium) import id
-            sub_140d795c0((char*)stream, &importName);
+            GFxStream_ReadString((char*)stream, &importName);
             GFxLogBase_LogParse_2b8b0(&loader->unk20[0], str_ImportIdDNameS, importId, (char*)(importName & 0xFFFFFFFFFFFFFFFCll) + 0xc);
             unsigned lookupKey = importId;  // src: GUESS (medium) key for the resolve table
             Look lookup;  // src: GUESS (medium) resolve result

@@ -97,7 +97,7 @@ extern "C" void* sub_14129cc20(char** a1, char** a2) {
                     Struct_14129cc20_v10* object = 0;
                     bool matched = false;
                     for (;;) {
-                        object = (Struct_14129cc20_v10*)(DAT_143351560 + 0x10ull * index);
+                        object = (Struct_14129cc20_v10*)(g_BSPlatform_CuratedListIds + 0x10ull * index);
                         if (BSFixedString_EqualsNoCase((const char**)object, v8)) {
                             matched = true;
                             break;
@@ -105,7 +105,7 @@ extern "C" void* sub_14129cc20(char** a1, char** a2) {
                         if (++index >= 0xC) {
                             unsigned innerIndex = 0;
                             for (;;) {
-                                object = (Struct_14129cc20_v10*)(DAT_143351620 + 0x10ull * innerIndex);
+                                object = (Struct_14129cc20_v10*)(g_BSPlatform_MarketplaceCuratedListIds + 0x10ull * innerIndex);
                                 if (BSFixedString_EqualsNoCase((const char**)object, v8)) {
                                     matched = true;
                                     break;

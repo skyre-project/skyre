@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Account::VerifyAgeTask::`scalar deleting destructor'  // src: GUESS (confidence: medium) (slot 0 of the vtable 141b09b40: destroys the object and by the flag frees it; class from a task class made by sub_14131ebf0)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413cb780: ctor-like teardown; sets vtables, releases members, optional delete when a2&1.
@@ -43,10 +44,10 @@ extern "C" void** sub_1413cb780(void** object /* src: GUESS (low) */, char flags
         function(self->unk170);
     self->unk170 = nullptr;
     bnet_Operation_dtor_03f90((void**)&self->unk148);
-    self->unk120 = DAT_141ae8920;
+    self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = DAT_141ae63e8;
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor(object);
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x188);

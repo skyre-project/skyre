@@ -88,8 +88,8 @@ extern "C" char* sub_140d874f0(Struct_140d874f0_a1* self, long long* stringConte
     long long methodValue;
     Struct_140d874f0_v9* v9;
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = DAT_141a2e8f0;
-    self->unk20 = DAT_141a2e938;
+    self->unk00 = GASLoadVarsObject_vftable;
+    self->unk20 = GASLoadVarsObject_vftable_GASObjectInterface;
     GASObject_Set_proto(&self->unk20, stringContext, pprototype);
     self->unk68 = 0xBFF0000000000000ULL;
     self->unk70 = 0xBFF0000000000000ULL;
@@ -100,9 +100,9 @@ extern "C" char* sub_140d874f0(Struct_140d874f0_a1* self, long long* stringConte
     self->unk98 = 0;
     self->unkA0 = 0;
     self->unkB0 = 0;
-    self->unk00 = DAT_141a2e9e0;
-    self->unk20 = DAT_141a2ea28;
-    self->unk78 = DAT_141a2ead0;
+    self->unk00 = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_20;
+    self->unk78 = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_78;
     GASObject_SetConstMemberRaw((char*)&self->unk78, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a2ead8;

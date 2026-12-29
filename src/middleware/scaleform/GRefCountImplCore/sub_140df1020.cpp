@@ -83,7 +83,7 @@ extern "C" void* sub_140df1020(GFxMeshCache* self, void* a2) {
     *(void**)&p->pHeap = a2;
     (*(void**)p) = GRefCountImplCore_vftable;
     (((Struct_140df1020_p_2*)p)->unk08) = 1;
-    (*(void**)p) = DAT_141a3bcb0;
+    (*(void**)p) = GFxMeshCache_vftable;
     *(unsigned long long*)&p->MemLimit = 0x800000;
     p->LimHandler = DAT_141a3bc88;
     p->LimHandler_CachePtr = 0;

@@ -77,7 +77,7 @@ struct SP {
     void* rc;
 };
 
-extern "C" unsigned long long sub_141305380(long long v);
+extern "C" unsigned long long bnet_UserRegistry_FindKey(long long v);  // 141305380
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
 extern "C" void sub_1413d70c0(char* a, unsigned long long b);
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
@@ -98,9 +98,9 @@ extern "C" void* sub_141437c80(void* object /* src: GUESS (low) */, long long* a
     Struct_141437c80_self* self = (Struct_141437c80_self*)object;
     SessionTokenRequest_ctor(object, str_gameAccountExternalLink, true, a6, 0x10);
     self->unk00 = DAT_141b16dd0;
-    unsigned long long t = sub_141305380(a2[0]);
+    unsigned long long t = bnet_UserRegistry_FindKey(a2[0]);
     sub_1413d70e0((char*)self, t);
-    t = sub_141305380(a3[0]);
+    t = bnet_UserRegistry_FindKey(a3[0]);
     sub_1413d70c0((char*)self, t);
     self->unk23040 = 1;
     SP v19 = {nullptr, nullptr};

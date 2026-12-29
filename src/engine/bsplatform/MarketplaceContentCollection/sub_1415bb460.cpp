@@ -1,4 +1,4 @@
-// name: BSPlatform::DispatchListenerEvent  // src: GUESS (confidence: low) (walks a global listener table and notifies matching entries)
+// name: BSPlatform::DispatchListenerEvent  // src: GUESS (confidence: medium) (calls every registered listener whose event code matches with the argument vector and request id)
 // sub_1415bb460 -- walk the global listener table (DAT_14369ae78 / count DAT_14369ae88);
 // for every entry whose id (+0) == code, notify entry->sink (+0x40, vf+0x10 with a
 // {code} record and a copy of arg3) and then forward to entry->fwd (+0x58).

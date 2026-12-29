@@ -41,7 +41,7 @@ struct Struct_140389910_dst {
 struct TESFile;
 
 extern "C" void TESFileChunkBuffer_dtor(void* p);  // 1401cec10
-extern "C" unsigned int sub_1401cec70(void* s, void* out);
+extern "C" unsigned int TESFileChunkBuffer_ReadPoint3(void* s, void* out);  // 1401cec70
 
 namespace {
 struct Holder {
@@ -113,8 +113,8 @@ extern "C" void sub_140389910(char* dst /* src: GUESS (medium) */, TESFile* rec 
     rdQ(h, blockEnd, (char*)&((Struct_140389910_dst*)dst)->unk30[0]);
     rdQ(h, blockEnd, (char*)&((Struct_140389910_dst*)dst)->unk38[0]);
     rdD(h, blockEnd, (char*)&((Struct_140389910_dst*)dst)->unk40[0]);
-    sub_1401cec70(&h, (char*)&((Struct_140389910_dst*)dst)->unk40[4]);
-    sub_1401cec70(&h, (char*)&((Struct_140389910_dst*)dst)->unk40[16]);
+    TESFileChunkBuffer_ReadPoint3(&h, (char*)&((Struct_140389910_dst*)dst)->unk40[4]);
+    TESFileChunkBuffer_ReadPoint3(&h, (char*)&((Struct_140389910_dst*)dst)->unk40[16]);
     blockEnd = (unsigned long long)h.begin + h.cap;
     rdQ(h, blockEnd, (char*)&((Struct_140389910_dst*)dst)->unk60[0]);
     rdQ(h, blockEnd, (char*)&((Struct_140389910_dst*)dst)->unk68[0]);

@@ -128,7 +128,7 @@ extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
 extern "C" long long sub_140d48da0(GFxMovieRoot* a1);
-extern "C" void sub_140d4fb80(int* self);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" void* GFxTextFormat_assign(void* a1, void* a2);  // 140d8e400
 extern "C" long long GFxFontManager_CreateFontHandle(void* a1, const char* s, unsigned a3, char split, void* a5);  // 140dfb120
 extern "C" char* GFxTextParagraphFormat_assign(char* dst, char* src);  // 140dfd750
@@ -148,7 +148,7 @@ extern "C" void GDocView_SetAutoSizeX(GFxTextDocView* a1);  // 140e4fab0
 extern "C" unsigned char GDocView_SetAutoSizeY(GFxTextDocView* self);  // 140e4fad0
 extern "C" void GFxTextDocView_SetText_4ffd0(GFxTextDocView* self, void* a, void* b);  // 140e4ffd0
 extern "C" void Scaleform_Render_Text_DocView_SetViewRect(char* self, float* r, int mode);  // 140e500c0
-extern "C" unsigned char sub_140e50300(GFxTextDocView* a1);
+extern "C" unsigned char GFxTextDocView_SetWordWrap(GFxTextDocView* a1);  // 140e50300
 
 // sub_140dc7270  name: GASTextFormatProto::GetTextExtent  // src: SCALEFORM_SDK (same string literals 0.655, 20 matched callees agree; declared void GASTextFormatProto::GetTextExtent(GASFnCall const &))
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -205,7 +205,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
         Val* secondInput = (Val*)GASFnCall_Arg((char*)fnCall, 1);
         double wVal = GASValue_ToNumber(secondInput, env3);
         docView->Flags &= ~1u;
-        sub_140e50300(docView);
+        GFxTextDocView_SetWordWrap(docView);
         GRectF rect;
         rect.xy = 0;
         rect.h = 0;
@@ -379,7 +379,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
     GASValue_SetAsObject((char*)fnCall->Result, obj);
 
     if (fontHandle)
-        sub_140d4fb80((int*)fontHandle);
+        GFxFontHandle_Release((int*)fontHandle);
 
     GFxTextParagraphFormat_FreeTabStops((char*)&pf);
     GFxTextFormat_dtor((char*)&tf);

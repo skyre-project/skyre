@@ -31,7 +31,7 @@ extern "C" void bnet_DeleteObject_19370(void* request);  // 141319370: deletes i
 extern "C" bnet::AsyncOperationProxy* sub_1413199c0(bnet::AsyncOperationProxy* result /* src: GUESS (high) */, unsigned long long user /* src: GUESS (medium) */,
                                                     const Struct_1413199c0_key* key /* src: GUESS (medium) */, const Source* source /* src: GUESS (high) */) {
     return StartQueued<Struct_1413199c0_answer>(
-        result, user, source, bnet_MakeOperation_AndQueueCallback_197b0, DAT_143358f58,
+        result, user, source, bnet_MakeOperation_AndQueueCallback_197b0, g_bnet_Legal_NoSession,
         [key](const msvc::SharedPointer* session, bnet::OwnedPointer* callback) {
             List* list = ListOfService();  // src: GUESS (high)
             void* memory = g_bnet_ModDetails_dtor_pItem(kRequestSize);  // src: GUESS (high)

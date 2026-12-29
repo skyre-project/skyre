@@ -19,7 +19,7 @@ struct MemoryManager;
 struct MistMenu;
 extern "C" MistMenu* MistMenu_Show(char a);  // 140965710
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" long long sub_14098ddd0(float f, void* obj, double d);
+extern "C" long long StartLoadingScreenFadeIn(float f, void* obj, double d);  // 14098ddd0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420bc700;
@@ -34,5 +34,5 @@ extern "C" long long sub_140a253e0() {
         callback->unk08 = 0;
         callback->unk00 = SkyrimScript_FadeThenMainMenuCallback_vftable;
     }
-    return sub_14098ddd0(fLoadGameFadeSecs_General, callback, 0.0);
+    return StartLoadingScreenFadeIn(fLoadGameFadeSecs_General, callback, 0.0);
 }

@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_1409c92e0_writer) == 0x20, "Struct_1409c92e0_writer 
 // Writes a 32-bit value (byte-swapped if flagged) to a stream; on success calls sub_1409c94f0 with a true flag.
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" unsigned char sub_1409c94f0(void* p, void* flag);
+extern "C" unsigned char SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(void* p, void* flag);  // 1409c94f0
 
 extern "C" unsigned char sub_1409c92e0(Struct_1409c92e0_self* self /* src: GUESS (medium) */, Struct_1409c92e0_writer* writer /* src: GUESS (medium) */) {
     unsigned int value = self->unk18;  // src: GUESS (medium)
@@ -78,6 +78,6 @@ done:
     static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
     flagBytes[0] = 1;
     flagCtx = writer;
-    sub_1409c94f0(&self->unk08, flagBytes);  // src: GUESS (low)
+    SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(&self->unk08, flagBytes);  // src: GUESS (low)
     return flagBytes[0];  // src: GUESS (low)
 }

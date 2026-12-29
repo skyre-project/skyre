@@ -70,18 +70,18 @@ struct Opaque_1409b2f50_outA;
 struct Opaque_1409b2f50_outB;
 // Opaque_1409b2f50_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409b2f50_self;
-extern "C" void BSRecursiveLock_Lock(unsigned* lock /* src: GUESS (medium) */, unsigned spins /* src: GUESS (low) */);
+extern "C" void BSRecursiveLock_Lock(unsigned* lock /* src: GUESS (medium) */, unsigned spins /* src: GUESS (low) */);  // 1401b4d80
 // 1401b4d80
 struct BSStringPool__Entry;
-extern "C" void* GetEmptyUserEvent(void);
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);
-extern "C" char** BSFixedString_assign_b11e0(char** self /* src: GUESS (medium) */, char** other /* src: GUESS (medium) */);
-extern "C" void operator_delete_sized(void* block, unsigned int size);
-extern "C" char sub_1409b7860(void* self /* src: GUESS (medium) */, int* key /* src: GUESS (low) */, char** out /* src: GUESS (medium) */);
-extern "C" char BSTHashMap_Lookup_b7930(void* self /* src: GUESS (medium) */, int* key /* src: GUESS (low) */, char** out /* src: GUESS (medium) */);
-extern "C" char BSTHashMap_Lookup_b7600(void* self /* src: GUESS (medium) */, int* key /* src: GUESS (low) */, char** out /* src: GUESS (medium) */);
-extern "C" void ClearSharedEntryArray(void* arr);
-extern "C" void ReleaseEntryArray_b7200(void* self);
+extern "C" void* GetEmptyUserEvent(void);  // 140545380
+extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" char** BSFixedString_assign_b11e0(char** self /* src: GUESS (medium) */, char** other /* src: GUESS (medium) */);  // 140eb11e0
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" char BSTHashMapBase_GetAt_b7860(void* self /* src: GUESS (medium) */, int* key /* src: GUESS (low) */, char** out /* src: GUESS (medium) */);  // 1409b7860
+extern "C" char BSTHashMap_Lookup_b7930(void* self /* src: GUESS (medium) */, int* key /* src: GUESS (low) */, char** out /* src: GUESS (medium) */);  // 1409b7930
+extern "C" char BSTHashMap_Lookup_b7600(void* self /* src: GUESS (medium) */, int* key /* src: GUESS (low) */, char** out /* src: GUESS (medium) */);  // 1409b7600
+extern "C" void ClearSharedEntryArray(void* arr);  // 1409b7100
+extern "C" void ReleaseEntryArray_b7200(void* self);  // 1409b7200
 // 1409b7200
 namespace {
 struct Guard {
@@ -140,7 +140,7 @@ static_assert(sizeof(Struct_1409b54d0_p_2) == 0x18, "Struct_1409b54d0_p_2 layout
 }
 // Opaque_1409b54d0_outValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409b54d0_outValue;
-extern "C" unsigned int BSTHashMap_Lookup_b7790(void* self, void* key, void* out);
+extern "C" unsigned int BSTHashMap_Lookup_b7790(void* self, void* key, void* out);  // 1409b7790
 // 1415a743c
 namespace {
 
@@ -237,7 +237,7 @@ bool SkyrimScript__FragmentSystem::GetQuestFragment(int key0 /* src: GUESS (low)
     // Lock lives at +0x30 of the owner object.
     Guard g((char*)((Struct_1409b2f50_self*)self)->unk30);
     Struct_1409b2f50_nodeA* nodeA = 0;  // src: GUESS (medium)
-    bool hasFirstEntry = sub_1409b7860(self, &key0, (char**)&nodeA) != 0 && nodeA != 0;  // src: GUESS (low)
+    bool hasFirstEntry = BSTHashMapBase_GetAt_b7860(self, &key0, (char**)&nodeA) != 0 && nodeA != 0;  // src: GUESS (low)
     Struct_1409b2f50_nodeB* nodeB = 0;  // src: GUESS (medium)
     bool hasSecondEntry = false;  // src: GUESS (medium)
     if (hasFirstEntry) {

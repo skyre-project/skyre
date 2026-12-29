@@ -66,7 +66,7 @@ struct Stream_140edcbf0 {
 };
 struct hkReferencedObject;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void* hkConstraintCinfo_CreateOfType(int a1);
+extern "C" void* bhkConstraintManager_GetInfo(int a1);  // 1410cf960
 // 1410cf960
 namespace {
 struct TagScope {
@@ -106,7 +106,7 @@ static_assert(sizeof(Struct_140ee7e50_Data_arr) == 0x10, "Struct_140ee7e50_Data_
 }
 // Opaque_140ee7e50_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee7e50_mem;
-extern "C" long long NiObjectGroup_ctor(void*, unsigned int);
+extern "C" long long NiObjectGroup_ctor(void*, unsigned int);  // 140f06b70
 // 140f06b70
 namespace {
 __forceinline void** Data_140ee7e50(Struct_140ee7e50_Data_arr* arr /* src: GUESS (medium) */) {
@@ -324,7 +324,7 @@ unsigned NiStream::ReadUInt32(void* dst__p) {
     return bytesRead;  // src: GUESS (low)
 }
 
-// sub_1410cf600  name: NiStream::ReadHavokObject  // src: GUESS (confidence: medium) (reads 4-byte type ID from iStr, creates loader via sub_1410cf960, loads, AddReference on result)
+// sub_1410cf600  name: bhkConstraintManager::LoadBinary  // src: GUESS (confidence: medium) (loads the wrapped constraint's data)
 // locals: src: GUESS (confidence: high) (named from their use)
 // Reads a 4-byte type ID from the stream at self+0x298, instantiates a loader via sub_1410cf960, deserializes and retains the resulting hkReferencedObject.
 hkReferencedObject* NiStream::ReadHavokObject() {
@@ -337,7 +337,7 @@ hkReferencedObject* NiStream::ReadHavokObject() {
     int size = 4;
     int id;
     *(int*)&stream->_absoluteCurrentPos += ((int (*)(Stream_1410cf600*, void*, int, int*, int))stream->_readFn)((Stream_1410cf600*)stream, &id, 4, &size, 1);
-    Loader* loader = (Loader*)hkConstraintCinfo_CreateOfType(id);
+    Loader* loader = (Loader*)bhkConstraintManager_GetInfo(id);
     if (loader) {
         loader->vtbl->load(loader, bsStream);
         result = loader->obj;

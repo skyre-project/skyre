@@ -2,6 +2,7 @@
 // sub_141479c90: vtable-reset destructor body; invokes +0x50 callback on +0x48, base dtor on +0x18 twice.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141479c90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,15 +33,15 @@ struct EhGuard {
 
 extern "C" void* sub_141479c90(Struct_141479c90_a1* a1) {
     EhGuard g(((char*)a1));
-    *(void**)a1 = DAT_141b1f400;
-    a1->unk18 = DAT_141b1f438;
+    *(void**)a1 = bnet_Socket_SendOperation_vftable;
+    a1->unk18 = bnet_Socket_SendOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&a1->unk18);
     void (*f)(void*) = *(void (**)(void*))(&a1->unk50);
     if (f)
         f(a1->unk48);
     a1->unk48 = nullptr;
-    a1->unk18 = DAT_141ae8920;
+    a1->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&a1->unk18);
-    *(void**)a1 = DAT_141afd3e0;
-    return DAT_141afd3e0;
+    *(void**)a1 = bnet_Job_vftable;
+    return bnet_Job_vftable;
 }

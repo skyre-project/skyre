@@ -1,4 +1,4 @@
-// name: BSTArrayBase::AppendStringPair  // src: GUESS (confidence: low) (calls ReserveSlot to grow, copies src string into a 16-byte element, stores value at +8, returns ind)
+// name: BSTArray<AnimVariableCacheInfo,BSTArrayHeapAllocator>::Add  // src: GUESS (confidence: high) (appends variable name and value pointer and returns the index; the cached graph variable getters use it)
 // sub_140bec1d0: BSTArray-style grow-and-insert of a 16-byte element {BSString-like a2 copy, a3}
 // (data +0, capacity +8, size +0x10); returns the index or -1.
 #include "types/_nested.h"

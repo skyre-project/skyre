@@ -10,7 +10,7 @@ extern "C" char DAT_143338750[];
 extern "C" unsigned long long sub_1400ed1f0() {
     u64 rax = 0;
     X16 xmm0 = {};
-    xmm0 = *(X16*)DAT_141a09ed0;
+    xmm0 = *(X16*)kVec4_1_1_0_0;
     *(X16*)g_bhkCharRigidBodyController_IntegrateStepImpl_vector = xmm0;
     return rax;
 }

@@ -60,7 +60,7 @@ extern "C" void BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" void sub_1406605e0(void* ctx);
 extern "C" void* DAT_1421a36d8;  // current load context
 
-extern "C" char* sub_14159de50(void);
+extern "C" char* BSStreamSystemUtility_QInstance(void);  // 14159de50
 extern "C" char* DAT_1420b5728;
 extern "C" BGSMoviePlayer* DAT_1433508d0;
 extern "C" void MoviePlayer_StartSequence(void* a, char* b, int c, int d);  // 1411b2560
@@ -108,7 +108,7 @@ extern "C" void* DAT_1432113e8;
 extern "C" char DAT_143231690[];
 extern "C" void* SkyrimSpeechRecognition_ctor(void*);  // 140a66920
 extern "C" void Actor_MessageMapInitSDM(void);  // 1406a7f00
-extern "C" Struct_140650a90* sub_1404d45c0(void);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" void sub_1411f2e50(void* p);
 extern "C" void sub_140a03bd0(void);
 extern "C" UIMessageQueue* DAT_1421a05c0;
@@ -163,20 +163,20 @@ extern "C" char sub_140653b40(void) {
     LoadCtx ctx;
     TESDataHandlerPostBuildFileListS_pInstance = &ctx;
 
-    if (sub_14159de50()[8] && sIntroSequence_General && *sIntroSequence_General)
+    if (BSStreamSystemUtility_QInstance()[8] && sIntroSequence_General && *sIntroSequence_General)
         MoviePlayer_StartSequence(pMoviePlayer, sIntroSequence_General, 0, -1);
     MistMenu_bWaitForMovie = 0;
-    if (!sub_14159de50()[8])
+    if (!BSStreamSystemUtility_QInstance()[8])
         ((UI*)UI_pInstance)->menuSystemVisible = false;
     TES_ShowLoadingMenu(1, 0, 1, 0);
     BSPlatform_BSBethesdaPlatform_CreateSingleton(0);
     UI_ProcessMessages(UI_pInstance);
-    if (sub_14159de50()[8]) {
+    if (BSStreamSystemUtility_QInstance()[8]) {
         SendUIMessage_6eb60(&g_pInterfaceStrings->loadWaitSpinner, 1, true);
         MistMenu_Show(true);
     } else {
         EmptyFunction_83e20();
-        char* o = sub_14159de50();
+        char* o = BSStreamSystemUtility_QInstance();
         ((void (*)(void*, int))(*(const BSStreamSystemUtility_vtbl**)o)->vf2)(o, 2);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     InitMotionDrivenStatics();
@@ -195,7 +195,7 @@ extern "C" char sub_140653b40(void) {
         if (!g_pMovementAvoidanceManager) g_pMovementAvoidanceManager = ((MovementAvoidanceManager*)((IMovementAvoidanceManager*)&g_MovementAvoidanceManager))->Construct();
         Actor_MessageMapInitSDM();
         tag.set(0x4E);
-        sub_1411f2e50(sub_1404d45c0());
+        sub_1411f2e50(BSPathManager_GetSingleton());
         tag.set(0x4F);
         if (!NavMeshObstacleManager_pInstance) NavMeshObstacleManager_pInstance = ObstacleManager_ctor(g_NavMeshObstacleManager);
     }

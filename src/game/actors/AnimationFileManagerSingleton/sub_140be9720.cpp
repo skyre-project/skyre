@@ -16,18 +16,18 @@ static_assert(sizeof(Struct_140be9720_a1) == 0x90, "Struct_140be9720_a1 layout")
 
 struct Loader;
 
-extern "C" bool sub_140be9b10(void* self);
+extern "C" bool BSAnimationSetRequest_IsCompleted(void* self);  // 140be9b10
 extern "C" bool AnimationFileManagerSingleton_ProcessPendingLoadRequests(void* self, int arg);  // 140be9e90
 extern "C" void BSTArray_AppendRefcounted(void* arr, void* src);  // 140beb3b0
-extern "C" char sub_140beba00(void* a1, void* a2);
-extern "C" void sub_140bebc80(void* p);
+extern "C" char BSTPriorityQueue_Pop(void* a1, void* a2);  // 140beba00
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(void* p);  // 140bebc80
 extern "C" unsigned char AnimationFileManagerSingleton_RemoveReleasedEntries(void* a, void* b);  // 140bea760
 
 namespace {
 struct RelGuard {
     volatile long* p;
     RelGuard() : p(0) {}
-    ~RelGuard() { sub_140bebc80((char*)p); }
+    ~RelGuard() { BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((char*)p); }
 };
 }
 
@@ -36,12 +36,12 @@ extern "C" void sub_140be9720(Struct_140be9720_a1* queueOwner /* src: GUESS (low
     RelGuard g;
     volatile long** slotPtr = (volatile long**)&queueOwner->unk80;
     if (*slotPtr) {
-        if (sub_140be9b10((char*)*slotPtr)) {
+        if (BSAnimationSetRequest_IsCompleted((char*)*slotPtr)) {
             BSTArray_AppendRefcounted(&queueOwner->unk88, slotPtr);
             volatile long* pendingRef = *slotPtr;
             if (pendingRef) {
                 *slotPtr = 0;
-                sub_140bebc80((char*)pendingRef);
+                BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((char*)pendingRef);
             }
         }
     }
@@ -55,7 +55,7 @@ extern "C" void sub_140be9720(Struct_140be9720_a1* queueOwner /* src: GUESS (low
     volatile long*& resolvedRef = o.v10;
     if (!*slotPtr) {
         unsigned int& loadPriority = o.v9;
-        char lookupOk = sub_140beba00(&queueOwner->unk68, &o);
+        char lookupOk = BSTPriorityQueue_Pop(&queueOwner->unk68, &o);
         g.p = resolvedRef;
         if (lookupOk) {
             volatile long* oldRef = *slotPtr;
@@ -65,7 +65,7 @@ extern "C" void sub_140be9720(Struct_140be9720_a1* queueOwner /* src: GUESS (low
                     g.p = resolvedRef;
                 }
                 *slotPtr = g.p;
-                sub_140bebc80((char*)oldRef);
+                BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((char*)oldRef);
             }
             AnimationFileManagerSingleton_ProcessPendingLoadRequests((Loader*)*slotPtr, loadPriority);
         }

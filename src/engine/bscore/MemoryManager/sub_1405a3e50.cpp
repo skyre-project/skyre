@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" unsigned long long ModManager_WaitingOnAsyncTask(unsigned int* a1);  // 1405a31e0
+extern "C" unsigned long long stb_image_jpeg_grow_buffer_a31e0(unsigned int* a1);  // 1405a31e0
 
 extern "C" const char* DAT_143211020;
 extern "C" unsigned int DAT_1420b43d0[];
@@ -25,7 +25,7 @@ struct Huff {
 // BitReader_Refill (sub_1405a31e0) is called when the bit buffer runs short.
 __forceinline int jpeg_huff_decode(unsigned int* j /* src: GUESS (medium) */, const Huff* h /* src: GUESS (medium) */) {
     if ((int)j[0x11C9] < 16)
-        ModManager_WaitingOnAsyncTask(j);
+        stb_image_jpeg_grow_buffer_a31e0(j);
     unsigned int code_buffer = j[0x11C8];  // src: GUESS (medium)
     int c = (code_buffer >> 23) & 0x1FF;  // src: GUESS (low)
     int k = h->fast[c];  // src: GUESS (low)
@@ -55,7 +55,7 @@ __forceinline int jpeg_huff_decode(unsigned int* j /* src: GUESS (medium) */, co
 
 __forceinline int extend_receive(unsigned int* j /* src: GUESS (medium) */, int n /* src: GUESS (medium) */) {
     if ((int)j[0x11C9] < n)
-        ModManager_WaitingOnAsyncTask(j);
+        stb_image_jpeg_grow_buffer_a31e0(j);
     int sgn = (int)j[0x11C8] >> 31;  // src: GUESS (low)
     unsigned int k = _rotl(j[0x11C8], n);  // src: GUESS (low)
     j[0x11C9] -= n;
@@ -66,7 +66,7 @@ __forceinline int extend_receive(unsigned int* j /* src: GUESS (medium) */, int 
 
 __forceinline int jpeg_get_bit(unsigned int* j /* src: GUESS (medium) */) {
     if ((int)j[0x11C9] < 1)
-        ModManager_WaitingOnAsyncTask(j);
+        stb_image_jpeg_grow_buffer_a31e0(j);
     unsigned int k = j[0x11C8];  // src: GUESS (low)
     j[0x11C8] = k + k;
     j[0x11C9] -= 1;
@@ -81,7 +81,7 @@ extern "C" int sub_1405a3e50(unsigned int* j /* src: GUESS (medium) */, short* d
         return 0;
     }
     if ((int)j[0x11C9] < 16)
-        ModManager_WaitingOnAsyncTask(j);
+        stb_image_jpeg_grow_buffer_a31e0(j);
     if (j[0x11CF] == 0) {
         memset(data, 0, 0x80);
         int t = jpeg_huff_decode(j, hdc);  // src: GUESS (medium)

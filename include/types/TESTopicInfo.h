@@ -139,8 +139,8 @@ struct TESTopicInfo : public TESForm {
     SKD_METHOD void ClearEntryArray_1403f4370() noexcept; // sub_1403f4370
     SKD_METHOD TESTopicKeyEntry* sub_1403f4a40();       // sub_1403f4a40
     SKD_METHOD unsigned int RemoveDataInfo(unsigned long long* key /* src: GUESS (medium) */); // sub_1403f5740
-    SKD_METHOD void UpdateFormKeyMapping(unsigned long long value /* src: GUESS (low) */); // sub_1403f5a10
-    SKD_METHOD void UpdateInfoLookupEntry(unsigned long long value /* src: GUESS (medium) */); // sub_1403f5b80
+    SKD_METHOD void SetSpeaker(unsigned long long value /* src: GUESS (low) */); // sub_1403f5a10
+    SKD_METHOD void SetWalkAwayTopic(unsigned long long value /* src: GUESS (medium) */); // sub_1403f5b80
     static SKD_METHOD void KillSDM();                   // sub_1403f1380
     SKD_METHOD void AddValueToKeyedList(void* value__p); // sub_1403f2f20
     SKD_METHOD long long RemoveKeyEntry();              // sub_1403f31b0

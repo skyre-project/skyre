@@ -25,7 +25,7 @@ extern "C" char sub_140e9c000(GSysFile* a1) {
     Struct_140e9c000_o* o = (Struct_140e9c000_o*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x10, 0);
     if (o) {
         o->unk00 = GRefCountImplCore_vftable;
-        o->unk00 = DAT_141a40808;
+        o->unk00 = GUnopenedFile_vftable;
         o->unk08 = 1;
     } else {
         o = 0;

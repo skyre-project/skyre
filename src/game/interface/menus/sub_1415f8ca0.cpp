@@ -23,10 +23,10 @@ extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1
 extern "C" void sub_1415f8c90(char* a);
 extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* a1, int a2);  // 141607460
 // Retail: slot 5 is unused, the label is slot 6 and the closure slot 7.
-extern "C" int sub_141607770(UI_Dialog* a1, float x, float y, float w, long long unused5, const char* label, void* fn);
+extern "C" int UI_Dialog_AddButton(UI_Dialog* a1, float x, float y, float w, long long unused5, const char* label, void* fn);  // 141607770
 extern "C" void UI_panel_Init(void* a1, const void* a2);  // 1416079a0
-extern "C" void sub_141608810(UI_Text2* a1p, void* a2p);
-extern "C" void sub_141608c20(UI_Text2* a1, const char* a2);
+extern "C" void UI_Text2_SetText(UI_Text2* a1p, void* a2p);  // 141608810
+extern "C" void UI_Text2_SetText_08c20(UI_Text2* a1, const char* a2);  // 141608c20
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" char DAT_141b58020[];
@@ -156,11 +156,11 @@ extern "C" void sub_1415f8ca0(UI_DialogMessage* unusedArg /* src: GUESS (low) */
     button = dialog->unkA8;
     {
         TempString tmp;
-        sub_141608810(button, &tmp);
+        UI_Text2_SetText(button, &tmp);
     }
 
     if (text) {
-        sub_141608c20(dialog->unkA8, text);
+        UI_Text2_SetText_08c20(dialog->unkA8, text);
     }
 
     UI_Text2* item = dialog->unkA8;  // src: GUESS (medium)
@@ -185,7 +185,7 @@ extern "C" void sub_1415f8ca0(UI_DialogMessage* unusedArg /* src: GUESS (low) */
     funcObj.self = &funcObj;
 
     u64* label = StringInternMap_GetOrInsert(str_OK);  // src: GUESS (medium)
-    sub_141607770(dialog, btnX, btnY, kFloat_300, 0, (const char*)label, &funcObj);
+    UI_Dialog_AddButton(dialog, btnX, btnY, kFloat_300, 0, (const char*)label, &funcObj);
 
     if (g_UIPageManager_SetPageState_flag != 0) {
         UIListMenu_SetSelectedIndex(dialog, 0);

@@ -19,10 +19,10 @@ struct Struct_140d675a0_a1 {
 };
 static_assert(sizeof(Struct_140d675a0_a1) == 0x18, "Struct_140d675a0_a1 layout");
 }
-extern "C" __int64 sub_140d60db0(void* a, void* b);
+extern "C" __int64 GASMovieClipObject_GetButtonEventNameMask(void* a, void* b);  // 140d60db0
 
 extern "C" __int64 sub_140d675a0(Struct_140d675a0_a1* self, void* name) {
-    Struct_140d675a0_result* result = (Struct_140d675a0_result*)sub_140d60db0(self->unk10, name);
+    Struct_140d675a0_result* result = (Struct_140d675a0_result*)GASMovieClipObject_GetButtonEventNameMask(self->unk10, name);
     if ((unsigned short)(char*)result) {
         result = (Struct_140d675a0_result*)(self->unk08);
         result->unk72 = 1;

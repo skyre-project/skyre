@@ -410,7 +410,7 @@ extern "C" char sub_140d388f0(char* a1, int a2, char* a3, char a4) {
             if (!nm) nm = (Struct_140d388f0_nm*)((Struct_140d388f0_a1_b*)(((char* (*)(char*))vfn(a1, 0xD8))(a1)))->unkF0;
         }
         GASEnvironment_LogScriptWarning(env, "Attempt to write read-only property %s.%s, ignored\n", *(const char**)nm->unk10,
-                                        F<const char*>(DAT_1420cd0b0, 0x10 * idx));
+                                        F<const char*>(GFxASCharacter_MemberTable, 0x10 * idx));
         return 1;
     }
     case 6: {  // _alpha

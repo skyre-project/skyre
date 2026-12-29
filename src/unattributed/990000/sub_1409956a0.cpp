@@ -12,7 +12,7 @@ extern "C" char DAT_1417e1408[];
 
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" char* sub_140999200(void* p, void* v, int a3, int a4, void* z);
+extern "C" char* MapMarker_ctor(void* p, void* v, int a3, int a4, void* z);  // 140999200
 
 extern "C" unsigned sub_1409956a0(clib::BSTArray<void>* array /* src: GUESS (medium) */, int* src /* src: GUESS (medium) */, int arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */) {
     void* allocFunctor[6];  // src: GUESS (medium) stack-built allocator context
@@ -26,7 +26,7 @@ extern "C" unsigned sub_1409956a0(clib::BSTArray<void>* array /* src: GUESS (med
         if (index != 0xFFFFFFFFu) {
             Opaque_1409956a0_element* element = (Opaque_1409956a0_element*)(*(char**)array + (size_t)index * 0x38);  // src: GUESS (medium) element at reserved slot
             int value = *src;  // src: GUESS (medium) copied source value
-            sub_140999200(element, &value, arg3, arg4, 0);
+            MapMarker_ctor(element, &value, arg3, arg4, 0);
         }
     } catch (...) {
         throw;

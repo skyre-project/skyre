@@ -11,7 +11,7 @@ struct Struct_1405f9f20_DAT_1432049c0 {
 static_assert(sizeof(Struct_1405f9f20_DAT_1432049c0) == 0x10, "Struct_1405f9f20_DAT_1432049c0 layout");
 }
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" bool sub_1405f7950(void* a1, void* a2, void* a3);
+extern "C" bool BNETRequestList_Take(void* a1, void* a2, void* a3);  // 1405f7950
 extern "C" void* BSStringRecord_InitEmpty(void* p);  // 1405fbe40
 extern "C" void BNETRequester_QueueIntResponse(void* obj, int a1, const void* p, int a3);  // 1405f8320
 extern "C" void* DAT_1432049c0;
@@ -37,6 +37,6 @@ extern "C" void sub_1405f9f20(int flags /* src: GUESS (low) */, long long lookup
     } o;  // src: GUESS (low)
     static_assert(sizeof(o) == 0x38, "retail size");
     BSStringRecord_InitEmpty(&o);
-    if (sub_1405f7950(((Struct_1405f9f20_DAT_1432049c0*)g_pRequester)->unk08, (void*)lookupKey, &o))
+    if (BNETRequestList_Take(((Struct_1405f9f20_DAT_1432049c0*)g_pRequester)->unk08, (void*)lookupKey, &o))
         BNETRequester_QueueIntResponse(g_pRequester, flags, &o, extra);
 }

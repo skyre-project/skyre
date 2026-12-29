@@ -12,12 +12,12 @@ extern "C" void std_allocator_construct_cec10(bnet::Vector<Item>* allocator, Ite
 extern "C" Item* std_vector_0x760_Emplace_reallocate(bnet::Vector<Item>* self, Item* place, Item* item);  // 1413cea00: _Emplace_reallocate with an item
 extern "C" Item* std_vector_Emplace_reallocate_ce870(bnet::Vector<Item>* self, Item* place);  // 1413ce870: _Emplace_reallocate, an empty item
 extern "C" void std_vector_emplace_back_ced80(bnet::Vector<Item>* self);  // 1413ced80: emplace_back on the heap
-extern "C" void sub_1413ceff0(Item* self);  // sets up the parts of an item of zeros
-extern "C" void sub_1413cf970(Item* self);  // destructor
+extern "C" void bnet_Entitlements_CombinedItem_ctor(Item* self);  // 1413ceff0: sets up the parts of an item of zeros
+extern "C" void bnet_Entitlements_CombinedItem_dtor(Item* self);  // 1413cf970: destructor
 
 static __forceinline void Construct(Item* item) {
     memset(item, 0, sizeof(Item));
-    sub_1413ceff0(item);
+    bnet_Entitlements_CombinedItem_ctor(item);
 }
 
 extern "C" Item* sub_1413d0740(Items* self) {
@@ -25,7 +25,7 @@ extern "C" Item* sub_1413d0740(Items* self) {
         auto moveToHeap = [self](size_t capacity) {
             bnet::MoveItemsToHeap(self, capacity, std_vector_Xlen_d06d0, std_vector_Reallocate_d05d0, std_allocator_construct_cec10, std_vector_0x760_Emplace_reallocate);
             for (size_t i = 0; i < self->size; ++i)
-                sub_1413cf970(&self->inlineItems[i]);
+                bnet_Entitlements_CombinedItem_dtor(&self->inlineItems[i]);
         };
         return bnet::EmplaceBack(self, Construct, moveToHeap, std_vector_emplace_back_ced80);
     }

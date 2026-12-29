@@ -13,7 +13,7 @@ struct Struct_1409b76e0_node {
 static_assert(sizeof(Struct_1409b76e0_node) == 0x18, "Struct_1409b76e0_node layout");
 }
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
-extern "C" void sub_1409b9000(void* p);
+extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* p);  // 1409b9000
 
 // Hash-table lookup by 32-bit key; on hit, assigns refcounted value into *a3 and returns 1.
 extern "C" unsigned char sub_1409b76e0(clib::BSTScatterTable* map /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, volatile long** outValue /* src: GUESS (medium) */) {
@@ -38,7 +38,7 @@ extern "C" unsigned char sub_1409b76e0(clib::BSTScatterTable* map /* src: GUESS 
                 if (newValue)
                     _InterlockedIncrement(newValue);
                 *outValue = newValue;
-                sub_1409b9000((void*)oldValue);
+                BSTSmartPointerIntrusiveRefCount_Release_b9000((void*)oldValue);
             }
             return 1;
         }

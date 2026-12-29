@@ -69,19 +69,19 @@ struct BNetString {
 };
 
 static __forceinline void log_err_const(const char* msg) {
-    if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1)
             bnet_Log_BDK_Internal((void*)1, msg);
-        if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+        if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
             bnet_ReportLog_bdk_internal((void*)1, msg);
     }
 }
 
 static __forceinline void log_err_arg(const char* a4) {
-    if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1)
             bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", a4 + 0x10);
-        if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+        if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
             bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", a4 + 0x10);
     }
 }

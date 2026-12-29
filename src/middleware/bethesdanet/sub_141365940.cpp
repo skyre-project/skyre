@@ -3,8 +3,8 @@
 #include "bnet_content_url.h"
 
 extern "C" void bnet_Request_AddNumberHeader(bnet::Request* self);  // 1413d3e90: these three set more headers
-extern "C" void sub_1413d3e40(bnet::Request* self);
-extern "C" void sub_1413d3f00(bnet::Request* self, msvc::SharedPointer* session);  // takes over the share
+extern "C" void bnet_Request_AddGameSessionHeader(bnet::Request* self);  // 1413d3e40
+extern "C" void bnet_Request_AddPersistentUserIdHeader(bnet::Request* self, msvc::SharedPointer* session);  // 1413d3f00: takes over the share
 extern "C" void bnet_Request_AddAgentHeader_4ffd0(bnet::Request* self);  // 14134ffd0: sets the header with the client's description
 extern "C" const char vtbl_141af30b0[];  // the base class
 extern "C" const char vtbl_141af7968[];
@@ -22,9 +22,9 @@ extern "C" bnet::Request* sub_141365940(bnet::Request* self, msvc::SharedPointer
     bnet_Request_AddStandardHeaders(self);
     bnet::SetSession(self, session);
     bnet_Request_AddNumberHeader(self);
-    sub_1413d3e40(self);
+    bnet_Request_AddGameSessionHeader(self);
     msvc::SharedPointer share;
     bnet::CopyShared(&share, session);
-    sub_1413d3f00(self, &share);
+    bnet_Request_AddPersistentUserIdHeader(self, &share);
     return self;
 }

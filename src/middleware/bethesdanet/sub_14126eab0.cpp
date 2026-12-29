@@ -1,4 +1,4 @@
-// name: bnet::ModDetails::~ModDetails_Base  // src: GUESS (confidence: low) (destructor body of a large bnet session/service object (a1). Tears down its sub-objects and releases every heap-backed array member through the global free hook)
+// name: bnet::Mods::ContentBase::~ContentBase  // src: GUESS (confidence: high) (destroys the 0x5750 part that ConvertContentBase fills; run last when a content answer is deleted)
 // sub_14126eab0: destructor body of a large bnet session/service object (a1). Tears down its sub-objects
 // and releases every heap-backed array member through the global free hook (DAT_143356370, only when the
 // matching allocator hook DAT_143356368 is set), then runs the base destructor sub_14126dbf0 as a tail call.

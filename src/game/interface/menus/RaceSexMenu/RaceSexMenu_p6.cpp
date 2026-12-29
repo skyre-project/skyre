@@ -20,7 +20,7 @@ struct CameraPose {
 };
 static_assert(sizeof(CameraPose) == 0x1C, "CameraPose layout");
 }
-extern "C" long long CameraTransitionState_Interpolate(void* transition, void* outPose);
+extern "C" long long CameraTransitionState_Interpolate(void* transition, void* outPose);  // 1409737c0
 extern "C" char DAT_1420bb890[];
 extern "C" float DAT_1420bb894;
 extern "C" float DAT_1420bb898;
@@ -43,10 +43,10 @@ struct ControlMap;
 struct PlayerCharacter;
 // Opaque_140971fd0_menu: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140971fd0_menu;
-extern "C" TESActorBase* Actor_GetActorBase(Actor* a);
-extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(void* a);
-extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);
-extern "C" unsigned char ControlMap_SetTextEntryMode(ControlMap* a, bool b);
+extern "C" TESActorBase* Actor_GetActorBase(Actor* a);  // 14069dcd0
+extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(void* a);  // 140cf98b0
+extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
+extern "C" unsigned char ControlMap_SetTextEntryMode(ControlMap* a, bool b);  // 140cefd60
 extern "C" void UI_PostStringMessage(Opaque_140971fd0_menu* a1, const char* a2);
 extern "C" void sub_1409720b0();
 extern "C" PlayerCharacter* DAT_143230778;
@@ -77,10 +77,10 @@ static_assert(sizeof(Struct_14096c470_self) == 0x1A0, "Struct_14096c470_self lay
 }
 extern "C" void* DAT_14219e5e0;
 extern "C" float sub_1403bf300(void* a, void* b);
-extern "C" void* sub_1403bf460(int a, float b);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" long long sub_1404329a0(void* a, BSFaceGenNiNode* b, TESNPC* c, void* d, float e);
+extern "C" void* TESNPC_GetMorphNameForSlider(int a, float b);  // 1403bf460
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" long long BSFaceGenManager_ApplyCharGenMorphToHead_329a0(void* a, BSFaceGenNiNode* b, TESNPC* c, void* d, float e);  // 1404329a0
 
 // sub_1409691e0  name: RaceSexMenu::ZoomPC  // src: EXE (FxDelegate callback "ZoomPC" registered by sub_140968c50, vtable slot of that class)
 // sub_1409691e0: starts a blend of the race menu camera between its two poses (143258500 / 143258520); the first menu
@@ -166,10 +166,10 @@ void RaceSexMenu::ChangePreset_14096c470(float value /* src: GUESS (medium) */, 
     float scaledValue = sub_1403bf300((char*)ctxC, (char*)(unsigned long long)slotId);  // src: GUESS (medium)
     if (scaledValue == *(float*)&floatMaxBits)
         scaledValue = 0.5f;
-    const char* label = (const char*)sub_1403bf460(slotId, value);  // src: GUESS (medium)
+    const char* label = (const char*)TESNPC_GetMorphNameForSlider(slotId, value);  // src: GUESS (medium)
     char* strResult;  // src: GUESS (medium)
     BSFixedString_ctor_b0f90(&strResult, label);
-    sub_1404329a0(BSFaceGenManager_pInstance, ctxB, ctxA, &strResult, fabsf(value) - fabsf(scaledValue));  // Menu_DispatchWithFrame
+    BSFaceGenManager_ApplyCharGenMorphToHead_329a0(BSFaceGenManager_pInstance, ctxB, ctxA, &strResult, fabsf(value) - fabsf(scaledValue));  // Menu_DispatchWithFrame
     TESNPC* ctxD = (TESNPC*)((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer);  // src: GUESS (low)
     ctxD->SetFaceMorphValue(slotId, value);  // TESNPC::SetFaceMorphValue
     typeIndex = self->unk198;

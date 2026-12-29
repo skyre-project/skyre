@@ -26,7 +26,7 @@ extern "C" void TESModel_dtor_ea9e0(TESModel* self);  // 1401ea9e0
 extern "C" void* TESTexture_dtor_f2a20(TESTexture* self);  // 1401f2a20
 struct BSStringPool__Entry;
 extern "C" void TESObject_dtor_76980(void** a);  // 140276980
-extern "C" void* sub_140395320(void* list);
+extern "C" void* BSSimpleList_TESQuest_dtor(void* list);  // 140395320
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char vtbl_1417df548[];
@@ -74,7 +74,7 @@ void BGSNote::Destruct() {
             *nextSlot = nullptr;
             Struct_1403945f0* node = (Struct_1403945f0*)this->quests.next;  // src: GUESS (medium) node being released
             if (node) {
-                sub_140395320(node);  // BGSNote::FreeNodeList
+                BSSimpleList_TESQuest_dtor(node);  // BGSNote::FreeNodeList
                 operator_delete_sized(node, 0x10);
             }
             *(void***)&this->quests.next = next;
@@ -94,7 +94,7 @@ void BGSNote::Destruct() {
 
     *tlsSlot = oldTag;
 
-    sub_140395320(&this->quests);
+    BSSimpleList_TESQuest_dtor(&this->quests);
     BaseFormComponent_dtor_db6d0(memberSlot78);
     TESTexture_dtor_f2a20((&static_cast<TESIcon&>(*this)));  // TESTexture::~TESTexture
     *(void**)&static_cast<TESFullName&>(*this) = vtbl_1417e1430;
@@ -127,7 +127,7 @@ BGSNote* BGSNote::DeletingDtor(unsigned int flags /* src: GUESS (high) bit 0 = f
                 *nextField = 0;
                 Struct_1403945f0* item /* src: GUESS (medium) */ = (Struct_1403945f0*)this->quests.next;
                 if (item) {
-                    sub_140395320(item);
+                    BSSimpleList_TESQuest_dtor(item);
                     operator_delete_sized(item, 0x10);
                 }
                 *(char**)&this->quests.next = (char*)node;
@@ -142,7 +142,7 @@ BGSNote* BGSNote::DeletingDtor(unsigned int flags /* src: GUESS (high) bit 0 = f
             this->topic = nullptr;
         }
         *tlsTagSlot = savedTlsTag;
-        sub_140395320(&this->quests);
+        BSSimpleList_TESQuest_dtor(&this->quests);
         ((void (*)(void* pickupSlot /* src: GUESS (medium) pickup/putdown member teardown */))BaseFormComponent_dtor_db6d0)(pickupVftbl);
         TESTexture_dtor_f2a20(&static_cast<TESIcon&>(*this));
         (*(void**)&static_cast<TESFullName&>(*this)) = TESFullName_vftable;

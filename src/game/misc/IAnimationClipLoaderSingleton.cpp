@@ -52,11 +52,11 @@ struct Fn {
     void* data;
 };
 }
-extern "C" void sub_140bc8620(char* base, long long p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
 extern "C" void sub_140beae10(char* a1);
 extern "C" long long AnimationFileManagerSingleton_ReleaseAllEntries(char* a1);  // 140beaf00
 extern "C" long long sub_140beafd0(void** a1);
-extern "C" void sub_140bebc80(char* p);
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(char* p);  // 140bebc80
 extern "C" void BSTArrayBase_dtor_e0ca0(char* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(char* p);  // 140ce0f30
@@ -87,7 +87,7 @@ struct Member20 {
                     if (state == 0x30000001) {
                         char* slot = base + 0x1F8;  // src: GUESS (low)
                         unsigned int newCount = *(unsigned int*)(slot + 0x30) + 1;  // src: GUESS (low)
-                        sub_140bc8620(slot, (long long)loader, newCount);
+                        BSResource_EntryQueue_Push_c8620(slot, (long long)loader, newCount);
                         break;
                     }
                 } else {
@@ -146,7 +146,7 @@ struct Member68 {
 struct Member80 {
     char* ptr;
     __forceinline ~Member80() {
-        sub_140bebc80(ptr);
+        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(ptr);
     }
 };
 

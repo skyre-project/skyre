@@ -3,9 +3,9 @@
 #include "types/PairScrapArray.h"
 #include <stdint.h>
 struct ScrapArray;
-extern "C" void sub_140630200(void* self);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 // 140ce0ca0
 namespace {
 struct BaseSize {
@@ -27,8 +27,8 @@ struct PairScrapArray_14062bce0 {
             if (n) {
                 unsigned long long cnt = n;  // src: GUESS (medium) (remaining pair count)
                 do {
-                    sub_140630200(p[1]);
-                    sub_140630200(p[0]);
+                    BSScript_BoundScript_DecRef(p[1]);
+                    BSScript_BoundScript_DecRef(p[0]);
                     p += 2;
                     --cnt;
                 } while (cnt);

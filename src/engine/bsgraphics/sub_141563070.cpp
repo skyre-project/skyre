@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_141563070_table) == 0x30, "Struct_141563070_table la
 }
 extern "C" unsigned int BSLightingShaderMacros_GetVertexShaderID(void* a);  // 1415896f0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" long long sub_141010250(void* a, void* b);
+extern "C" long long BSGraphics_Renderer_DestroyPixelShader(void* a, void* b);  // 141010250
 extern "C" char DAT_143331f40[];
 
 extern "C" void sub_141563070(Struct_141562af0* ctx /* src: GUESS (low) */, Struct_141563070_outHead* outHead /* src: GUESS (medium) */, s64* listHead /* src: GUESS (medium) */) {
@@ -140,7 +140,7 @@ extern "C" void sub_141563070(Struct_141562af0* ctx /* src: GUESS (low) */, Stru
                     } while (!found2);
                 LABEL_34:
                     // ReleaseHeldAndFreeBlock (sub_141010250)
-                    sub_141010250(BSGraphics_gRenderer, entry);
+                    BSGraphics_Renderer_DestroyPixelShader(BSGraphics_gRenderer, entry);
                 } else {
                     do
                         cur += 2;

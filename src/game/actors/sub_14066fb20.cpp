@@ -3,9 +3,9 @@
 #include "types/MiscStatIncrementer.h"
 #include <windows.h>
 #include "types/BSTEventSource.h"
-extern "C" void* sub_1406c0f90();
+extern "C" void* GrandTheftHorse_GetEventSource();  // 1406c0f90
 extern "C" long long sub_1406c1970(BSTEventSource* a, long long b);
 extern "C" long long sub_14066fb20(MiscStatIncrementer* arg /* src: GUESS (low) (only passed through to sub_1406c1970) */) {
-    BSTEventSource* handle = (BSTEventSource*)sub_1406c0f90();  // src: GUESS (medium) (value is passed as the first argument to sub_1406c1970)
+    BSTEventSource* handle = (BSTEventSource*)GrandTheftHorse_GetEventSource();  // src: GUESS (medium) (value is passed as the first argument to sub_1406c1970)
     return sub_1406c1970(handle, (long long)arg);
 }

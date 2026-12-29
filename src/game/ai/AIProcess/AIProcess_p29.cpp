@@ -636,9 +636,9 @@ bool AIProcess::GetCurrentActionComplete() {
     return ((this->lowProcessFlags >> 1) & 1) != 0;
 }
 
-// sub_1406ea1c0  name: AIProcess::Actor_SetHighProcessFlag  // src: GUESS (confidence: low) (sets or clears bit 0x10 at +0x136; both callers are Actor movement/handle paths)
+// sub_1406ea1c0  name: AIProcess::SetFollower  // src: GUESS (confidence: high) (Sets or clears bit 0x10 of lowProcessFlags, the follower flag; cleared when no longer following or escorting)
 // sub_1406ea1c0: set or clear bit 4 of byte at +0x136
-void AIProcess::Actor_SetHighProcessFlag(bool enable /* src: GUESS (medium) */) {
+void AIProcess::SetFollower(bool enable /* src: GUESS (medium) */) {
     SKD_FN(1406ea1c0);
     uint8_t* p = &this->lowProcessFlags;
     if (enable)
@@ -762,9 +762,9 @@ HighProcessData* AIProcess::InitDialogueHighData() {
     return result;
 }
 
-// sub_1406f4030  name: AIProcess::GetHighProcessData  // src: GUESS (confidence: low) (loads the high-process pointer at +0x10 and returns its +0x218 sub-object, nullptr if absent)
+// sub_1406f4030  name: AIProcess::GetSubtitleItem  // src: GUESS (confidence: high) (Returns the voiceSubtitle text of the high process; callers hand it to SubtitleManager and the dialogue menu)
 // sub_1406f4030: returns *(*(void**)((char*)self + 0x10) + 0x218) or nullptr
-void* AIProcess::GetHighProcessData() {
+void* AIProcess::GetSubtitleItem() {
     SKD_FN(1406f4030);
     HighProcessData* p = this->high;
     if (p)
@@ -828,9 +828,9 @@ void* AIProcess::FaceGenKeyframe_GetSubBlockOrDefault(bool useAltBlock /* src: G
     return NiPoint3_ZERO;
 }
 
-// sub_1406f6de0  name: AIProcess::GetLastExtDoorActivated  // src: GUESS (confidence: low) (reads self->high and returns its +0xd8 field, else a default; the field name is the decompiler's gue)
+// sub_1406f6de0  name: AIProcess::GetLastExtDoorActivated  // src: GUESS (confidence: medium) (Returns the handle lastExtDoorActivated of the high process, or the null handle; callers compare it with doors)
 // sub_1406f6de0: out-getter: *a2 = (*(a1+0x10)) ? *(unsigned*)(*(a1+0x10) + 0xd8) : DAT_14219e55c; returns a2.
-unsigned* AIProcess::GetLastExtDoorActivated(unsigned* out /* src: GUESS (medium) */) {
+unsigned* AIProcess::GetLastExtDoorActivated_f6de0(unsigned* out /* src: GUESS (medium) */) {
     SKD_FN(1406f6de0);
     HighProcessData* high = this->high;
     if (high)
@@ -919,9 +919,9 @@ HighProcessData* AIProcess::SetHighSlotIfUnset(int slotIndex /* src: GUESS (high
     return p;
 }
 
-// sub_140700060  name: AIProcess::GetHighProcessTarget  // src: GUESS (confidence: low) (null-checks a1->high then returns the pointer stored at +0x8; field meaning unknown)
+// sub_140700060  name: AIProcess::GetCurrentShout  // src: GUESS (confidence: high) (Returns currentShout of the high process)
 // sub_140700060: returns **(void***)((char*)self + 0x10) at +0x8 if non-null
-TESShout* AIProcess::GetHighProcessTarget() {
+TESShout* AIProcess::GetCurrentShout() {
     SKD_FN(140700060);
     HighProcessData* p = this->high;
     if (p)

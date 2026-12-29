@@ -1,4 +1,4 @@
-// name: Init4InlineBuffers  // src: GUESS (confidence: low) (four SubBuf::init calls at offsets 0x0, 0x820, 0x860, 0x900; returns self, constructor-like; owner c)
+// name: bnet::Messages::MessagePart::MessagePart  // src: GUESS (confidence: medium) (empties the four strings of the 0x968 or 0x970 record that ~MessagePart destroys)
 // sub_141410540: constructor initializing four inline buffer sub-objects (+0x0, +0x820, +0x860, +0x900)
 #include <stdint.h>
 

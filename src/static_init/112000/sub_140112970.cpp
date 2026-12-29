@@ -1,4 +1,4 @@
-// name: CreateAndInitEntry  // src: GUESS (confidence: low) (allocates via sub_140112ef0, initializes fields +0x18/+0x20/+0x40, cleans up and rethrows on excepti)
+// name: std::_Tree::_Buynode  // src: GUESS (confidence: high) (allocates a 0x48-byte map node, links to head, builds the string key, zeroes the value)
 #include <stdint.h>
 
 namespace {

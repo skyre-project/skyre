@@ -40,7 +40,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 
 extern "C" void sub_140df1390(GFxMeshCache* a1) {
     GFxMeshCache* self = a1;
-    (*(void**)self) = DAT_141a3bcb0;
+    (*(void**)self) = GFxMeshCache_vftable;
     {
         char* obj = (char*)self->pHeap;
         ((GMemoryHeap*)obj)->vtbl->SetLimit((GMemoryHeap*)obj, 0);
@@ -69,6 +69,6 @@ extern "C" void sub_140df1390(GFxMeshCache* a1) {
             n = (Struct_140df1390_n*)nx;
         } while (n);
     }
-    self->LimHandler = DAT_141a2dc10;
+    self->LimHandler = GMemoryHeap_LimitHandler_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
 }

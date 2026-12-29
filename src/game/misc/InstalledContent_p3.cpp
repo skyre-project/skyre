@@ -40,11 +40,11 @@ extern "C" void sub_140ce0cb0_(void);
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
-extern "C" unsigned int sub_140a6a800(void* a, void* b, void* c);
+extern "C" unsigned int GetContentFiles(void* a, void* b, void* c);  // 140a6a800
 extern "C" unsigned int InstalledContent_ProcessDataFileNames(InstalledContent* a1, void* a2);  // 14060a220
 extern "C" long long LoadBSAWithTextures(InstalledContent* a1, void* a2);  // 14060a720
 extern "C" void InstalledContent_RemoveNamedEntry(InstalledContent* a1, void* a2);  // 14060a120
-extern "C" void sub_140a682f0(void* a, void* b);
+extern "C" void RemoveInstalledContent(void* a, void* b);  // 140a682f0
 extern "C" void BSFixedString_Release(void* a);  // 140eb1100
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
@@ -142,7 +142,7 @@ unsigned int InstalledContent::ProcessModChange(void* changeRecord /* src: GUESS
     BSTArrayHeapAllocator_ctor(handles);
     BSTArrayBase_ctor(&count);
     int status;  // src: GUESS (medium) per-entry processing result
-    if (sub_140a6a800(*(void**)g_Main_Init_ptr, changeRecord, handles)) {
+    if (GetContentFiles(*(void**)g_Main_Init_ptr, changeRecord, handles)) {
         status = InstalledContent_ProcessDataFileNames(this, handles);
     } else {
         if (!target) {
@@ -160,7 +160,7 @@ unsigned int InstalledContent::ProcessModChange(void* changeRecord /* src: GUESS
 done:
     if (!releaseRecord) {
         long long recC = (long long)BSPlatform_ContentId_ContentId_Copy(tmpRecord, changeRecord);  // src: GUESS (low) record handle for the release call
-        sub_140a682f0(*(void**)g_Main_Init_ptr, (void*)recC);
+        RemoveInstalledContent(*(void**)g_Main_Init_ptr, (void*)recC);
     }
     char* cur = handles[0];  // src: GUESS (medium) walks the handle entries
     if (cur) {

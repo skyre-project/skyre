@@ -1,4 +1,4 @@
-// name: BSResource::ResetThreeHandleSlots  // src: GUESS (confidence: low) (three slots at +0x00/+0x18/+0x30 each released or initialized, flags cleared, then a reset helper ca)
+// name: BSTEventSource::~BSTEventSource  // src: GUESS (confidence: medium) (frees sinks, pending registers and pending unregisters of the first event source in the resource event sources)
 // sub_140ed05b0: tear down three holder slots (+0x00, +0x18, +0x30) and clear their flag dwords.
 #include "types/BSTEventSource.h"
 #include <windows.h>

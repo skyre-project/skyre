@@ -31,7 +31,7 @@ struct GFxPathPacker {
     unsigned char _pad_45[0x3];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void CommitPositionDelta();              // sub_140e27050
+    SKD_METHOD void ClosePath();              // sub_140e27050
 };
 
 static_assert(sizeof(GFxPathPacker) == 0x48, "GFxPathPacker layout");

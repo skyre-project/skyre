@@ -20,5 +20,5 @@ struct MiscStatManager {
     static SKD_METHOD void Revert();                    // sub_140665460
     static SKD_METHOD void LoadGame(BGSLoadGameBuffer* self /* src: GUESS (high) (passed to BGSLoadGameBuffer reads) */); // sub_1406654f0
     static SKD_METHOD int Increment(long long* key /* src: GUESS (high) */, char notify /* src: GUESS (high) */); // sub_14024a2a0
-    static SKD_METHOD int ModVal(long long* key /* src: GUESS (medium) */, int delta /* src: GUESS (high) */); // sub_14024a230
+    static SKD_METHOD int ModVal_4a230(long long* key /* src: GUESS (medium) */, int delta /* src: GUESS (high) */); // sub_14024a230
 };

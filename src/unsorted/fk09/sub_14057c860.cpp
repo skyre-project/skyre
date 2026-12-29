@@ -1,4 +1,4 @@
-// name: LoginMenu_ResetGlobals  // src: GUESS (confidence: low) (releases global objects, resets flags and BSString globals; called from LoginMenu destructors)
+// name: LoginMenu::ResetState  // src: GUESS (confidence: medium) (releases the menu's movie values, lists, texts and flags on destruction and before opening it)
 // sub_14057c860: resets global state, arrays, and clears four BSString globals
 #include "types/MemoryManager.h"
 #include <stddef.h>

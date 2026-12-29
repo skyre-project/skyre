@@ -246,7 +246,7 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
             double depthNumber = GASValue_ToNumber(v10, (char*)(Struct_140d56450_v22*)object->Env);
 
             DisplayDesc desc1;
-            __m128 x1 = _mm_loadu_ps((const float*)DAT_1420cd878);
+            __m128 x1 = _mm_loadu_ps((const float*)GRenderer_Cxform_Identity_BlueAlpha);
             desc1.f5c = 0xC000000;
             uint32_t childDepth = (uint32_t)(int)depthNumber + 0x4000;
             desc1.f10 = 0;
@@ -254,7 +254,7 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
             desc1.f58 = 1;
             desc1.f00 = _mm_setzero_ps();
             desc1.f54 = childDepth;
-            __m128 x0 = _mm_loadu_ps((const float*)DAT_1420cd868);
+            __m128 x0 = _mm_loadu_ps((const float*)GRenderer_Cxform_Identity);
             desc1.f28 = x1;
             desc1.f4c = g_MapMenu_GetVisibleRect_float_2;
             desc1.f18 = x0;

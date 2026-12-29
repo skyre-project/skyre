@@ -17,8 +17,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // Object init/teardown: set vtables, release members at +0x70/+0x68, base cleanup, optional free.
 extern "C" void* sub_140dac630(GASBitmapData* self, char flags) {
     GASBitmapData* p = self;
-    (*(void**)p) = DAT_141a32270;
-    p->unk20 = DAT_141a322b8;
+    (*(void**)p) = GASBitmapData_vftable;
+    p->unk20 = GASBitmapData_vftable_GASObjectInterface;
     Opaque_140dac630_v4* v4 = (Opaque_140dac630_v4*)(p->pMovieDef);
     if (v4)
         GFxResource_Release_07fb0((void**)v4);

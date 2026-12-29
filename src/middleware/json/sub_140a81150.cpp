@@ -18,7 +18,7 @@ typedef void* (*sub_10000000000000133_fn)(void*);
 #define sub_10000000000000133 ((sub_10000000000000133_fn) * (void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ)
 extern "C" char DAT_1417c8778[];  // MSVCP140.dll ??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
 typedef void* (*sub_1000000000000015a_fn)(void*, void*, bool, int);
-#define sub_1000000000000015a ((sub_1000000000000015a_fn) * (void**)DAT_1417c8778)
+#define sub_1000000000000015a ((sub_1000000000000015a_fn) * (void**)import_basic_ostream_char_ctor_streambuf)
 extern "C" char DAT_1417c85a8[];  // MSVCP140.dll ??0?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAA@XZ
 typedef void* (*sub_10000000000000120_fn)(void*);
 #define sub_10000000000000120 ((sub_10000000000000120_fn) * (void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ)
@@ -55,7 +55,7 @@ struct OssFrame {
     char ios_base[0x68];
 
     __forceinline void fail(const char* msg, unsigned line) {
-        vbptr = DAT_1419b3e98;
+        vbptr = std_basic_ostringstream_char_vbtable;
         IosInit ios(ios_base);
         OstreamInit ost(&vbptr, &sb_vptr);
         *(const void**)((char*)&vbptr + ((const int*)vbptr)[1]) = vtbl_1419b3e90;

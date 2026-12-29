@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1402441a0_result) == 0x20, "Struct_1402441a0_result 
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" unsigned int* LipSynchAnim_ctor(void* p, unsigned int a, unsigned int b, unsigned int c, char d);  // 140242e90
-extern "C" void* sub_140245630(void* s, unsigned int flags);
+extern "C" void* LipSynchAnim_dtor(void* s, unsigned int flags);  // 140245630
 extern "C" float DAT_142079ee0;
 extern "C" float DAT_142079ef8;
 extern "C" float DAT_142079f10;
@@ -94,6 +94,6 @@ extern "C" unsigned* sub_1402441a0(unsigned* src /* src: GUESS (medium) */, unsi
     }
 fail:
     // Input ran short or allocation failed: release the record and report failure.
-    if (result) sub_140245630(result, 1);
+    if (result) LipSynchAnim_dtor(result, 1);
     return 0;
 }

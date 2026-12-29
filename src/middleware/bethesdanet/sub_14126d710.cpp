@@ -1,4 +1,4 @@
-// name: bnet::AccountRecord::AccountRecord  // src: GUESS (confidence: low) (copies five texts, four numbers and a flag)
+// name: bnet::Mods::MediaInfo::MediaInfo  // src: GUESS (confidence: high) (copy constructor of the 0x5A8 record that MediaInfo's constructor sets up; preview and screenshot images of a content)
 // Copy constructor of a record with five texts.
 #include "bnet_fixed_string.h"
 

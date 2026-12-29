@@ -11,7 +11,7 @@ extern "C" void GFxLoadStates_delete_40be0(void*, int);  // 140d40be0
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GVClass_141a2ad10* sub_140d40ce0(GVClass_141a2ad10* self, char flags) {
-    *(char**)self = DAT_141a2ad10;
+    *(char**)self = GFxLoadQueueEntryMT_vftable;
     Opaque_140d40ce0_v4* unk20 = (Opaque_140d40ce0_v4*)(self->unk20);
     if (unk20)
         GFxLoadStates_delete_40be0(unk20, 1);

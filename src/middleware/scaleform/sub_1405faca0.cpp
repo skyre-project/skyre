@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1405faca0_DAT_1432049c0) == 0x10, "Struct_1405faca0_
 }
 extern "C" void* DAT_1432049c0;
 extern "C" void BSStringRecord_InitEmpty(void* p);  // 1405fbe40
-extern "C" unsigned char sub_1405f7950(void* p, void* a, void* out);
+extern "C" unsigned char BNETRequestList_Take(void* p, void* a, void* out);  // 1405f7950
 extern "C" void sub_1405f9d00(void* obj, int a, void* out, void* a3);
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
@@ -31,7 +31,7 @@ extern "C" void sub_1405faca0(int a1, void* a2, void* a3) {
     static_assert(sizeof(slf_v7_t2) <= 0x20, "splitlocal_fix: v9 overruns its retail slot");
     try {
         BSStringRecord_InitEmpty(&v7);
-        if (sub_1405f7950(((Struct_1405faca0_DAT_1432049c0*)g_pRequester)->unk08, a2, &v7))
+        if (BNETRequestList_Take(((Struct_1405faca0_DAT_1432049c0*)g_pRequester)->unk08, a2, &v7))
             sub_1405f9d00(g_pRequester, a1, &v7, a3);
         FreeBlockAndNull(secondBlock);
         FreeBlockAndNull(firstBlock);

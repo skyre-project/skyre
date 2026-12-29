@@ -1,4 +1,4 @@
-// name: GFxCharacter_IsFocusedInGroup  // src: GUESS (confidence: low) (whether a character is the focus of a group and shows the focus rectangle; the key event functions call it)
+// name: GFxMovieRoot::IsKeyboardFocused  // src: GUESS (confidence: high) (character is last focused of the controller's group and that group's focus rect flag is set)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Table slot lookup: retain/release the cached entry at a1[idx], then test whether it equals a2 and its flag byte is set.
 #include "types/GFxButtonCharacter.h"

@@ -1,4 +1,4 @@
-// name: LockedSubobjectDispatch  // src: GUESS (confidence: low) (locks CS at this+0x18, forwards to sub-object at this+8, clears this+0x38 afterward)
+// name: BNETRequester::CompleteRequest  // src: GUESS (confidence: medium) (Under the requester's lock forwards the request number and result array to CompleteAndRemoveById)
 #include <windows.h>
 
 namespace {

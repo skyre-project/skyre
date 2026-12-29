@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140bc5420_handleKey) == 0x10, "Struct_140bc5420_hand
 extern "C" char ReturnFalse_cdbb0();  // 140ecdbb0
 extern "C" char BSResource_EntryCache_FindOrCreateEntry(void*, void*, void*, unsigned char);  // 140bc80a0
 extern "C" unsigned int sub_140bc7980(void*, void*, BSResourceCacheEntry*, void*, void*);
-extern "C" unsigned int sub_140bc8d50(void*, const char*, void*, void*, int, const void*);
+extern "C" unsigned int BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(void*, const char*, void*, void*, int, const void*);  // 140bc8d50
 extern "C" int sub_140bc94a0(void*, void*, bool);
 extern "C" void BSResource_DecRefAndRelease(void*);  // 140bc8780
 extern "C" void* DAT_1432045f0;
@@ -44,7 +44,7 @@ extern "C" int sub_140bc5420(Struct_140bc5420_handleKey* handleKey /* src: GUESS
                 rc = sub_140bc7980(&manager->unkD0, 0, resolved, outPtr, ctx);
         } else {
             if (BSResource_EntryCache_FindOrCreateEntry(&manager->unkD0, handleKey, &resolved, flags)) {
-                rc = sub_140bc8d50(&manager->unkD0, 0, resolved, outPtr, 1, ctx);
+                rc = BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(&manager->unkD0, 0, resolved, outPtr, 1, ctx);
                 if (rc == 6) BSResource_IEntryDB_QRequestQueuedCB_instance();
             }
             if (rc == 6) rc = sub_140bc94a0(BSResource_EntryDB_BShkbHkxDB_pInstance, outPtr, 0);

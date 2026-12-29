@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1408b5180_ctx) == 0x8, "Struct_1408b5180_ctx layout"
 // Opaque_1408b5180_cleanupObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408b5180_cleanupObj;
 extern "C" unsigned int DAT_14369a278;
-extern "C" bool sub_14080ba70(void* a);
+extern "C" bool CombatProjectileAimController_CheckRange(void* a);  // 14080ba70
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* a);  // 1408b4860
@@ -102,7 +102,7 @@ char CombatBehaviorCastImmediateSpell::Enter() {
     CombatBehaviorTreeNode* target = (CombatBehaviorTreeNode*)(base ? (*(char**)base + (unsigned)_mm_extract_epi32(ptrAndIndex, 2)) : (char*)0);  // src: GUESS (low)
     char* child = (char*)target->children;  // src: GUESS (low)
     char flag;  // src: GUESS (medium)
-    if ((child && !sub_14080ba70(child)) || !CombatBehaviorContextMagic_CheckStartCast((CombatBehaviorTreeNodeObjectBase*)target) || (flag = CombatBehaviorContextMagic_CastSpell((char*)target, node->dualCast)) == 0) {
+    if ((child && !CombatProjectileAimController_CheckRange(child)) || !CombatBehaviorContextMagic_CheckStartCast((CombatBehaviorTreeNodeObjectBase*)target) || (flag = CombatBehaviorContextMagic_CastSpell((char*)target, node->dualCast)) == 0) {
         Opaque_1408b5180_cleanupObj* cleanupObj = (Opaque_1408b5180_cleanupObj*)ctx->unk00;  // src: GUESS (low)
         CombatBehaviorThread_SetStatus(cleanupObj, (char*)1);
         CombatBehaviorThread_Ascend(cleanupObj);

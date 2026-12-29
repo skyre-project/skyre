@@ -38,7 +38,7 @@ extern "C" int DAT_143335620;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420d9230;
 extern "C" uint32_t BSGraphics_State_GetCurrentDepthStencilWord(void*);  // 1410154e0
-extern "C" uint32_t sub_141015520(void*);
+extern "C" uint32_t BSGraphics_RenderTargetManager_GetDepthStencilHeight(void*);  // 141015520
 extern "C" void NiTransform_ToCameraRelativeMatrix(void*, const void*);  // 1415170c0
 extern "C" void D3DXMatrixTranspose_a9c78(void*, const void*);  // 1415a9c78
 extern "C" void D3DXMatrixMultiplyTranspose(void*, const void*, const void*);  // 1415a9c9c
@@ -295,7 +295,7 @@ __forceinline void SetUpWeather(const ParticleVertexShader* vertexShader, const 
     float* textureSize = ConstantOf(pixelShader, kTextureSize);
     textureSize[0] = 512.0f;
     textureSize[1] = 1.0f / (float)BSGraphics_State_GetCurrentDepthStencilWord(BSGraphics_gRenderTargetManager);
-    textureSize[2] = 1.0f / (float)sub_141015520(BSGraphics_gRenderTargetManager);
+    textureSize[2] = 1.0f / (float)BSGraphics_RenderTargetManager_GetDepthStencilHeight(BSGraphics_gRenderTargetManager);
 
     if (renderstate::SetTexture(kPrecipitationOcclusion, g_BSParticleShader_SetupGeometry_qword_2)) {
         g_BSGraphics_RenderLocalMap_pStateCache |= renderstate::kRenderTarget;  // the map was a depth buffer until now

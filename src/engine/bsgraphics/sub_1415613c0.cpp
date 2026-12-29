@@ -1,4 +1,4 @@
-// name: ReleaseRenderPassToPool  // src: GUESS (confidence: low) (pushes node onto listHead under BSAutoLock, else destroys and frees it; called from render pass code)
+// name: BSBatchRenderer::ReturnPassListNodeToPool  // src: GUESS (confidence: medium) (pushes an activePassIndexList node on the shared locked free list, or deletes it without a pool)
 // sub_1415613c0: under alloc-tag scope 0x20: if listHead is set, push node onto it under the lock guard returned by
 // sub_140199fa0 (released afterwards); otherwise (listHead == 0) destroy node via sub_1402166e0 and free it.
 #include "types/BSSimpleListNode.h"

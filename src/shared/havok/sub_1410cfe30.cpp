@@ -17,7 +17,7 @@ struct Struct_1410cfe30_self {
 static_assert(sizeof(Struct_1410cfe30_self) == 0x30, "Struct_1410cfe30_self layout");
 }
 
-extern "C" int sub_1411040e0(HavokSerializeContext* target /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */);
+extern "C" int bhkLimitedForceConstraintMotor_SaveBinary(HavokSerializeContext* target /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */);  // 1411040e0
 
 namespace {
 // reads one 4-byte value through the stream's read slot and adds the byte count to the stream counter
@@ -31,7 +31,7 @@ inline int ReadValue_1410cfe30(Struct_1410cfe30* stream, void* value) {
 
 // body: MUDCRAB (unmapped/support/Record10d0240.cpp)
 extern "C" int sub_1410cfe30(Struct_1410cfe30_self* self /* src: GUESS (medium) */, HavokSerializeContext* archive /* src: GUESS (medium) */) {
-    sub_1411040e0(archive, self);
+    bhkLimitedForceConstraintMotor_SaveBinary(archive, self);
     ReadValue_1410cfe30(archive->stream, &self->unk20);
     ReadValue_1410cfe30(archive->stream, &self->unk24);
     ReadValue_1410cfe30(archive->stream, &self->unk28);

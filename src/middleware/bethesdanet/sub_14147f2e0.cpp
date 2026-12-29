@@ -86,7 +86,7 @@ static_assert(sizeof(Struct_14147f2e0_v14) == 0x80, "Struct_14147f2e0_v14 layout
 extern "C" void* bnet_SharedMutex_ctor(void* a1);  // 1413821d0
 extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
-extern "C" void** sub_141390450(void** self);
+extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" long long* bnet_Callback_MoveToHeap_65000(long long* a1, long long* a2);  // 141465000
 extern "C" void DestroyObject_86c10(void*** a);  // 141486c10
 
@@ -188,7 +188,7 @@ extern "C" void* sub_14147f2e0(
     bnet_Callback_MoveToHeap_65000(reinterpret_cast<long long*>(&functor), reinterpret_cast<long long*>((char*)&obj->unk28));
     bnet_SharedMutex_ctor(&obj->unk38);
     *reinterpret_cast<void**>((char*)((Struct_14147f2e0_obj_2*)obj)->unk00) = vtbl_141b20a48;
-    sub_141390450(reinterpret_cast<void**>((char*)&obj->unk40));
+    bnet_Subscription_ctor(reinterpret_cast<void**>((char*)&obj->unk40));
 
     *reinterpret_cast<void**>((char*)((Struct_14147f2e0_obj_2*)obj)->unk00) = vtbl_141b20a88;
     *(void**)&obj->unk40 = vtbl_141b20ac8;

@@ -14,9 +14,9 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-// sub_14061f7c0  name: BGSSaveLoadHistory::ReleasePointerArray  // src: GUESS (confidence: low) (frees each pointer element via MemoryManager::Deallocate, clears the array twice, then runs a finali)
+// sub_14061f7c0  name: BGSSaveLoadHistory::~BGSSaveLoadHistory  // src: GUESS (confidence: high) (frees all strings and the array; run for the local history when loading ends)
 // Releases an array-backed object: per-element helper calls, two release passes, then finalizer.
-long long BGSSaveLoadHistory::ReleasePointerArray() {
+long long BGSSaveLoadHistory::dtor() {
     SKD_FN(14061f7c0);
     clib::BSTArray<void>* array /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     try {

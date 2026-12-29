@@ -6,7 +6,7 @@
 struct Opaque_1405fa3f0_request;
 extern "C" char* DAT_1432049c0;
 extern "C" void BSStringRecord_InitEmpty(void* p);  // 1405fbe40
-extern "C" bool sub_1405f7950(char* self, void* a2, void* out);
+extern "C" bool BNETRequestList_Take(char* self, void* a2, void* out);  // 1405f7950
 extern "C" void sub_1405f81a0(char* self, int a1, void* out);
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
@@ -24,7 +24,7 @@ extern "C" void sub_1405fa3f0(int slot /* src: GUESS (low) */, Opaque_1405fa3f0_
         void*(&keyName)[3] = lookupRecord.keyName;  // src: GUESS (low)
         void*(&valueName)[3] = lookupRecord.valueName;  // src: GUESS (low)
         BSStringRecord_InitEmpty(&lookupRecord);
-        if (sub_1405f7950(g_pRequester + 8, request, &lookupRecord))
+        if (BNETRequestList_Take(g_pRequester + 8, request, &lookupRecord))
             sub_1405f81a0(g_pRequester, slot, &lookupRecord);
         FreeBlockAndNull(valueName);
         FreeBlockAndNull(keyName);

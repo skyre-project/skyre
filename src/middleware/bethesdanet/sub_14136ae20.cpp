@@ -61,7 +61,7 @@ extern "C" char* sub_14136ae20(Struct_14134dc00* self, void** a2, void* a3, void
     Struct_14136ae20_v11* releasedBlock;
 
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2UploadInitiate, 1, 0, 0);
-    self->unk00 = DAT_141af8b88;
+    self->unk00 = bnet_Mods_StartUploadRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->unk21FB8));
 
     {

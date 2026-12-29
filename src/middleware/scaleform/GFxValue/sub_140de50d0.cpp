@@ -3,6 +3,7 @@
 // sub_140de50d0: object init (vtables, fields, conditional virtual call, refcount swap, two sub-inits); returns a1.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140de50d0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -104,8 +105,8 @@ extern "C" char* sub_140de50d0(Struct_140de50d0_a1* self, long long** stringCont
     char flags;
 
     GASObject_ctor_10ff0(self, (void**)stringContext);
-    self->unk00 = DAT_141a399a8;
-    self->unk20 = DAT_141a399f0;
+    self->unk00 = GASBitmapFilterObject_vftable;
+    self->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;
     self->unk70 = 0;
     self->unk74 = 0x40a00000;
     self->unk78 = 0x40a00000;
@@ -145,9 +146,9 @@ extern "C" char* sub_140de50d0(Struct_140de50d0_a1* self, long long** stringCont
     b->unk20 = 0;
     b->unk28 = 0;
     b->unk38 = 0;
-    self->unk00 = DAT_141a3aff0;
-    self->unk20 = DAT_141a3b038;
-    b->unk00 = DAT_141a3b0e0;
+    self->unk00 = GASPrototype_GASColorMatrixFilterObject_vftable;
+    self->unk20 = GASPrototype_GASColorMatrixFilterObject_vftable_20;
+    b->unk00 = GASPrototype_GASColorMatrixFilterObject_vftable_108;
     GASObject_SetConstMemberRaw((char*)b, (char*)self, stringContext, constructor);
 
     flags = 0;

@@ -380,7 +380,7 @@ extern "C" char DAT_1420ced68[];
 extern "C" char DAT_1420ced6c[];
 extern "C" char DAT_1420ced70[];
 extern "C" char DAT_143275610[];
-extern "C" long long sub_141058c70(bhkRefObject* self, char* aabbOut);
+extern "C" long long bhkRigidBody_GetAabbLocal(bhkRefObject* self, char* aabbOut);  // 141058c70
 extern "C" char NiMatrix3_ToEulerAnglesXYZ(float* m, float* a, float* b, float* c);  // 140eddc30
 namespace {
 struct NiTransformL {  // NiMatrix3 rot, NiPoint3 translate, float scale (0x34)
@@ -401,7 +401,7 @@ inline bool nearBorder(float v) {
 }
 }
 struct NavMeshObstacleManager;
-extern "C" void NavMeshObstacleManager_RemoveActivationListener(NavMeshObstacleManager* t, bhkRefObject* o);
+extern "C" void NavMeshObstacleManager_RemoveActivationListener(NavMeshObstacleManager* t, bhkRefObject* o);  // 1404cf210
 extern "C" void* DAT_1421a05a8;
 namespace {
 // Struct_1404d0e00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -452,13 +452,13 @@ struct Struct_1404d0e00_obj {
 };
 static_assert(sizeof(Struct_1404d0e00_obj) == 0x110, "Struct_1404d0e00_obj layout");
 }
-extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);
-extern "C" unsigned long long TESObjectCELL_GetNavMeshArray(char* a);
-extern "C" void** NavMeshArray_GetNavMeshByIndex(char* self, void** out, unsigned idx);
-extern "C" unsigned int Return1_d1530();
-extern "C" void BSTHashMap_ForEach(char* a1, int (*a2)(unsigned int, unsigned int*));
-extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);
+extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  // 1402bc660
+extern "C" unsigned long long TESObjectCELL_GetNavMeshArray(char* a);  // 1402bcd60
+extern "C" void** NavMeshArray_GetNavMeshByIndex(char* self, void** out, unsigned idx);  // 1402d46a0
+extern "C" unsigned int Return1_d1530();  // 1404d1530
+extern "C" void BSTHashMap_ForEach(char* a1, int (*a2)(unsigned int, unsigned int*));  // 1404d1850
+extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" unsigned DAT_1431df4d0[];
 extern "C" TES* DAT_1432303b8;
 extern "C" __declspec(thread) char nav_tls5d8;
@@ -885,7 +885,7 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
     M.scale = 1.0f;
 
     __declspec(align(16)) float aabb[8];  // src: GUESS (medium) (body AABB out)
-    sub_141058c70(obj, (char*)aabb);
+    bhkRigidBody_GetAabbLocal(obj, (char*)aabb);
     unsigned long long eul[3];  // retail: the r9/r8/rdx home slots; results unused   // src: GUESS (low)
     NiMatrix3_ToEulerAnglesXYZ(M.m, (float*)&eul[2], (float*)&eul[1], (float*)&eul[0]);
 

@@ -1,4 +1,4 @@
-// name: IntrusiveTreeNode_Remove  // src: GUESS (confidence: low) (unlinks node from a next/prev list, else splices a child into the parent tree slot)
+// name: GRadixTree<GHeapDualTNode,GHeapAllocLite::SizeAccessor>::Remove  // src: GUESS (confidence: high) (takes a node out of SizeTree, by its equal-size list or by a leaf in its place)
 // sub_1411b1470: unlink node a2 from intrusive list/tree (fast list unlink tail-calls sub_1411b1400, else tree detach)
 #include "types/Struct_1411b1470.h"
 #include "skd_ints.h"

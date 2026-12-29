@@ -16,7 +16,7 @@ extern "C" GVClass_141a3c288* sub_140df8110(GVClass_141a3c288* self, unsigned ch
     void* imageInfo = self->pImageInfo;
     if (imageInfo)
         GRefCountNTSImpl_Release(imageInfo);
-    ((void**)self)[0] = DAT_141a2b938;
+    ((void**)self)[0] = GFxResource_vftable;
     if (flags & 1) {
         if (!(flags & 4)) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);

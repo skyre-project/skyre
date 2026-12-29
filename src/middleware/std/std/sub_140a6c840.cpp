@@ -51,7 +51,7 @@ extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
 extern "C" void ContentCatalog_Load_Thunk(void* a);  // 140a6d480
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void sub_140a6db30(void* a, void* b, void* c);
-extern "C" void* sub_140a6b3e0(void* a, void* b);
+extern "C" void* FindInstalledContent(void* a, void* b);  // 140a6b3e0
 
 extern "C" void sub_140a6c840(Struct_140a6c840_a1* self /* src: GUESS (medium) */, int* a2, void* unusedArg /* src: GUESS (low) */, Rec* a4) {
     union {
@@ -75,7 +75,7 @@ extern "C" void sub_140a6c840(Struct_140a6c840_a1* self /* src: GUESS (medium) *
             unk10 = (char*)&self->unk10;
         }
         Rec* v11 = BSPlatform_ContentId_ContentId_Copy(&v17, (Rec*)unk10);
-        Struct_140a6c840_v12* entry = (Struct_140a6c840_v12*)sub_140a6b3e0(self->unk08, v11);
+        Struct_140a6c840_v12* entry = (Struct_140a6c840_v12*)FindInstalledContent(self->unk08, v11);
         if (entry) {
             Rec* valueCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)&v16, recordCopy);
             BSPlatform_ContentId_assign(&entry->unk48, (int*)valueCopy);

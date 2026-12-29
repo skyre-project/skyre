@@ -16,7 +16,7 @@ typedef char (*BoolFn)(char*);
 
 extern "C" void sub_14128c080(void* a1, char a2, const char* a3) {
     if (!a2 && !((BoolFn)sub_141258690)((char*)3)) {
-        if (DAT_143351380 && DAT_1420d4ff0[g_BSPlatform_BNet_FillContentInfo_index] <= 3)
+        if (g_bnet_Logger_pCallback && g_bnet_LogCategoryLevels[g_bnet_LogCategory_BdkMemory] <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3,
                                                str_FixedStringWarningAddBNETFIXEDSTRING,
                                                a3);

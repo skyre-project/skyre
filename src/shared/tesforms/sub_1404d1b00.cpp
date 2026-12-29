@@ -1,4 +1,4 @@
-// name: BSTArray::ReleaseAndClear  // src: GUESS (confidence: low) (iterates 0x18-byte entries, releases refcounted ptr at +8, then frees buffer at self+0x20 and zeroes)
+// name: BSTScatterTableBase::KillTable  // src: GUESS (confidence: medium) (callback per live entry, releases the ref-counted value, optionally frees; NavMeshObstacleManager door tables; LE map name)
 #include "types/NiRefObject.h"
 #include "types/_nested.h"
 #include "types/MemoryManager.h"

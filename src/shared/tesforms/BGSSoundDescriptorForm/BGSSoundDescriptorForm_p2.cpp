@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14032a1c0_node) == 0x18, "Struct_14032a1c0_node layo
 extern "C" char DAT_141835378[];
 extern "C" char DAT_141835560[];
 extern "C" char DAT_141835358[];
-extern "C" Struct_14032a3e0* sub_14032ac90(void);
+extern "C" Struct_14032a3e0* BSTSingletonImplicit_QInstance_2ac90(void);  // 14032ac90
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
 // sub_14032a1c0  name: BGSSoundDescriptorForm::~BGSSoundDescriptorForm  // src: GUESS (confidence: medium) (vtable swap, then tail-call base dtor)
@@ -32,7 +32,7 @@ void BGSSoundDescriptorForm::Destruct() {
     if (descr) {
         unsigned key = descr->GetType();  // src: GUESS (low)
         BGSSoundDescriptor* descrArg = this->soundDescriptor;  // src: GUESS (medium)
-        Struct_14032a3e0* hashMap = sub_14032ac90();  // src: GUESS (low)
+        Struct_14032a3e0* hashMap = BSTSingletonImplicit_QInstance_2ac90();  // src: GUESS (low)
         unsigned bucketHash;  // src: GUESS (low)
         BSCRC32_CRC_4Bytes(&bucketHash, key);
         char* buckets = (char*)hashMap->unkE0;  // src: GUESS (low)

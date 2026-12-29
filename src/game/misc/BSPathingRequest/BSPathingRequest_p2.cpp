@@ -34,7 +34,7 @@ struct ArrayObj1404ee980 : Struct_14046cf60 {
 };
 }
 
-// sub_1404ee980  name: BSPathingRequest_ReleaseRefArray  // src: GUESS (confidence: low) (decrements refcount at +0x18, clears array storage on last release, frees 0x20-byte object; the owne)
+// sub_1404ee980  name: NiPointer<BSPathingAvoidNodeArray>::Release  // src: GUESS (confidence: medium) (drops one reference of the avoidNodeArray passed beside its slot and deletes the array; FO4 PDB name)
 // sub_1404ee980 -- release one reference (count at +0x18) of an array-container object; on the last one destroy its array storage
 // (sub_140ce0ed0 clear passes, count +0x10 = 0, sub_140ce0ca0(&count), sub_140ce0f30(obj)) and free the 0x20-byte object.
 // body: MUDCRAB (unmapped/support/Base502970_4ee980.cpp)

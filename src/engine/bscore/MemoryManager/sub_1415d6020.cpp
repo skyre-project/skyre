@@ -16,8 +16,8 @@ extern "C" unsigned char DAT_141b55050[];  // depth scale table
 struct MemoryManager;
 extern "C" char DAT_1420db8c8[];  // "XXXX PNG chunk not known"
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" long long sub_1401211b0(void*, void*);
-extern "C" int sub_1415d8370(void*);
+extern "C" long long MemoryManager_Reallocate(void*, void*);  // 1401211b0
+extern "C" int stbi_check_png_header_d8370(void*);  // 1415d8370
 extern "C" int stbi_get16be(void*);  // 1415de200
 extern "C" void stbi_refill_buffer_de4b0(void*);  // 1415de4b0
 extern "C" void BSBufferedStream_SkipBytes(void*, int);  // 1415de390
@@ -86,7 +86,7 @@ extern "C" int sub_1415d6020(Png* z, int scan, int req_comp) {
     z->expanded = 0;
     z->idata = 0;
     z->out = 0;
-    if (!sub_1415d8370(s)) return 0;
+    if (!stbi_check_png_header_d8370(s)) return 0;
     for (;;) {
         unsigned length = get32(s);
         unsigned type = get32(s);
@@ -169,7 +169,7 @@ extern "C" int sub_1415d6020(Png* z, int scan, int req_comp) {
                     if (length > 0x1000) idata_limit = length;
                 }
                 while (idata_limit < end) idata_limit *= 2;
-                unsigned char* p = (unsigned char*)sub_1401211b0(z->idata, (void*)idata_limit);
+                unsigned char* p = (unsigned char*)MemoryManager_Reallocate(z->idata, (void*)idata_limit);
                 if (!p) return 0;
                 z->idata = p;
             }

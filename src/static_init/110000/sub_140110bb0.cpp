@@ -3,13 +3,13 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_14369ad10[];
-extern "C" void* sub_140111580(void);
+extern "C" void* std_Tree_Buyheadnode(void);  // 140111580
 extern "C" void* sub_140110bb0(void) {
     unsigned long long* p = (unsigned long long*)g_pNode_2;
     unsigned long long z = 0;
     p[0] = z;
     p[1] = z;
     _ReadWriteBarrier();
-    p[0] = (unsigned long long)sub_140111580();
+    p[0] = (unsigned long long)std_Tree_Buyheadnode();
     return p;
 }

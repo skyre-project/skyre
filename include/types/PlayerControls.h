@@ -126,8 +126,8 @@ struct PlayerControls : public BSTEventSinkT<InputEvent*>, public BSTEventSinkT<
     SKD_METHOD void NotifyHandlers(InputEvent* inputEvent /* src: GUESS (high) */);     // sub_1407b0130
     SKD_METHOD unsigned char IsActivateDisabled();      // sub_1407ae170
     SKD_METHOD void ResetLerpGraph(int graphID /* src: FO4_PDB */); // sub_1407ae190
-    SKD_METHOD float GetLookHandlerSpeed();             // sub_1407ae110
-    SKD_METHOD float GetLookSensitivity();              // sub_1407ae130
+    SKD_METHOD float GetSixaxisPitchDelta();             // sub_1407ae110
+    SKD_METHOD float GetSmoothedHeadingDelta();              // sub_1407ae130
     SKD_METHOD bool AddPointPair(int which, float x, float y); // sub_1407ae210
     SKD_METHOD long long RemoveFlaggedEntriesByKey(long long key); // sub_1407af580
     SKD_METHOD bool ContainsHandle(unsigned long long key /* src: GUESS (medium) */); // sub_1407af690

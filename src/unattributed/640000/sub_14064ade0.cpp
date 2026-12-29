@@ -1,4 +1,4 @@
-// name: BSTEntryArray::Clear  // src: GUESS (confidence: low) (iterates 0x80-byte entries, releases handle at +0x60, zeroes count, optional storage free)
+// name: BSPlatform::ClearUserContentEntries  // src: GUESS (confidence: medium) (Cancels open file requests of the 0x80-byte entries, destroys their fields, zeroes the count, optionally frees storage)
 
 namespace {
 // Struct_14064ade0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)

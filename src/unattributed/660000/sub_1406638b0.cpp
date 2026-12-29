@@ -1,4 +1,4 @@
-// name: Lock-guarded removal of an entry from a pointer list  // src: GUESS (confidence: low) (pointer-equality scan, then compaction; lock owner at +0x48)
+// name: BSTEventSource<TESSleepStartEvent>::RegisterSink  // src: GUESS (confidence: high) (Locked add to sinks; callers pass the script event holder's source at 0xD68, TESSleepStartEvent)
 #include "types/BSTEventSource.h"
 #include <windows.h>
 #include <intrin.h>

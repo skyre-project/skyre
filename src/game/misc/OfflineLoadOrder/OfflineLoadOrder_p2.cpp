@@ -89,21 +89,21 @@ static_assert(sizeof(Struct_1415df5d0_mod) == 0xA8, "Struct_1415df5d0_mod layout
 struct Struct_1415e56b0;
 typedef unsigned long long u64;
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 extern "C" char* sub_141600750(char* a, char* b);
-extern "C" unsigned long long sub_1415e5c60(Struct_1415e56b0* self, s64 childIndex, const char* text);
+extern "C" unsigned long long UI_bottomBar_SetButtonText(Struct_1415e56b0* self, s64 childIndex, const char* text);  // 1415e5c60
 extern "C" char DAT_141b58630[];
 extern "C" char DAT_141b58640[];
 extern "C" char DAT_141b58f90[];
-extern "C" bool sub_1415e5bb0(char* self, void* arg);
-extern "C" void sub_1415e5b00(char* self, int id);
+extern "C" bool UI_bottomBar_HideButton(char* self, void* arg);  // 1415e5bb0
+extern "C" void UI_bottomBar_ShowButton(char* self, int id);  // 1415e5b00
 struct V4 {
     float f[4];
 };
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MenuList_ShowNoContentPlaceholder(OfflineLoadOrder* self);  // 1415e0c60
-extern "C" void sub_1415e6c50(void* self, MenuPageHost* arg);
-extern "C" void sub_141603c60(LoadOrderBox* s);
+extern "C" void UI_bottomBar_Initialize(void* self, MenuPageHost* arg);  // 1415e6c50
+extern "C" void LoadOrderBox_ResetSelection(LoadOrderBox* s);  // 141603c60
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420db8b8;
@@ -143,10 +143,10 @@ void OfflineLoadOrder::ToggleSelectedModEnabled() {
     if (modState->unkE1 != 0)
         msgKey = str_DisableMod;
     u64* msgStr = StringInternMap_GetOrInsert(msgKey);  // src: GUESS (medium)
-    sub_1415e5c60((Struct_1415e56b0*)this->unk58, 3, (const char*)msgStr);
+    UI_bottomBar_SetButtonText((Struct_1415e56b0*)this->unk58, 3, (const char*)msgStr);
     char* menu = ((Struct_1415df5d0_unk58*)this->unk58)->unk70;  // src: GUESS (low)
     (*(void (**)(void*))(*(char**)menu + 0xb0))(menu);
-    ((void (*)(unsigned, void*))sub_1415c1cc0)(3, str_UIMenuOK);
+    ((void (*)(unsigned, void*))SendMarketplaceEvent_c1cc0)(3, str_UIMenuOK);
 }
 
 // sub_1415df6a0  name: OfflineLoadOrder::ToggleSelectedMod  // src: GUESS (confidence: medium) (picks "EnableMod"/"DisableMod" from the entry's flag, interns it, then fires menu/UI handler calls a)
@@ -161,14 +161,14 @@ unsigned long long OfflineLoadOrder::ToggleSelectedMod() {
         if (index) {
             const char* modAction = !((Struct_1415df6a0_unkA0*)entry->unkA0)->unkE1 ? "EnableMod" : "DisableMod";  // src: GUESS (medium)
             unsigned long long* strKey = StringInternMap_GetOrInsert(modAction);  // src: GUESS (medium)
-            sub_1415e5c60((Struct_1415e56b0*)this->unk58, 3, (const char*)strKey);  // LoadOrder::SetModEntryText
-            sub_1415e5b00((char*)this->unk58, 2);  // MenuLayout_ClearChildFlag0x800
-            sub_1415e5b00((char*)this->unk58, 0);
-            sub_1415e5b00((char*)this->unk58, 3);
+            UI_bottomBar_SetButtonText((Struct_1415e56b0*)this->unk58, 3, (const char*)strKey);  // LoadOrder::SetModEntryText
+            UI_bottomBar_ShowButton((char*)this->unk58, 2);  // MenuLayout_ClearChildFlag0x800
+            UI_bottomBar_ShowButton((char*)this->unk58, 0);
+            UI_bottomBar_ShowButton((char*)this->unk58, 3);
         } else {
-            sub_1415e5bb0((char*)this->unk58, (void*)2);  // MenuObject::SetChildDirtyFlag
-            sub_1415e5bb0((char*)this->unk58, nullptr);
-            sub_1415e5bb0((char*)this->unk58, (void*)3);
+            UI_bottomBar_HideButton((char*)this->unk58, (void*)2);  // MenuObject::SetChildDirtyFlag
+            UI_bottomBar_HideButton((char*)this->unk58, nullptr);
+            UI_bottomBar_HideButton((char*)this->unk58, (void*)3);
         }
         Struct_1415df6a0_handler* handler = (Struct_1415df6a0_handler*)this->unk58;  // src: GUESS (low)
         char* target = handler->unk70;  // src: GUESS (low)
@@ -184,8 +184,8 @@ void* OfflineLoadOrder::Init(MenuPageHost* owner /* src: GUESS (low) (stored at 
     this->unk60 = owner;
     this->unk70 = 0;
     this->unk74 = 0;
-    sub_1415e6c50(this->unk58, owner);
-    sub_1415e6c50(this->unk90, owner);
+    UI_bottomBar_Initialize(this->unk58, owner);
+    UI_bottomBar_Initialize(this->unk90, owner);
     this->vf11();
     float rowHeight = (g_MenuManager_UpdateViewportLayout_float + kFloat_1_copy10) * kFloat_2160;  // src: GUESS (low) (value stored at +0x18)
     *(unsigned long long*)(&this->left) = 0;
@@ -221,11 +221,11 @@ void* OfflineLoadOrder::Init(MenuPageHost* owner /* src: GUESS (low) (stored at 
     *(void**)&this->loadOrderBox = listBox;
     MenuList_ShowNoContentPlaceholder(this);
     this->unk70 = 0;
-    sub_141603c60(this->loadOrderBox);
+    LoadOrderBox_ResetSelection(this->loadOrderBox);
     this->vf11();
-    sub_1415e5bb0((char*)this->unk58, (void*)2);
-    sub_1415e5bb0((char*)this->unk58, nullptr);
-    sub_1415e5bb0((char*)this->unk58, (void*)3);
+    UI_bottomBar_HideButton((char*)this->unk58, (void*)2);
+    UI_bottomBar_HideButton((char*)this->unk58, nullptr);
+    UI_bottomBar_HideButton((char*)this->unk58, (void*)3);
     Struct_1415e0160_menuObj* menuObj = (Struct_1415e0160_menuObj*)this->unk58;  // src: GUESS (low) (object at +0x58)
     char* childObj = menuObj->unk70;  // src: GUESS (low) (child at menuObj+0x70)
     return (*(void* (**)(void*))(*(char**)childObj + 0xB0))(childObj);

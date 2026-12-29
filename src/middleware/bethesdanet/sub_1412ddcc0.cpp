@@ -46,10 +46,10 @@ extern "C" void sub_1412ddcc0(i64* self, const u16* src, u64 n) {
             } else {
                 std_vector_wchar_t_resize(self, newlen + 1, self);
                 if (cap == 0) {
-                    if (bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3) == 0) {
-                        if (bnet_Logger_IsStarted() != 0 && bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+                    if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3) == 0) {
+                        if (bnet_Logger_IsStarted() != 0 && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkMemory) <= 3)
                             bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_FixedStringSizeExceededOriginalCapacity);
-                        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index) != 0)
+                        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory) != 0)
                             bnet_ReportLog_bdk_memory(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_FixedStringSizeExceededOriginalCapacity);
                     }
                     crt_memcpy_s_ea6b0((void*)self[0], ((self[2] - self[0]) >> 1) * 2, self + 4, len * 2);
@@ -62,10 +62,10 @@ extern "C" void sub_1412ddcc0(i64* self, const u16* src, u64 n) {
         }
         return;
     }
-    if (n != 0 && bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3) == 0) {
-        if (bnet_Logger_IsStarted() != 0 && bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+    if (n != 0 && bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3) == 0) {
+        if (bnet_Logger_IsStarted() != 0 && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
-        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index) != 0) {
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory) != 0) {
             bnet_ReportLog_bdk_memory(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
             return;
         }

@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_14148cf10_self) == 0x28, "Struct_14148cf10_self layo
 
 typedef unsigned long long u64;
 
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap /* src: GUESS (medium) */, void* p /* src: GUESS (low) */);  // 140cdfc60
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void EmptyFunction_8d550(void* elem /* src: GUESS (low) */, void* elemStr /* src: GUESS (low) */);  // 14148d550
@@ -49,7 +49,7 @@ struct ElemRef {
     char* str;
     int* ref;
     __forceinline ~ElemRef() {
-        sub_140630200(ref);
+        BSScript_BoundScript_DecRef(ref);
     }
 };
 
@@ -66,7 +66,7 @@ extern "C" void sub_14148cf10(Struct_14148cf10_self* self /* src: GUESS (high) *
                     try {
                         EmptyFunction_8d550(elem, &elem->unk08);
                         elem->unk10 = nullptr;
-                        sub_140630200(elem->unk08);
+                        BSScript_BoundScript_DecRef(elem->unk08);
                         BSFixedString_Release(elem);
                     } catch (...) {
                         throw;

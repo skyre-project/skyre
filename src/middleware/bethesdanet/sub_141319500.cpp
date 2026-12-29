@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_141319500_t) == 0xC, "Struct_141319500_t layout");
 }
 
 extern "C" char DAT_143356368[];
-extern "C" long long sub_1413a47b0(void* obj, void* ref, void* parameter, unsigned char b, long long a4, long long a5);
+extern "C" long long bnet_Legal_ListUnacceptedLegalDocumentsRequest_ctor(void* obj, void* ref, void* parameter, unsigned char b, long long a4, long long a5);  // 1413a47b0
 
 extern "C" long long sub_141319500(long long* a1, void* parameter /* src: GUESS (medium) (handed to the request constructor whole) */, unsigned char* a3, long long a4, long long a5) {
     void* p = ((void* (*)(unsigned int))(*(void**)&g_bnet_ModDetails_dtor_pItem))(0x170);
@@ -27,5 +27,5 @@ extern "C" long long sub_141319500(long long* a1, void* parameter /* src: GUESS 
     unsigned char b = *a3;
     v[0] = *a1;
     v[1] = (long long)t;
-    return sub_1413a47b0(p, v, parameter, b, a4, a5);
+    return bnet_Legal_ListUnacceptedLegalDocumentsRequest_ctor(p, v, parameter, b, a4, a5);
 }

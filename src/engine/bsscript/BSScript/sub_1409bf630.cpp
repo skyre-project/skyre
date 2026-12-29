@@ -8,7 +8,7 @@
 struct BSScript__Object;
 
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* a1);  // 140385410
 extern "C" void* GameScript_ObjectBindPolicy_QueuedObject_ctor(void* a1, void* a2);  // 1409bfd80
 
@@ -26,8 +26,8 @@ struct Payload {
     RefPtr r1;
     RefPtr r2;
     __forceinline void Release() {  // retail order: r2, r1, then the string
-        sub_140630200(r2.p);
-        sub_140630200(r1.p);
+        BSScript_BoundScript_DecRef(r2.p);
+        BSScript_BoundScript_DecRef(r1.p);
         BSScript_Object_ReleaseHeld(&s.p);
     }
 };
@@ -86,7 +86,7 @@ extern "C" bool sub_1409bf630(Table* self /* src: GUESS (medium) */, Entry* entr
                         if (r1New)
                             _InterlockedIncrement((volatile long*)r1New);
                         outVal->pay.r1.p = r1New;
-                        sub_140630200(r1Old);
+                        BSScript_BoundScript_DecRef(r1Old);
                     }
                     int* r2New = cur->val.pay.r2.p;  // src: GUESS (high)
                     int* r2Old = outVal->pay.r2.p;  // src: GUESS (high)
@@ -94,7 +94,7 @@ extern "C" bool sub_1409bf630(Table* self /* src: GUESS (medium) */, Entry* entr
                         if (r2New)
                             _InterlockedIncrement((volatile long*)r2New);
                         outVal->pay.r2.p = r2New;
-                        sub_140630200(r2Old);
+                        BSScript_BoundScript_DecRef(r2Old);
                     }
                 } else {
                     GameScript_ObjectBindPolicy_QueuedObject_ctor(&outVal->pay, &cur->val.pay);

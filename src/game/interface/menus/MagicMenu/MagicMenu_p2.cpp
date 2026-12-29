@@ -91,10 +91,10 @@ extern "C" void MagicTarget_VisitEffects(void* self, void* visitor);  // 1405d2e
 extern "C" void sub_140957720(void* p);
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
 extern "C" unsigned QuickSortPartition_54a20(void* list, void* key, unsigned start, unsigned end);  // 140954a20
-extern "C" void sub_140954b80(void* list, void* key, unsigned start, unsigned end);
+extern "C" void ArrayQuickSortRecursive_54b80(void* list, void* key, unsigned start, unsigned end);  // 140954b80
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
-extern "C" void sub_1409558d0(void* p);
-extern "C" void sub_140955990(void* p);
+extern "C" void BSTHashMap_dtor(void* p);  // 1409558d0
+extern "C" void BSTHashMap_dtor_55990(void* p);  // 140955990
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 namespace {
 struct PtrGuard {
@@ -266,9 +266,9 @@ namespace {
 extern "C" float DAT_1417e2820;
 extern "C" int TESShout_GetHighestVariation(TESShout* self);  // 140387e20
 extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
-extern "C" long long sub_14073e720();
+extern "C" long long ShoutMastered_NotifyOfShoutMastered();  // 14073e720
 extern "C" void TESForm_SetUnlockedFlag(void* obj, bool b);  // 1401e6190
-extern "C" long long sub_14073e690(char a1);
+extern "C" long long WordUnlocked_NotifyOfWordUnlocked(char a1);  // 14073e690
 extern "C" long long MagicItemList_Update_Impl(void* a, TESObjectREFR* b);  // 140956ef0
 // 1415a7fc4
 namespace {
@@ -295,7 +295,7 @@ struct PlayerCharacter;
 namespace {
 }
 extern "C" unsigned int MagicFavoriteEntry_GetFilterFlag(MagicFavoriteEntry* arg);  // 140956d10
-extern "C" bool sub_140951230(MagicFavorites* a, SpellItem* b);
+extern "C" bool MagicFavorites_IsFavorite(MagicFavorites* a, SpellItem* b);  // 140951230
 extern "C" void MagicFavorites_RemoveFavorite(void* a, unsigned long long b);  // 140951150
 extern "C" void SortedFormSet_AddSpellOrScroll_51050(void* a, void* b);  // 140951050
 extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
@@ -342,7 +342,7 @@ struct Struct_1409536f0_ownerRecord {
 };
 static_assert(sizeof(Struct_1409536f0_ownerRecord) == 0x1B, "Struct_1409536f0_ownerRecord layout");
 }
-extern "C" unsigned int sub_1406d9250(void* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(void* a);  // 1406d9250
 extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
 extern "C" char* DAT_1420af008;
 extern "C" char* DAT_1420af020;
@@ -435,10 +435,10 @@ void MagicMenu::RebuildAddSpellList() {
         unsigned lastIndex = size - 1;
         unsigned pivot = QuickSortPartition_54a20(&reloadedItemList->items, buffer, 0, lastIndex);
         if (pivot)
-            sub_140954b80(&reloadedItemList->items, buffer, 0, pivot - 1);
+            ArrayQuickSortRecursive_54b80(&reloadedItemList->items, buffer, 0, pivot - 1);
         size = reloadedItemList->items.size;
         if (pivot < size - 1) {
-            sub_140954b80(&reloadedItemList->items, buffer, pivot + 1, lastIndex);
+            ArrayQuickSortRecursive_54b80(&reloadedItemList->items, buffer, pivot + 1, lastIndex);
             size = reloadedItemList->items.size;
         }
     }
@@ -460,8 +460,8 @@ void MagicMenu::RebuildAddSpellList() {
     handlerState = 1;
     FxValue_AssignAndInvokeCall(magicItemList->view, str_InvalidateListData, (Provider*)&fx, spellEntry);
     CRT_EHVectorDestructorIterator(slotArray, 0x18, 1, GFxValue_Release);
-    sub_1409558d0(itemStorage);
-    sub_140955990(effectStore);
+    BSTHashMap_dtor(itemStorage);
+    BSTHashMap_dtor_55990(effectStore);
 }
 
 // sub_140953070  name: MagicMenu::RequestItemCardInfo  // src: EXE (FxDelegate callback "RequestItemCardInfo" registered by sub_140952d10, vtable slot of that class)
@@ -564,7 +564,7 @@ __int64 MagicMenu::SpendSoul() {
                     // all shout entries learned -> LearnAll sound, otherwise LearnSingle
                     if (skipped == TESShout_GetHighestVariation(shoutSpell)) {
                         UIUtils_PlayMenuSound_920a0("UIShoutLearnAll");
-                        sub_14073e720();
+                        ShoutMastered_NotifyOfShoutMastered();
                     } else {
                         UIUtils_PlayMenuSound_920a0("UIShoutLearnSingle");
                     }
@@ -574,7 +574,7 @@ __int64 MagicMenu::SpendSoul() {
                     FxArgs0 responseArgs;  // src: GUESS (medium) DragonSoulSpent response payload
                     Opaque_140953800_unusedArg* unusedArg;  // src: GUESS (low) passed through, never set
                     FxValue_AssignAndInvokeCall(self->uiMovie, "DragonSoulSpent", (Provider*)&responseArgs, unusedArg);
-                    sub_14073e690(skipped == 0);
+                    WordUnlocked_NotifyOfWordUnlocked(skipped == 0);
                     MagicItemList_Update_Impl(self->itemList, g_pPlayer);  // MagicItemList::Update_Impl
                     return shout;  // src: GUESS (low)
                 }
@@ -596,7 +596,7 @@ void MagicMenu::ToggleFavorite() {
         if ((MagicFavoriteEntry_GetFilterFlag(entry) & 0x100) == 0) {
             if (form) {
                 // toggle: remove if already a favorite, otherwise add
-                if (sub_140951230((MagicFavorites*)g_pMagicFavorites, form))
+                if (MagicFavorites_IsFavorite((MagicFavorites*)g_pMagicFavorites, form))
                     MagicFavorites_RemoveFavorite(g_pMagicFavorites, (unsigned long long)form);
                 else
                     SortedFormSet_AddSpellOrScroll_51050(g_pMagicFavorites, form);
@@ -640,7 +640,7 @@ void MagicMenu::ShowShoutFail() {
         Struct_1409536f0_ownerRecord* target = 0;  // src: GUESS (medium)
         char* ownerRecord = owner ? (char*)owner->unk18 : 0;  // src: GUESS (medium)
         if (((TESShout*)ownerRecord)->formType == 0x77) {
-            if (sub_1406d9250(g_pPlayer)) {
+            if (Actor_GetCurrentVoiceState(g_pPlayer)) {
                 SendHUDMessage_ShowHUDMessage(sFailShouting, 0, true);
             } else {
                 MessageBoxMenu_Create_625f0((long long)sFailSpendSoul, 0, 0, 0x19, 4, (long long)sOk, 0LL);

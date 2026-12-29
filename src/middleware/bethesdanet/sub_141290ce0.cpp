@@ -5,7 +5,7 @@
 
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" void* bnet_Library_AddUser(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 1413045a0
-extern "C" __int64 sub_141305380(__int64 a1);
+extern "C" __int64 bnet_UserRegistry_FindKey(__int64 a1);  // 141305380
 
 namespace {
 struct RefBlock {
@@ -41,7 +41,7 @@ extern "C" uint64_t sub_141290ce0(char* a1, unsigned int a2, unsigned int a3, __
     {
         SharedPtr sp;
         bnet_Library_AddUser(&sp, a1, a2, a3);
-        *out = sub_141305380(sp.ptr);
+        *out = bnet_UserRegistry_FindKey(sp.ptr);
     }
     return 0;
 }

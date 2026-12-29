@@ -11,7 +11,7 @@
 #include <intrin.h>
 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" void sub_140299c40(TESForm* p, bool b);
+extern "C" void BGSLocation_SetLocationCleared(TESForm* p, bool b);  // 140299c40
 extern "C" unsigned int _tls_index;  // retail reads its TLS index slot; this was a misspelled data name linking to a zero stub until 2026-11-12
 
 extern "C" char sub_1403670d0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */ /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */ /* src: GUESS (low) */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */ /* src: GUESS (low) */, int* auiOffset /* name src: FO4_PDB */) {
@@ -23,7 +23,7 @@ extern "C" char sub_1403670d0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     if (tlsObjAddr) {
         BGSLocation* loc = tlsObjAddr->GetAliasedLoc(uialiasID);  // src: GUESS (low)
         if (loc)
-            sub_140299c40(loc, flag != 0);  // src: GUESS (low)
+            BGSLocation_SetLocationCleared(loc, flag != 0);  // src: GUESS (low)
     }
     return 1;
 }

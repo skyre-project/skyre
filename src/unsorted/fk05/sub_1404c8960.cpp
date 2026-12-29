@@ -1,4 +1,4 @@
-// name: ScatterTable::GatherEntriesByKey  // src: GUESS (confidence: low) (walks table at +0xB0 under spinlock, appends unique items whose +0x40 key matches target via Reserve)
+// name: TESObjectCELL::CollectReferencesOfBase  // src: GUESS (confidence: medium) (walks the cell's references under its lock and adds those with the wanted base object to an array)
 // sub_1404c8960: iterates scatter table at +0xB0 under spinlock at +0x120, appending unique entries matching a2[1] into scrap array *a2.
 #include "types/TESObjectCELL.h"
 #include <windows.h>

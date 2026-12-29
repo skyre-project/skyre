@@ -1,4 +1,4 @@
-// name: CreateBSStrArray  // src: GUESS (confidence: low) (loops over char* pairs, fills 0x10-byte BSStr slots from strings or a default empty string, then fin)
+// name: std::_Uninitialized_copy  // src: GUESS (confidence: medium) (copy-constructs a range of 16-byte strings into raw memory and returns the end)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds an array of BSStr slots from a string-pointer range, then finalizes the range; returns the end pointer.
 #include <stdint.h>

@@ -1,4 +1,4 @@
-// name: AnimationFileManagerSingleton::FlushPendingTasks  // src: GUESS (confidence: low) (pops queued tasks into result array, spin-waits on refcount state bits, calls ProcessDeferredJobs)
+// name: BSAnimationSetRequest::DemandSet  // src: LE_MAP (matched by reading the code, confidence: high: requests the remaining ids and waits until all entries finish loading; LE map order after RequestSet)
 // sub_140bea050 -- flush/wait a batch of refcounted tasks. On the owning thread: pop the pending
 // items (12-byte entries at +8) into the result array at +0x20 (8-byte slots), releasing any left-over
 // object by CAS on its state word; returns whether results exist. Otherwise: for each result entry
@@ -76,7 +76,7 @@ static_assert(sizeof(Struct_140bea050_self) == 0x68, "Struct_140bea050_self layo
 extern "C" bool BSResource_IEntryDB_QIsPrimaryLoadingThread(void);  // 140ecdb80
 extern "C" int sub_140bc5420(void*, void*, int, void*);
 extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);  // 140ce0a20
-extern "C" void sub_140bc8620(void*, void*, int);
+extern "C" void BSResource_EntryQueue_Push_c8620(void*, void*, int);  // 140bc8620
 extern "C" bool AnimationFileManagerSingleton_ProcessPendingLoadRequests(void*, int);  // 140be9e90
 extern "C" void BSQueuedResourceCollection_FinishJob(void*, void*);  // 140546ee0
 extern "C" void BSQueuedResourceCollection_ProcessDeferredJobs(void*, int);  // 140ecd910
@@ -175,7 +175,7 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
                 }
                 state = _InterlockedCompareExchange((volatile long*)&pending->unk0C, 0x40000000, 0x30000001);
             } while (state != 0x30000001);
-            sub_140bc8620(&taskManager->unk1F8, pending, taskManager->unk228 + 1);
+            BSResource_EntryQueue_Push_c8620(&taskManager->unk1F8, pending, taskManager->unk228 + 1);
         }
         return hasResults;  // src: GUESS (low)
     }

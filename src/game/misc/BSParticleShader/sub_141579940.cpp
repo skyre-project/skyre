@@ -4,11 +4,11 @@
 #include "types/BSParticleShader.h"
 #include "global_names.h"  // global names
 
-extern "C" void sub_141562800(void* a, BSIStream* b, void* c, void* d);
+extern "C" void BSShaderPackageManager_LoadShadersFromStream(void* a, BSIStream* b, void* c, void* d);  // 141562800
 extern "C" void* DAT_1432309e0;
 
 // the two scatter tables are passed by address (+0x28 and +0x58)
 extern "C" bool sub_141579940(BSParticleShader* self, BSIStream* param2 /* src: GUESS (low) */) {
-    sub_141562800(g_BSShaderManager_Free_ptr, param2, &self->vertexShaders, &self->pixelShaders);
+    BSShaderPackageManager_LoadShadersFromStream(g_BSShaderManager_Free_ptr, param2, &self->vertexShaders, &self->pixelShaders);
     return true;
 }

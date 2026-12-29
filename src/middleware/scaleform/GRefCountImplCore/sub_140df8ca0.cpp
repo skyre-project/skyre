@@ -31,11 +31,11 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
 extern "C" void* sub_140df8ca0(GFxImageFileResourceCreator* a1, GFxImageFileInfo* a2) {
     char** tls = (char**)__readgsqword(0x58);
-    if (DAT_1432766e8 > ((Struct_140df8ca0_g_tls_index*)tls[g_tls_index])->unk2A08) {
-        crt_Init_thread_header(&DAT_1432766e8);
-        if (DAT_1432766e8 == -1) {
+    if (GFxImageFileResourceCreator_CreateResourceData_guard > ((Struct_140df8ca0_g_tls_index*)tls[g_tls_index])->unk2A08) {
+        crt_Init_thread_header(&GFxImageFileResourceCreator_CreateResourceData_guard);
+        if (GFxImageFileResourceCreator_CreateResourceData_guard == -1) {
             crt_atexit(dtor_1417b1680);
-            crt_Init_thread_footer(&DAT_1432766e8);
+            crt_Init_thread_footer(&GFxImageFileResourceCreator_CreateResourceData_guard);
         }
     }
     char* obj = DAT_1420cdff0;

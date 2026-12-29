@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1412f6ff0_v7) == 0x10, "Struct_1412f6ff0_v7 layout")
 }
 
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
-extern "C" void sub_141305700(void* a, void* b);
+extern "C" void bnet_SharedOperation_GetUser(void* a, void* b);  // 141305700
 extern "C" void bnet_StartSessionRequest_f5e40(void* a, long long, void* c, void* d, void* e, void* f);  // 1412f5e40
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
@@ -52,7 +52,7 @@ extern "C" long long sub_1412f6ff0(long long a1, long long a2, long long a3, lon
         blk.v17 = 0;
         blk.v15 = 0;
         out.b = 2;
-        sub_141305700((void*)a2, &sp);
+        bnet_SharedOperation_GetUser((void*)a2, &sp);
         bnet_StartSessionRequest_f5e40((void*)a1, 1, sp.p, &out, (void*)a3, (void*)a4);
         volatile Struct_1412f6ff0_v7* controlBlock = (Struct_1412f6ff0_v7*)sp.c;
         if (controlBlock) {
