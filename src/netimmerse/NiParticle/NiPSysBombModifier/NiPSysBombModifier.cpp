@@ -174,11 +174,11 @@ static_assert(sizeof(Struct_140fa6cb0_pkDest) == 0x3C, "Struct_140fa6cb0_pkDest 
 extern "C" void NiPSysModifier_CopyMembers(NiPSysModifier* src, NiPSysModifier* dst, NiCloningProcess*);
 struct MemoryManager;
 namespace {
-// Struct_140fa7020_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140fa7020_p_2: the part of an object this function uses; src: SHAPE (a view, used as NiPSysBombModifier by the code it comes from or goes to, field names from there)
 struct Struct_140fa7020_p_2 {
     unsigned char _pad_0[0x44];
     unsigned char unk44[0x8];           // 44  src: SHAPE (embedded object: address only)
-    unsigned char unk4C[0x4];           // 4C  src: SHAPE (embedded object: address only)
+    unsigned char decayType[0x4];           // 4C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fa7020_p_2) == 0x50, "Struct_140fa7020_p_2 layout");
 }
@@ -577,7 +577,7 @@ NiPSysBombModifier* NiPSysBombModifier::CreateObject() {
         p->bombAxis.y = g_BSCubeMapCamera_SetFace_float_2;
         p->bombAxis.z = g_BSCubeMapCamera_SetFace_float_3;
         *(unsigned long long*)((Struct_140fa7020_p_2*)p)->unk44 = 0;
-        *(unsigned long long*)((Struct_140fa7020_p_2*)p)->unk4C = 0;
+        *(unsigned long long*)((Struct_140fa7020_p_2*)p)->decayType = 0;
         return (NiPSysBombModifier*)p;
     }
     return nullptr;

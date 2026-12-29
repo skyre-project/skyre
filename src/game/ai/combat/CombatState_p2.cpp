@@ -381,10 +381,10 @@ struct Struct_1408564d0_ownerState {
 static_assert(sizeof(Struct_1408564d0_ownerState) == 0xE0, "Struct_1408564d0_ownerState layout");
 }
 namespace {
-// Struct_1408564d0_self_unk98: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408564d0_self::unk98; class not known)
+// Struct_1408564d0_self_unk98: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408564d0_self::unk98; used as CombatController by the code it comes from or goes to, field names from there)
 struct Struct_1408564d0_self_unk98 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int targetHandle;  // 2C
 };
 static_assert(sizeof(Struct_1408564d0_self_unk98) == 0x30, "Struct_1408564d0_self_unk98 layout");
 }
@@ -745,10 +745,10 @@ struct AllocOut {
 };
 }
 namespace {
-// Struct_1408562e0_self_unk98: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408562e0_self::unk98; class not known)
+// Struct_1408562e0_self_unk98: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408562e0_self::unk98; used as CombatController by the code it comes from or goes to, field names from there)
 struct Struct_1408562e0_self_unk98 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* blackboard;  // 18
 };
 static_assert(sizeof(Struct_1408562e0_self_unk98) == 0x20, "Struct_1408562e0_self_unk98 layout");
 }
@@ -1156,7 +1156,7 @@ void CombatState::TargetChanged() {
         Actor* targetBase = (Actor*)(baseGuard.ptr);  // src: GUESS (low)
         DetectionState* stateEntry = targetBase->RequestDetectionState(targetRef, 3);  // src: GUESS (medium)
         if (stateEntry) {
-            unsigned ownerHandle = self->unk98->unk2C;  // src: GUESS (medium)
+            unsigned ownerHandle = self->unk98->targetHandle;  // src: GUESS (medium)
             unsigned resolvedHandle;  // src: GUESS (low)
             unsigned* handleOut = ((Actor*)targetRef)->GetActorHandle(&resolvedHandle);  // src: GUESS (low)
             if (*handleOut == ownerHandle) {
@@ -1617,7 +1617,7 @@ long long CombatState::InitializeCachedFloatSlots() {
     SKD_FN(1408562e0);
     Struct_1408562e0_self* self /* src: GUESS (medium) */ = (Struct_1408562e0_self*)this;
     float defaultValue = AITimer_fTimer;  // src: GUESS (low) (value stored into slot)
-    Struct_1408562e0_table* table = (Struct_1408562e0_table*)self->unk98->unk18;  // src: GUESS (medium) (keyed table at self+0x98)
+    Struct_1408562e0_table* table = (Struct_1408562e0_table*)self->unk98->blackboard;  // src: GUESS (medium) (keyed table at self+0x98)
     unsigned hash;  // src: GUESS (medium) (hash output of CRC32 call)
     struct {
         void* slotPtr;
@@ -1658,7 +1658,7 @@ long long CombatState::InitializeCachedFloatSlots() {
 
     valueA = AITimer_fTimer;
     valueB = fCombatAcquireWeaponDisarmedAcquireTime;
-    table2 = (Struct_1408562e0_table*)self->unk98->unk18;
+    table2 = (Struct_1408562e0_table*)self->unk98->blackboard;
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)&g_CombatBlackboardKey_AITimer[0]);
     bucketHead2 = (char*)table2->unk28;
     if (bucketHead2 && (entry2 = (Struct_1408562e0_entry*)(bucketHead2 + 0x18ULL * (hash & (unsigned)(table2->unk0C - 1))), *(char**)&entry2->unk10)) {

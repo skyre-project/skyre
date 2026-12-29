@@ -45,10 +45,10 @@ struct Struct_140883b10_cur_ctx {
 static_assert(sizeof(Struct_140883b10_cur_ctx) == 0x160, "Struct_140883b10_cur_ctx layout");
 }
 namespace {
-// Struct_140883b10_inventory: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140883b10_inventory: the part of an object this function uses; src: SHAPE (a view, used as CombatInventory by the code it comes from or goes to, field names from there)
 struct Struct_140883b10_inventory {
     unsigned char _pad_0[0x1A0];
-    float unk1A0;  // 1A0
+    float optimalMinRange;  // 1A0
 };
 static_assert(sizeof(Struct_140883b10_inventory) == 0x1A4, "Struct_140883b10_inventory layout");
 }
@@ -372,7 +372,7 @@ void CombatBehaviorFallback::Enter() {
         float dist = NiPoint3_Normalize_c2d40(diff);
         Struct_140883b10_cur_ctx* cur_ctx = (Struct_140883b10_cur_ctx*)tls_base->unk6A0;
         CombatController* cur_proc = (CombatController*)((Struct_140883b10_unk158_2*)cur_ctx->unk158)->unk20;  // src: GUESS (confidence: low) (read off the code: cur_proc -> CombatController)
-        float base_range = ((Struct_140883b10_inventory*)cur_proc->inventory)->unk1A0;
+        float base_range = ((Struct_140883b10_inventory*)cur_proc->inventory)->optimalMinRange;
         float extra_range = CombatAIFormulas_CalcFallbackDistance((char*)actor1);
         float rem = (extra_range + base_range) - dist;
 

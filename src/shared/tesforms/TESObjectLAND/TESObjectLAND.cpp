@@ -58,10 +58,10 @@ struct Struct_vertexNormal_base_h {
 }
 
 namespace {
-// Struct_1402a9170_loadedData_h: the fields this code uses; src: SHAPE (2 accesses, class not known)
+// Struct_1402a9170_loadedData_h: the fields this code uses; src: SHAPE (2 accesses, used as LandTextureLayerData by the code it comes from or goes to, field names from there)
 struct Struct_1402a9170_loadedData_h {
     unsigned char _pad_0[0x4890];
-    unsigned char unk4890[0x20];        // 4890
+    unsigned char quadDefaultTextures[0x20];        // 4890
     unsigned char unk48B0[0x8];         // 48B0
 };
 }
@@ -968,7 +968,7 @@ bool TESObjectLAND::Load(TESFile* mod) {
                     TESForm* baseForm = TESForm_GetFormByNumericID(baseRecord);
                     Opaque_1402a9170_v78* baseTexture = (Opaque_1402a9170_v78*)RTDynamicCast_a97da(baseForm, 0, desc_1420db9f8, desc_1420e2358, 0);
                     unsigned char quad = ((Struct_1402a9170_v89*)(&baseRecord))->unk04;
-                    ((void**)((Struct_1402a9170_loadedData_h*)this->loadedData)->unk4890)[quad] = baseTexture;
+                    ((void**)((Struct_1402a9170_loadedData_h*)this->loadedData)->quadDefaultTextures)[quad] = baseTexture;
                     char* loadedBlock = ((char*)this->loadedData);
                     if (((void**)((Struct_1402a9170_d40_h*)loadedBlock)->unk4890)[quad]) {
                         QueuedFile* baseQueue = this->queuedTextures;

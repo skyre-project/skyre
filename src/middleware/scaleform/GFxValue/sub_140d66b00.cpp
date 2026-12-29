@@ -4,10 +4,10 @@
 #include <windows.h>
 
 namespace {
-// Struct_140d66b00_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140d66b00_unk118: the part of an object this function uses; src: SHAPE (a view, used as GFxMovieRoot by the code it comes from or goes to, field names from there)
 struct Struct_140d66b00_unk118 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* pHeap;  // 38
 };
 static_assert(sizeof(Struct_140d66b00_unk118) == 0x40, "Struct_140d66b00_unk118 layout");
 }
@@ -95,7 +95,7 @@ extern "C" void* GASStringManager_CreateStringNode_09c80(void* a, int b);  // 14
 extern "C" void* sub_140d66b00(Struct_140d66b00_a1* self, void** text /* src: GUESS (medium) */) {
     Struct_140d66b00_v2* unk340 = (Struct_140d66b00_v2*)self->pUserData;
     if (!unk340) {
-        void* p = self->pRoot->unk38;
+        void* p = self->pRoot->pHeap;
         unk340 = (Struct_140d66b00_v2*)(*(void* (**)(void*, int, void*))(*(char**)p + 0x50))(p, 0x70, 0);
         if (unk340) {
             Struct_140d66b00_r* r = (Struct_140d66b00_r*)GASStringManager_CreateStringNode_09c80(self->ASEnvironment_StringContext_pContext->unk4F8, 0);

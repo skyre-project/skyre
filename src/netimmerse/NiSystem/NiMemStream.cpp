@@ -10,20 +10,20 @@
 #include "polymorphic_object.h"
 
 namespace {
-// Struct_14156a900_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
+// Struct_14156a900_this: the fields this code uses; src: SHAPE (2 accesses, used as NiMemStream by the code it comes from or goes to, field names from there)
 struct Struct_14156a900_this {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int pos;  // 28
     unsigned char _pad_2C[0x4];
-    unsigned int unk30;  // 30
+    unsigned int allocSize;  // 30
 };
 }
 
 namespace {
-// Struct_14156a970_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
+// Struct_14156a970_this: the fields this code uses; src: SHAPE (1 accesses, used as NiMemStream by the code it comes from or goes to, field names from there)
 struct Struct_14156a970_this {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int allocSize;  // 30
 };
 }
 struct NiBinaryStream;
@@ -59,8 +59,8 @@ NiMemStream* NiMemStream::Construct_14156a900(long long buf /* src: GUESS (mediu
     // vtable pointer lives in the header's __vftable slot (offset 0)
     (*(void**)this) = vtbl_141b4af08;
     // size fields: read offset 0, total size n (both copies)
-    ((Struct_14156a900_this*)((long long*)this))->unk28 = 0;
-    ((Struct_14156a900_this*)((long long*)this))->unk30 = n;
+    ((Struct_14156a900_this*)((long long*)this))->pos = 0;
+    ((Struct_14156a900_this*)((long long*)this))->allocSize = n;
     this->end = n;
     // flag word set to 1 so the stream is treated as valid
     *(unsigned short*)&this->userMemory = 1;
@@ -76,7 +76,7 @@ void* NiMemStream::Construct_14156a970() {
     SKD_FN(14156a970);
     NiBinaryStream_ctor(this);
     (*(const NiMemStream_vtbl**)this) = (const NiMemStream_vtbl*)vtbl_141b4af08;  // header vtbl slot at 00
-    ((Struct_14156a970_this*)((long long*)this))->unk30 = 0x400;
+    ((Struct_14156a970_this*)((long long*)this))->allocSize = 0x400;
     Opaque_14156a970_buffer* buffer = (Opaque_14156a970_buffer*)crt_NiMalloc(0x400);  // src: GUESS (medium) 0x400-byte data buffer
     *(long long*)&this->buffer = (long long)buffer;
     *(long long*)&this->pos = 0;

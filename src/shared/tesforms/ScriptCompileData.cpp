@@ -38,10 +38,10 @@ static_assert(sizeof(Struct_1403476d0_entry) == 0x20, "Struct_1403476d0_entry la
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14183b4e0[];
 namespace {
-// Struct_140347680_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140347680_self_2: the part of an object this function uses; src: SHAPE (a view, used as ScriptCompileData by the code it comes from or goes to, field names from there)
 struct Struct_140347680_self_2 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char listRefObjects[0x8];  // 60  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140347680_self_2) == 0x68, "Struct_140347680_self_2 layout");
 }
@@ -207,7 +207,7 @@ void* ScriptCompileData::GetReferencedObject_140347680(unsigned int index) {
     if (!index || index > self->unk40)
         return 0;
 
-    ListNode* node = (ListNode*)((Struct_140347680_self_2*)self)->unk60;
+    ListNode* node = (ListNode*)((Struct_140347680_self_2*)self)->listRefObjects;
     unsigned int i = 1;
     while (node && (node->next || node->item)) {
         if (i >= index)

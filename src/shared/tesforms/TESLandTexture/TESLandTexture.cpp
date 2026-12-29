@@ -15,12 +15,12 @@
 #include <windows.h>
 
 namespace {
-// Struct_1402b6780_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
+// Struct_1402b6780_a0: the fields this code uses; src: SHAPE (2 accesses, used as TESLandTexture by the code it comes from or goes to, field names from there)
 struct Struct_1402b6780_a0 {
     unsigned char _pad_0[0x28];
     unsigned short unk28;  // 28
     unsigned char _pad_2A[0xE];
-    signed char unk38;  // 38
+    signed char specularExponent;  // 38
 };
 }
 
@@ -154,7 +154,7 @@ TESLandTexture* TESLandTexture::Construct() {
     this->textureSet = nullptr;
     ((Struct_1402b6780_a0*)((void**)this))->unk28 = 0x1e1e;
     this->materialType = nullptr;
-    ((Struct_1402b6780_a0*)((void**)this))->unk38 = 0x1e;
+    ((Struct_1402b6780_a0*)((void**)this))->specularExponent = 0x1e;
     this->shaderTextureIndex = 0;
     return this;
 }

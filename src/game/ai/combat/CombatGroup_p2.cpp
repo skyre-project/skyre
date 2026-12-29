@@ -470,10 +470,10 @@ struct Struct_140818870_unk20_el {
 static_assert(sizeof(Struct_140818870_unk20_el) == 0xC, "Struct_140818870_unk20_el layout");
 }
 namespace {
-// Struct_140818870_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140818870_self: the part of an object this function uses; src: SHAPE (a view, used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_140818870_self {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int lock;  // 160
 };
 static_assert(sizeof(Struct_140818870_self) == 0x164, "Struct_140818870_self layout");
 }
@@ -1626,10 +1626,10 @@ struct Frame {
 };
 }
 namespace {
-// Struct_14081ea50_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14081ea50_self_2: the part of an object this function uses; src: SHAPE (a view, used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_14081ea50_self_2 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int lock;  // 160
 };
 static_assert(sizeof(Struct_14081ea50_self_2) == 0x164, "Struct_14081ea50_self_2 layout");
 }
@@ -1711,11 +1711,11 @@ struct RefGuard_14081eec0 {
 }
 extern "C" Struct_14081f450* CombatGroup_GetCombatSearchDoor(char* self, TESObjectREFR* ref);  // 14081f240
 namespace {
-// Struct_14081f4d0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14081f4d0_unk08: the part of an object this function uses; src: SHAPE (a view, used as CombatState by the code it comes from or goes to, field names from there)
 struct Struct_14081f4d0_unk08 {
     unsigned char _pad_0[0x74];
-    float unk74;                        // 74
-    float unk78;                        // 78
+    float confidenceModifier;                        // 74
+    float continuousDamageTaken;                        // 78
 };
 static_assert(sizeof(Struct_14081f4d0_unk08) == 0x7C, "Struct_14081f4d0_unk08 layout");
 }
@@ -1889,10 +1889,10 @@ struct SaveVisitor {  // retail rbp+0x07, 0x10 bytes: {vtable, buffer}
 
 }
 namespace {
-// Struct_1408201b0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1408201b0_self_2: the part of an object this function uses; src: SHAPE (a view, used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_1408201b0_self_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char targetArray[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408201b0_self_2) == 0x10, "Struct_1408201b0_self_2 layout");
 }
@@ -2402,11 +2402,11 @@ bool CombatGroup::AddTarget(TESObjectREFR* target) {
     if (!target) return false;
     {
         // read-side check: already present or blocked means no insert
-        ReadGuard rg((unsigned*)&((Struct_140818870_self*)((Struct_140818d90*)this))->unk160);  // src: GUESS (medium)
+        ReadGuard rg((unsigned*)&((Struct_140818870_self*)((Struct_140818d90*)this))->lock);  // src: GUESS (medium)
         if (CombatGroup_IsTarget_18c50(((Struct_140818d90*)this), (Character*)target)) return true;
         if (!CombatGroup_CanAddTarget(((Struct_140818d90*)this), (Actor*)target) || CombatGroup_FindRecordByKey(((Struct_140818d90*)this), (Actor*)target)) return false;
     }
-    WriteGuard wg((volatile unsigned long*)&((Struct_140818870_self*)((Struct_140818d90*)this))->unk160);  // src: GUESS (medium)
+    WriteGuard wg((volatile unsigned long*)&((Struct_140818870_self*)((Struct_140818d90*)this))->lock);  // src: GUESS (medium)
     CombatTarget t;  // src: GUESS (low) scratch template for the new entry
     float now = fCombatStealthPointMax - kFloat_1_copy10;  // src: GUESS (low) timestamp for the entry
     float x = NiPoint3_ZERO;  // src: GUESS (low) initial point x
@@ -3886,7 +3886,7 @@ Struct_1408c78c0* CombatGroup::FindSearchLocation(Actor* other /* src: GUESS (me
     CombatController* combatArea = other->combatController;  // src: GUESS (medium) (passed as obj to IsPositionInCombatArea)
     Struct_1408c78c0* best = 0;  // src: GUESS (medium)
     float bestScore = (float)(unsigned int)minScore;  // src: GUESS (medium)
-    unsigned* lock = &((Struct_14081ea50_self_2*)self)->unk160;  // src: GUESS (high)
+    unsigned* lock = &((Struct_14081ea50_self_2*)self)->lock;  // src: GUESS (high)
     UnlockGuard g;
     g.p = lock;
     BSReadWriteLock_LockForRead(lock);
@@ -4040,8 +4040,8 @@ void CombatGroup::UpdateCombatStrength() {
                         Struct_14081f4d0_proc* proc = (Struct_14081f4d0_proc*)actor->combatController;
                         if (proc) {
                             unsigned char res = CombatController_IsFleeing((char*)proc);
-                            entry->unk04 = ((Struct_14081f4d0_unk08*)proc->unk08)->unk78;
-                            entry->unk08 = ((Struct_14081f4d0_unk08*)proc->unk08)->unk74;
+                            entry->unk04 = ((Struct_14081f4d0_unk08*)proc->unk08)->continuousDamageTaken;
+                            entry->unk08 = ((Struct_14081f4d0_unk08*)proc->unk08)->confidenceModifier;
                             if (res) {
                                 skipAdd = true;
                             }
@@ -4093,7 +4093,7 @@ void CombatGroup::UpdateCombatStrength() {
                     } else {
                         Struct_14081f4d0_proc* proc = (Struct_14081f4d0_proc*)actor->combatController;
                         if (proc) {
-                            val = ((Struct_14081f4d0_unk08*)proc->unk08)->unk74;
+                            val = ((Struct_14081f4d0_unk08*)proc->unk08)->confidenceModifier;
                         } else {
                             val = actor->CalculateCombatStrength(defArg);
                         }
@@ -4321,7 +4321,7 @@ void CombatGroup::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
         size_t offset = 0;
         size_t rem = count1;
         do {
-            char* elem = *reinterpret_cast<char**>((char*)((Struct_1408201b0_self_2*)self)->unk08) + offset;
+            char* elem = *reinterpret_cast<char**>((char*)((Struct_1408201b0_self_2*)self)->targetArray) + offset;
             stream->LoadFormID_140442b40(reinterpret_cast<unsigned int*>(elem));
             stream->LoadDataEndian(elem + 0x4, 4);
             stream->LoadDataEndian(elem + 0x8, 4);

@@ -128,10 +128,10 @@ struct Struct_1414d76c0_unk18_el {
 static_assert(sizeof(Struct_1414d76c0_unk18_el) == 0xC, "Struct_1414d76c0_unk18_el layout");
 }
 namespace {
-// Struct_1414d76c0_descBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1414d76c0_descBase_2: the part of an object this function uses; src: SHAPE (a view, used as BSScript::UnlinkedTypes::InstructionStream by the code it comes from or goes to, field names from there)
 struct Struct_1414d76c0_descBase_2 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int memberVarBitCount;  // 14
 };
 static_assert(sizeof(Struct_1414d76c0_descBase_2) == 0x18, "Struct_1414d76c0_descBase_2 layout");
 }
@@ -581,7 +581,7 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
         do
             retVal = (unsigned)(1 << ++bitsForVars);
         while ((unsigned)retVal < maxClassCount + 1);
-        ((Struct_1414d76c0_descBase_2*)descBase)->unk14 = bitsForVars;
+        ((Struct_1414d76c0_descBase_2*)descBase)->memberVarBitCount = bitsForVars;
     }
     return retVal;  // src: GUESS (low)
 }

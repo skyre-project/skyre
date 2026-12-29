@@ -133,10 +133,10 @@ struct Struct_140ff3d10_slots {
 static_assert(sizeof(Struct_140ff3d10_slots) == 0x18, "Struct_140ff3d10_slots layout");
 }
 namespace {
-// Struct_140ff3d10_created: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140ff3d10_created: the part of an object this function uses; src: SHAPE (a view, used as BSBoneMap by the code it comes from or goes to, field names from there)
 struct Struct_140ff3d10_created {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char boneNames[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140ff3d10_created) == 0x20, "Struct_140ff3d10_created layout");
 }
@@ -427,7 +427,7 @@ void BSBoneMap::Create_140ff3d10(BSFadeNode* self /* src: GUESS (medium) */) {
             created->boneNames.good = 0;
             created->boneNames.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
             created->boneNames.entries = 0;
-            void* slotRef = ((Struct_140ff3d10_created*)created)->unk18;  // src: GUESS (low)
+            void* slotRef = ((Struct_140ff3d10_created*)created)->boneNames;  // src: GUESS (low)
             ((int (*)(void* self, void* out))BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor)(self, &slotRef);
         } else {
             created = 0;

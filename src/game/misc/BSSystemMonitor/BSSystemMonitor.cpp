@@ -121,11 +121,11 @@ extern "C" void BSThread_SetPriority(void*, int);  // 140ce4260
 extern "C" void* DAT_1436991f8;
 extern "C" void* DAT_143699200;
 namespace {
-// Struct_141594a90_base_3: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_141594a90_base_3: the part of an object this function uses; src: SHAPE (a view, used as BSSystemMonitor by the code it comes from or goes to, field names from there)
 struct Struct_141594a90_base_3 {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x80];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char threadMemOps[0x8];           // 98  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141594a90_base_3) == 0xA0, "Struct_141594a90_base_3 layout");
 }
@@ -970,7 +970,7 @@ void BSSystemMonitor::TerminateThreads() {
     SKD_FN(141594a90);
     Struct_141594a90_base_2* base /* src: GUESS (medium) byte base for the field offsets below */ = (Struct_141594a90_base_2*)this;
     SetEvent(*(HANDLE*)base->clientMemOpMessageEvent);
-    ((void (*)(void* thread /* src: GUESS (medium) BSThread::Shutdown argument */))BSThread_Close)(((Struct_141594a90_base_3*)base)->unk98);
+    ((void (*)(void* thread /* src: GUESS (medium) BSThread::Shutdown argument */))BSThread_Close)(((Struct_141594a90_base_3*)base)->threadMemOps);
     ((void (*)(void* thread /* src: GUESS (medium) BSThread::Shutdown argument */))BSThread_Close)(((Struct_141594a90_base_3*)base)->unk18);
 }
 

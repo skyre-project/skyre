@@ -44,10 +44,10 @@ struct FloatPair {
 extern "C" char DAT_1417fffd0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
-// Struct_140212fe0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140212fe0_self: the part of an object this function uses; src: SHAPE (a view, used as BGSPrimitivePlane by the code it comes from or goes to, field names from there)
 struct Struct_140212fe0_self {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char halfExtent[0x4];  // 0C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140212fe0_self) == 0x10, "Struct_140212fe0_self layout");
 }
@@ -147,7 +147,7 @@ void BGSPrimitivePlane::SetRadii_140212fe0(void* v__p) {
     MakePositive(v.x);
     v.y = 0.0f;
     MakePositive(v.z);
-    Vec3& radii = *(Vec3*)((Struct_140212fe0_self*)this)->unk0C;
+    Vec3& radii = *(Vec3*)((Struct_140212fe0_self*)this)->halfExtent;
     radii.x = v.x;
     radii.y = v.y;
     radii.z = v.z;

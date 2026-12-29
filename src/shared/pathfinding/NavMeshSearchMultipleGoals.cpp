@@ -30,11 +30,11 @@ struct Struct_1404f0bd0_data_el {
 static_assert(sizeof(Struct_1404f0bd0_data_el) == 0x30, "Struct_1404f0bd0_data_el layout");
 }
 namespace {
-// Struct_1404f0bd0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1404f0bd0_self: the part of an object this function uses; src: SHAPE (a view, used as NavMeshSearchContext by the code it comes from or goes to, field names from there)
 struct Struct_1404f0bd0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    char* unk78;                        // 78
+    char* frontierBuckets;                        // 78
 };
 static_assert(sizeof(Struct_1404f0bd0_self) == 0x80, "Struct_1404f0bd0_self layout");
 }

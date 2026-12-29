@@ -98,10 +98,10 @@ struct SlotSet {
 };
 }
 namespace {
-// Struct_1406e3590_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1406e3590_self: a record only this function uses, as far as it is known; src: SHAPE (used as ActorValueStorage by the code it comes from or goes to, field names from there)
 struct Struct_1406e3590_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char modifiers[0x8];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406e3590_self) == 0x20, "Struct_1406e3590_self layout");
@@ -111,10 +111,10 @@ namespace {
 struct Rec { unsigned a, b, c; };
 }
 namespace {
-// Struct_1406e3860_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1406e3860_self: a record only this function uses, as far as it is known; src: SHAPE (used as ActorValueStorage by the code it comes from or goes to, field names from there)
 struct Struct_1406e3860_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char modifiers[0x8];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406e3860_self) == 0x20, "Struct_1406e3860_self layout");
@@ -307,7 +307,7 @@ char* ActorValueStorage::FindOrInsertValueRecord(char byteArg /* src: GUESS (med
     SKD_FN(1406e3590);
   unsigned char sortKey = byteArg + 1;  // src: GUESS (medium) key byte stored is arg+1
   BSReadWriteLock_LockForWrite(AVLock);
-  char** keyStrField = (char**)&((Struct_1406e3590_self*)this)->unk10;  // src: GUESS (medium)
+  char** keyStrField = (char**)&((Struct_1406e3590_self*)this)->modifiers;  // src: GUESS (medium)
   Rec** recsField = (Rec**)&((Struct_1406e3590_self*)this)->unk18;  // src: GUESS (medium)
   unsigned char* keyBase = (unsigned char*)*keyStrField;  // src: GUESS (medium)
   unsigned char* scan = keyBase;  // src: GUESS (medium)
@@ -390,7 +390,7 @@ void ActorValueStorage::RemoveSortedByteKeyEntry(char keyByte /* src: GUESS (med
     SKD_FN(1406e3860);
   unsigned char key = keyByte + 1;  // src: GUESS (medium) (keyByte + 1 is the byte being erased)
   BSReadWriteLock_LockForWrite(AVLock);
-  void** keyField = (void**)&((Struct_1406e3860_self*)this)->unk10;  // src: GUESS (medium) (key string slot at +0x10)
+  void** keyField = (void**)&((Struct_1406e3860_self*)this)->modifiers;  // src: GUESS (medium) (key string slot at +0x10)
   Rec_1406e3860** recField = (Rec_1406e3860**)&((Struct_1406e3860_self*)this)->unk18;  // src: GUESS (medium) (record array slot at +0x18)
   unsigned char* base = (unsigned char*)*keyField;  // src: GUESS (low)
   unsigned char* p = base;  // src: GUESS (medium) (scan pointer into key string)

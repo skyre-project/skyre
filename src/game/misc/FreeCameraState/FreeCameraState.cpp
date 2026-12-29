@@ -17,10 +17,10 @@
 #include "ni_math.h"
 
 namespace {
-// Struct_1408f5e30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1408f5e30_this: the part of an object this function uses; src: SHAPE (a view, used as FreeCameraState by the code it comes from or goes to, field names from there)
 struct Struct_1408f5e30_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_PlayerInputHandler_[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408f5e30_this) == 0x28, "Struct_1408f5e30_this layout");
 }
@@ -187,7 +187,7 @@ void FreeCameraState::Begin() {
 void FreeCameraState::End() {
     SKD_FN(1408f5ed0);
     if (PlayerControls_pInstance) {
-        char* playerInputHandler = (char*)((Struct_1408f5e30_this*)this)->unk20;  // src: GUESS (medium) (subobject at +0x20, __vftable_PlayerInputHandler_)
+        char* playerInputHandler = (char*)((Struct_1408f5e30_this*)this)->__vftable_PlayerInputHandler_;  // src: GUESS (medium) (subobject at +0x20, __vftable_PlayerInputHandler_)
         if (!this) playerInputHandler = 0;
         PlayerControls_pInstance->UpdateHandlerList(playerInputHandler);
     }

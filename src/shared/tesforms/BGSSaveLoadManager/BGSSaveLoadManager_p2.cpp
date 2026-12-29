@@ -41,11 +41,11 @@ static_assert(sizeof(Struct_1406297f0_cur_el) == 0x48, "Struct_1406297f0_cur_el 
 }
 
 namespace {
-// Struct_1406220c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1406220c0_this: the part of an object this function uses; src: SHAPE (a view, used as BGSSaveLoadManager by the code it comes from or goes to, field names from there)
 struct Struct_1406220c0_this {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* __vftable_BSTEventSink__10;                        // 10
 };
 static_assert(sizeof(Struct_1406220c0_this) == 0x18, "Struct_1406220c0_this layout");
 }
@@ -375,13 +375,13 @@ void** BGSSaveLoadManager::Destruct() {
     SKD_FN(1406220c0);
     *(char**)this = BGSSaveLoadManager_vftable;
     ((Struct_1406220c0_this*)this)->unk08 = BGSSaveLoadManager_vftable_BSTEventSink;
-    ((Struct_1406220c0_this*)this)->unk10 = BGSSaveLoadManager_vftable_BSTEventSink_2;
+    ((Struct_1406220c0_this*)this)->__vftable_BSTEventSink__10 = BGSSaveLoadManager_vftable_BSTEventSink_2;
     this->saveLoadTasksThreadIsRunnning = 0;
     SetEvent(this->saveLoadTasksThreadHaveTask);
     BSThread_Close(&this->saveLoadThread);
     sub_140967680(&static_cast<BSTEventSinkT<RaceSexMenuEvent__NameChangedEvent>&>(*this));
     BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium)
-    BSTEventSource_RemoveEventSink_b5f10((EventSource*)&sysUtil->sinks, &((Struct_1406220c0_this*)this)->unk10);
+    BSTEventSource_RemoveEventSink_b5f10((EventSource*)&sysUtil->sinks, &((Struct_1406220c0_this*)this)->__vftable_BSTEventSink__10);
     BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
     BSTEventSource_UnregisterSink_309a0(&saveUtil->sinks, this);
     this->ClearSaveEntries((clib::BSTArray<void>*)&this->saveGameList);
@@ -408,7 +408,7 @@ void** BGSSaveLoadManager::Destruct() {
     sub_14062bb20(&this->loadedEntries);
     BSTScatterTable_BSFixedString_BSFixedString_dtor(&this->unk0A8);
     BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(&this->characterIDNameMap, reinterpret_cast<void*>(EmptyFunction_2f270), true);
-    ((Struct_1406220c0_this*)this)->unk10 = BSTEventSink_BSSystemEvent_vftable;
+    ((Struct_1406220c0_this*)this)->__vftable_BSTEventSink__10 = BSTEventSink_BSSystemEvent_vftable;
     sub_14062be10(&this->sinks);
     ((Struct_1406220c0_this*)this)->unk08 = BSTEventSink_RaceSexMenuEvent_NameChangedEvent_vftable;
     *(char**)this = BSTEventSink_BSSaveDataEvent_vftable;

@@ -193,10 +193,10 @@ extern "C" unsigned int TESPackage_QMaxSpeed(void* a);  // 140498860
 // sub_1406e01a0 -- default-initialises the 0x2c-byte record embedded at +0x58 of the sub_140732de0 AI record:
 // three null qwords, a zero dword, handle 0xffffffff at +0x1c, -1.0f at +0x20, zero qword at +0x24; returns self.
 namespace {
-// Struct_1406e01a0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1406e01a0_self_2: the part of an object this function uses; src: SHAPE (a view, used as ActorPackage by the code it comes from or goes to, field names from there)
 struct Struct_1406e01a0_self_2 {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+    unsigned char modifiedPackageFlag[0x4];  // 24  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406e01a0_self_2) == 0x28, "Struct_1406e01a0_self_2 layout");
 }
@@ -388,7 +388,7 @@ char* ActorPackage::Construct_1406e01a0() {
     self->package = 0;
     self->data = 0;
     self->target = 0;
-    *(unsigned long long*)((Struct_1406e01a0_self_2*)self)->unk24 = 0;
+    *(unsigned long long*)((Struct_1406e01a0_self_2*)self)->modifiedPackageFlag = 0;
     self->currentProcedureIndex = 0xFFFFFFFFu;
     self->packageStartTime = 0xBF800000u;  // -1.0f
     return (char*)self;

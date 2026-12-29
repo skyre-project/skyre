@@ -5,10 +5,10 @@
 #include "types/GFxMovieRoot.h"
 
 namespace {
-// Struct_140d49780_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140d49780_unkF0: the part of an object this function uses; src: SHAPE (a view, used as GASGlobalContext by the code it comes from or goes to, field names from there)
 struct Struct_140d49780_unkF0 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* StringManager;  // 4F8
 };
 static_assert(sizeof(Struct_140d49780_unkF0) == 0x500, "Struct_140d49780_unkF0 layout");
 }
@@ -72,7 +72,7 @@ extern "C" unsigned int sub_140d49780(GFxMovieRoot* self, long long ppathToVar) 
     if (!obj)
         return 0;
     Struct_140d49780_v5* v5 = (Struct_140d49780_v5*)((char* (*)(char*))obj->vtbl->vf1C)((char*)obj);
-    Struct_140d49780_v13* varname = (Struct_140d49780_v13*)GASStringManager_CreateStringNode_09c80(v5->StringContext_pContext->unk4F8, ppathToVar);
+    Struct_140d49780_v13* varname = (Struct_140d49780_v13*)GASStringManager_CreateStringNode_09c80(v5->StringContext_pContext->StringManager, ppathToVar);
     unsigned int unk78 = 0;
     ++varname->unk10;
     char presult[0x20];

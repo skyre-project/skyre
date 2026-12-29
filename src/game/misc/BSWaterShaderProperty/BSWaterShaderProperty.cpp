@@ -22,10 +22,10 @@
 #include "types/BSShader.h"
 
 namespace {
-// Struct_14152c600_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14152c600_self: the part of an object this function uses; src: SHAPE (a view, used as BSWaterShaderProperty by the code it comes from or goes to, field names from there)
 struct Struct_14152c600_self {
     unsigned char _pad_0[0xD8];
-    void* unkD8;  // D8
+    void* lightDataLightList;  // D8
     unsigned char _pad_E0[0x8];
     unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
 };

@@ -36,10 +36,10 @@ static_assert(sizeof(Struct_140d64a60_a2_el) == 0x18, "Struct_140d64a60_a2_el la
 }
 
 namespace {
-// Struct_140d64a60_a2_unk38: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d64a60_a2::unk38; class not known)
+// Struct_140d64a60_a2_unk38: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d64a60_a2::unk38; used as GFxMovieDataDef::LoadTaskData by the code it comes from or goes to, field names from there)
 struct Struct_140d64a60_a2_unk38 {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long FileURL;  // 48
 };
 static_assert(sizeof(Struct_140d64a60_a2_unk38) == 0x50, "Struct_140d64a60_a2_unk38 layout");
 }
@@ -167,7 +167,7 @@ extern "C" void sub_140d64a60(unsigned* a1, Struct_140d64a60_a2* a2, unsigned sh
             unsigned v37[4];
             unsigned tag = GFxStream_OpenTag_782e0(s, v37);
             unsigned long long name;
-            GString_ctor_fc860(&name, ((GString__DataDesc*)(a2->unk38->unk48 & ~3ULL))->Data);
+            GString_ctor_fc860(&name, ((GString__DataDesc*)(a2->unk38->FileURL & ~3ULL))->Data);
             void* sink = a2->unk18->unk28;
             if (sink) {
                 unsigned r3 = v37[3], r2 = v37[2], r1 = v37[1], r0 = v37[0];

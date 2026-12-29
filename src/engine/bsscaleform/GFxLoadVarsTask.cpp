@@ -7,12 +7,12 @@
 #include "global_names.h"  // global names
 struct GString;
 namespace {
-// Struct_140d46f90_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140d46f90_self: the part of an object this function uses; src: SHAPE (a view, used as GFxLoadVarsTask by the code it comes from or goes to, field names from there)
 struct Struct_140d46f90_self {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned long long Level0Path;           // 20
+    unsigned long long Url;           // 28
+    unsigned char Data[0x8];           // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d46f90_self) == 0x38, "Struct_140d46f90_self layout");
 }
@@ -53,7 +53,7 @@ unsigned long long GFxLoadVarsTask::Execute() {
     allocated = (Opaque_140d46f90_allocated*)GFxLoadStates_OpenFile(this->pLoadStates, (handle & 0xFFFFFFFFFFFFFFFCULL) + 0xC, 0);
     obj = allocated;
     if (allocated)
-        ok_flag = GFx_ReadLoadVariables(allocated, ((Struct_140d46f90_self*)this)->unk30, &this->FileLen);
+        ok_flag = GFx_ReadLoadVariables(allocated, ((Struct_140d46f90_self*)this)->Data, &this->FileLen);
     else
         ok_flag = 1;
     this->Succeeded = ok_flag;

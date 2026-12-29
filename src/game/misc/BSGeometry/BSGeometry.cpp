@@ -82,10 +82,10 @@ static_assert(sizeof(Struct_140efc290_newSkinInstance) == 0xC, "Struct_140efc290
 }
 
 namespace {
-// Struct_1403cc770_partitions: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1403cc770_partitions: the part of an object this function uses; src: SHAPE (a view, used as DismemberPartitionEntry by the code it comes from or goes to, field names from there)
 struct Struct_1403cc770_partitions {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short bodyPart;  // 02
 };
 static_assert(sizeof(Struct_1403cc770_partitions) == 0x4, "Struct_1403cc770_partitions layout");
 }
@@ -369,7 +369,7 @@ void BSGeometry::HideHeadPartGeometry(TESRace* other /* src: GUESS (medium) form
                     newFlags = self->flags | 1u;  // src: GUESS (low)
                 self->flags = newFlags;
             } else if ((unsigned int)matched->numPartitions != 0) {
-                unsigned short* entry = &((Struct_1403cc770_partitions*)matched->partitions)->unk02;  // src: GUESS (medium) list entry cursor
+                unsigned short* entry = &((Struct_1403cc770_partitions*)matched->partitions)->bodyPart;  // src: GUESS (medium) list entry cursor
                 unsigned long long remaining = (unsigned int)matched->numPartitions;  // src: GUESS (medium) entries left
                 do {
                     unsigned short code = *entry;  // src: GUESS (medium) raw entry code

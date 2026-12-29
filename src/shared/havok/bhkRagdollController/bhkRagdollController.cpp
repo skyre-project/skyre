@@ -200,18 +200,19 @@ struct Bone {
 };
 
 // bhkRagdollController; src: SHAPE
+// field names: those of bhkRagdollController at the same offsets
 struct Struct_14106c670_controller {
     const void* vtable;                 // 00
     unsigned char unk08[0x48];          // 08
-    void* unk50;                        // 50  a counted Havok object
-    void* unk58;                        // 58
+    void* ragdollInstance;                        // 50  a counted Havok object
+    void* rigidBodyController;                        // 58
     void* unk60;                        // 60
     unsigned char unk68[0x10];          // 68
-    void* unk78;                        // 78
+    void* animationPose;                        // 78
     unsigned char unk80[8];             // 80
-    Array unk88;                        // 88
+    Array boneTransforms;                        // 88
     Array* unk98;                       // 98
-    clib::BSTArray<void> unkA0;         // A0
+    clib::BSTArray<void> boneNodes;         // A0
     unsigned char unkB8[0x218];         // B8
     Array bones;                        // 2D0  // src: GUESS (confidence: low)
     unsigned char unk2E0[0x10];         // 2E0
@@ -808,17 +809,17 @@ void bhkRagdollController::Destruct_14106c670() {
     {
         game::AllocationTag tag(kAllocationTag);
         FreeBones(self->bones);
-        if (self->unk58) {
-            void* object = self->unk58;  // src: GUESS (high)
+        if (self->rigidBodyController) {
+            void* object = self->rigidBodyController;  // src: GUESS (high)
             hkaRagdollRigidBodyController_dtor(object);
             havok::ThreadRouter()->heap->blockFree(object, 0x70);
         }
-        if (self->unk50)
-            hkReferencedObject_RemoveReference(self->unk50);
+        if (self->ragdollInstance)
+            hkReferencedObject_RemoveReference(self->ragdollInstance);
         if (self->unk60)
             Obj14107b2e0_dtor(self->unk60, havok::kFreeMemory);
-        if (self->unk78)
-            Obj14107b2e0_dtor(self->unk78, havok::kFreeMemory);
+        if (self->animationPose)
+            Obj14107b2e0_dtor(self->animationPose, havok::kFreeMemory);
 
         if (const Entry* entry = Find(g_bhkRagdollController_dtor_6c670_data, self->firstName.data))
             self->firstShared.Set(entry->value);
@@ -840,13 +841,13 @@ void bhkRagdollController::Destruct_14106c670() {
     self->firstShared.~SharedPointer();
     BSFixedString_Release(&self->firstName);
     havok::FreeArray<sizeof(Bone)>(self->bones);
-    if (self->unkA0.items) {
-        BSTArrayHeapAllocator_Deallocate(&self->unkA0);
-        self->unkA0.size = 0;
+    if (self->boneNodes.items) {
+        BSTArrayHeapAllocator_Deallocate(&self->boneNodes);
+        self->boneNodes.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unkA0.size);
-    BSTArrayHeapAllocator_dtor(&self->unkA0);
-    havok::FreeArray<0x30>(self->unk88);
+    BSTArrayBase_dtor_e0ca0(&self->boneNodes.size);
+    BSTArrayHeapAllocator_dtor(&self->boneNodes);
+    havok::FreeArray<0x30>(self->boneTransforms);
     havok::SetVtbl(self, vtbl_1418e9d00);
 }
 

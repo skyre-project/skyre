@@ -110,19 +110,19 @@ struct Struct_1411ce770_this {
 }
 
 namespace {
-// Struct_1411ce850_s_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
+// Struct_1411ce850_s_b: the fields this code uses; src: SHAPE (4 accesses, used as MovementAgentPathFollowerStandard by the code it comes from or goes to, field names from there)
 struct Struct_1411ce850_s_b {
     unsigned char unk00[0x10];          // 00
-    void* unk10;                        // 10
+    void* movementState;                        // 10
     unsigned char _pad_18[0x10];        // 18
 };
 }
 
 namespace {
-// Struct_1411ce920_self_b: the fields this code uses; src: SHAPE (7 accesses, class not known)
+// Struct_1411ce920_self_b: the fields this code uses; src: SHAPE (7 accesses, used as MovementAgentPathFollowerStandard by the code it comes from or goes to, field names from there)
 struct Struct_1411ce920_self_b {
     unsigned char unk00[0x10];          // 00
-    void* unk10;                        // 10
+    void* movementState;                        // 10
     unsigned char _pad_18[0x10];        // 18
 };
 }
@@ -1201,12 +1201,12 @@ inline void radius_sample(float* minR, const float* v36, const float* v38) {
 }
 }
 namespace {
-// Struct_1411cce60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1411cce60_self: the part of an object this function uses; src: SHAPE (a view, used as MovementAgentPathFollowerStandard by the code it comes from or goes to, field names from there)
 struct Struct_1411cce60_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_IMovementPlannerAgent_[0x8];           // 18  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_IMovementHandlerAgent_[0x8];           // 40  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1411cce60_self) == 0x48, "Struct_1411cce60_self layout");
 }
@@ -1242,10 +1242,10 @@ struct Rec {
 };
 }
 namespace {
-// Struct_1411d0d60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1411d0d60_self: the part of an object this function uses; src: SHAPE (a view, used as MovementAgentPathFollowerStandard by the code it comes from or goes to, field names from there)
 struct Struct_1411d0d60_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_IMovementQueryPathFollowing_[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1411d0d60_self) == 0x30, "Struct_1411d0d60_self layout");
 }
@@ -1665,7 +1665,7 @@ unsigned int MovementAgentPathFollowerStandard::CalculateAnticipatedLocation(flo
         Struct_1411ce850_target* target = ((Struct_1411ce850_s*)s)->unk100;  // src: GUESS (low)
         if (target) {
             if (target->unkA0) {
-                IMovementState* owner = *(IMovementState**)&((Struct_1411ce850_s_b*)s)[-1].unk10;  // src: GUESS (low)
+                IMovementState* owner = *(IMovementState**)&((Struct_1411ce850_s_b*)s)[-1].movementState;  // src: GUESS (low)
                 float ownerSpeed = owner->DoGetMovementSpeed();  // src: GUESS (low)
                 float outValue = 0.0f;  // src: GUESS (low)
                 BSPathingSolution_ComputeApproxLocationForDistance(((Struct_1411ce850_s*)s)->unk100, ((Struct_1411ce850_s*)s)->unkD8, ownerSpeed * scale, &outValue, out);
@@ -1688,7 +1688,7 @@ unsigned int MovementAgentPathFollowerStandard::CalculateAnticipatedLocationAndD
         if ((unsigned)(st - 1) <= 7 || st == 0xD) {
             Struct_1411ce850_target* o = (Struct_1411ce850_target*)(*(void**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce920_self_b*)self)[-1].unk00[0])->path);
             if (o && o->unkA0) {
-                void* c = ((Struct_1411ce920_self_b*)self)[-1].unk10;
+                void* c = ((Struct_1411ce920_self_b*)self)[-1].movementState;
                 float v = ((IMovementState*)c)->DoGetMovementSpeed() * scale;  // class: GUESS (confidence: medium) (read, not recorded)
                 float lf = *(float*)(uint32_t*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce920_self_b*)self)[-1].unk00[0])->lastParameter;
                 BSPathingSolution_ComputeApproxLocationForDistance((*(void**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce920_self_b*)self)[-1].unk00[0])->path), lf, v, &lf, location);  // xmm1 = [self+0xd8] (also spilled to lf)
@@ -2421,9 +2421,9 @@ void* MovementAgentPathFollowerStandard::GetPipelineStageInterface(void* const* 
     if (typeId == IMovementPathManagerAgent_StageString)
         return this ? ((char*)((Struct_1411cce60_self*)this)->unk20) : nullptr;
     if (typeId == IMovementPlannerAgent_StageString)
-        return this ? ((char*)((Struct_1411cce60_self*)this)->unk18) : nullptr;
+        return this ? ((char*)((Struct_1411cce60_self*)this)->__vftable_IMovementPlannerAgent_) : nullptr;
     if (typeId == IMovementHandlerAgent_StageString)
-        return this ? ((char*)((Struct_1411cce60_self*)this)->unk40) : nullptr;
+        return this ? ((char*)((Struct_1411cce60_self*)this)->__vftable_IMovementHandlerAgent_) : nullptr;
     return nullptr;
 }
 
@@ -2549,7 +2549,7 @@ bool MovementAgentPathFollowerStandard::PickShortPathIdle() {
     char idleRecord[144];
     MovementAgentPathFollowerStandard_ctor_d25d0(&o9);
     ZeroInit_0x78(idleRecord);
-    bool ok = sub_141234bd0(iface6, iface4, ((Struct_1411d0d60_self*)this)->unk28, &o9, idleRecord) != 0;
+    bool ok = sub_141234bd0(iface6, iface4, ((Struct_1411d0d60_self*)this)->__vftable_IMovementQueryPathFollowing_, &o9, idleRecord) != 0;
     if (ok) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

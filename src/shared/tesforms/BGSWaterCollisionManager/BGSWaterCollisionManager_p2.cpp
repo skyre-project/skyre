@@ -50,10 +50,10 @@ struct Matrix3 {
 };  // src: GUESS (medium) -- 3x3 rotation matrix
 }
 namespace {
-// Struct_140526fb0_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140526fb0_obj_2: the part of an object this function uses; src: SHAPE (a view, used as hkpEntity by the code it comes from or goes to, field names from there)
 struct Struct_140526fb0_obj_2 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140526fb0_obj_2) == 0x158, "Struct_140526fb0_obj_2 layout");
 }
@@ -233,7 +233,7 @@ void BGSWaterCollisionManager::ApplyCurrent(float deltaTime /* src: GUESS (low) 
             if (objType == 0x1E) {
                 s = _mm_load_ss(&kFloat_1_copy10);
             } else {
-                float f = bhkRigidBody_GetInverseMass(((Struct_140526fb0_obj_2*)obj)->unk150);  // src: GUESS (low)
+                float f = bhkRigidBody_GetInverseMass(((Struct_140526fb0_obj_2*)obj)->motion);  // src: GUESS (low)
                 s = _mm_set_ss(f);
             }
             scale = _mm_shuffle_ps(s, s, 0);
@@ -277,7 +277,7 @@ build_transform:
             WriteLockGuard lock(world);
             hkpEntity_Activate((char*)obj);
             typedef void(__fastcall * VFuncB8)(char*, float, __m128*);
-            char* sub = (char*)((Struct_140526fb0_obj_2*)obj)->unk150;  // src: GUESS (medium)
+            char* sub = (char*)((Struct_140526fb0_obj_2*)obj)->motion;  // src: GUESS (medium)
             ((VFuncB8)(*(const hkpMotion_vtbl**)sub)->applyForce_17)(sub, deltaTime, &rowOut1);  // class: GUESS (confidence: low) (read, not recorded)
             hkpEntity_Activate((char*)obj);
             typedef void(__fastcall * VFuncC0)(char*, float, __m128*);

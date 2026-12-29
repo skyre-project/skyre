@@ -901,12 +901,12 @@ static_assert(sizeof(Struct_1408d6610_this) == 0x200, "Struct_1408d6610_this lay
 }
 
 namespace {
-// Struct_1408e7270_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1408e7270_self: the part of an object this function uses; src: SHAPE (a view, used as CombatNavmeshSearchT by the code it comes from or goes to, field names from there)
 struct Struct_1408e7270_self {
     unsigned char _pad_0[0x168];
-    void* unk168;  // 168
+    void* request;  // 168
     unsigned char _pad_170[0x70];
-    unsigned int unk1E0;  // 1E0
+    unsigned int state;  // 1E0
     unsigned char _pad_1E4[0x14];
     unsigned long long unk1F8;          // 1F8
     unsigned int unk200;                // 200

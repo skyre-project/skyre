@@ -450,9 +450,10 @@ struct LockGuard_1401738f0 {
 }
 namespace {
 // Struct_140173bb0_waterHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ExtraWaterData at the same offsets
 struct Struct_140173bb0_waterHolder {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long water;  // 18
 };
 static_assert(sizeof(Struct_140173bb0_waterHolder) == 0x20, "Struct_140173bb0_waterHolder layout");
 }
@@ -921,8 +922,8 @@ void BaseExtraList::SetRef(BGSWaterCollisionManager__bhkPlaceableWater* newRef /
     Struct_140173bb0_waterHolder* waterHolder = (Struct_140173bb0_waterHolder*)this->GetExtraByType(0xaa);  // src: GUESS (medium)
     if (newRef == nullptr) {
         if (waterHolder != 0) {
-            if (waterHolder->unk18 != 0) hkReferencedObject_RemoveReference(waterHolder->unk18);
-            waterHolder->unk18 = 0;
+            if (waterHolder->water != 0) hkReferencedObject_RemoveReference(waterHolder->water);
+            waterHolder->water = 0;
         }
     } else {
         if (waterHolder == 0) {
@@ -939,8 +940,8 @@ void BaseExtraList::SetRef(BGSWaterCollisionManager__bhkPlaceableWater* newRef /
             waterHolder = (Struct_140173bb0_waterHolder*)created;
         }
         hkReferencedObject_AddReference((long long)newRef);
-        if (waterHolder->unk18 != 0) hkReferencedObject_RemoveReference(waterHolder->unk18);
-        waterHolder->unk18 = (long long)newRef;
+        if (waterHolder->water != 0) hkReferencedObject_RemoveReference(waterHolder->water);
+        waterHolder->water = (long long)newRef;
     }
 }
 

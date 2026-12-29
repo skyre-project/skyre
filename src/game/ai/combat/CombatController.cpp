@@ -229,10 +229,10 @@ __forceinline HandleOrPtr GetRef2(char* a1) {
 
 }
 namespace {
-// Struct_CombatController_combatGroup: the fields this code uses; src: SHAPE (1 accesses, class not known)
+// Struct_CombatController_combatGroup: the fields this code uses; src: SHAPE (1 accesses, used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_CombatController_combatGroup {
     unsigned char _pad_0[0xD8];
-    unsigned int unkD8;  // D8
+    unsigned int searchCount;  // D8
 };
 }
 namespace {
@@ -648,7 +648,7 @@ void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) 
             CombatGroup_IncrementAttackerCount((char*)(this->combatGroup), newRef);
         } else {
             if (((bool (*)(char*, void*))(*(Actor_vtbl**)curOther)->IsDead)((char*)curOther, nullptr) &&
-                ((Struct_CombatController_combatGroup*)this->combatGroup)->unkD8 <= 0) {
+                ((Struct_CombatController_combatGroup*)this->combatGroup)->searchCount <= 0) {
                 CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, this, 5, 0x3D, 0);
 
                 unsigned int targetOut;  // src: GUESS (low) out-param for curOther handle

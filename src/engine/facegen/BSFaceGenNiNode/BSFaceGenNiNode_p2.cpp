@@ -29,12 +29,12 @@ struct Struct_14043a4e0_DAT_14219e5e0 {
 }
 
 namespace {
-// Struct_14043a4e0_animationData: the fields this code uses; src: SHAPE (3 accesses, class not known)
+// Struct_14043a4e0_animationData: the fields this code uses; src: SHAPE (3 accesses, used as BSFaceGenAnimationData by the code it comes from or goes to, field names from there)
 struct Struct_14043a4e0_animationData {
     unsigned char _pad_0[0x215];
     signed char unk215;  // 215
     unsigned char _pad_216[0x4];
-    signed char unk21A;  // 21A
+    signed char dead;  // 21A
 };
 static_assert(sizeof(Struct_14043a4e0_animationData) == 0x21B, "Struct_14043a4e0_animationData layout");
 }
@@ -201,7 +201,7 @@ void BSFaceGenNiNode::UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (h
         if (root && ((((root->flags >> 0xf) & 1) || !BSFadeNode_bFadeEnabled[0] || !(0.0f >= root->currentFade)) && ((this->flags >> 1) & 1)))
             hasRoot = true;
         if (hasRoot) {
-            if (forceFlag || ((Struct_14043a4e0_animationData*)this->animationData)->unk21A || ProcessLists_ContainsNearbyActor((long long)ProcessLists_pInstance, (long long)actor, ((Struct_14043a4e0_DAT_14219e5e0*)(*(char**)BSFaceGenManager_pInstance))->unk04, kFloat_Max, IsFaceGenVisible))
+            if (forceFlag || ((Struct_14043a4e0_animationData*)this->animationData)->dead || ProcessLists_ContainsNearbyActor((long long)ProcessLists_pInstance, (long long)actor, ((Struct_14043a4e0_DAT_14219e5e0*)(*(char**)BSFaceGenManager_pInstance))->unk04, kFloat_Max, IsFaceGenVisible))
                 doLock = true;
             else if (!actor)
                 doLock = false;

@@ -140,10 +140,10 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 
 extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
-// Struct_1407934c0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1407934c0_self_2: the part of an object this function uses; src: SHAPE (a view, used as IMovementAvoidanceManager by the code it comes from or goes to, field names from there)
 struct Struct_1407934c0_self_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char trackedActorsLock[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
 }
 namespace {
@@ -381,7 +381,7 @@ IMovementAvoidanceManager* MovementAvoidanceManager::Construct() {
   else
     (*(void**)&g_pMovementAvoidanceManager) = 0;
   self->unk00 = MovementAvoidanceManager_vftable;
-  *(void**)((Struct_1407934c0_self_2*)self)->unk0C = 0;
+  *(void**)((Struct_1407934c0_self_2*)self)->trackedActorsLock = 0;
   {
     Guard g((char*)&self->trackedActors);  // src: GUESS (low)
     EHCALL(BSTArrayHeapAllocator_ctor(g.p));

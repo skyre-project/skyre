@@ -7,10 +7,10 @@
 #include <stdint.h>
 
 namespace {
-// Struct_141338ee0_block_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_141338ee0_block_2: the part of an object this function uses; src: SHAPE (a view, used as BSAsyncRequest by the code it comes from or goes to, field names from there)
 struct Struct_141338ee0_block_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char operationProxy[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141338ee0_block_2) == 0x10, "Struct_141338ee0_block_2 layout");
 }
@@ -777,7 +777,7 @@ void BSAsyncRequest::ReleaseOwnedHandler_141338ea0() {
 void BSAsyncRequest::Shutdown_141338ee0() {
     SKD_FN(141338ee0);
     Struct_141338ee0_block* block = (Struct_141338ee0_block*)this;  // src: GUESS (low)
-    bnet_AsyncOperationProxy_Cancel(((Struct_141338ee0_block_2*)block)->unk08);
+    bnet_AsyncOperationProxy_Cancel(((Struct_141338ee0_block_2*)block)->operationProxy);
     ++block;
     void* obj = block->unk38;  // src: GUESS (medium)
     if (obj) {

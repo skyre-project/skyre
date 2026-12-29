@@ -29,10 +29,10 @@ static_assert(sizeof(Struct_1408815f0_threadCtx) == 0x130, "Struct_1408815f0_thr
 }
 
 namespace {
-// Struct_1408815f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1408815f0_this: the part of an object this function uses; src: SHAPE (a view, used as CombatBehaviorTreeCreateContextNode2 by the code it comes from or goes to, field names from there)
 struct Struct_1408815f0_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char data1[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408815f0_this) == 0x30, "Struct_1408815f0_this layout");
 }
@@ -93,7 +93,7 @@ long long CombatBehaviorTreeCreateContextNode2::UpdateTargetHandle(char* owner /
     Struct_1408815f0_threadCtx* threadCtx = (Struct_1408815f0_threadCtx*)((Struct_1408815f0_teb*)(((char**)teb)[(unsigned long long)tlsIndex]))->unk6A0;  // src: GUESS (medium) per-thread context
     tmp.x = _mm_loadu_si128((__m128i*)&threadCtx->unk128);
     unsigned long long srcAddr = tmp.s.p ? (*(unsigned long long*)tmp.s.p + tmp.s.off) : 0;  // src: GUESS (medium) resolved source address
-    u64* slot = (u64*)(*(void* (**)(void*))((Struct_1408815f0_this*)this)->unk28)((void*)srcAddr);  // src: GUESS (low) lookup via this callback
+    u64* slot = (u64*)(*(void* (**)(void*))((Struct_1408815f0_this*)this)->data1)((void*)srcAddr);  // src: GUESS (low) lookup via this callback
     CombatBehaviorContextMelee_ctor(dstBase, (void*)(*slot), this->data2);  // src: GUESS (low)
     tmp.x = _mm_loadu_si128((__m128i*)&((Struct_1408815f0_owner*)owner)->unk128[0]);
     Struct_14055f110* dstSlot = (Struct_14055f110*)ByteBuffer_ReserveAdvance(owner, tmpBuf, 0x10);  // src: GUESS (low) output slot of the 16-byte copy

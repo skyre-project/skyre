@@ -6,10 +6,10 @@
 #include "types/hkbAttachmentSetup.h"
 
 namespace {
-// Struct_140b05bb0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140b05bb0_unk08: the part of an object this function uses; src: SHAPE (a view, used as hkbBehaviorGraph by the code it comes from or goes to, field names from there)
 struct Struct_140b05bb0_unk08 {
     unsigned char _pad_0[0xB8];
-    char* unkB8;  // B8
+    char* eventIDMap;  // B8
 };
 static_assert(sizeof(Struct_140b05bb0_unk08) == 0xC0, "Struct_140b05bb0_unk08 layout");
 }
@@ -106,7 +106,7 @@ extern "C" long long sub_140b05bb0(hkbAttachmentModifier* self, Struct_140b05bb0
             self->attacheeRB = 0;
         }
         Struct_140b05bb0_v13* attachment = (Struct_140b05bb0_v13*)self->attachment;
-        char* unkB8 = a2->behavior->unkB8;
+        char* unkB8 = a2->behavior->eventIDMap;
         char* attacheeContext = (char*)attachment->unk58;
         if (self->sendToAttacheeOnDetach.id != -1 && attacheeContext) {
             NotifyKey k;

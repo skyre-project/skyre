@@ -142,10 +142,10 @@ struct Struct_1402573b0_sourceInfo {
 static_assert(sizeof(Struct_1402573b0_sourceInfo) == 0x18, "Struct_1402573b0_sourceInfo layout");
 }
 namespace {
-// Struct_1402573b0_node_unk40: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1402573b0_node::unk40; class not known)
+// Struct_1402573b0_node_unk40: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1402573b0_node::unk40; used as TESRegionObjectList by the code it comes from or goes to, field names from there)
 struct Struct_1402573b0_node_unk40 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char item[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402573b0_node_unk40) == 0x10, "Struct_1402573b0_node_unk40 layout");
 }
@@ -669,7 +669,7 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
     rec->unk2C = node->unk34;
     apData->unk0C = apData->unk0C + 1;
     // Recurse over the child list (singly linked, first link at +8 of the head node).
-    Struct_1402573b0_child* child = (Struct_1402573b0_child*)&node->unk40->unk08;  // src: GUESS (medium) (current child link)
+    Struct_1402573b0_child* child = (Struct_1402573b0_child*)&node->unk40->item;  // src: GUESS (medium) (current child link)
     if (node->unk40 == nullptr) {
         child = nullptr;
     }

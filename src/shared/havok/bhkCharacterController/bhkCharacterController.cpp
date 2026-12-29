@@ -115,12 +115,12 @@ static_assert(sizeof(Struct_141064d20_sd_v) == 0x21, "Struct_141064d20_sd_v layo
 }
 
 namespace {
-// Struct_141064d20_self_v: the fields this code uses; src: SHAPE (2 accesses, class not known)
+// Struct_141064d20_self_v: the fields this code uses; src: SHAPE (2 accesses, used as bhkCharacterController by the code it comes from or goes to, field names from there)
 struct Struct_141064d20_self_v {
     unsigned char _pad_0[0x31C];
     signed char unk31C;  // 31C
     unsigned char _pad_31D[0x2];
-    signed char unk31F;  // 31F
+    signed char calculatePitch;  // 31F
 };
 static_assert(sizeof(Struct_141064d20_self_v) == 0x320, "Struct_141064d20_self_v layout");
 }
@@ -168,11 +168,11 @@ static_assert(sizeof(Struct_141064d20_sd) == 0x1C, "Struct_141064d20_sd layout")
 }
 
 namespace {
-// Struct_141064d20_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_141064d20_self_2: the part of an object this function uses; src: SHAPE (a view, used as bhkCharacterController by the code it comes from or goes to, field names from there)
 struct Struct_141064d20_self_2 {
     unsigned char _pad_0[0x224];
     unsigned char unk224[0xE0];         // 224  src: SHAPE (embedded object: address only)
-    unsigned char unk304[0x4];          // 304  src: SHAPE (embedded object: address only)
+    unsigned char surfaceMaterial[0x4];          // 304  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141064d20_self_2) == 0x308, "Struct_141064d20_self_2 layout");
 }
@@ -1144,7 +1144,7 @@ int bhkCharacterController::Move(char* sd) {
             steps = 1;
         }
         bhkCharacterController_ChangeSize((char*)self, stepDt);
-        if (!support) *(unsigned long long*)((Struct_141064d20_self_2*)self)->unk304 = 0;
+        if (!support) *(unsigned long long*)((Struct_141064d20_self_2*)self)->surfaceMaterial = 0;
         {
             float h = bhkCharacterController_ApplyRotationModifier((char*)self, ((Struct_141064d20_sd*)sd)->unk0C, F(sd, 0));  // src: GUESS (medium) (heading angle)
             ((Struct_141064d20_sd*)sd)->unk0C = h;
@@ -1261,7 +1261,7 @@ int bhkCharacterController::Move(char* sd) {
                 self->unk21C = 0xb;
             } while (steps != 0);
         }
-        if (!(0.0f >= ((bhkCharacterController*)self)->calculatePitchTimer) && ((Struct_141064d20_self_v*)self)->unk31F != 0) {
+        if (!(0.0f >= ((bhkCharacterController*)self)->calculatePitchTimer) && ((Struct_141064d20_self_v*)self)->calculatePitch != 0) {
             if ((this->flags & 0x6000000) || ne(0.0f, ((bhkCharacterController*)self)->pitchAngle) || ne(0.0f, ((bhkCharacterController*)self)->rollAngle)) {
                 float v = ((bhkCharacterController*)self)->pitchMult;  // src: GUESS (low) (clamped value)
                 this->pitchMult = (v < 1.0f) ? v : 1.0f;

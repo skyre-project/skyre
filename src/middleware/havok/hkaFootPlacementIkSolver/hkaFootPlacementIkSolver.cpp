@@ -17,7 +17,7 @@ struct Struct_140a9dd40_a1 {
 };
 }
 namespace {
-// Struct_140a9dd40_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140a9dd40_self_2: the part of an object this function uses; src: SHAPE (a view, used as hkaFootPlacementIkSolver by the code it comes from or goes to, field names from there)
 struct Struct_140a9dd40_self_2 {
     unsigned char _pad_0[0x10];
     float unk10;  // 10
@@ -28,13 +28,13 @@ struct Struct_140a9dd40_self_2 {
     unsigned char _pad_34[0xC];
     float unk40;  // 40
     unsigned char _pad_44[0xC];
-    float unk50;  // 50
+    float setup_modelUpDirectionMS;  // 50
     unsigned char _pad_54[0xC];
-    float unk60;  // 60
+    float setup_originalGroundHeightMS;  // 60
     unsigned char _pad_64[0xC];
-    float unk70;  // 70
+    float setup_minAnkleHeightMS;  // 70
     unsigned char _pad_74[0xC];
-    float unk80;  // 80
+    float setup_raycastDistanceDown;  // 80
     unsigned char _pad_84[0x1C];
     float unkA0;  // A0
     unsigned char _pad_A4[0x1C];
@@ -75,12 +75,12 @@ char* hkaFootPlacementIkSolver::Construct_140a9dd40(const char* src /* src: GUES
     _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->unk20, _mm_load_ps((const float*)&((Struct_140a9dd40_a1*)src)->unk10[0]));
     _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->unk30, _mm_load_ps((const float*)&((Struct_140a9dd40_a1*)src)->unk20[0]));
     _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->unk40, _mm_load_ps((const float*)&((Struct_140a9dd40_a1*)src)->unk30[0]));
-    _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->unk50, _mm_load_ps((const float*)&((Struct_140a9dd40_a1*)src)->unk40[0]));
-    _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->unk60, _mm_load_ps((const float*)&((Struct_140a9dd40_a1*)src)->unk50[0]));
-    _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->unk70, _mm_load_ps((const float*)&((Struct_140a9dd40_a1*)src)->unk60[0]));
+    _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->setup_modelUpDirectionMS, _mm_load_ps((const float*)&((Struct_140a9dd40_a1*)src)->unk40[0]));
+    _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->setup_originalGroundHeightMS, _mm_load_ps((const float*)&((Struct_140a9dd40_a1*)src)->unk50[0]));
+    _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->setup_minAnkleHeightMS, _mm_load_ps((const float*)&((Struct_140a9dd40_a1*)src)->unk60[0]));
     __m128 tail = _mm_load_ps((const float*)&((Struct_140a9dd40_a1*)src)->unk70[0]);  // src: GUESS (medium)
     self->unk90 = 0;
-    _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->unk80, tail);
+    _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->setup_raycastDistanceDown, tail);
     __m128 dup = _mm_load_ps((const float*)&((Struct_140a9dd40_a1*)src)->unk30[0]);  // src: GUESS (medium)
     self->unkB0 = 0;
     _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->unkA0, dup);

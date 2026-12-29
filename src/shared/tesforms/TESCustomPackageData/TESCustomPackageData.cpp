@@ -27,10 +27,10 @@
 #include "types/BGSTypedItem.h"
 
 namespace {
-// Struct_14049f0d0_templateForm: the fields this code uses; src: SHAPE (2 accesses, class not known)
+// Struct_14049f0d0_templateForm: the fields this code uses; src: SHAPE (2 accesses, used as TESForm by the code it comes from or goes to, field names from there)
 struct Struct_14049f0d0_templateForm {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A
     unsigned char _pad_1B[0x9];
     signed char unk24;  // 24
 };
@@ -98,10 +98,10 @@ static_assert(sizeof(Struct_14049f9a0_followPackage) == 0x40, "Struct_14049f9a0_
 }
 
 namespace {
-// Struct_14049fec0_nameMap: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14049fec0_nameMap: the part of an object this function uses; src: SHAPE (a view, used as BGSPackageDataNameMap by the code it comes from or goes to, field names from there)
 struct Struct_14049fec0_nameMap {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char nameMap[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14049fec0_nameMap) == 0x10, "Struct_14049fec0_nameMap layout");
 }
@@ -459,7 +459,7 @@ long long TESCustomPackageData::InitItem_14049f0d0(TESForm* form /* src: COMMONL
         TESForm_AddCompileIndex(&uid, resolveCtx);
         TESForm* templateForm = TESForm_GetFormByNumericID(uid);  // src: GUESS (medium) form looked up by id
         if (templateForm) {
-            if (((Struct_14049f0d0_templateForm*)templateForm)->unk1A == 0x4f && ((Struct_14049f0d0_templateForm*)templateForm)->unk24 == 0x13) {
+            if (((Struct_14049f0d0_templateForm*)templateForm)->formType == 0x4f && ((Struct_14049f0d0_templateForm*)templateForm)->unk24 == 0x13) {
                 TESCustomPackageData* templateData = ((TESPackage*)templateForm)->GetCustomPackageData();  // src: GUESS (medium)
                 if (templateData) {
                     *(char**)&this->templateParent = (char*)templateForm;
@@ -706,7 +706,7 @@ TESCustomPackageData* TESCustomPackageData::DeletingDtor(unsigned int deleteFlag
     }
     BGSPackageDataNameMap* nameMap = this->nameMap;  // BSTSmartPointer refcount object
     if (nameMap && _InterlockedExchangeAdd((volatile long*)nameMap, -1) == 1) {
-        BSTArray_dtor_9fd40(((Struct_14049fec0_nameMap*)nameMap)->unk08);
+        BSTArray_dtor_9fd40(((Struct_14049fec0_nameMap*)nameMap)->nameMap);
         operator_delete_sized(nameMap, 0x20);
     }
     BGSPackageDataList_dtor(&this->data);  // destroy data member (BGSPackageDataList)

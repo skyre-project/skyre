@@ -208,10 +208,10 @@ extern "C" float DAT_1420a15a0;
 extern "C" int DAT_143230774;
 extern "C" PlayerCharacter* DAT_143230778;
 namespace {
-// Struct_1408f1c90_inventory: the fields this code uses; src: SHAPE (1 accesses, class not known)
+// Struct_1408f1c90_inventory: the fields this code uses; src: SHAPE (1 accesses, used as CombatInventory by the code it comes from or goes to, field names from there)
 struct Struct_1408f1c90_inventory {
     unsigned char _pad_0[0x1A0];
-    float unk1A0;  // 1A0
+    float optimalMinRange;  // 1A0
 };
 static_assert(sizeof(Struct_1408f1c90_inventory) == 0x1A4, "Struct_1408f1c90_inventory layout");
 }
@@ -272,10 +272,10 @@ extern "C" float DAT_1420a2d70;
 extern "C" float DAT_1420a2d88;
 extern "C" float DAT_1420a2da0;
 namespace {
-// Struct_1408f2720_state: the fields this code uses; src: SHAPE (1 accesses, class not known)
+// Struct_1408f2720_state: the fields this code uses; src: SHAPE (1 accesses, used as CombatState by the code it comes from or goes to, field names from there)
 struct Struct_1408f2720_state {
     unsigned char _pad_0[0x24];
-    float unk24;  // 24
+    float lastAttackTimeStamp;  // 24
 };
 static_assert(sizeof(Struct_1408f2720_state) == 0x28, "Struct_1408f2720_state layout");
 }
@@ -401,7 +401,7 @@ void CombatAIFormulas::CalcAdvanceRanges(Actor* self, Actor* target /* src: GUES
     if (delta > 0.0f) {
         CombatController* controller = self->combatController;  // src: GUESS (medium)
         if (controller)
-            combatBias = ((Struct_1408f1c90_inventory*)controller->inventory)->unk1A0;
+            combatBias = ((Struct_1408f1c90_inventory*)controller->inventory)->optimalMinRange;
         // sub_14086b240 is Actor::GetCombatSearchRadius
         float otherValue = CombatUtilities_CalculateAttackRange(target, self);  // src: GUESS (low)
         CombatController* combatCtrl = self->combatController;  // src: GUESS (low)
@@ -600,7 +600,7 @@ float CombatAIFormulas::CalcMeleeAttackChance(Actor* self /* src: GUESS (medium)
     }
     CombatController* combat = self->combatController;  // src: GUESS (high)
     if (combat) {
-        float dist = *(float*)AITimer_fTimer - ((Struct_1408f2720_state*)combat->state)->unk24;  // src: GUESS (low)
+        float dist = *(float*)AITimer_fTimer - ((Struct_1408f2720_state*)combat->state)->lastAttackTimeStamp;  // src: GUESS (low)
         float clampMax = *(float*)fCombatAttackChanceLastAttackBonusTime;  // src: GUESS (low)
         float clampedDist = dist < clampMax ? dist : clampMax;  // src: GUESS (low)
         scale = scale * MapRangeClamped(clampedDist, 0.0f, clampMax, *(float*)kFloat_1_copy10, *(float*)fCombatAttackChanceLastAttackBonus);  // src: GUESS (low)

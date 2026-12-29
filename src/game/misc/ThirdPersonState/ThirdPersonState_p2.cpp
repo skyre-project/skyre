@@ -105,10 +105,10 @@ struct RefGuard_1408feb00 {
 };
 }
 namespace {
-// Struct_1408fd210_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1408fd210_self: the part of an object this function uses; src: SHAPE (a view, used as ThirdPersonState by the code it comes from or goes to, field names from there)
 struct Struct_1408fd210_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* __vftable_PlayerInputHandler_;  // 20
     unsigned char _pad_28[0x9C];
     float unkC4;  // C4
 };
@@ -317,7 +317,7 @@ ThirdPersonState* ThirdPersonState::Construct(PlayerCamera* camera /* src: GUESS
     this->id = stateId;
     this->inputEventHandlingEnabled = 1;
     (*(void**)this) = vtbl_1418ecc08;
-    ((Struct_1408fd210_self*)this)->unk20 = vtbl_1418ecc90;
+    ((Struct_1408fd210_self*)this)->__vftable_PlayerInputHandler_ = vtbl_1418ecc90;
     this->thirdPersonCameraObj = 0;
     this->thirdPersonFOVControl = 0;
 

@@ -1601,10 +1601,10 @@ static_assert(sizeof(Struct_140727c70_owner) == 0xA0, "Struct_140727c70_owner la
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 namespace {
-// Struct_1407282d0_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407282d0_ret: a record only this function uses, as far as it is known; src: SHAPE (used as MiddleHighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_1407282d0_ret {
     unsigned char _pad_0[0x288];
-    long long unk288;  // 288
+    long long perkData;  // 288
 };
 static_assert(sizeof(Struct_1407282d0_ret) == 0x290, "Struct_1407282d0_ret layout");
 }
@@ -4461,7 +4461,7 @@ long long AIProcess::RemovePerkEntry(unsigned char* form /* src: GUESS (medium) 
     AIProcess* self /* src: GUESS (medium) */ = this;
     Struct_1407282d0_ret* ret = (Struct_1407282d0_ret*)self->middleHigh;  // src: GUESS (low)
     if (ret) {
-        if (ret->unk288) {
+        if (ret->perkData) {
             if (form) {
                 // virtual call at slot 4 returns a type code; only code 2 is handled here
                 ret = (Struct_1407282d0_ret*)((long long (*)(unsigned char*))(*(const BGSPerkEntry_vtbl**)form)->GetType)(form);
@@ -4471,7 +4471,7 @@ long long AIProcess::RemovePerkEntry(unsigned char* form /* src: GUESS (medium) 
                         s64 bucketIdx = 3LL * formKey;  // src: GUESS (low)
                         ret = (Struct_1407282d0_ret*)self->middleHigh;
                         unsigned int foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
-                        long long table = ret->unk288;  // src: GUESS (medium)
+                        long long table = ret->perkData;  // src: GUESS (medium)
                         unsigned int count = *(unsigned int*)(table + 8 * bucketIdx + 0x10);  // src: GUESS (medium)
                         Struct_1407282d0_entry* entry = (Struct_1407282d0_entry*)(table + 8 * bucketIdx);  // src: GUESS (medium)
                         unsigned int i = 0;  // src: GUESS (medium)

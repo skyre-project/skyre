@@ -79,10 +79,10 @@ static_assert(sizeof(Struct_140532790_dst) == 0x38, "Struct_140532790_dst layout
 extern "C" __declspec(dllimport) int* sub_1000000000001a1(void);
 extern "C" __declspec(dllimport) void sub_1000000000001a3(void);
 namespace {
-// Struct_140532a80_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140532a80_a1_2: the part of an object this function uses; src: SHAPE (a view, used as BGSStoryEvent by the code it comes from or goes to, field names from there)
 struct Struct_140532a80_a1_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char members[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140532a80_a1_2) == 0x10, "Struct_140532a80_a1_2 layout");
 }
@@ -268,7 +268,7 @@ void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medium
 
         switch (kind) {
         case 0: {
-            unsigned handle = *(unsigned*)((char*)((Struct_140532a80_a1_2*)eventRecord)->unk08 + (size_t)i * 8);
+            unsigned handle = *(unsigned*)((char*)((Struct_140532a80_a1_2*)eventRecord)->members + (size_t)i * 8);
             RefGuard ref;
             BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref.p);
             SaveFormID(saveBuffer, (unsigned long long)ref.p, 0);
@@ -277,10 +277,10 @@ void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medium
         case 1:
         case 2:
         case 4:
-            SaveFormID(saveBuffer, *(unsigned long long*)((char*)((Struct_140532a80_a1_2*)eventRecord)->unk08 + (size_t)i * 8), 0);
+            SaveFormID(saveBuffer, *(unsigned long long*)((char*)((Struct_140532a80_a1_2*)eventRecord)->members + (size_t)i * 8), 0);
             break;
         case 3: {
-            unsigned val = *(unsigned*)((char*)((Struct_140532a80_a1_2*)eventRecord)->unk08 + (size_t)i * 8);
+            unsigned val = *(unsigned*)((char*)((Struct_140532a80_a1_2*)eventRecord)->members + (size_t)i * 8);
             SaveBytes(saveBuffer, &val, 4, 4, 0);
             break;
         }

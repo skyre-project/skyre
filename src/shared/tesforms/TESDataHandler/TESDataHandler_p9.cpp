@@ -26,16 +26,16 @@
 #include "types/ExtraDataList.h"
 #include "types/InventoryEntryData.h"
 namespace {
-// Struct_g_TESDataHandler: the fields this code uses; src: SHAPE (17 accesses, class not known)
+// Struct_g_TESDataHandler: the fields this code uses; src: SHAPE (17 accesses, used as TESDataHandler by the code it comes from or goes to, field names from there)
 struct Struct_g_TESDataHandler {
     unsigned char _pad_0[0xD00];
-    void* unkD00;                       // D00
-    void* unkD08;                       // D08
+    void* regionList;                       // D00
+    void* interiorCells;                       // D08
     void* unkD10;                       // D10
     unsigned int unkD18;                // D18
     unsigned short unkD1C;              // D1C
     unsigned short unkD1E;              // D1E
-    void* unkD20;                       // D20
+    void* addonNodes;                       // D20
     void* unkD28;                       // D28
     unsigned int unkD30;                // D30
     unsigned int unkD34;                // D34
@@ -45,8 +45,8 @@ struct Struct_g_TESDataHandler {
     unsigned char _pad_D4C[0x4];
     unsigned int nextID;  // D50  // src: FO4_PDB (confidence: medium) (TESDataHandler::iNextID)
     unsigned char _pad_D54[0x4];
-    void* unkD58;                       // D58
-    void* unkD60;                       // D60
+    void* activeFile;                       // D58
+    void* files;                       // D60
     void* unkD68;                       // D68
 };
 }
@@ -85,22 +85,22 @@ extern "C" void sub_140ecf280(void* p);
 namespace {
 }
 namespace {
-// Struct_1401b6530_a0: the fields this code uses; src: SHAPE (11 accesses, class not known)
+// Struct_1401b6530_a0: the fields this code uses; src: SHAPE (11 accesses, used as TESDataHandler by the code it comes from or goes to, field names from there)
 struct Struct_1401b6530_a0 {
     unsigned char _pad_0[0xD00];
-    void** unkD00;                      // D00
-    void* unkD08;                       // D08
+    void** regionList;                      // D00
+    void* interiorCells;                       // D08
     void* unkD10;                       // D10
     unsigned char _pad_D18[0x8];
-    void* unkD20;                       // D20
+    void* addonNodes;                       // D20
     void* unkD28;                       // D28
     unsigned char _pad_D30[0x8];
     void** unkD38;                      // D38
     void* unkD40;                       // D40
     unsigned int unkD48;                // D48
     unsigned char _pad_D4C[0x64];
-    void** unkDB0;                      // DB0
-    char* unkDB8;                       // DB8
+    void** regionDataManager;                      // DB0
+    char* merchantInventory;                       // DB8
 };
 }
 namespace {
@@ -380,10 +380,10 @@ struct Opaque_1401bfa00_outPtr;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" int sub_1401c55b0(void* self, void* p2);
 namespace {
-// Struct_1401bfa80_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1401bfa80_self_2: the part of an object this function uses; src: SHAPE (a view, used as TESDataHandler by the code it comes from or goes to, field names from there)
 struct Struct_1401bfa80_self_2 {
     unsigned char _pad_0[0xD60];
-    unsigned char unkD60[0x60];         // D60  src: SHAPE (embedded object: address only)
+    unsigned char files[0x60];         // D60  src: SHAPE (embedded object: address only)
     void* unkDC0;                       // DC0
 };
 static_assert(sizeof(Struct_1401bfa80_self_2) == 0xDC8, "Struct_1401bfa80_self_2 layout");
@@ -634,15 +634,15 @@ char* TESDataHandler::Construct_1401b6290() {
     ((Struct_g_TESDataHandler*)self)->unkD18 = 0;
     *(uint*)&((Struct_g_TESDataHandler*)self)->unkD1C = 0x10000;
     ((Struct_g_TESDataHandler*)self)->unkD10 = 0;
-    ((Struct_g_TESDataHandler*)self)->unkD08 = vtbl_1417f5d78;
+    ((Struct_g_TESDataHandler*)self)->interiorCells = vtbl_1417f5d78;
     ((Struct_g_TESDataHandler*)self)->unkD30 = 0;
     ((Struct_g_TESDataHandler*)self)->unkD34 = 0x10000;
     ((Struct_g_TESDataHandler*)self)->unkD28 = 0;
-    ((Struct_g_TESDataHandler*)self)->unkD20 = vtbl_1417f5d98;
+    ((Struct_g_TESDataHandler*)self)->addonNodes = vtbl_1417f5d98;
     ((Struct_g_TESDataHandler*)self)->unkD48 = 0;
     ((Struct_g_TESDataHandler*)self)->unkD38 = 0;
     ((Struct_g_TESDataHandler*)self)->unkD40 = 0;
-    ((Struct_g_TESDataHandler*)self)->unkD60 = 0;
+    ((Struct_g_TESDataHandler*)self)->files = 0;
     ((Struct_g_TESDataHandler*)self)->unkD68 = 0;
     BSTArrayHeapAllocator_ctor(&self->unkD70);
     BSTArrayBase_ctor(&self->unkD80);
@@ -653,7 +653,7 @@ char* TESDataHandler::Construct_1401b6290() {
 
     TagScope tag(0x59);  // src: GUESS (low) -- allocation-tag scope guard for the helper allocations
     ((Struct_g_TESDataHandler*)self)->nextID = 0x800;
-    ((Struct_g_TESDataHandler*)self)->unkD58 = 0;
+    ((Struct_g_TESDataHandler*)self)->activeFile = 0;
     *(uint*)&((TESDataHandler*)self)->masterSave = 0;
     *(ushort*)&((TESDataHandler*)self)->exportingPlugin = 0;
     *(byte*)&((TESDataHandler*)self)->hasDesiredFiles = 1;
@@ -662,7 +662,7 @@ char* TESDataHandler::Construct_1401b6290() {
     void* mem = MMAlloc(0x20);  // src: GUESS (high) -- raw buffer for the first helper
     TESRegionList* helperA = 0;  // src: GUESS (low) -- first helper (TESRegionList ctor), built from the buffer
     if (mem != 0) helperA = TESRegionList_ctor(mem, 1);
-    ((Struct_g_TESDataHandler*)self)->unkD00 = helperA;
+    ((Struct_g_TESDataHandler*)self)->regionList = helperA;
     ((TESDataHandler*)self)->merchantInventory = 0;
     ((Struct_g_TESDataHandler*)self)->unkD1E = 100;
 
@@ -691,7 +691,7 @@ void TESDataHandler::Destruct_1401b6530() {
     {
         TagScope tag(0x59);
         sub_140ecf2a0(RegistryClearListener);
-        InventoryChanges* spare = (InventoryChanges*)(((Struct_1401b6530_a0*)self)->unkDB8);  // src: GUESS (medium) optional helper at 0xdb8
+        InventoryChanges* spare = (InventoryChanges*)(((Struct_1401b6530_a0*)self)->merchantInventory);  // src: GUESS (medium) optional helper at 0xdb8
         if (spare != 0) {
             spare->Dtor();
             operator_delete_sized(spare, 0x20);
@@ -701,9 +701,9 @@ void TESDataHandler::Destruct_1401b6530() {
             TESFile_DeleteFileList(&self->unkD60);
         }
         TESDataHandler_CloseAllRegisteredArchives(self);
-        void** obj = ((Struct_1401b6530_a0*)self)->unkD00;  // src: GUESS (low) owned object, released with flag 1
+        void** obj = ((Struct_1401b6530_a0*)self)->regionList;  // src: GUESS (low) owned object, released with flag 1
         if (obj != 0) ((PolymorphicObject*)obj)->DeletingDtor(1);
-        obj = ((Struct_1401b6530_a0*)self)->unkDB0;
+        obj = ((Struct_1401b6530_a0*)self)->regionDataManager;
         if (obj != 0) ((PolymorphicObject*)obj)->DeletingDtor(1);
         NiFormArray* scratch = (NiFormArray*)pCameraPathManager;  // src: GUESS (medium) scratch object from (*(char**)&DAT_1431df558)
         if (scratch != 0) {
@@ -754,9 +754,9 @@ void TESDataHandler::Destruct_1401b6530() {
     ((Struct_1401b6530_a0*)self)->unkD48 = 0;
     *(void**)&((Struct_1401b6530_a0*)self)->unkD38 = 0;
     ((Struct_1401b6530_a0*)self)->unkD40 = 0;
-    ((Struct_1401b6530_a0*)self)->unkD20 = vtbl_1417f5d88;
+    ((Struct_1401b6530_a0*)self)->addonNodes = vtbl_1417f5d88;
     crt_NiFree((const char*)((Struct_1401b6530_a0*)self)->unkD28);
-    ((Struct_1401b6530_a0*)self)->unkD08 = vtbl_1417f5d68;
+    ((Struct_1401b6530_a0*)self)->interiorCells = vtbl_1417f5d68;
     crt_NiFree((const char*)((Struct_1401b6530_a0*)self)->unkD10);
     CRT_EHVectorDestructorIterator(&self->unk10, 0x18, 0x8a, (void (*)())BSTArray_dtor_c64b0);
     g_pTESDataHandler = 0;
@@ -1176,7 +1176,7 @@ bool TESDataHandler::SortAndLoadPluginsFromPluginsFile(bool keepActive /* src: G
     for (unsigned i = 0; i < 4; ++i) {  // src: GUESS (high) official master index
         const char* name = getOfficialMasterName(i);  // src: GUESS (high) official master name
         if (!name || !*name) continue;
-        char* f = findFile((Node*)((Struct_1401bfa80_self_2*)self)->unkD60, name);  // src: GUESS (high) file for the master name
+        char* f = findFile((Node*)((Struct_1401bfa80_self_2*)self)->files, name);  // src: GUESS (high) file for the master name
         if (!f) continue;
         if (!keepActive) TESFile_SetChecked(f, true);
         order.push(f);
@@ -1184,7 +1184,7 @@ bool TESDataHandler::SortAndLoadPluginsFromPluginsFile(bool keepActive /* src: G
     for (unsigned i = 0; i < GetGlobal_9a090(); ++i) {  // src: GUESS (high) ini master index
         const char* name = sub_14159a1b0(i);  // src: GUESS (high) ini master name
         if (!name || !*name) continue;
-        char* f = findFile((Node*)((Struct_1401bfa80_self_2*)self)->unkD60, name);  // src: GUESS (high) file for the ini master name
+        char* f = findFile((Node*)((Struct_1401bfa80_self_2*)self)->files, name);  // src: GUESS (high) file for the ini master name
         if (!f) continue;
         if (!keepActive) TESFile_SetChecked(f, true);
         order.push(f);

@@ -50,10 +50,10 @@ struct RefRel_1408dbeb0 {
 };
 }
 namespace {
-// Struct_1408dbce0_dest_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1408dbce0_dest_2: the part of an object this function uses; src: SHAPE (a view, used as CombatPathDestinationRef by the code it comes from or goes to, field names from there)
 struct Struct_1408dbce0_dest_2 {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+    unsigned char updateRefTimer[0x4];  // 24  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408dbce0_dest_2) == 0x28, "Struct_1408dbce0_dest_2 layout");
 }
@@ -201,7 +201,7 @@ char* CombatPathDestinationRef::Construct_1408dbce0(Actor* target /* src: GUESS 
     dest->locationY = g_HighProcessData_ctor_float;
     dest->locationZ = g_HighProcessData_ctor_float_2;
     dest->destinationRadius = radius;
-    *(unsigned long long*)((Struct_1408dbce0_dest_2*)dest)->unk24 = 0;
+    *(unsigned long long*)((Struct_1408dbce0_dest_2*)dest)->updateRefTimer = 0;
     dest->locationSpace = 0;
     dest->refHandle = *target->GetHandle(&outHandle);  // src: GUESS (low)
     pos[0] = 0.0f;

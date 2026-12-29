@@ -2,10 +2,10 @@
 // sub_140391bf0: resolve name via sub_14020d100, assign into a2 (BSStr), then tail-call sub_140399c40.
 
 namespace {
-// Struct_140391bf0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140391bf0_unk00: the part of an object this function uses; src: SHAPE (a view, used as BGSQuestObjective by the code it comes from or goes to, field names from there)
 struct Struct_140391bf0_unk00 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ownerQuest;  // 08
 };
 static_assert(sizeof(Struct_140391bf0_unk00) == 0x10, "Struct_140391bf0_unk00 layout");
 }
@@ -28,5 +28,5 @@ extern "C" void BGSQuestInstanceText_ParseString(void* a, void* p, int n);  // 1
 extern "C" void sub_140391bf0(Struct_140391bf0_a1* self /* src: GUESS (medium) */, void* object /* src: GUESS (low) */) {
     char* v4 = SkipIDTagPrefix((char**)self->Objective);
     BSString_Set_0d710((BSStr*)object, v4, 0);
-    BGSQuestInstanceText_ParseString(object, self->Objective->unk08, self->instanceID);
+    BGSQuestInstanceText_ParseString(object, self->Objective->ownerQuest, self->instanceID);
 }

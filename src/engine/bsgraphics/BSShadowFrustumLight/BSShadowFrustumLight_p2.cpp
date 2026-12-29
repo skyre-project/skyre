@@ -41,10 +41,10 @@ static_assert(sizeof(Struct_141587bc0_mapEntry) == 0x50, "Struct_141587bc0_mapEn
 }
 
 namespace {
-// Struct_141587bc0_shadowNode_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_141587bc0_shadowNode_2: the part of an object this function uses; src: SHAPE (a view, used as NiCamera by the code it comes from or goes to, field names from there)
 struct Struct_141587bc0_shadowNode_2 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char viewFrustum[0x8];  // 150  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141587bc0_shadowNode_2) == 0x158, "Struct_141587bc0_shadowNode_2 layout");
 }
@@ -157,7 +157,7 @@ bool BSShadowFrustumLight::UpdateCamera(NiCamera* viewCamera /* src: GUESS (high
             _mm_storeu_ps(&shadowNode->unk58, _mm_loadu_ps(&lightSrc->world.rotate.entry[1][1]));
             shadowNode->unk68 = *(uint32_t*)&lightSrc->world.rotate.entry[2][2];
 
-            FrustumData fd = *(const FrustumData*)((Struct_141587bc0_shadowNode_2*)shadowNode)->unk150;
+            FrustumData fd = *(const FrustumData*)((Struct_141587bc0_shadowNode_2*)shadowNode)->viewFrustum;
             float farDist = this->farDistance;  // src: GUESS (medium)
             if (farDist <= 0.0f) {
                 farDist = this->light->radius.x;

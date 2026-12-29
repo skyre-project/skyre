@@ -357,6 +357,7 @@ struct Helper59 {
 }
 namespace {
 // Struct_1404efcf0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NavMeshSearchNode at the same offsets
 struct Struct_1404efcf0_cur {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
@@ -372,7 +373,7 @@ struct Struct_1404efcf0_cur {
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x4];
     unsigned char _pad_40[0x8];
-    unsigned long long unk48;  // 48
+    unsigned long long next;  // 48
 };
 static_assert(sizeof(Struct_1404efcf0_cur) == 0x50, "Struct_1404efcf0_cur layout");
 }
@@ -818,7 +819,7 @@ void NavMeshSearchLOS::GetPathToNode(NavMeshSearchNode* node /* src: GUESS (medi
             AllocFn f((char*)out18);
             BSTArrayBase_SetAllocSize(&out18->size, &f, cap18, req18, 0x18);
         }
-        unsigned long long* nextLink = &cur->unk48;  // src: GUESS (high) next pointer at +0x48
+        unsigned long long* nextLink = &cur->next;  // src: GUESS (high) next pointer at +0x48
         if (*nextLink) {
             do {
                 unsigned idx20;  // src: GUESS (medium) slot index returned by allocator
@@ -847,7 +848,7 @@ void NavMeshSearchLOS::GetPathToNode(NavMeshSearchNode* node /* src: GUESS (medi
                     *(unsigned*)(rec18 + 8 * scaled18 + 0x10) = cur->unk38;
                 }
                 cur = (Struct_1404efcf0_cur*)*nextLink;
-                nextLink = &cur->unk48;
+                nextLink = &cur->next;
             } while (*nextLink);
             lo18Wide = 0;
         }

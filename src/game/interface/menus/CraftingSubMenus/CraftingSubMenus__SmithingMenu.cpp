@@ -315,10 +315,10 @@ struct Entry {
 
 }
 namespace {
-// Struct_140925f70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140925f70_self: the part of an object this function uses; src: SHAPE (a view, used as CraftingSubMenus::SmithingMenu by the code it comes from or goes to, field names from there)
 struct Struct_140925f70_self {
     unsigned char _pad_0[0x100];
-    unsigned char unk100[0x8];  // 100  src: SHAPE (embedded object: address only)
+    unsigned char recipes[0x8];  // 100  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140925f70_self) == 0x108, "Struct_140925f70_self layout");
 }
@@ -390,10 +390,10 @@ struct Arr {
 
 }
 namespace {
-// Struct_1409217e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1409217e0_a1: the part of an object this function uses; src: SHAPE (a view, used as CraftingSubMenus::SmithingMenu by the code it comes from or goes to, field names from there)
 struct Struct_1409217e0_a1 {
     unsigned char _pad_0[0x100];
-    unsigned char unk100[0x8];  // 100  src: SHAPE (embedded object: address only)
+    unsigned char recipes[0x8];  // 100  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409217e0_a1) == 0x108, "Struct_1409217e0_a1 layout");
 }
@@ -832,7 +832,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
 void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (medium) */) {
     SKD_FN(140925f70);
     CraftingSubMenus__SmithingMenu* self = this;
-    Arr* arr = (Arr*)((Struct_140925f70_self*)self)->unk100;  // src: GUESS (medium) (entry array at +0x100)
+    Arr* arr = (Arr*)((Struct_140925f70_self*)self)->recipes;  // src: GUESS (medium) (entry array at +0x100)
     unsigned cur = (*(uint32_t*)&self->selectedIndex);  // src: GUESS (medium) (currently selected index)
     if (cur < arr->size)
         arr->data[(size_t)cur * 0x30 + 0x2a] = 0;  // clear the flag on the previously selected entry
@@ -877,7 +877,7 @@ void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (m
 void CraftingSubMenus__SmithingMenu::RefreshItemList() {
     SKD_FN(1409217e0);
     CraftingSubMenus__SmithingMenu* menu = this;
-    Struct_1409217e0* arr = (Struct_1409217e0*)((Struct_1409217e0_a1*)menu)->unk100;
+    Struct_1409217e0* arr = (Struct_1409217e0*)((Struct_1409217e0_a1*)menu)->recipes;
     char** data = (char**)arr->unk00;
     if (data) {
         unsigned int count = arr->unk10;

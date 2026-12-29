@@ -123,10 +123,10 @@ static_assert(sizeof(Struct_1411d2230_unk90_el) == 0x48, "Struct_1411d2230_unk90
 }
 
 namespace {
-// Struct_1411cfef0_vftable_IMovementQueryPathFollowing: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1411cfef0_vftable_IMovementQueryPathFollowing: the part of an object this function uses; src: SHAPE (a view, used as MovementAgentPathFollowerStandard by the code it comes from or goes to, field names from there)
 struct Struct_1411cfef0_vftable_IMovementQueryPathFollowing {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_IMovementQueryPathFollowing_[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1411cfef0_vftable_IMovementQueryPathFollowing) == 0x30, "Struct_1411cfef0_vftable_IMovementQueryPathFollowing layout");
 }
@@ -405,7 +405,7 @@ long long MovementAgentPathFollowerStandard::StartFollowingPath(Opaque_1411cfef0
     pathVec[1] = g_HighProcessData_ctor_float;
     pathVec[2] = g_HighProcessData_ctor_float_2;
     outParam = 0.0f;
-    ((void (*)(void*, float*, float*))(*(const IMovementQueryPathFollowing_vtbl**)(((Struct_1411cfef0_vftable_IMovementQueryPathFollowing*)this)->unk28))->GetCurrentGoalAndRadius)(((Struct_1411cfef0_vftable_IMovementQueryPathFollowing*)this)->unk28, pathVec, &outParam);
+    ((void (*)(void*, float*, float*))(*(const IMovementQueryPathFollowing_vtbl**)(((Struct_1411cfef0_vftable_IMovementQueryPathFollowing*)this)->__vftable_IMovementQueryPathFollowing_))->GetCurrentGoalAndRadius)(((Struct_1411cfef0_vftable_IMovementQueryPathFollowing*)this)->__vftable_IMovementQueryPathFollowing_, pathVec, &outParam);
     handle = (IMovementPlayIdleResult*)&this->__vftable_IMovementPlayIdleResult_;
     if (handle)
         handle->SelectIdleResultIncRef();
@@ -648,7 +648,7 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() {
     float lastIdxF = lastIdx;  // src: GUESS (medium) (last index as float)
 
     // Interface sub-object embedded at this+0x28 (IMovementQueryPathFollowing).
-    char* subObj = (char*)((Struct_1411cfef0_vftable_IMovementQueryPathFollowing*)this)->unk28;  // src: GUESS (high) (embedded interface)
+    char* subObj = (char*)((Struct_1411cfef0_vftable_IMovementQueryPathFollowing*)this)->__vftable_IMovementQueryPathFollowing_;  // src: GUESS (high) (embedded interface)
     bool ok = (*(bool (**)(void*, void*, float*))(*(char**)subObj + 0x28))(subObj, &posXY, &radius);
     if (!ok || radius <= 0.0f) {
         return outIndex;

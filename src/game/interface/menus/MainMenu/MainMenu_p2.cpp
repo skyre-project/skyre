@@ -270,10 +270,10 @@ struct BSScaleformExternalTexture;
 struct IMenu;
 struct NiTexture;
 namespace {
-// Struct_14095e790_menu: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14095e790_menu: the part of an object this function uses; src: SHAPE (a view, used as MainMenu by the code it comes from or goes to, field names from there)
 struct Struct_14095e790_menu {
     unsigned char _pad_0[0x40];
-    char* unk40;                        // 40
+    char* __vftable_GFxFunctionHandler_;                        // 40
     unsigned int unk48;                 // 48
     unsigned char _pad_4C[0x4];
 };
@@ -547,12 +547,12 @@ MainMenu* MainMenu::Create() {
         menu->Construct();  // src: GUESS (low)
         *(char**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*menu) = BSTEventSink_BSSystemEvent_vftable;
         *(char**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*menu) = BSTEventSink_BSSaveDataEvent_vftable;
-        ((Struct_14095e790_menu*)menu)->unk40 = GRefCountImplCore_vftable;
+        ((Struct_14095e790_menu*)menu)->__vftable_GFxFunctionHandler_ = GRefCountImplCore_vftable;
         ((Struct_14095e790_menu*)menu)->unk48 = 1;
         *(char**)menu = MainMenu_vftable;
         *(char**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*menu) = MainMenu_vftable_BSTEventSink;
         *(char**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*menu) = MainMenu_vftable_BSTEventSink_2;
-        ((Struct_14095e790_menu*)menu)->unk40 = MainMenu_vftable_GFxFunctionHandler;
+        ((Struct_14095e790_menu*)menu)->__vftable_GFxFunctionHandler_ = MainMenu_vftable_GFxFunctionHandler;
         sub_14116f410(&menu->gamerIconTexture);  // src: GUESS (low)
         menu->dlcLoadState = 0;
         *(unsigned short*)&menu->unk6C = 0;

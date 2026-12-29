@@ -52,19 +52,19 @@ struct Struct_140cf90c0_DAT_1431a5690 {
 static_assert(sizeof(Struct_140cf90c0_DAT_1431a5690) == 0x12A, "Struct_140cf90c0_DAT_1431a5690 layout");
 }
 namespace {
-// Struct_140cf90c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140cf90c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSInputDeviceManager by the code it comes from or goes to, field names from there)
 struct Struct_140cf90c0_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char pendingRegisters[0x10];          // 18  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char pendingUnregisters[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
     long long unk48;                    // 48
-    char unk50;                         // 50
+    char notifying;                         // 50
     unsigned char _pad_51[0x7];
     unsigned char unk58[0x8];  // +58
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char devices[0x10];          // 60  src: SHAPE (embedded object: address only)
     void* unk70;                        // 70
     unsigned char _pad_78[0x18];
     short unk90;  // 90
@@ -78,7 +78,7 @@ struct Struct_140cf90c0_self {
     long long unkE0;                    // E0
     char unkE8;                         // E8
     unsigned char _pad_E9[0x7];
-    char unkF0;  // F0
+    char isRemoteGamepadEventPending;  // F0
     unsigned char _pad_F1[0x7];
 };
 static_assert(sizeof(Struct_140cf90c0_self) == 0xF8, "Struct_140cf90c0_self layout");
@@ -206,15 +206,15 @@ char* BSInputDeviceManager::Construct_140cf90c0() {
         curSub = (char*)((Struct_140cf90c0_self*)this);
         BSTArrayHeapAllocator_ctor(((Struct_140cf90c0_self*)this));  // src: GUESS (low)
         BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->unk10);  // src: GUESS (low)
-        curSub = (char*)&((Struct_140cf90c0_self*)this)->unk18;
-        BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->unk18);  // src: GUESS (low)
+        curSub = (char*)&((Struct_140cf90c0_self*)this)->pendingRegisters;
+        BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->pendingRegisters);  // src: GUESS (low)
         BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->unk28);  // src: GUESS (low)
-        curSub = (char*)&((Struct_140cf90c0_self*)this)->unk30;
-        BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->unk30);  // src: GUESS (low)
+        curSub = (char*)&((Struct_140cf90c0_self*)this)->pendingUnregisters;
+        BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->pendingUnregisters);  // src: GUESS (low)
         BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->unk40);  // src: GUESS (low)
         int deviceIndex = 0;  // src: GUESS (medium)
         ((Struct_140cf90c0_self*)this)->unk48 = 0;
-        ((Struct_140cf90c0_self*)this)->unk50 = 0;
+        ((Struct_140cf90c0_self*)this)->notifying = 0;
         unsigned long long adj = (unsigned long long)&((Struct_140cf90c0_self*)((Struct_140cf90c0_self*)this))->unk58[0];  // src: GUESS (low)
         (*(void**)&g_Main_ctor_ptr) = adj ? (void*)(adj - 0x58) : 0;
         ((Struct_140cf90c0_self*)this)->unk90 = 1;
@@ -230,7 +230,7 @@ char* BSInputDeviceManager::Construct_140cf90c0() {
         BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->unkD8);  // src: GUESS (low)
         ((Struct_140cf90c0_self*)this)->unkE0 = 0;
         ((Struct_140cf90c0_self*)this)->unkE8 = 0;
-        ((Struct_140cf90c0_self*)this)->unkF0 = 0;
+        ((Struct_140cf90c0_self*)this)->isRemoteGamepadEventPending = 0;
         if (!(*(void**)&BSInputEventQueue_pInstance)) {
             (*(void**)&BSInputEventQueue_pInstance) = g_BSInputDeviceManager_ctor_data;
             *(long long*)((Struct_140cf90c0_DAT_143275f70*)g_BSInputDeviceManager_ctor_data)->unk04 = 0;
@@ -252,7 +252,7 @@ char* BSInputDeviceManager::Construct_140cf90c0() {
         }
         if (!g_BSInputDeviceManager_ctor_ptr)
             g_BSInputDeviceManager_ctor_ptr = BSInputEventPool_ctor(g_BSInputEventPool);
-        long long* slot = (long long*)&((Struct_140cf90c0_self*)this)->unk60;  // src: GUESS (medium)
+        long long* slot = (long long*)&((Struct_140cf90c0_self*)this)->devices;  // src: GUESS (medium)
         slot[0] = 0;
         slot[1] = 0;
         slot[2] = 0;

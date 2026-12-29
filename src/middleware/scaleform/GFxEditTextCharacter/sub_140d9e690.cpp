@@ -24,10 +24,10 @@ static_assert(sizeof(Struct_140d9e690_state_2) == 0x1C, "Struct_140d9e690_state_
 }
 
 namespace {
-// Struct_140d9e690_state_unkF0: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d9e690_state::unkF0; class not known)
+// Struct_140d9e690_state_unkF0: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d9e690_state::unkF0; used as GASGlobalContext by the code it comes from or goes to, field names from there)
 struct Struct_140d9e690_state_unkF0 {
     unsigned char _pad_0[0x4F8];
-    long long unk4F8;  // 4F8
+    long long StringManager;  // 4F8
 };
 static_assert(sizeof(Struct_140d9e690_state_unkF0) == 0x500, "Struct_140d9e690_state_unkF0 layout");
 }
@@ -63,7 +63,7 @@ extern "C" int sub_140d9e690(GFxEditTextCharacter* self /* src: GUESS (high) */)
             // Low two bits of the slot value are tag bits, masked off before use.
             unsigned long long entry = (unsigned long long)slotPtr->unk00 & 0xFFFFFFFFFFFFFFFCull;  // src: GUESS (low)
             GASStringNode* newHandle = (GASStringNode*)GASStringManager_CreateStringNode_0a130(  // src: GUESS (low)
-                target->unkF0->unk4F8,
+                target->unkF0->StringManager,
                 (char*)(entry + 0xC),
                 *(unsigned long long*)entry & 0x7FFFFFFFFFFFFFFFull);
             ++newHandle->RefCount;

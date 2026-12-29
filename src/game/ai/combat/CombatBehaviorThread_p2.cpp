@@ -222,10 +222,10 @@ struct Struct_140873530_self {
 static_assert(sizeof(Struct_140873530_self) == 0x198, "Struct_140873530_self layout");
 }
 namespace {
-// Struct_1408735a0_unk138: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1408735a0_unk138: the part of an object this function uses; src: SHAPE (a view, used as CombatBehaviorTreeNode by the code it comes from or goes to, field names from there)
 struct Struct_1408735a0_unk138 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08
 };
 static_assert(sizeof(Struct_1408735a0_unk138) == 0x10, "Struct_1408735a0_unk138 layout");
 }
@@ -599,7 +599,7 @@ unsigned short* CombatBehaviorThread::SaveGame(BGSSaveGameBuffer* buf /* src: GU
     self->currentNode = savedList;
     *tlsSlot = savedSlot;
     if (self->state == 2) {
-        buf->SaveString(((Struct_1408735a0_unk138*)self->currentNode)->unk08);
+        buf->SaveString(((Struct_1408735a0_unk138*)self->currentNode)->name);
     }
     return savedList;  // src: GUESS (low)
 }

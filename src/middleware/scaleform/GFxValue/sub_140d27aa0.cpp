@@ -3,10 +3,10 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140d27aa0_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140d27aa0_unk28: the part of an object this function uses; src: SHAPE (a view, used as GFxMovieRoot::MemoryContextImpl by the code it comes from or goes to, field names from there)
 struct Struct_140d27aa0_unk28 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* ASGC;  // 18
 };
 static_assert(sizeof(Struct_140d27aa0_unk28) == 0x20, "Struct_140d27aa0_unk28 layout");
 }
@@ -32,6 +32,6 @@ static_assert(sizeof(Struct_140d27aa0_self) == 0x520, "Struct_140d27aa0_self lay
 extern "C" void* sub_140d27aa0(Struct_140d27aa0_self* self) {
     Struct_140d27aa0_p* p = self->pMovieRoot;
     if (p)
-        return (p->unk28)->unk18;
+        return (p->unk28)->ASGC;
     return nullptr;
 }

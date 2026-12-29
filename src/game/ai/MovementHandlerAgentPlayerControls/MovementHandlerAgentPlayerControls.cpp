@@ -205,14 +205,14 @@ static_assert(sizeof(Struct_1407a3fd0_DAT_1420b8168) == 0xC, "Struct_1407a3fd0_D
 }
 
 namespace {
-// Struct_1407a3fd0_handler: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1407a3fd0_handler: the part of an object this function uses; src: SHAPE (a view, used as MovementHandlerAgentPlayerControls by the code it comes from or goes to, field names from there)
 struct Struct_1407a3fd0_handler {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
     int unk20;  // 20
     unsigned char _pad_24[0x4];
-    char* unk28;                        // 28
+    char* registerInterface;                        // 28
     float unk30;                        // 30
     unsigned char unk34;                // 34
     unsigned char _pad_35[0x3];

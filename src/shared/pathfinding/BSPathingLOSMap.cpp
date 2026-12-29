@@ -48,11 +48,11 @@ extern "C" char DAT_14207b65c[];
 #define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
 // sub_141202c70: if this->+0x30 is non-null, call sub_1415a743c(p,1); then sub_1404ebbf0(this+0x38); tail-return sub_140293b10(this+8).
 namespace {
-// Struct_141202c70_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_141202c70_self_2: the part of an object this function uses; src: SHAPE (a view, used as BSPathingLOSMap by the code it comes from or goes to, field names from there)
 struct Struct_141202c70_self_2 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char navMeshesBuffer[0x8];           // 38  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141202c70_self_2) == 0x40, "Struct_141202c70_self_2 layout");
 }
@@ -273,7 +273,7 @@ long long BSPathingLOSMap::Destruct_141202c70() {
   Opaque_141202c70_child* child = (Opaque_141202c70_child*)self->triangleScores;  // src: GUESS (medium) child object at +0x30; no header member yet
   if (child)
     operator_delete_sized(child, 1);
-  BSTArray_dtor_ebbf0(((Struct_141202c70_self_2*)self)->unk38);
+  BSTArray_dtor_ebbf0(((Struct_141202c70_self_2*)self)->navMeshesBuffer);
   return BSTHashMap_dtor_93b10(((Struct_141202c70_self_2*)self)->unk08);
 }
 

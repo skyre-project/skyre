@@ -40,10 +40,10 @@
 #include "types/TESObjectCELL.h"
 #include "global_names.h"  // global names
 namespace {
-// Struct_1401b6ea0_handler_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1401b6ea0_handler_el: the part of an object this function uses; src: SHAPE (a view, used as TESDataHandler by the code it comes from or goes to, field names from there)
 struct Struct_1401b6ea0_handler_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char formArrays[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401b6ea0_handler_el) == 0x18, "Struct_1401b6ea0_handler_el layout");
 }
@@ -490,7 +490,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
         goto generic;
     default:
     generic:  // src: GUESS (high) -- shared bucket-removal path
-        BSTArrayBase_RemoveFirstMatch(((Struct_1401b6ea0_handler_el*)handler)[(ulonglong)pKill->formType].unk10, (void**)&slot);
+        BSTArrayBase_RemoveFirstMatch(((Struct_1401b6ea0_handler_el*)handler)[(ulonglong)pKill->formType].formArrays, (void**)&slot);
         break;
     case 0x3c: {
         TagScope inner(0x6a);  // src: GUESS (high) -- cell removal tag scope

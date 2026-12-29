@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_1408ba5d0_threadState) == 0x130, "Struct_1408ba5d0_t
 }
 
 namespace {
-// Struct_1408ba5d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1408ba5d0_this: the part of an object this function uses; src: SHAPE (a view, used as CombatBehaviorTreeCreateContextNode2 by the code it comes from or goes to, field names from there)
 struct Struct_1408ba5d0_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char data1[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408ba5d0_this) == 0x30, "Struct_1408ba5d0_this layout");
 }
@@ -91,7 +91,7 @@ long long CombatBehaviorTreeCreateContextNode2::Enter_ba5d0(char* ctx /* src: GU
         arg = *(char**)slot.p + slot.off;
     else
         arg = 0;
-    Struct_1408ba5d0_handle* handle = (Struct_1408ba5d0_handle*)(*(void** (**)(char*))((Struct_1408ba5d0_this*)this)->unk28)(arg);  // src: GUESS (low)
+    Struct_1408ba5d0_handle* handle = (Struct_1408ba5d0_handle*)(*(void** (**)(char*))((Struct_1408ba5d0_this*)this)->data1)(arg);  // src: GUESS (low)
     CombatBehaviorContextMelee_ctor(dst, handle->unk00, this->data2);
     slot = *(P16*)((Struct_1408ba5d0_ctx*)ctx)->unk128;
     Struct_14055f110* entry = (Struct_14055f110*)ByteBuffer_ReserveAdvance(ctx, &newSlot, 0x10);  // src: GUESS (low)

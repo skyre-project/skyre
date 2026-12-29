@@ -305,12 +305,13 @@ static_assert(sizeof(Struct_140ff74e0_dstObj) == 0xC8, "Struct_140ff74e0_dstObj 
 }
 namespace {
 // Struct_140ff74e0_srcObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSCompoundFrustum at the same offsets
 struct Struct_140ff74e0_srcObj {
-    void* unk00;  // 00
+    void* planes;  // 00
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* functionOperators;  // 18
     unsigned char _pad_20[0x8];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -319,11 +320,11 @@ struct Struct_140ff74e0_srcObj {
     unsigned int unkA4;                 // A4
     unsigned int unkA8;                 // A8
     unsigned char _pad_AC[0xC];
-    unsigned int unkB8;                 // B8
-    unsigned int unkBC;                 // BC
-    unsigned int unkC0;                 // C0
+    unsigned int freePlane;                 // B8
+    unsigned int freeOp;                 // BC
+    unsigned int firstOp;                 // C0
     unsigned char _pad_C4[0x1];
-    char unkC5;  // C5
+    char prethreaded;  // C5
     unsigned char _pad_C6[0x2];
 };
 static_assert(sizeof(Struct_140ff74e0_srcObj) == 0xC8, "Struct_140ff74e0_srcObj layout");
@@ -748,23 +749,23 @@ void BSCompoundFrustum::Free(char* poolBlock /* src: GUESS (medium) */) {
 void BSCompoundFrustum::CopyMembers(void* dstObj__p) {
     SKD_FN(140ff74e0);
     Struct_140ff74e0_dstObj* dstObj /* src: GUESS (medium) */ = (Struct_140ff74e0_dstObj*)dstObj__p;
-    dstObj->unkBC = ((Struct_140ff74e0_srcObj*)this)->unkBC;
-    dstObj->unkB8 = ((Struct_140ff74e0_srcObj*)this)->unkB8;
-    dstObj->unkC0 = ((Struct_140ff74e0_srcObj*)this)->unkC0;
+    dstObj->unkBC = ((Struct_140ff74e0_srcObj*)this)->freeOp;
+    dstObj->unkB8 = ((Struct_140ff74e0_srcObj*)this)->freePlane;
+    dstObj->unkC0 = ((Struct_140ff74e0_srcObj*)this)->firstOp;
     dstObj->unkA0 = ((Struct_140ff74e0_srcObj*)this)->unkA0;
     dstObj->unkA4 = ((Struct_140ff74e0_srcObj*)this)->unkA4;
     dstObj->unkA8 = ((Struct_140ff74e0_srcObj*)this)->unkA8;
     sub_140fe8200((char*)&dstObj->unk30, (char*)&((Struct_140ff74e0_srcObj*)this)->unk30);
-    dstObj->unkC5 = ((Struct_140ff74e0_srcObj*)this)->unkC5;
+    dstObj->unkC5 = ((Struct_140ff74e0_srcObj*)this)->prethreaded;
     // Resize the 12-byte-stride array at +0x18 to the source count stored at +0x28.
     ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&dstObj->unk18, ((Struct_140ff74e0_srcObj*)this)->unk28);
     unsigned i = 0;  // src: GUESS (high) loop index over the first array
     while (i < ((Struct_140ff74e0_srcObj*)this)->unk28) {
         unsigned j = i;  // src: GUESS (high) element index before increment
         i++;
-        ARRAY_ELEMENT(Struct_140ff74e0_unk18_el, dstObj->unk18, j)->unk00 = *(unsigned*)&ARRAY_ELEMENT(Struct_140ff74e0_unk18_el_b, (((Struct_140ff74e0_srcObj*)this)->unk18), j)->unk00;
-        ARRAY_ELEMENT(Struct_140ff74e0_unk18_el, dstObj->unk18, j)->unk04 = *(unsigned*)&ARRAY_ELEMENT(Struct_140ff74e0_unk18_el_b, (((Struct_140ff74e0_srcObj*)this)->unk18), j)->unk04;
-        ARRAY_ELEMENT(Struct_140ff74e0_unk18_el, dstObj->unk18, j)->unk08 = *(unsigned*)&ARRAY_ELEMENT(Struct_140ff74e0_unk18_el_b, (((Struct_140ff74e0_srcObj*)this)->unk18), j)->unk08;
+        ARRAY_ELEMENT(Struct_140ff74e0_unk18_el, dstObj->unk18, j)->unk00 = *(unsigned*)&ARRAY_ELEMENT(Struct_140ff74e0_unk18_el_b, (((Struct_140ff74e0_srcObj*)this)->functionOperators), j)->unk00;
+        ARRAY_ELEMENT(Struct_140ff74e0_unk18_el, dstObj->unk18, j)->unk04 = *(unsigned*)&ARRAY_ELEMENT(Struct_140ff74e0_unk18_el_b, (((Struct_140ff74e0_srcObj*)this)->functionOperators), j)->unk04;
+        ARRAY_ELEMENT(Struct_140ff74e0_unk18_el, dstObj->unk18, j)->unk08 = *(unsigned*)&ARRAY_ELEMENT(Struct_140ff74e0_unk18_el_b, (((Struct_140ff74e0_srcObj*)this)->functionOperators), j)->unk08;
     }
     // Resize the 0x70-byte-stride element array to the source count at +0x10.
     BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize((char*)dstObj, ((Struct_140ff74e0_srcObj*)this)->unk10);
@@ -773,7 +774,7 @@ void BSCompoundFrustum::CopyMembers(void* dstObj__p) {
         do {
             size_t off = 0x70 * (size_t)elemIdx;  // src: GUESS (medium) byte offset of element elemIdx
             elemIdx++;
-            char* srcArr = (char*)((Struct_140ff74e0_srcObj*)this)->unk00;  // src: GUESS (medium) element array of source
+            char* srcArr = (char*)((Struct_140ff74e0_srcObj*)this)->planes;  // src: GUESS (medium) element array of source
             char* dstArr = (char*)dstObj->unk00;  // src: GUESS (medium) element array of destination
             *(unsigned*)(dstArr + off) = *(unsigned*)(srcArr + off);
             (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[0].normal.y) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[0].normal.y);

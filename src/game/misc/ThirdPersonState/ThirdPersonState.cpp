@@ -42,10 +42,10 @@ static_assert(sizeof(Struct_1408fe720_refObj) == 0x2C, "Struct_1408fe720_refObj 
 }
 
 namespace {
-// Struct_1408fd4e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1408fd4e0_this: the part of an object this function uses; src: SHAPE (a view, used as ThirdPersonState by the code it comes from or goes to, field names from there)
 struct Struct_1408fd4e0_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_PlayerInputHandler_[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408fd4e0_this) == 0x28, "Struct_1408fd4e0_this layout");
 }
@@ -271,8 +271,8 @@ void ThirdPersonState::End() {
         this->freeRotation.x = NiPoint2_ZERO;
         this->freeRotation.y = g_PlayerControls_Ctor_float;
     }
-    if (PlayerControls_pInstance && sub_1407af690(PlayerControls_pInstance, ((Struct_1408fd4e0_this*)this)->unk20))
-        PlayerControls_pInstance->UpdateHandlerList((char*)((Struct_1408fd4e0_this*)this)->unk20);
+    if (PlayerControls_pInstance && sub_1407af690(PlayerControls_pInstance, ((Struct_1408fd4e0_this*)this)->__vftable_PlayerInputHandler_))
+        PlayerControls_pInstance->UpdateHandlerList((char*)((Struct_1408fd4e0_this*)this)->__vftable_PlayerInputHandler_);
     NiRefObject* held = (NiRefObject*)this->animatedBoneNode;  // src: GUESS (medium) refcounted object released below
     if (held) {
         this->animatedBoneNode = nullptr;
