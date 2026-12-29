@@ -32,11 +32,11 @@ struct VObj;
 typedef long long i64;
 }
 
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" void SkyrimScript_LogFormError(char* item, void* a2, VObj* obj, int a4, unsigned a5);  // 1409cf6e0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" void* SkyrimScript_MoveToFunctor_delete(void* a1, char a2);  // 140a4fdd0
 
 extern "C" char* DAT_1431df300;
 extern "C" i64 DAT_14332e3f8;
@@ -66,8 +66,8 @@ struct MoveToFunctor {
     static void* operator new(size_t size) {
         return MemoryManager_Allocate_0b9f0(size);
     }
-    static void operator delete(void* p) noexcept {
-        SkyrimScript_MoveToFunctor_delete(p, 0);
+    static void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 
     __forceinline MoveToFunctor(

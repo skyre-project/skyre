@@ -32,6 +32,7 @@ struct Struct_1416192c0_self {
 static_assert(sizeof(Struct_1416192c0_self) == 0xE8, "Struct_1416192c0_self layout");
 }
 
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
 
 namespace {
@@ -80,7 +81,6 @@ extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;  // 140111c10
 extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);  // 14012af60
-extern "C" void sub_1401420f0(char* a, bool b);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_1415e6c50(void* self, MenuPageHost* arg);
 extern "C" UI_Text3* UI_Text3_ctor(UI_Text3* self, void* a2, Str s, void* /*a4*/, const Rect* r);  // 1415e8bd0
@@ -108,7 +108,7 @@ struct Image3 {
     void* vft;
     char pad[0xb0];
     static void* operator new(size_t sz) { return mm_alloc(sz); }
-    static void operator delete(void* p) noexcept { sub_1401420f0((char*)p, false); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline Image3(void* parent) {
         UI_image_ctor((char*)this, parent);
         this->vft = vtbl_141b59880;
@@ -118,13 +118,13 @@ struct Image3 {
 struct Widget90 {
     char pad[0x90];
     static void* operator new(size_t sz) { return mm_alloc(sz); }
-    static void operator delete(void* p) noexcept { sub_1401420f0((char*)p, false); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
 };
 
 struct ControlBlock {
     char pad[0x58];
     static void* operator new(size_t sz) { return mm_alloc(sz); }
-    static void operator delete(void* p) noexcept { sub_1401420f0((char*)p, false); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
 };
 
 // Registers a callback with the owner's event list at owner+0xe8.

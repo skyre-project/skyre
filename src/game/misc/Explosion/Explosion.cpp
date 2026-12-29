@@ -433,6 +433,7 @@ struct Struct_1407e6850_cd {
 };
 static_assert(sizeof(Struct_1407e6850_cd) == 0x30, "Struct_1407e6850_cd layout");
 }
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* TESObjectREFR_ctor(void* param_1, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" char DAT_14193ec48[];
 extern "C" char DAT_14193f178[];
@@ -456,7 +457,6 @@ extern "C" void TESObjectREFR_SetLocationOnReference(Obj* self, const float* pos
 extern "C" __int64 NonActorMagicCaster_ctor_d8d90(__int64 a1, __int64 a2);  // 1405d8d90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void dtor_1402dd950(void* self);
-extern "C" void sub_140cde330(char* mm, void* ptr, bool aligned);
 extern "C" char vtbl_14193ec48[];
 extern "C" char vtbl_14193f178[];
 extern "C" char vtbl_14193f190[];
@@ -487,11 +487,8 @@ struct Helper68 {
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
 
-    static void operator delete(void* p) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        sub_140cde330((char*)&MemoryManager_Instance_cbuffer, p, false);
+    static void operator delete(void* p, size_t size) {
+        operator_delete_sized(p, size);
     }
 
     __forceinline Helper68(void* owner) {
@@ -612,7 +609,6 @@ struct Explosion_1407e3d50 : ExplosionBase {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void Explosion_FreeChildNodes(void* self, int v);  // 1407e99a0
 extern "C" void ClearSinglyLinkedList_e9a20(void* self, int v);  // 1407e9a20
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void NiPointer_Release_9adc0(void* self);  // 14019adc0
 namespace {
 struct TagScope {

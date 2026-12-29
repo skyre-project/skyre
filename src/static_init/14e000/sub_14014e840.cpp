@@ -8,6 +8,7 @@
 #include <new>
 #include "global_names.h"  // global names
 
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" char* MagicItem_ctor(char* a1);  // 14014fff0
 extern "C" void MagicItem_InitializeData();  // 1401500b0
 extern "C" char* BGSDestructibleObjectForm_ctor(char* a);  // 1401d26d0
@@ -27,7 +28,6 @@ extern "C" void dtor_1401d7200(void*);
 extern "C" void dtor_1401d26d0(void*);
 extern "C" void dtor_1401db6b0(void*);
 extern "C" void dtor_1401f3480(void*);
-extern "C" void sub_140cde330(char* mm, void* p, bool aligned);
 
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
@@ -102,8 +102,8 @@ struct IngredientItem_local : B0, B90, BC8, BD8, BE8, BF8, B108, B120 {
         return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
     }
 
-    static __forceinline void operator delete(void* p) {
-        sub_140cde330(MemoryManager_Instance_cbuffer, p, false);
+    static __forceinline void operator delete(void* p, size_t size) {
+        operator_delete_sized(p, size);
     }
 
     __forceinline IngredientItem_local() {

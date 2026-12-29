@@ -70,6 +70,7 @@ struct Struct_14161b0c0_child {
 };
 static_assert(sizeof(Struct_14161b0c0_child) == 0x58, "Struct_14161b0c0_child layout");
 }
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void sub_1415e7770(char* a, unsigned char b);
 extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
 extern "C" void UI_listEntry_MoveCenterTo(void* a, float x, float y);  // 141622d50
@@ -152,7 +153,6 @@ extern "C" float DAT_141b5beb4;
 extern "C" __m128 DAT_141b5c1b0;
 extern "C" __m128 DAT_141b5c1c0;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void sub_1415e7b50(void* p, const void* size) noexcept;
 extern "C" void UIContainer_SetContent(UI_Button3* self, void* content);
 extern "C" void UI_Button3_AddCallback(UI_Button3* self, Fn src);
 extern "C" void sub_1415f2070(UI_Button3* self, char flag);
@@ -168,8 +168,8 @@ struct ObjA8 {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
-    static void operator delete(void* p, size_t sz) noexcept {
-        sub_1415e7b50(p, (const void*)sz);
+    static void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 
     __forceinline ObjA8() {
@@ -187,8 +187,8 @@ struct ObjB8 {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
-    static void operator delete(void* p, size_t sz) noexcept {
-        sub_1415e7b50(p, (const void*)sz);
+    static void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 
     __forceinline ObjB8() {

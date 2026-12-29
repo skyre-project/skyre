@@ -455,7 +455,6 @@ struct BGSLensFlareObj {
 extern "C" char DAT_14180d1c0[];
 extern "C" void sub_1415308a0(void* p);
 extern "C" void dtor_1401e3020(void* self);
-extern "C" void dtor_140cde250(char* mm, void* p) noexcept;
 extern "C" char DAT_14180d9b8[];
 namespace {
 
@@ -477,8 +476,8 @@ struct Obj : Base {
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
     }
-    static __forceinline void operator delete(void* p) noexcept {
-        dtor_140cde250((char*)&MemoryManager_Instance_cbuffer, p);
+    static __forceinline void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 };
 

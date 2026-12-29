@@ -8,10 +8,10 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void sub_140cde420(char* mm, void* p, bool aligned);
 extern "C" void dtor_140816480(void*);
 extern "C" void dtor_140816490(void*);
 
@@ -110,11 +110,8 @@ struct CombatCoverSearch : NiRefBase {
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
 
-    static __forceinline void operator delete(void* p) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        sub_140cde420((char*)&MemoryManager_Instance_cbuffer, p, false);
+    static __forceinline void operator delete(void* p, size_t size) {
+        operator_delete_sized(p, size);
     }
 
     __forceinline CombatCoverSearch() : NiRefBase() {

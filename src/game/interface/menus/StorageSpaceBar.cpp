@@ -45,6 +45,7 @@ struct Struct_1415f3850_unk58 {
 };
 static_assert(sizeof(Struct_1415f3850_unk58) == 0x5A, "Struct_1415f3850_unk58 layout");
 }
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" char vtbl_141b59880[];
 extern "C" char vtbl_141b59f38[];
 extern "C" MemoryManager DAT_14369a810;
@@ -87,7 +88,6 @@ struct SharedElem {
 extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
 extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;  // 140111c10
 extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);  // 14012af60
-extern "C" void sub_140132840(char* a, bool b);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void sub_1415c1c10(unsigned code);
@@ -123,8 +123,8 @@ struct CBAlloc {
         }
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
-    static void operator delete(void* p) noexcept {
-        sub_140132840((char*)p, false);
+    static void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 };
 

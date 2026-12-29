@@ -278,6 +278,7 @@ struct Struct_14109b570_charBody {
 };
 static_assert(sizeof(Struct_14109b570_charBody) == 0x18, "Struct_14109b570_charBody layout");
 }
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141a89bf0[];
 extern "C" char DAT_141a89c98[];
 extern "C" char DAT_141a899d8[];
@@ -337,7 +338,6 @@ extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" char sub_141064b30(bhkCharacterController* a1, unsigned a2, long long a3);
 extern "C" void bhkCharacterController_Init(char* a1, char* a2);  // 141067390
 extern "C" long long bhkSerializable_SetReferencedObject(void* self, long long v);  // 1410829c0
-extern "C" void sub_140cde330(char* mm, void* ptr, bool aligned);
 extern "C" void* vtbl_141827120[];
 extern "C" void* vtbl_141828198[];
 extern "C" int DAT_143337670;
@@ -396,8 +396,8 @@ struct RigidBody : RigidBodyBase {
         }
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
-    static void operator delete(void* p) noexcept {
-        sub_140cde330((char*)&MemoryManager_Instance_cbuffer, p, false);
+    static void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 
     __forceinline RigidBody() : RigidBodyBase() {

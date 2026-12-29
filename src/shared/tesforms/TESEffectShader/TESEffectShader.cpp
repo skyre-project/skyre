@@ -80,6 +80,7 @@ struct Struct_14026c600_childNode {
 };
 static_assert(sizeof(Struct_14026c600_childNode) == 0x128, "Struct_14026c600_childNode layout");
 }
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" TESTexture* TESTexture_ctor(char* self);  // 1401f2950
 extern "C" void sub_14026ab40(char* self);
 extern "C" char DAT_141810b78[];
@@ -180,7 +181,7 @@ struct Obj198 : RefObj {
     char pad[0x198 - sizeof(RefObj)];
     __forceinline Obj198() { BSParticleShaderProperty_ctor(this); }
     static void* operator new(size_t sz) { return mm_alloc(sz); }
-    static void operator delete(void* p) { BSGeometry_AttachProperty(MemoryManager_Instance_cbuffer, (RefObj*)p); }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, size); }
 };
 
 struct ParticleGeom : RefObj {
@@ -195,7 +196,7 @@ struct ParticleGeom : RefObj {
         this->byte150 = 0xB;
     }
     static void* operator new(size_t sz) { return mm_alloc(sz); }
-    static void operator delete(void* p) { BSGeometry_AttachProperty(MemoryManager_Instance_cbuffer, (RefObj*)p); }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, size); }
 };
 
 struct AlphaProp : RefObj {
@@ -210,7 +211,7 @@ struct AlphaProp : RefObj {
         this->threshold = 0;
     }
     static void* operator new(size_t sz) { return mm_alloc(sz); }
-    static void operator delete(void* p) { BSGeometry_AttachProperty(MemoryManager_Instance_cbuffer, (RefObj*)p); }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, size); }
 };
 
 struct TagScope_14026b820 {
@@ -268,7 +269,6 @@ struct Color4 {
 }
 extern "C" float DAT_14207abd0;
 extern "C" char vtbl_141810b78[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct BSParticleShaderObjectEmitter;
 struct BSParticleShaderProperty;
 namespace {

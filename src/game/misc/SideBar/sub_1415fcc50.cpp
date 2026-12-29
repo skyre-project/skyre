@@ -23,6 +23,7 @@ static_assert(sizeof(Struct_1415fcc50_r) == 0x18, "Struct_1415fcc50_r layout");
 
 typedef uint32_t u32;
 
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_1415e6c50(void* self, MenuPageHost* arg);
 extern "C" void* UI_bottomBar_ctor(char* self, void* parent);  // 1415e6cf0
@@ -33,7 +34,6 @@ extern "C" void UIFrame_InitLayout(UI_element* self, u32 mode);  // 1415ec240
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 extern "C" __int64 SideBar_AdvanceSelection(__int64 a1);  // 1415fbca0
 extern "C" __int64 SideBar_MoveToPrevEnabledItem(__int64 a1);  // 1415fbe70
-extern "C" void sub_1415e7b50(void* self, unsigned long long size);
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -55,8 +55,8 @@ struct MMBase {
         }
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
-    static void operator delete(void* p, size_t sz) noexcept {
-        sub_1415e7b50(p, sz);
+    static void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 };
 

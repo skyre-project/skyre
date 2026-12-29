@@ -45,6 +45,7 @@ struct Struct_GString_node {
     unsigned char unk08[0x8];  // 08
 };
 }
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" float DAT_1420a9380;  // the setting fDisenchantSkillUse
 
 namespace {
@@ -216,7 +217,6 @@ extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void UIUtils_PlayMenuSound_92170(char* p1);  // 140992170
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
-extern "C" void sub_14010be10(void* ptr) noexcept;
 extern "C" char vtbl_141973ce8[];
 extern "C" char vtbl_141973d00[];
 extern "C" char vtbl_141973d18[];
@@ -231,7 +231,7 @@ namespace {
 struct MsgBox {
     char pad[0x50];
     static void* operator new(size_t s) { return MemoryManager_Allocate_0b9f0(s); }
-    static void operator delete(void* p) noexcept { sub_14010be10(p); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline MsgBox() { MessageBoxData_ctor_821b0((void**)this); }
 };
 
@@ -241,7 +241,7 @@ struct ExitCallback {
     unsigned int pad;
     char* menu;
     static void* operator new(size_t s) { return MemoryManager_Allocate_0b9f0(s); }
-    static void operator delete(void* p) noexcept { sub_14010be10(p); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline ExitCallback(char* m) {
         refCount = 0;
         vtbl = vtbl_141973ce8;
@@ -257,7 +257,7 @@ struct CraftCallback {
     unsigned int pad;
     char* menu;
     static void* operator new(size_t s) { return MemoryManager_Allocate_0b9f0(s); }
-    static void operator delete(void* p) noexcept { sub_14010be10(p); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline CraftCallback(char* m) {
         refCount = 0;
         vtbl = vtbl_141973ce8;

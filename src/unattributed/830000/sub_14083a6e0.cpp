@@ -7,12 +7,11 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void* CombatInventoryItemMagic_ctor(void* obj /* src: GUESS (medium) */, long long initA /* src: GUESS (low) */, float initScale /* src: GUESS (low) */);  // 14082e7f0
 // sub_140cde250 = MemoryManager::GetThreadScrapHeap (allocate)
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // sub_140cde810 = MemoryManager::OneTimeInit
-// sub_140cde420 = MemoryManager free
-extern "C" void sub_140cde420(char* mm /* src: GUESS (medium) */, void* ptr /* src: GUESS (medium) */, bool aligned /* src: GUESS (medium) */);
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -36,10 +35,8 @@ struct ItemT {
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
 
-    static void operator delete(void* p /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        sub_140cde420((char*)&MemoryManager_Instance_cbuffer, p, false);
+    static void operator delete(void* p, size_t size) {
+        operator_delete_sized(p, size);
     }
 
     // initA/initScale are forwarded to the base initializer unchanged

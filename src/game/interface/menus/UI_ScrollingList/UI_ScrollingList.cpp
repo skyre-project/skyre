@@ -18,6 +18,7 @@ struct Str {
     long long buf[4];
 };
 }
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -60,7 +61,7 @@ struct BaseControl {
 struct ChildF8 {
     char pad[0xF8];
     static __forceinline void* operator new(size_t sz) { return mm_alloc(sz); }
-    static __forceinline void operator delete(void* p) noexcept { GRefCountNTSImpl_Release(p); }
+    static __forceinline void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline ChildF8(void* parent) {
         long long s[4];
         s[2] = 0;
@@ -83,7 +84,7 @@ struct ArrowScroller {
     char tail[3];
 
     static __forceinline void* operator new(size_t sz) { return mm_alloc(sz); }
-    static __forceinline void operator delete(void* p) noexcept { GRefCountNTSImpl_Release(p); }
+    static __forceinline void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline ArrowScroller(void* parent) {
         __m128 r = kVec4_0_0_1_1;
         UI_element_ctor_e7a50(this, parent, 0, (const float*)&r);

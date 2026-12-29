@@ -235,7 +235,6 @@ extern "C" const __m128 DAT_141b5c180;
 extern "C" const __m128 DAT_141b5c470;
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void sub_1415e7b50(void* p, unsigned long long size);
 extern "C" UI_Text3* UI_Text3_ctor(void* self, void* a2, Str s, void* a4, const Rect_1416007d0* r);
 extern "C" char* UI_image_ctor(char* self, void* a2);
 extern "C" void sub_141600640(void* a, char* o, void* b, int v);
@@ -262,8 +261,8 @@ struct BtnCtrl {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
-    static void operator delete(void* p, size_t sz) noexcept {
-        sub_1415e7b50(p, sz);
+    static void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 
     __forceinline BtnCtrl(void* parent, const Rect_1416007d0& r) {
@@ -288,8 +287,8 @@ struct ImgCtrl {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
-    static void operator delete(void* p, size_t sz) noexcept {
-        sub_1415e7b50(p, sz);
+    static void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 
     __forceinline ImgCtrl(void* parent) {
