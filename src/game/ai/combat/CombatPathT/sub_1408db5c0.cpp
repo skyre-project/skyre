@@ -40,7 +40,7 @@ extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGa
 extern "C" void PathingStreamLoadGame_dtor(void* a);  // 1407abb00
 extern "C" void BSPathingLocation_dtor_b6ab0(void* a);  // 1411b6ab0
 extern "C" long long BSPathingGoal_Read(void* a, void* b);  // 1411cb4f0
-extern "C" void sub_1404f69e0(void* a, unsigned int b, unsigned int c);
+extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_DestructItems(void* a, unsigned int b, unsigned int c);  // 1404f69e0
 extern "C" void BSTArray_ConstructDefaultItems_f6940(void* a, unsigned int b, unsigned int c);  // 1404f6940
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
@@ -85,7 +85,7 @@ extern "C" void sub_1408db5c0(Struct_1408db5c0_self* self /* src: GUESS (medium)
         if (want <= curCap) {
             if (want < curCount) {
                 // sub_1404f69e0 = DestroyEntryRange (known name, comment only).
-                sub_1404f69e0(arr, want, curCount - want);
+                BSTArray_BSPathingGoal_BSTArrayHeapAllocator_DestructItems(arr, want, curCount - want);
                 goto L15;
             }
         } else {

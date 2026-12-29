@@ -52,7 +52,7 @@ struct RefObj {
 };
 }
 
-extern "C" void* sub_140c07010(void* a1, void* a2);
+extern "C" void* hkAgentNnMachine_FindAgent(void* a1, void* a2);  // 140c07010
 extern "C" __int64 sub_140bae970(void* a1, Struct_140bab130* a2);  // a1 is a 64-bit pointer (was int, truncated: 2026-11-12)
 extern "C" unsigned char hkpSaveContactPointsUtil_deserializeCollisionEntry(unsigned char* a1, unsigned char* a2, char* a3, char* a4, __int64 a5, void* a6);  // 140ba9d30
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
@@ -79,7 +79,7 @@ extern "C" void sub_140bab130(Struct_140bab130_a1* a1, hkpPhysicsSystemWithConta
         if (bodyA && bodyB) {
             unsigned char (**vtable)(void*, char*) = *(unsigned char (***)(void*, char*))a4;
             if (vtable[1](a4, (char*)bodyA) || vtable[1](a4, (char*)bodyB)) {
-                void* pair = sub_140c07010(&bodyA->unk20, &bodyB->unk20);
+                void* pair = hkAgentNnMachine_FindAgent(&bodyA->unk20, &bodyB->unk20);
                 if (pair) {
                     if (item->unk160 != 0x103) {
                         sub_140bae970(a3->collisionInput, item);

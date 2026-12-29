@@ -35,7 +35,7 @@ extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
 extern "C" bool PlayerCharacter_IsSleepingorResting(PlayerCharacter* player);  // 140741350: is asleep or waits
 extern "C" void sub_140296650(void* loadedReferences, TESObjectREFR* reference);  // adds it to the lists by type
 extern "C" bool TESObjectREFR_IsActivatingChildren(TESObjectREFR* reference);  // 140302bc0
-extern "C" bool sub_1402410c0(clib::ExtraDataList* extraList, int type);  // has extra data of the type
+extern "C" bool ExtraDataList_HasExtra(clib::ExtraDataList* extraList, int type);  // 1402410c0: has extra data of the type
 extern "C" void BSTArray_int_PushBackUnique(void* array, const unsigned int* handle);  // 1402db830: adds it if it is not in there yet
 extern "C" bool TES_IsCellLoaded(TES* tes, TESObjectCELL* cell, bool unk3);  // 1401a2200: the cell is loaded or being loaded
 extern "C" void* GetQueuedAttachMap();  // 1402dcbf0: the map of objects waiting to be attached
@@ -144,7 +144,7 @@ __forceinline void AddPathReference(TESObjectCELL* cell, unsigned int handle) {
     BSPointerHandleManagerInterface_GetSmartPointer(&handle, &reference.object);
     const unsigned int kLoading = 2;
     if (cell->loadedData && reference.object && (reference.object->Get3D2() || (pSaveLoadGame->globalFlags & kLoading)) &&
-        sub_1402410c0(&reference.object->extraList, kExtraRefrPath))
+        ExtraDataList_HasExtra(&reference.object->extraList, kExtraRefrPath))
         BSTArray_int_PushBackUnique(PathReferences(cell), &handle);
 }
 
@@ -155,7 +155,7 @@ __forceinline void AddToLoadedData(TESObjectCELL* cell, TESObjectREFR* reference
         unsigned int copy = handle;
         cell->AddActivatingRef(&copy);
     }
-    if (sub_1402410c0(&reference->extraList, kExtraRefrPath))
+    if (ExtraDataList_HasExtra(&reference->extraList, kExtraRefrPath))
         AddPathReference(cell, handle);
 }
 

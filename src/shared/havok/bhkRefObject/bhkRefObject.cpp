@@ -245,7 +245,7 @@ extern "C" void hkpWorldObject_RemoveProperty(char* p, int arg);  // 141047ee0
 extern "C" void hkpEntity_RemoveContactListener(void* p, void* g);  // 140b4af40
 extern "C" void* DAT_1431e0b68;
 extern "C" char* bhkWorldObject_GetCollidable(void* a);  // 141047b20
-extern "C" void sub_141047ba0(void* a);
+extern "C" void bhkWorldObject_UpdateCFilter(void* a);  // 141047ba0
 extern "C" void bhkWorld_LockForWrite(void* h);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(void* h);  // 14104fd00
 extern "C" void hkpWorldObject_removeProperty(void* o, void* tmp, int id);  // 140b5d770
@@ -271,7 +271,7 @@ static __forceinline int FindIdx(const int* base /* src: GUESS (medium) */, long
     return -1;
 }
 }
-extern "C" hkpMotion* sub_140b4d460(char* a1);
+extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(char* a1);  // 140b4d460
 extern "C" float bhkRigidBody_GetInverseMass(void*);  // 140b4f4b0
 extern "C" float DAT_1419ba8c0[];
 extern "C" char DAT_1420d1a10[];
@@ -349,7 +349,7 @@ struct TagScope_141082690 {
     ~TagScope_141082690() { *slot = old; }
 };
 }
-extern "C" void sub_141082fb0(bhkRefObject* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);
+extern "C" void bhkShape_GetCinfo(bhkRefObject* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);  // 141082fb0
 extern "C" float DAT_1433378e4;
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 namespace {
@@ -404,8 +404,8 @@ extern "C" char DAT_141864f78[];
 extern "C" char DAT_141a8f0d8[];
 struct MemoryManager;
 extern "C" char DAT_141a8f298[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 // 141082510
 namespace {
 struct TagGuard {
@@ -521,7 +521,7 @@ void bhkRefObject::UnregisterCollisionListener() {
 
 // sub_140405c30  name: TESHavokUtilities::IsNonSelfDamagingThrownObject  // src: FO4_PDB (order: between 140405b00 and 140405c60; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 37, here 41)
 // sub_140405c30: null-checked bool probe on a1->+0x10 with id 0x4cb2f via sub_141047ea0
-bool bhkRefObject::sub_140405c30() {
+bool bhkRefObject::IsNonSelfDamagingThrownObject() {
     SKD_FN(140405c30);
     return this && ((hkpWorldObject*)this->referencedObject)->hasProperty(0x4cb2f);
 }
@@ -533,7 +533,7 @@ void bhkRefObject::SetPhysicsCollisionGroup(int v /* src: GUESS (low) */) {
     SKD_FN(14066cea0);
     HavokCollidableRecord* entry = (HavokCollidableRecord*)bhkWorldObject_GetCollidable(this);  // src: GUESS (low)
     if (entry != nullptr) entry->collisionFilterInfo = v;
-    sub_141047ba0(this);
+    bhkWorldObject_UpdateCFilter(this);
 }
 
 // sub_141047f70  name: bhkWorldObject::SetAVObject  // src: LE_MAP (matched by hand, confidence: medium: body, callers; bhkWorldObject::SetAVObject: sets a node as a property of the hkpWorldObject, number 1 if none is given; the projectiles call it with their 3D and with null)
@@ -595,7 +595,7 @@ float bhkRefObject::GetReferencedObjectFloat() {
     SKD_FN(14105c9d0);
     hkpRigidBody* refObj = (hkpRigidBody*)this->referencedObject;  // src: GUESS (medium)
     if (refObj) {
-        hkpMotion* chained = sub_140b4d460((char*)refObj);  // src: GUESS (low)
+        hkpMotion* chained = hkpRigidBody_getStoredDynamicMotion((char*)refObj);  // src: GUESS (low)
         if (chained)
             return bhkRigidBody_GetInverseMass(chained);
     }
@@ -613,7 +613,7 @@ float bhkRefObject::GetMaterialFriction() {
     hkReferencedObject* referenced = this->referencedObject;
     if (referenced) {
         // index into the DAT table; each branch reads its own byte directly
-        Struct_14105ca20_alt* alt = (Struct_14105ca20_alt*)sub_140b4d460((char*)referenced);  // src: GUESS (low) (result only null-checked)
+        Struct_14105ca20_alt* alt = (Struct_14105ca20_alt*)hkpRigidBody_getStoredDynamicMotion((char*)referenced);  // src: GUESS (low) (result only null-checked)
         if (alt)
             return str_Empty_11[*(unsigned char*)&alt->unkCB];
         return str_Empty_11[*(unsigned char*)((Struct_14105ca20_referenced*)referenced)->unk21B];
@@ -628,7 +628,7 @@ float bhkRefObject::GetMaterialScalar() {
     Struct_14105ca70_refObj* refObj = (Struct_14105ca70_refObj*)this->referencedObject;  // src: GUESS (medium) (object at +0x10 of this)
     if (!refObj)
         return 0.0f;
-    Struct_14105ca70_resolved* resolved = (Struct_14105ca70_resolved*)sub_140b4d460((char*)refObj);  // src: GUESS (medium) (result of lookup on refObj)
+    Struct_14105ca70_resolved* resolved = (Struct_14105ca70_resolved*)hkpRigidBody_getStoredDynamicMotion((char*)refObj);  // src: GUESS (medium) (result of lookup on refObj)
     unsigned idx = resolved ? resolved->unkCA : refObj->unk21A;  // src: GUESS (high) (table index)
     return str_Empty_11[idx];
 }
@@ -790,7 +790,7 @@ bhkRefObject* bhkRefObject::DeletingDtor(int freeFlags /* src: GUESS (medium) */
 // sub_141083d00: calls sub_141082fb0, copies float (result+0x20 or global default) into a2[1], returns a1->+0x10
 hkReferencedObject* bhkRefObject::GetHavokObjectAndMargin(float* out /* src: GUESS (medium) */) {
     SKD_FN(141083d00);
-    sub_141082fb0(this, out);
+    bhkShape_GetCinfo(this, out);
     hkpConvexShape* referenced = (hkpConvexShape*)this->referencedObject;  // src: GUESS (low)
     if (referenced)
         out[1] = referenced->radius;  // hkReferencedObject has no float member at 0x20

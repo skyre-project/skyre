@@ -74,7 +74,7 @@ extern "C" GFxFillStyle* GFxFillStyle_ctor_037f0(char* self);  // 140e037f0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void GArrayDataBase_GFxFillStyle_ResizeNoConstruct(char* self, long long a2, unsigned long long n);  // 140e2b520
 extern "C" void GFxPathPacker_AddLineTo(void* p, int a, int b, int c);  // 140e260f0
-extern "C" void sub_140e2b620(void* p, int a, int b, int c);
+extern "C" void GFxPathPacker_SetMoveTo(void* p, int a, int b, int c);  // 140e2b620
 extern "C" void GFxFillStyle_SetImageFill(char* a1, char a2, void* a3, char* a4);  // 140e062a0
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" void GFxPathPacker_Pack(void* p, void* a, void* b);  // 140e29220
@@ -137,7 +137,7 @@ extern "C" long long sub_140e2b960(Struct_140e2b960_a1* self, GFxImageResource* 
     ((Struct_140e2b960_ctx*)ctx)->unk44 = 0;
     ((Struct_140e2b960_ctx*)ctx)->unk00 = 0;
     *(long long*)((Struct_140e2b960_ctx*)ctx)->unk04 = 1;
-    sub_140e2b620(ctx, 0, 0, 0);
+    GFxPathPacker_SetMoveTo(ctx, 0, 0, 0);
     GFxPathPacker_AddLineTo(ctx, twipsWidth, 0, 0);
     GFxPathPacker_AddLineTo(ctx, 0, 0x14 * imageHeight, 0);
     GFxPathPacker_AddLineTo(ctx, 0xFFFFFFECu * imageWidth, 0, 0);

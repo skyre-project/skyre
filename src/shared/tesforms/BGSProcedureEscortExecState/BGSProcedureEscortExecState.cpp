@@ -104,8 +104,8 @@ struct Struct_140467540_entry {
 };
 static_assert(sizeof(Struct_140467540_entry) == 0x18, "Struct_140467540_entry layout");
 }
-extern "C" void* sub_140449860(void);
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, ...);  // 140637e70
@@ -159,7 +159,7 @@ struct StreamWrap {
 extern "C" Actor* BGSLoadFormData_GetActor(char* s);  // 140637520
 extern "C" void AIProcess_SetEscortingPlayer(char* a, unsigned char b);  // 1406e97a0
 extern "C" unsigned int DAT_143230774;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool TESPackage_GetIsCreated(char* a);  // 140497360
 extern "C" char Actor_IsFollowing_9ff80(long long param_1, long long param_2);  // 14069ff80
 extern "C" void AIProcess_ClearCurrentPackage(char* a, char* b);  // 1406e99e0
@@ -193,8 +193,8 @@ static_assert(sizeof(Struct_1404671b0_holder) == 0x10, "Struct_1404671b0_holder 
 }
 // Opaque_1404671b0_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404671b0_mgr;
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
-extern "C" char* BSTArrayBase_ctor(void* a);
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void dtor_140467130_0(void*) noexcept;
 extern "C" void dtor_140467130_1(void*) noexcept;
 extern "C" char vtbl_1418cacb0[];
@@ -246,11 +246,11 @@ static_assert(sizeof(Struct_140467310_self) == 0x40, "Struct_140467310_self layo
 // Opaque_140467310_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140467310_p;
 struct BGSSaveGameBuffer;
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);
-extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer*, const char*, int);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);
-extern "C" PathingStreamSaveGame* PathingStreamSaveGame_ctor(void* a, void* b);
-extern "C" void PathingStreamSaveGame_dtor(void* a);
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer*, const char*, int);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
+extern "C" PathingStreamSaveGame* PathingStreamSaveGame_ctor(void* a, void* b);  // 1407ac290
+extern "C" void PathingStreamSaveGame_dtor(void* a);  // 1407ac2b0
 // 1407ac2b0
 namespace {
 
@@ -323,7 +323,7 @@ void BGSProcedureEscortExecState::RecycleChildren() {
     if (ref) {
         // slot 0x98 is past the header's vtbl struct, so the dispatch stays a raw call
         Opaque_140467290_key* key = (Opaque_140467290_key*)((unsigned long long (*)(void*))(*(IAIWorldLocation_vtbl**)ref)->QType)(ref);  // src: GUESS (low)
-        char* handler = (char*)sub_140461a70((char*)sub_140449860(), (unsigned long long*)key);  // src: GUESS (low)
+        char* handler = (char*)BSTFactoryManager_GetFactory((char*)BSTSingletonImplicit_QInstance(), (unsigned long long*)key);  // src: GUESS (low)
         if (handler)
             (*(void (**)(void*, void*))(*(char**)handler + 0x10))(handler, ref);
         // clear the slot so the released ref is not reused
@@ -343,7 +343,7 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
         FixedStr str;
         stream->LoadStringA_140637c30(&str.data);
         IAIWorldLocation* obj = 0;
-        Struct_140467540_mgr* mgr = (Struct_140467540_mgr*)sub_140449860();
+        Struct_140467540_mgr* mgr = (Struct_140467540_mgr*)BSTSingletonImplicit_QInstance();
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, str.data);
         char* table = (char*)mgr->unk1A0;
@@ -492,7 +492,7 @@ int BGSProcedureEscortExecState::CleanUp(void** owner /* src: GUESS (low) */) {
     }
     for (; cur != end; ++cur) {
         Struct_1404678e0_ref* ref = 0;  // src: GUESS (medium) entry object
-        sub_14018ff80(cur, (char**)&ref);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(cur, (char**)&ref);
         RefHold guard(((char*)ref));  // src: GUESS (low)
         if (ref && !((ref->unk10 >> 11) & 1)) {
             AIProcess* refExtra = (AIProcess*)ref->unkF8;  // src: GUESS (low)
@@ -521,8 +521,8 @@ BGSProcedureEscortExecState* BGSProcedureEscortExecState::DeletingDtor(unsigned 
     IAIWorldLocation* escortTarget = this->destination;  // src: GUESS (low)
     if (escortTarget) {
         Opaque_140467d70_key* key = (Opaque_140467d70_key*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)escortTarget)->QType)(escortTarget);  // src: GUESS (medium)
-        Opaque_140467d70_manager* manager = (Opaque_140467d70_manager*)sub_140449860();  // src: GUESS (low)
-        BSTDerivedCreator* found = (BSTDerivedCreator*)sub_140461a70((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
+        Opaque_140467d70_manager* manager = (Opaque_140467d70_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        BSTDerivedCreator* found = (BSTDerivedCreator*)BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
         if (found)
             found->Destroy(escortTarget);
     }
@@ -551,8 +551,8 @@ void** BGSProcedureEscortExecState::Destruct() {
     IAIWorldLocation* child = this->destination;  // src: GUESS (medium)
     if (child) {
         unsigned long long key = ((unsigned long long (*)(void*))(*(IAIWorldLocation_vtbl**)child)->QType)(child);  // src: GUESS (low)
-        Opaque_1404671b0_mgr* mgr = (Opaque_1404671b0_mgr*)sub_140449860();  // src: GUESS (low)
-        unsigned long long found = sub_140461a70((char*)mgr, (unsigned long long*)key);  // src: GUESS (low)
+        Opaque_1404671b0_mgr* mgr = (Opaque_1404671b0_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        unsigned long long found = BSTFactoryManager_GetFactory((char*)mgr, (unsigned long long*)key);  // src: GUESS (low)
         if (found)
             (*(void (**)(void*, void*))(*(char**)found + 0x10))((void*)found, child);
     }
@@ -603,7 +603,7 @@ void BGSProcedureEscortExecState::SaveGame(BGSSaveGameBuffer* buf) {
         do {
             unsigned handle = *reinterpret_cast<unsigned*>(*reinterpret_cast<char**>(arr) + offset);
             RefGuard ref;
-            ((bool (*)(void* handle, void* out))sub_14018ff80)(&handle, &ref.p);
+            ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&handle, &ref.p);
             Opaque_140467310_p* p = (Opaque_140467310_p*)ref.p;
             SaveRefHandle(buf, (char*)p);
             offset += 4;

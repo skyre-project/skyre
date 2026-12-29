@@ -56,7 +56,7 @@ struct CraftingSubMenus__SmithingMenu : public CraftingSubMenus__CraftingSubMenu
     SKD_METHOD void* Destruct_14091c630();              // sub_14091c630
     SKD_METHOD CraftingSubMenus__SmithingMenu* Destruct_14091daa0(unsigned char flags /* src: GUESS (medium) */); // sub_14091daa0
     SKD_METHOD __int64 RegisterUICallbacks(void* obj /* src: GUESS (medium) */); // sub_14091e420
-    SKD_METHOD bool sub_140923630(long long* candidateSlot /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */); // sub_140923630
+    SKD_METHOD bool ProcessUserEvent_23630(long long* candidateSlot /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */); // sub_140923630
     SKD_METHOD void PopulateItemsList();                // sub_140923970
     SKD_METHOD void FinishCraftItem();                  // sub_1409228d0
     SKD_METHOD void SetChosenItem(unsigned idx /* src: GUESS (medium) */); // sub_140925f70

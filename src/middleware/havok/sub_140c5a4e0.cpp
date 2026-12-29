@@ -4,7 +4,7 @@
 #include "havok_b_delete.h"
 
 extern "C" hkIstream* sub_140c5a4e0(hkIstream* self, unsigned flags) {
-    self->sub_140c59eb0();  // the destructor proper
+    self->dtor();  // the destructor proper
     havok::FinishDelete(self, flags, 0x18);
     return self;
 }

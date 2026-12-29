@@ -2,7 +2,7 @@
 // Layout: types/PagedStack.h
 #include "types/PagedStack.h"
 #include <stdint.h>
-extern "C" void sub_140d173e0(void* a1, void* a2, unsigned long long a3);
+extern "C" void GArrayDataBase_Reserve(void* a1, void* a2, unsigned long long a3);  // 140d173e0
 namespace {
 
 struct PagedStack_140d17220 {
@@ -20,10 +20,10 @@ struct PagedStack_140d17220 {
         uint64_t cap = maxPages;
         if (newSize < oldSize) {
             if (newSize < (cap >> 1)) {
-                sub_140d173e0(&pages, heap, newSize);
+                GArrayDataBase_Reserve(&pages, heap, newSize);
             }
         } else if (newSize >= cap) {
-            sub_140d173e0(&pages, heap, newSize + (newSize >> 2));
+            GArrayDataBase_Reserve(&pages, heap, newSize + (newSize >> 2));
         }
         numPages = newSize;
     }

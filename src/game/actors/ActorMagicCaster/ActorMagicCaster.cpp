@@ -151,7 +151,7 @@ extern "C" void* DAT_143242650;
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void AnimationStreamSaveGame_dtor(void** a);  // 1407d95c0
-extern "C" void sub_140553030(char* self, void* p, bool b);
+extern "C" void IAnimationGraphManagerHolder_SaveAnimationGraphManager(char* self, void* p, bool b);  // 140553030
 extern "C" char DAT_141829988[];
 typedef void (*F3)(char*, unsigned long long, unsigned);
 typedef void (*F5)(char*, const void*, unsigned, unsigned, unsigned);
@@ -579,7 +579,7 @@ __int64 ActorMagicCaster::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) *
         f.v[1] = buf;
         unsigned startPos = buf->StartVariableSizedValue();  // src: GUESS (low)
         unsigned posBefore = buf->bufferPosition;  // src: GUESS (medium)
-        ::sub_140553030((char*)&(*(void**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this)), f.v, ((*(unsigned*)(((char*)pSaveLoadGame) + 0x340)) >> 2) & 1);
+        ::IAnimationGraphManagerHolder_SaveAnimationGraphManager((char*)&(*(void**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this)), f.v, ((*(unsigned*)(((char*)pSaveLoadGame) + 0x340)) >> 2) & 1);
         buf->WriteVariableSizedInt(buf->bufferPosition - posBefore, startPos);
     }
     return 0;

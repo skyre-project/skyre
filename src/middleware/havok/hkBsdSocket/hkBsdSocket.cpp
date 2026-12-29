@@ -15,13 +15,13 @@ extern "C" unsigned long long socket_ac76c(int, int, int);  // 140eac76c
 
 // sub_140abaa80  name: hkBsdSocket::hkBsdSocket  // src: EXE (RTTI hkBsdSocket; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140abaa80: hkBsdSocket-style ctor: base init, store handle at +0x40, set vftable, call sub_140abb1f0 if arg == -1, return this.
-void* hkBsdSocket::sub_140abaa80(long long a2) {
+void* hkBsdSocket::ctor(long long a2) {
     SKD_FN(140abaa80);
     hkSocket_ctor(this);
     this->socket = a2;
     *(char**)this = DAT_1419bfe80;
     if (a2 == -1)
-        this->sub_140abb1f0();
+        this->createSocket();
     return this;
 }
 
@@ -41,7 +41,7 @@ bool hkBsdSocket::canRead() {
 
 // sub_140abb1f0  name: hkBsdSocket::createSocket  // src: LE_MAP (?createSocket@hkBsdSocket@@IAE?AW4hkResult@@XZ, grow rv6 G1)
 // sub_140abb1f0: call vtbl[0x20], open socket(2,1,0) into this+0x40, return handle == INVALID_SOCKET
-int hkBsdSocket::sub_140abb1f0() {
+int hkBsdSocket::createSocket() {
     SKD_FN(140abb1f0);
     this->close();
     unsigned long long s = socket_ac76c(2, 1, 0);

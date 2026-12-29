@@ -267,7 +267,7 @@ extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" void BGSDestructibleObjectForm_UpdateDamageStageNodes(void* p, unsigned v);  // 1401d4ae0
 extern "C" void* Destructible_QDestructibleObjects();  // 1401d6d50
 extern "C" void NiTMapBase_SetAt(void* g, void* p, unsigned v);  // 1401d70d0
-extern "C" void sub_1401d6fb0(void* g, void* p);  // 1401d6fb0
+extern "C" void NiTMapBase_RemoveAt(void* g, void* p);  // 1401d6fb0
 extern "C" void Script_AddPendingDisabledReference(void* ref, int a);  // 140345830
 extern "C" int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(TESForm* self, void* node, BGSDebris* expl, unsigned stageId, TESObjectREFR* ref, unsigned count);  // 1401d4880
 extern "C" void BGSDebris_SpawnDebris(void* expl, TESObjectCELL* base, float* pos, unsigned count, float f);  // 14025ed00

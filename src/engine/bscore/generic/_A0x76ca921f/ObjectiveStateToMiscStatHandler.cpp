@@ -18,7 +18,7 @@ struct Struct_14066dbf0_owner {
     char* unk08;  // 08
 };
 }
-extern "C" int sub_14024a2a0(void* key, char notify);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 extern "C" char DAT_1431a50f8[];
 
 // sub_14066dbf0  name: ObjectiveStateToMiscStatHandler::ProcessEvent  // src: COMMONLIB (BSTEventSink<ObjectiveState::Event>::ProcessEvent, slot 1 of vtable 1419158c8 by the exe's RTTI)
@@ -29,6 +29,6 @@ BSEventNotifyControl ObjectiveStateToMiscStatHandler::ProcessEvent(unsigned* sta
     // state[2] holds the previous value; fire only on a transition into 3
     // byte at +0xdf of the object reached via state[0]->+8 must equal 6 (state gate)
     if (state[2] != newState && newState == 3 && ((Struct_14066dbf0_target*)((Struct_14066dbf0_owner*)*(char**)state)->unk08)->unkDF == 6)
-        sub_14024a2a0(TESTrackedEvents_strMiscObjectivesCompleted, 1);
+        MiscStatManager_Increment(TESTrackedEvents_strMiscObjectivesCompleted, 1);
     return BSEventNotifyControl::kContinue;
 }

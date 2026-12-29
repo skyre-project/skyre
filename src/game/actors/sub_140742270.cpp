@@ -26,7 +26,7 @@ struct U32Arr {
     unsigned long long size;
 };  // size at +0x10: sub_140852300 writes it (retail room 0x18)
 
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" unsigned int sub_140852300(void* self, Actor* key, void* out);
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -57,7 +57,7 @@ extern "C" void sub_140742270() {
         if (count.n) {
             do {
                 TESObjectREFR* refr = 0;  // src: GUESS (medium) object resolved from the handle
-                sub_14018ff80(handles.a.data + index, &refr);
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handles.a.data + index, &refr);
                 if (refr) {
                     if (((Struct_140742270_refr*)refr)->unkE8 & 0x40000000) {
                         // flag set on the object: mark the global state and drop our ref

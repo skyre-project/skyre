@@ -198,7 +198,7 @@ extern "C" char AIProcess_GetMiddleHigh_HostileGuard(void*);  // 140725b60
 extern "C" char TESAIForm_TestAiDataBit20(void*);  // 1401dede0
 extern "C" int TESAIForm_GetAggroRadius(void*, int);  // 1401dee20
 extern "C" char AIProcess_GetCommandState(void*);  // 1406f5120
-extern "C" char* sub_1407220d0(AIProcess*);
+extern "C" char* AIProcess_GetActorPackage(AIProcess*);  // 1407220d0
 namespace {
 struct AVOwner {
     virtual void v0();
@@ -223,7 +223,7 @@ struct Lifo {
     uint8_t* first;
 };
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
 extern "C" long long* SpecificItemCollector_ctor(char* s, int cat, long long filter);  // 140404230
 extern "C" float Actor_GetSneakHeight(Actor* self, bool flag);  // 140685b30
@@ -235,7 +235,7 @@ extern "C" char* TESObjectCELL_GetbhkWorld(char* cell);  // 1402be9b0
 extern "C" float Actor_GetEyeLevel(Actor* self);  // 140687450
 struct NiAVObject;
 extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* self);  // 140722110
-extern "C" NiAVObject* sub_140727440(AIProcess* self);
+extern "C" NiAVObject* AIProcess_GetHeadNode(AIProcess* self);  // 140727440
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* ptr, int size);  // 140aa3430
 extern "C" float DAT_1417ed6a0;
 extern "C" float DAT_1417fde5c;
@@ -396,7 +396,7 @@ extern "C" void* DAT_1431a42f8;
 extern "C" void* DAT_143254a78;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" char AIProcess_GetArrested(void*);  // 1406fdd80
-extern "C" char sub_1406be200(Actor*);
+extern "C" char Actor_IsBeingRidden(Actor*);  // 1406be200
 extern "C" float Actor_GetSpeedMult(Actor*);  // 140679d00
 extern "C" float sub_1406874a0(void*);
 extern "C" char* Actor_GetCrimeTrackingFaction(TESObjectREFR*);  // 14067ea40
@@ -654,7 +654,7 @@ bool Actor::GetHostileToActor(Actor* other) {
             isHostile = true;
         } else {
             PackageProcedureNodeState* procTarget = (PackageProcedureNodeState*)(process->currentPackage.package ? (char*)&process->currentPackage : 0);  // src: GUESS (medium) (current target of the process)
-            if (((unsigned char*)&this->boolFlags)[2] & 1) procTarget = (PackageProcedureNodeState*)sub_1407220d0(process);
+            if (((unsigned char*)&this->boolFlags)[2] & 1) procTarget = (PackageProcedureNodeState*)AIProcess_GetActorPackage(process);
             if (!procTarget || ((*(unsigned char*)&procTarget->unk28 >> 6) & 1)) isHostile = true;
         }
     }
@@ -712,7 +712,7 @@ unsigned int Actor::CalculateLOS(Actor* target /* src: GUESS (high) */, float ma
 
         AIProcess* proc2 = this->currentProcess;
         NiAVObject* eyePos;  // src: GUESS (medium)
-        if (proc2 && (eyePos = sub_140727440(proc2)) != nullptr) {
+        if (proc2 && (eyePos = AIProcess_GetHeadNode(proc2)) != nullptr) {
             eyeZ = eyePos->world.translate.z;
             x = eyePos->world.translate.x;
             y = eyePos->world.translate.y;
@@ -750,7 +750,7 @@ unsigned int Actor::CalculateLOS(Actor* target /* src: GUESS (high) */, float ma
 
         LifoGuard lifoGuard;
         RefGuard refGuard;
-        sub_14018ff80(&this->currentCombatTarget, &refGuard.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->currentCombatTarget, &refGuard.p);
         char* refPtr = refGuard.p;  // src: GUESS (medium)
 
         __m128 pts[3];  // src: GUESS (medium)
@@ -859,7 +859,7 @@ void* Actor::CalculateLOS(float* dir /* src: GUESS (medium) */, float* hitPos /*
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
     float eyeZ;  // src: GUESS (low)
     if (process) {
-        NiAVObject* targetPos = sub_140727440(process);  // src: GUESS (low)
+        NiAVObject* targetPos = AIProcess_GetHeadNode(process);  // src: GUESS (low)
         if (targetPos) {
             posX = targetPos->world.translate.x;
             posY = targetPos->world.translate.y;
@@ -962,7 +962,7 @@ bool Actor::StartCombat(Actor* target /* src: GUESS (medium) */, char* group /* 
     if ((unsigned char)(this->boolBits >> 11) & 1) return false;
     if (AIProcess_GetArrested(this->currentProcess)) return false;
     if (target && target->IsDead(false)) return false;
-    if (sub_1406be200(this) && !this->IsValidCombatTarget_1406ab990(0)) return false;
+    if (Actor_IsBeingRidden(this) && !this->IsValidCombatTarget_1406ab990(0)) return false;
     if (Actor_GetSpeedMult(this) == 0.0f) {
         float d = this->GetDistanceSqFromReference(target, 0, 0);  // src: GUESS (medium) distance to target
         float r = sub_1406874a0(this) * 1.25f;  // src: GUESS (medium) detection radius * 1.25

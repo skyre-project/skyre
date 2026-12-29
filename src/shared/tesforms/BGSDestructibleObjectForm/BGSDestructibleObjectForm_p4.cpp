@@ -191,7 +191,7 @@ extern "C" void ExtraDataList_SetObjectHealth(char* list, float v);  // 140170df
 extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" void* Destructible_QDestructibleObjects(void);  // 1401d6d50
-extern "C" bool sub_1401d6fb0(long long* self, int* key);  // 1401d6fb0
+extern "C" bool NiTMapBase_RemoveAt(long long* self, int* key);  // 1401d6fb0
 extern "C" int DAT_14219e55c;
 namespace {
 // Struct_1401d5820_sub10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -511,7 +511,7 @@ bool BGSDestructibleObjectForm::RemoveDestructibleObject(TESObjectREFR* self) {
     else
         key = BSUntypedPointerHandle_16_10_hNull;
     Struct_1401d5130* ctx = (Struct_1401d5130*)Destructible_QDestructibleObjects();  // src: GUESS (medium)
-    return sub_1401d6fb0((long long*)ctx, &key);
+    return NiTMapBase_RemoveAt((long long*)ctx, &key);
 }
 
 // sub_1401d5820  name: BGSDestructibleObjectForm::QueueFiles  // src: FO4_PDB (order: between 1401d5580 and 1401d6a60; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 573, here 656)
@@ -641,7 +641,7 @@ void BGSDestructibleObjectForm::SetSelfDamage(TESObjectREFR* self, unsigned int 
     if (mode)
         NiTMapBase_SetAt((long long*)ctx, &key, mode);
     else
-        sub_1401d6fb0((long long*)ctx, &key);
+        NiTMapBase_RemoveAt((long long*)ctx, &key);
 }
 
 // sub_1401d61a0  name: BGSDestructibleObjectForm::ClearDestruction  // src: LE_MAP (?ClearDestruction@BGSDestructibleObjectForm@@SAXPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -694,7 +694,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* self) {
         handle = BSUntypedPointerHandle_16_10_hNull;
     }
     Struct_1401d5130* world = (Struct_1401d5130*)Destructible_QDestructibleObjects();  // src: GUESS (low) (world/manager singleton)
-    sub_1401d6fb0((long long*)world, &handle);
+    NiTMapBase_RemoveAt((long long*)world, &handle);
     CombatThreatMap_RemoveThreat(((Struct_1401d61a0_DAT_143254a78*)pCombatManager)->unk28, self);
 }
 

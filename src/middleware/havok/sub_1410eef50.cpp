@@ -54,7 +54,7 @@ extern "C" float ComputePolyMeshVolume(const Vertices* vertices, const hkpConvex
 extern "C" hkpConvexVerticesShape* hkpConvexVerticesShape_ctor_3a870(void* memory, const StridedVertices* vertices, const Vertices* planes, float radius);  // 140c3a870: constructor
 extern "C" void hkpConvexVerticesShape_setConnectivity(hkpConvexVerticesShape* shape, hkpConvexVerticesConnectivity* connectivity, bool sortPlanes);  // 140c3b920: setConnectivity
 extern "C" BuildConfig* sub_1410ee610(BuildConfig* config);  // constructor
-extern "C" hkpConvexVerticesShape* sub_1410ee650(void* memory, const StridedVertices* vertices, const BuildConfig* config);  // constructor
+extern "C" hkpConvexVerticesShape* hkpConvexVerticesShape_ctor(void* memory, const StridedVertices* vertices, const BuildConfig* config);  // 1410ee650: constructor
 
 namespace {
 __forceinline hkMemoryAllocator* TemporaryHeap() { return (hkMemoryAllocator*)hkContainerTempAllocator_s_alloc; }
@@ -195,7 +195,7 @@ extern "C" hkpConvexVerticesShape* sub_1410eef50(hkpConvexVerticesShape* shape /
     const hkpConvexVerticesConnectivity* connectivity = shape->connectivity;
 
     LocalVertices vertices(shape->getNumCollisionSpheresImpl());
-    shape->sub_140c3abd0((char*)&vertices);
+    shape->getOriginalVertices((char*)&vertices);
     const int numVertices = vertices.size;
     TemporaryArray<VertexInfo> infos(numVertices);
     infos.size = numVertices;
@@ -329,7 +329,7 @@ extern "C" hkpConvexVerticesShape* sub_1410eef50(hkpConvexVerticesShape* shape /
         config.maxVertices = 0;
         void* memory = havok::AllocateObject<(int)sizeof(hkpConvexVerticesShape)>();
         const StridedVertices strided = {newVertices.items, newVertices.size, (int)sizeof(clib::hkVector4f)};
-        newShape = sub_1410ee650(memory, &strided, &config);
+        newShape = hkpConvexVerticesShape_ctor(memory, &strided, &config);
         if (newShape->numVertices < 3) {
             hkReferencedObject_RemoveReference(newShape);
             hkReferencedObject_RemoveReference(newConnectivity);

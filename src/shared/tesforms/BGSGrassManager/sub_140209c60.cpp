@@ -248,7 +248,7 @@ extern "C" void dtor_141741f50(void);
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSTScatterTable_u64_u64_InsertOrAssign_0a5a0(void* table, void* key, void* outEntry, void* allocNode);  // 14020a5a0
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" unsigned int sub_14020b970(char* self, void* a2, char* obj, char** out, void* a5);
 extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(long long param_1, long long* param_2, void** param_3, char param_4);  // 14020bd20
@@ -380,7 +380,7 @@ struct CloneProcess {
     }
     __forceinline ~CloneProcess() {
         BSTArrayBase_ClearAndDeallocate((char*)&map2);
-        sub_14020ade0((char*)&map1);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&map1);
     }
 };
 static_assert(offsetof(CloneProcess, map2) == 0x38, "CloneProcess layout");

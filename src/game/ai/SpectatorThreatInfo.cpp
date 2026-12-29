@@ -41,7 +41,7 @@ struct Struct_1407c0320_src {
 static_assert(sizeof(Struct_1407c0320_src) == 0x108, "Struct_1407c0320_src layout");
 }
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);  // 14017e4b0
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" void SpectatorThreatInfo_Update(void* self);  // 1407c0430
 extern "C" void TESObjectREFR_SetTargeted(TESForm* obj, bool b);  // 1402e4920
 extern "C" unsigned DAT_14219e55c;
@@ -119,9 +119,9 @@ long long SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(void* src__p) 
     dst->unk00 = handleId;
     dst->targetHandle = src->currentCombatTargetHandle;
     dstHandleRef = 0;
-    sub_14018ff80(dst, &dstHandleRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(dst, &dstHandleRef);
     dstAuxRef = 0;
-    sub_14018ff80(&dst->targetHandle, &dstAuxRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&dst->targetHandle, &dstAuxRef);
     heldA = (Struct_1407c0320_heldA*)dstHandleRef;
     dst->unk34 = dstHandleRef != 0;
     heldD = (Struct_1407c0320_heldD*)dstAuxRef;
@@ -159,9 +159,9 @@ void SpectatorThreatInfo::Update() {
     Struct_1407c0320* self = (Struct_1407c0320*)this;
     int level = 0;  // src: GUESS (medium) (raised to the enum-mapped level)
     HandleRef refA;  // src: GUESS (high) (first handle looked up via self+0)
-    sub_14018ff80(self, &refA.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(self, &refA.p);
     HandleRef refB;  // src: GUESS (high) (second handle looked up via self+4)
-    sub_14018ff80(&self->targetHandle, &refB.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->targetHandle, &refB.p);
 
     Actor* objA = (Actor*)(refA.p);  // src: GUESS (high) (object behind refA)
     unsigned long long tickCount;  // src: GUESS (medium) (GetTickCount result or cached tick)

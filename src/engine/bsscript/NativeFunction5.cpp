@@ -141,7 +141,7 @@ __forceinline unsigned int GetUInt(int* p /* src: GUESS (low) */) {
 }
 struct Variant_140a2dba0;
 extern "C" unsigned long long* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue(unsigned long long* out, TESObjectREFR* key, BSScript__Internal__VirtualMachine* iface);  // 140a29480
-extern "C" unsigned* sub_141490780(unsigned* typeCodePtr);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* typeCodePtr);  // 141490780
 extern "C" void* DAT_1433d3750;
 namespace {
 struct TempVar {
@@ -343,13 +343,13 @@ bool NativeFunction5::MarshallAndDispatch_StaticFunctionTag(void* ctx /* src: GU
         unsigned* var0 = (unsigned*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, nullptr, baseOffset);  // src: GUESS (medium)
         arg0 = 0;
         if (GetVarType_140a2dba0(var0) == 1) {
-            BSScript__Object* obj = (BSScript__Object*)*(char**)sub_141490780(var0);  // src: GUESS (medium)
+            BSScript__Object* obj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(var0);  // src: GUESS (medium)
             if (obj) {
                 SkyrimScript__HandlePolicy* policy = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
                 void** vtbl = *(void***)policy;  // src: GUESS (low)
                 void* typeInfo = obj->GetHandle();  // src: GUESS (medium)
                 if (((bool (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(policy, 0x5B, typeInfo)) {
-                    BSScript__Object* obj2 = (BSScript__Object*)*(char**)sub_141490780(var0);  // src: GUESS (medium)
+                    BSScript__Object* obj2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(var0);  // src: GUESS (medium)
                     if (obj2) {
                         void* handle = obj2->GetHandle();  // src: GUESS (medium)
                         SkyrimScript__HandlePolicy* policy2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
@@ -430,13 +430,13 @@ bool NativeFunction5::MarshallAndDispatch(void* unusedArg /* src: GUESS (low) */
         unsigned* argVar = (unsigned*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, nullptr, baseOffset);  // src: GUESS (medium)
         arg0 = 0;
         if (GetVarType_140a2ded0(argVar) == 1) {
-            Opaque_140a2ded0_obj* obj = (Opaque_140a2ded0_obj*)*(char**)sub_141490780(argVar);  // src: GUESS (medium)
+            Opaque_140a2ded0_obj* obj = (Opaque_140a2ded0_obj*)*(char**)BSScript_Variable_AsObjectReference(argVar);  // src: GUESS (medium)
             if (obj) {
                 SkyrimScript__HandlePolicy* policy = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
                 void** vtbl = *(void***)policy;  // src: GUESS (low)
                 Opaque_140a2ded0_typeInfo* typeInfo = (Opaque_140a2ded0_typeInfo*)((BSScript__Object*)obj)->GetHandle();  // src: GUESS (low)
                 if (((bool (*)(void*, unsigned, void*))vtbl[1])(BSScript_Object_pHandlePolicy, 0, typeInfo)) {
-                    Opaque_140a2ded0_obj2* obj2 = (Opaque_140a2ded0_obj2*)*(char**)sub_141490780(argVar);  // src: GUESS (medium)
+                    Opaque_140a2ded0_obj2* obj2 = (Opaque_140a2ded0_obj2*)*(char**)BSScript_Variable_AsObjectReference(argVar);  // src: GUESS (medium)
                     if (obj2) {
                         void* handle = ((BSScript__Object*)obj2)->GetHandle();  // src: GUESS (medium)
                         SkyrimScript__HandlePolicy* policy2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)

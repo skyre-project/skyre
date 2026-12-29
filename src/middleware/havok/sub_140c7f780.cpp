@@ -51,7 +51,7 @@ extern "C" hkpShapeCollectionAgent* sub_140c7f780(void* bodyA, void* bodyB, Stru
     }
     rec = (hkpShapeCollectionAgent*)tls_alloc(0x68);
     rec->memSizeAndFlags = 0x68;
-    rec->sub_140c8e460((void**)bodyB, (char*)bodyA, (char**)input, (char*)mgr);
+    rec->ctor((void**)bodyB, (char*)bodyA, (char**)input, (char*)mgr);
     *(void**)rec = DAT_141a1a088;
     return rec;
 tail50:

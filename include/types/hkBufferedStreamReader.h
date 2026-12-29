@@ -56,7 +56,7 @@ struct hkBufferedStreamReader : public hkStreamReader {
     hkBufferedStreamReader__Buffer buf;       // 18
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_140aac330(BShkbHkxDB__StreamAdaptor* s /* name src: FO4_PDB */, unsigned int bufSize /* name src: FO4_PDB */); // sub_140aac330
+    SKD_METHOD char* ctor(BShkbHkxDB__StreamAdaptor* s /* name src: FO4_PDB */, unsigned int bufSize /* name src: FO4_PDB */); // sub_140aac330
     SKD_METHOD uint64_t seek_140aac5c0();               // sub_140aac5c0
 };
 

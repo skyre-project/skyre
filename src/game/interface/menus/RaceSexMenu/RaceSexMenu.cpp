@@ -419,7 +419,7 @@ struct CallbackProcessor {
 };
 
 }
-extern "C" char sub_140cf9840(void*);
+extern "C" char BSInputManager_IsGamepadConnected(void*);  // 140cf9840
 extern "C" char* Actor_GetLookingAtLocation(void* a1, float* out3);  // 140692c20
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);  // 1401d6580
@@ -852,7 +852,7 @@ static_assert(sizeof(Struct_14096a1e0_group) == 0x28, "Struct_14096a1e0_group la
 }
 extern "C" long long sub_14096c340(RaceSexMenu* a1, unsigned int a2, unsigned int a3);
 extern "C" void TESNPC_CalculateBodyTintColor(TESNPC*, void*, void*, bool, bool);  // 1403bfe40
-extern "C" long long sub_14043d430(TESForm* a1, void* a2);
+extern "C" long long BSFaceGenUtils_UpdateBodyTintOnActor(TESForm* a1, void* a2);  // 14043d430
 extern "C" long long RaceSexMenu_OnTintingDataChanged(void*);  // 14096be70
 // 14096be70
 namespace {
@@ -1032,7 +1032,7 @@ struct Struct_1409713a0_cur {
 };
 static_assert(sizeof(Struct_1409713a0_cur) == 0x40, "Struct_1409713a0_cur layout");
 }
-extern "C" void* sub_140973930(TESForm* a1, int a2, int a3, int a4);
+extern "C" void* RaceSexMenu_FindNthEntryByByte_73930(TESForm* a1, int a2, int a3, int a4);  // 140973930
 extern "C" Struct_1403c86b0* TESNPC_FindTintLayerById(void* a1, unsigned short a2);
 namespace {
 struct PtrArr {
@@ -1929,7 +1929,7 @@ char RaceSexMenu::IsTargetValid(int* obj /* src: GUESS (medium) */) {
     if (kind != 1)
         return 0;
     // sub_140cf9840 is HasActiveInputDevice
-    return sub_140cf9840(g_Main_ctor_ptr) == 0;
+    return BSInputManager_IsGamepadConnected(g_Main_ctor_ptr) == 0;
 }
 
 // sub_14096b140  name: RaceSexMenu::ProcessThumbstick  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of MenuEventHandler; CommonLib's name; its number is 0x3: this build has two more slots here, the order follows from the event types the functions read)
@@ -2349,7 +2349,7 @@ void RaceSexMenu::ChangeTintingMask(FxDelegateArgs* self /* src: GUESS (medium) 
                 Struct_14075ceb0* tintMask = (Struct_14075ceb0*)((PlayerCharacter*)(*(char**)&g_pPlayer))->GetTintMask(key, 0);  // src: GUESS (medium)
                 TESNPC* npc = (TESNPC*)((TESActorBase * (*)(Actor * a)) Actor_GetActorBase)((Actor*)(*(char**)&g_pPlayer));  // src: GUESS (medium)
                 ((void (*)(char*, float*, char*, bool, char))TESNPC_CalculateBodyTintColor)((char*)npc, (float*)&out, (char*)tintMask, true, 0);
-                sub_14043d430((TESForm*)(*(char**)&g_pPlayer), &out);
+                BSFaceGenUtils_UpdateBodyTintOnActor((TESForm*)(*(char**)&g_pPlayer), &out);
             }
             RaceSexMenu_OnTintingDataChanged(owner);
             pageIdx = owner->sex;
@@ -2514,7 +2514,7 @@ void RaceSexMenu::FindTintIndex(TESNPC* a2, unsigned int a3, float* a4, float* a
     PlayerCharacter* g = g_pPlayer;
     TESForm* mgr = (TESForm*)(*(char**)&g->race);
     int idx0 = getRaceSexIndex((char*)g);
-    Struct_1409713a0_cur* cur = (Struct_1409713a0_cur*)sub_140973930(mgr, idx0, a3, 0);
+    Struct_1409713a0_cur* cur = (Struct_1409713a0_cur*)RaceSexMenu_FindNthEntryByByte_73930(mgr, idx0, a3, 0);
 
     int step = 1;
     while (cur) {

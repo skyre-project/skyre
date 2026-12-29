@@ -143,9 +143,9 @@ extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* reference, c
 extern "C" char NiMatrix3_ToEulerAnglesXYZ(const clib::NiMatrix3* rotation, float* x, float* y, float* z);  // 140eddc30: ToEulerAnglesXYZ
 extern "C" void bhkNiCollisionObject_ResetSim(NiAVObject* object, bool isEnabled);  // 14106b550: collision of the whole tree
 extern "C" void NiAVObject_Update(NiAVObject* object, const void* updateData);  // 140ee0930: NiAVObject::Update
-extern "C" hkpMotion* sub_140b4d460(hkpEntity* entity);  // the dynamic motion kept while it is keyframed
+extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(hkpEntity* entity);  // 140b4d460: the dynamic motion kept while it is keyframed
 extern "C" unsigned char* QuantizeFloatToByte(unsigned char* ufloat8, const float* value);  // 140aa4190
-extern "C" const bool* sub_140b4b240(hkpEntity* entity, bool* result);  // is active
+extern "C" const bool* hkpEntity_isActive(hkpEntity* entity, bool* result);  // 140b4b240: is active
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);  // 1402bee00
 extern "C" TESWorldSpace* TES_GetWorldSpace(TES* tes);  // 1401a2610
 extern "C" TESObjectCELL* TESDataHandler_GetCellFromWorldCoord(TESDataHandler* data, float x, float y, TESWorldSpace* world, bool create);  // 1401bb480
@@ -235,7 +235,7 @@ __forceinline void PutBackToStart(bhkNiCollisionObject* collision, TESObjectREFR
         return;
     float speed = 0.0f;
     if (hkpEntity* entity = static_cast<hkpEntity*>(collision->body->referencedObject)) {
-        const hkpMotion* kept = sub_140b4d460(entity);
+        const hkpMotion* kept = hkpRigidBody_getStoredDynamicMotion(entity);
         const hkpMotion* motion = kept ? kept : &entity->motion;
         speed = str_Empty_11[reinterpret_cast<const uint8_t&>(motion->motionState.maxLinearVelocity)];
     }
@@ -323,7 +323,7 @@ __forceinline bool IsAsleep(bhkNiCollisionObject* collision) {
         return false;
     hkpEntity* entity = static_cast<hkpEntity*>(body->referencedObject);
     bool isActive;
-    return !entity || !*sub_140b4b240(entity, &isActive);
+    return !entity || !*hkpEntity_isActive(entity, &isActive);
 }
 
 __forceinline bool MovesActor(bhkNiCollisionObject* collision) {

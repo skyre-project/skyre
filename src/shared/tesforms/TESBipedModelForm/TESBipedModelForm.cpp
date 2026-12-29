@@ -145,7 +145,7 @@ struct Struct_1401df680_bipedForm {
 };
 }
 extern "C" char DAT_1420db9f8[];
-extern "C" int sub_1403afeb0(char* self);
+extern "C" int TESActorBase_GetSex(char* self);  // 1403afeb0
 struct TESNPC;
 namespace {
 // Struct_1401df5b0_castResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -300,7 +300,7 @@ TESBipedModelForm* TESBipedModelForm::GetMessageIcon(TESForm* self, TESObjectREF
     TESForm* owner = refr->GetOwner();  // src: GUESS (medium)
     int slot = 0;  // src: GUESS (low)
     if (owner && owner->formType == FormType::kNPC)
-        slot = sub_1403afeb0((char*)owner);
+        slot = TESActorBase_GetSex((char*)owner);
     if (!(int)((long long (*)(char* const* self))BSFixedString_length)((char* const*)(&((Struct_1401df680_bipedForm_el*)bipedForm)[((long long)slot + 7)].unk00)) && slot == 1)
         slot = 0;
     return (TESBipedModelForm*)(((Struct_1401df680_bipedForm_el*)bipedForm)[((long long)slot + 7)].unk00);
@@ -318,7 +318,7 @@ TESBipedModelForm* TESBipedModelForm::GetIcon(TESForm* form /* src: GUESS (mediu
             TESForm* owner = ref->GetOwner();  // src: GUESS (medium) owner of the reference
             int slot = 0;  // src: GUESS (medium)
             if (owner && owner->formType == FormType::kNPC)
-                slot = ((int (*)(TESNPC* self))sub_1403afeb0)((TESNPC*)owner);  // src: GUESS (low)
+                slot = ((int (*)(TESNPC* self))TESActorBase_GetSex)((TESNPC*)owner);  // src: GUESS (low)
             if (!(int)((long long (*)(void* self))BSFixedString_length)(bipedBase + 0x10 * (slot + 8LL)) && slot == 1)
                 slot = 0;
             return (TESBipedModelForm*)(*(long long*)(bipedBase + 0x10 * (slot + 8LL)));
@@ -338,7 +338,7 @@ char* TESBipedModelForm::GetWorldTESModel_1401df810(TESForm* apObj /* name src: 
     if (apRef == 0) return (char*)&entry->worldModels[0];
     TESForm* owner = apRef->GetOwner();  // GetOwner of ref (src: GUESS (low))
     int idx = 0;  // src: GUESS (low)
-    if (owner != 0 && (char)owner->formType == 0x2b) idx = ((int (*)(TESNPC*))sub_1403afeb0)((TESNPC*)owner);  // src: GUESS (low)
+    if (owner != 0 && (char)owner->formType == 0x2b) idx = ((int (*)(TESNPC*))TESActorBase_GetSex)((TESNPC*)owner);  // src: GUESS (low)
     int check = ((long long (*)(void*))BSFixedString_length)((char*)&((Struct_1401df810_model_el*)(&entry->worldModels[0].model))[(long long)idx]);  // src: GUESS (low)
     if (check == 0 && idx == 1) idx = 0;
     return (char*)&((Struct_1401df810_worldModels_el*)(&entry->worldModels[0]))[(long long)idx];

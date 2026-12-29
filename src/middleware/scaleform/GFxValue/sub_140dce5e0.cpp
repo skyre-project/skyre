@@ -111,7 +111,7 @@ extern "C" void sub_140d6fd00(void* a1, double a2);
 extern "C" void sub_140d70770(void** a);
 extern "C" void GDoubleFormatter_Convert(void* a1);  // 140d71090
 extern "C" unsigned long long sub_140d729a0(char* a);
-extern "C" void* sub_140dcc5b0(void* a1, void* a2, void* a3, long long a4);
+extern "C" void* GHashSetBase_add(void* a1, void* a2, void* a3, long long a4);  // 140dcc5b0
 
 namespace {
 
@@ -224,7 +224,7 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* a1, const void*** a2, char* a
             long long* pair[2];
             pair[0] = (long long*)&objKey;
             pair[1] = (long long*)&objKey;
-            sub_140dcc5b0(&a1->unk08, &a1->unk08, pair, objPtr);
+            GHashSetBase_add(&a1->unk08, &a1->unk08, pair, objPtr);
             char* innerObj = (char*)&objKey->unk20;
             int kind = (*(int (**)(void*))(*(char**)innerObj + 0x10))(innerObj);
             void* sink = a1->unk18;

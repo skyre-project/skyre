@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140d0a930_rbx) == 0x10, "Struct_140d0a930_rbx layout
 }
 
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" unsigned long long* sub_140cff5f0(unsigned long long* param_1, unsigned long long* param_2);
+extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
 extern "C" void** GASStringManager_CreateStringNode_0a130(GASStringManager* p1, char* p2, unsigned long long p3);  // 140d0a130
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -52,7 +52,7 @@ extern "C" void sub_140d0a930(long long* self) {
     if (rbx->unk08 == nullptr) {
         unsigned long long sourceText, v8;
         void** r = GString_ctor_fc860((void**)&sourceText, (const char*)rbx->unk00);
-        sub_140cff5f0((unsigned long long*)r, &v8);
+        GString_ToLower((unsigned long long*)r, &v8);
         if (_InterlockedExchangeAdd(&((GString__DataDesc*)(sourceText & ~3ULL))->RefCount, -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(sourceText & ~3ULL));
         GASStringManager* rsi = (GASStringManager*)*(char**)((unsigned long long)rbx & ~0x7FFULL);

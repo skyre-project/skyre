@@ -171,11 +171,11 @@ struct hkpWorld : public hkReferencedObject {
     unsigned char _pad_421[0xF];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long* sub_140b54b70(long long* param_2, unsigned int param_3); // sub_140b54b70
+    SKD_METHOD long long* addEntity(long long* param_2, unsigned int param_3); // sub_140b54b70
     SKD_METHOD unsigned char* RemoveEntity(unsigned char* out, char* o); // sub_140b54d10
     SKD_METHOD char* AddPhantom(hkpWorldObject* ent);   // sub_140b56040
     SKD_METHOD void RemovePhantom(hkpWorldObject* ent); // sub_140b56640
-    SKD_METHOD void sub_140b56780(long long* ents, unsigned n); // sub_140b56780
+    SKD_METHOD void removePhantomBatch(long long* ents, unsigned n); // sub_140b56780
     SKD_METHOD unsigned long long* CastRay(void* input /* src: GUESS (medium) */, void* output /* src: GUESS (medium) */); // sub_140b598c0
     SKD_METHOD void* addConstraint(void* item__p);      // sub_140b55940
     SKD_METHOD void getPenetrations(void* a2__p, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4); // sub_140b5a960

@@ -94,7 +94,7 @@ struct Struct_1408da190_ctl {
 };
 static_assert(sizeof(Struct_1408da190_ctl) == 0x108, "Struct_1408da190_ctl layout");
 }
-extern "C" void sub_14018ff80(void*, long long*, ...);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, long long*, ...);  // 14018ff80
 extern "C" long long Pathing_MakePathingLocation_d71a0(long long, void*, long long);  // 1404d71a0
 extern "C" void BSPathingLocation_assign(void*, long long);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
@@ -126,7 +126,7 @@ typedef void (*VfRel)(void*);
 extern "C" void sub_1408da190(CombatPath* self /* src: GUESS (medium) */, Opaque_1408da190_param_2* param_2, Opaque_1408da190_param_3* param_3, Opaque_1408da190_param_4* param_4) {
     PathingLockData* pathJob = 0;  // src: GUESS (medium)
     Struct_1408da190_actorRef* actorRef = 0;  // src: GUESS (medium) -- smart-pointer result of the handle lookup
-    sub_14018ff80((long long*)self + 2, (long long*)&actorRef, (void*)param_3, (void*)param_4);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80((long long*)self + 2, (long long*)&actorRef, (void*)param_3, (void*)param_4);
     Struct_1408da190_actor* actor = (Struct_1408da190_actor*)actorRef;  // src: GUESS (medium)
     if (actorRef == 0)
         return;

@@ -68,7 +68,7 @@ extern "C" __int64 sub_1410a1d90(Struct_1410a1d90_a1* a1, unsigned int* a2) {
     hkMemoryAllocator* obj = tls->heap;
     hkCpuJobThreadPool* m = (hkCpuJobThreadPool*)obj->blockAlloc(0x340);
     m->memSizeAndFlags = 0x340;
-    a1->unk30 = m->sub_1410e4c90((char*)s.arr);
+    a1->unk30 = m->ctor((char*)s.arr);
     hkJobQueueHwSetup_ctor(&s.a);
     s.c = 0x14;
     s.a = 1;

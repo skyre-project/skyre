@@ -26,7 +26,7 @@ struct Variant;
 }
 extern "C" __int64 BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* a1);  // 1409fdef0
 extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag);
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 struct Struct_14149c7d0;
 namespace {
 struct Variant_1409fe750;
@@ -122,13 +122,13 @@ unsigned int NativeFunction2::MarshallAndDispatch_1409fe750(int* callTarget /* s
             typeId = isObjectType ? 0xB : 1;
         }
         if (typeId == 1) {
-            BSScript__Object* refHandle = (BSScript__Object*)*(char**)sub_141490780(stackVar);  // src: GUESS (medium)
+            BSScript__Object* refHandle = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(stackVar);  // src: GUESS (medium)
             if (refHandle) {
                 SkyrimScript__HandlePolicy* mgr = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
                 char* vtbl = *(char**)mgr;
                 void* handle = refHandle->GetHandle();  // src: GUESS (medium)
                 if ((*(unsigned char(__fastcall**)(void*, unsigned int, void*))(vtbl + 0x8))(BSScript_Object_pHandlePolicy, 0x3E, handle)) {
-                    BSScript__Object* refHandle2 = (BSScript__Object*)*(char**)sub_141490780(stackVar);  // src: GUESS (low)
+                    BSScript__Object* refHandle2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(stackVar);  // src: GUESS (low)
                     if (refHandle2) {
                         void* handle2 = refHandle2->GetHandle();  // src: GUESS (low)
                         SkyrimScript__HandlePolicy* mgr2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
@@ -300,11 +300,11 @@ unsigned int NativeFunction2::MarshallAndDispatch_BGSBaseAlias_ActorTESObjectREF
                 typeTag = 0xB;
         }
         if (typeTag == 1) {
-            BSScript__Object* ptrVal = (BSScript__Object*)(*(unsigned long long*)sub_141490780(valuePtr));  // src: GUESS (low)
+            BSScript__Object* ptrVal = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference(valuePtr));  // src: GUESS (low)
             if (ptrVal) {
                 void* obj = ptrVal->GetHandle();  // src: GUESS (low)
                 if (((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->HandleIsType(0x3e, (uint64_t)obj)) {
-                    BSScript__Object* ptrVal2 = (BSScript__Object*)(*(unsigned long long*)sub_141490780(valuePtr));  // src: GUESS (low)
+                    BSScript__Object* ptrVal2 = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference(valuePtr));  // src: GUESS (low)
                     if (ptrVal2) {
                         void* obj2 = ptrVal2->GetHandle();  // src: GUESS (low)
                         if (((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)obj2)) {
@@ -373,12 +373,12 @@ unsigned int NativeFunction2::SendScriptEvent(int* argList /* src: GUESS (low) *
                 varType = 0xB;
         }
         if (varType == 1) {
-            BSScript__Object* refHandle = (BSScript__Object*)(*(unsigned long long*)sub_141490780((unsigned*)varPtr));  // src: GUESS (medium)
+            BSScript__Object* refHandle = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)varPtr));  // src: GUESS (medium)
             if (refHandle) {
                 char* vtbl = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
                 void* refObj = refHandle->GetHandle();  // src: GUESS (medium)
                 if (((unsigned char (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x3e, refObj)) {
-                    BSScript__Object* refHandle2 = (BSScript__Object*)(*(unsigned long long*)sub_141490780((unsigned*)varPtr));  // src: GUESS (medium)
+                    BSScript__Object* refHandle2 = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)varPtr));  // src: GUESS (medium)
                     if (refHandle2) {
                         void* obj2 = refHandle2->GetHandle();  // src: GUESS (medium)
                         char* vtbl2 = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)

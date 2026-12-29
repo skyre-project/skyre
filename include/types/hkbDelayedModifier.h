@@ -71,8 +71,8 @@ struct hkbDelayedModifier : public hkbModifierWrapper {
     unsigned char _pad_65[0x3];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void sub_140b07620(char flags, void** childrenInfo); // sub_140b07620
-    SKD_METHOD void sub_140b07720(hkbContext* context /* src: FO4_PDB */, hkbGeneratorSyncInfo* syncInfo /* src: FO4_PDB */); // sub_140b07720
+    SKD_METHOD void getChildren_07620(char flags, void** childrenInfo); // sub_140b07620
+    SKD_METHOD void modifySyncInfo_07720(hkbContext* context /* src: FO4_PDB */, hkbGeneratorSyncInfo* syncInfo /* src: FO4_PDB */); // sub_140b07720
     SKD_METHOD void Update_140b075b0(char*** context, float timestep); // sub_140b075b0
     SKD_METHOD bool isChildActive();                    // sub_140b07770
 };

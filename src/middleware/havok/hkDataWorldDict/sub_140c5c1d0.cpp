@@ -56,7 +56,7 @@ extern "C" void* DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" char* hkDataClass_ctor(char* a, char* b);  // 140c5b3d0
 extern "C" void hkDataClass_dtor(void* a);  // 140c5b3e0
-extern "C" bool sub_140c5b3f0(void* a);
+extern "C" bool hkDataClass_isNull(void* a);  // 140c5b3f0
 extern "C" void* hkDataClass_getName(char* a);  // 140c5b400
 extern "C" int sub_140c5b410(char* a);
 extern "C" char* hkDataClass_getParent(char** a1, char* a2);  // 140c5b420
@@ -85,7 +85,7 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140c5c1d0(hkDataWorldDict* a1
     hkDataClass_getParent(&v33, (char*)&v21);
 
     hkDataClassImpl* v9;
-    if (sub_140c5b3f0(&v21)) {
+    if (hkDataClass_isNull(&v21)) {
         v26.f10 = nullptr;
     } else {
         v26.f10 = hkDataClass_getName((char*)&v21);

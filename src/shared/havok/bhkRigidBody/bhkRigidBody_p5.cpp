@@ -25,7 +25,7 @@ extern "C" __m128 DAT_14183dd50;
 extern "C" float DAT_141b5be64;
 extern "C" float DAT_141b5bdc4;
 extern "C" float DAT_1419ba8c0[];
-extern "C" char* sub_140b4d460(char* a);
+extern "C" char* hkpRigidBody_getStoredDynamicMotion(char* a);  // 140b4d460
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 namespace {
@@ -50,7 +50,7 @@ __forceinline float MaxVelocity(char* body, int motionOff, int bodyOff) {
     char* rb = *(char**)(body + 0x10);
     if (!rb)
         return 0.0f;
-    char* m = sub_140b4d460(rb);
+    char* m = hkpRigidBody_getStoredDynamicMotion(rb);
     if (m)
         return str_Empty_11[*(unsigned char*)(m + motionOff)];
     return str_Empty_11[*(unsigned char*)(rb + bodyOff)];

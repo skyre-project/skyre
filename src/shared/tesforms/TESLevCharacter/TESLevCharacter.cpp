@@ -41,9 +41,9 @@ extern "C" int DAT_14369ac98;
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
 extern "C" bool ContainerItemExtra_Load(char* a1, TESFile* a2);  // 140155d30
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" __int64 sub_1401e8790(char* a1);
+extern "C" __int64 LEVELED_OBJECT_dtor(char* a1);  // 1401e8790
 extern "C" void TESLeveledList_SetChanceNone(char* a, unsigned char b);  // 1401e88a0
-extern "C" char* sub_1401e8a60(char* a1, unsigned short a2, unsigned short a3, long long a4, long long a5);
+extern "C" char* TESLeveledList_AddLeveledObject(char* a1, unsigned short a2, unsigned short a3, long long a4, long long a5);  // 1401e8a60
 extern "C" void LEVELED_OBJECT_ctor(char* a1);  // 1401ea700
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" bool TESModelTextureSwap_UnpackTextureSwapChunkData(TESModelTextureSwap* reg, unsigned* blob, unsigned size, unsigned version);  // 1401ecdc0
@@ -78,7 +78,7 @@ struct LeveledEntry {
         LEVELED_OBJECT_ctor((char*)this);
     }
     __forceinline ~LeveledEntry() {
-        sub_1401e8790((char*)this);
+        LEVELED_OBJECT_dtor((char*)this);
     }
     static __forceinline void* operator new[](size_t size) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -218,7 +218,7 @@ bool TESLevCharacter::Load(TESFile* mod) {
                     lvlo.formid = _byteswap_ulong(lvlo.formid);
                     lvlo.count = _rotr16(lvlo.count, 8);
                 }
-                TESLevCharacter_Load_plastload = ::sub_1401e8a60((char*)&static_cast<TESLeveledList&>(*this), lvlo.level, lvlo.count, lvlo.formid, 0);
+                TESLevCharacter_Load_plastload = ::TESLeveledList_AddLeveledObject((char*)&static_cast<TESLeveledList&>(*this), lvlo.level, lvlo.count, lvlo.formid, 0);
             } else if (sig2 == 0x54434C4C) {
                 unsigned char count = 0;  // src: GUESS (medium) entry count
                 mod->ReadData(&count, 1);

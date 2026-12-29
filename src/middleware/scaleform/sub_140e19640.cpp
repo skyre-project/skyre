@@ -31,7 +31,7 @@ constexpr int kMaxRanges = 5;
 
 extern "C" void GString_ctor_fc9d0(gfx::String* self);  // 140cfc9d0: an empty GString
 extern "C" void GString_AppendString_fdd30(gfx::String* self, const char* text, long long size);  // 140cfdd30: GString::AppendString
-extern "C" void sub_140d70350(MessageFormat* format, const FormatSink* sink);  // GMsgFormat::GMsgFormat
+extern "C" void GMsgFormat_ctor(MessageFormat* format, const FormatSink* sink);  // 140d70350: GMsgFormat::GMsgFormat
 extern "C" void GMsgFormat_Parse(MessageFormat* format, const char* text);  // 140d73800: GMsgFormat::Parse
 extern "C" unsigned GMsgFormat_FormatD1_unsigned_short(MessageFormat* format, const unsigned short* value);  // 140e16400: GMsgFormat::FormatD1<unsigned short>
 extern "C" void GMsgFormat_FinishFormatD(MessageFormat* format);  // 140d71e70: GMsgFormat::FinishFormatD
@@ -43,7 +43,7 @@ namespace {
 __forceinline void AppendRange(gfx::String* result, char (&text)[kTextSize], int written, const unsigned short* first, const unsigned short* last) {
     const FormatSink sink = {kSinkBuffer, text, kTextSize};
     MessageFormat format;
-    sub_140d70350(&format, &sink);
+    GMsgFormat_ctor(&format, &sink);
     if (last) {
         GMsgFormat_Parse(&format, "0x{0:x}-0x{1:x}");
         GMsgFormat_FormatD1_unsigned_short(&format, first);

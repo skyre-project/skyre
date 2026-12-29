@@ -28,7 +28,7 @@ struct SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char WriteFlagIfMatching(char* stream /* src: GUESS (low) */); // sub_140a23420
-    SKD_METHOD unsigned int sub_140a23590(char* reader /* src: GUESS (medium) */); // sub_140a23590
+    SKD_METHOD unsigned int Load(char* reader /* src: GUESS (medium) */); // sub_140a23590
     SKD_METHOD SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor* Destruct_140a28d50(char flags /* src: GUESS (low) */); // sub_140a28d50
 };
 

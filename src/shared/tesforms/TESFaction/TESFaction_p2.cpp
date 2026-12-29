@@ -19,7 +19,7 @@ void TESFileChunkBuffer_dtor(void* p);
 long long BGSLocalizedString_LoadChunk(char* out, char* file);
 unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);
 void TESFile_GetChunkData(char* a, char* b);
-void* sub_1401f3420(char* a1, const char* a2);
+void* TESTexture_SetTextureName(char* a1, const char* a2);
 void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);
 void TESFullName_LoadFullNameChunk(char* self, char* rec);
 void* MemoryManager_Allocate_0b9f0(unsigned long long size);
@@ -234,7 +234,7 @@ bool TESFaction::Load(TESFile* file /* src: COMMONLIB */) {
             if (rank) {
                 const TextBuffer path(file);
                 TESFile_GetChunkData((char*)file, path.text);
-                sub_1401f3420((char*)rank->insignia, path.text);
+                TESTexture_SetTextureName((char*)rank->insignia, path.text);
             }
             break;
         }

@@ -78,7 +78,7 @@ struct ConcreteObjectFormFactory : public ConcreteFormFactory {
     SKD_METHOD ConcreteObjectFormFactory* DeletingDtor_BGSArtObject(unsigned int flags /* src: GUESS (high) */); // sub_14025cd30
     SKD_METHOD ConcreteObjectFormFactory* DeletingDtor_TESCombatStyle(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140269900
     SKD_METHOD ConcreteObjectFormFactory* DeletingDtor_TESObjectANIO(unsigned int flags /* src: GUESS (high) */); // sub_14027b5c0
-    SKD_METHOD ConcreteObjectFormFactory* sub_1402b6720(unsigned char flags); // sub_1402b6720
+    SKD_METHOD ConcreteObjectFormFactory* dtor(unsigned char flags); // sub_1402b6720
     SKD_METHOD ConcreteObjectFormFactory* DeletingDtor_BGSCollisionLayer(unsigned int flags /* src: GUESS (medium) */); // sub_14031a280
     SKD_METHOD ConcreteObjectFormFactory* ConcreteFormFactory_14031b460(char freeOnFail /* src: GUESS (low) */); // sub_14031b460
     SKD_METHOD ConcreteObjectFormFactory* DeletingDtor_BGSListForm(unsigned int flags /* src: GUESS (high) */); // sub_14031fb60
@@ -88,7 +88,7 @@ struct ConcreteObjectFormFactory : public ConcreteFormFactory {
     SKD_METHOD ConcreteObjectFormFactory* DeletingDtor_TESGlobal(unsigned int flags /* src: GUESS (medium) */); // sub_1403408c0
     SKD_METHOD ConcreteObjectFormFactory* Destruct_140340d70(char flags /* src: GUESS (low) */); // sub_140340d70
     SKD_METHOD ConcreteObjectFormFactory* Destruct_1403914c0(char flags /* src: GUESS (low) */); // sub_1403914c0
-    SKD_METHOD ConcreteObjectFormFactory* sub_140391ef0(char flags /* src: GUESS (medium) */); // sub_140391ef0
+    SKD_METHOD ConcreteObjectFormFactory* dtor_91ef0(char flags /* src: GUESS (medium) */); // sub_140391ef0
     SKD_METHOD ConcreteObjectFormFactory* Destruct_1403892b0(char freeFlag /* src: GUESS (medium) */); // sub_1403892b0
     SKD_METHOD ConcreteObjectFormFactory* ConcreteFormFactory(unsigned char flags /* src: GUESS (medium) */); // sub_14038f2f0
     SKD_METHOD ConcreteObjectFormFactory* DeletingDtor_BGSHeadPart(unsigned int flags /* src: GUESS (medium) */); // sub_14038fed0

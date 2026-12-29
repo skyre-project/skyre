@@ -21,7 +21,7 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, vo
 extern "C" void BSTArrayBase_Resize_05c70(void* a, void* unused, long long n);  // 140905c70
 extern "C" long long ReleaseGFxValueArray(void* a1, long long a2);  // 140905220
 extern "C" void* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" void ItemList_AddCategories(char* a1, const char* a2, bool a3);  // 1409404e0
 extern "C" long long FxValue_AssignAndInvokeCall(void* ctx, int* val, Provider* prov);  // 14117a9d0
 extern "C" void* vtbl_14196f3b0;
@@ -229,7 +229,7 @@ void GiftMenu::SetCategoriesList() {
     } else {
         // Resolve the referenced object; RefGuard releases it at scope exit
         char* smartRef = 0;  // src: GUESS (medium)
-        sub_14018ff80(&GiftMenu_hSourceRef, &smartRef);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&GiftMenu_hSourceRef, &smartRef);
         RefGuard guard(smartRef);  // src: GUESS (medium)
         const char* displayName = (const char*)((TESObjectREFR*)smartRef)->GetDisplayFullName();  // src: GUESS (medium)
         ItemList_AddCategories((char*)&args, displayName, true);
@@ -245,7 +245,7 @@ void GiftMenu::BindTargetInventoryChanges() {
     // reset the item list before rebinding it to the handle target
     ItemList_ClearItems(this->itemList);
     TESObjectREFR* out = nullptr;  // src: GUESS (medium)
-    sub_14018ff80(&(GiftMenu_hSourceRef), &out);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&(GiftMenu_hSourceRef), &out);
     RefGuard_140930840 g;  // src: GUESS (low)
     TESObjectREFR* refTarget = out;  // src: GUESS (medium)
     g.p = (char*)refTarget;
@@ -264,7 +264,7 @@ void GiftMenu::UpdatePlayerInfo() {
     if ((*(unsigned*)&GiftMenu_hSourceRef) == (*(unsigned*)&hPlayer))
         handle = &DAT_14325668C;
     handleRef = 0;
-    sub_14018ff80(handle, &handleRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &handleRef);
     Provider* provider;  // src: GUESS (low)
     ((void (*)(void* ctx, void* val, Provider* prov, void* unused))FxValue_AssignAndInvokeCall)(self->uiMovie, "UpdatePlayerInfo", (Provider*)&guard, provider);
     if (handleRef) {

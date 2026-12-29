@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140665890_node) == 0x10, "Struct_140665890_node layo
 }
 
 extern "C" BSXFlags* NiObjectNET_GetTypedExtraData(NiNode* p);  // 140fd2f90
-extern "C" unsigned char* sub_140b4b240(hkpEntity* p, void* out);
+extern "C" unsigned char* hkpEntity_isActive(hkpEntity* p, void* out);  // 140b4b240
 extern "C" char DAT_143337678[];
 
 extern "C" unsigned int sub_140665890(NiNode* self) {
@@ -75,7 +75,7 @@ extern "C" unsigned int sub_140665890(NiNode* self) {
             if (match) {
                 hkpEntity* entry = (hkpEntity*)*(void**)&((bhkRefObject*)match)->referencedObject;  // src: GUESS (low) entry tested by the final flag check
                 if (entry) {
-                    if (*(char*)sub_140b4b240(entry, &outObj))
+                    if (*(char*)hkpEntity_isActive(entry, &outObj))
                         return 1;
                 }
             }

@@ -34,7 +34,7 @@ struct Struct_1408bc2d0_oldRef {
 };
 static_assert(sizeof(Struct_1408bc2d0_oldRef) == 0xC, "Struct_1408bc2d0_oldRef layout");
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408bc1b0  name: CombatBehaviorFollowPath::CombatBehaviorFollowPath  // src: FO4_PDB (order: between 1408bac00 and 1408bcc40; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 25, here 25)
 // sub_1408bc1b0: smart pointer copy constructor (increments refcount at +0x8)
@@ -54,7 +54,7 @@ void** CombatBehaviorFollowPath::Construct_1408bc1b0(void* volatile* src) {
 void* CombatBehaviorFollowPath::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (low) */) {
     SKD_FN(1408bc2d0);
     Struct_1408bc2d0_slot* slot /* src: GUESS (medium) */ = (Struct_1408bc2d0_slot*)this;
-    CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_1408bc2d0_oldRef* oldRef = (Struct_1408bc2d0_oldRef*)slot->unk00;  // src: GUESS (medium)
     if (slot->unk00 != newRef) {
         // Take a new reference before dropping the old one.

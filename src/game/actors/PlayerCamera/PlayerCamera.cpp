@@ -432,7 +432,7 @@ __forceinline void assignState(void** slot, NiRefObject* p) {
 }
 
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" bool PlayerControls_IsPOVSwitchAllowed(void* self);  // 1407ae030
 extern "C" long long ThirdPersonState_UpdateTranslation_fd9d0(char* state /* src: GUESS (low) */);  // 1408fd9d0
@@ -889,7 +889,7 @@ void PlayerCamera::Update() {
 
     RefGuard ref1;
     this->isProcessed = false;
-    if (sub_14018ff80(&this->cameraTarget, &ref1.p)) {
+    if (BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, &ref1.p)) {
         if (bForceAutoVanityMode_Camera && this->currentState != this->cameraStates[1] && PlayerControls_IsPOVSwitchAllowed(PlayerControls_pInstance)) {
             this->PushState(1);
         }
@@ -937,7 +937,7 @@ void PlayerCamera::Update() {
 
         {
             RefGuard ref2;
-            bool ok = sub_14018ff80(&this->cameraTarget, &ref2.p);
+            bool ok = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, &ref2.p);
             Actor* obj2 = (Actor*)ref2.p;
             if (ok) {
                 Struct_1408f8680_stateB8* stateB8 = (Struct_1408f8680_stateB8*)this->cameraStates[0];
@@ -1174,7 +1174,7 @@ bool PlayerCamera::ApplyCameraCaster(float* a2, bool a3) {
     RefPtr h1;
     bool res = false;
     char* p1_raw = nullptr;
-    if (sub_14018ff80(&this->cameraTarget, &p1_raw)) {
+    if (BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, &p1_raw)) {
         h1.p = p1_raw;
         TESCameraState* state = this->currentState;
         if ((char*)state != (char*)this->cameraStates[6]) {
@@ -1343,7 +1343,7 @@ bool PlayerCamera::ApplyCameraCaster(float* a2, bool a3) {
             RefPtr h2;
             unsigned* h_slot = &this->objectFadeHandle;
             char* p2_raw = nullptr;
-            sub_14018ff80(h_slot, &p2_raw);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(h_slot, &p2_raw);
             h2.p = p2_raw;
 
             Struct_1408fa5d0_v46* v46 = (Struct_1408fa5d0_v46*)h2.p;

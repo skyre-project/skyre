@@ -63,11 +63,11 @@ extern "C" float crt_cosf(float);  // 1415a98e8
 extern "C" float sub_14120f6f0(float, void*);
 extern "C" float sub_14120f780(float a, char* b);
 extern "C" float sub_14120f7a0(float a, char* b);
-extern "C" float sub_1411d6c80(char* a1, float a2);
+extern "C" float IMovementState_DenormalizeAcceleration(char* a1, float a2);  // 1411d6c80
 extern "C" unsigned char sub_14120eb60(char* a);
 extern "C" bool BSPathingFaceTarget_HasFaceTarget(char* a);  // 1412442c0
-extern "C" float sub_1411d6ba0(void* self /* src: GUESS (low) */, float speed /* src: GUESS (low) */);
-extern "C" float sub_1411d6d60(void* self /* src: GUESS (low) */, float speed /* src: GUESS (low) */);
+extern "C" float IMovementState_DenormalizeRotationSpeed(void* self /* src: GUESS (low) */, float speed /* src: GUESS (low) */);  // 1411d6ba0
+extern "C" float IMovementState_DenormalizeTurnWhileMovingSpeed(void* self /* src: GUESS (low) */, float speed /* src: GUESS (low) */);  // 1411d6d60
 namespace {
 // Struct_1411d5f80_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d5f80_vtbl {
@@ -369,7 +369,7 @@ float IMovementState::DenormalizeTurnWhileMovingSpeed(float a) {
 // sub_141226ed0: movement-speed limits: a1 (vtable query object) fills a 0x2c-byte limits record, a2 (vtable scaler)
 // supplies two factors; writes *a5, *a6, *a7 and returns a7. The final scale is a2's vslot 0x20 result times
 // max(|a1 vslot 0x30|, limit) -- NOT a1's value (the call result stays live in xmm0).
-float* IMovementState::sub_141226ed0(MovementParameters* scaler /* src: GUESS (medium) */, char* owner /* src: GUESS (medium) */, Struct_141226ed0* actor /* src: GUESS (medium) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */, float* outC /* src: GUESS (low) */) {
+float* IMovementState::ComputeAccelerationDeceleration(MovementParameters* scaler /* src: GUESS (medium) */, char* owner /* src: GUESS (medium) */, Struct_141226ed0* actor /* src: GUESS (medium) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */, float* outC /* src: GUESS (low) */) {
     SKD_FN(141226ed0);
     float limits[12];  // src: GUESS (medium) limits record, zeroed before the query fills it
     for (int i = 0; i < 5; ++i)  // src: GUESS (high) loop index over the zeroed qwords
@@ -380,9 +380,9 @@ float* IMovementState::sub_141226ed0(MovementParameters* scaler /* src: GUESS (m
     float base = scale;  // src: GUESS (medium) kept for the scaler multiply below
     if (!(scale > limits[5])) {
         float t = ((float (*)(void*))(*(MovementParameters_vtbl**)(scaler))->GetAcceleration)(scaler);  // src: GUESS (low)
-        *outA = ::sub_1411d6c80((char*)this, t);
+        *outA = ::IMovementState_DenormalizeAcceleration((char*)this, t);
         float u = ((float (*)(void*))(*(MovementParameters_vtbl**)(scaler))->GetDeceleration)(scaler);  // src: GUESS (low)
-        scale = ::sub_1411d6c80((char*)this, u);
+        scale = ::IMovementState_DenormalizeAcceleration((char*)this, u);
     } else {
         *outA = ((float (*)(void*))(*(MovementParameters_vtbl**)(scaler))->GetAcceleration)(scaler)*base;
         scale = ((float (*)(void*))(*(MovementParameters_vtbl**)(scaler))->GetDeceleration)(scaler)*base;
@@ -432,14 +432,14 @@ float* IMovementState::ComputeMovementSpeedLimit(MovementParameters* speedSrc /*
     bool useScaled = (5.0f > threshold->unk0C) || (probeHit && hasLimits);  // src: GUESS (medium)
     if (useScaled) {
         float rawSpeed = ((float (*)(void*))(*(MovementParameters_vtbl**)(speedSrc))->GetMaxRotationSpeed)(speedSrc);  // src: GUESS (low)
-        float scaled = ::sub_1411d6ba0(this, rawSpeed);  // src: GUESS (medium)
+        float scaled = ::IMovementState_DenormalizeRotationSpeed(this, rawSpeed);  // src: GUESS (medium)
         float limited = (scaled < limits[8]) ? scaled : limits[8];  // src: GUESS (medium)
         *outScaled = scaled;
         *outLimited = limited;
         return outLimited;  // src: GUESS (low)
     } else {
         float fallbackSpeed = ((float (*)(void*))(*(MovementParameters_vtbl**)(speedSrc))->GetMaxRotationSpeed)(speedSrc);  // src: GUESS (low)
-        float fallbackScaled = ::sub_1411d6d60(this, fallbackSpeed);  // src: GUESS (low)
+        float fallbackScaled = ::IMovementState_DenormalizeTurnWhileMovingSpeed(this, fallbackSpeed);  // src: GUESS (low)
         *outScaled = fallbackScaled;
         *outLimited = 0.0f;
         return outLimited;  // src: GUESS (low)

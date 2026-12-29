@@ -295,7 +295,7 @@ extern "C" void BSTScatterTable_u64_u64_InsertOrAssign_f3a60(void* a, void* b, v
 extern "C" void TESTopicInfo_Erase(void* a, void* b);  // 1403f5850
 struct ConditionEvalContext;
 struct TESCondition;
-extern "C" Struct_1403ba390* sub_1404a6660(Struct_1403ba390* self, Actor* first, Actor* second, TESPackage* package);
+extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(Struct_1403ba390* self, Actor* first, Actor* second, TESPackage* package);  // 1404a6660
 extern "C" char vtbl_141863be8[];
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" MemoryManager DAT_14369a810;
@@ -526,8 +526,8 @@ struct LockGuard_1405ed570 {
 }
 // Opaque_1403f4800_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403f4800_ctx;
-extern "C" void BSTArray_PushPointer(void* self, void* elem);
-extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int idx, int a, int b, int c);
+extern "C" void BSTArray_PushPointer(void* self, void* elem);  // 1403f4690
+extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int idx, int a, int b, int c);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 namespace {
 // Spin-lock guard: recursive via owner thread id and a depth counter.
@@ -653,7 +653,7 @@ long long TESTopicInfo::GetFavorSkillBonus() {
 // sub_1403f2930  name: BSTHashMap_Find  // src: GUESS (confidence: medium) (hashes 64-bit key, masks power-of-two bucket count, walks chain, returns value or 0)
 // sub_1403f2930 -- global hash-map lookup (buckets DAT_14209e008, count DAT_14209dfec, end DAT_14209dff8, 0x18-byte nodes {key,val,next}); returns the value for `key` or 0.
 // body: MUDCRAB (skyrim_shared/dialogue/TESTopicInfo_3f2930.cpp)
-BGSSoundOutput* TESTopicInfo::sub_1403f2930() {
+BGSSoundOutput* TESTopicInfo::BSTHashMap_Find() {
     SKD_FN(1403f2930);
     BGSSoundOutput* result = 0;  // src: GUESS (medium) (value returned on miss) [retyped result -> BGSSoundOutput: GUESS (confidence: low), read off the code]
     const void* key = this;
@@ -712,7 +712,7 @@ char TESTopicInfo::CheckConditions(Actor* arg2 /* src: GUESS (low) */, Actor* ar
         return 0;
     alignas(8) char condParams[0x40];  // ConditionCheckParams: ctor sub_1404a6660 writes to +0x38 (retail room 0x40)
     char result = 0;  // src: GUESS (medium) (default result when no condition path passes)
-    sub_1404a6660((Struct_1403ba390*)condParams, arg2, arg3, (TESPackage*)this->parentTopic->ownerQuest);
+    ConditionCheckParams_ctor_a6660((Struct_1403ba390*)condParams, arg2, arg3, (TESPackage*)this->parentTopic->ownerQuest);
     Struct_1403f2a70_target* target = (Struct_1403f2a70_target*)((Struct_1403f2a70_condParams*)condParams)->unk10;  // src: GUESS (low) (owner pointer stored in params at +0x10)
     if (!target || ((TESCondition*)&target->unk108)->IsTrue((ConditionEvalContext*)condParams))
         return ((TESCondition*)&this->objConditions)->IsTrue((ConditionEvalContext*)condParams);
@@ -727,7 +727,7 @@ bool TESTopicInfo::EvaluateConditions(char* pout /* src: GUESS (low) */, Actor* 
     if (((*(unsigned char*)&this->data >> 2) & 1) && *(char*)&this->saidOnce != 0) return false;
     bool matched = false;  // src: GUESS (medium)
     alignas(16) char checkParams[0x40];  // src: GUESS (medium) ConditionCheckParams: ctor sub_1404a6660 writes to +0x38 (retail room 0x40)
-    sub_1404a6660((Struct_1403ba390*)checkParams, a, b, (TESPackage*)this->parentTopic->ownerQuest);
+    ConditionCheckParams_ctor_a6660((Struct_1403ba390*)checkParams, a, b, (TESPackage*)this->parentTopic->ownerQuest);
     Struct_1403f2b00_parentCtx* parentCtx = (Struct_1403f2b00_parentCtx*)((Struct_1403f2a70_condParams*)checkParams)->unk10;  // src: GUESS (low)
     if (parentCtx == 0 || ((TESCondition*)&parentCtx->unk108)->IsTrue((ConditionEvalContext*)checkParams)) matched = ((TESCondition*)&this->objConditions)->IsTrue((ConditionEvalContext*)checkParams);  // src: GUESS (low)
     *pout = checkParams[0x28];

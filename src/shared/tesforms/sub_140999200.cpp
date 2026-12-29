@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140999200_record) == 0x38, "Struct_140999200_record 
 }
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);  // 140301090
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void UpdateTaggedString(const void* self, const char* s);  // 14020d150
@@ -61,7 +61,7 @@ struct RelGuard {
 extern "C" char* sub_140999200(Struct_140999200_record* record /* src: GUESS (medium) */, unsigned* nameId /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, int kind /* src: GUESS (low) */, char* name /* src: GUESS (medium) */) {
     record->unk00 = 0;
     record->unk08 = *nameId;
-    sub_14020d030(&record->unk10);  // src: GUESS (low)
+    BGSLocalizedString_ctor(&record->unk10);  // src: GUESS (low)
     record->unk18 = flags;
     record->unk1C = kind;
     record->unk20 = 0xFFFFFFFFu;

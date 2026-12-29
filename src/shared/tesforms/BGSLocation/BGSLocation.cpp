@@ -263,7 +263,7 @@ struct Struct_1403dd210_cfg {
 static_assert(sizeof(Struct_1403dd210_cfg) == 0x20, "Struct_1403dd210_cfg layout");
 }
 extern "C" long long* TESForm_ctor(long long* self);  // 1401e3020
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" char* BGSKeywordForm_ctor(char* a);  // 1401d85e0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -288,7 +288,7 @@ struct BaseTESFullName {
     char* str;
     __forceinline BaseTESFullName() {
         vtbl = vtbl_1417e1430;
-        sub_14020d030(&str);
+        BGSLocalizedString_ctor(&str);
     }
     __forceinline ~BaseTESFullName() { BSFixedString_Release((clib::BSFixedString*)&str); }
 };

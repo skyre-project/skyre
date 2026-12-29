@@ -106,7 +106,7 @@ extern "C" float DAT_14331c65c;
 extern "C" char sub_1407af690(void* a, void* b);
 extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
 extern "C" void PlayerCharacter_Show1stPerson(PlayerCharacter* self, unsigned char open);  // 140748d10
-extern "C" bool sub_140cf9840(char* a1);
+extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
 extern "C" float* PlayerCamera_ApplyCameraShake(char* self, float* out, float* in);  // 1408fa2b0
@@ -179,7 +179,7 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
 extern "C" void NiQuaternion_FromEulerAnglesXYZ(float* q, float a, float b, float c);  // 140ef9110
-extern "C" void BSFixedString_Release(void*);
+extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" char DAT_1418ecc08[];
 extern "C" char DAT_1418ecc90[];
 extern "C" char DAT_1418ecbc8[];
@@ -297,7 +297,7 @@ void ThirdPersonState::Update() {
     if (*(unsigned char*)&(PlayerControls_pInstance)->data.fovSlideMode || *(unsigned char*)&this->toggleAnimCam) {
         PlayerControls* playerBase;  // src: GUESS (medium)
         float* axisVec;  // src: GUESS (low)
-        if (sub_140cf9840(g_Main_ctor_ptr) && !*(unsigned char*)&this->toggleAnimCam) {
+        if (BSInputManager_IsGamepadConnected(g_Main_ctor_ptr) && !*(unsigned char*)&this->toggleAnimCam) {
             playerBase = PlayerControls_pInstance;
             axisVec = (float*)&playerBase->data;
         } else {

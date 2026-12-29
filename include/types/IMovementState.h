@@ -76,7 +76,7 @@ struct IMovementState : public IMovementInterface {
     SKD_METHOD float DenormalizeRotationSpeed(float value /* src: GUESS (low) */); // sub_1411d6ba0
     SKD_METHOD float DenormalizeAcceleration(float value /* src: GUESS (low) */); // sub_1411d6c80
     SKD_METHOD float DenormalizeTurnWhileMovingSpeed(float a); // sub_1411d6d60
-    SKD_METHOD float* sub_141226ed0(MovementParameters* scaler /* src: GUESS (medium) */, char* owner /* src: GUESS (medium) */, Struct_141226ed0* actor /* src: GUESS (medium) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */, float* outC /* src: GUESS (low) */); // sub_141226ed0
+    SKD_METHOD float* ComputeAccelerationDeceleration(MovementParameters* scaler /* src: GUESS (medium) */, char* owner /* src: GUESS (medium) */, Struct_141226ed0* actor /* src: GUESS (medium) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */, float* outC /* src: GUESS (low) */); // sub_141226ed0
     SKD_METHOD float* ComputeMovementSpeedLimit(MovementParameters* speedSrc /* src: GUESS (low) */, char* probe /* src: GUESS (medium) */, Struct_141227060* threshold /* src: GUESS (low) */, float* outLimited /* src: GUESS (medium) */, float* outScaled /* src: GUESS (medium) */); // sub_141227060
     SKD_METHOD long long GetDirectionVector(long long ctx /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */); // sub_1411d5f80
     SKD_METHOD float GetMaxSpeed();                     // sub_1411d67b0

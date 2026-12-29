@@ -154,7 +154,7 @@ extern "C" void sub_140af71c0(hkbStateMachine* self, Struct_140c40020* ctx, Ref*
                 findState(clone, lookup((char*)self, (char*)graph, ref->fromState, ref->transition, ref->smId)->toStateId);
         }
     }
-    self->sub_140af8b20((long long*)ctx, ref->toStateId);
+    self->setSyncVariable((long long*)ctx, ref->toStateId);
     int toState;
     bool viaTransition;
     if (!lookup((char*)self, (char*)graph, ref->fromState2, ref->transition2, ref->smId2)->effect) {

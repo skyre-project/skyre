@@ -832,7 +832,7 @@ extern "C" float NiPoint3_GetZAngleFromVector(float*);  // 140edbdc0
 extern "C" float NormalizeAngle_40620(float);  // 140340620
 extern "C" char* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" void ActionInput_ctor(void*, int, void*, void*, void*);  // 1401f3a20
-extern "C" void sub_14023fea0(void*);
+extern "C" void ActionOutput_ctor(void*);  // 14023fea0
 extern "C" bool TESActionData_Process(void*);  // 14078db80
 extern "C" void sub_1407286f0(void*);
 extern "C" void ActionInput_dtor_f3900(void*);  // 1401f3900
@@ -845,7 +845,7 @@ struct ActionData {
     int f58;
     ActionData(void* actor, void* target) {
         ActionInput_ctor(this, 2, actor, target, 0);
-        sub_14023fea0(sub28);
+        ActionOutput_ctor(sub28);
         f58 = 0;
         vtbl = vtbl_1418058f8;
     }
@@ -859,9 +859,9 @@ struct ActionData {
 typedef void* (*VFn0)(void*);
 typedef float (*VFnF)(void*, int);
 }
-extern "C" void sub_1406ea000();
-extern "C" void sub_1406fe0b0();
-extern "C" void sub_1406f7190();
+extern "C" void AIProcess_TestByte136Flag8();  // 1406ea000
+extern "C" void AIProcess_FadeOut();  // 1406fe0b0
+extern "C" void AIProcess_ContinuingPackageforPC();  // 1406f7190
 extern "C" char DAT_14209eed0[];
 
 // sub_140736190  name: Actor::LookupObjectByFormattedName  // src: GUESS (confidence: low) (builds a temporary BSFixedString from str, looks it up on obj with fallback=true, then destroys the )
@@ -2126,7 +2126,7 @@ unsigned char Actor::GetAlert() {
     char* a = (char*)this;
     char* t1 = *(char**)(a + 0xf8);
     if ((unsigned long long)(unsigned long long)(t1) != 0) {
-        return ((unsigned char (*)(char*))sub_1406ea000)(t1);
+        return ((unsigned char (*)(char*))AIProcess_TestByte136Flag8)(t1);
     }
     return 0;
 }
@@ -2148,7 +2148,7 @@ void Actor::FadeOut() {
     if ((unsigned long long)(unsigned long long)(t1) == 0) {
         return;
     }
-    ((void (*)(char*, char*, unsigned long long, unsigned long long))sub_1406fe0b0)(t1, a, (unsigned long long)(0), (unsigned long long)(0));
+    ((void (*)(char*, char*, unsigned long long, unsigned long long))AIProcess_FadeOut)(t1, a, (unsigned long long)(0), (unsigned long long)(0));
     return;
 }
 
@@ -2158,7 +2158,7 @@ unsigned char Actor::IsContinuingPackageforPC() {
     char* a = (char*)this;
     char* t1 = *(char**)(a + 0xf8);
     if ((unsigned long long)(unsigned long long)(t1) != 0) {
-        return ((unsigned char (*)(char*))sub_1406f7190)(t1);
+        return ((unsigned char (*)(char*))AIProcess_ContinuingPackageforPC)(t1);
     }
     return 0;
 }

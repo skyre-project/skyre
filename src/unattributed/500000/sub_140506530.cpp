@@ -127,7 +127,7 @@ struct Struct_140506530_self {
 static_assert(sizeof(Struct_140506530_self) == 0x20, "Struct_140506530_self layout");
 }
 
-extern "C" void sub_140509820(char* base, char* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push(char* base, char* val, unsigned int param3);  // 140509820
 
 extern "C" char DAT_1420b3328[];
 extern "C" char* DAT_1431eeb80;
@@ -150,7 +150,7 @@ struct EntryGuard {
                 if (cur == 0x30000001)
                     break;
             }
-            sub_140509820((char*)g->unk1F8, p, *(unsigned int*)&g->unk228 + 1);
+            BSResource_EntryQueue_Push((char*)g->unk1F8, p, *(unsigned int*)&g->unk228 + 1);
         }
     }
 };
@@ -214,7 +214,7 @@ extern "C" void sub_140506530(Struct_140506530_self* self /* src: GUESS (medium)
                     if (cur == 0x30000001)
                         break;
                 }
-                sub_140509820((char*)&globals->unk1F8, (char*)entryRef, globals->unk228 + 1);
+                BSResource_EntryQueue_Push((char*)&globals->unk1F8, (char*)entryRef, globals->unk228 + 1);
             }
         }
     next_iter:;

@@ -38,7 +38,7 @@ extern "C" char DAT_141864f78[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* self, bhkConstraint* obj, void* arg);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, bhkConstraint* obj, void* arg);  // 141091ca0
 namespace {
 struct TagScope {
     unsigned* p;
@@ -49,7 +49,7 @@ struct TagScope {
 }
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* self, char* p);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141a7d958[];
 namespace {
 struct TagGuard {
@@ -134,7 +134,7 @@ bhkStiffSpringConstraint* bhkStiffSpringConstraint::Create(void* arg /* src: GUE
     }
     // Spin lock guards the entity-link resolution for the new this.
     SpinLock_Acquire();
-    sub_141091ca0(this, obj, arg);
+    bhkConstraint_CopyMembers(this, obj, arg);
     SpinLock_Release();
     return obj;
 }
@@ -161,7 +161,7 @@ bhkSerializable* bhkStiffSpringConstraint::GetOrCreateCinfo(bool* wasNull /* src
         if (this->referencedObject) {
             u64 tail = (u64)&cinfo->unk08;  // src: GUESS (low)
             char* objBase = tail ? (char*)(tail - 8) : 0;  // src: GUESS (low)
-            sub_141092320(this, objBase);
+            bhkConstraint_GetCinfo(this, objBase);
         }
     }
     return this->serializable;

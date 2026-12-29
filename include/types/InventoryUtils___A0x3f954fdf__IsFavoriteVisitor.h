@@ -20,7 +20,7 @@ struct InventoryUtils___A0x3f954fdf__IsFavoriteVisitor {
     unsigned char _pad_11[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int sub_140242390(Struct_140242390* key /* src: GUESS (low) */); // sub_140242390
+    SKD_METHOD int Visit(Struct_140242390* key /* src: GUESS (low) */); // sub_140242390
 };
 
 static_assert(sizeof(InventoryUtils___A0x3f954fdf__IsFavoriteVisitor) == 0x18, "InventoryUtils___A0x3f954fdf__IsFavoriteVisitor layout");

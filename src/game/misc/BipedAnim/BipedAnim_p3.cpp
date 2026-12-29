@@ -66,7 +66,7 @@ extern "C" long long FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* table, bool flag);  // 140fddac0
 extern "C" NiExtraData* NiObjectNET_GetExtraData(NiObjectNET* owner, void* table);  // 140eeae90
 extern "C" void NiObjectNET_RemoveExtraData(long long owner, long long table);  // 140eeaf80
-extern "C" void sub_140218560(BipedAnim* ctx, void* obj);
+extern "C" void BipedAnim_RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(BipedAnim* ctx, void* obj);  // 140218560
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" unsigned char BipedAnim_CreateAnimationGraphManagerHolder(void* self, int idx, void* obj);  // 14021e080
 // Actor::UpdateAnimationGraphManager
@@ -112,7 +112,7 @@ void BipedAnim::RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(long 
             unsigned long long childIdx = 0;  // src: GUESS (medium)
             if (owner->unk122 != 0) {
                 do {
-                    ::sub_140218560(this, ((long long**)owner->unk118)[childIdx]);
+                    ::BipedAnim_RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(this, ((long long**)owner->unk118)[childIdx]);
                     childIdx = (unsigned int)(childIdx + 1);
                 } while (childIdx < owner->unk122);
             }

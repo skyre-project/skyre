@@ -43,7 +43,7 @@ struct Struct_14066cfa0_table {
 static_assert(sizeof(Struct_14066cfa0_table) == 0x88, "Struct_14066cfa0_table layout");
 }
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" int sub_14024a2a0(void* key, char notify);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 extern "C" int sub_14066f520(_A0x76ca921f__ActorKillToMiscStatHandler* self, TESForm* p);
 extern "C" long long DAT_1431df300;
 extern "C" char DAT_1431a5158[];
@@ -88,7 +88,7 @@ extern "C" BSEventNotifyControl sub_14066cfa0(_A0x76ca921f__ActorKillToMiscStatH
                         goto next;
                     globalKey = TESTrackedEvents_strAutomatonsKilled;
                 }
-                sub_14024a2a0(globalKey, 0);
+                MiscStatManager_Increment(globalKey, 0);
                 self->hasCountedKill = 1;
             next:
                 idx = (unsigned int)(idx + 1);
@@ -99,11 +99,11 @@ extern "C" BSEventNotifyControl sub_14066cfa0(_A0x76ca921f__ActorKillToMiscStatH
         if (result)
             sub_14066f520(self, result);
         if (!self->hasCountedKill)
-            sub_14024a2a0(TESTrackedEvents_strCreaturesKilled, 0);
+            MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilled, 0);
     }
     if (entryForm && pair->victim->IsInFaction((TESFaction*)entryForm))
-        sub_14024a2a0(TESTrackedEvents_strBunniesSlaughtered, 0);
+        MiscStatManager_Increment(TESTrackedEvents_strBunniesSlaughtered, 0);
     if (((MenuControls*)g_pMenuControls)->beastForm)
-        sub_14024a2a0(TESTrackedEvents_strMauls, 0);
+        MiscStatManager_Increment(TESTrackedEvents_strMauls, 0);
     return BSEventNotifyControl::kContinue;
 }

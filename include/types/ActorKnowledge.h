@@ -46,7 +46,7 @@ struct ActorKnowledge : public NiRefObject {
     SKD_METHOD void* Construct_1407c3a80();             // sub_1407c3a80
     SKD_METHOD long long* Construct_1407c3b20(TESObjectREFR* refA /* src: GUESS (medium) */, TESObjectREFR* refB /* src: GUESS (medium) */); // sub_1407c3b20
     SKD_METHOD void AddDetectionListener(char* listener /* src: GUESS (high) */, int hookLevel /* src: GUESS (low) */);      // sub_1407c3c10
-    SKD_METHOD void sub_1407c3dc0(long long* obj /* src: GUESS (medium) */); // sub_1407c3dc0
+    SKD_METHOD void RemoveDetectionListener(long long* obj /* src: GUESS (medium) */); // sub_1407c3dc0
     SKD_METHOD void SetFloatAtF44IfUnsetAndNotifyProcess(unsigned newValue /* src: GUESS (medium) */); // sub_1407c4580
     SKD_METHOD ActorKnowledge* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1407c49d0
     SKD_METHOD DetectionState* GetValidDetectionTarget(int kind /* src: GUESS (medium) */); // sub_1407c3eb0

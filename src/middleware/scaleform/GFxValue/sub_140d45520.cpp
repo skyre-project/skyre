@@ -22,7 +22,7 @@ struct MovieRoot {  // GFxMovieRoot
 static_assert(offsetof(StickyVarNode, next) == 0x28 && sizeof(Entry) == 0x18 && offsetof(MovieRoot, stickyVariables) == 0x2508, "layout");
 }  // namespace
 
-extern "C" void sub_140d45370(void** table);  // Clear
+extern "C" void GHashSetBase_Clear_45370(void** table);  // 140d45370: Clear
 
 extern "C" void sub_140d45520(MovieRoot* self) {
     for (gfx::HashIterator<Entry> entry(&self->stickyVariables); !entry.IsEnd(); entry.Next()) {
@@ -34,5 +34,5 @@ extern "C" void sub_140d45520(MovieRoot* self) {
             variable = next;
         }
     }
-    sub_140d45370(&self->stickyVariables);
+    GHashSetBase_Clear_45370(&self->stickyVariables);
 }

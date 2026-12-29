@@ -10,8 +10,8 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" NiPSysModifierFloatCtlr* sub_140fc0d30(NiPSysModifierFloatCtlr* self);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 extern "C" unsigned DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -38,7 +38,7 @@ NiPSysFieldMagnitudeCtlr* NiPSysFieldMagnitudeCtlr::CreateInstance() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
     if (obj) {
-        sub_140fc0d30((NiPSysModifierFloatCtlr*)obj);  // src: GUESS (low)
+        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)obj);  // src: GUESS (low)
         *obj = NiPSysFieldMagnitudeCtlr_vftable;
         return (NiPSysFieldMagnitudeCtlr*)obj;  // src: GUESS (low)
     }

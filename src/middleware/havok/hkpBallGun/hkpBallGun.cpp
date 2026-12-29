@@ -145,7 +145,7 @@ void hkpBallGun::fireGun_140ba7190(hkpWorld* a2, void* a3__p) {
     hkpRigidBody* rawBody = (hkpRigidBody*)mem2->blockAlloc(0x2D0);
     rawBody->memSizeAndFlags = 0x2D0;
 
-    Struct_140ba7190_body* body = (Struct_140ba7190_body*)rawBody->sub_140b4c880((char*)&cinfo);
+    Struct_140ba7190_body* body = (Struct_140ba7190_body*)rawBody->ctor((char*)&cinfo);
     hkReferencedObject_RemoveReference((RefObj*)cinfo.shape);
 
     body->unkE8 = *(uint32_t*)&this->damageMultiplier;
@@ -156,7 +156,7 @@ void hkpBallGun::fireGun_140ba7190(hkpWorld* a2, void* a3__p) {
         }
     }
 
-    a2->sub_140b54b70((long long*)body, 1);
+    a2->addEntity((long long*)body, 1);
 
     RingBuffer* rb = (RingBuffer*)this->addedBodies;
     int cap = rb->capacity;

@@ -17,7 +17,7 @@ extern "C" void AddUnique_TESObjectREFR_ptr64_BSTArrayHeapAllocator(void*, void*
 // Opaque_1404cda60_rcA: an object the code only passes on; src: SHAPE (class not known)
 // Opaque_1404cda60_rcC: an object the code only passes on; src: SHAPE (class not known)
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
-extern "C" ObstacleTaskData* sub_1404ce6f0(NavMeshObstacleManager* self, void* p);
+extern "C" ObstacleTaskData* NavMeshObstacleManager_GetTaskForNavMesh(NavMeshObstacleManager* self, void* p);  // 1404ce6f0
 
 // sub_1404c96a0  name: NavMeshObstacleManager::AddObstacleForReference  // src: LE_MAP (?AddObstacleForReference@NavMeshObstacleManager@@QAEXPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1404c96a0 -- under alloc-tag 0x4f and the global lock DAT_1431ecc80, forward &p2 to sub_1404d15e0(self+0x40, ..).
@@ -96,7 +96,7 @@ void NavMeshObstacleManager::UnregisterKeyedEntries() {
         const int kRemoved = 0x40;  // src: GUESS (medium)
         for (unsigned m = 0; m < obstacle->meshCount; ++m)
             for (unsigned k = 0; k < obstacle->meshes[m]->triangleCount; ++k)
-                ::sub_1404ce6f0(this, obstacle->meshes[m]->triangles[k])->AddOperation((Struct_1404cdfb0*)&obstacle->meshes[m], kRemoved);
+                ::NavMeshObstacleManager_GetTaskForNavMesh(this, obstacle->meshes[m]->triangles[k])->AddOperation((Struct_1404cdfb0*)&obstacle->meshes[m], kRemoved);
         Erase(placed, handle);
     }
     if (this->queuedRemovedDoors.data) this->queuedRemovedDoors.size = 0;

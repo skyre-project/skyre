@@ -21,7 +21,7 @@ struct Struct_14060c550_a3 {
 static_assert(sizeof(Struct_14060c550_a3) == 0x20, "Struct_14060c550_a3 layout");
 }
 
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);  // 14019ebc0
 extern "C" int crt_memmove_s_0c1d0(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c1d0: memmove_s
@@ -121,7 +121,7 @@ extern "C" void sub_14060c550(void** a1, Struct_14060a920* a2, Struct_14060c550_
         path.data = nullptr;
         path.len = 0;
         path.cap = 0;
-        BSString_Format_c9390((char*)&path, "%s", (char*)sub_1415999d0() + 0x454);
+        BSString_Format_c9390((char*)&path, "%s", (char*)BSGameDataSystemUtility_QInstance() + 0x454);
         const char* name = names.data[i];
         if (name) Append(path, name);
 

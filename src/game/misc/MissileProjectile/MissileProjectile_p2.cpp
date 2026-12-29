@@ -201,10 +201,10 @@ extern "C" char* bhkCollisionObject_func(bhkCollisionObject* self);  // 1402fa19
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 extern "C" void* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, void* obj, ...);  // 14038cff0
-extern "C" void sub_140404ff0(char* self);
+extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(char* self);  // 140404ff0
 extern "C" char* NiAVObject_GetCollisionObject(char* p1);  // 140405a50
 extern "C" void TaskQueueInterface_QueueNodeAttach(void* a, char* p1, char* p2, unsigned char b, unsigned char c);  // 140667a80
-extern "C" void sub_14066cea0(char* a, int v);
+extern "C" void bhkWorldObject_SetCollisionFilter(char* a, int v);  // 14066cea0
 extern "C" char* Actor_GetCharController(char* a);  // 140675310
 extern "C" uint64_t MissileProjectile_AddCollisionObjectToWorld(TESObjectREFR* self, bhkRigidBodyT* collisionObj);  // 1407f4c80
 extern "C" long long NiTransform_Invert_f5510(float* a1, float* a2);  // 1407f5510
@@ -217,7 +217,7 @@ extern "C" void MissileProjectile_ProcessBounce(char* a1);  // 1407f2c00
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
 extern "C" void NiAVObject_Update(char* self, void* arg);  // 140ee0930
-extern "C" char sub_14104ca70(char* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(char* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" char bhkWorld_UpdatePosition(char* a1, char a2, char a3);  // 14104cc30
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
@@ -568,9 +568,9 @@ extern "C" unsigned BGSProjectile_GetCollisionLayer(void* p);  // 1402660b0
 extern "C" char* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 extern "C" void hkConstraintCinfo_SetData(void* cinfo, void* data);  // 141091250
 extern "C" float Projectile_GetSpeed(Projectile* self);  // 1407fbfa0
-extern "C" long long sub_140404e40(NiObject* obj, float* v, bool flag);
+extern "C" long long TESHavokUtilities_AddVelocity(NiObject* obj, float* v, bool flag);  // 140404e40
 extern "C" void BSTArrayBase_ClearAndDeallocate(void* p);  // 14020aea0
-extern "C" void sub_14020ade0(void* p);
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* p);  // 14020ade0
 namespace {
 static __forceinline void Release(char* r) {
     char* s = r + 0x20;
@@ -619,7 +619,7 @@ struct Struct_1407f4c80_childData {
 static_assert(sizeof(Struct_1407f4c80_childData) == 0x30, "Struct_1407f4c80_childData layout");
 }
 struct Node1402fa190;
-extern "C" void sub_141047ba0(bhkWorldObject* self);
+extern "C" void bhkWorldObject_UpdateCFilter(bhkWorldObject* self);  // 141047ba0
 
 // sub_1407f43a0  name: MissileProjectile::ProcessStick  // src: LE_MAP (?ProcessStick@MissileProjectile@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407f43a0 (SkyrimSE.exe 1.7.104.0) -- MissileProjectile: attach/settle the projectile 3D on impact
@@ -722,10 +722,10 @@ void MissileProjectile::ProcessStick() {
                         race->GetCollisionFilterInfo(&info);
                         filter = (info & 0xFFFF0000u) | (unsigned short)filter;
                     }
-                    sub_14066cea0((char*)collision, filter);
+                    bhkWorldObject_SetCollisionFilter((char*)collision, filter);
                 }
-                sub_14104ca70(node, 1, 0);
-                sub_140404ff0(node);
+                bhkWorld_RemoveObjects(node, 1, 0);
+                TESHavokUtilities_RemoveHavokFromSceneGraph(node);
 
                 Xf inv;  // src: GUESS (medium)
                 inv.t[0] = 0.0f;
@@ -1313,13 +1313,13 @@ void MissileProjectile::ProcessImpale() {
                 v[0] = f * this->velocity.x * 0.5f;
                 v[1] = f * this->velocity.y * 0.5f;
                 v[2] = f * this->velocity.z * 0.5f;
-                sub_140404e40(node, v, true);
+                TESHavokUtilities_AddVelocity(node, v, true);
                 VATS* pm = (VATS*)(*(char**)VATS_pInstance);
                 if ((char*)pm->lastProjectile == (char*)this)
                     ((void (*)(VATS* self, Opaque_140808140_newValue* a))VATS_SetLastProjectile)(pm, 0);
             }
             BSTArrayBase_ClearAndDeallocate(cp + 0x38);
-            sub_14020ade0(cp + 0x08);
+            NiCloningProcess_TableType_NiObject_NiObject_dtor(cp + 0x08);
         }
         Release(ref);
         return;
@@ -1357,7 +1357,7 @@ uint64_t MissileProjectile::AddCollisionObjectToWorld(bhkRigidBodyT* collisionOb
     if (flagsDst) {
         flagsDst->collisionFilterInfo = (savedFlags & 0xffffff84u) | 4u;
     }
-    sub_141047ba0(obj);
+    bhkWorldObject_UpdateCFilter(obj);
 
     TESObjectCELL* cell = self->parentCell;  // src: GUESS (low)
     if (cell) {

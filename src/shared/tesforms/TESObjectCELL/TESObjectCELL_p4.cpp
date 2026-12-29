@@ -408,7 +408,7 @@ extern "C" void NiObjectNET_SetName(long long*, void*);  // 140eeac80
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" int* ExtraDataList_GetPortalLinkedRefData(long long*);  // 14016be30
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, long long*);  // 14017ed00
-extern "C" void sub_140fda220(BSPortalGraph*, long long);
+extern "C" void ListAppendItem_da220(BSPortalGraph*, long long);  // 140fda220
 extern "C" long long ExtraDataList_GetMasterRoom(long long, void*);  // 14016ba90
 extern "C" long long ExtraDataList_GetOcclusionShape(long long*);  // 14016aa20
 extern "C" long long ExtraDataList_SetOcclusionShape(long long*, long long);  // 14016aa50
@@ -811,7 +811,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* param_2) {
                             s64 cur = local_130;
                             if (local_130 == 0) {
                                 BSPortalGraph* rr2 = (BSPortalGraph*)TESObjectCELL_GetPortalGraph((long long)this);
-                                sub_140fda220(rr2, lVar11);
+                                ListAppendItem_da220(rr2, lVar11);
                             } else {
                                 int local_140 = lst[i];
                                 BSMultiBoundRoom* lVar16 = (BSMultiBoundRoom*)TESObjectREFR_GetMultiBoundRoom(&local_140);

@@ -29,7 +29,7 @@ extern "C" int DAT_14331c600;
 extern "C" unsigned char DAT_1420cedf4;
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
-extern "C" void sub_14020ade0(void* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(void* self);  // 14020aea0
 extern "C" unsigned int sub_14020b970(void* self, void* a2, void* obj, void* out, BSResourceOpenContext* a5);
 extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(void* param_1, void* param_2, void* param_3, char param_4);  // 14020bd20
@@ -79,7 +79,7 @@ struct SubA {
         f20 = 0;
     }
     __forceinline ~SubA() noexcept {
-        sub_14020ade0(pad0);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor(pad0);
     }
 };
 #pragma pack(pop)

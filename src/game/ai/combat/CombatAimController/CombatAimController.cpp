@@ -70,7 +70,7 @@ struct HandlePair {
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_SaveGame();  // 140854f80
 namespace {
@@ -298,7 +298,7 @@ void CombatAimController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium)
     buf->SaveDataEndian(&this->targetLocation.x, 12u);
     uint32_t handle = this->targetHandle;  // src: GUESS (medium)
     TESObjectREFR* smartPtr = 0;  // src: GUESS (medium)
-    sub_14018ff80(&handle, (char**)&smartPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&smartPtr);
     {
         // Scope guard releases the smart pointer after the write below.
         RefRel guard = {(char*)smartPtr};  // src: GUESS (low)

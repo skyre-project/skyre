@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140d9ed70_newTable) == 0x10, "Struct_140d9ed70_newTa
 
 extern "C" __int64 sub_140d8c110(__int64*, __int64, __int64, __int64);
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
-extern "C" __int64 sub_140d8e070(__int64*);
+extern "C" __int64 GHashSetBase_dtor_8e070(__int64*);  // 140d8e070
 extern "C" float crt_logf(float);  // 1415a993c
 extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void*, unsigned long long, unsigned long long);  // 140cfe240
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -95,7 +95,7 @@ extern "C" __int64 sub_140d9ed70(s64* tablePtr /* src: GUESS (medium) */, __int6
         }
         *tablePtr = (__int64)newTable;
         newTable = 0;
-        return sub_140d8e070((__int64*)&newTable);
+        return GHashSetBase_dtor_8e070((__int64*)&newTable);
     } else {
         // Clear path: release every live entry and free the table.
         result = (Struct_140d9ed70_result*)*tablePtr;

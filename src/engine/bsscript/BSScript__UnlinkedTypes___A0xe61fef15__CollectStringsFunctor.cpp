@@ -7,8 +7,8 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSScript_ByteCode_Argument_GetVarName(void* v, void* out);  // 1414a2140
 extern "C" void* BSScript_ByteCode_Argument_GetStringLiteral(void* v, void* out);  // 1414a2180
-extern "C" void sub_1414ab2b0(void* obj, void* arg);
-extern "C" void sub_1414ab270(void* obj, void* arg);
+extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void* obj, void* arg);  // 1414ab2b0
+extern "C" void BSScript_Internal_WritableStringTable_AddToStringTable(void* obj, void* arg);  // 1414ab270
 namespace {
 struct Tmp {
     void* p;
@@ -27,13 +27,13 @@ int BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor::sub_1414dbfd0(
         void* src = InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
         BSFixedString_ctor_b1040(&tmp, src);
         BSScript_ByteCode_Argument_GetVarName(mode, &tmp);
-        sub_1414ab2b0(this->stringTable, &tmp);
+        BSScript_Internal_WritableStringTable_AddToStringTableCI(this->stringTable, &tmp);
     } else if (*mode == 2) {
         Tmp tmp;  // src: GUESS (low)
         void* src = InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
         BSFixedString_ctor_b1040(&tmp, src);
         BSScript_ByteCode_Argument_GetStringLiteral(mode, &tmp);
-        sub_1414ab270(this->stringTable, &tmp);
+        BSScript_Internal_WritableStringTable_AddToStringTable(this->stringTable, &tmp);
     }
     return 1;
 }

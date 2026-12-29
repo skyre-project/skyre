@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_141060370_idxRec) == 0x48, "Struct_141060370_idxRec 
 }
 
 extern "C" HavokCollidableRecord* bhkWorldObject_GetCollidable(void* p);  // 141047b20
-extern "C" void sub_141047ba0(void* p);
+extern "C" void bhkWorldObject_UpdateCFilter(void* p);  // 141047ba0
 
 extern "C" void sub_141060370(bhkRagdollPenetrationUtil* self /* src: GUESS (medium) */) {
     Struct_141060370_idxRec* idxRec = (Struct_141060370_idxRec*)*(char**)(&static_cast<BSIntrusiveRefCounted&>(*self));  // src: GUESS (medium)
@@ -81,7 +81,7 @@ extern "C" void sub_141060370(bhkRagdollPenetrationUtil* self /* src: GUESS (med
                 // bit 14 set: clear it on the sub-record, then remove the body from the world
                 HavokCollidableRecord* rec = bhkWorldObject_GetCollidable(body);  // src: GUESS (medium)
                 if (rec != 0) rec->collisionFilterInfo = (unsigned int)tagWord & 0xffffbfffu;
-                sub_141047ba0(body);
+                bhkWorldObject_UpdateCFilter(body);
                 idxRec = (Struct_141060370_idxRec*)*(char**)(&static_cast<BSIntrusiveRefCounted&>(*self));
             }
         }

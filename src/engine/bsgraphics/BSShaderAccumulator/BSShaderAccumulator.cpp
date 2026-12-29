@@ -380,7 +380,7 @@ struct TlsSave {
 extern "C" void* DAT_1433d4a20[];
 extern "C" char DAT_14331d760[];
 extern "C" void sub_141561630(char* a, char* b, char* c);
-extern "C" void sub_141561610(BSBatchRenderer* self, void* item, int index, bool atHead);
+extern "C" void BSBatchRenderer_RegisterPassGeometryGroup(BSBatchRenderer* self, void* item, int index, bool atHead);  // 141561610
 extern "C" char DAT_143435be8[];
 extern "C" unsigned int DAT_1433363f4;
 extern "C" void BSShaderManager_SetRenderMode(int);  // 1414ec290
@@ -400,11 +400,11 @@ struct NiAVObject;
 struct NiNode;
 struct NiUpdateData;
 struct Node;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);
-extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);
-extern "C" void* NiObjectNET_SetName(void*, void*);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
+extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);  // 140ee1940
+extern "C" void* NiObjectNET_SetName(void*, void*);  // 140eeac80
 // 140eeac80
 namespace {
 struct TmpGuard {
@@ -426,11 +426,11 @@ struct Struct_1415215b0_next {
 };
 static_assert(sizeof(Struct_1415215b0_next) == 0x18, "Struct_1415215b0_next layout");
 }
-extern "C" long long BSBatchRenderer_EndPass(int);
-extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext(void*);
-extern "C" void* BSShader_MakeRenderPass(BSShader*, BSShaderProperty*, BSTriShape*, int, unsigned char, void*);
-extern "C" long long sub_141560340(BSRenderPass*, unsigned int, unsigned char, unsigned int);
-extern "C" void BSRenderPass_ClearRenderPass(BSRenderPass*);
+extern "C" long long BSBatchRenderer_EndPass(int);  // 1415608d0
+extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext(void*);  // 141555990
+extern "C" void* BSShader_MakeRenderPass(BSShader*, BSShaderProperty*, BSTriShape*, int, unsigned char, void*);  // 141555820
+extern "C" long long BSBatchRenderer_RenderPassImmediately(BSRenderPass*, unsigned int, unsigned char, unsigned int);  // 141560340
+extern "C" void BSRenderPass_ClearRenderPass(BSRenderPass*);  // 141555920
 struct NiObject;
 namespace {
 // Struct_14151e430_recursiveLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -440,8 +440,8 @@ struct Struct_14151e430_recursiveLock {
 };
 static_assert(sizeof(Struct_14151e430_recursiveLock) == 0x8, "Struct_14151e430_recursiveLock layout");
 }
-extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);
-extern "C" unsigned int sub_141521890(NiObject* a, void* b);
+extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
+extern "C" unsigned int VisitNodeTreeRecursive_21890(NiObject* a, void* b);  // 141521890
 namespace {
 struct LockArg {
     void* p;
@@ -495,7 +495,7 @@ struct Struct_1415210e0_entry {
 };
 static_assert(sizeof(Struct_1415210e0_entry) == 0x18, "Struct_1415210e0_entry layout");
 }
-extern "C" long long sub_14155df50(Struct_14155dec0* obj, unsigned int a);
+extern "C" long long BSBatchRenderer_GeometryGroup_Render(Struct_14155dec0* obj, unsigned int a);  // 14155df50
 
 // sub_14151dea0  name: BSShaderAccumulator::BSShaderAccumulator  // src: LE_MAP (??0BSShaderAccumulator@@QAE@W4BATCHRENDERER_CREATION_MODE@BSShaderManager@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BSShaderAccumulator::Ctor)
 // Collects what a frame draws. Starts with an empty table of fade nodes, a batch renderer of its own and the sun counted as fully visible.
@@ -660,46 +660,46 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* geometry /* src: GUESS (hig
                         break;
                     case 2:
                         if (*(uint8_t*)&this->drawDecals)
-                            sub_141561610(this->batchRenderer, node, 3, true);
+                            BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 3, true);
                         break;
                     case 3:
-                        sub_141561610(this->batchRenderer, node, 4, false);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 4, false);
                         break;
                     case 4:
-                        sub_141561610(this->batchRenderer, node, 5, false);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 5, false);
                         break;
                     case 5:
-                        sub_141561610(this->batchRenderer, node, 6, false);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 6, false);
                         break;
                     case 6:
-                        sub_141561610(this->batchRenderer, node, 0, false);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 0, false);
                         break;
                     case 7:
-                        sub_141561610(this->batchRenderer, node, 1, false);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 1, false);
                         break;
                     case 9:
-                        sub_141561610(this->batchRenderer, node, 7, false);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 7, false);
                         break;
                     case 11:
-                        sub_141561610(this->batchRenderer, node, 9, false);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 9, false);
                         break;
                     case 13:
-                        sub_141561610(this->batchRenderer, node, 10, false);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 10, false);
                         break;
                     case 14:
-                        sub_141561610(this->batchRenderer, node, 11, false);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 11, false);
                         break;
                     case 15:
-                        sub_141561610(this->batchRenderer, node, 8, false);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 8, false);
                         break;
                     case 16:
-                        sub_141561610(this->batchRenderer, node, 12, false);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 12, false);
                         break;
                     case 17:
-                        sub_141561610(this->batchRenderer, node, 13, false);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 13, false);
                         break;
                     case 18:
-                        sub_141561610(this->batchRenderer, node, 13, true);
+                        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 13, true);
                         break;
                     default: {
                         BSBatchRenderer* acc = this->batchRenderer;
@@ -724,7 +724,7 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* geometry /* src: GUESS (hig
                         if (pass) {
                             do {
                                 pass->unk1C = 12;
-                                sub_141561610(this->batchRenderer, pass, 2, true);
+                                BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, pass, 2, true);
                                 pass = pass->unk28;
                             } while (pass);
                         }
@@ -788,7 +788,7 @@ char BSShaderAccumulator::RegisterObject_LocalMap(void* ref /* src: GUESS (low) 
                         if (items) {
                             for (Struct_14151e9c0_it* it = (Struct_14151e9c0_it*)(*items); it; it = (Struct_14151e9c0_it*)it->unk28) {  // src: GUESS (medium)
                                 it->unk1C = 0xC;
-                                sub_141561610(this->batchRenderer, it, 2, true);
+                                BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, it, 2, true);
                             }
                         }
                     }
@@ -833,13 +833,13 @@ char BSShaderAccumulator::ProcessShaderPasses(BSGeometry* geometry /* src: GUESS
                 unsigned char nodeType = node->unk1C;  // src: GUESS (medium)
                 BSBatchRenderer* batchRenderer = this->batchRenderer;  // src: GUESS (medium)
                 if (nodeType == 0xB) {
-                    sub_141561610(batchRenderer, node, 9, 0);
+                    BSBatchRenderer_RegisterPassGeometryGroup(batchRenderer, node, 9, 0);
                 } else if (nodeType == 7) {
-                    sub_141561610(batchRenderer, node, 1, 0);
+                    BSBatchRenderer_RegisterPassGeometryGroup(batchRenderer, node, 1, 0);
                 } else if (nodeType == 3) {
-                    sub_141561610(batchRenderer, node, 4, 0);
+                    BSBatchRenderer_RegisterPassGeometryGroup(batchRenderer, node, 4, 0);
                 } else if (nodeType == 8) {
-                    sub_141561610(batchRenderer, node, 0xF, 0);
+                    BSBatchRenderer_RegisterPassGeometryGroup(batchRenderer, node, 0xF, 0);
                 } else {
                     batchRenderer->RegisterPassUnsorted(node, node->unk18);
                 }
@@ -1067,7 +1067,7 @@ __int64 BSShaderAccumulator::FinishAccumulating_Standard_PostResolveDepth(Struct
                 _mm_sfence();
             }
             renderPass = (Struct_141555820*)BSShader_MakeRenderPass(0, item, node, 0x5C006075, 0, 0);
-            sub_141560340((BSRenderPass*)renderPass, renderPass->unk18, 1, 0);
+            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)renderPass, renderPass->unk18, 1, 0);
             BSRenderPass_ClearRenderPass((BSRenderPass*)renderPass);
             nextCount = self->unk48;
             if ((int)nextCount) {
@@ -1110,7 +1110,7 @@ unsigned int BSShaderAccumulator::ExecuteLockedCommand(BSFadeNode* target /* src
     LockArg lockArg;  // src: GUESS (medium) argument block passed to target
     lockArg.p = this;
     lockArg.b = flag;
-    unsigned int status = sub_141521890(target, &lockArg);  // src: GUESS (medium)
+    unsigned int status = VisitNodeTreeRecursive_21890(target, &lockArg);  // src: GUESS (medium)
     Struct_14151e430_recursiveLock* recursiveLock = (Struct_14151e430_recursiveLock*)guard.p;  // src: GUESS (medium) owner thread id at +0, recursion count at +4
     if (recursiveLock) {
         _mm_lfence();
@@ -1152,7 +1152,7 @@ char BSShaderAccumulator::ProcessEntryList(void* arg2__p, char* target /* src: G
             if (entry->unk1C == 7) {
                 mode = 1;
             LABEL_8:
-                sub_141561610((BSBatchRenderer*)self->unk130, entry, mode, 0);
+                BSBatchRenderer_RegisterPassGeometryGroup((BSBatchRenderer*)self->unk130, entry, mode, 0);
             }
         }
         entry = (Struct_14151ed40_entry*)entry->unk28;
@@ -1187,7 +1187,7 @@ long long BSShaderAccumulator::RenderSlot(int slot /* src: GUESS (medium) */, un
     if (obj) {
         // flag bit 0 at +0x26 picks the direct path; otherwise fall back to RenderBatchGroup
         if (((char*)obj)[0x26] & 1)
-            return sub_14155df50(obj, arg);
+            return BSBatchRenderer_GeometryGroup_Render(obj, arg);
         return this->RenderBatchGroup(1, 0x5C006074, arg, slot);
     }
     return (long long)slotBase;

@@ -109,9 +109,9 @@ extern "C" void hkQuaternion_setAxisAngle(__m128* rotation, const __m128* axis, 
 extern "C" void hkQuaternion_setSlerp(__m128* result, const __m128* from, const __m128* to, float fraction);  // 140aa4ee0: hkQuaternion::setSlerp
 extern "C" void hkString_memCpy(void* to, const void* from, size_t bytes);  // 140aa5f70: copies memory
 extern "C" void hkVector4_setTransformedPos_a7390(__m128* result, const hkQsTransformf* transform, const __m128* point);  // 140aa7390: transforms a point
-extern "C" const __m128* sub_140acaea0(const hkbContext* context);  // the world's up direction
+extern "C" const __m128* hkbContext_getWorldUpWS(const hkbContext* context);  // 140acaea0: the world's up direction
 extern "C" long long hkaPose_dtor(Pose* pose);  // 140ad6f80: ~hkaPose()
-extern "C" hkaRaycastInterface* sub_140ad7f70(hkbCharacter* character);  // its own or its world's
+extern "C" hkaRaycastInterface* hkbCharacter_getRaycastInterface(hkbCharacter* character);  // 140ad7f70: its own or its world's
 extern "C" void hkbGeneratorOutput_setAllPoseBonesValid(GeneratorOutput* output);  // 140ad84b0
 extern "C" void hkbGeneratorOutputUtils_getPoseLocalSpace(const GeneratorOutput* output, const hkaSkeleton* skeleton, hkQsTransformf* pose);  // 140ad87b0: reads the pose
 extern "C" float sub_140af0820(float gain, float timeStep);  // the part of a gain that this step takes
@@ -343,7 +343,7 @@ extern "C" void sub_140b0b670(hkbFootIkModifier* self, const hkbContext* context
     if (BSIFootIkRaycastInterfaceDB_pInstanceS)
         raycastInterface = BSIFootIkRaycastInterfaceDB_pInstanceS->Find(context->character);
     if (!raycastInterface)
-        raycastInterface = sub_140ad7f70(context->character);
+        raycastInterface = hkbCharacter_getRaycastInterface(context->character);
     Vec(self->alignWithGroundRotation) = _mm_set_ps(1.0f, 0.0f, 0.0f, 0.0f);
     const int bones = output->tracks->numTracks > kPoseTrack ? output->tracks->headers[kPoseTrack].numData : 0;
     if (!self->legs.size || !raycastInterface || !bones)
@@ -376,7 +376,7 @@ extern "C" void sub_140b0b670(hkbFootIkModifier* self, const hkbContext* context
     Pose pose(skeleton);
     hkbGeneratorOutputUtils_getPoseLocalSpace(output, skeleton, hkaPose_accessUnsyncedPoseLocalSpace(&pose)->items);
 
-    __m128 up = self->useCharacterUpVector ? CharacterUp(context, output) : *sub_140acaea0(context);
+    __m128 up = self->useCharacterUpVector ? CharacterUp(context, output) : *hkbContext_getWorldUpWS(context);
     const __m128 modelUp = hksimd::RotateByInverse(Vec(output->WorldFromModel().rotation), up);
     const float verticalOffset = self->verticalOffset;
     __m128& rootTranslation = Vec(hkaPose_accessBoneLocalSpace(&pose, 0)->translation);

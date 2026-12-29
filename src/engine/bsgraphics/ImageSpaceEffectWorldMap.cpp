@@ -90,7 +90,7 @@ __forceinline void MMFree(void* p) {
 }
 }
 extern "C" int sub_141015790();
-extern "C" void sub_141554f90(char* a, int b);
+extern "C" void ImageSpaceTexture_SetTextureDepthBuffer(char* a, int b);  // 141554f90
 extern "C" unsigned int sub_1415550b0(char* a);
 extern "C" void sub_141555120(char* a, unsigned int b);
 extern "C" NiCamera* DAT_1433d3d28;
@@ -235,7 +235,7 @@ char ImageSpaceEffectWorldMap::UpdateParams() {
     char* textureSlot = ((Struct_14156a510_data*)this->effectTextures.data)->unk10;  // src: GUESS (low)
     int handle = ((int (*)(char*))sub_141015790)(BSGraphics_gRenderTargetManager);  // src: GUESS (low)
     // Release the old texture handle before rebinding the new one.
-    sub_141554f90(textureSlot, handle);
+    ImageSpaceTexture_SetTextureDepthBuffer(textureSlot, handle);
     sub_141555120(((Struct_14156a510_data*)this->effectTextures.data)->unk08, 1);
     ImageSpaceShaderParam* params = (ImageSpaceShaderParam*)(*(char**)this->effectParams.data);  // src: GUESS (medium)
     NiCamera* camera = g_pNiCamera;  // src: GUESS (medium)

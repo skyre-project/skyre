@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140b56e40_d) == 0x50, "Struct_140b56e40_d layout");
 extern "C" void hkpWorld_removeEntityBatch(char* self, void** ents, int n);  // 140b55500
 extern "C" unsigned char* hkpWorld_removeConstraint(char* self, unsigned char* out, char* ent);  // 140b55a60
 extern "C" void hkpWorld_removeAction(char* w, void* arg);  // 140b55e20
-extern "C" void sub_140b56780(char* self, long long* ents, unsigned n);
+extern "C" void hkpWorld_removePhantomBatch(char* self, long long* ents, unsigned n);  // 140b56780
 
 extern "C" void* sub_140b56e40(hkpWorld* self, hkpPhysicsSystem* d) {
     char v20;
@@ -108,6 +108,6 @@ L4:
     }
     return result;
 LCALL:
-    sub_140b56780((char*)self, (long long*)d->phantoms.data, d->phantoms.size);
+    hkpWorld_removePhantomBatch((char*)self, (long long*)d->phantoms.data, d->phantoms.size);
     return d->phantoms.data;
 }

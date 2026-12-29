@@ -20,7 +20,7 @@ extern "C" unsigned char sub_14159a0a0(const char* String1);
 extern "C" void* sub_1406041b0(void* a1, const char* a2);
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" void* sub_140608580(InstalledContent* a1, const char* a2, const char* a3);
+extern "C" void* BSPlatform_AddNameValueEntry_08580(InstalledContent* a1, const char* a2, const char* a3);  // 140608580
 extern "C" void sub_140608470(InstalledContent* a1, const char* a2, const char* a3, void* a4);
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -86,7 +86,7 @@ extern "C" int sub_14060cfd0(char*** catalog /* src: GUESS (medium) */, char* da
                         Opaque_14060cfd0_keyCopy* keyCopy = (Opaque_14060cfd0_keyCopy*)BSPlatform_ContentId_ContentId_Copy(k2, k.d);  // src: GUESS (low)
                         sub_140608470((InstalledContent*)**catalog, name.data ? name.data : Default, path.data ? path.data : Default, keyCopy);
                     } else {
-                        sub_140608580((InstalledContent*)**catalog, name.data ? name.data : Default, path.data ? path.data : Default);
+                        BSPlatform_AddNameValueEntry_08580((InstalledContent*)**catalog, name.data ? name.data : Default, path.data ? path.data : Default);
                     }
                     break;
                 }

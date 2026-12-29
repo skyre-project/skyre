@@ -54,7 +54,7 @@ extern "C" const float* hkDataArray_Value_asVec(const ArrayValue* element, int n
 extern "C" DataArray* hkDataArray_Value_asArray(const ArrayValue* element, DataArray* array);  // 140c5b050: hkDataArray::Value::asArray  src: GUESS (high)
 extern "C" const char* hkDataArray_Value_asString(const ArrayValue* element);  // 140c5b090: hkDataArray::Value::asString  src: GUESS (high)
 extern "C" void hkRefPtr_Release(DataObject* object);  // 140c5aa10: ~hkDataObject
-extern "C" void sub_140c5b120(DataArray* array);  // ~hkDataArray
+extern "C" void hkDataArray_dtor(DataArray* array);  // 140c5b120: ~hkDataArray
 extern "C" int hkDataArray_getSize(const DataArray* array);  // 140c5b160: hkDataArray::getSize  src: GUESS (high)
 extern "C" ArrayValue* hkDataArray_at(const DataArray* array, ArrayValue* element, int index);  // 140c5b1a0: hkDataArray::operator[]  src: GUESS (high)
 extern "C" DataObject* hkDataArray_Value_asObject(const ArrayValue* element, DataObject* object);  // 140c5b010: hkDataArray::Value::asObject  src: GUESS (high)
@@ -129,7 +129,7 @@ extern "C" void sub_140c6ffb0(Context* self /* src: GUESS (high) */, const Array
         }
         sub_140c71490(self);
         hkOstream_printf(stream, "\n%s", self->indent);
-        sub_140c5b120(&array);
+        hkDataArray_dtor(&array);
         break;
     }
     case kTypeArray | kTypeByte:
@@ -151,7 +151,7 @@ extern "C" void sub_140c6ffb0(Context* self /* src: GUESS (high) */, const Array
         PadText(self);
         DataArray array;
         Context_writeArray(self, hkDataArray_Value_asArray(value, &array), stream);
-        sub_140c5b120(&array);
+        hkDataArray_dtor(&array);
         sub_140c71490(self);
         hkOstream_printf(stream, "\n%s", self->indent);
         break;

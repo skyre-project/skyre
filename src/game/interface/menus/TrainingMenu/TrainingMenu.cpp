@@ -61,9 +61,9 @@ struct Struct_140985670_ovt {
 };
 static_assert(sizeof(Struct_140985670_ovt) == 0x68, "Struct_140985670_ovt layout");
 }
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" void SendHUDMessage_PushHUDMode(char* a);  // 140935090
-extern "C" void sub_1403ccde0(char* self, void* arg);
+extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(char* self, void* arg);  // 1403ccde0
 extern "C" char DAT_141981158[];
 extern "C" char DAT_1419811a8[];
 extern "C" char DAT_1419811b8[];
@@ -111,7 +111,7 @@ extern "C" float GamePlayFormulas_GetSkillTrainingCost(unsigned int a1);  // 140
 extern "C" void* TESAudio_GetNoActivationSound(void);  // 1405e9ae0
 extern "C" char* Actor_GetClass(char* a);  // 140686640
 extern "C" void Actor_PayGoldToActor(char* p1, void* p2, unsigned p3);  // 14068a930
-extern "C" int sub_14068be50(char* p1);
+extern "C" int TESObjectREFR_GetGoldAmount(char* p1);  // 14068be50
 extern "C" void sub_140749a20(char* a, char* b, char* c);
 extern "C" void BSTEventSource_SendEvent_86520(Source* src, void* evt);  // 140986520
 extern "C" Source* sub_140986760(void);
@@ -243,11 +243,11 @@ TrainingMenu* TrainingMenu::Construct() {
     this->currentGold.type = 0;
     BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, "TrainingMenu", 2, 0.0f);
     this->menuFlags = 0x409;
-    if (!sub_140cf97b0(g_Main_ctor_ptr))
+    if (!BSInputManager_QUsingGamepad(g_Main_ctor_ptr))
         this->menuFlags |= 4u;
     this->depthPriority = 3;
     SendHUDMessage_PushHUDMode("BarterMode");
-    ::sub_1403ccde0(UI_pInstance + 8, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
+    ::BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
     return this;
 }
 
@@ -346,7 +346,7 @@ void TrainingMenu::TrainSkill() {
                 goto show_err;
             }
             cost = GamePlayFormulas_GetSkillTrainingCost((int)skillLevel);
-            int gold = sub_14068be50((char*)g_pPlayer);  // src: GUESS (high)
+            int gold = TESObjectREFR_GetGoldAmount((char*)g_pPlayer);  // src: GUESS (high)
             if ((float)gold < cost) {
                 errMsg = sInsufficientGoldToTrain;
                 goto show_err;
@@ -445,7 +445,7 @@ void TrainingMenu::UpdateDisplay() {
 
     GFxValue* member4 = reinterpret_cast<GFxValue*>((char*)&this->currentGold);  // src: GUESS (medium) (fifth HUD text field)
     if (member4->IsObject()) {
-        int gold = sub_14068be50((char*)g_pPlayer);  // src: GUESS (medium) (gold count)
+        int gold = TESObjectREFR_GetGoldAmount((char*)g_pPlayer);  // src: GUESS (medium) (gold count)
         GFxValue val(static_cast<double>(gold));  // src: GUESS (medium) (numeric text value)
         member4->SetMember("text", val);
     }
@@ -546,11 +546,11 @@ TrainingMenu* TrainingMenu::Create() {
         // BSScaleformManager::LoadMovie
         BSScaleformManager_pInstance->LoadMovie(menu, &menu->uiMovie, str_TrainingMenu, 2, 0.0f);  // src: GUESS (low)
         menu->menuFlags = 0x409;  // base flags
-        if (!((bool (*)(void* self))sub_140cf97b0)(g_Main_ctor_ptr))  // MenuBase::IsGamepadActive
+        if (!((bool (*)(void* self))BSInputManager_QUsingGamepad)(g_Main_ctor_ptr))  // MenuBase::IsGamepadActive
             menu->menuFlags |= 4u;  // extra flag when gamepad is not active
         menu->depthPriority = 3;
         ((void (*)(const void* a))SendHUDMessage_PushHUDMode)(str_BarterMode);  // SendHUDMessage::PushHUDMode
-        ((void (*)(void* menuControls /* src: GUESS (low) */, void* handler /* src: GUESS (low) */))sub_1403ccde0)(UI_pInstance + 8, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // MenuControls::UnregisterHandler  // src: GUESS (low)
+        ((void (*)(void* menuControls /* src: GUESS (low) */, void* handler /* src: GUESS (low) */))BSTEventSource_MenuOpenCloseEvent_RegisterSink)(UI_pInstance + 8, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // MenuControls::UnregisterHandler  // src: GUESS (low)
     }
     return menu;  // src: GUESS (low)
 }

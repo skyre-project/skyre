@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140788c60_focusRef) == 0x1B, "Struct_140788c60_focus
 }
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 struct BGSStoryTeller;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool Actor_IsTalking(char* a);  // 1406754b0
@@ -151,7 +151,7 @@ extern "C" void sub_140788c60(unsigned int actionType /* src: GUESS (low) */, TE
                     break;
                 unsigned int eh = entry->handle;  // src: GUESS (medium) candidate handle
                 RefGuard candidateGuard;  // src: GUESS (low)
-                sub_14018ff80(&eh, &candidateGuard.p);  // src: GUESS (low)
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&eh, &candidateGuard.p);  // src: GUESS (low)
                 Actor* actor = (Actor*)candidateGuard.p;  // src: GUESS (medium) candidate actor [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
                 if (!actor ||
                     !actor->currentProcess ||
@@ -180,7 +180,7 @@ extern "C" void sub_140788c60(unsigned int actionType /* src: GUESS (low) */, TE
                 float fThreshold = kFloat_1_copy10;  // src: GUESS (low) proximity threshold for behaviour check
                 do {
                     RefGuard resolveGuard;  // src: GUESS (low)
-                    sub_14018ff80(pHandle, &resolveGuard.p);  // src: GUESS (low)
+                    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(pHandle, &resolveGuard.p);  // src: GUESS (low)
                     char* actor = resolveGuard.p;  // src: GUESS (low)
                     if (actor) {
                         float distSq = ((TESObjectREFR*)actor)->GetDistanceSqFromReference(g_pPlayer, false, false);  // src: GUESS (low) distance from player

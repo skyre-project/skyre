@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_140506700_list) == 0x20, "Struct_140506700_list layo
 extern "C" unsigned char BGSTerrainNode_CheckNodeIntersectsViewFrustum2D(char* a, char* b, unsigned int c, unsigned int d);  // 140519970
 struct BSCullingProcess;
 struct ShadowSceneNode;
-extern "C" void sub_140509820(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push(void* base, void* val, unsigned int param3);  // 140509820
 extern "C" void ShadowSceneNode_UpdateMultiboundVisibility_10c90(ShadowSceneNode* self, BSMultiBoundNode* owner, void* ctx, BSCullingProcess* cull);  // 141510c90
 extern "C" char DAT_1420b3328[];
 extern "C" ShadowSceneNode* DAT_1420d68b0;
@@ -173,7 +173,7 @@ extern "C" long long sub_140506700(Struct_140506700_list* list /* src: GUESS (me
                 }
                 result = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000, 0x30000001);
             } while ((long)result != 0x30000001);
-            sub_140509820(&tmp->unk1F8, obj, tmp->unk228 + 1);
+            BSResource_EntryQueue_Push(&tmp->unk1F8, obj, tmp->unk228 + 1);
         }
     LABEL_18:;
     }

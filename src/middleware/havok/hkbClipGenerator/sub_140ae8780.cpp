@@ -13,5 +13,5 @@ extern "C" long long sub_140ae8780(hkbClipGenerator* a1) {
     hkMemoryAllocator* obj = value->heap;
     hkbClipGenerator* v3 = (hkbClipGenerator*)obj->blockAlloc(0x110);
     v3->memSizeAndFlags = 0x110;
-    return (long long)v3->sub_140ae7820(a1);
+    return (long long)v3->ctor(a1);
 }

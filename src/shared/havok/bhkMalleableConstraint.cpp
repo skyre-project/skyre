@@ -33,7 +33,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* self, void* obj, void* arg);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, void* obj, void* arg);  // 141091ca0
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -48,7 +48,7 @@ struct TagScope {
 }
 extern "C" char DAT_141a85b00[];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* self, char* p);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 namespace {
 struct TagScope_141090450 {
     int* p;
@@ -133,7 +133,7 @@ void** bhkMalleableConstraint::AttachNewRefObject(void* arg /* src: GUESS (low) 
         obj = nullptr;
     }
     SpinLock_Acquire();
-    sub_141091ca0(this, obj, arg);
+    bhkConstraint_CopyMembers(this, obj, arg);
     SpinLock_Release();
     return obj;
 }
@@ -161,7 +161,7 @@ bhkSerializable* bhkMalleableConstraint::GetOrCreateCInfo(bool* out /* src: GUES
         this->serializable = (bhkSerializable*)&cinfo->unk08;
         if (this->referencedObject) {
             char* cinfoData = (char*)&cinfo->unk08;  // src: GUESS (low)
-            sub_141092320(this, cinfoData ? cinfoData - 8 : nullptr);
+            bhkConstraint_GetCinfo(this, cinfoData ? cinfoData - 8 : nullptr);
         }
     }
     return this->serializable;

@@ -30,7 +30,7 @@ extern "C" char DAT_14331d718[];
 struct Obj {
     void** vt;
 };
-extern "C" void sub_140fdf4e0(ScrapHeap*, uint, longlong, uint*, longlong, uint, uint, float*, uint*, uint*);
+extern "C" void QuickHull2D_df4e0(ScrapHeap*, uint, longlong, uint*, longlong, uint, uint, float*, uint*, uint*);  // 140fdf4e0
 namespace {
 struct IntPoint {
     int x, y;
@@ -64,7 +64,7 @@ __forceinline float SideOf(const Line& line, const IntPoint& point) {
     return ((float)point.y * line.b + (float)point.x * line.a) - line.c;
 }
 }
-extern "C" void sub_140fddba0(NiAVObject* self /* src: GUESS (high) */);
+extern "C" void BSUtilities_ProcessSelectiveUpdate(NiAVObject* self /* src: GUESS (high) */);  // 140fddba0
 
 // sub_140fddac0  name: BSUtilities::GetObjectByName  // src: LE_MAP (?GetObjectByName@BSUtilities@@SAPAVNiAVObject@@PAV2@ABVBSFixedString@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
@@ -135,9 +135,9 @@ void BSUtilities::GenerateConvexHull2D(ScrapHeap* self, unsigned int pointCount 
 
     unsigned cornerCount = 2;  // src: GUESS (high)
     if (aboveCount)
-        ::sub_140fdf4e0(self, pointCount, (long long)points, &cornerCount, (long long)corners, 0, 1, &line.a, &aboveCount, above);
+        ::QuickHull2D_df4e0(self, pointCount, (long long)points, &cornerCount, (long long)corners, 0, 1, &line.a, &aboveCount, above);
     if (belowCount)
-        ::sub_140fdf4e0(self, pointCount, (long long)points, &cornerCount, (long long)corners, 1, 0, &line.a, &belowCount, below);
+        ::QuickHull2D_df4e0(self, pointCount, (long long)points, &cornerCount, (long long)corners, 1, 0, &line.a, &belowCount, below);
 
     out[(*hullCount)++] = leftmost.point;
     for (unsigned i = leftmost.next; i != 0; i = corners[i].next)
@@ -160,7 +160,7 @@ void BSUtilities::ProcessSelectiveUpdate(NiAVObject* self /* src: GUESS (high) *
                 unsigned idx = 0;  // src: GUESS (high) (loop index over children)
                 do {
                     NiAVObject** children = node->children.data;  // src: GUESS (medium) (child array base)
-                    sub_140fddba0(children[idx]);
+                    BSUtilities_ProcessSelectiveUpdate(children[idx]);
                     idx = idx + 1;
                 } while (idx < node->children.freeIdx);
             }

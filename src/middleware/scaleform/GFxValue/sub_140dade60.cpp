@@ -34,11 +34,11 @@ struct Value {
 typedef Value Val;
 }
 
-extern "C" double sub_140d0b210();
+extern "C" double GASNumberUtil_NaN();  // 140d0b210
 extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_Add_0c350(Value* a1, void* a2, Value* a3);  // 140d0c350
-extern "C" char* GASFnCall_Arg(GASFnCall* a1, unsigned int idx);
+extern "C" char* GASFnCall_Arg(GASFnCall* a1, unsigned int idx);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
@@ -74,7 +74,7 @@ struct GFxVal {
 }
 
 extern "C" void sub_140dade60(GASFnCall* a1) {
-    double nanVal = sub_140d0b210();
+    double nanVal = GASNumberUtil_NaN();
     GFxVal* res = ((GFxVal*)(uint64_t)a1->Result);
     res->SetNumber(nanVal);
 

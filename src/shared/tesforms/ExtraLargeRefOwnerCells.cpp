@@ -40,7 +40,7 @@ ExtraLargeRefOwnerCells* ExtraLargeRefOwnerCells::DeletingDtor(unsigned int free
 // sub_14017fb50  name: ThreadSafeArrayRemove  // src: GUESS (confidence: medium) (takes global recursive spinlock, removes param_2 from array at +0x10/+0x20, releases; sibling of app)
 // sub_14017fb50 -- acquire the global recursive spinlock, remove param_2 from the array at
 // param_1 if present, then release. Sibling of 17e150 (remove instead of append).
-unsigned long ExtraLargeRefOwnerCells::sub_14017fb50(TESObjectCELL* cell /* src: GUESS (medium) */) {
+unsigned long ExtraLargeRefOwnerCells::ThreadSafeArrayRemove(TESObjectCELL* cell /* src: GUESS (medium) */) {
     SKD_FN(14017fb50);
     try {
         DWORD threadId = GetCurrentThreadId();  // src: GUESS (high)

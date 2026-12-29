@@ -737,7 +737,7 @@ struct Struct_1403daa10_self_el {
 };
 static_assert(sizeof(Struct_1403daa10_self_el) == 0x30, "Struct_1403daa10_self_el layout");
 }
-extern "C" Struct_14038ce30* sub_1403daea0(TESQuest* a1, int a2, BGSDialogueBranch* a3);
+extern "C" Struct_14038ce30* TESQuest_GetTopicArray(TESQuest* a1, int a2, BGSDialogueBranch* a3);  // 1403daea0
 extern "C" void* sub_1403ddc50(void* a1);
 extern "C" void BSTScatterTable_u64_u64_InsertOrAssign_dd510(void* a1, void* a2, void* a3, void* a4);  // 1403dd510
 extern "C" char DAT_14209ce50[];
@@ -2500,7 +2500,7 @@ long long TESQuest::AddTopic(TESTopic* topic /* src: GUESS (medium) */) {
     {
         unsigned short subtype = topic->data.subtype;
         kind = ((Struct_1403daa10_DAT_14209ce50_el*)g_pszCustom)[(unsigned long long)subtype].unk08;
-        found = ::sub_1403daea0(this, kind, topic->ownerBranch);
+        found = ::TESQuest_GetTopicArray(this, kind, topic->ownerBranch);
         container = found;
     }
     if ((int)kind >= 2)

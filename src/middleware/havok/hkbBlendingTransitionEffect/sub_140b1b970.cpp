@@ -14,5 +14,5 @@ extern "C" __int64 sub_140b1b970(__int64 a1) {
     hkMemoryAllocator* alloc = tls->heap;
     hkbBlendingTransitionEffect* p = (hkbBlendingTransitionEffect*)alloc->blockAlloc(0x90);
     p->memSizeAndFlags = 0x90;
-    return (__int64)p->sub_140b1b630((hkbBlendingTransitionEffect*)a1);
+    return (__int64)p->ctor_1b630((hkbBlendingTransitionEffect*)a1);
 }

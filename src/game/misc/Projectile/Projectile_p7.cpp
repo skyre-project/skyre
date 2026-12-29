@@ -56,7 +56,7 @@ struct Struct_1407fc080_n {
 static_assert(sizeof(Struct_1407fc080_n) == 0x10, "Struct_1407fc080_n layout");
 }
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
-extern "C" void sub_141047f70(bhkRefObject* self, NiAVObject* target, int id);
+extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
 extern "C" bool bhkWorld_EnableCollision(BSFadeNode* target, unsigned char val, unsigned char flag, char force);  // 14104d120
 namespace {
 // Struct_1407ff170_unk1F8: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -198,7 +198,7 @@ Struct_1407f1040* Projectile::GetImpactData(Actor* p2 /* src: GUESS (medium) */)
 // sub_1407fe510: forwards to bhkRefObject::ApplyHavokProperty on this->phantom, then Actor::PostHavokStateEvent and NiAVObject::SetMotionType on target.
 bool Projectile::HandleNew3D(BSFadeNode* target /* src: GUESS (low) */) {
     SKD_FN(1407fe510);
-    sub_141047f70(this->collisionObject, target, 0);
+    bhkWorldObject_SetAVObject(this->collisionObject, target, 0);
     bhkWorld_EnableCollision(target, 0, 1, 0);
     return bhkWorld::SetMotion(target, 4, 1, 0, 1);
 }

@@ -20,13 +20,13 @@ struct Struct_140e57110_a1 {
 static_assert(sizeof(Struct_140e57110_a1) == 0x3F8, "Struct_140e57110_a1 layout");
 }
 
-extern "C" char sub_140d72dd0(char* self);
+extern "C" char GMsgFormat_NextFormatter(char* self);  // 140d72dd0
 extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
 extern "C" void* sub_140d6ffe0(void* obj, char* self, long long val);
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" int sub_140e57110(Struct_140e57110_a1* self, long long* number /* src: GUESS (medium) */) {
-    char result = sub_140d72dd0((char*)self);
+    char result = GMsgFormat_NextFormatter((char*)self);
     if (result) {
         long long* unk1E0 = &self->unk1E0;
         do {
@@ -53,7 +53,7 @@ extern "C" int sub_140e57110(Struct_140e57110_a1* self, long long* number /* src
             else
                 fk09Object = 0;
             GMsgFormat_AddFormatter((char*)self, (char*)fk09Object, 1);
-            result = sub_140d72dd0((char*)self);
+            result = GMsgFormat_NextFormatter((char*)self);
         } while (result);
     }
     ++self->unk09;

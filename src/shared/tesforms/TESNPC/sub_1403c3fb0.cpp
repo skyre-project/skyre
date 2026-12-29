@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1403c3fb0_form) == 0x48, "Struct_1403c3fb0_form layo
 }
 
 extern "C" char DAT_14185f358[];
-extern "C" TESRace* sub_1401ef880(void* a);
+extern "C" TESRace* TESRaceForm_GetFormRace(void* a);  // 1401ef880
 extern "C" void BipedAnim_dtor(BipedAnim* self);  // 140217d30
 extern "C" unsigned int TESObjectREFR_GetInventoryChanges(void* a);  // 14022b2c0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -50,7 +50,7 @@ extern "C" void sub_1403c3fb0(Opaque_1403c3fb0_ctx* ctx /* src: GUESS (low) */, 
     if (form) {
         if (*rcSlot) {
             InventoryChanges* container = (InventoryChanges*)(((void* (*)(char*))TESObjectREFR_GetInventoryChanges)((char*)form));  // src: GUESS (medium)
-            TESRace* sourceFiles = sub_1401ef880(form->unk40);  // src: GUESS (low)
+            TESRace* sourceFiles = TESRaceForm_GetFormRace(form->unk40);  // src: GUESS (low)
             if (container) {
                 Visitor vis;
                 vis.vt = InitWornVisitor_vftable;

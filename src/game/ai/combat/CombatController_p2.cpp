@@ -206,7 +206,7 @@ extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1
 extern "C" void* DAT_1432543f0;
 // Opaque_1405617a0_cmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405617a0_cmp;
-extern "C" bool sub_14018ff80(unsigned* handle /* src: GUESS (high) */, char** out /* src: GUESS (high) */);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle /* src: GUESS (high) */, char** out /* src: GUESS (high) */);  // 14018ff80
 extern "C" bool sub_140564090(void* lhs /* src: GUESS (medium) */, void* rhs /* src: GUESS (medium) */);
 extern "C" void QuickSortArray_64190(void* arr /* src: GUESS (medium) */, void* cmp /* src: GUESS (medium) */, unsigned low /* src: GUESS (medium) */, unsigned high /* src: GUESS (medium) */);  // 140564190
 extern "C" unsigned DAT_14219e55c;
@@ -359,7 +359,7 @@ extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 14
 extern "C" void CombatBlackboard_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140810590
 extern "C" void CombatInventory_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140825900
 extern "C" void* FindEntryByKey_541f0(void* mgr, unsigned int id);  // 1408541f0
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" void CombatState_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140857470
 extern "C" void CombatBehaviorController_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 14086e7a0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
@@ -777,7 +777,7 @@ struct Opaque_14055fee0_p3;
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" void CombatController_SetInactive(char* self, char v);  // 140562740
 extern "C" void CombatController_StartBehaviorController(char* self);  // 140563850
-extern "C" void sub_140563ef0(char* self, char* obj);
+extern "C" void CombatController_AddCombatArea(char* self, char* obj);  // 140563ef0
 extern "C" unsigned long long Actor_GetCurrentPackage_a15c0(char* a);  // 1406a15c0
 extern "C" unsigned int AIProcess_GetIgnoringCombat(char* a);  // 1406e9330
 extern "C" char* CombatAreaStandard_ctor(CombatAreaStandard* self, void* owner, unsigned* arg3);  // 14080f1f0
@@ -1632,7 +1632,7 @@ void CombatController::UpdateCombatTarget() {
 
     if (handle != (this->targetHandle)) {
         RefGuard guard;  // src: GUESS (medium) (scoped reference holder, released on exit)
-        sub_14018ff80(&handle, &guard.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &guard.p);
         ((void (*)(CombatController* self /* src: GUESS (medium) */, char* ref /* src: GUESS (medium) */))CombatController_SetCombatTarget)(this, guard.p);
     }
 }
@@ -1747,7 +1747,7 @@ void CombatController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
         ResizePtrArray((char*)&this->aimControllers.data, listCount1);
         for (unsigned int i = 0; i < listCount1; ++i) {
             char** slots = (char**)this->aimControllers.data;  // src: GUESS (low) pointer array at +0x50
-            CombatProjectileAimController* loaded = sub_140855090(stream);  // src: GUESS (low) object read from stream
+            CombatProjectileAimController* loaded = ReadTaggedObject_55090(stream);  // src: GUESS (low) object read from stream
             slots[i] = (char*)loaded;
             loaded->combatController = this;
         }
@@ -1764,7 +1764,7 @@ void CombatController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
     BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_SetSize(&(*(void**)&this->areas.capacity), listCount2);
     for (unsigned int i = 0; i < listCount2; ++i) {
         RefObj** slots = (RefObj**)(*(void**)&this->areas.capacity);  // src: GUESS (low) ref array at +0x80
-        RefObj* loaded = (RefObj*)sub_140855090(stream);  // src: GUESS (low) ref object read from stream
+        RefObj* loaded = (RefObj*)ReadTaggedObject_55090(stream);  // src: GUESS (low) ref object read from stream
         AssignRef(&slots[i], loaded);
         slots[i]->owner = this;
     }
@@ -1777,15 +1777,15 @@ void CombatController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
     ResizePtrArray((char*)&(*(void**)&this->targetSelectors.capacity), listCount3);
     for (unsigned int i = 0; i < listCount3; ++i) {
         char** slots = (char**)(*(void**)&this->targetSelectors.capacity);  // src: GUESS (low) pointer array at +0xA0
-        CombatProjectileAimController* loaded = sub_140855090(stream);  // src: GUESS (low) object read from stream [retyped loaded -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
+        CombatProjectileAimController* loaded = ReadTaggedObject_55090(stream);  // src: GUESS (low) object read from stream [retyped loaded -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
         slots[i] = (char*)loaded;
         loaded->unk10 = this;
     }
 
-    CombatProjectileAimController* loadedB8 = sub_140855090(stream);  // src: GUESS (low) object read from stream
+    CombatProjectileAimController* loadedB8 = ReadTaggedObject_55090(stream);  // src: GUESS (low) object read from stream
     AssignRef((RefObj**)&this->previousTargetSelector, (RefObj*)loadedB8);
 
-    (*(void**)&this->handleCount) = sub_140855090(stream);
+    (*(void**)&this->handleCount) = ReadTaggedObject_55090(stream);
     CombatState_LoadGame((char*)this->state, stream);
     CombatInventory_LoadGame((char*)this->inventory, stream);
     CombatBlackboard_LoadGame((char*)this->blackboard, stream);
@@ -2295,7 +2295,7 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
             unsigned* r = actor->GetWorldLocation(tempBuf);
             obj50 = (CombatAreaStandard*)CombatAreaStandard_ctor(p5, this, r);
         }
-        sub_140563ef0((char*)this, (char*)obj50);
+        CombatController_AddCombatArea((char*)this, (char*)obj50);
         CombatController_StartBehaviorController((char*)this);
     }
 
@@ -2476,7 +2476,7 @@ void CombatController::StartHoldPosition(TESPackage* userData /* src: GUESS (low
 
     if (created) {
         created->owner = userData;
-        ((void (*)(void* self, void* obj))sub_140563ef0)(this, created);
+        ((void (*)(void* self, void* obj))CombatController_AddCombatArea)(this, created);
     }
 }
 

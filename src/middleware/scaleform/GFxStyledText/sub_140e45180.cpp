@@ -13,7 +13,7 @@
 #include "types/BSScaleformMovieLoadTask.h"
 
 extern "C" void* sub_140dfef80(GFxTextFormatRecord* obj /* src: GUESS (medium) */);
-extern "C" StyledTextContextRecord* sub_140e3e8f0(BSScaleformMovieLoadTask* self /* src: GUESS (high) */);
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(BSScaleformMovieLoadTask* self /* src: GUESS (high) */);  // 140e3e8f0
 extern "C" void* GFxTextAllocator_AllocateTextFormat(void* h, void* desc);  // 140dfe290
 extern "C" void GStringDH_CopyConstructHelper(void* dst, void* src, void* ctx);  // 140cfe3d0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -105,7 +105,7 @@ extern "C" void sub_140e45180(BSScaleformMovieLoadTask* self /* src: GUESS (medi
         if (d.h28) GRefCountNTSImpl_Release(d.h28);
         d.h28 = 0;
         d.f42 |= 0x200;
-        void* h = sub_140e3e8f0(self);  // src: GUESS (medium) owner handle
+        void* h = GFxStyledText_GetAllocator(self);  // src: GUESS (medium) owner handle
         void* n = GFxTextAllocator_AllocateTextFormat(h, &d);  // src: GUESS (medium) new result
         SetResult(self, n);
         if (d.h30) sub_140d4fb80(d.h30);
@@ -113,7 +113,7 @@ extern "C" void sub_140e45180(BSScaleformMovieLoadTask* self /* src: GUESS (medi
         ReleaseStr(d.s2[0]);
         ReleaseStr(d.s1[0]);
     } else {
-        void* h = sub_140e3e8f0(self);  // src: GUESS (medium) owner handle
+        void* h = GFxStyledText_GetAllocator(self);  // src: GUESS (medium) owner handle
         void* n = GFxTextAllocator_AllocateTextFormat(h, src);  // src: GUESS (medium) new result
         SetResult(self, n);
     }

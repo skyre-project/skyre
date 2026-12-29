@@ -58,18 +58,18 @@ struct Struct_1402f77f0_container {
 }
 // 140403f20
 struct bhkCollisionObject;
-extern "C" void* bhkCollisionObject_func(bhkCollisionObject* self);
-extern "C" bool IsDynamicMotionType(unsigned int* classId);
-extern "C" void bhkRigidBody_SetLinearVelocity(long long obj, float* vec4);
+extern "C" void* bhkCollisionObject_func(bhkCollisionObject* self);  // 1402fa190
+extern "C" bool IsDynamicMotionType(unsigned int* classId);  // 14105a590
+extern "C" void bhkRigidBody_SetLinearVelocity(long long obj, float* vec4);  // 141058d70
 extern "C" char DAT_1419ba670[];
 #pragma intrinsic(_InterlockedDecrement)
 #pragma pack(push, 1)
 #pragma pack(pop)
 struct TES;
-extern "C" BSFadeNode* bhkUtilFunctions_GetNiAVObject(void*);
+extern "C" BSFadeNode* bhkUtilFunctions_GetNiAVObject(void*);  // 141051de0
 extern "C" TES* DAT_1432303b8;
 struct BSFadeNode;
-extern "C" void* TESObjectREFR_FindReferenceFor3D(void* node);
+extern "C" void* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 namespace {
 // Struct_1404047c0_baseForm_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404047c0_baseForm_2 {
@@ -86,7 +86,7 @@ struct Struct_1404047c0_baseForm {
 };
 static_assert(sizeof(Struct_1404047c0_baseForm) == 0x50, "Struct_1404047c0_baseForm layout");
 }
-extern "C" float bhkRigidBody_GetInverseMass(char* p);
+extern "C" float bhkRigidBody_GetInverseMass(char* p);  // 140b4f4b0
 extern "C" float DAT_1420a9e60;
 extern "C" float DAT_1420a9e78;
 extern "C" float DAT_1420a9e90;
@@ -129,9 +129,9 @@ struct Struct_1404048e0_cfgData {
 static_assert(sizeof(Struct_1404048e0_cfgData) == 0x30, "Struct_1404048e0_cfgData layout");
 }
 typedef unsigned long long u64;
-extern "C" void bhkWorld_LockForWrite(void*);
-extern "C" void bhkWorld_UnlockForWrite(void*);
-extern "C" void hkpEntity_Activate(void*);
+extern "C" void bhkWorld_LockForWrite(void*);  // 14104fce0
+extern "C" void bhkWorld_UnlockForWrite(void*);  // 14104fd00
+extern "C" void hkpEntity_Activate(void*);  // 140b4aff0
 extern "C" extern float DAT_14209e3b0[];
 namespace {
 
@@ -155,7 +155,7 @@ struct Guard {
 };
 
 }
-extern "C" void sub_1404048e0(BSFadeNode* self, __m128* origin, float scale, Struct_1404048e0* ctx);
+extern "C" void TESHavokUtilities_AddExplosionImpulse(BSFadeNode* self, __m128* origin, float scale, Struct_1404048e0* ctx);
 extern "C" float DAT_1420a6ad0;
 extern "C" float DAT_1420a6ae8;
 extern "C" float DAT_1420a6b00;
@@ -167,8 +167,8 @@ extern "C" float DAT_1420a6b78;
 extern "C" float DAT_1420a6b90;
 struct BSXFlags;
 struct NiNode;
-extern "C" bool Actor_IsKnockedDown(void* a);
-extern "C" BSXFlags* NiObjectNET_GetTypedExtraData(NiNode* p);
+extern "C" bool Actor_IsKnockedDown(void* a);  // 140687a20
+extern "C" BSXFlags* NiObjectNET_GetTypedExtraData(NiNode* p);  // 140fd2f90
 namespace {
 // Struct_140405a80_subobject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140405a80_subobject {
@@ -185,11 +185,11 @@ struct Struct_140405a80_self {
 };
 static_assert(sizeof(Struct_140405a80_self) == 0x18, "Struct_140405a80_self layout");
 }
-extern "C" unsigned char hkpWorldObject_hasProperty(char* self, int key);
-extern "C" void hkpWorldObject_SetProperty(char* self, int key, void* val);
-extern "C" void hkpRigidBody_setMass(void*, float);
-extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, char* self, int key);
-extern "C" void hkpWorldObject_RemoveProperty(void* p, int arg);
+extern "C" unsigned char hkpWorldObject_hasProperty(char* self, int key);  // 141047ea0
+extern "C" void hkpWorldObject_SetProperty(char* self, int key, void* val);  // 140b5d6d0
+extern "C" void hkpRigidBody_setMass(void*, float);  // 140b4cdd0
+extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, char* self, int key);  // 141047d80
+extern "C" void hkpWorldObject_RemoveProperty(void* p, int arg);  // 141047ee0
 // sub_140405c60: returns float from low dword of sub_141047d80 output if sub_141047ea0 check passes, else 0.0f.
 namespace {
 // Struct_140405c60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -414,7 +414,7 @@ void TESHavokUtilities::AddExplosionImpulse(BSFadeNode* self /* src: GUESS (medi
     NiNode* children = self->AsNode();  // src: GUESS (medium) child list from vcall
     if (children && children->children.freeIdx) {
         do {
-            sub_1404048e0((BSFadeNode*)(*(void**)((char*)children->children.data + 8ULL * i)), origin, scale, ctx);
+            TESHavokUtilities_AddExplosionImpulse((BSFadeNode*)(*(void**)((char*)children->children.data + 8ULL * i)), origin, scale, ctx);
             ++i;
         } while (i < children->children.freeIdx);
     }

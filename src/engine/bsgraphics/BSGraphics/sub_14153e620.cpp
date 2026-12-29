@@ -191,9 +191,9 @@ extern "C" void BSGraphics_Renderer_ApplyState(char* a1, char a2);  // 14100a050
 extern "C" void BSGraphics_Renderer_SetClearColor(char* self, float r, float g, float b, float a);  // 14100a3f0
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 14100a460
 extern "C" long long sub_14100a4c0(char* a1);
-extern "C" void sub_14100f7e0(char* self, unsigned idx, int slot);
-extern "C" void sub_14100f850(void* self, unsigned idx, int a, int b);
-extern "C" void sub_14100f930(char* self, unsigned idx, int slot);
+extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(char* self, unsigned idx, int slot);  // 14100f7e0
+extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* self, unsigned idx, int a, int b);  // 14100f850
+extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(char* self, unsigned idx, int slot);  // 14100f930
 extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* a1, const void* a2, unsigned int a3);  // 141010570
 extern "C" unsigned BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, long long mode, char flush);  // 1410155b0
@@ -413,11 +413,11 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
         dcb.invW = InvW(idx);
         dcb.invH = InvH(idx);
         Copy4(dcb.v, kVec4_Neg1_Neg1_0p25_0, kVec4_Neg1_1_0p25_0, kVec4_1_Neg1_0p25_0, kVec4_1_1_0p25_0);
-        sub_14100f930(BSGraphics_gRenderer, 0, rtA);
-        sub_14100f7e0(BSGraphics_gRenderer, 0, idx);
-        sub_14100f7e0(BSGraphics_gRenderer, 1, prev + 0x5c);
-        sub_14100f7e0(BSGraphics_gRenderer, 2, 7);
-        sub_14100f850(BSGraphics_gRenderer, 0, 0, 1);
+        BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, rtA);
+        BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, idx);
+        BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 1, prev + 0x5c);
+        BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 2, 7);
+        BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 1);
         BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, &dcb, 0x130);
         long long x = ScaledDim(U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unk9F4[0]),
                                 U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEC8[0]) ? 1.0f : F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEB4[0]));  // src: GUESS (low)
@@ -426,11 +426,11 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
         BSImagespaceShader* cs = pass->unk18;  // src: GUESS (medium)
         ((void (*)(char*, uint32_t, long long, uint32_t))(*(BSImagespaceShader_vtbl**)cs)->DispatchComputeShader)(
             (char*)cs, ((uint32_t)x * dcb.count + 0x3ff) >> 10, y, 1);
-        sub_14100f930(BSGraphics_gRenderer, 0, -1);
-        sub_14100f7e0(BSGraphics_gRenderer, 0, -1);
-        sub_14100f7e0(BSGraphics_gRenderer, 1, -1);
-        sub_14100f7e0(BSGraphics_gRenderer, 2, -1);
-        sub_14100f850(BSGraphics_gRenderer, 0, 0, 3);
+        BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, -1);
+        BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, -1);
+        BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 1, -1);
+        BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 2, -1);
+        BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 3);
     } else {
         scb.count = 4;
         scb.one = 1;

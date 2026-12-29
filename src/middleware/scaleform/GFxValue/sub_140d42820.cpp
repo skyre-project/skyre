@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140d42820_unk10) == 0x20, "Struct_140d42820_unk10 la
 
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 extern "C" void* GString_Substring(unsigned long long* a1, void** a2, unsigned long long a3, unsigned long long a4);  // 140cff530
-extern "C" unsigned long long* sub_140cff5f0(unsigned long long* param_1, unsigned long long* param_2);
+extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
 extern "C" int strcmp(const char* a, const char* b);
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" long long GFxMovieRoot_AddLoadQueueEntryMT(GFxMovieRoot* a1, Struct_140d3db60* a2);  // 140d42390
@@ -73,7 +73,7 @@ extern "C" long long sub_140d42820(GFxMovieRoot* self, Struct_140d3db60* pentry)
     char cleanupFlags;
     if (GString_GetLength(&pentry->unk10) &&
         (((unsigned char)((GString__DataDesc*)(pentry->unk10 & ~3ULL))->Data[0] - 0x49) & 0xdf) == 0) {
-        sub_140cff5f0(&pentry->unk10, &v15);
+        GString_ToLower(&pentry->unk10, &v15);
         cleanupFlags = 1;
         unsigned long long prefixData = *(unsigned long long*)GString_Substring(&v15, (void**)&shortPrefix, 0, 6) & ~3ULL;
         bool match = false;

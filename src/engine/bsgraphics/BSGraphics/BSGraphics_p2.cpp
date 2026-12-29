@@ -471,7 +471,7 @@ extern "C" void sub_14152eeb0(NiAVObject* a1);
 extern "C" char sub_14152ff50(char* a1, char* a2, char* a3);
 extern "C" long long sub_141553df0(char* a1, unsigned n);
 extern "C" __int64 ImageSpaceEffect_SetEffect(char* a1, unsigned int a2, __int64 a3, ImageSpaceShaderParam* a4, unsigned int a5);  // 141554150
-extern "C" unsigned long long sub_141554f90(void* self, unsigned a2);
+extern "C" unsigned long long ImageSpaceTexture_SetTextureDepthBuffer(void* self, unsigned a2);  // 141554f90
 extern "C" void sub_141555130(char* a, unsigned int b);
 extern "C" long long BSImagespaceShader_Render_64e30(ImageSpaceEffect* a1, BSTriShape* a2, ImageSpaceShaderParam* a3);  // 141564e30
 // 141564e30
@@ -533,7 +533,7 @@ __forceinline void MeasureVisibility(const FlareEffect* flare) {
     BSTriShape* const shape = (BSTriShape*)manager->screenTriShape;
     ImageSpaceShaderParam* const parameter = ((ImageSpaceShaderParam**)flare->effectParams.data)[0];
     g_Main_Swap_int_2 = kFirstTechnique + (g_BSGraphics_ProcessImageSpaceShaderQueue_int < 3 ? g_BSGraphics_ProcessImageSpaceShaderQueue_int : 3);
-    sub_141554f90(visibility->target, sub_141015790());
+    ImageSpaceTexture_SetTextureDepthBuffer(visibility->target, sub_141015790());
     sub_141555130(visibility->target, 0);
     visibility->SetEffectTexture(1, visibility->target, 0);
     ImageSpaceShaderParam_SetPixelConstant_2b1b0(parameter, 0, g_BSShaderAccumulator_SelectActiveLights_pScreenPoint, 0x100);
@@ -628,11 +628,11 @@ extern "C" unsigned long long BSGraphics_VolumetricLightingUpdateConstants(void*
 extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* a1, const void* a2, unsigned int a3);  // 141010570
 extern "C" void sub_14100f6e0(void* self, unsigned int idx, void* p);
 extern "C" void BSGraphics_UpdateCachedShaderConstant(void* self, unsigned int idx, int v);  // 14100f8b0
-extern "C" void sub_14100f850(void* self, unsigned int a, int b, int c);
+extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* self, unsigned int a, int b, int c);  // 14100f850
 extern "C" void sub_14100f760(void* self, unsigned int idx, BSGraphicsMappedResource* v);
 extern "C" void BSGraphics_Renderer_CSSetBufferSRV(void* self, unsigned int idx, void* v);  // 14100f7a0
 extern "C" void BSGraphics_State_SetShaderResourceSlot(BSGraphics__State* self, unsigned int idx, void* v);  // 14100f720
-extern "C" int sub_14100f660(void* self, int idx, long long v);
+extern "C" int BSGraphics_Renderer_CSSetStructuredBufferUAV(void* self, int idx, long long v);  // 14100f660
 extern "C" unsigned int BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
 // 141010de0
 namespace {
@@ -1548,12 +1548,12 @@ int BSGraphics::VolumetricLightingNoiseBlur(Struct_1415312d0* self /* src: GUESS
     sub_14100f6e0(BSGraphics_gRenderer, 1, g_BSGraphics_VolumetricLightingNoiseBlur_data_2);
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 0, 2);
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 1, 3);
-    sub_14100f850(BSGraphics_gRenderer, 0, 0, 0);
-    sub_14100f850(BSGraphics_gRenderer, 1, 0, 1);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 0);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 1, 0, 1);
     sub_14100f760(BSGraphics_gRenderer, 2, (BSGraphicsMappedResource*)self->unk80);
-    sub_14100f850(BSGraphics_gRenderer, 2, 0, 1);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 2, 0, 1);
     BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 3, (void*)self->unk60);
-    sub_14100f850(BSGraphics_gRenderer, 3, 5, 1);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 3, 5, 1);
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, g_BSGraphics_pConstants, 0x180);
     {
         char* target = (char*)self->unk50;  // src: GUESS (medium)
@@ -1565,8 +1565,8 @@ int BSGraphics::VolumetricLightingNoiseBlur(Struct_1415312d0* self /* src: GUESS
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 1, 0);
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 2, 0);
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 3, 0);
-    sub_14100f660(BSGraphics_gRenderer, 1, 0);
-    sub_14100f850(BSGraphics_gRenderer, 0, 0, 0);
+    BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 1, 0);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 0);
     BSGraphics_State_FlushDeferredState(1);
     // ping-pong blur: each iteration handles two steps (i and i+1), swapping the two blur targets
     for (unsigned step = 1; step < self->unk38; step += 2) {
@@ -1585,7 +1585,7 @@ int BSGraphics::VolumetricLightingNoiseBlur(Struct_1415312d0* self /* src: GUESS
         BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 0, 0);
         BSGraphics_State_FlushDeferredState(1);
     }
-    return sub_14100f660(BSGraphics_gRenderer, 0, 0);
+    return BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, 0);
 }
 
 // sub_141532730  name: BSGraphics::FillVolumetricLightingNoise  // src: GUESS (confidence: medium) (fills a 0x1000-float buffer via generatori*step, self+0x2c; called by VolumetricLightingNoiseBlur)
@@ -1758,7 +1758,7 @@ void BSGraphics::DispatchVolumetricLightingCompute(void* ppTarget__p, Struct_141
     BSImagespaceShader* target = (BSImagespaceShader*)ppTarget->unk00;  // src: GUESS (medium) object whose vtable is dispatched
     // vtable slot 0x60: dispatch with X/Y sizes scaled down by 32 (32-thread groups)
     target->DispatchComputeShader(sizeX >> 5, sizeY >> 5, sizeZ);
-    ((void (*)(void* self, unsigned int flag, void* x))sub_14100f660)(BSGraphics_gRenderer, 0, 0);
+    ((void (*)(void* self, unsigned int flag, void* x))BSGraphics_Renderer_CSSetStructuredBufferUAV)(BSGraphics_gRenderer, 0, 0);
     BSGraphics_Renderer_ApplyState(BSGraphics_gRenderer, 0);
 }
 

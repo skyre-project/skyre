@@ -14,7 +14,7 @@ struct Struct_141150c70_a1 {
 static_assert(sizeof(Struct_141150c70_a1) == 0x10, "Struct_141150c70_a1 layout");
 }
 
-extern "C" void sub_141151040(void* p, int flags);
+extern "C" void hkGeometryProcessing_HashTable_delete(void* p, int flags);  // 141151040
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50a40(void* p);  // 141150a40
 extern "C" char DAT_1420bce08[];
 
@@ -26,7 +26,7 @@ struct Obj_sub_141150c70 {
 extern "C" void sub_141150c70(Obj_sub_141150c70* self /* src: GUESS (medium) */) {
     void* vftable = self->__vftable;
     if (vftable) {
-        sub_141151040(vftable, 0);
+        hkGeometryProcessing_HashTable_delete(vftable, 0);
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(self->__vftable, 0x18);
         self->__vftable = 0;
     }

@@ -52,7 +52,7 @@ struct HandleRel {
     }
 };
 }
-extern "C" bool sub_1409d1ad0(void* a, void* b);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* a, void* b);  // 1409d1ad0
 extern "C" int BinaryWriter_WriteFloat(void* a, float f);  // 140a29800
 extern "C" bool SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" char DAT_1421a36e0[];
@@ -93,7 +93,7 @@ bool SkyrimScript___A0xa72c052e__DamageObjectFunctor::Evaluate(void* other /* sr
     SKD_FN(140a42690);
     if (!((SkyrimScript__DelayFunctor*)this)->Save(other))
         return false;
-    if (!sub_1409d1ad0(other, &this->objectToDamageHandle[0]))
+    if (!SkyrimScript_SaveObjectReferenceHandle(other, &this->objectToDamageHandle[0]))
         return false;
     if (BinaryWriter_WriteFloat(other, this->damage) != 0)
         return false;

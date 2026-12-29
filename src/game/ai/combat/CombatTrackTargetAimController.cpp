@@ -229,7 +229,7 @@ void CombatTrackTargetAimController::Load(BGSLoadGameBuffer* apLoadGameBuffer /*
 
 // sub_14080d500  name: CombatAimController::~CombatAimController  // src: EXE (stores the vtables CombatAimController -> CombatAimControllerBase into its object in this order (RTTI))
 // body: MUDCRAB (skyrim/ai/combat/CombatTrackTargetAimController_80d500.cpp)
-CombatTrackTargetAimController* CombatTrackTargetAimController::sub_14080d500(unsigned int flags /* src: GUESS (high) */) noexcept {
+CombatTrackTargetAimController* CombatTrackTargetAimController::dtor(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14080d500);
     (*(void**)this) = CombatAimController_vftable;
     CombatController* owned = this->combatController;  // src: GUESS (medium) member released before the base vtables are reset

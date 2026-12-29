@@ -83,7 +83,7 @@ static_assert(sizeof(Struct_140995970_this) == 0x14, "Struct_140995970_this layo
 // Opaque_1401e81f0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e81f0_result;
 extern "C" char vtbl_1417e1430[];
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void BaseFormComponent_dtor_46400(void*);  // 140146400
 namespace {
 struct Base {
@@ -93,7 +93,7 @@ struct Base {
 };
 struct FixedStr {
     void* p;
-    FixedStr() { sub_14020d030(this); }
+    FixedStr() { BGSLocalizedString_ctor(this); }
 };
 struct FullName : Base {
     FixedStr name;
@@ -187,7 +187,7 @@ struct Struct_1401e8370_self {
 };
 static_assert(sizeof(Struct_1401e8370_self) == 0x18, "Struct_1401e8370_self layout");
 }
-extern "C" bool BGSLocalizedString_GetEquals(void* p1, void* p2);
+extern "C" bool BGSLocalizedString_GetEquals(void* p1, void* p2);  // 14020d3d0
 
 // sub_1401e81f0  name: TESFullName::InitializeDataComponent  // src: COMMONLIB (vtable slot 0x1: void InitializeDataComponent() override)
 // sub_1401e81f0: with the allocation tag set to 0x65, forwards to sub_140eb11e0(self+8, &DAT_14219e550) after the
@@ -249,7 +249,7 @@ TESFullName* TESFullName::TESObjectCONT_140281350() {
         TESContainer_ctor((char*)&((Struct_140281350_this*)this)->unk30);
         Struct_140281350_fullName* fullName = (Struct_140281350_fullName*)((Struct_140281350_this*)this)->unk48;  // src: GUESS (medium) TESFullName sub-object at +0x48
         fullName->unk00 = vtbl_1417e1430;
-        sub_14020d030(&fullName->unk08);
+        BGSLocalizedString_ctor(&fullName->unk08);
         BGSModelMaterialSwap_ctor(&((Struct_140281350_this*)this)->unk58);
         TESWeightForm_ctor((char*)&((Struct_140281350_this*)this)->unk90);
         BGSDestructibleObjectForm_ctor((char*)&((Struct_140281350_this*)this)->unkA0);
@@ -278,7 +278,7 @@ TESFullName* TESFullName::TESForm_140282800() {
     TESBoundAnimObject_ctor((char*)this);
     PinGuard g((char*)&((Struct_140282800_this*)this)->unk30);
     *(void**)g.p = TESFullName_vftable;
-    sub_14020d030(g.p + 8);
+    BGSLocalizedString_ctor(g.p + 8);
     BGSModelMaterialSwap_ctor(&((Struct_140282800_this*)this)->unk40);
     ((char* (*)(char* a))BGSDestructibleObjectForm_ctor)((char*)&((Struct_140282800_this*)this)->unk78);
     // vtable installs for this and the embedded sub-objects

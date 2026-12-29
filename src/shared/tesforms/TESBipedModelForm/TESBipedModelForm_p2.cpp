@@ -18,7 +18,7 @@ extern "C" TESModelTextureSwap* BGSModelMaterialSwap_ctor(TESModelTextureSwap* s
 extern "C" void BGSModelMaterialSwap_dtor(TESModelTextureSwap* self);  // 1401ecd30
 extern "C" TESIcon* TESIcon_ctor(TESIcon* p);  // 1401e85b0
 extern "C" void* TESTexture_dtor_46420(void* aw1);  // 140146420
-extern "C" BGSMessageIcon* sub_1401d9150(BGSMessageIcon* a1);
+extern "C" BGSMessageIcon* BGSMessageIcon_ctor(BGSMessageIcon* a1);  // 1401d9150
 extern "C" void* BGSMessageIcon_dtor_d91a0(void* a1);  // 1401d91a0
 extern "C" TESModel* TESModel_ctor(TESModel* self);  // 1401ea8e0
 extern "C" void TESModel_InitializeDataComponent(void* self);  // 1401eaaf0
@@ -41,7 +41,7 @@ struct SubIcon {
 struct Sub2 {
     void* vft;
     char pad[0x10];
-    __forceinline Sub2() { sub_1401d9150((BGSMessageIcon*)&vft); }
+    __forceinline Sub2() { BGSMessageIcon_ctor((BGSMessageIcon*)&vft); }
     __forceinline ~Sub2() { BGSMessageIcon_dtor_d91a0(&vft); }
 };
 

@@ -86,7 +86,7 @@ void BSResource__IEntryDB::Destruct_140ecd4c0() {
 // sub_140ecd7c0 -- flush-and-move: calls vtbl[4](self), then while (count from param2 down to
 // param3) moves one 0x18-byte ring slot's pending list onto the ready ring at index self[0xc8].
 // Each slot is guarded by a spin-lock dword at its +0 (CAS 0->1, Sleep(0) on contention).
-void BSResource__IEntryDB::sub_140ecd7c0(unsigned int count /* src: GUESS (low) */, unsigned int floor /* src: GUESS (low) */) {
+void BSResource__IEntryDB::FlushLoads(unsigned int count /* src: GUESS (low) */, unsigned int floor /* src: GUESS (low) */) {
     SKD_FN(140ecd7c0);
     this->DoMergeLoadsFromTo();
     if (floor < count) {

@@ -13,10 +13,10 @@ struct Struct_14088f140_refSlot {
 static_assert(sizeof(Struct_14088f140_refSlot) == 0x18, "Struct_14088f140_refSlot layout");
 }
 // sub_14088f140: swap refcounted pointer slot a1[0] with sub_140855090(a2), then copy two fields via sub_140637e70.
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 extern "C" void sub_14088f140(volatile long** refSlot /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
-    CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldRef = (NiRefObject*)*refSlot;  // src: GUESS (medium)
     if ((volatile long*)oldRef != (volatile long*)newRef) {
         if (newRef)

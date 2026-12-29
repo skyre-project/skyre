@@ -56,7 +56,7 @@ struct MemberGuard {
 }
 extern "C" char vtbl_1418dd818[];
 struct Actor;
-extern "C" void sub_14018ff80(void* idp, void* outPtr);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* idp, void* outPtr);  // 14018ff80
 extern "C" void* PathingLockData_ctor_68210(char* self, Actor* src);  // 140268210
 extern "C" long long* ActorLockData_assign(long long* dst, long long* src);  // 1402682f0
 namespace {
@@ -173,7 +173,7 @@ PathingLockData* PathingLockData::Construct_1404e2480(unsigned* idp /* src: GUES
     this->respectMinUse = flag;
     // resolve the handle; the out-pointer receives the referenced object
     RefGuard g;
-    sub_14018ff80(idp, &g.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(idp, &g.p);
     if (g.p) {
         Tmp t;
         (void)ActorLockData_assign((long long*)&this->lockData, (long long*)PathingLockData_ctor_68210(t.buf, (Actor*)g.p));

@@ -130,7 +130,7 @@ struct TagScope_141096750 {
 }
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" char* sub_140b66080(char* a1, void* a2, char* a3, int a4);
+extern "C" char* hkpCachingShapePhantom_ctor(char* a1, void* a2, char* a3, int a4);  // 140b66080
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
@@ -289,7 +289,7 @@ long long bhkCachingShapePhantom::Init(char* shapeInfo /* src: GUESS (low) (a2 h
     const float* src = (const float*)&((Struct_141096850_shapeInfo*)shapeInfo)->unk30[0];  // src: GUESS (medium) (source transform)
     for (int i = 0; i < 16; ++i)  // src: GUESS (high) (copies 16 floats)
         xf[i] = src[i];
-    hkReferencedObject* shape = (hkReferencedObject*)sub_140b66080((char*)mem, ((Struct_141096850_shapeInfo*)shapeInfo)->unk08, (char*)xf, *(int*)shapeInfo);  // src: GUESS (medium) (constructed phantom)
+    hkReferencedObject* shape = (hkReferencedObject*)hkpCachingShapePhantom_ctor((char*)mem, ((Struct_141096850_shapeInfo*)shapeInfo)->unk08, (char*)xf, *(int*)shapeInfo);  // src: GUESS (medium) (constructed phantom)
     this->SetReferencedObject(shape);
     hkReferencedObject_RemoveReference((RefObj*)shape);
     long long result = ((long long (*)(void*, void*))(*(const bhkCachingShapePhantom_vtbl**)this)->PostInit)(this, shapeInfo);  // src: GUESS (medium) (forwarded result)

@@ -4,8 +4,8 @@
 #include "types/PlayerControls.h"
 #include <math.h>
 #include "global_names.h"  // global names
-extern "C" char sub_140cf97b0(char* self);
-extern "C" bool sub_140285a30(char* self);
+extern "C" char BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
+extern "C" bool Actor_IsOnHorse(char* self);  // 140285a30
 extern "C" float NiPoint2_Unitize(float* v);  // 1407b5480
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
 extern "C" char DAT_1420b83d0;
@@ -52,7 +52,7 @@ void PlayerControls::ProcessLookInput(float* stick /* src: GUESS (medium) */) {
     if (bInvertYValues_Controls)
         stick[1] = -stick[1];
 
-    if (sub_140cf97b0(g_Main_ctor_ptr)) {
+    if (BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
         if (bGamepadLookApplyMaxedOutAcceleration_Controls) {
             float radiusErr = fabsf((stick[0] * stick[0] + stick[1] * stick[1]) - 1.0f);  // src: GUESS (medium)
             if (radiusErr > 0.000099999997f)
@@ -136,7 +136,7 @@ void PlayerControls::ProcessLookInput(float* stick /* src: GUESS (medium) */) {
             stick[0] = ((fMouseHeadingSensitivity_Controls * fMouseHeadingXScale_Controls) / g_TweenMenuCameraState_Update_float) * stick[0];
             stick[1] = (fMouseHeadingSensitivity_Controls * fMouseHeadingYScale_Controls) * stick[1];
         }
-        if (sub_140285a30(g_pPlayer) && (NiPoint2_ZERO[0] != this->data.prevMoveVec.x || NiPoint2_ZERO[1] != this->data.prevMoveVec.y)) {
+        if (Actor_IsOnHorse(g_pPlayer) && (NiPoint2_ZERO[0] != this->data.prevMoveVec.x || NiPoint2_ZERO[1] != this->data.prevMoveVec.y)) {
             float t = fHorseHeadingMovementMult_Controls;  // src: GUESS (medium)
             float y = t * stick[1];  // src: GUESS (medium)
             float x = t * stick[0];  // src: GUESS (medium)

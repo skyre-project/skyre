@@ -109,7 +109,7 @@ extern "C" __int64 bhkShape_CopyMembers(bhkShape* self, bhkShape* arg2 /* src: G
 extern "C" char bhkShape_CanShare(bhkShape* self /* src: GUESS (medium) */, float* query /* src: GUESS (low) */);  // 141082ee0
 extern "C" void bhkShape_AdjustRefCount(char* a, char* b);  // 141082f90
 extern "C" unsigned int DAT_14369a278;
-extern "C" unsigned long long sub_141082fb0(bhkRefObject* self /* src: GUESS (high) */, void* outData /* src: GUESS (low) */);
+extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject* self /* src: GUESS (high) */, void* outData /* src: GUESS (low) */);  // 141082fb0
 
 // sub_1403fb790  name: bhkBvTreeShape::~bhkBvTreeShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBvTreeShape, by order between named slots)
 // Scalar deleting destructor wrapper: runs dtor sub_14108a0a0((bhkBvTreeShape*)this); if (flags & 1) frees via sub_1415a743c; returns this.
@@ -298,7 +298,7 @@ void bhkBvTreeShape::AddOrReleaseReference(char addRef /* src: GUESS (medium) */
 long long bhkBvTreeShape::GetContainer(Struct_14108a330* outData /* src: GUESS (low) */) {
     SKD_FN(14108a330);
     bhkRefObject* self = (bhkRefObject*)this;
-    long long ownerAddr = sub_141082fb0(self, outData);  // src: GUESS (low)
+    long long ownerAddr = bhkShape_GetCinfo(self, outData);  // src: GUESS (low)
     // Referenced object is an hkReferencedObject subobject; result is shifted back by 0x20 to its owner.
     hkReferencedObject* refObject = self->referencedObject;  // src: GUESS (medium)
     if (refObject && (ownerAddr = (long long)((hkpShape*)refObject)->getContainer()) != 0) {

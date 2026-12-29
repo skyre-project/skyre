@@ -58,9 +58,9 @@ struct Guard {
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
 extern "C" void CombatObject_LoadGame();  // 140854f90
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
-extern "C" bool sub_140ce0d50(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void* DAT_1431ecc58;
 namespace {
 struct Holder {
@@ -83,9 +83,9 @@ struct Struct_140816d80_base {
 };
 static_assert(sizeof(Struct_140816d80_base) == 0x2A10, "Struct_140816d80_base layout");
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" int DAT_1432543a8;
 extern "C" int DAT_1432543a4;
 extern "C" unsigned int DAT_14369a278;
@@ -129,7 +129,7 @@ void CombatCoverSearchDebugData::Save(BGSSaveGameBuffer* buf /* src: GUESS (medi
 void CombatCoverSearchDebugData::Load(BGSLoadGameBuffer* reader /* src: GUESS (medium) */) {
     SKD_FN(140815f70);
     CombatObject_LoadGame();
-    CombatProjectileAimController* newRef = sub_140855090(reader);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(reader);  // src: GUESS (medium)
     CombatProjectileAimController* oldRef = this->coverSearch;  // src: GUESS (medium)
     if ((volatile long*)oldRef != (volatile long*)newRef) {
         if (newRef)
@@ -142,7 +142,7 @@ void CombatCoverSearchDebugData::Load(BGSLoadGameBuffer* reader /* src: GUESS (m
     unsigned count = reader->ReadVarCount();  // src: GUESS (medium)
     unsigned prevCount = this->resultArray.size;  // src: GUESS (medium)
     unsigned capacity = this->resultArray.capacity;  // src: GUESS (low)
-    if (!count || count == prevCount || count <= capacity || (capacity ? sub_140ce0d50((void**)&this->resultArray, count, prevCount, 0, 0, 0x20) : BSTArrayHeapAllocator_Allocate((void**)&this->resultArray, count, 0x20))) {
+    if (!count || count == prevCount || count <= capacity || (capacity ? BSTArrayHeapAllocator_Reallocate((void**)&this->resultArray, count, prevCount, 0, 0, 0x20) : BSTArrayHeapAllocator_Allocate((void**)&this->resultArray, count, 0x20))) {
         this->resultArray.size = count;
     }
     if (count) {

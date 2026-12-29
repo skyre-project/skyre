@@ -68,7 +68,7 @@ extern "C" unsigned char ExtraDataList_GetHotkeyIndex(void* self);  // 140163960
 extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" void* InventoryEntryData_GetFavoriteExtraList(char* self);  // 140228c60
-extern "C" void* sub_140228e10(char* s, char flag);
+extern "C" void* InventoryEntryData_GetWornExtra(char* s, char flag);  // 140228e10
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
 extern "C" void** TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
@@ -170,8 +170,8 @@ extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* a1, Struct_14092d3d0_a2* a2) {
 
             char* form = *(char**)v4;
             char* favMgr = g_pPlayer;
-            long long r1 = (long long)sub_140228e10((char*)v4, 1);
-            long long r0 = (long long)sub_140228e10((char*)v4, 0);
+            long long r1 = (long long)InventoryEntryData_GetWornExtra((char*)v4, 1);
+            long long r0 = (long long)InventoryEntryData_GetWornExtra((char*)v4, 0);
             double equipState = (double)(int)Actor_GetEquipState(favMgr, form, r0, r1);
             v25.SetNumber(equipState);
             v28.SetMember("equipState", &v25);

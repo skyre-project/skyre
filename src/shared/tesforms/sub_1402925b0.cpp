@@ -78,7 +78,7 @@ extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned lon
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned BSTArray_Elem12_Append(char* a1, char* a2);  // 1402041d0
-extern "C" __int64 sub_140204250(void* a1);
+extern "C" __int64 QueuedPromoteReferencesTask_QueueMe(void* a1);  // 140204250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 
 extern "C" void* QueuedPromoteLargeReferencesTask_ctor(void* mem, void* cell, unsigned int key);  // 1402939f0
@@ -284,7 +284,7 @@ LABEL_9:
                         MapPtr mp((char*)queuedPromoteReferencesTask);
                         BSTScatterTable_Insert_93780(&object->unkA0[0], &gridKeySaved, (void**)&mp.p, insertedCell);
                     }
-                    sub_140204250(queuedPromoteReferencesTask);
+                    QueuedPromoteReferencesTask_QueueMe(queuedPromoteReferencesTask);
                     int totalCount = queuedCount + (int)queuedPromoteReferencesTask->refDataArray.size;
                     if (totalCount)
                         pendingCount = totalCount;

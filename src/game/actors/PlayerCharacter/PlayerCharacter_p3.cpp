@@ -36,9 +36,9 @@ struct Sample {
 };
 }
 #pragma comment(linker, "/alternatename:alt_140301090=sub_140301090")
-extern "C" TESObjectREFR* MenuTopicManager_GetActorIsInDialogue(char* self);
-extern "C" float NiPoint3_GetZAngleFromVector(float* v);
-extern "C" float crt_fmodf(float x, float y);
+extern "C" TESObjectREFR* MenuTopicManager_GetActorIsInDialogue(char* self);  // 1405f06c0
+extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
+extern "C" float crt_fmodf(float x, float y);  // 1415a988e
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" char DAT_1420b763c[];
 extern "C" PlayerCamera* DAT_1431a5478;
@@ -54,12 +54,12 @@ struct PlayerCharacter;
 extern "C" extern void* DAT_143254a78;
 extern "C" extern ProcessLists* DAT_14219e570;
 extern "C" extern PlayerCharacter* DAT_143230778;
-extern "C" float CombatManager_GetStealthPoints(void*, void*);
-extern "C" bool Actor_IsMoving(void*);
-extern "C" bool ActorState_DoGetMoveModeBits(void*, int);
-extern "C" bool sub_140285a30(void*);
-extern "C" float GamePlayFormulas_GetSneakPerSecondSkillUsage(int);
-extern "C" void UIMessageQueue_PostHUDMessage(unsigned, bool);
+extern "C" float CombatManager_GetStealthPoints(void*, void*);  // 140852450
+extern "C" bool Actor_IsMoving(void*);  // 1406aefa0
+extern "C" bool ActorState_DoGetMoveModeBits(void*, int);  // 1406e1530
+extern "C" bool Actor_IsOnHorse(void*);  // 140285a30
+extern "C" float GamePlayFormulas_GetSneakPerSecondSkillUsage(int);  // 140421800
+extern "C" void UIMessageQueue_PostHUDMessage(unsigned, bool);  // 140935340
 struct Obj;
 struct ObjVtbl;
 struct Obj {
@@ -215,12 +215,12 @@ void PlayerCharacter::ShowStealthMeter(float scale /* src: GUESS (medium) */) {
     }
     char* flags = (char*)((Struct_140756950_self*)self)->unkC0;  // src: GUESS (medium) -- flag word block of self
     bool b;  // src: GUESS (medium) -- visibility/state result passed to sub_140935340
-    if (!ActorState_DoGetMoveModeBits(flags, 0x200) || ActorState_DoGetMoveModeBits(flags, 0x400) || sub_140285a30(self))
+    if (!ActorState_DoGetMoveModeBits(flags, 0x200) || ActorState_DoGetMoveModeBits(flags, 0x400) || Actor_IsOnHorse(self))
         b = false;
     else
         b = true;
     UIMessageQueue_PostHUDMessage(amount > 0 ? (unsigned)amount : 0u, b);
-    if (ActorState_DoGetMoveModeBits(flags, 0x200) && !ActorState_DoGetMoveModeBits(flags, 0x400) && !sub_140285a30(self)) {
+    if (ActorState_DoGetMoveModeBits(flags, 0x200) && !ActorState_DoGetMoveModeBits(flags, 0x400) && !Actor_IsOnHorse(self)) {
         if (one && !skip) {
             ObjVtbl* vt = self->vt;  // src: GUESS (high) -- vtable of self
             float f = GamePlayFormulas_GetSneakPerSecondSkillUsage(amount);  // src: GUESS (low) -- scaled amount

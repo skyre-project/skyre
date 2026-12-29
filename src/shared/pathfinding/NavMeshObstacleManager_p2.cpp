@@ -45,7 +45,7 @@ struct IAllocatorFunctor;
 struct ScrapArray;
 }
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e00
-extern "C" void* sub_1404ce6f0(char* a1, unsigned* a2);
+extern "C" void* NavMeshObstacleManager_GetTaskForNavMesh(char* a1, unsigned* a2);  // 1404ce6f0
 extern "C" void sub_1404cf130(char* a1, void** a2);
 extern "C" char NavMeshObstacleManager_AddObstaclesFor3DRecursive(NiAVObject* a1, char** a2, unsigned char a3);  // 1404cf2c0
 extern "C" char* BSNavmeshReferenceObstacleArray_ctor(char* a1);  // 1404d2980
@@ -64,7 +64,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray_1404cea00* arr);  //
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
 extern "C" void BSScatterTable_Insert_d24a0(void* a1, unsigned* a2, void* a3, void* a4);  // 1404d24a0
 extern "C" void BSTScrapHashMap_Insert_d2680(void* a1, void* a2, void* a3, void* a4);  // 1404d2680
-extern "C" char* sub_140b4b240(hkpEntity* a1, void* a2);
+extern "C" char* hkpEntity_isActive(hkpEntity* a1, void* a2);  // 140b4b240
 extern "C" void NavMeshObstacleManager_AddObstacleToUpdateList(char* a1, void* a2);  // 1404ca890
 extern "C" void GetNavMeshListForObstacle(void* a1, void* a2);  // 1404d42d0
 extern "C" void* vtbl_1417e1408[];
@@ -257,7 +257,7 @@ void NavMeshObstacleManager::ReallyAddObstaclesForReference(TESForm* reference /
         sub_1404cf130((char*)this, (void**)obstacle.object->collisionObject);
         if (hkpEntity* const entity = (hkpEntity*)obstacle.object->collisionObject->referencedObject) {
             Opaque_1404cea00_out* activeMark;
-            if (*sub_140b4b240(entity, &activeMark) != 0) NavMeshObstacleManager_AddObstacleToUpdateList((char*)this, obstacle.object->collisionObject);  // it moves: look at it again
+            if (*hkpEntity_isActive(entity, &activeMark) != 0) NavMeshObstacleManager_AddObstacleToUpdateList((char*)this, obstacle.object->collisionObject);  // it moves: look at it again
         }
         obstacle.object->isActive = IsInTheWay(obstacle.object);
         if (obstacle.object->isActive) CutOutOfNavmeshes(this, &obstacle);

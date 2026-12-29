@@ -28,7 +28,7 @@ struct Opaque_140a51500_horseHeld;
 
 // Opaque_140a51500_record: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a51500_record;
-extern "C" bool sub_1409d1ad0(void* stream /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* stream /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */);  // 1409d1ad0
 extern "C" bool SkyrimScript_LoadObjectReferenceHandle(long long* a1, unsigned* a2);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;
 namespace {
@@ -63,8 +63,8 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 bool SkyrimScript___A0xa72c052e__TetherFunctor::Load(void* stream /* src: GUESS (medium) */) {
     SKD_FN(140a44850);
     bool r = ((SkyrimScript__DelayFunctor*)this)->Save(stream) != 0;  // src: GUESS (low)
-    r &= sub_1409d1ad0(stream, (unsigned*)&this->cartHandle[0]);
-    r &= sub_1409d1ad0(stream, (unsigned*)&this->horseHandle[0]);
+    r &= SkyrimScript_SaveObjectReferenceHandle(stream, (unsigned*)&this->cartHandle[0]);
+    r &= SkyrimScript_SaveObjectReferenceHandle(stream, (unsigned*)&this->horseHandle[0]);
     return r;
 }
 

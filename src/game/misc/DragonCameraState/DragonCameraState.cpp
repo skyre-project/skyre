@@ -66,7 +66,7 @@ extern "C" float DAT_14331c65c;
 extern "C" long long ThirdPersonState_End(ThirdPersonState* a1);  // 1408fd4e0
 extern "C" void* ThirdPersonState_ProcessButton(void* a1, float* a2, void* a3);  // 1408fdd20
 extern "C" UserEvents* DAT_1432048d0;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
@@ -209,7 +209,7 @@ void DragonCameraState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */)
     ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->isFreeYawClamped, 1, 1, 0);
     handle = this->dragonHandle;
     smartPtr = 0;
-    sub_14018ff80(&handle, &smartPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &smartPtr);
     char* target = smartPtr;  // src: GUESS (low) (object pointer released by RelGuard below)
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)target, 0);
     {
@@ -243,7 +243,7 @@ int DragonCameraState::LoadGame_14055c980(BGSLoadGameBuffer* buf /* src: GUESS (
     this->dragonHandle = refHandle;
     buf->LoadDataEndian(&this->prevDragonYaw, 4);
     smartPtrOut = 0;
-    char found = sub_14018ff80(&this->dragonHandle, (char**)&smartPtrOut);  // src: GUESS (low)
+    char found = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->dragonHandle, (char**)&smartPtrOut);  // src: GUESS (low)
     cachedRef = smartPtrOut;
     retVal = (unsigned char)found;
     if (found) {
@@ -356,7 +356,7 @@ void DragonCameraState::UpdateRotation_14055cdf0() {
     if (!((bool (*)(char* a, char** out))PlayerCamera_GetCameraTarget)((char*)this->camera, &camGuard.p)) {
         return;
     }
-    if (!sub_14018ff80(&this->dragonHandle, &dragonGuard.p)) {
+    if (!BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->dragonHandle, &dragonGuard.p)) {
         return;
     }
 

@@ -11,15 +11,15 @@ struct Struct_140d12070_table {
 static_assert(sizeof(Struct_140d12070_table) == 0x10, "Struct_140d12070_table layout");
 }
 
-extern "C" void* sub_140d14ee0(long long* a1, long long a2, unsigned long long a3);
+extern "C" void* GHashSetBase_setRawCapacity(long long* a1, long long a2, unsigned long long a3);  // 140d14ee0
 
 extern "C" unsigned long long sub_140d12070(long long* a1, long long a2) {
     Struct_140d12070_table* table = (Struct_140d12070_table*)*a1;
     if (!table)
-        return (unsigned long long)sub_140d14ee0(a1, a2, 8);
+        return (unsigned long long)GHashSetBase_setRawCapacity(a1, a2, 8);
     unsigned long long mask = table->unk08;
     unsigned long long count = table->unk00;
     if (5 * count > 4 * mask + 4)
-        return (unsigned long long)sub_140d14ee0(a1, a2, 2 * mask + 2);
+        return (unsigned long long)GHashSetBase_setRawCapacity(a1, a2, 2 * mask + 2);
     return count;
 }

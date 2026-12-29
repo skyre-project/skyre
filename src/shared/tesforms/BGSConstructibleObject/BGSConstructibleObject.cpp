@@ -57,7 +57,7 @@ extern "C" void TESCondition_ClearAllConditionItems(void* p);  // 1404a6d90
 extern "C" void TESContainer_dtor_e0000(void* p);  // 1401e0000
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
 extern "C" bool ContainerItemExtra_Load(char* a1, char* a2);  // 140155d30
-extern "C" char* sub_1401e0610(void* a1, void* a2);
+extern "C" char* TESContainer_AddObject(void* a1, void* a2);  // 1401e0610
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESCondition_Load(void** a1, char* a2);  // 1404a6870
@@ -258,7 +258,7 @@ bool BGSConstructibleObject::Load(TESFile* mod) {
                     cnto.a = _byteswap_ulong(cnto.a);
                     cnto.b = _byteswap_ulong(cnto.b);
                 }
-                g_BGSConstructibleObject_Load_ptr = sub_1401e0610(&this->requiredItems, &cnto);
+                g_BGSConstructibleObject_Load_ptr = TESContainer_AddObject(&this->requiredItems, &cnto);
             } else if (subsig == 0x44454f43) {
                 if (g_BGSConstructibleObject_Load_ptr) {
                     COEDObj* obj = new COEDObj();

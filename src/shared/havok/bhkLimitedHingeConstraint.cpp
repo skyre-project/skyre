@@ -44,7 +44,7 @@ extern "C" char DAT_141864f78[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* self, void** obj, void* ctx);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, void** obj, void* ctx);  // 141091ca0
 namespace {
 struct TagScope {
     unsigned* p;
@@ -59,7 +59,7 @@ struct TagScope {
 }
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* self, void* p);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, void* p);  // 141092320
 extern "C" char DAT_141a82c08[];
 extern "C" __declspec(thread) int core1_tlsAllocTag;
 // module TLS +0x768
@@ -159,7 +159,7 @@ void* bhkLimitedHingeConstraint::CreateHavokConstraint(void* ctx /* src: GUESS (
         obj = 0;
     }
     SpinLock_Acquire();
-    sub_141091ca0(this, obj, ctx);
+    bhkConstraint_CopyMembers(this, obj, ctx);
     refObj = (hkpConstraintInstance*)this->referencedObject;
     if (refObj) {
         owner = (bhkSerializable*)refObj->data;
@@ -207,7 +207,7 @@ __int64 bhkLimitedHingeConstraint::GetOrCreateCinfo(bool* outIsNull /* src: GUES
             char* cinfoBase = cinfoSub - 8;  // src: GUESS (low) back to object start
             if (!cinfoSub)
                 cinfoBase = 0;
-            sub_141092320(this, cinfoBase);
+            bhkConstraint_GetCinfo(this, cinfoBase);
         }
     }
     return (u64)this->serializable;

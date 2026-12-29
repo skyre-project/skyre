@@ -105,7 +105,7 @@ extern "C" unsigned int sub_140b7d3b0(
     cpOut[0] = a7[0];
     cpOut[1] = a7[1];
 
-    hkpEntity* entity = (hkpEntity*)(uint8_t*)self->sub_140b7e370((char*)contactPointId, (char*)a3, 0x2710, (char*)cpi);
+    hkpEntity* entity = (hkpEntity*)(uint8_t*)self->setContactPointProperties((char*)contactPointId, (char*)a3, 0x2710, (char*)cpi);
     Struct_140b7d3b0_v20* otherEntity = (Struct_140b7d3b0_v20*)((uintptr_t)((uint8_t*)entity) ^ (uintptr_t)self->constraint.entities[0] ^ (uintptr_t)self->constraint.entities[1]);
 
     __m128 angularVelocity = *(__m128*)&((Struct_140bab130_unk10*)entity)->unk240[0];

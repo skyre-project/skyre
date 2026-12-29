@@ -113,24 +113,24 @@ struct Struct_1404aee40_tr {
 };
 static_assert(sizeof(Struct_1404aee40_tr) == 0xA0, "Struct_1404aee40_tr layout");
 }
-extern "C" void** NiPointer_NiAVObject_assign(void** self, NiAVObject* p);
-extern "C" int TES_GetUnusedCachedParticleObject(TES* self, long long key, long long** pp);
-extern "C" void sub_14020ade0(char* self) noexcept;
-extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);
-extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* p1);
-extern "C" float BSTempEffectParticle_GetControllerLifetime(BSTempEffectParticle* a, long long* obj);
+extern "C" void** NiPointer_NiAVObject_assign(void** self, NiAVObject* p);  // 14019b940
+extern "C" int TES_GetUnusedCachedParticleObject(TES* self, long long key, long long** pp);  // 1401a9080
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
+extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
+extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* p1);  // 1402e5e10
+extern "C" float BSTempEffectParticle_GetControllerLifetime(BSTempEffectParticle* a, void* obj);  // 1404af850
 extern "C" void sub_1404afc70(BSTempEffectParticle* param_1, long long* param_2, long long param_3, unsigned int* param_4);
-extern "C" void TaskQueueInterface_QueueNodeAttach(void* a, NiAVObject* p1, NiNode* p2, unsigned char b, unsigned char c);
-extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();
-extern "C" long long crt_NiMalloc(long long id);
-extern "C" void crt_NiFree(char* a);
-extern "C" NiAVObject* NiObject_Clone_dc920(void* self, void* x);
-extern "C" void NiTimeController_StartAnimations(char* p1);
+extern "C" void TaskQueueInterface_QueueNodeAttach(void* a, NiAVObject* p1, NiNode* p2, unsigned char b, unsigned char c);  // 140667a80
+extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
+extern "C" long long crt_NiMalloc(long long id);  // 140eac790
+extern "C" void crt_NiFree(char* a);  // 140eaca30
+extern "C" NiAVObject* NiObject_Clone_dc920(void* self, void* x);  // 140edc920
+extern "C" void NiTimeController_StartAnimations(char* p1);  // 140ef84e0
 // 140ef84e0
 namespace {
 typedef int (*fn_140fc92c0_t)(void*, char**, void*);
 }
-extern "C" int BSModelDB_Demand_c92c0(void* a, char** out);
+extern "C" int BSModelDB_Demand_c92c0(void* a, char** out);  // 140fc92c0
 extern "C" float DAT_1417e2820;
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" char vtbl_1418d7550[];
@@ -176,7 +176,7 @@ struct MapA {
     unsigned long long f20;
     unsigned long long pad28;
     __forceinline MapA() : f4(0), fC(0), f10(g_TESBoundObject_Clone3D_77e20_data_2), f20(0) {}
-    __forceinline ~MapA() noexcept { sub_14020ade0((char*)this); }
+    __forceinline ~MapA() noexcept { NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)this); }
 };
 #pragma pack(pop)
 static_assert(sizeof(MapA) == 0x30, "MapA layout");
@@ -303,10 +303,9 @@ struct Struct_1404af850_cur {
 static_assert(sizeof(Struct_1404af850_cur) == 0x48, "Struct_1404af850_cur layout");
 }
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
-extern "C" float sub_1404af850(BSTempEffectParticle* self, Struct_1404af850_obj* obj);
 struct BGSImpactManager;
-extern "C" long long BSTempEffectParticle_StopSounds(BSTempEffectParticle* p);
-extern "C" char BGSImpactManager_PlayImpactDataSounds(BGSImpactManager*, void*, void*);
+extern "C" long long BSTempEffectParticle_StopSounds(BSTempEffectParticle* p);  // 1404afa60
+extern "C" char BGSImpactManager_PlayImpactDataSounds(BGSImpactManager*, void*, void*);  // 140642610
 extern "C" BGSImpactManager* DAT_1431dfd70;
 namespace {
 struct Arg940 {
@@ -376,12 +375,12 @@ struct Struct_1404af6e0_target {
 };
 static_assert(sizeof(Struct_1404af6e0_target) == 0xA0, "Struct_1404af6e0_target layout");
 }
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 // 140eb0f90: detail::BSFixedString::ctor8
 struct BSStringPool__Entry;
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
-extern "C" void BSFixedString_Release(void* str);
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char DAT_14331dd58[];
 namespace {
 // Struct_1404afc70_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -908,7 +907,7 @@ float BSTempEffectParticle::GetControllerLifetime(void* obj__p) {
         do {
             long long child = ((long long*)childList->unk118)[idx];  // src: GUESS (medium) (child pointer array entry)
             if (child != 0) {
-                float childMax = sub_1404af850(this, (Struct_1404af850_obj*)child);  // src: GUESS (medium) (recursive result)
+                float childMax = BSTempEffectParticle_GetControllerLifetime(this, (Struct_1404af850_obj*)child);  // src: GUESS (medium) (recursive result)
                 if (!(maxSpan > childMax)) maxSpan = childMax;
             }
             idx = idx + 1;

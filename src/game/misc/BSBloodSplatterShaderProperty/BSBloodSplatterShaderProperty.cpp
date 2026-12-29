@@ -72,7 +72,7 @@ struct Struct_14152d9e0_payload {
 static_assert(sizeof(Struct_14152d9e0_payload) == 0xB0, "Struct_14152d9e0_payload layout");
 }
 extern "C" char DAT_143435bf8[];
-extern "C" void sub_14152d9e0(Struct_14152d9e0_obj* apObject, long long apfAlphaSource);
+extern "C" void BSBloodSplatterShaderProperty_SetFadeSourceRecurse(Struct_14152d9e0_obj* apObject, long long apfAlphaSource);
 
 // sub_14152d580  name: BSBloodSplatterShaderProperty::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // Allocates and copy-initializes a 0xB0-byte object from a1 under a TLS tag scope (sub_14152d580).
@@ -262,7 +262,7 @@ void BSBloodSplatterShaderProperty::SetFadeSourceRecurse(void* apObject__p, long
                 unsigned short childCount = node->unk122;  // src: GUESS (medium)
                 for (unsigned short i = 0; i < childCount; ++i) {  // src: GUESS (high) (loop index over childCount)
                     Opaque_14152d9e0_child* child = (Opaque_14152d9e0_child*)((long long**)node->unk118)[(unsigned long long)i];  // src: GUESS (medium)
-                    if (child != 0) sub_14152d9e0((Struct_14152d9e0_obj*)child, apfAlphaSource);
+                    if (child != 0) BSBloodSplatterShaderProperty_SetFadeSourceRecurse((Struct_14152d9e0_obj*)child, apfAlphaSource);
                 }
             }
         }

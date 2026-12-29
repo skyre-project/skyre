@@ -53,7 +53,7 @@ extern "C" void* DAT_1432423b0;
 
 // sub_1412160b0  name: `anonymous namespace'::FindAgentByNameFunctor  // src: FO4_PDB (`anonymous namespace'::FindAgentByNameFunctor, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)
 // sub_1412160b0: null-checked vfunc[1] call on a1; returns (*result == *a2) as bool.
-bool MovementAgent::sub_1412160b0(unsigned long long* expected /* src: GUESS (low) */) {
+bool MovementAgent::FindAgentByNameFunctor(unsigned long long* expected /* src: GUESS (low) */) {
     SKD_FN(1412160b0);
     MovementAgentPathFollowerVirtual* self /* src: GUESS (medium) */ = (MovementAgentPathFollowerVirtual*)this;
     if (!self)

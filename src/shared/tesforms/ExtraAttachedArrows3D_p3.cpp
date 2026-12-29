@@ -44,7 +44,7 @@ extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuff
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int a4, int a5);  // 140639f00
 extern "C" void* BGSSaveGameBuffer_SaveData(BGSSaveGameBuffer* a1, const void* a2, int n, int a4);  // 140639f80
 extern "C" unsigned long long NiAVObject_GetCollisionObject(void* p1);  // 140405a50
-extern "C" long long sub_140223d10(BSFadeNode* p1, long long, char p3, char p4, char p5);
+extern "C" long long GetCollisionObjectIndexInSceneGraph_23d10(BSFadeNode* p1, long long, char p3, char p4, char p5);  // 140223d10
 namespace {
 struct Rec {
     char* node;                         // +0x00
@@ -86,7 +86,7 @@ void ExtraAttachedArrows3D::sub_14018a340(BGSSaveGameBuffer* saveBuf /* src: GUE
                 resolved = false;
                 if (node && ownerRoot) {
                     unsigned long long nodeKey = NiAVObject_GetCollisionObject(node->unk30);  // src: GUESS (medium)
-                    int idx = sub_140223d10(ownerRoot, nodeKey, true, true, true);  // src: GUESS (medium)
+                    int idx = GetCollisionObjectIndexInSceneGraph_23d10(ownerRoot, nodeKey, true, true, true);  // src: GUESS (medium)
                     nodeIndex = idx;
                     resolved = idx >= 0;
                 }

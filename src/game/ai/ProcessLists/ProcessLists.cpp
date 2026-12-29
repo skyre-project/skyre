@@ -376,7 +376,7 @@ struct Rel {
 extern "C" unsigned DAT_143230774;
 extern "C" char** MemoryManager_Allocate_0b9f0(unsigned long long);  // 14010b9f0
 struct IAllocatorFunctor_140783130;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void BGSAIOperationsMeter_NewFrame(void* a1);  // 140447890
 extern "C" void sub_1406f0090();
 extern "C" void sub_1407894d0(unsigned int a1);
@@ -878,7 +878,7 @@ __forceinline void free_frame(Frame& f /* src: GUESS (medium) */) {
 }
 }
 struct PackageProcedureNodeState;
-extern "C" PackageProcedureNodeState* sub_1407220d0(AIProcess* a1);
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* a1);  // 1407220d0
 extern "C" void BSTArray_uint_Push(void* arr, void* val);  // 14078bb20
 namespace {
 struct RefGuard_1407882b0 {
@@ -1632,7 +1632,7 @@ void ProcessLists::UpdateHandleArrayState(float value /* src: GUESS (low) */, bo
                     unsigned int handle = ((unsigned int*)this->highActorHandles.data)[index];
                     char* refObj /* src: GUESS (medium) */ = nullptr;
                     RefGuard_140783130 ref /* src: GUESS (medium) */;
-                    sub_14018ff80(&handle, &refObj);
+                    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &refObj);
                     char* validRef /* src: GUESS (medium) */ = refObj;
                     ref.p = refObj;
                     if (validRef) {
@@ -1660,7 +1660,7 @@ void ProcessLists::UpdateHandleArrayState(float value /* src: GUESS (low) */, bo
                 char* handles /* src: GUESS (medium) */ = (char*)this->highActorHandles.data;
                 char* refObj /* src: GUESS (medium) */ = nullptr;
                 RefGuard_140783130 ref /* src: GUESS (medium) */;
-                sub_14018ff80(&((unsigned int*)handles)[i], &refObj);
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((unsigned int*)handles)[i], &refObj);
                 char* validRef /* src: GUESS (medium) */ = refObj;
                 ref.p = refObj;
                 if (validRef) {
@@ -2044,7 +2044,7 @@ int ProcessLists::RequestHighestDetectionLevelAgainstActor(TESObjectREFR* target
     for (unsigned idx = 0; idx < this->highActorHandles.size; ++idx) {  // src: GUESS (medium)
         unsigned* handles = (unsigned*)this->highActorHandles.data;  // src: GUESS (medium)
         RefPtr_140786350<0> actorRef;  // src: GUESS (medium)
-        sub_14018ff80(&handles[idx], &actorRef.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handles[idx], &actorRef.p);
         Actor* actor = (Actor*)(actorRef.p);  // src: GUESS (medium)
         if (actor && !actor->IsDead(0)) {
             unsigned boolBits = actor->boolBits;  // src: GUESS (medium)
@@ -2115,7 +2115,7 @@ unsigned ProcessLists::StopAllActorsCombatAndMovement() {
         if ((unsigned*)end == cursor)
             break;
         handleOut = nullptr;
-        sub_14018ff80(cursor, (char**)&handleOut);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(cursor, (char**)&handleOut);
         Actor* actor = (Actor*)handleOut;  // src: GUESS (medium) smart pointer target
         if (actor) {
             if (actor->IsInCombat())
@@ -2320,13 +2320,13 @@ void ProcessLists::NotifyReferenceSetChanged(void* sink /* src: GUESS (low) */) 
 void ProcessLists::AddUniqueHandleToArray(unsigned* handle /* src: GUESS (medium) */) {
     SKD_FN(1407882b0);
     RefGuard_1407882b0 ref;  // src: GUESS (medium) holds the resolved smart pointer
-    ((bool (*)(void* handle, void* out))sub_14018ff80)(handle, &ref.p);
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(handle, &ref.p);
 
     unsigned* extLock = nullptr;  // src: GUESS (medium) lock of the attached subsystem
     if (ref.p) {
         AIProcess* subsystem = (AIProcess*)*(void**)&((Actor*)ref.p)->currentProcess;  // src: GUESS (low)
         if (subsystem) {
-            extLock = (unsigned int*)sub_1407220d0(subsystem);
+            extLock = (unsigned int*)AIProcess_GetActorPackage(subsystem);
             if (extLock)
                 ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(extLock, 0);
         }
@@ -2546,7 +2546,7 @@ int ProcessLists::BuildHandleRecords(void* ctx__p) {
     for (unsigned i = 0; i < this->highActorHandles.size; ++i) {
         unsigned handleId = ((unsigned*)this->highActorHandles.data)[(size_t)i];  // src: GUESS (medium)
         TESObjectREFR* refPtr = 0;  // src: GUESS (medium) smart-pointer target
-        result = ((bool (*)(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */))sub_14018ff80)(&handleId, (char**)&refPtr);
+        result = ((bool (*)(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&handleId, (char**)&refPtr);
         RefGuard_1407945f0 guard;  // src: GUESS (high) releases refPtr on scope exit
         guard.p = (char*)refPtr;
         if (refPtr) {
@@ -2643,7 +2643,7 @@ void ProcessLists::ProcessLists_CollectRefsAboveBoundRadius(void* outArr__p) {
     for (unsigned i = 0; i < this->highActorHandles.size; ++i) {
         unsigned handle = ((unsigned*)this->highActorHandles.data)[i];
         RefPtr_1408aef80 ref;
-        ((bool (*)(void* handle, void* out))sub_14018ff80)(&handle, &ref.p);
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&handle, &ref.p);
         Actor* p = (Actor*)(ref.p);
         if (p) {
             float thresh = fCombatLandingAvoidActorRadius;

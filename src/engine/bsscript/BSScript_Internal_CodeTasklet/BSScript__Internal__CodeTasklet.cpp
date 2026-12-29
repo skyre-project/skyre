@@ -386,7 +386,7 @@ extern "C" void* BSScript_ByteCode_Argument_GetStringLiteral(void* tok, void* ou
 extern "C" __int64 BSScript_ByteCode_Argument_SkipBitStream(__int64* stream, unsigned int fixedWidth, unsigned int altWidth);  // 1414a28c0
 extern "C" char BSScript_Variant_IsObjectRef(void* a5, void* obj);  // 1414d66d0
 extern "C" bool BSScript_Variant_IsNoneOrNullObject(unsigned long long* variant);  // 1414d65f0
-extern "C" unsigned* sub_141490780(unsigned* typeCodePtr);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* typeCodePtr);  // 141490780
 extern "C" long long BSTSmartPointer_CopyAssign(long long a1, void* a2);  // 1414d6680
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
@@ -501,7 +501,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char** DAT_1433d3750;
 extern "C" long long* BSScript_Variable_AsArrayReference(unsigned* variant);  // 1414909a0
-extern "C" char** sub_141490600(unsigned* variant);
+extern "C" char** BSScript_Variable_AsStringReference(unsigned* variant);  // 141490600
 extern "C" long long BSScript_Object_GetHandle(long long obj);  // 14148e250
 extern "C" int BSScript_Variant_GetInt(unsigned* variant, long long ctx);  // 1414d6530
 extern "C" float BSScript_Internal_VMValue_GetFloat(unsigned* variant, long long ctx);  // 1414d6570
@@ -865,7 +865,7 @@ struct Pair {
 };
 }
 struct Variant_1414d3090;
-extern "C" char BSScript_Internal_CodeTasklet_ReturnFromFunction(BSScript__Internal__CodeTasklet* a1, void* v4, void* a2);
+extern "C" char BSScript_Internal_CodeTasklet_ReturnFromFunction(BSScript__Internal__CodeTasklet* a1, void* v4, void* a2);  // 1414cfa90
 #pragma pack(push, 1)
 namespace {
 struct LocPack {
@@ -1228,7 +1228,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
 
 // sub_1414cf2f0  name: BSScript::Internal::CodeTasklet::SaveTasklet  // src: LE_MAP (?SaveTasklet@CodeTasklet@Internal@BSScript@@QAE_NAAVBSStorage@@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_1414cf2f0: write the byte at this+0x28 to a stream, through the stream's buffer when it has one.
-char BSScript__Internal__CodeTasklet::sub_1414cf2f0(BSMemStorage* stream /* src: GUESS (medium) */) {
+char BSScript__Internal__CodeTasklet::SaveTasklet(BSMemStorage* stream /* src: GUESS (medium) */) {
     SKD_FN(1414cf2f0);
     char value = ((char*)this)[0x28];  // src: GUESS (medium)
     typedef int (*WriteFn)(void*, unsigned long long, void*);
@@ -1269,7 +1269,7 @@ char BSScript__Internal__CodeTasklet::sub_1414cf2f0(BSMemStorage* stream /* src:
 //   0x1d -> *a2 = 3   (token pair, count fixed at 1, skips the cursor realign)
 // Packed token objects are {u32 type; ptr/str at +4}; types 1 and 2 own a BSFixedString at +4.
 // Runs the element-array part under alloc tag 0x17.  Returns success.
-unsigned char BSScript__Internal__CodeTasklet::sub_1414cf440(unsigned* recordKind /* src: GUESS (high) */, char** outRef /* src: GUESS (medium) */, char* outName /* src: GUESS (low) */, void* outVariant /* src: GUESS (medium) */, char* elemArray /* src: GUESS (medium) */) {
+unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigned* recordKind /* src: GUESS (high) */, char** outRef /* src: GUESS (medium) */, char* outName /* src: GUESS (low) */, void* outVariant /* src: GUESS (medium) */, char* elemArray /* src: GUESS (medium) */) {
     SKD_FN(1414cf440);
     unsigned char result = 0;
     unsigned cursorIdx = ((Struct_1414cf440_topFrame*)this->topFrame)->unk20;  // src: GUESS (low)
@@ -1295,7 +1295,7 @@ unsigned char BSScript__Internal__CodeTasklet::sub_1414cf440(unsigned* recordKin
                 r = 1;
                 if (((char (*)(BSScript__Internal__CodeTasklet* a1, void* tok, void* out))BSScript_Internal_CodeTasklet_ConvertArgument)((BSScript__Internal__CodeTasklet*)a1, &tmp, a5)) {
                     if (BSScript_Variant_IsObjectRef(a5, (void*)((BSScript__Internal__CodeTasklet*)a1)->vm) && !BSScript_Variant_IsNoneOrNullObject((unsigned long long*)a5)) {
-                        s64* p = (s64*)sub_141490780((unsigned*)a5);
+                        s64* p = (s64*)BSScript_Variable_AsObjectReference((unsigned*)a5);
                         BSTSmartPointer_CopyAssign(*p, a3);
                     }
                 }
@@ -1587,8 +1587,8 @@ int BSScript__Internal__CodeTasklet::CompareVariants(unsigned* lhs /* src: GUESS
         int r = 0;
         switch (kind) {
         case 1: {
-            s64* oa = (s64*)sub_141490780(lhs);
-            s64* ob = (s64*)sub_141490780(rhs);
+            s64* oa = (s64*)BSScript_Variable_AsObjectReference(lhs);
+            s64* ob = (s64*)BSScript_Variable_AsObjectReference(rhs);
             long long x = *oa;
             long long y = *ob;
             if (x != y) {
@@ -1602,8 +1602,8 @@ int BSScript__Internal__CodeTasklet::CompareVariants(unsigned* lhs /* src: GUESS
             return 0;
         }
         case 2: {
-            Struct_1414d5f10_sa* sa = (Struct_1414d5f10_sa*)sub_141490600(lhs);
-            Struct_1414d5f10_sa* sb = (Struct_1414d5f10_sa*)sub_141490600(rhs);
+            Struct_1414d5f10_sa* sa = (Struct_1414d5f10_sa*)BSScript_Variable_AsStringReference(lhs);
+            Struct_1414d5f10_sa* sb = (Struct_1414d5f10_sa*)BSScript_Variable_AsStringReference(rhs);
             return _stricmp((char*)sa->unk00, (char*)sb->unk00);
         }
         case 3: {

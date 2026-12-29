@@ -4,13 +4,13 @@
 #include "types/TESForm.h"
 namespace {
 }
-extern "C" bool sub_140447270(TESForm* self, void* other);
+extern "C" bool GuardUtils_CheckSuspicionsVsForm(TESForm* self, void* other);  // 140447270
 
 // sub_140447390  name: GuardUtils::CheckSuspicionsVsFormList::operator()  // src: LE_MAP (??RCheckSuspicionsVsFormList@GuardUtils@@QAE?AW4ForEachResult@BSContainer@@PAVTESForm@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 __int64 GuardUtils__CheckSuspicionsVsFormList::sub_140447390(TESForm* other /* src: GUESS (medium) */) {
     SKD_FN(140447390);
     GuardUtils__CheckSuspicionsVsFormList* self /* src: GUESS (high) */ = this;
-    if (!sub_140447270(other, self->actor))
+    if (!GuardUtils_CheckSuspicionsVsForm(other, self->actor))
         return 1;
     self->suspicious = 1;
     return 0;

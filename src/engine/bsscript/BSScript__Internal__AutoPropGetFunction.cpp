@@ -39,7 +39,7 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void BSScript_FormatError_9ab10(void* a1, const char* a2, int a3, void* a4, unsigned int BufferCount);  // 14149ab10
 struct BSStringPool__Entry;
@@ -72,7 +72,7 @@ long long BSScript__Internal__AutoPropGetFunction::Run(long long* ctx /* src: GU
     if (varType >= 0x10)
         varType = (*(unsigned long long*)&selfRecord->unk28 & 1) ? 0xb : 1;
     if (varType == 1 && selfRecord->unk30 != 0) {
-        u64* propArray = (u64*)sub_141490780(&selfRecord->unk28);  // src: GUESS (medium)
+        u64* propArray = (u64*)BSScript_Variable_AsObjectReference(&selfRecord->unk28);  // src: GUESS (medium)
         BSScript_Variable_Assign((unsigned long long*)&((Struct_14149e920*)(*ctx))->returnValue[0],
                                  (unsigned long long*)&((Struct_1414d6b60_propArray_el*)(*propArray))[(this->varIndex + 3ull)]);
         found = true;

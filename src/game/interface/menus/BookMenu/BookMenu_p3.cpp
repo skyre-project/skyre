@@ -114,25 +114,25 @@ struct PageTurnState {
 static_assert(offsetof(PageTurnState, transition) == 8, "PageTurnState layout");
 
 }
-extern "C" void NiQuaternion_ToRotation(const clib::NiQuaternion* rotation, clib::NiMatrix3* matrix);
-extern "C" bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(SimpleAnimationGraphManagerHolder* holder, float seconds);
-extern "C" void* GFxValue_ctor_75550(void* value);
-extern "C" unsigned int GFxValue_Release(void* value);
+extern "C" void NiQuaternion_ToRotation(const clib::NiQuaternion* rotation, clib::NiMatrix3* matrix);  // 1402fbdf0
+extern "C" bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(SimpleAnimationGraphManagerHolder* holder, float seconds);  // 140553f00
+extern "C" void* GFxValue_ctor_75550(void* value);  // 140575550
+extern "C" unsigned int GFxValue_Release(void* value);  // 140575960
 extern "C" bool sub_14060e990(int menuID);
-extern "C" float LocationRotationInterpolator_GetPercent(Transition* transition);
-extern "C" void sub_140909030(GFxValue* value, double number);
-extern "C" void UI3DSceneManager_GetRayFromScreenPoint(UI3DSceneManager* scene, clib::NiPoint3* direction, clib::NiPoint3* origin, const clib::NiPoint2* screenPoint);
-extern "C" void UIUtils_PlayMenuSound_920a0(const char* sound);
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* objectInterface, GFxValue* value, void* object);
-extern "C" long long GFxMovieView_Invoke(void* movie, const char* function, const char* format, ...);
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(clib::NiMatrix3* matrix, float x, float y, float z);
-extern "C" void NiAVObject_Update(NiAVObject* object, void* updateData);
-extern "C" const clib::NiQuaternion* NiQuaternion_Conjugate(const clib::NiQuaternion* rotation, clib::NiQuaternion* result);
-extern "C" void NiQuaternion_Slerp(clib::NiQuaternion* result, float t, const clib::NiQuaternion* from, const clib::NiQuaternion* to);
-extern "C" void NiQuaternion_FromRotation(clib::NiQuaternion* rotation, const clib::NiMatrix3* matrix);
-extern "C" void CRT_EHVectorDestructorIterator(void* array, unsigned long long size, unsigned long long count, unsigned int (*destroy)(void*));
-extern "C" void EHVectorConstructorIterator(void* array, unsigned long long size, unsigned long long count, void* (*construct)(void*), unsigned int (*destroy)(void*));
-extern "C" __m128 sincosf_a8050(float angle);
+extern "C" float LocationRotationInterpolator_GetPercent(Transition* transition);  // 140908d30
+extern "C" void GFxValue_SetNumber(GFxValue* value, double number);  // 140909030
+extern "C" void UI3DSceneManager_GetRayFromScreenPoint(UI3DSceneManager* scene, clib::NiPoint3* direction, clib::NiPoint3* origin, const clib::NiPoint2* screenPoint);  // 14098b2c0
+extern "C" void UIUtils_PlayMenuSound_920a0(const char* sound);  // 1409920a0
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* objectInterface, GFxValue* value, void* object);  // 140cf6890
+extern "C" long long GFxMovieView_Invoke(void* movie, const char* function, const char* format, ...);  // 140d00200
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(clib::NiMatrix3* matrix, float x, float y, float z);  // 140ede280
+extern "C" void NiAVObject_Update(NiAVObject* object, void* updateData);  // 140ee0930
+extern "C" const clib::NiQuaternion* NiQuaternion_Conjugate(const clib::NiQuaternion* rotation, clib::NiQuaternion* result);  // 140ef8b10
+extern "C" void NiQuaternion_Slerp(clib::NiQuaternion* result, float t, const clib::NiQuaternion* from, const clib::NiQuaternion* to);  // 140ef8b30
+extern "C" void NiQuaternion_FromRotation(clib::NiQuaternion* rotation, const clib::NiMatrix3* matrix);  // 140ef9250
+extern "C" void CRT_EHVectorDestructorIterator(void* array, unsigned long long size, unsigned long long count, unsigned int (*destroy)(void*));  // 1415a7e5c
+extern "C" void EHVectorConstructorIterator(void* array, unsigned long long size, unsigned long long count, void* (*construct)(void*), unsigned int (*destroy)(void*));  // 1415a7fc4
+extern "C" __m128 sincosf_a8050(float angle);  // 1415a8050
 extern "C" const float DAT_1417e2820;
 extern "C" const float DAT_1418121c8;
 extern "C" const float DAT_141b5bdc4;
@@ -301,7 +301,7 @@ __forceinline void TurnPage(BookMenu* menu, bool forward) {
     GFxValue pages[1];
     EHVectorConstructorIterator(pages, sizeof(GFxValue), 1, GFxValue_ctor_75550, GFxValue_Release);
     const double count = menu->isNote ? kDouble_1 : kDouble_2;  // a book shows two at a time
-    sub_140909030(pages, forward ? count : -count);
+    GFxValue_SetNumber(pages, forward ? count : -count);
     auto* movie = static_cast<GFxMovieView*>(menu->book);
     if (movie->vtbl->Invoke(movie, "BookMenu.BookMenuInstance.TurnPage", &hasTurned, pages, 1) && hasTurned.Value[0]) {
         static_cast<SimpleAnimationGraphManagerHolder*>(menu)->NotifyAnimationGraph(forward ? &g_strPageForward : &g_strPageBack);

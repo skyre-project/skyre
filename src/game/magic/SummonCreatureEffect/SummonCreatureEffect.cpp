@@ -109,7 +109,7 @@ struct Hold {
     }
 };
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -387,7 +387,7 @@ long long SummonCreatureEffect::SaveGame_1405e41d0(BGSSaveGameBuffer* buf /* src
     buf->SaveDataEndian(&this->rotation, 0xC);
     handle = this->commandedActor;
     smartPtr = 0;
-    sub_14018ff80(&handle, (char**)&smartPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&smartPtr);
     refPtr = smartPtr;
     // release the acquired smart pointer if this was the last reference
     ((void (*)(char*, unsigned long long, int))BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)smartPtr, 0);

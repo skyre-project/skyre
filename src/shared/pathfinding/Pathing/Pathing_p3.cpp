@@ -212,7 +212,7 @@ struct Struct_1404d9fd0_stepNode {
 static_assert(sizeof(Struct_1404d9fd0_stepNode) == 0x60, "Struct_1404d9fd0_stepNode layout");
 }
 struct Struct_1411b6ab0;
-extern "C" unsigned char sub_1404dae30(Pathing* self, TESObjectREFR* obj, void* callbackData);
+extern "C" unsigned char Pathing_GetPathingCell(Pathing* self, TESObjectREFR* obj, void* callbackData);  // 1404dae30
 extern "C" unsigned* BSPathingLocation_ctor_b6810(Struct_1411b6f20* self, unsigned* key, char** ref);  // 1411b6810
 namespace {
 struct H {
@@ -482,8 +482,8 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" void* TeleportDoorSearch_ctor(char* self);  // 1404e4720
 extern "C" void TeleportDoorSearch_dtor(char* self);  // 1404e4820
 extern "C" bool TeleportDoorSearch_BuildNodePath(char* self, unsigned* start, unsigned* goal, char* res, int mode, float cost, long long cb, unsigned flags);  // 1404e48b0
-extern "C" Struct_1404e6a50* sub_1404e6a50(Struct_1404e6a50* self);
-extern "C" void sub_1404e6b80(char* self);
+extern "C" Struct_1404e6a50* TeleportPath_ctor(Struct_1404e6a50* self);
+extern "C" void TeleportPath_dtor(char* self);  // 1404e6b80
 extern "C" void TESFileCollection_Clear(char* self);  // 1404e6c70
 extern "C" float PathingRoute_GetLength(void* self);  // 1404e6cb0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
@@ -504,10 +504,10 @@ struct PathResult {
 
     // PathfindingContext ctor/dtor on the embedded storage
     __forceinline PathResult() {
-        sub_1404e6a50((Struct_1404e6a50*)this);
+        TeleportPath_ctor((Struct_1404e6a50*)this);
     }
     __forceinline ~PathResult() {
-        sub_1404e6b80((char*)this);
+        TeleportPath_dtor((char*)this);
     }
 };
 
@@ -605,7 +605,7 @@ struct PathPoint {
 
 __forceinline PathPoint MakePathPoint(void* a1, char* obj) {
     SmartRef ref;
-    sub_1404dae30((Pathing*)a1, (TESObjectREFR*)obj, &ref.p);
+    Pathing_GetPathingCell((Pathing*)a1, (TESObjectREFR*)obj, &ref.p);
     return PathPoint((unsigned*)(obj + 0x54), (char**)&ref.p);
 }
 
@@ -645,10 +645,10 @@ struct HighLevelResult {
     char pad3[0x20];
 
     __forceinline HighLevelResult() {
-        sub_1404e6a50((Struct_1404e6a50*)pad0);
+        TeleportPath_ctor((Struct_1404e6a50*)pad0);
     }
     __forceinline ~HighLevelResult() {
-        sub_1404e6b80(pad0);
+        TeleportPath_dtor(pad0);
     }
 };
 
@@ -678,8 +678,8 @@ extern "C" unsigned char Pathing_BuildLowPath(Pathing*, void*, void*, void*, lon
 namespace {
 struct L {
     char b[80];
-    L() { sub_1404e6a50((Struct_1404e6a50*)b); }
-    ~L() { sub_1404e6b80(b); }
+    L() { TeleportPath_ctor((Struct_1404e6a50*)b); }
+    ~L() { TeleportPath_dtor(b); }
 };
 }
 extern "C" bool BSPathing_GetNavMeshZForLocation(Pathing* a, void* b, void* c);  // 1411bcfb0
@@ -720,12 +720,12 @@ __forceinline void RelNiRef(void** o) {
 }
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" PathingSpace* PathingSpace_ctor(void* self, void* s, void* t);
+extern "C" PathingSpace* PathingSpace_ctor(void* self, void* s, void* t);  // 1404e3890
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_1420d3d48;
 extern "C" char* DAT_1431eccb8;
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* obj /* src: GUESS (low) */);  // 1411b7080
-extern "C" unsigned char BSPathing_FindClosestEdges_b9630(Pathing* ctx /* src: GUESS (low) */, char* self /* src: GUESS (low) */, int flags /* src: GUESS (low) */, void* scrap /* src: GUESS (low) */, float scale /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */);
+extern "C" unsigned char BSPathing_FindClosestEdges_b9630(Pathing* ctx /* src: GUESS (low) */, char* self /* src: GUESS (low) */, int flags /* src: GUESS (low) */, void* scrap /* src: GUESS (low) */, float scale /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */);  // 1411b9630
 extern "C" bool BSPathing_ComputeApproximatePathingDistance(Pathing* a1, float* a2, float* a3, long long a4, void* a5, void* a6);  // 1411ba150
 struct BSPathing;
 struct MemoryManager;
@@ -755,15 +755,15 @@ extern "C" char DAT_1418dce20[];
 extern "C" char DAT_1418dce80[];
 extern "C" char DAT_1420b32a8[];
 extern "C" char DAT_1417e16e8[];
-extern "C" BSPathing* BSPathing_ctor(void* sub /* src: GUESS (low) */);
-extern "C" void* MovementManager_ctor_fd4f0(void* sub /* src: GUESS (low) */);
-extern "C" void BSPathingRequest_InitSDM();
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
+extern "C" BSPathing* BSPathing_ctor(void* sub /* src: GUESS (low) */);  // 1411b9070
+extern "C" void* MovementManager_ctor_fd4f0(void* sub /* src: GUESS (low) */);  // 1411fd4f0
+extern "C" void BSPathingRequest_InitSDM();  // 1411cba70
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 struct NiPoint3;
 struct Pathing;
 struct TESObjectREFR;
-extern "C" void* BSPathingLocation_ctor_b65c0(void*);
-extern "C" char Actor_GetCachedPathingLocation(void*, void*);
+extern "C" void* BSPathingLocation_ctor_b65c0(void*);  // 1411b65c0
+extern "C" char Actor_GetCachedPathingLocation(void*, void*);  // 1406a68f0
 // 1411b6ab0
 namespace {
 struct RefObj_1404d71a0 {
@@ -798,7 +798,7 @@ struct Self {
         T out;
         if (!Actor_GetCachedPathingLocation(key, &out)) {
             Ref ref;
-            ((unsigned char (*)(Pathing*, const TESObjectREFR*, void*))sub_1404dae30)((Pathing*)this, (TESObjectREFR*)key, &ref);
+            ((unsigned char (*)(Pathing*, const TESObjectREFR*, void*))Pathing_GetPathingCell)((Pathing*)this, (TESObjectREFR*)key, &ref);
             void* res;
             TmpBuf tmp((char*)&((Actor*)key)->data.location.x, &ref, res);
             ((void* (*)(void*, const void*))BSPathingLocation_assign)(&out, res);
@@ -809,11 +809,11 @@ struct Self {
 }
 namespace {
 }
-extern "C" char* BSPathing_dtor_b90c0(void* a);
-extern "C" void BSPathingRequest_KillSDM();
-extern "C" void BSTArray_dtor_de820(void* a);
-extern "C" void Pathing_ClearEntries(void* a);
-extern "C" void MovementManager_dtor(void* a);
+extern "C" char* BSPathing_dtor_b90c0(void* a);  // 1411b90c0
+extern "C" void BSPathingRequest_KillSDM();  // 1411cba80
+extern "C" void BSTArray_dtor_de820(void* a);  // 1404de820
+extern "C" void Pathing_ClearEntries(void* a);  // 1404de970
+extern "C" void MovementManager_dtor(void* a);  // 1411fd7a0
 extern "C" char DAT_1418dbc10[];
 extern "C" Pathing* DAT_1431df208;
 
@@ -822,7 +822,7 @@ extern "C" Pathing* DAT_1431df208;
 void* Pathing::MakePathingLocation(Struct_1411b6f20* result /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */) {
     SKD_FN(1404d7280);
     H h;
-    ::sub_1404dae30(this, owner, &h.p);
+    ::Pathing_GetPathingCell(this, owner, &h.p);
     try {
         BSPathingLocation_ctor_b6810(result, (unsigned*)&owner->data.location, (char**)&h.p);
     } catch (...) { throw; }
@@ -1141,7 +1141,7 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(TESObjectREFR* startRef /* 
     RefPtr ref1;
     RefPtr ref2;
 
-    if (::sub_1404dae30(this, startRef, &ref1.p) && ::sub_1404dae30(this, goalRef, &ref2.p)) {
+    if (::Pathing_GetPathingCell(this, startRef, &ref1.p) && ::Pathing_GetPathingCell(this, goalRef, &ref2.p)) {
         {
             TempLoc tmp((unsigned*)&startRef->data.location.x, &ref1.p);  // src: GUESS (confidence: medium) (read off the code: member TESObjectREFR)
             BSPathingLocation_assign((Rec*)(req.raw + 0x10), (const Rec*)tmp.data);
@@ -1193,7 +1193,7 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(TESObjectREFR* startRef /* 
 
 // sub_1404d9a50  name: Pathing::BuildTeleportDoorPath  // src: FO4_PDB (?BuildTeleportDoorPath@Pathing@@QEAA_NAEBVBSPathingLocation@@0PEAVTeleportPath@@W4TELEPORT_DOOR_PATH_RESTRICTION@BSPathing@@MPEAVBSPathingLockData@@W4DOOR_LOCK_DISPOSITION@5@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 3.5 above the next one)
 // sub_1404d9a50: computes pathing cost between start and goal points
-float Pathing::sub_1404d9a50(float* start /* src: GUESS (medium) */, float* goal /* src: GUESS (medium) */, float cost /* src: GUESS (medium) */, long long cb /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
+float Pathing::BuildTeleportDoorPath(float* start /* src: GUESS (medium) */, float* goal /* src: GUESS (medium) */, float cost /* src: GUESS (medium) */, long long cb /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1404d9a50);
     PathResult res;  // src: GUESS (medium)
     bool ok;  // src: GUESS (medium)

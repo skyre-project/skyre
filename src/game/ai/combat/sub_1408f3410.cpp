@@ -6,7 +6,7 @@
 struct Actor;
 struct TESObjectREFR;
 
-extern "C" float sub_1408669a0(TESObjectREFR* p1, Actor* p2);
+extern "C" float CombatUtilities_GetAttackerTargetExtents(TESObjectREFR* p1, Actor* p2);  // 1408669a0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(const TESObjectREFR* a, const TESObjectREFR* b);  // 14086a730
 extern "C" float CombatAIFormulas_CalcModifiedOffensiveMult(Actor* a1);  // 1408f1ad0
 extern "C" float CombatAIFormulas_Interpolate_ByFactor(float a, float b, float c);  // 1408f1b70
@@ -30,7 +30,7 @@ extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" float sub_1408f3410(Actor* self /* src: GUESS (low) */, Actor* other /* src: GUESS (low) */) {
     float scale = CombatAIFormulas_CalcModifiedOffensiveMult(self);  // src: GUESS (low)
     float baseRange = fCombatRangedAttackHoldTimeMinDistance;  // src: GUESS (low)
-    float ownerRange = sub_1408669a0(self, other);  // src: GUESS (low)
+    float ownerRange = CombatUtilities_GetAttackerTargetExtents(self, other);  // src: GUESS (low)
     float combinedRange = baseRange + ownerRange;  // src: GUESS (low)
     if (CombatUtilities_CalculateDistanceSquared_6a730(self, other) < combinedRange * combinedRange) {
         scale = kFloat_1_copy10;

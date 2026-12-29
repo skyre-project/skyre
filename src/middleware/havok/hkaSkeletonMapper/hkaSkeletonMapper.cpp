@@ -8,7 +8,7 @@ extern "C" char vtbl_141a09ad8[];
 
 // sub_140beca00  name: hkaSkeletonMapper::hkaSkeletonMapper  // src: EXE (RTTI hkaSkeletonMapper; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140beca00 -- skeleton-mapper-style ctor
-void* hkaSkeletonMapper::sub_140beca00(hkaSkeletonMapperData* mapping /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+void* hkaSkeletonMapper::ctor(hkaSkeletonMapperData* mapping /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(140beca00);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
     *(void**)this = vtbl_141a09ad8;

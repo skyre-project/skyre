@@ -32,7 +32,7 @@ struct Struct_1414c3330_context {
 static_assert(sizeof(Struct_1414c3330_context) == 0x8, "Struct_1414c3330_context layout");
 }
 
-extern "C" long long sub_1414dd760(BSScript__Internal__IFuncCallQuery* a, void* b);
+extern "C" long long BSScript_Internal_IFuncCallQuery_PreSave(BSScript__Internal__IFuncCallQuery* a, void* b);  // 1414dd760
 
 extern "C" unsigned sub_1414c3330(Struct_1414c3330_self* self /* src: GUESS (medium) */, Struct_1414c3330_context* context /* src: GUESS (low) */) {
     int remaining;  // src: GUESS (medium)
@@ -47,7 +47,7 @@ extern "C" unsigned sub_1414c3330(Struct_1414c3330_self* self /* src: GUESS (med
         --remaining;
         entry = (BSScript__Internal__IFuncCallQuery*)*(void**)((char*)self + 0x10 * index + 0x18);
         if (entry)
-            sub_1414dd760(entry, context->unk00);
+            BSScript_Internal_IFuncCallQuery_PreSave(entry, context->unk00);
     }
     _mm_mfence();
     // Release the lock (swap 1 -> 0).

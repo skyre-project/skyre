@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141292960_a3) == 0x40, "Struct_141292960_a3 layout")
 extern "C" unsigned char sub_141295990(void* src);
 extern "C" unsigned char BSPlatform_BSBNETFile_IsComplete(void* src);  // 141295800
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* self);  // 141293b10
-extern "C" void sub_141295180(void* self, void* src);
+extern "C" void ParseDelimitedRecord_95180(void* self, void* src);  // 141295180
 extern "C" long long BSBNETFile_DownloadFile(void* self, long long a2, void* out);  // 141295360
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_dtor(void* self);  // 141293e60
 
@@ -31,7 +31,7 @@ extern "C" long long sub_141292960(char* Source, long long a2, Struct_141292960_
     long long result = -1;
     if (sub_141295990(Source) && BSPlatform_BSBNETFile_IsComplete(Source)) {
         Guard g;
-        sub_141295180(&g, Source);
+        ParseDelimitedRecord_95180(&g, Source);
         alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object v11 (v11,v12), class 25
         typedef char v11_ff_t[56];
         v11_ff_t& v11 = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);

@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_141054aa0_l6) == 0x50, "Struct_141054aa0_l6 layout")
 extern "C" char DAT_143337690[];
 extern "C" bhkRigidBody* bhkCollisionObject_func(void* p);  // 1402fa190
 extern "C" HavokCollidableRecord* bhkWorldObject_GetCollidable(bhkWorldObject* p);  // 141047b20
-extern "C" void sub_141047ba0(bhkWorldObject* p);
+extern "C" void bhkWorldObject_UpdateCFilter(bhkWorldObject* p);  // 141047ba0
 extern "C" void NiAVObject_UpdateWorldDataRecursive(NiAVObject* self, unsigned char forceUpdate);  // 14106bb20
 
 // sub_1410518d0  name: NiAVObject::SetCollisionObject  // src: GUESS (confidence: medium) (swaps collisionObject refcount, notifies via Unk_25)
@@ -89,7 +89,7 @@ unsigned long long NiAVObject::SetCollisionLayerRecursive(unsigned int* flagWord
                 unsigned int callerFlags = *flagWord;  // src: GUESS (low)
                 HavokCollidableRecord* record = bhkWorldObject_GetCollidable((bhkWorldObject*)lk);  // src: GUESS (low)
                 if (record != 0) record->collisionFilterInfo = (((callerFlags ^ tagWord) & 0x7f) ^ tagWord);
-                sub_141047ba0((bhkWorldObject*)lk);
+                bhkWorldObject_UpdateCFilter((bhkWorldObject*)lk);
             }
         }
     }

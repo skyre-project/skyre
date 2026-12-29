@@ -119,7 +119,7 @@ struct Struct_1407b9800_head {
 static_assert(sizeof(Struct_1407b9800_head) == 0x10, "Struct_1407b9800_head layout");
 }
 struct L;
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" bool TESObjectREFR_GetIsOfType(void* self, TESBoundObject* p);  // 1402f05b0
 extern "C" void BSSimpleList_RemoveAll_8c2b0(L* self, void (*cb)(void*, void*), Opaque_14078c2b0_arg* arg);
@@ -230,7 +230,7 @@ unsigned EscortActorPackageData::GetNumEscortedActorsOfType(Actor* key /* src: G
             unsigned handle = cur->unk00;  // src: GUESS (medium)
             cur = (Struct_1407b9800_head*)cur->unk08;
             Actor* obj = 0;  // src: GUESS (medium) [retyped obj -> Actor: GUESS (confidence: medium), read off the code]
-            sub_14018ff80(&handle, &obj);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &obj);
             RefHold hold((char*)obj);  // src: GUESS (medium)
             if (obj && ((obj->formFlags & 0x20) != 0 || !obj->IsFollowing(key))) {
                 if (handle) {

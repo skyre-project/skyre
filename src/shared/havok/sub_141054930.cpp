@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_141054930_rttiList) == 0x10, "Struct_141054930_rttiL
 extern "C" char DAT_143337690[];
 extern "C" bhkRigidBody* bhkCollisionObject_func(void* p);  // 1402fa190
 extern "C" HavokCollidableRecord* bhkWorldObject_GetCollidable(bhkWorldObject* p);  // 141047b20
-extern "C" void sub_141047ba0(bhkWorldObject* p);
+extern "C" void bhkWorldObject_UpdateCFilter(bhkWorldObject* p);  // 141047ba0
 extern "C" unsigned int sub_141054930(bhkRefObject* self, unsigned int* rec);
 
 extern "C" unsigned int sub_141054930(bhkRefObject* self /* src: GUESS (high) */, unsigned int* rec /* src: GUESS (medium) */) {
@@ -80,7 +80,7 @@ extern "C" unsigned int sub_141054930(bhkRefObject* self /* src: GUESS (high) */
                 if (rec[0] != 0) filterTag = filterTag ^ ((rec[0] ^ filterTag) & 0x7f);
                 HavokCollidableRecord* collidable = bhkWorldObject_GetCollidable((bhkWorldObject*)linked);  // src: GUESS (medium)
                 if (collidable != 0) collidable->collisionFilterInfo = filterTag;
-                sub_141047ba0((bhkWorldObject*)linked);
+                bhkWorldObject_UpdateCFilter((bhkWorldObject*)linked);
             }
             bhkNiCollisionObject* ncObj = target->AsBhkNiCollisionObject();  // src: GUESS (medium)
             if (ncObj != 0) {

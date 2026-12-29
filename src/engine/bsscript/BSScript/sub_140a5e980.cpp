@@ -24,7 +24,7 @@ extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self /* src: GUE
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */);  // 1415a743c
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p /* src: GUESS (low) */);  // 141491e00
-extern "C" long long* sub_140a5f3c0(void* out /* src: GUESS (low) */, BSScript__IVirtualMachine* vm /* src: GUESS (low) */);
+extern "C" long long* BSScript_TypeTraits_TESPackage_QTypeInfo(void* out /* src: GUESS (low) */, BSScript__IVirtualMachine* vm /* src: GUESS (low) */);  // 140a5f3c0
 extern "C" unsigned DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char* sub_140a5f3b0(char* a /* src: GUESS (low) */, char* b /* src: GUESS (low) */, char* c /* src: GUESS (low) */);
@@ -95,7 +95,7 @@ struct NF {
         ((NativeFunction0*)d)->stub = (void*)Papyrus_Package_GetTemplate;
         unsigned old = core1_tlsAllocTag;  // src: GUESS (medium)
         core1_tlsAllocTag = 0x14;
-        *(long long*)((NativeFunction0*)d)->_retType = *sub_140a5f3c0(buf, (BSScript__IVirtualMachine*)*vm);
+        *(long long*)((NativeFunction0*)d)->_retType = *BSScript_TypeTraits_TESPackage_QTypeInfo(buf, (BSScript__IVirtualMachine*)*vm);
         core1_tlsAllocTag = old;
     }
 };

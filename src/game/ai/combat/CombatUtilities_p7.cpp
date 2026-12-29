@@ -215,7 +215,7 @@ extern "C" float Actor_GetHeight(Actor* self);  // 140685a30
 extern "C" char* DAT_1431a5728;
 // Opaque_14086afe0_params: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086afe0_params;
-extern "C" void sub_14086aca0(Actor* a1, void* a2, float* a3, float* a4, void* a5);
+extern "C" void CombatUtilities_CalculateItemRanges(Actor* a1, void* a2, float* a3, float* a4, void* a5);  // 14086aca0
 struct MagicItem;
 struct MagicItemTraversalFunctor;
 struct TESAmmo;
@@ -239,7 +239,7 @@ static_assert(sizeof(Struct_14086b020_target) == 0x98, "Struct_14086b020_target 
 }
 extern "C" int TESShout_GetHighestVariation(TESShout* p);  // 140387e20
 extern "C" void MagicItem_Traverse(MagicItem* param_1, MagicItemTraversalFunctor* param_2);  // 140151d10
-extern "C" float sub_14041ec50(void* p1, TESObjectWEAP* obj, TESAmmo* p3);
+extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void* p1, TESObjectWEAP* obj, TESAmmo* p3);  // 14041ec50
 extern "C" char DAT_1419430f8[];
 typedef float (*Fn3)(char*, char*, char*);
 namespace {
@@ -258,8 +258,8 @@ struct Opaque_14086b3d0_form;
 extern "C" float sub_1406874a0(void* a);
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(AIProcess* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(AIProcess* a);  // 1406eb4b0
-extern "C" float sub_1408669a0(TESObjectREFR* p1, Actor* p2);
-extern "C" bool sub_14086b1b0(TESForm* a);
+extern "C" float CombatUtilities_GetAttackerTargetExtents(TESObjectREFR* p1, Actor* p2);  // 1408669a0
+extern "C" bool CombatUtilities_IsOffensiveItem(TESForm* a);  // 14086b1b0
 extern "C" float DAT_1420a15e8;
 extern "C" float acosf_a98fa(float);  // 1415a98fa
 extern "C" float DAT_141b5be30;
@@ -957,7 +957,7 @@ float CombatUtilities::CalculateItemMaxRange(Actor* self /* src: GUESS (low) */,
     float result;  // src: GUESS (medium) out-value returned to the caller
     extra[0] = 0.0f;
     result = 0.0f;
-    sub_14086aca0(self, query, extra, &result, params);
+    CombatUtilities_CalculateItemRanges(self, query, extra, &result, params);
     return result;
 }
 
@@ -971,7 +971,7 @@ float CombatUtilities::CalculateItemDPS(TESObjectREFR* ref /* src: GUESS (medium
     if (!weapon) {
         char* c = (char*)((Struct_14086b020_ref*)ref)->unkB8;  // src: GUESS (low)
         if (!ref) c = 0;
-        return sub_14041ec50(c, 0, 0);
+        return CombatFormulas_CalcWeaponDamagePerSecond(c, 0, 0);
     }
     unsigned char formTypeId = weapon->formType;  // src: GUESS (high)
     if (formTypeId < 0x15) return 0.0f;
@@ -995,7 +995,7 @@ float CombatUtilities::CalculateItemDPS(TESObjectREFR* ref /* src: GUESS (medium
     {
         char* refSubObject = (char*)((Struct_14086b020_ref*)ref)->unkB8;  // src: GUESS (low)
         if (!ref) refSubObject = 0;
-        return ((Fn3)sub_14041ec50)(refSubObject, target, (char*)ammo);
+        return ((Fn3)CombatFormulas_CalcWeaponDamagePerSecond)(refSubObject, target, (char*)ammo);
     }
 L10:
     if (!target) return 0.0f;
@@ -1037,10 +1037,10 @@ bool CombatUtilities::IsInAttackRange(Actor* actor /* src: GUESS (high) */, TESO
         for (; entry != entryEnd; entry += 2) {
             Opaque_14086b3d0_form* form = (Opaque_14086b3d0_form*)*entry;  // src: GUESS (medium)
             if (form) {
-                if (sub_14086b1b0((TESForm*)form)) {
+                if (CombatUtilities_IsOffensiveItem((TESForm*)form)) {
                     int outInt = 0;  // src: GUESS (low)
                     float range = 0.0f;  // src: GUESS (medium)
-                    ((void (*)(TESObjectREFR* a1, TESForm* a2, void* a3, void* a4, TESAmmo* a5))sub_14086aca0)(self_, (TESForm*)form, &outInt, &range, nullptr);
+                    ((void (*)(TESObjectREFR* a1, TESForm* a2, void* a3, void* a4, TESAmmo* a5))CombatUtilities_CalculateItemRanges)(self_, (TESForm*)form, &outInt, &range, nullptr);
                     if (!(bestRange > range))
                         bestRange = range;
                 }
@@ -1056,7 +1056,7 @@ bool CombatUtilities::IsInAttackRange(Actor* actor /* src: GUESS (high) */, TESO
     }
     if (bestRange <= 0.0f)
         return false;
-    float pairDist = sub_1408669a0(self_, (Actor*)other);  // src: GUESS (medium)
+    float pairDist = CombatUtilities_GetAttackerTargetExtents(self_, (Actor*)other);  // src: GUESS (medium)
     float reach = bestRange + pairDist;  // src: GUESS (medium)
     if (reach <= 0.0f)
         return false;
@@ -1086,22 +1086,22 @@ float CombatUtilities::CalculateDesiredAttackRange(Actor* self /* src: GUESS (me
         float valueA = kFloat_Max;  // src: GUESS (low) default for first sample
         float sampleOut;  // src: GUESS (low) out-param of sub_14086aca0
         int sampleIdx;  // src: GUESS (low) out-param of sub_14086aca0
-        if (navA && sub_14086b1b0(navA)) {
+        if (navA && CombatUtilities_IsOffensiveItem(navA)) {
             sampleIdx = 0;
             sampleOut = 0.0f;
-            ((void (*)(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e))sub_14086aca0)(self, navA, &sampleIdx, &sampleOut, 0);
+            ((void (*)(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e))CombatUtilities_CalculateItemRanges)(self, navA, &sampleIdx, &sampleOut, 0);
             valueA = sampleOut;
         }
-        if (navB && sub_14086b1b0(navB)) {
+        if (navB && CombatUtilities_IsOffensiveItem(navB)) {
             sampleIdx = 0;
             sampleOut = 0.0f;
-            ((void (*)(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e))sub_14086aca0)(self, navB, &sampleIdx, &sampleOut, 0);
+            ((void (*)(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e))CombatUtilities_CalculateItemRanges)(self, navB, &sampleIdx, &sampleOut, 0);
             result = sampleOut;
         }
         result = result < valueA ? result : valueA;  // clamp to the smaller sample
         result = result < fCombatMaximumRange ? result : fCombatMaximumRange;  // clamp to global ceiling
     }
-    float offset = sub_1408669a0(self, target);  // src: GUESS (low) distance offset term
+    float offset = CombatUtilities_GetAttackerTargetExtents(self, target);  // src: GUESS (low) distance offset term
     return result + offset;
 }
 

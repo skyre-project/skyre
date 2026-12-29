@@ -74,7 +74,7 @@ struct RefRelease {
     }
 };
 }
-extern "C" bool sub_1409d1ad0(void* a, void* b);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* a, void* b);  // 1409d1ad0
 extern "C" int BinaryWriter_WriteFloat(void* a, float f);  // 140a29800
 extern "C" bool SkyrimScript_LoadObjectReferenceHandle(void* stream, void* out);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;
@@ -115,7 +115,7 @@ bool SkyrimScript___A0xa72c052e__SetAngleFunctor::EvaluateRangeCheck(void* other
     SKD_FN(140a43300);
     if (!((SkyrimScript__DelayFunctor*)this)->Save(other))
         return false;
-    if (!sub_1409d1ad0(other, &this->targetHandle[0]))
+    if (!SkyrimScript_SaveObjectReferenceHandle(other, &this->targetHandle[0]))
         return false;
     if (BinaryWriter_WriteFloat(other, this->angle.x) != 0)
         return false;

@@ -34,7 +34,7 @@ struct IMovementHandlerAgent : public IPipelineStageInterface {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD IMovementHandlerAgent* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1411d2bd0
-    SKD_METHOD bool sub_141223fe0(unsigned long long* expected /* src: GUESS (medium) */); // sub_141223fe0
+    SKD_METHOD bool FindAgentByType(unsigned long long* expected /* src: GUESS (medium) */); // sub_141223fe0
 };
 
 static_assert(sizeof(IMovementHandlerAgent) == 0x8, "IMovementHandlerAgent layout");

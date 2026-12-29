@@ -552,7 +552,7 @@ struct Struct_1403c6570_self {
 };
 static_assert(sizeof(Struct_1403c6570_self) == 0x160, "Struct_1403c6570_self layout");
 }
-extern "C" unsigned int sub_1403afeb0(void* a1);
+extern "C" unsigned int TESActorBase_GetSex(void* a1);  // 1403afeb0
 extern "C" float DAT_141b5be28;
 struct IAllocatorFunctor;
 extern "C" char DAT_1417efb40[];
@@ -1494,7 +1494,7 @@ float TESForm::GetIndexedFloatValue() {
     SKD_FN(1403c6570);
     char* floatArray = ((Struct_1403c6570_self*)this)->unk158;  // src: GUESS (medium)
     if (floatArray) {
-        unsigned int idx = sub_1403afeb0(this);  // src: GUESS (medium)
+        unsigned int idx = TESActorBase_GetSex(this);  // src: GUESS (medium)
         if (idx > 1)
             return 0.0f;
         int index = idx;  // src: GUESS (medium)

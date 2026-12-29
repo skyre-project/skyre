@@ -6,14 +6,14 @@
 #include "skd_ints.h"
 // Opaque_140c62bd0_scratch: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c62bd0_scratch;
-extern "C" long long sub_140c5b120(void* a);
-extern "C" char* hkDataObject_Value_asArray(void* a, void* b);
-extern "C" char* hkDataObject_Value_asObject(void* a, void* b);
-extern "C" char* hkDataObject_Value_asVec(char* a, int b);
-extern "C" long long hkRefPtr_Release(void* a);
-extern "C" void hkDataObject_Value_asInt(void* a);
-extern "C" void hkDataObject_Value_asReal(void* a);
-extern "C" void hkDataObject_Value_asString(void* a);
+extern "C" long long hkDataArray_dtor(void* a);  // 140c5b120
+extern "C" char* hkDataObject_Value_asArray(void* a, void* b);  // 140c5ac30
+extern "C" char* hkDataObject_Value_asObject(void* a, void* b);  // 140c5ac60
+extern "C" char* hkDataObject_Value_asVec(char* a, int b);  // 140c5ac90
+extern "C" long long hkRefPtr_Release(void* a);  // 140c5aa10
+extern "C" void hkDataObject_Value_asInt(void* a);  // 140c5abd0
+extern "C" void hkDataObject_Value_asReal(void* a);  // 140c5abf0
+extern "C" void hkDataObject_Value_asString(void* a);  // 140c5ac10
 
 // sub_140c62bd0  name: hkDataArrayImpl::set  // src: LE_MAP (?set@hkDataArrayImpl@@QAEXHVValue@hkDataObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 7.4)
 // sub_140c62bd0: dispatch on a virtual type code (vfunc +8) and forward the value via a second vfunc.
@@ -26,7 +26,7 @@ long long hkDataArrayImpl::set(unsigned slot /* src: GUESS (low) */, Struct_140c
         // flag bit 0x20 set: take the 64-bit payload path
         u64* value = (u64*)hkDataObject_Value_asArray(source, &scratch);  // src: GUESS (medium)
         (*(void (**)(char*, unsigned, unsigned long long))(*(char**)self + 0xC0))(self, slot, *value);
-        return sub_140c5b120(&scratch);
+        return hkDataArray_dtor(&scratch);
     }
     int typeCode = (*(int (**)(char*))(*(char**)self + 8))(self)-1;  // src: GUESS (medium)
     switch (typeCode) {

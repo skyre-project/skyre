@@ -46,7 +46,7 @@ struct Struct_140dca300_v9 {
 };
 static_assert(sizeof(Struct_140dca300_v9) == 0x18, "Struct_140dca300_v9 layout");
 }
-extern "C" GFxTextParagraphFormat* GFxTextParagraphFormat_assign(char* dst, char* src);
+extern "C" GFxTextParagraphFormat* GFxTextParagraphFormat_assign(char* dst, char* src);  // 140dfd750
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
@@ -57,7 +57,7 @@ extern "C" void GASArrayObject_SetElement(char* a1, int a2, void* a3);  // 140d6
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bb00(void* out, char* o);  // 140d0bb00
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" long long GASStringManager_CreateStringNode_09c80(char* pool, const char* str);  // 140d09c80
-extern "C" unsigned* sub_140dff010(char* self, unsigned* outCount);
+extern "C" unsigned* GFxTextParagraphFormat_GetTabStops(char* self, unsigned* outCount);  // 140dff010
 
 namespace {
 // A scratch AS Value: type byte at +0, payload (double / pointer) at +8.
@@ -160,7 +160,7 @@ extern "C" void sub_140dca300(GASTextFormatObject* self, GASStringContext* strin
             0xb, &v60, &flagsDw);
     if ((*(unsigned char*)&paraFmt->PresentMask) & 0x40) {
         unsigned count = 0;
-        unsigned* u32FromStreamCursor = sub_140dff010((char*)paraFmt, &count);
+        unsigned* u32FromStreamCursor = GFxTextParagraphFormat_GetTabStops((char*)paraFmt, &count);
         GMemoryHeap* heap = (GMemoryHeap*)stringContext->pContext->pHeap;
         char* arrayMemory = (char*)heap->vtbl->Alloc_A(heap, 0x98, 0);
         GVClass_141a2c670* arrayObject;

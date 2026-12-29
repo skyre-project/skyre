@@ -194,7 +194,7 @@ static_assert(offsetof(BSTerrainEffect_1404b6ec0, f98) == 0x98, "BSTerrainEffect
 
 }
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
-extern "C" void sub_1404b7c60(BSTerrainEffect* self, void* arg);
+extern "C" void BSTerrainEffect_SampleAdjustments(BSTerrainEffect* self, void* arg);  // 1404b7c60
 extern "C" void BSTerrainEffect_ApplyAdjustments(void* self);  // 1404b7de0
 extern "C" void AttachPhysicsWorldHandlerRecursive(NiObject* node, void* arg);  // 1404b8340
 extern "C" void TaskQueueInterface_QueueNodeAttach(void* a, char* p1, char* p2, unsigned char b, unsigned char c);  // 140667a80
@@ -386,7 +386,7 @@ void BSTerrainEffect::BeginEffect() {
 
         u64 updateCtx = 0;
         NiAVObject_Update(this->model, &updateCtx);
-        ::sub_1404b7c60(this, &this->terrainAdjustments);
+        ::BSTerrainEffect_SampleAdjustments(this, &this->terrainAdjustments);
         BSTerrainEffect_ApplyAdjustments(this);
         NiAVObject_Update(this->model, &updateCtx);
 
@@ -568,7 +568,7 @@ unsigned int BSTerrainEffect::Update_1404b7820(float deltaTime /* src: GUESS (me
                 updateArgs[0] = fCellAppTime;
                 (*(const NiAVObject_vtbl**)(updateTarget))->UpdateControllers(updateTarget, updateArgs);
                 // dynamicAdjustments sits at offset 0x70
-                ::sub_1404b7c60(this, &this->dynamicAdjustments);
+                ::BSTerrainEffect_SampleAdjustments(this, &this->dynamicAdjustments);
                 BSTerrainEffect_ApplyAdjustments(this);
             }
         }

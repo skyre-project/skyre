@@ -28,7 +28,7 @@ extern "C" void std_vector_void_Reallocate_insert_2cb60(void*, void*, void*);  /
 extern "C" char DAT_1420db890[];
 
 // sub_1415e7470  name: RemovePointerFromArray  // src: GUESS (confidence: medium) (linear search of a begin/end pointer array, memmove erase of the match, end decremented, then virtua)
-__int64 UI_element::sub_1415e7470(void* item /* src: GUESS (medium) */) {
+__int64 UI_element::RemovePointerFromArray(void* item /* src: GUESS (medium) */) {
     SKD_FN(1415e7470);
     char* end = (char*)(*(void**)&this->childrenEnd);  // src: GUESS (medium) list end pointer
     char* it = (char*)this->childrenBegin;  // src: GUESS (medium) list begin pointer

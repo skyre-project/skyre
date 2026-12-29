@@ -938,9 +938,9 @@ extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr); 
 extern "C" void BSSimpleList_Clear_7f760(LN* self, void (*cb)(LN*, void*), Opaque_14017f760_arg* arg);
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESObjectREFR_SetEncounterZone(char* self, void* a2);  // 140300b60
-extern "C" void sub_1403ccde0(void* self, void* a2);
+extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* a2);  // 1403ccde0
 extern "C" void* sub_140409c30(void* a1);
-extern "C" Struct_1404e6a50* sub_1404e6a50(Struct_1404e6a50* self);
+extern "C" Struct_1404e6a50* TeleportPath_ctor(Struct_1404e6a50* self);
 extern "C" void sub_1405eb480(char* a1, long long a2);
 extern "C" void Actor_SetAvoidanceDisabled();  // 140675350
 extern "C" int Actor_GetCurrentProcessType(Actor* self);  // 140675520
@@ -1133,7 +1133,7 @@ extern "C" void AIProcess_ClearCurrentPackage(char* a, void* actor);  // 1406e99
 extern "C" void* AIProcess_GetMuzzleFlash(AIProcess* p);  // 1406ff360
 extern "C" TESPackage* AIProcess_GetRunOncePackage(void* p);  // 140721f50
 extern "C" void PlayerCharacter_UpdatePlayerCombat(void* p, float);  // 140776910
-extern "C" void sub_1407f5c70(void* a, float b, void* c);
+extern "C" void MuzzleFlash_Update(void* a, float b, void* c);  // 1407f5c70
 extern "C" BGSTerrainManager* TESWorldSpace_GetTerrainManager(TESWorldSpace* self);  // 14030db20
 namespace {
 struct TagScope {
@@ -1164,7 +1164,7 @@ extern "C" long long DAT_143244aa8;
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void* SetupPlayerAudioOverrides(BSFadeNode* a, BSFadeNode* b);  // 14076f7a0
 extern "C" void PlayerCamera_Clear1stPersonCamera3D(void* p);  // 1408f8e70
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" char* Actor_GetCharController(char* a);  // 140675310
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140ee0930
 extern "C" void bhkNiCollisionObject_ResetSim(void* p1, unsigned char p2);  // 14106b550
@@ -1358,7 +1358,7 @@ extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx);  // 1401573e0
 extern "C" void ExtraDataList_SetOwnership(char* self, TESForm* p);  // 14015fda0
 extern "C" void ExtraDataList_SetCount(char* self, unsigned v);  // 140160760
 extern "C" void ExtraDataList_RemoveOwnership(char* a);  // 14016e800
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" char* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
@@ -1417,7 +1417,7 @@ extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" float bhkRigidBody_GetInverseMass(char* self);  // 140b4f4b0
-extern "C" void sub_140752630(char* self, char* p2, int r8, float f, bool b5);
+extern "C" void PlayerCharacter_CreateMouseSpring(char* self, char* p2, int r8, float f, bool b5);  // 140752630
 namespace {
 // releases the held reference on scope exit (last release destroys the record)
 struct RefGuard {
@@ -1796,7 +1796,7 @@ extern "C" void PlayerCharacter_dtor_40690(void*);  // 140740690
 struct ActionInput;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" Obj* sub_14023fea0(Obj* self);
+extern "C" Obj* ActionOutput_ctor(Obj* self);  // 14023fea0
 extern "C" void AIProcess_SetMiddleHigh32E(char* a, char* b);  // 140725bc0
 extern "C" bool PlayerCharacter_TestAiControlledFromPos(char* a);  // 140756b80
 extern "C" bool PlayerCharacter_TestAiControlledFromPos_56bf0(char* a);  // 140756bf0
@@ -1841,7 +1841,7 @@ inline void releaseRef(char* p) {
 }
 extern "C" unsigned int sub_14068ab20(Actor* p1, void* p2);
 extern "C" char Actor_AttachArrow(void* a, void* b);  // 1406c82d0
-extern "C" void* sub_140228e10(InventoryEntryData* s, char flag);
+extern "C" void* InventoryEntryData_GetWornExtra(InventoryEntryData* s, char flag);  // 140228e10
 extern "C" float DAT_14207b340;
 extern "C" float DAT_14207b358;
 extern "C" float DAT_14207b370;
@@ -2347,7 +2347,7 @@ char* PlayerCharacter::Construct() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
     Struct_1404e6a50* memBlock = (Struct_1404e6a50*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (low) (raw allocation for 0x48-byte struct)
-    *(void**)&this->playerMarkerPath = memBlock ? sub_1404e6a50(memBlock) : nullptr;
+    *(void**)&this->playerMarkerPath = memBlock ? TeleportPath_ctor(memBlock) : nullptr;
 
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -2355,7 +2355,7 @@ char* PlayerCharacter::Construct() {
     Struct_14073b010* memBlock2 = (Struct_14073b010*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (low) (raw allocation for 8-byte object)
     *(void**)&this->skills = memBlock2 ? sub_14073b010(memBlock2) : nullptr;
 
-    sub_1403ccde0(UI_pInstance + 8, &a1->unk2B8);
+    BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, &a1->unk2B8);
     sub_1405eb480(UI_pInstance + 0x60, (long long)&a1->unk2C0);
     sub_140771060((char*)&ControlMap_pInstance->sinks, &a1->unk2C8);
 
@@ -2569,7 +2569,7 @@ void PlayerCharacter::UpdateFreeCamera(float frameDelta /* src: GUESS (low) */, 
         this->Update_14067a7e0(frameDelta);
         if (AIProcess_GetMuzzleFlash(this->currentProcess)) {
             void* subProcess = AIProcess_GetMuzzleFlash(this->currentProcess);  // src: GUESS (low) (sub-process from AIProcess)
-            sub_1407f5c70(subProcess, frameDelta, this);  // retail 0x140746b82: xmm1 = a2 (was an uninitialised pointer in rdx)
+            MuzzleFlash_Update(subProcess, frameDelta, this);  // retail 0x140746b82: xmm1 = a2 (was an uninitialised pointer in rdx)
         }
         this->currentProcess->CheckForExpiredDetectionEvent();
         PlayerCharacter_UpdatePlayerCombat(this, frameDelta);
@@ -2868,7 +2868,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
         NiAVObject_Update(node1, (NiUpdateData*)&upd.val);
     }
 
-    if (sub_140285a30(this)) {
+    if (Actor_IsOnHorse(this)) {
         NiAVObject* firstPersonNode = this->Get3D1(0);  // src: GUESS (medium) first-person node
         NiAVObject* thirdPersonNode = this->Get3D1(1);  // src: GUESS (medium) third-person node
         *((uint32_t*)&upd.val + 1) |= 1u;
@@ -3306,7 +3306,7 @@ __forceinline bool IsNotForPlayer(const TESForm* base) {
 __forceinline void TellThoseWhoWantIt(PlayerCharacter* self, TESObjectREFR* object, const HandleArray& actors) {
     for (unsigned i = 0, count = actors.size; i < count; ++i) {
         ReferencePointer actor;
-        sub_14018ff80(&actors.items[i], (char**)&actor.object);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&actors.items[i], (char**)&actor.object);
         if (!actor.object) continue;
         bool isObject;
         {
@@ -3563,7 +3563,7 @@ void PlayerCharacter::StartGrabObject() {
                         float threshold = 0.0f;  // src: GUESS (medium)
                         if (controller) threshold = bhkRigidBody_GetInverseMass((char*)&controller->unk150);
                         if (*(float*)fGrabMaxWeightWalking >= threshold) {
-                            ::sub_140752630((char*)this, (char*)ref, 1, *(float*)kFloat_1000, false);
+                            ::PlayerCharacter_CreateMouseSpring((char*)this, (char*)ref, 1, *(float*)kFloat_1000, false);
                             if (this->grabSpringsSize != 0)
                                 ref->AddChange(4);
                             ExtraDataList_NotifyGuardsAboutActivation((char*)&ref->extraList, ref, this);
@@ -3941,7 +3941,7 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
     TESObjectREFR* target = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(&crosshairHandle, (Struct_14017be10*)&target);
 
-    if (!target || sub_140285a30(this) || !PlayerControls_IsActivateDisabled(PlayerControls_pInstance) || (g_pPlayer)->grabType == 1) {
+    if (!target || Actor_IsOnHorse(this) || !PlayerControls_IsActivateDisabled(PlayerControls_pInstance) || (g_pPlayer)->grabType == 1) {
         int zeroArg = 0;  // src: GUESS (low)
         SetCrosshairTextMessage(0, str_Empty_19, &zeroArg, 0);
     } else {
@@ -4449,7 +4449,7 @@ void PlayerCharacter::PayFine(TESFaction* faction, bool goToJail /* src: GUESS (
     this->ClearAllCrimeGold(this->currentPrisonFaction);
     if (goToJail) {
         this->StopInteractingQuick(1);
-        if (sub_140285a30(this))
+        if (Actor_IsOnHorse(this))
             Actor_Dismount(this, 2);
         *(char*)&this->playerFlags.goToJailQueued |= 0x40;
     } else {
@@ -5113,7 +5113,7 @@ void PlayerCharacter::UpdateActor3DPosition_140760b50() {
     PlayerCharacter* mountRef = 0;  // src: GUESS (medium)
     PlayerCharacter* target = this;  // src: GUESS (medium)
     bool ok = true;
-    if (sub_140285a30(this)) {
+    if (Actor_IsOnHorse(this)) {
         if (!this->GetMount((char**)&mountRef))
             ok = false;
         else
@@ -5178,7 +5178,7 @@ long long PlayerCharacter::SetWeaponMagicDrawn(unsigned char flag /* src: GUESS 
     PlayerCamera* camera = ((PlayerCamera*)PlayerCamera_pInstance);  // src: GUESS (medium)
     unsigned targetHandle;  // src: GUESS (medium)
     // Sheathed flag is only updated when the player is the camera target or the check below passes.
-    if (*Actor_GetActorHandle(self - 0xC0, &targetHandle) == camera->cameraTarget || sub_140285a30((Actor*)(self - 0xC0)))
+    if (*Actor_GetActorHandle(self - 0xC0, &targetHandle) == camera->cameraTarget || Actor_IsOnHorse((Actor*)(self - 0xC0)))
         *(unsigned char*)&((PlayerCamera*)PlayerCamera_pInstance)->isWeapSheathed = flag ^ 1;
     this->crimeCounts[4] = 0xFF7FFFFF;
     return Actor_SetWeaponMagicDrawn(self, flag);
@@ -5360,7 +5360,7 @@ char PlayerCharacter::DrawWeaponMagicHands(char direction /* src: GUESS (high) *
             if ((actionFlags & 0xE0) != 0x40 && (actionFlags & 0xE0) != 0x60) {
                 idleFormA = BGSDefaultObjectManager_GetDefaultObject(0x43);
                 ActionInput_ctor(&req, 1, this, idleFormA, 0);
-                sub_14023fea0((Obj*)&targetId);
+                ActionOutput_ctor((Obj*)&targetId);
                 reqFlags = 0;
                 reqBase[0] = TESActionData_vftable;
                 if (((bool (*)(void*))TESActionData_Process)(&req)) {
@@ -5379,7 +5379,7 @@ char PlayerCharacter::DrawWeaponMagicHands(char direction /* src: GUESS (high) *
             if ((actionFlags & 0xE0) != 0xA0 && (actionFlags & 0xE0) != 0) {
                 idleFormB = BGSDefaultObjectManager_GetDefaultObject(0x44);
                 ActionInput_ctor(&req, 1, this, idleFormB, 0);
-                sub_14023fea0((Obj*)&targetId);
+                ActionOutput_ctor((Obj*)&targetId);
                 reqFlags = 0;
                 reqBase[0] = TESActionData_vftable;
                 if (((bool (*)(void*))TESActionData_Process)(&req) && targetId == g_strUnequip) {
@@ -5561,7 +5561,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     if (PlayerCamera_QFreeRotationMode(PlayerCamera_pInstance)) {
         p[2] = p[2] + this->eyeHeight;
         float ang1;
-        if (sub_140285a30(this))
+        if (Actor_IsOnHorse(this))
             ang1 = Actor_GetAimHeading(this);
         else
             ang1 = this->GetHeading(0);
@@ -5773,7 +5773,7 @@ long long PlayerCharacter::AddHitAmmoToInventory(TESBoundObject* expected /* src
         InventoryEntryData_SetCountDelta((char*)entry, entryCount + 1);
         if (entry->HasMatchingExtraList()) {
             unsigned short countShort = InventoryEntryData_GetCountDelta((char*)entry);  // src: GUESS (low)
-            ExtraDataList* slot = (ExtraDataList*)sub_140228e10(entry, 0);  // src: GUESS (low)
+            ExtraDataList* slot = (ExtraDataList*)InventoryEntryData_GetWornExtra(entry, 0);  // src: GUESS (low)
             slot->SetCount(countShort);
         }
         unsigned int count = InventoryEntryData_GetCountDelta((char*)entry);  // src: GUESS (low)

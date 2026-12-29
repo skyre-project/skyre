@@ -986,7 +986,7 @@ struct Lifo_140bd44a0 {
 }
 extern "C" void* off_1420bce08;
 extern "C" unsigned char* hkpWorld_RemoveEntity(char* s, unsigned char* out, char* o);  // 140b54d10
-extern "C" void sub_141053330(NiAVObject* a1, char* a2);
+extern "C" void CollectHavokRefObjectsRecursive_53330(NiAVObject* a1, char* a2);  // 141053330
 namespace {
 struct ScrapArray_140bd44a0 {
     uint64_t* data;
@@ -1728,7 +1728,7 @@ void BShkbAnimationGraph::UpdateSubsystems(void* context /* src: GUESS (low) */)
 
 // sub_140bca490  name: InsertSortedRecord  // src: GUESS (confidence: medium) (binary search by key into descending small array at +0x1c0, grows via allocator, then notifies on fi)
 // sub_140bca490 -- insert (tag a2, key a3, value a4) into the sorted (descending key) 0x18-byte small array at +0x1c0 (size +0x1e0) by binary search, then notify via sub_140bd69e0 when the array was empty or the first record's tag changed.
-long long BShkbAnimationGraph::sub_140bca490(int tag /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, unsigned long long value /* src: GUESS (medium) */) {
+long long BShkbAnimationGraph::InsertSortedRecord(int tag /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, unsigned long long value /* src: GUESS (medium) */) {
     SKD_FN(140bca490);
     int lo = 0;  // src: GUESS (medium)
     int prevFirstTag;  // src: GUESS (medium)
@@ -2319,7 +2319,7 @@ void BShkbAnimationGraph::RemoveAttachmentsFromWorldImpl() {
         return;
 
     ScrapArray_140bd44a0 arr;
-    sub_141053330((NiAVObject*)this->rootNode, (char*)&arr);
+    CollectHavokRefObjectsRecursive_53330((NiAVObject*)this->rootNode, (char*)&arr);
 
     char* ownerAgain = (char*)this->characterInstance.unk30;  // src: GUESS (low) (re-read of owner after collection)
     Struct_140bd36a0_sub1* ownerData = (Struct_140bd36a0_sub1*)(ownerAgain ? (char*)hkbRagdollDriver_getRagdoll(ownerAgain) : nullptr);  // src: GUESS (low) (owner's array holder, read at +0x10/+0x18)
@@ -2455,7 +2455,7 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
                     unsigned char tmpOut[8];
                     hkpWorld_RemoveEntity(owner, tmpOut, (char*)elem);
                 }
-                v5->sub_140b54b70((long long*)arr.data[v19], 1);
+                v5->addEntity((long long*)arr.data[v19], 1);
             }
 
             Opaque_140bd4870_raw58* raw58 = (Opaque_140bd4870_raw58*)Obj58::operator new(0x58);
@@ -3192,7 +3192,7 @@ void BShkbAnimationGraph::SetMotionType_140bd3fe0(int a2) {
     WorldLock mainLock;
     LocalArray_140bd3fe0 arr;
 
-    sub_141053330((NiAVObject*)self_->rootNode, (char*)&arr);
+    CollectHavokRefObjectsRecursive_53330((NiAVObject*)self_->rootNode, (char*)&arr);
 
     char* p1 = ((char*)this->characterInstance.unk30);
     Struct_140bd3fe0_listObj* listObj = (Struct_140bd3fe0_listObj*)(p1 ? (char*)hkbRagdollDriver_getRagdoll(p1) : nullptr);

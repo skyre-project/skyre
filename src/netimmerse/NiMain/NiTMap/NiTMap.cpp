@@ -137,7 +137,7 @@ static_assert(sizeof(Struct_1402fa450_block) == 0x10, "Struct_1402fa450_block la
 }
 extern "C" char DAT_1417f7cb8[];
 extern "C" char DAT_1417f7c78[];
-extern "C" void sub_1401d6f00(void** self);  // 1401d6f00
+extern "C" void NiTMapBase_RemoveAll_d6f00(void** self);  // 1401d6f00
 extern "C" void crt_NiFree(char* str) throw(...);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -201,9 +201,9 @@ NiTMap* NiTMap::DeletingDtor_BSPointerHandle(unsigned int flags /* src: GUESS (h
     SKD_FN(1401d6720);
     Struct_1401d6720_self* self = (Struct_1401d6720_self*)this;
     self->unk00 = NiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_int_vftable;
-    sub_1401d6f00((void**)self);
+    NiTMapBase_RemoveAll_d6f00((void**)self);
     self->unk00 = NiTMapBase_20_6_int_vftable;
-    sub_1401d6f00((void**)self);
+    NiTMapBase_RemoveAll_d6f00((void**)self);
     crt_NiFree(self->unk10);
     if (flags & 1) {
         // bit 0 set: also free the object itself (size 0x20)

@@ -137,7 +137,7 @@ extern "C" CombatTargetLocationSearchResult* CombatTargetLocationSearchResult_ct
 extern "C" bool CombatTargetMapUtilities_ReserveCurrentLocation(float* a1, TESObjectREFR* a2, volatile long** a3);  // 14085ca40
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* a, Actor* b);  // 14086a730
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
-extern "C" void* sub_1408875c0(void* a1, void* a2, void* a3, void* a4, unsigned int a5);
+extern "C" void* CreateFindTargetLocationCombatPath_875c0(void* a1, void* a2, void* a3, void* a4, unsigned int a5);  // 1408875c0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void NiPointerAssign_d9500(long long* p, void* ctrl);  // 1408d9500
 extern "C" char* CombatPathDestinationRef_ctor(char* a1, char* a2, float a3);  // 1408dbce0
@@ -327,7 +327,7 @@ struct Struct_1408983c0_oldSlot2 {
 };
 static_assert(sizeof(Struct_1408983c0_oldSlot2) == 0xC, "Struct_1408983c0_oldSlot2 layout");
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_140897b80  name: CombatBehaviorChase::Enter  // src: LE_MAP (?Enter@CombatBehaviorChase@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140897b80: initializes combat approach target speed/movement controllers and pathing request
@@ -437,7 +437,7 @@ void CombatBehaviorChase::Enter() {
             opt.b = 0;
             opt.d = 0;
 
-            RefObject* pathObj = (RefObject*)sub_1408875c0(pair1.ptr, &goal, &opt, localBuf, 1u);  // src: GUESS (medium)
+            RefObject* pathObj = (RefObject*)CreateFindTargetLocationCombatPath_875c0(pair1.ptr, &goal, &opt, localBuf, 1u);  // src: GUESS (medium)
             AssignRef(&((RefObject**)this)[0], pathObj);
         }
 
@@ -585,7 +585,7 @@ __int64 CombatBehaviorChase::LoadGame(BGSLoadGameBuffer* source /* src: GUESS (l
     CombatProjectileAimController* newSlot1;  // src: GUESS (medium)
 
     // Each slot is refreshed the same way: take a new ref, swap it in, drop the old one.
-    newSlot0 = sub_140855090(source);
+    newSlot0 = ReadTaggedObject_55090(source);
     oldSlot0 = (NiRefObject*)*slots;
     if (*slots != (volatile signed __int32*)newSlot0) {
         if (newSlot0)
@@ -595,7 +595,7 @@ __int64 CombatBehaviorChase::LoadGame(BGSLoadGameBuffer* source /* src: GUESS (l
             oldSlot0->DeleteThis();
     }
 
-    newSlot3 = sub_140855090(source);
+    newSlot3 = ReadTaggedObject_55090(source);
     oldSlot3 = (NiRefObject*)slots[3];
     if ((volatile signed __int32*)oldSlot3 != (volatile signed __int32*)newSlot3) {
         if (newSlot3)
@@ -605,7 +605,7 @@ __int64 CombatBehaviorChase::LoadGame(BGSLoadGameBuffer* source /* src: GUESS (l
             oldSlot3->DeleteThis();
     }
 
-    newSlot1 = sub_140855090(source);
+    newSlot1 = ReadTaggedObject_55090(source);
     oldSlot1 = (NiRefObject*)slots[1];
     if ((volatile signed __int32*)oldSlot1 != (volatile signed __int32*)newSlot1) {
         if (newSlot1)
@@ -615,7 +615,7 @@ __int64 CombatBehaviorChase::LoadGame(BGSLoadGameBuffer* source /* src: GUESS (l
             oldSlot1->DeleteThis();
     }
 
-    result = sub_140855090(source);
+    result = ReadTaggedObject_55090(source);
     oldSlot2 = (Struct_1408983c0_oldSlot2*)slots[2];
     if (&oldSlot2->unk00 != (volatile signed __int32*)result) {
         if (result)

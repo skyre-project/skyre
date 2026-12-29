@@ -39,7 +39,7 @@ struct BSPointerListBase : public BSListBase {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct_TriggerEvent();          // sub_140408490
     SKD_METHOD BSPointerListBase* DeletingDtor_TriggerEvent(unsigned int flags /* src: GUESS (medium) */); // sub_140408900
-    SKD_METHOD void* sub_140408fc0();                   // sub_140408fc0
+    SKD_METHOD void* AllocateMemoryManagerBlock0x18();                   // sub_140408fc0
     SKD_METHOD void* NewItem_BSTempEffectDebris();      // sub_1404aa160
     SKD_METHOD BSPointerListBase* DeletingDtor_BSTempEffectDebris(unsigned int flags /* src: GUESS (medium) */); // sub_1404aa1c0
     SKD_METHOD void** Destruct_1404aad90();             // sub_1404aad90

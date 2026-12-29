@@ -94,22 +94,22 @@ extern "C" void* vtbl_1418058f8[];
 extern "C" char* DAT_1432309f0;
 extern "C" unsigned long long DAT_143230a38;
 extern "C" char DAT_14324fe60[];
-extern "C" TESForm* BGSDefaultObjectManager_func();
-extern "C" void ActionInput_dtor_f3900(ActionInput* self);
-extern "C" void* ActionInput_ctor(void* self, int a2, char* a3, void* a4, char* a5);
-extern "C" Obj* sub_14023fea0(Obj* self);
-extern "C" int PathingRequestFlyAction_GetClassType();
-extern "C" int PathingRequestFlyHover_GetClassType();
-extern "C" int PathingRequestFlyLand_GetClassType(void);
-extern "C" int PathingRequestFlyTakeOff_GetClassType(void);
-extern "C" void Actor_SetupGraphTweener(TESObjectREFR* self, void* pos, float* rot);
-extern "C" void Actor_StartFlightActionEntry(TESObjectREFR* a1);
-extern "C" unsigned long long ActorMediator_DoAction(unsigned long long param_1, long long* param_2, unsigned long long param_3, unsigned long long param_4);
-extern "C" bool ActorMover_GetCurrentRequest(ActorMover* self, void** out);
-extern "C" void BSFixedString_Release(char** str);
-extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);
-extern "C" float BSPathingGoal_GetZAngle(float* a, float* b);
-extern "C" void BSPathEventManager_TriggerEvents(char* a1, unsigned long long a2, char a3);
+extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
+extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
+extern "C" void* ActionInput_ctor(void* self, int a2, char* a3, void* a4, char* a5);  // 1401f3a20
+extern "C" Obj* ActionOutput_ctor(Obj* self);  // 14023fea0
+extern "C" int PathingRequestFlyAction_GetClassType();  // 1404f5b00
+extern "C" int PathingRequestFlyHover_GetClassType();  // 1404f63c0
+extern "C" int PathingRequestFlyLand_GetClassType(void);  // 1404f6ed0
+extern "C" int PathingRequestFlyTakeOff_GetClassType(void);  // 1404f7960
+extern "C" void Actor_SetupGraphTweener(TESObjectREFR* self, void* pos, float* rot);  // 1406b6920
+extern "C" void Actor_StartFlightActionEntry(TESObjectREFR* a1);  // 1406b6cb0
+extern "C" unsigned long long ActorMediator_DoAction(unsigned long long param_1, long long* param_2, unsigned long long param_3, unsigned long long param_4);  // 1406dfbc0
+extern "C" bool ActorMover_GetCurrentRequest(ActorMover* self, void** out);  // 140792040
+extern "C" void BSFixedString_Release(char** str);  // 140eb1100
+extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
+extern "C" float BSPathingGoal_GetZAngle(float* a, float* b);  // 1411cb160
+extern "C" void BSPathEventManager_TriggerEvents(char* a1, unsigned long long a2, char a3);  // 1412119d0
 // 1412119d0
 namespace {
 
@@ -135,7 +135,7 @@ struct BGSActionData : ActionInput {
     int field_58;
     __forceinline BGSActionData(int a2, char* a3, void* a4, char* a5)
         : ActionInput(a2, a3, a4, a5) {
-        sub_14023fea0(&obj);
+        ActionOutput_ctor(&obj);
         field_58 = 0;
     }
     __forceinline ~BGSActionData() {
@@ -244,27 +244,27 @@ struct Pt {
     float z;
 };
 }
-extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, char* key);
-extern "C" char* Main_WorldRootCamera();
-extern "C" void sub_14066cea0(void* a, int v);
+extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, char* key);  // 1404d71a0
+extern "C" char* Main_WorldRootCamera();  // 14065c480
+extern "C" void bhkWorldObject_SetCollisionFilter(void* a, int v);  // 14066cea0
 extern "C" void sub_1406bcea0(void* self, void* a2);
 extern "C" unsigned int sub_1406c0470(void* self, void* a2);
-extern "C" char* AIProcess_GetCharController(void* a1);
-extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);
-extern "C" unsigned int hkpCharacterContext_getState(char* a);
-extern "C" long long hkpCharacterRigidBody_dtor_988c0(char* a1);
-extern "C" void bhkWorld_LockForWrite(char* a);
-extern "C" void bhkWorld_UnlockForWrite(char* a);
-extern "C" void bhkCharacterController_ApplyRotation(void* self, void* a2);
-extern "C" void BSPathingLocation_dtor_b6ab0(void* a);
-extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);
-extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);
-extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);
-extern "C" Pt* BSNavmesh_GetNormal(char* mesh, Pt* out, unsigned short tri);
-extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigned short p2, float* p3, float* p4);
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
-extern "C" __m128 sincosf_a8050(float x);
+extern "C" char* AIProcess_GetCharController(void* a1);  // 140722110
+extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);  // 140aa46d0
+extern "C" unsigned int hkpCharacterContext_getState(char* a);  // 140b97880
+extern "C" long long hkpCharacterRigidBody_dtor_988c0(char* a1);  // 140b988c0
+extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
+extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
+extern "C" void bhkCharacterController_ApplyRotation(void* self, void* a2);  // 141066290
+extern "C" void BSPathingLocation_dtor_b6ab0(void* a);  // 1411b6ab0
+extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);  // 1411b6f20
+extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b7080
+extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
+extern "C" Pt* BSNavmesh_GetNormal(char* mesh, Pt* out, unsigned short tri);  // 1411e2320
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50
+extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" extern float DAT_1417e2820;
 extern "C" extern float DAT_1417f4248;
@@ -347,8 +347,8 @@ static_assert(sizeof(Struct_14075db50_p) == 0x100, "Struct_14075db50_p layout");
 }
 struct PlayerCharacter;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" char Actor_IsOnFlyingMount(Actor*);
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess*, Actor*, unsigned int, unsigned int, TESForm*, void*, unsigned char, unsigned char, unsigned char, unsigned char);
+extern "C" char Actor_IsOnFlyingMount(Actor*);  // 1406abb10
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess*, Actor*, unsigned int, unsigned int, TESForm*, void*, unsigned char, unsigned char, unsigned char, unsigned char);  // 1406f45c0
 
 // sub_1406a8d40  name: Actor::OnPathFailed  // src: GUESS (confidence: medium) (takes MovementMessagePathEvent, dispatches on pathing request type IDs fly takeoff, hover, calls Act)
 // sub_1406a8d40: handles package event / action dispatch on an Actor
@@ -642,10 +642,10 @@ unsigned int Actor::SnapToNavmeshAndUpdateController(float* startPos /* src: GUE
                     Struct_1406be2f0_v43* v43 = (Struct_1406be2f0_v43*)(v42 ? (char*)&v42->unk20 : nullptr);  // src: GUESS (low) (child body)
                     unsigned int v44 = (v42 && v43) ? v43->unk2C : 0;  // src: GUESS (low) (collision flags)
                     if ((v44 & 0x7F) != 0x1E) {
-                        sub_14066cea0(v41, v44);
+                        bhkWorldObject_SetCollisionFilter(v41, v44);
                     } else if (((v44 >> 15) & 1) == 0) {
                         v44 |= 0x8000u;
-                        sub_14066cea0(v41, v44);
+                        bhkWorldObject_SetCollisionFilter(v41, v44);
                     }
                 }
 

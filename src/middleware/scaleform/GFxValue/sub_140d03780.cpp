@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" float DAT_141b5be8c;
 extern "C" char DAT_141a27578[];
-extern "C" void sub_140d70350(char* p, int* a);
+extern "C" void GMsgFormat_ctor(char* p, int* a);  // 140d70350
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
 extern "C" unsigned char GMsgFormat_FormatD1_float(char* a1, float* src);  // 140d033f0
 extern "C" void GMsgFormat_FinishFormatD(char* p);  // 140d71e70
@@ -29,7 +29,7 @@ extern "C" void sub_140d03780(GMatrix2D* self, void* pbuffer) {
     f.v3 = 2;
     f.v5 = 0x200;
     f.f0 = self->M_[0][2] / kFloat_20;
-    sub_140d70350(f.buf, &f.v3);
+    GMsgFormat_ctor(f.buf, &f.v3);
     GMsgFormat_Parse(f.buf, DAT_141a27578);
     GMsgFormat_FormatD1_float(f.buf, (float*)self);
     GMsgFormat_FormatD1_float(f.buf, &self->M_[0][1]);

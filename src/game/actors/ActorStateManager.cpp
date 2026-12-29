@@ -57,18 +57,18 @@ extern "C" void* DAT_143243f68;
 extern "C" void* DAT_143243f70;
 extern "C" void* DAT_143243f78;
 extern "C" void* DAT_143243f80;
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
-extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);
-extern "C" FixedStrings* FixedStrings_GetSingleton(void);
-extern "C" bool sub_140285a30(Actor* self);
-extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* p1, void* p2, unsigned int p3);
-extern "C" void Actor_StartKillMove(Actor* t, TESObjectREFR* obj);
-extern "C" unsigned char ActorState_DoClearMoveModeBits(char* a, char* b);
-extern "C" bool ActorState_DoGetMoveModeBits(char* a, char* b);
-extern "C" void ActorStateManger_SetSitSleepState(Actor* self, unsigned int id);
-extern "C" unsigned char AIProcess_FindAttackData(AIProcess* t, TESObjectREFR* a, void* b, void** p4);
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
+extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
+extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
+extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* p1, void* p2, unsigned int p3);  // 140553580
+extern "C" void Actor_StartKillMove(Actor* t, TESObjectREFR* obj);  // 1406cc740
+extern "C" unsigned char ActorState_DoClearMoveModeBits(char* a, char* b);  // 1406e14d0
+extern "C" bool ActorState_DoGetMoveModeBits(char* a, char* b);  // 1406e1530
+extern "C" void ActorStateManger_SetSitSleepState(Actor* self, unsigned int id);  // 1406e1bd0
+extern "C" unsigned char AIProcess_FindAttackData(AIProcess* t, TESObjectREFR* a, void* b, void** p4);  // 140700c80
 extern "C" char* sub_1408f98f0(char* a, char* b);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 // 140ce0a20
 namespace {
 struct TagScope {
@@ -289,7 +289,7 @@ __forceinline void StartState(Actor* actor, const TESActionData* data) {
 // Not on a horse, not in water, and not if the animation graph says that it still sneaks
 __forceinline void StopSneaking(Actor* actor) {
     char* const state = (char*)&static_cast<ActorState&>(*actor);
-    if (!ActorState_DoGetMoveModeBits(state, (char*)kSneaking) || ActorState_DoGetMoveModeBits(state, (char*)kSwimming) || sub_140285a30(actor))
+    if (!ActorState_DoGetMoveModeBits(state, (char*)kSneaking) || ActorState_DoGetMoveModeBits(state, (char*)kSwimming) || Actor_IsOnHorse(actor))
         return;
     char value;
     if ((unsigned char)static_cast<IAnimationGraphManagerHolder&>(*actor).GetGraphVariableImpl3(g_striIsInSneak_2, &value) && !value)
@@ -319,12 +319,12 @@ static_assert(sizeof(Struct_1406e1ca0_ammo) == 0x120, "Struct_1406e1ca0_ammo lay
 extern "C" long long DAT_1431df410;
 extern "C" const char* DAT_1420aea80;
 extern "C" const char* DAT_1420aea68;
-extern "C" char BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(long long a, void* b);
-extern "C" unsigned long long ActorStateManager_SetStates(Actor* a, TESActionData* b, int c);
-extern "C" char Actor_FightsInWater(void* a);
-extern "C" char Actor_IsFalling(void* a);
-extern "C" void HUDMenu_FlashMeter(int a);
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);
+extern "C" char BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(long long a, void* b);  // 1405503f0
+extern "C" unsigned long long ActorStateManager_SetStates(Actor* a, TESActionData* b, int c);  // 1406e2250
+extern "C" char Actor_FightsInWater(void* a);  // 140673b60
+extern "C" char Actor_IsFalling(void* a);  // 140674890
+extern "C" void HUDMenu_FlashMeter(int a);  // 14098dbe0
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
 struct BGSAttackData;
 namespace {
 // Struct_1406e2110_actor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -383,8 +383,8 @@ struct Struct_1406e2110_actor {
 };
 static_assert(sizeof(Struct_1406e2110_actor) == 0x168, "Struct_1406e2110_actor layout");
 }
-extern "C" float CombatFormulas_CalcAttackActionPointsDrain(void*, BGSAttackData*);
-extern "C" bool BGSAttackDataMap_Find_AttackDataMap(void*, void*, void*);
+extern "C" float CombatFormulas_CalcAttackActionPointsDrain(void*, BGSAttackData*);  // 14041f760
+extern "C" bool BGSAttackDataMap_Find_AttackDataMap(void*, void*, void*);  // 14044ab10
 namespace {
 struct Ref72 {
     char* p;
@@ -523,7 +523,7 @@ unsigned long long ActorStateManager::TestAction(TESActionData* actionData /* sr
             }
         } else if (actionKind == ((TESForm * (*)(unsigned long long key)) BGSDefaultObjectManager_GetDefaultObject)(0x43)) {
             if ((((char (*)(void* a, unsigned int b))ActorState_DoGetMoveModeBits)(&static_cast<ActorState&>(*target), 0x400) != 0 && Actor_FightsInWater(target) == 0) ||
-                ((target->actorState1.lifeState & 0x3c000) != 0 && ((char (*)(void* a))sub_140285a30)(target) == 0)) {
+                ((target->actorState1.lifeState & 0x3c000) != 0 && ((char (*)(void* a))Actor_IsOnHorse)(target) == 0)) {
                 if ((target->actorState2.weaponState & 0xe0) < 0x60) {
                     actionData->result = -1;
                     allowed = false;
@@ -571,7 +571,7 @@ unsigned long long ActorStateManager::TestAction(TESActionData* actionData /* sr
         }
     }
     // every kind ends here in retail: 0x3b is refused without the 0x200 bit when sub_140285a30 says so
-    if ((void*)actionData->action == ((TESForm * (*)(unsigned long long key)) BGSDefaultObjectManager_GetDefaultObject)(0x3b) && ((char (*)(void* a, unsigned int b))ActorState_DoGetMoveModeBits)(&static_cast<ActorState&>(*target), 0x200) == 0 && ((char (*)(void* a))sub_140285a30)(target) != 0) {
+    if ((void*)actionData->action == ((TESForm * (*)(unsigned long long key)) BGSDefaultObjectManager_GetDefaultObject)(0x3b) && ((char (*)(void* a, unsigned int b))ActorState_DoGetMoveModeBits)(&static_cast<ActorState&>(*target), 0x200) == 0 && ((char (*)(void* a))Actor_IsOnHorse)(target) != 0) {
         actionData->result = -1;
         allowed = false;
     }

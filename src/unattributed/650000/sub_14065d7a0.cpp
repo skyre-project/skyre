@@ -69,7 +69,7 @@ extern "C" void* DAT_1432309c8;
 extern "C" char* DAT_143230a10;
 extern "C" char DAT_1432313f0[];
 
-extern "C" void sub_1401b5440(void* self, void* sink);
+extern "C" void BSTEventSource_AddEventSink(void* self, void* sink);  // 1401b5440
 extern "C" long long TESDataHandler_UpdateAutoCalcNPCs(void* a1);  // 1401b7260
 extern "C" void sub_14024a0e0();
 extern "C" void* ScreenSplatter_Init(void* a1);  // 14024c550
@@ -116,7 +116,7 @@ extern "C" long long sub_14065d7a0() {
 
         sub_140663730((char*)ScriptEventSourceHolder::GetSingleton() + 0x8f0, (BSTEventSink*)g_DoorObstacleAdapter);
         // BSWin32SystemUtility::sinks sits at 0x08
-        sub_1401b5440(&BSWin32SystemUtility_func()->sinks, g_SystemEventAdapter);
+        BSTEventSource_AddEventSink(&BSWin32SystemUtility_func()->sinks, g_SystemEventAdapter);
     }
     {
         // tag 0x6a: UI/menu sink registrations

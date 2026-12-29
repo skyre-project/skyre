@@ -13,7 +13,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" __m128i DAT_141b3d490;
 
 extern "C" long long ReleaseRefCountedSlot_54ed0(void* a1);  // 141554ed0
-extern "C" void sub_141554f40(void* self, int a2);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
 extern "C" void BSTSmartPointer_Assign_54fe0(void* self, NiSourceTexture* p);  // 141554fe0
 
 namespace {
@@ -46,7 +46,7 @@ extern "C" void sub_1414ee870(char* owner /* src: GUESS (low) */, ImageSpaceEffe
     Entry ptrEntry;  // src: GUESS (medium) bound to srcRef
     Entry intEntry;  // src: GUESS (medium) bound to value
     BSTSmartPointer_Assign_54fe0(&ptrEntry, (NiSourceTexture*)srcRef);
-    sub_141554f40(&intEntry, value);
+    ImageSpaceTexture_SetTextureRenderTarget(&intEntry, value);
     if (target) {
         target->SetEffectTexture(0, reinterpret_cast<char*>(&intEntry), 0);
         target->SetEffectTexture(1, reinterpret_cast<char*>(&ptrEntry), 0);

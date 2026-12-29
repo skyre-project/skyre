@@ -94,7 +94,7 @@ extern "C" void BSResource_ReleaseEntryRef_12840(void* p);  // 140512840
 extern "C" unsigned BGSBtrDB_Request(void* a1, Struct_140510210* a2, int a3, unsigned short a4, unsigned short a5);  // 1405108c0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void sub_140514ca0(char* base, char* val, unsigned param3);
+extern "C" void BSResource_EntryQueue_Push_14ca0(char* base, char* val, unsigned param3);  // 140514ca0
 extern "C" void BSResource_ReleaseEntryRef_14e00(char* p);  // 140514e00
 // 140514e00
 namespace {
@@ -140,7 +140,7 @@ extern "C" void BGSTerrainNode_UnloadData(char* a1, unsigned char a2);  // 14051
 extern "C" void sub_14051c170(void* p);
 extern "C" void sub_140506dd0(void* p);
 extern "C" unsigned BGSBtoDB_Request(void* a1, Struct_140510210* a2, int a3, unsigned short a4, unsigned short a5);  // 140504da0
-extern "C" void sub_140509820(char* base, char* val, unsigned param3);
+extern "C" void BSResource_EntryQueue_Push(char* base, char* val, unsigned param3);  // 140509820
 extern "C" void BSResource_ReleaseEntry_09980(char* p);  // 140509980
 // 140509980
 namespace {
@@ -263,7 +263,7 @@ void Release(Entry* entry) {
         const bool isLast = state == kLoadedAndHeldOnce;
         const long before = _InterlockedCompareExchange(&entry->state, isLast ? kUnused : state - 1, state);
         if (before == state) {
-            if (isLast) sub_140509820((char*)database->unk1F8, (char*)entry, (const unsigned)database->unk228 + 1);
+            if (isLast) BSResource_EntryQueue_Push((char*)database->unk1F8, (char*)entry, (const unsigned)database->unk228 + 1);
             return;
         }
         state = before;
@@ -511,7 +511,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
                     if (cur == 0x30000001) {
                         cur = _InterlockedCompareExchange((volatile long*)stateWord, 0x40000000, 0x30000001);
                         if (cur == 0x30000001) {
-                            sub_140514ca0((char*)&terrainMgr->unk1F8, (char*)held, terrainMgr->unk228 + 1);
+                            BSResource_EntryQueue_Push_14ca0((char*)&terrainMgr->unk1F8, (char*)held, terrainMgr->unk228 + 1);
                             break;
                         }
                     } else {

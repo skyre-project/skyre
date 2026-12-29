@@ -200,7 +200,7 @@ read_loop:
 
 // sub_1411b8ac0  name: BSTPathingFactoryManager<BSPathingCell,BSTSmartPointerIntrusiveRefCount,64>::Read  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BSTPathingFactoryManager<BSPathingCell,BSTSmartPointerIntrusiveRefCount,64>::Read: reads a type id, looks its factory up and creates and reads the pathing cell; the Read functions of the location, the nav mesh and its info call it for their cell)
 // sub_1411b8ac0: lazy-init table lookup via vfunc key; swap refcounted ptr in *a2 with found object (or release it).
-char BSPathingStreamRead::sub_1411b8ac0(void** slot /* src: GUESS (medium) */) {
+char BSPathingStreamRead::Read_b8ac0(void** slot /* src: GUESS (medium) */) {
     SKD_FN(1411b8ac0);
     PathingStreamMasterFileRead* self /* src: GUESS (medium) */ = (PathingStreamMasterFileRead*)this;
     int key;  // src: GUESS (medium) (filled by vfunc 0x20 out-param)

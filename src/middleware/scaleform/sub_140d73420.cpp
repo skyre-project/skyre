@@ -19,7 +19,7 @@ struct StrView {
     size_t size;
 };
 
-extern "C" void* sub_140d6fa40(size_t size, void* heap);
+extern "C" void* GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(size_t size, void* heap);  // 140d6fa40
 extern "C" int G_ReadInteger(StrView* a1, int a2, char a3);  // 140d72690
 extern "C" void GNumericBase_ReadPrintFormat(void* a1, const StrView* a2);  // 140d73eb0
 extern "C" char GMsgFormat_ReplaceFormatter(char* a1, unsigned long long a2, unsigned long long a3, unsigned char a4);  // 140d74140
@@ -43,7 +43,7 @@ struct SwFormatter {
     void* f40;
 
     static void* operator new(size_t sz, void* heap) noexcept {
-        return sub_140d6fa40(sz, heap);
+        return GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(sz, heap);
     }
     static void operator delete(void*, void*) noexcept {}
 

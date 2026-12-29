@@ -84,12 +84,12 @@ extern "C" char DAT_141ac65a8[];
 extern "C" char DAT_141ac65d0[];
 extern "C" char DAT_141ac6520[];
 extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
-extern "C" long long sub_141223f50(MovementHandlerAgent* a);
+extern "C" long long MovementHandlerAgent_dtor(MovementHandlerAgent* a);  // 141223f50
 extern "C" char DAT_143350f88[];
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2, float a3);  // 14120e310
 extern "C" char* MovementMessageFreezeDirection_ctor(char* a, char* b);  // 14121ad50
 extern "C" void MovementMessageFreezeDirection_dtor(void** a);  // 14121ad70
-extern "C" bool sub_1411d69f0(IMovementState* a1);
+extern "C" bool IMovementState_CanStrafe(IMovementState* a1);  // 1411d69f0
 extern "C" void MovementUtils_DampenMovementVector_0fa60(long long a, long long b, float c, float d, float e, float f, long long g);  // 14120fa60
 extern "C" void MovementUtils_ComputeSpeedForDistanceAndTargetSpeed(float a, float b, float c, float d, float e, float* f, float* g);  // 14120f1b0
 extern "C" void sub_141221b60(void* a1, char* a2, unsigned int a3);
@@ -106,10 +106,10 @@ extern "C" char DAT_143350f90[];
 extern "C" int DAT_143350f98;
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" void dtor_1417b7230(void);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 struct MovementMessageFreezeDirection;
 // Opaque_141221b60_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141221b60_result;
@@ -143,7 +143,7 @@ long long MovementHandlerAgentTranslationController::Construct_1412211e0() {
     (*(void**)&static_cast<IMovementSetTranslationControllerType&>(*this)) = IMovementSetTranslationControllerType_vftable;
     // Base sub-object lives at +0x20; its ctor runs before the tail call.
     IMovementInterface_dtor_15fa0(&(*(void**)&static_cast<IMovementSetTranslationControllerType&>(*this)));
-    return ::sub_141223f50(this);
+    return ::MovementHandlerAgent_dtor(this);
 }
 
 // sub_141221300  name: MovementHandlerAgentTranslationController::RegisterWithController  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)
@@ -176,7 +176,7 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
     MovementHandlerAgentTranslationController* handler /* src: GUESS (high) */ = this;
     IMovementState* agent = (IMovementState*)((Struct_141221370_handler_b*)handler)[-1].unk00;  // src: GUESS (medium)
     if ((((Struct_141221370_handler_2*)handler)->unk20) == 1)
-        ::sub_1411d69f0(agent);
+        ::IMovementState_CanStrafe(agent);
 
     float agentPos[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (low)
     ((void (*)(char*, float*))(*(IMovementState_vtbl**)(agent))->DoGetEulerAngles)((char*)agent, agentPos);

@@ -26,7 +26,7 @@ extern "C" TESFile* TESFile_ctor_c9b20(char* self, const char* dir, const char* 
 extern "C" void TESFile_AddToDataHandler(TESFile* archive /* src: GUESS (medium) */);  // 1401cc730
 extern "C" unsigned int TESFile_SetChecked(char* archive /* src: GUESS (medium) */, char* flag /* src: GUESS (low) */);  // 1401ce4e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_14219ded8;
@@ -67,7 +67,7 @@ extern "C" void sub_140a68960(Struct_140a68960_self* self /* src: GUESS (high) *
             PathBuf path;  // src: GUESS (medium)
             path.str = nullptr;
             path.len = 0;
-            BSGameDataSystemUtility* base = sub_1415999d0();  // src: GUESS (low)
+            BSGameDataSystemUtility* base = BSGameDataSystemUtility_QInstance();  // src: GUESS (low)
             BSString_Format_c9390(path.buf, "%sdata/", (char*)&base->modsStagingDirectory);
             ArchiveObj* obj = new ArchiveObj(path.str ? path.str : str_Empty_19, name);  // src: GUESS (medium)
             TESFile* archive = (TESFile*)obj;  // src: GUESS (medium)

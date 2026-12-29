@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1408ea4e0_this) == 0x50, "Struct_1408ea4e0_this layo
 extern "C" void sub_1408ddef0(void* p, BGSSaveGameBuffer* w);
 extern "C" void* CombatPathDestinationLocation_SaveGame(CombatPathT* p, BGSSaveGameBuffer* w);  // 1408db8f0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
-extern "C" void sub_1408d8c20(void* self) throw(...);  // 1408d8c20, the base destructor step: one argument
+extern "C" void CombatPath_dtor_d8c20(void* self) throw(...);  // 1408d8c20, the base destructor step: one argument
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408ddb60
 extern "C" void CombatPathDestinationLocation_LoadGame(CombatPathT* self, BGSLoadGameBuffer* r);  // 1408db940
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -66,7 +66,7 @@ struct DtorChain_1408ea5f0 {
         *(void**)self = CombatPathT_CombatPathRequestFlight_CombatPathDestinationLocation_vftable;
     }
     ~DtorChain_1408ea5f0() throw(...) {
-        sub_1408d8c20(self);
+        CombatPath_dtor_d8c20(self);
     }
 };
 }

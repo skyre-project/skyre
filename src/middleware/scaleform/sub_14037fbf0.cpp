@@ -14,7 +14,7 @@
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, long long a4, long long a5, char* script, long long ctx, ...);  // 140344ca0
 extern "C" void ContentMenu_RefreshLibraryList_On();  // 1405b1b00
-extern "C" void* sub_1415999d0(void);
+extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" void ModManager_InstallFromFileList(const char* s);  // 1405b3840
 extern "C" void ModManager_SaveLoadOrder(char flag);  // 1405b4af0
 extern "C" const char* DAT_1420b4760;
@@ -40,7 +40,7 @@ extern "C" char sub_14037fbf0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION
         nameChars = nullptr;
         nameLength = 0;
         const char* folderName = g_pszMods;
-        BSWin32GameDataSystemUtility* lazyStaticSingleton = (BSWin32GameDataSystemUtility*)sub_1415999d0();
+        BSWin32GameDataSystemUtility* lazyStaticSingleton = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
         BSString_Format_c9390(v13, "%s%s/%s.manifest", (const char*)&lazyStaticSingleton->modsStagingDirectory, folderName, buffer);
         const char* curNameChars = str_Empty_19;
         if (nameChars)

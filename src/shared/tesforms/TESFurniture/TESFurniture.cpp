@@ -200,7 +200,7 @@ extern "C" void PlayerCamera_StartFurnitureMode(void* a, void* b);  // 1408f95b0
 extern "C" void MessageBoxMenu_Create_625f0(void* mgr, void* cb, int a, int b, int c, void* d, void* e, void* f);  // 1409625f0
 extern "C" void SleepWaitMenu_ToggleOpenSleepWaitMenu(bool flag);  // 1409753a0
 extern "C" void ActionInput_ctor(void* self, unsigned type, void* actor, BGSKeyword* keyword, void* extra);  // 1401f3a20
-extern "C" void sub_14023fea0(void* self);
+extern "C" void ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" void TESIdleManager_GetIdleToPlay_b9040(void* mgr, void* data);  // 1403b9040
 extern "C" long long BSFixedString_length(void* handle);  // 140eb1380
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -222,7 +222,7 @@ extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long p1, Actor* p2, u
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void** BaseExtraList_GetComponentByTypeId(char* self, int id);  // 1401571c0
-extern "C" unsigned* sub_1401820a0(char* self, unsigned* out, int key);
+extern "C" unsigned* FindValidHandleByKey_820a0(char* self, unsigned* out, int key);  // 1401820a0
 extern "C" unsigned* sub_1401824d0(ExtraReservedMarkers* self, unsigned* out, int key);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned long long TESFurniture_FindEntryPointValue(char* self, int key);  // 14026edc0
@@ -643,7 +643,7 @@ char TESFurniture::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRe
     BGSKeyword* actionForm = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x37);  // src: GUESS (low)
     long long obj[12];  // src: GUESS (medium)
     ActionInput_ctor(obj, 2, targetRef, actionForm, 0);
-    sub_14023fea0(((Struct_14026f340_obj*)obj)->unk28);
+    ActionOutput_ctor(((Struct_14026f340_obj*)obj)->unk28);
     obj[0] = (long long)BGSActionData_vftable;
     ((Struct_14026f340_obj*)obj)->unk58 = 0;
     TESIdleManager_GetIdleToPlay_b9040(TESIdleManager_pInstance, obj);
@@ -790,7 +790,7 @@ TESFurniture* TESFurniture::FindOccupiedEntryPoint(Struct_140303cc0* ctx) {
                     BaseExtraList_GetComponentByTypeId((char*)&owner->unk70, 0x7e);
                 }
                 if (src && owner->unk40->unk1A == 0x28)
-                    handle = *sub_1401820a0(src, &dummy, slot);
+                    handle = *FindValidHandleByKey_820a0(src, &dummy, slot);
             }
             obj = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &obj);

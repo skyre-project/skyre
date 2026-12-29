@@ -241,7 +241,7 @@ extern "C" char desc_1420dc358[];
 extern "C" char desc_1420dbd30[];
 extern "C" void* RTDynamicCast_a97da(void* obj, long vfdelta, void* from, void* to, int isRef);  // 1415a97da
 extern "C" void BGSBipedObjectForm_InitComponent(void* a, void* b);  // 1401d2100
-extern "C" void sub_1401ef7a0(void* a, TESForm* b);
+extern "C" void TESRaceForm_InitComponent(void* a, TESForm* b);  // 1401ef7a0
 extern "C" void TESModelTextureSwap_InitItem(void* a, void* b);  // 1401ed110
 extern "C" TESFile* TESForm_GetFile(TESForm* p, unsigned int idx);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned int* out, void* x);  // 1401e6d00
@@ -262,7 +262,7 @@ struct EhGuard {
 }
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e3b58[];
-extern "C" int sub_1403afeb0(char* self);
+extern "C" int TESActorBase_GetSex(char* self);  // 1403afeb0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void TESModelDB_ExistsIn(const void* name);  // 1401d1610
@@ -593,7 +593,7 @@ void TESObjectARMA::InitItemImpl() {
         return;
     }
     BGSBipedObjectForm_InitComponent(((Struct_14027cad0_this*)this)->unk30, this);
-    sub_1401ef7a0(((Struct_14027cad0_this*)this)->unk20, this);
+    TESRaceForm_InitComponent(((Struct_14027cad0_this*)this)->unk20, this);
     unsigned long long idx = 0;  // src: GUESS (medium) loop index over additionalRaces
     int* formPair = (int*)&this->skinTextureSwapLists[0];  // src: GUESS (medium) walks the +0x140 id pairs
     char* slot = (char*)this->bipedModel1stPersons;  // src: GUESS (medium) biped model slot, stride 0x38
@@ -709,7 +709,7 @@ TESObjectARMA* TESObjectARMA::GetEntryForReference(TESObjectREFR* ref /* src: GU
     TESForm* form = ref->GetOwner();  // src: GUESS (low)
     int npcIndex = 0;  // src: GUESS (medium)
     if (form && form->formType == FormType::kNPC)
-        npcIndex = sub_1403afeb0((char*)form);  // src: GUESS (low)
+        npcIndex = TESActorBase_GetSex((char*)form);  // src: GUESS (low)
     if (!BSFixedString_length((char* const*)((char*)&v4->bipedModels[0].model.data + 0x38LL * npcIndex)) && npcIndex == 1)
         npcIndex = 0;
     return (TESObjectARMA*)((char*)&v4->bipedModels[0] + 0x38LL * npcIndex);

@@ -83,7 +83,7 @@ static_assert(sizeof(Struct_140281c10_lock) == 0x18, "Struct_140281c10_lock layo
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
 extern "C" bool ContainerItemExtra_Load(char* a1, TESFile* a2);  // 140155d30
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
-extern "C" char* sub_1401e0610(void* a1, void* a2);
+extern "C" char* TESContainer_AddObject(void* a1, void* a2);  // 1401e0610
 extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -295,7 +295,7 @@ bool TESObjectCONT::Load(TESFile* mod) {
                     cnto[0] = _byteswap_ulong(cnto[0]);
                     cnto[1] = _byteswap_ulong(cnto[1]);
                 }
-                TESObjectCONT_Load_plastloaded = ::sub_1401e0610(&static_cast<TESContainer&>(*this), cnto);
+                TESObjectCONT_Load_plastloaded = ::TESContainer_AddObject(&static_cast<TESContainer&>(*this), cnto);
             } else if (subsig == 0x44454F43) {
                 if (TESObjectCONT_Load_plastloaded) {
                     char* extra = (char*)(new ExtraData());  // src: GUESS (medium) extra data for the pending container entry

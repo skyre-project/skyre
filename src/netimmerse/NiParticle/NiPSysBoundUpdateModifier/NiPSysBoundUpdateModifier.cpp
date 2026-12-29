@@ -70,7 +70,7 @@ extern "C" char DAT_14331f1f8[];
 extern "C" char DAT_14331f4d8[];
 extern "C" float DAT_14331c458, DAT_14331c45c, DAT_14331c460;
 extern "C" void NiPSysBoundUpdateModifier_UpdateMeshBounds(char* a1, float a2, char* a3);  // 140fa8580
-extern "C" void sub_140fa8800(NiPSysBoundUpdateModifier* a1, float a2, char* a3, float* a4);
+extern "C" void NiPSysBoundUpdateModifier_UpdateStripBounds(NiPSysBoundUpdateModifier* a1, float a2, char* a3, float* a4);  // 140fa8800
 extern "C" __int64 NiBound_Merge(float* a1, float* a2);  // 140efeca0
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -114,7 +114,7 @@ struct TagScope {
 };
 }
 struct NiPSysModifier;
-extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier*);
+extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier*);  // 140fa12b0
 extern "C" char vtbl_141a62008[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
@@ -233,7 +233,7 @@ unsigned int NiPSysBoundUpdateModifier::Update(float time /* src: GUESS (medium)
         if (IsKindOf(particleData, NiMeshPSysData_ms_RTTI)) {
             NiPSysBoundUpdateModifier_UpdateMeshBounds((char*)this, time, particleData);
         } else if (IsKindOf(particleData, BSStripPSysData_ms_RTTI)) {
-            ::sub_140fa8800(this, time, particleData, positions);
+            ::NiPSysBoundUpdateModifier_UpdateStripBounds(this, time, particleData, positions);
         } else {
             short cap = this->updateSkip;  // src: GUESS (medium)
             if (cap == (short)-1) {

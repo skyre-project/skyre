@@ -77,7 +77,7 @@ struct Struct_140323b80_v7 {
 };
 static_assert(sizeof(Struct_140323b80_v7) == 0x10, "Struct_140323b80_v7 layout");
 }
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" TESDescription* TESDescription_ctor(char* self);  // 1401e1200
 extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_141833328[];
@@ -106,7 +106,7 @@ struct BaseFormGuard {
     }
 };
 }
-extern "C" void sub_1401e12f0(char* self, TESFile* rec);
+extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* rec);  // 1401e12f0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, char* rec);  // 1401e83d0
@@ -144,7 +144,7 @@ struct ScrapBuf {
 struct SnamBase {
     void* p0;
     __forceinline SnamBase() {
-        sub_14020d030(this);
+        BGSLocalizedString_ctor(this);
     }
 };
 
@@ -287,7 +287,7 @@ BGSMessage* BGSMessage::Construct() {
         // +0x20 is the TESFullName sub-object
         Struct_1403235f0_fullName* fullName = (Struct_1403235f0_fullName*)&static_cast<TESFullName&>(*this);  // src: GUESS (medium)
         fullName->unk00 = vtbl_1417e1430;
-        sub_14020d030(&fullName->unk08);
+        BGSLocalizedString_ctor(&fullName->unk08);
         TESDescription_ctor((char*)&static_cast<TESDescription&>(*this));
         *(void**)this = vtbl_141833328;
         fullName->unk00 = vtbl_141833508;
@@ -368,7 +368,7 @@ bool BGSMessage::Load(TESFile* mod) {
             this->LoadVMData(mod);
             break;
         case 0x43534544:  // DESC
-            ::sub_1401e12f0(this ? (char*)&static_cast<TESDescription&>(*this) : nullptr, mod);
+            ::TESDescription_LoadDescriptionData(this ? (char*)&static_cast<TESDescription&>(*this) : nullptr, mod);
             break;
         case 0x41445443:  // CTDA
             if (cur)

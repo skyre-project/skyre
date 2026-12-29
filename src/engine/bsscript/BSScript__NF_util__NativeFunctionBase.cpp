@@ -155,7 +155,7 @@ extern "C" char vtbl_141b26c08[];
 
 // sub_1414a9a10  name: BSScript::NF_util::NativeFunctionBase::GetParam  // src: LE_MAP (?GetParam@NativeFunctionBase@NF_util@BSScript@@UBEXIAAVBSFixedStringCI@@AAVTypeInfo@3@@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
 // sub_1414a9a10: indexed table lookup (16-byte entries), calls sub_140eb11e0, stores entry[1] to *a4
-long long BSScript__NF_util__NativeFunctionBase::sub_1414a9a10(unsigned int auiParam /* name src: FO4_PDB */, long long* arsParamName /* name src: FO4_PDB */, long long* arkParamType /* name src: FO4_PDB */) {
+long long BSScript__NF_util__NativeFunctionBase::GetParam_a9a10(unsigned int auiParam /* name src: FO4_PDB */, long long* arsParamName /* name src: FO4_PDB */, long long* arkParamType /* name src: FO4_PDB */) {
     SKD_FN(1414a9a10);
     long long* entry;  // src: GUESS (medium)
     // out-of-range index falls back to the shared default entry

@@ -51,7 +51,7 @@ struct Opaque_140162440_mem;
 extern "C" char* ExtraDistantData_ctor(void*);  // 140182920
 extern "C" void ExtraDataList_Add(void*, void*);  // 14017e0e0
 extern "C" char vtbl_1417e9d38[];
-extern "C" void sub_14017fb50(void*, TESObjectCELL*);
+extern "C" void ThreadSafeArrayRemove_7fb50(void*, TESObjectCELL*);  // 14017fb50
 extern "C" void ExtraDataList_RemoveExtra(void*, void*, bool);  // 14017fa30
 // Opaque_1401669d0_waterType: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401669d0_waterType;
@@ -315,7 +315,7 @@ void ExtraDataList::RemoveLargeRefOwnerCell(TESObjectCELL* newData /* src: GUESS
     if (newData != 0) {
         ExtraLargeRefOwnerCells* extra = (ExtraLargeRefOwnerCells*)BaseExtraList_GetExtraByType(this, 0xa5);  // src: GUESS (medium)
         if (extra != 0) {
-            sub_14017fb50(extra, newData);
+            ThreadSafeArrayRemove_7fb50(extra, newData);
             if ((int)extra->ownerCells.size == 0) {
                 GUARD(ExtraDataList_RemoveExtra(this, extra, true));
             }

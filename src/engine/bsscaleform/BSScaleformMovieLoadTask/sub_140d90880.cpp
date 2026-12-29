@@ -109,7 +109,7 @@ extern "C" long long GFxTextDocView_GetViewRect(long long a1);  // 140e4df10
 extern "C" void sub_140e4f7f0(char* a);
 extern "C" void sub_140e4f800(char* a, char* b, char* c, char* d, unsigned char e);
 
-extern "C" void sub_140d6e3e0(float* a1, const float* a2);
+extern "C" void GRenderer_Cxform_Concatenate(float* a1, const float* a2);  // 140d6e3e0
 extern "C" void MultiplyMatrix4x4(float* a1, const float* a2, const float* a3);  // 140d015b0
 extern "C" void GFx_RecalculateRectToFit16Bit(void* a1, long long a2, void* a3);  // 140e33070
 extern "C" void sub_140e515e0(void* a1, void* a2, void* a3, void* a4);
@@ -161,7 +161,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
     Cxform cx43;
     cx43.r0 = _mm_loadu_ps((const float*)&srcCx[0]);
     cx43.r1 = _mm_loadu_ps((const float*)&srcCx[1]);
-    sub_140d6e3e0((float*)&cx43, &((Struct_140d90880_self*)self)->unk38);
+    GRenderer_Cxform_Concatenate((float*)&cx43, &((Struct_140d90880_self*)self)->unk38);
 
     float* boundsObj = ((float* (*)(char*))(*(const GFxEditTextCharacter_vtbl**)self)->GetMovieRoot)((char*)self);
     if (!boundsObj)

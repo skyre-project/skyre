@@ -47,8 +47,8 @@ struct Opaque_140476270_secondManager;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1418c76f0[];
 extern "C" char DAT_1418c6910[];
-extern "C" void* sub_140449860(void);
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 struct BSStringPool__Entry;
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -72,8 +72,8 @@ void** BGSProcedureKeepAnEyeOnExecState::Destruct() {
     if (firstChild) {
         // Look up the child's key, then find its registered owner and release it.
         Opaque_140476270_firstKey* firstKey = (Opaque_140476270_firstKey*)((void* (*)(void*))(*(BGSAIWorldLocationInteriorCell_vtbl**)(firstChild))->QType)(firstChild);  // src: GUESS (medium)
-        Opaque_140476270_firstManager* firstManager = (Opaque_140476270_firstManager*)sub_140449860();  // src: GUESS (medium)
-        BSTDerivedCreator* firstEntry = (BSTDerivedCreator*)sub_140461a70((char*)firstManager, (unsigned long long*)firstKey);  // src: GUESS (medium)
+        Opaque_140476270_firstManager* firstManager = (Opaque_140476270_firstManager*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
+        BSTDerivedCreator* firstEntry = (BSTDerivedCreator*)BSTFactoryManager_GetFactory((char*)firstManager, (unsigned long long*)firstKey);  // src: GUESS (medium)
         if (firstEntry)
             firstEntry->Destroy(firstChild);
     }
@@ -81,8 +81,8 @@ void** BGSProcedureKeepAnEyeOnExecState::Destruct() {
     if (secondChild) {
         // Same release sequence for the second child.
         Opaque_140476270_secondKey* secondKey = (Opaque_140476270_secondKey*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)secondChild)->QType)(secondChild);  // src: GUESS (medium)
-        Opaque_140476270_secondManager* secondManager = (Opaque_140476270_secondManager*)sub_140449860();  // src: GUESS (medium)
-        BSTDerivedCreator* secondEntry = (BSTDerivedCreator*)sub_140461a70((char*)secondManager, (unsigned long long*)secondKey);  // src: GUESS (medium)
+        Opaque_140476270_secondManager* secondManager = (Opaque_140476270_secondManager*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
+        BSTDerivedCreator* secondEntry = (BSTDerivedCreator*)BSTFactoryManager_GetFactory((char*)secondManager, (unsigned long long*)secondKey);  // src: GUESS (medium)
         if (secondEntry)
             secondEntry->Destroy(secondChild);
     }
@@ -100,16 +100,16 @@ long long BGSProcedureKeepAnEyeOnExecState::RecycleChildren() {
     if (interiorCell) {
         // vf13 (offset 0x98) yields the lookup key for this object
         void* key = ((void* (*)(void*))(*(BGSAIWorldLocationInteriorCell_vtbl**)(interiorCell))->QType)(interiorCell);  // src: GUESS (low)
-        void* owner = sub_140449860();  // src: GUESS (low)
-        unsigned long long result = sub_140461a70((char*)owner, (unsigned long long*)key);  // src: GUESS (low)
+        void* owner = BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        unsigned long long result = BSTFactoryManager_GetFactory((char*)owner, (unsigned long long*)key);  // src: GUESS (low)
         if (result)
             (*(void (**)(void*, void*))(*(char**)result + 0x10))((void*)result, interiorCell);
     }
     IAIWorldLocation* obj = this->endPursuitLoc;  // src: GUESS (low)
     if (obj) {
         void* key = ((void* (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->QType)(obj);  // src: GUESS (low)
-        void* owner = sub_140449860();  // src: GUESS (low)
-        unsigned long long result = sub_140461a70((char*)owner, (unsigned long long*)key);  // src: GUESS (low)
+        void* owner = BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        unsigned long long result = BSTFactoryManager_GetFactory((char*)owner, (unsigned long long*)key);  // src: GUESS (low)
         if (result)
             (*(void (**)(void*, void*))(*(char**)result + 0x10))((void*)result, obj);
     }
@@ -170,7 +170,7 @@ void BGSProcedureKeepAnEyeOnExecState::LoadGame(BGSLoadGameBuffer* stream /* src
         if (hasFirstRef) {
             scratch[0] = 0;
             stream->LoadStringA_140637c30(&scratch[0]);
-            Struct_1404764d0_refMap* refMap = (Struct_1404764d0_refMap*)sub_140449860();  // src: GUESS (low)
+            Struct_1404764d0_refMap* refMap = (Struct_1404764d0_refMap*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
             BSCRC32_CRC_8Bytes(&hashKey, scratch[0]);
             resolvedRef = nullptr;
             char* buckets = refMap->unk1A0;  // src: GUESS (low)
@@ -199,7 +199,7 @@ void BGSProcedureKeepAnEyeOnExecState::LoadGame(BGSLoadGameBuffer* stream /* src
         if (hasSecondRef) {
             scratch[0] = 0;
             stream->LoadStringA_140637c30(&scratch[0]);
-            Struct_1404764d0_refMap* refMap = (Struct_1404764d0_refMap*)sub_140449860();  // src: GUESS (low)
+            Struct_1404764d0_refMap* refMap = (Struct_1404764d0_refMap*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
             BSCRC32_CRC_8Bytes(&hashKey, scratch[0]);
             resolvedRef = nullptr;
             char* buckets = refMap->unk1A0;  // src: GUESS (low)

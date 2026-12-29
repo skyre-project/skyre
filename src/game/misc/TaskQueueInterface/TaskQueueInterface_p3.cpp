@@ -47,9 +47,9 @@ struct Struct_140669610_obj {
 static_assert(sizeof(Struct_140669610_obj) == 0x28, "Struct_140669610_obj layout");
 }
 extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void* sub_1407ef890(void*, const void*);
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void* HitData_ctor(void*, const void*);  // 1407ef890
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
 // 14017ed00
 namespace {
 struct Obj90 {
@@ -59,7 +59,7 @@ struct Obj90 {
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
     }
     static void operator delete(void*) {}
-    __declspec(noinline) Obj90(void* a) { sub_1407ef890(this, a); }
+    __declspec(noinline) Obj90(void* a) { HitData_ctor(this, a); }
 };
 }
 namespace {

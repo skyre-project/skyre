@@ -238,7 +238,7 @@ struct Scrap {
 };
 }
 extern "C" char* DAT_1433d3750;
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" __int64 BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(int* a1);  // 140a15560
 extern "C" void BSScript_TypeTraits_TESQuest_CreateVarFromValue_14fd0(void* out, TESQuest* v, void* ctx);  // 140a14fd0
 namespace {
@@ -1160,7 +1160,7 @@ char NativeFunction0::InvokeObjectPredicate(int* arSelf /* name src: FO4_PDB */,
     if (kind != 1)
         return 0;
 
-    BSScript__Object* handle = (BSScript__Object*)(*(unsigned long long*)sub_141490780((unsigned*)arSelf));  // src: GUESS (medium)
+    BSScript__Object* handle = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)arSelf));  // src: GUESS (medium)
     if (!handle)
         return 0;
     const Struct_140a13700_policyVtbl* vtbl = *(const Struct_140a13700_policyVtbl**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
@@ -1168,7 +1168,7 @@ char NativeFunction0::InvokeObjectPredicate(int* arSelf /* name src: FO4_PDB */,
     if (!vtbl->unk08(BSScript_Object_pHandlePolicy, 0x2e, obj))
         return 0;
 
-    BSScript__Object* handle2 = (BSScript__Object*)(*(unsigned long long*)sub_141490780((unsigned*)arSelf));  // src: GUESS (low)
+    BSScript__Object* handle2 = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)arSelf));  // src: GUESS (low)
     if (!handle2)
         return 0;
     void* obj2 = handle2->GetHandle();  // src: GUESS (low)
@@ -1668,12 +1668,12 @@ char NativeFunction0::MarshallAndDispatch_EffectSetting(int* arSelf /* name src:
         typeId = kindMatch ? 0xb : 1;
     }
     if (typeId != 1) return 0;
-    BSScript__Object* obj /* src: GUESS (low) */ = (BSScript__Object*)*(unsigned long long*)sub_141490780((unsigned*)arSelf);  // src: GUESS (confidence: low) (read off the code: obj -> BSScript__Object)
+    BSScript__Object* obj /* src: GUESS (low) */ = (BSScript__Object*)*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)arSelf);  // src: GUESS (confidence: low) (read off the code: obj -> BSScript__Object)
     if (!obj) return 0;
     char* vtbl /* src: GUESS (medium) */ = *(char**)(*(void**)&BSScript_Object_pHandlePolicy);
     void* objHandle /* src: GUESS (medium) */ = obj->GetHandle();
     if (!(*(unsigned char (**)(void*, unsigned, void*))(vtbl + 8))(BSScript_Object_pHandlePolicy, 0x12, objHandle)) return 0;
-    BSScript__Object* obj2 /* src: GUESS (low) */ = (BSScript__Object*)*(unsigned long long*)sub_141490780((unsigned*)arSelf);  // src: GUESS (confidence: low) (read off the code: obj2 -> BSScript__Object)
+    BSScript__Object* obj2 /* src: GUESS (low) */ = (BSScript__Object*)*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)arSelf);  // src: GUESS (confidence: low) (read off the code: obj2 -> BSScript__Object)
     if (!obj2) return 0;
     void* handle2 /* src: GUESS (low) */ = obj2->GetHandle();
     vtbl = *(char**)(*(void**)&BSScript_Object_pHandlePolicy);
@@ -1719,12 +1719,12 @@ char NativeFunction0::MarshallAndDispatch_EnchantmentItem(int* arSelf /* name sr
         typeTag = matches ? 0xb : 1;
     }
     if (typeTag != 1) return 0;
-    BSScript__Object* obj = (BSScript__Object*)(*(void**)sub_141490780((unsigned*)arSelf));  // src: GUESS (low)
+    BSScript__Object* obj = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference((unsigned*)arSelf));  // src: GUESS (low)
     if (!obj) return 0;
     Struct_140a22f20_vtbl1* vtbl1 = (Struct_140a22f20_vtbl1*)*(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
     void* handle1 = obj->GetHandle();  // src: GUESS (low)
     if (!(*(FnV3*)vtbl1->unk08)(BSScript_Object_pHandlePolicy, 0x15, handle1)) return 0;
-    BSScript__Object* obj2 = (BSScript__Object*)(*(void**)sub_141490780((unsigned*)arSelf));  // src: GUESS (low)
+    BSScript__Object* obj2 = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference((unsigned*)arSelf));  // src: GUESS (low)
     if (!obj2) return 0;
     void* handle2 = obj2->GetHandle();  // src: GUESS (low)
     if (!(*(FnV2*)((*(char**)BSScript_Object_pHandlePolicy) + 0x10))(BSScript_Object_pHandlePolicy, handle2)) return 0;
@@ -2667,7 +2667,7 @@ char NativeFunction0::TryGetValue(int* lookup /* src: GUESS (medium) */, __int64
 }
 
 // sub_140a3e4b0  name: BSScript::NativeFunction0<TESNPC,TESRace *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
-extern "C" ScriptVariableResult BSScript_TypeTraits_TESRace_CreateVarFromValue_3dbc0(long long value, long long vm) throw(...);
+extern "C" ScriptVariableResult BSScript_TypeTraits_TESRace_CreateVarFromValue_3dbc0(long long value, long long vm) throw(...);  // 140a3dbc0
 
 // sub_140a3e4b0: resolve via sub_140a3e170, call through this+0x50 thunk, copy result into dst via Variant temp; returns 1 on success, 0 otherwise.
 // body: MUDCRAB (bsscript/NativeFunction0_a3e4b0.cpp)
@@ -2731,13 +2731,13 @@ char NativeFunction0::InvokeFloatGetter_140a3eba0(unsigned* variant /* src: GUES
         variantType = ((variantType - 0xb) <= 4u || (*(unsigned char*)variant & 1)) ? 0xb : 1;
     }
     if (variantType != 1) return 0;
-    Opaque_140a3eba0_payload* payload = (Opaque_140a3eba0_payload*)*(void**)sub_141490780(variant);  // src: GUESS (medium)
+    Opaque_140a3eba0_payload* payload = (Opaque_140a3eba0_payload*)*(void**)BSScript_Variable_AsObjectReference(variant);  // src: GUESS (medium)
     if (!payload) return 0;
     Struct_140a22f20_vtbl1* vtbl = (Struct_140a22f20_vtbl1*)*(void**)(*(void**)&BSScript_Object_pHandlePolicy);  // src: GUESS (high)
     void* handle = ((BSScript__Object*)payload)->GetHandle();  // src: GUESS (medium)
     if (!((unsigned char (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x1a, handle))
         return 0;
-    Opaque_140a3eba0_payload2* payload2 = (Opaque_140a3eba0_payload2*)*(void**)sub_141490780(variant);  // src: GUESS (low)
+    Opaque_140a3eba0_payload2* payload2 = (Opaque_140a3eba0_payload2*)*(void**)BSScript_Variable_AsObjectReference(variant);  // src: GUESS (low)
     if (!payload2) return 0;
     void* handle2 = ((BSScript__Object*)payload2)->GetHandle();  // src: GUESS (low)
     if (!((SkyrimScript__HandlePolicy*)(*(void**)&BSScript_Object_pHandlePolicy))->IsHandleLoaded((uint64_t)handle2))
@@ -3692,14 +3692,14 @@ namespace {
 __forceinline void* UnpackTopicInfo(int* value) {
     if (((ScriptValueType*)value)->UnmangledType() != 1)
         return 0;
-    BSScript__Object* object = (BSScript__Object*)*(void**)sub_141490780((unsigned*)value);
+    BSScript__Object* object = (BSScript__Object*)*(void**)BSScript_Variable_AsObjectReference((unsigned*)value);
     if (!object)
         return 0;
     char* vt = *(char**)BSScript_Object_pHandlePolicy;
     void* handle = object->GetHandle();
     if (!((unsigned char (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vt)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x4C, handle))
         return 0;
-    BSScript__Object* object2 = (BSScript__Object*)*(void**)sub_141490780((unsigned*)value);
+    BSScript__Object* object2 = (BSScript__Object*)*(void**)BSScript_Variable_AsObjectReference((unsigned*)value);
     if (!object2)
         return 0;
     void* handle2 = object2->GetHandle();

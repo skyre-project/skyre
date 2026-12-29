@@ -10,7 +10,7 @@
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (medium) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (medium) */, int srcIdx /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */);  // 140ce0980
 extern "C" unsigned int BSTArray_Push_b93c0(void* self /* src: GUESS (medium) */, void* pv /* src: GUESS (medium) */);  // 1405b93c0
-extern "C" void sub_1405b9980(void* self /* src: GUESS (medium) */, int idx /* src: GUESS (medium) */, unsigned int n /* src: GUESS (medium) */);
+extern "C" void BSTArrayBase_RemoveRange_b9980(void* self /* src: GUESS (medium) */, int idx /* src: GUESS (medium) */, unsigned int n /* src: GUESS (medium) */);  // 1405b9980
 
 namespace {
 struct Release {
@@ -66,7 +66,7 @@ extern "C" void sub_1405b9a40(Struct_1405b9680* self /* src: GUESS (high) */, BS
                         break;
                     }
                 }
-                sub_1405b9980(self, foundIdx2, 1u);
+                BSTArrayBase_RemoveRange_b9980(self, foundIdx2, 1u);
             }
         }
     LABEL_17: {

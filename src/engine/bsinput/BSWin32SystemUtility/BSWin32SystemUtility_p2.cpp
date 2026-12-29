@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14159e520_cc) == 0x8, "Struct_14159e520_cc layout");
 }
 extern "C" __declspec(dllimport) void** SteamInternal_ContextInit(void* pContextInitData);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" char DAT_1420d9848[];
 extern "C" char DAT_1420b52b0[];
 extern "C" char DAT_1420d9860[];
@@ -92,7 +92,7 @@ void BSWin32SystemUtility::UpdateSteamRegionAndDlc(int* requestFlag /* src: GUES
                     void* apps2 = *SteamInternal_ContextInit(g_BSWin32SystemUtility_UpdateSteamRegionAndDlc_data);  // src: GUESS (medium)
                     if (((bool (*)(void*, unsigned int))(*(ISteamApps_vtbl**)apps2)->BIsDlcInstalled)(apps2, appId)) {
                         crt_sprintf_s_18990(buf, 0xA, "%d", appId);
-                        BSGameDataSystemUtility* mgr = sub_1415999d0();  // src: GUESS (medium)
+                        BSGameDataSystemUtility* mgr = BSGameDataSystemUtility_QInstance();  // src: GUESS (medium)
                         mgr->AddUniqueFixedString(buf);
                     }
                 }

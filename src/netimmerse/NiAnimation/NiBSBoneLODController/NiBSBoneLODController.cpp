@@ -123,7 +123,7 @@ struct Arr {
     unsigned int count;
 };
 extern "C" __int64 BSTScatterTable_InsertOrUpdate_ed4c0(void* a1, Struct_140fec380* a2, unsigned int a3);  // 140fed4c0
-extern "C" char sub_140fec690(NiBSBoneLODController*, void* a2, void** a3, unsigned int* a4);
+extern "C" char NiBSBoneLODController_BuildBoneMap(NiBSBoneLODController*, void* a2, void** a3, unsigned int* a4);  // 140fec690
 extern "C" void NiObject_PostLinkObject();  // 140edcb50
 extern "C" char DAT_141a6ea10[];
 extern "C" char DAT_141a6ea00[];
@@ -183,9 +183,9 @@ struct Struct_140fec380_entry {
 };
 static_assert(sizeof(Struct_140fec380_entry) == 0x10, "Struct_140fec380_entry layout");
 }
-extern "C" void sub_140fec380(NiBSBoneLODController* a1, Struct_140fec380* a2, Opaque_140fec380_boneLodTable* a3, Struct_140fec380_lodMap* a4);
-extern "C" char* crt_strstr_a97e6(const char* s, const char* sub);
-extern "C" int crt_strcmp(const char* a, const char* b);
+extern "C" void NiBSBoneLODController_CollectMarkedBones(NiBSBoneLODController* a1, Struct_140fec380* a2, Opaque_140fec380_boneLodTable* a3, Struct_140fec380_lodMap* a4);
+extern "C" char* crt_strstr_a97e6(const char* s, const char* sub);  // 1415a97e6
+extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 struct MemoryManager;
 extern "C" __declspec(dllimport) char* strtok_s(char*, const char*, char**);
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
@@ -437,7 +437,7 @@ char NiBSBoneLODController::BuildBoneMap(void* node__p /* src: GUESS (low) */, v
         if (child) {
             if ((*(long long (**)(void*))(*(char**)child + 0x18))(child)) {
                 unsigned int childMax = initialMax;  // src: GUESS (medium)
-                ::sub_140fec690(this, child, table, &childMax);
+                ::NiBSBoneLODController_BuildBoneMap(this, child, table, &childMax);
                 if (childMax > *maxValue)
                     *maxValue = childMax;
             }
@@ -624,7 +624,7 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
             Struct_140fec380* child = (Struct_140fec380*)(kids[childIdx]);  // src: GUESS (high)
             if (child) {
                 if ((*(long long (**)(char*))(*(char**)child + 0x18))((char*)child))
-                    sub_140fec380(ctxCopy, child, boneLodTable, lodMap);
+                    NiBSBoneLODController_CollectMarkedBones(ctxCopy, child, boneLodTable, lodMap);
             }
             ++childIdx;
         } while (childIdx < node->unk122);

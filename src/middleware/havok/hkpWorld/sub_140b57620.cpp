@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140b57620_a1) == 0x100, "Struct_140b57620_a1 layout"
 }
 extern "C" void hkpWorld_queueOperation(char* a);  // 140b5c280
 extern "C" void hkpTypedBroadPhaseDispatcher_addPairs(char* self, char** e, int n, char** cmp);  // 140c04200
-extern "C" char* sub_140c07010(char* a, char* b);
+extern "C" char* hkAgentNnMachine_FindAgent(char* a, char* b);  // 140c07010
 
 namespace {
 struct Ev {
@@ -58,7 +58,7 @@ extern "C" char* sub_140b57620(hkpWorld* a1, hkpEntity* a2, hkpEntity* a3) {
         char out[8];
         result = (char*)(*(long long (**)(char*, char*, char*, char*))(*(char**)p + 8))(p, out, (char*)&a2->collidable.shape, (char*)&a3->collidable.shape);
         if (*result) {
-            result = sub_140c07010((char*)&a2->collidable.shape, (char*)&a3->collidable.shape);
+            result = hkAgentNnMachine_FindAgent((char*)&a2->collidable.shape, (char*)&a3->collidable.shape);
             if (!result) {
                 char* v10[2];
                 v10[0] = v8;

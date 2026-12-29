@@ -784,7 +784,7 @@ extern "C" char DAT_141acaae8[];
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSPathSmootherPOVSearch_CheckAndAddNodeConnection(char* self, char* a2, long long r8, void* r9);  // 14123b930
-extern "C" void sub_14123bfb0(BSPathSmootherPOVSearch* self, char* rdx, int r8d, char* r9, void* stk20, unsigned stk28);
+extern "C" void BSPathSmootherPOVSearch_CheckAndAddNodeConnections(BSPathSmootherPOVSearch* self, char* rdx, int r8d, char* r9, void* stk20, unsigned stk28);  // 14123bfb0
 // sub_141238fb0: builds two temporary scrap-heap arrays (A: "left", B: "right") of 0x38-byte corner records from the
 // path-element array at self+0x210 (24-byte entries {mesh, tri u16, edge u32}), pairing neighbouring entries that
 // share a mesh and triangle edge (sub_1411df730 gives the two edge vertex ids of an entry, sub_1411e0100 fetches the
@@ -1186,7 +1186,7 @@ extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" void* DefaultAllocator_Allocate(void* self, unsigned long long size);  // 140ce3e60
 extern "C" void BSTScatterTable_SetAt_3d7a0(char* self, unsigned long long* key, unsigned long long* out, unsigned* idx);  // 14123d7a0
 extern "C" char DAT_1418dddd0[];
-extern "C" void ScrapArray_Clear_3ce60(void* self /* src: GUESS (high) */, char b /* src: GUESS (medium) */);
+extern "C" void ScrapArray_Clear_3ce60(void* self /* src: GUESS (high) */, char b /* src: GUESS (medium) */);  // 14123ce60
 namespace {
 // Struct_141238eb0_unk2E0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141238eb0_unk2E0 {
@@ -1287,9 +1287,9 @@ struct Struct_141239d30_v8 {
 static_assert(sizeof(Struct_141239d30_v8) == 0x18, "Struct_141239d30_v8 layout");
 }
 static __forceinline float sqrtss__141239d30(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void operator_delete_sized(void* p, u64 size);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void operator_delete_sized(void* p, u64 size);  // 1415a743c
 // 1415a743c
 namespace {
 
@@ -1450,18 +1450,18 @@ char BSPathSmootherPOVSearch::GetNodeConnections(char* state /* src: GUESS (low)
         char* dst = (char*)&this->rightPOVs;  // src: GUESS (low)
         if (kind == 1) {
             flags = 4;
-            sub_14123bfb0(this, dst, record->unk34 + 1, state, ctx, 4);  // src: GUESS (low)
+            BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, dst, record->unk34 + 1, state, ctx, 4);  // src: GUESS (low)
             count = ((Struct_1412389c0_unk08*)(((Struct_1412389c0_state*)state)->unk08))->unk38;
         } else {
             if (kind == 2) {
-                sub_14123bfb0(this, dst, 0, state, ctx, 4);  // src: GUESS (low)
-                sub_14123bfb0(this, (char*)&this->leftPOVs, 0, state, ctx, 4);
+                BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, dst, 0, state, ctx, 4);  // src: GUESS (low)
+                BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, (char*)&this->leftPOVs, 0, state, ctx, 4);
                 count = 0;
                 slotBase = (char*)&this->startEdgeHelperPOVs;
                 flags = 0xFFFFFFFFu;
                 goto LABEL_9;
             }
-            sub_14123bfb0(this, dst, 0, state, ctx, 0xFFFFFFFFu);  // src: GUESS (low)
+            BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, dst, 0, state, ctx, 0xFFFFFFFFu);  // src: GUESS (low)
             count = 0;
             flags = 0xFFFFFFFFu;
         }
@@ -1469,13 +1469,13 @@ char BSPathSmootherPOVSearch::GetNodeConnections(char* state /* src: GUESS (low)
         goto LABEL_9;
     }
     flags = 4;
-    sub_14123bfb0(this, (char*)&this->leftPOVs, record->unk34 + 1, state, ctx, 4);
+    BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, (char*)&this->leftPOVs, record->unk34 + 1, state, ctx, 4);
     count = ((Struct_1412389c0_unk08*)(((Struct_1412389c0_state*)state)->unk08))->unk38;
 LABEL_9:
-    sub_14123bfb0(this, slotBase, count, state, ctx, flags);
-    sub_14123bfb0(this, (char*)&this->avoidNodePOVs, 0, state, ctx, 0xFFFFFFFFu);
-    sub_14123bfb0(this, (char*)&this->goalEdgeHelperPOVs, 0, state, ctx, 0xFFFFFFFFu);
-    sub_14123bfb0(this, (char*)&this->avoidNodeHelpers, 0, state, ctx, 0xFFFFFFFFu);
+    BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, slotBase, count, state, ctx, flags);
+    BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, (char*)&this->avoidNodePOVs, 0, state, ctx, 0xFFFFFFFFu);
+    BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, (char*)&this->goalEdgeHelperPOVs, 0, state, ctx, 0xFFFFFFFFu);
+    BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, (char*)&this->avoidNodeHelpers, 0, state, ctx, 0xFFFFFFFFu);
     return 1;
 }
 

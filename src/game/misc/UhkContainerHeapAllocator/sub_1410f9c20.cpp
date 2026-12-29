@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_1410f9c20_obj) == 0x30, "Struct_1410f9c20_obj layout
 
 // Opaque_1410f9c20_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410f9c20_self;
-extern "C" long long sub_141100aa0(void* p);
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset_00aa0(void* p);  // 141100aa0
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_f9b40(void* p);  // 1410f9b40
-extern "C" long long sub_141100b30(void* p);
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset_00b30(void* p);  // 141100b30
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_f9bb0(void* p);  // 1410f9bb0
 extern "C" char DAT_141a97678[];
 extern "C" char DAT_141820b98[];
@@ -25,9 +25,9 @@ extern "C" char DAT_141820b98[];
 extern "C" void** sub_1410f9c20(Struct_1410f9c20_obj* obj /* src: GUESS (medium) */) {
     // vptr is set to the mesh-specific table first, then reset to the base table after member teardown
     obj->unk00 = hkgpAbstractMesh_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_vftable;
-    sub_141100aa0(&obj->unk28);
+    hkgpAbstractMeshDefinitions_List_reset_00aa0(&obj->unk28);
     hkGeometryProcessing_PoolAllocator_dtor_f9b40(&obj->unk28);
-    sub_141100b30(&obj->unk10);
+    hkgpAbstractMeshDefinitions_List_reset_00b30(&obj->unk10);
     hkGeometryProcessing_PoolAllocator_dtor_f9bb0(&obj->unk10);
     obj->unk00 = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

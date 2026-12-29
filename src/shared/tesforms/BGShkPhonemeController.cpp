@@ -75,7 +75,7 @@ struct Struct_140422280_table {
 };
 static_assert(sizeof(Struct_140422280_table) == 0xA0, "Struct_140422280_table layout");
 }
-extern "C" float sub_140bdd230(BShkNonTransformController* a, void* b);
+extern "C" float BShkFloatController_GetRawValue(BShkNonTransformController* a, void* b);  // 140bdd230
 extern "C" char BSFaceGenUtils_GetFaceGenPhonemeFromText(const char* p);  // 14043aea0
 extern "C" char LookupNameIndexCaseInsensitive(char* p);  // 14043ada0
 extern "C" char sub_14043ae20(const char* p);
@@ -108,7 +108,7 @@ void BGShkPhonemeController::Sync(void** arOutput /* name src: FO4_PDB */) {
     if (flag == (char)0xFF) {
         Struct_140422280_phonemeData* phonemeData = (Struct_140422280_phonemeData*)this->target;  // src: GUESS (medium) per-this data block
         if (phonemeData) {
-            float rawValue = sub_140bdd230(self, arOutput);  // src: GUESS (medium)
+            float rawValue = BShkFloatController_GetRawValue(self, arOutput);  // src: GUESS (medium)
             unsigned bigBits = 0x7F7FFFEE;  // src: GUESS (high) retail 0x141867468: the track's "no value" float (HK_REAL_MAX), not FLT_MAX
             float maxFloat = *(float*)&bigBits;  // src: GUESS (high)
             if (rawValue != maxFloat) {

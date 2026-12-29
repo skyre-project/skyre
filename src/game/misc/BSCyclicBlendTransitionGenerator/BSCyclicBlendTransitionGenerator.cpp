@@ -252,7 +252,7 @@ extern "C" char DAT_141a03628[];
 struct Struct_140b1bff0;
 extern "C" char DAT_1419c09c0[];
 extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(BSCyclicBlendTransitionGenerator* self, Struct_140b1bff0* owner, BGSGamebryoSequenceGenerator* other);  // 140bb44d0
-extern "C" void sub_140b1bff0(void*, void*, float, void*);
+extern "C" void hkbBlendingTransitionEffect_update(void*, void*, float, void*);  // 140b1bff0
 extern "C" int hkString_strCmp(const char* a1, const char* a2);  // 140aa58f0
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
 extern "C" unsigned char DAT_1419c07c9;
@@ -352,7 +352,7 @@ void* BSCyclicBlendTransitionGenerator::activate(void** ctx /* src: GUESS (mediu
             tls = (Struct_140bb3b60_tls*)TlsGetValue(*(unsigned long*)hkMemoryRouter_s_memoryRouter);
             mem = (hkbBlendingTransitionEffect*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x90);  // class: GUESS (confidence: medium) (read, not recorded)
             mem->memSizeAndFlags = 0x90;
-            handle = (Struct_140bb3b60_handle*)mem->sub_140b1b5d0();
+            handle = (Struct_140bb3b60_handle*)mem->ctor();
             this->transitionEffect = handle;
             handle->unk58 |= 2;
             ret = hkbBehaviorGraph_getOrCreateNodeClone((char*)ctxObj, (char*)this->blenderGenerator);  // src: GUESS (low)
@@ -419,7 +419,7 @@ void BSCyclicBlendTransitionGenerator::Update(char* arContext /* name src: FO4_P
             child = this->transitionEffect;
             if (!child)
                 goto L14;
-            sub_140b1bff0(child, arContext, afTimestep, this);
+            hkbBlendingTransitionEffect_update(child, arContext, afTimestep, this);
             child = this->transitionEffect;
             if (!((unsigned char (*)(void*))(*(const hkbTransitionEffect_vtbl**)child)->isDone)(child))
                 goto L14;

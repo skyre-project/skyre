@@ -21,13 +21,13 @@ struct Struct_1403e2a00_self {
 static_assert(sizeof(Struct_1403e2a00_self) == 0x18, "Struct_1403e2a00_self layout");
 }
 extern "C" char* TESCondition_ctor(void* a);  // 1404a67f0
-extern "C" void* sub_1404e6a50(void* self);
+extern "C" void* TeleportPath_ctor(void* self);  // 1404e6a50
 
 extern "C" char* sub_1403e2a00(Struct_1403e2a00_self* self /* src: GUESS (medium) */) {
     try {
         TESCondition_ctor(((Struct_1403e2a00_self_2*)self)->unk08);
         self->unk14 = 0;
-        sub_1404e6a50(((Struct_1403e2a00_self_2*)self)->unk18);
+        TeleportPath_ctor(((Struct_1403e2a00_self_2*)self)->unk18);
     } catch (...) {
         throw;
     }

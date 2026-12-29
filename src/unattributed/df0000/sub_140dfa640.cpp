@@ -103,7 +103,7 @@ static_assert(sizeof(Struct_140dfa640_tb) == 0x10, "Struct_140dfa640_tb layout")
 extern "C" void* DAT_143275ae0;
 
 extern "C" const char* GFxFontManager_GetStyleName(unsigned kind);  // 140dfc270
-extern "C" void sub_140d70350(void* fmt, void* cfg);
+extern "C" void GMsgFormat_ctor(void* fmt, void* cfg);  // 140d70350
 extern "C" void GMsgFormat_Parse(void* fmt, const char* text);  // 140d73800
 extern "C" void GMsgFormat_FormatD1_char_const(void* fmt, void* arg);  // 140dbca00
 extern "C" void GMsgFormat_FormatD1_GString(void* fmt, void* strobj);  // 140df9ae0
@@ -129,7 +129,7 @@ __forceinline static void fmtBegin(char* fo, char* buf, const char* text) {
     c.level = 2;
     c.buf = buf;
     c.cap = 0x400;
-    sub_140d70350(fo, &c);
+    GMsgFormat_ctor(fo, &c);
     GMsgFormat_Parse(fo, text);
 }
 

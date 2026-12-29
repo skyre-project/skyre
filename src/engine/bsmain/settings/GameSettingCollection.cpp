@@ -18,7 +18,7 @@ struct Struct_14024ecf0_node {
 };
 static_assert(sizeof(Struct_14024ecf0_node) == 0x18, "Struct_14024ecf0_node layout");
 }
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" char* SkipIDTagPrefix(void* p);  // 14020d100
 extern "C" long long BGSLocalizedString_LoadChunk(void* out, TESFile* file);  // 14020d450
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -27,7 +27,7 @@ extern "C" Setting* Setting_assign(void* self, const char* s);  // 140fc2390
 namespace {
 struct TmpStr {
     char* v;
-    TmpStr() { sub_14020d030(this); }
+    TmpStr() { BGSLocalizedString_ctor(this); }
     ~TmpStr() { BSFixedString_Release(this); }
 };
 }

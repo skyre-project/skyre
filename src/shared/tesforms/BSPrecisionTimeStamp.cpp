@@ -3,9 +3,9 @@
 #include "types/BSPrecisionTimeStamp.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" long long BSPrecisionTimer_GetTimer();
+extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" float DAT_1420ccad8;
-extern "C" float sub_140408f80(s64* startTick /* src: GUESS (low) */);
+extern "C" float BSPrecisionTimeStamp_ElapsedTime(s64* startTick /* src: GUESS (low) */);  // 140408f80
 
 // sub_140408f80  name: BSPrecisionTimeStamp::ElapsedTime  // src: LE_MAP (?ElapsedTime@BSPrecisionTimeStamp@@QAEMXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 float BSPrecisionTimeStamp::ElapsedTime() {

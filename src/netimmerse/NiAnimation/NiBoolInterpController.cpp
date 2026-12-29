@@ -29,7 +29,7 @@ extern "C" char DAT_14331eda8[];
 extern "C" long long NiBoolInterpolator_SetPoseValue(void* a, char b);  // 140f75c00
 extern "C" char DAT_141a5e938[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" long long sub_140f62de0(void*, void*, void*);
+extern "C" long long NiSingleInterpController_CopyMembers(void*, void*, void*);  // 140f62de0
 
 // sub_140f987c0  name: NiBoolInterpController::CreatePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x37 of NiBoolInterpController, by order between named slots)
 NiInterpolator* NiBoolInterpController::CreatePoseInterpolator(uint16_t index) {
@@ -133,5 +133,5 @@ NiBoolInterpController* NiBoolInterpController::DeletingDtor(unsigned int freeMe
 long long NiBoolInterpController::CopyMembers_140f98760(void* b, void* c) {
     SKD_FN(140f98760);
     void* a = (void*)this;
-    return sub_140f62de0(a, b, c);
+    return NiSingleInterpController_CopyMembers(a, b, c);
 }

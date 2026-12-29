@@ -47,7 +47,7 @@ extern "C" void BSReadWriteLock_LockForRead(void*);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void*);  // 140ce3510
 extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
-extern "C" bool sub_14018ff80(void*, void*);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" bool Actor_CanAttackActor(void*, Actor*);  // 14068c060
 extern "C" bool CombatGroup_IsTarget_18c50(void*, Character*);  // 140818c50
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void*, TESObjectREFR*);  // 14017e4b0
@@ -246,7 +246,7 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
             unsigned scanId[2];  // src: GUESS (medium) -- record id key
             scanId[0] = *(unsigned*)(recordOff + (long long)((Struct_140818d00*)this)->unk08);
             Actor* scanObj = 0;  // src: GUESS (medium) -- resolved record [retyped scanObj -> Actor: GUESS (confidence: low), read off the code]
-            sub_14018ff80(scanId, &scanObj);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(scanId, &scanObj);
             long long scanRef = (long long)scanObj;  // src: GUESS (medium)
             if (scanObj != 0 && Actor_CanAttackActor(newObj, scanObj) == 0) {
                 RelRef((TESObjectREFR*)scanRef);

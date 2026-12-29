@@ -9,11 +9,11 @@ struct Opaque_140df0d80_a4;
 // Opaque_140df0d80_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140df0d80_p;
 extern "C" char DAT_1420cce50[];
-extern "C" char sub_140d35f00(char* self, bool flag);
+extern "C" char GFxASCharacter_IsUsedAsMask(char* self, bool flag);  // 140d35f00
 extern "C" void GFxCharacter_GetWorldMatrix3D(char* self, void* a);  // 140d35810
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
 extern "C" float* sub_140df0d80(GFxDisplayContext* self, GFxSprite* pmask, unsigned* pmatrix, Opaque_140df0d80_a4* pmatrix3D) {
-    char v = sub_140d35f00((char*)pmask, true);
+    char v = GFxASCharacter_IsUsedAsMask((char*)pmask, true);
     Opaque_140df0d80_p* p = (Opaque_140df0d80_p*)pmask->pParent;
     if (v) {
         GFxCharacter_GetWorldMatrix3D((char*)p, pmatrix3D);

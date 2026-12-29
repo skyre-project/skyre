@@ -167,7 +167,7 @@ struct Struct_1401b5930_holder {
 static_assert(sizeof(Struct_1401b5930_holder) == 0x438, "Struct_1401b5930_holder layout");
 }
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
-extern "C" void sub_1402c72b0(TESObjectCELL* cell, unsigned char flag);
+extern "C" void TESObjectCELL_CullNonMarkerNodeMarkers(TESObjectCELL* cell, unsigned char flag);  // 1402c72b0
 using namespace h11;
 extern "C" void bhkWorld_ProcessBatchAdds(bhkWorld* self, char a2, long long a3);  // 14104dfe0
 extern "C" void BSTArrayBase_ctor(void* sz);  // 140ce0970
@@ -311,7 +311,7 @@ extern "C" char vtbl_1418240c8[];
 extern "C" char vtbl_1418242a8[];
 extern "C" char DAT_14207bb5c[];
 extern "C" unsigned DAT_14207bad0;
-extern "C" void sub_14020d030(void*);
+extern "C" void BGSLocalizedString_ctor(void*);  // 14020d030
 extern "C" void ExtraDataList_ctor(void*);  // 140157420
 extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" void TESForm_SetInitialized(void*, int);  // 1401e60b0
@@ -547,7 +547,7 @@ unsigned long long TESObjectCELL::SetCellNodeFlag0(unsigned char setFlag /* src:
             }
         }
     }
-    ::sub_1402c72b0(this, setFlag);
+    ::TESObjectCELL_CullNonMarkerNodeMarkers(this, setFlag);
     unsigned char flagArg = setFlag;  // src: GUESS (low) address taken for the callee
     return this->SetReferencesFlag((char*)&flagArg);
 }
@@ -727,7 +727,7 @@ TESObjectCELL* TESObjectCELL::Construct() {
     TESObjectCELL* self /* src: GUESS (high) */ = this;
     self->TESForm::Construct();  // rcx = this (retail +0x23) (src: GUESS (low))
     *(void**)&static_cast<TESFullName&>(*self) = vtbl_1417e1430;
-    sub_14020d030(&self->fullName);  // src: GUESS (low)
+    BGSLocalizedString_ctor(&self->fullName);  // src: GUESS (low)
     *(void**)self = vtbl_1418240c8;
     *(void**)&static_cast<TESFullName&>(*self) = vtbl_1418242a8;
     Struct_1401ace20* chainTable = 0;  // src: GUESS (medium)

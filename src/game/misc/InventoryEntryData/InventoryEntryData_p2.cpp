@@ -44,7 +44,7 @@ extern "C" short ExtraDataList_GetCount_648f0(void* obj);  // 1401648f0
 extern "C" int* ExtraDataList_GetOriginalReference(void* obj, void* out);  // 1401642a0
 extern "C" void ExtraDataList_RemoveOriginalReferenceExtra(void* obj);  // 140164230
 extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(long long);  // 140162e90
-extern "C" char sub_1402410c0(long long, int);
+extern "C" char ExtraDataList_HasExtra(long long, int);  // 1402410c0
 extern "C" float ExtraDataList_GetHealthPerc(long long);  // 1401648c0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long);  // 14010b9f0
 extern "C" void ExtraDataList_Add(long long, void*);  // 14017e0e0

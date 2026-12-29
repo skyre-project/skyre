@@ -17,7 +17,7 @@ extern "C" void* sub_140cc0c90(hkXmlStreamParser* a1, hkStreamReader* reader /* 
     p->keyStorage.data = 0;
     p->keyStorage.size = 0;
     p->keyStorage.capacityAndFlags = 0x80000000;
-    p->lex.sub_140cc79d0(reader);
+    p->lex.ctor(reader);
     p->lexemes.data = 0;
     p->lexemes.size = 0;
     p->lexemes.capacityAndFlags = 0x80000000;

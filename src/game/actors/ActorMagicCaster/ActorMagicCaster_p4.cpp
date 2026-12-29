@@ -157,7 +157,7 @@ extern "C" unsigned MagicUtilities_GetAssociatedResource(MagicItem* obj, int idx
 extern "C" NiNode* AIProcess_GetWeaponBone_21400(void* p, void* q);  // 140721400
 extern "C" void* sub_140721460(void* p, void* q);
 extern "C" void BSShaderUtil_EnableBloodDecalGeometry(void* p, bool f);  // 141515380
-extern "C" void sub_1415153e0(void* p, float f);
+extern "C" void BSShaderUtil_SetWeaponBloodAmount(void* p, float f);  // 1415153e0
 namespace {
 struct Helper {
     static void* operator new(unsigned long long) { return MemoryManager_Allocate_0b9f0(0x40); }
@@ -311,7 +311,7 @@ void ActorMagicCaster::AttachEnchantmentVisuals() {
                                 else
                                     attachNode = sub_140721460(this->actor->currentProcess, biped);
                                 BSShaderUtil_EnableBloodDecalGeometry(attachNode, true);
-                                sub_1415153e0(attachNode, 0.0f);
+                                BSShaderUtil_SetWeaponBloodAmount(attachNode, 0.0f);
                             }
                         }
                         ReferenceEffect::InstantiateHitEffects(this->weaponEnchantmentController, 0);

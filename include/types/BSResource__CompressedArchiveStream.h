@@ -56,7 +56,7 @@ struct BSResource__CompressedArchiveStream : public BSResource__ArchiveStream {
     SKD_METHOD unsigned Seek(ptrdiff_t off /* src: GUESS (high) */, int mode /* src: GUESS (high) */, unsigned long long* outPos /* src: GUESS (medium) */); // sub_140ec7b20
     SKD_METHOD void Reset();                            // sub_140ec7ba0
     SKD_METHOD BSResource__CompressedArchiveStream* Destruct_140eca7c0(unsigned flags); // sub_140eca7c0
-    SKD_METHOD void sub_140ec7840(void* out /* src: GUESS (medium) */); // sub_140ec7840
+    SKD_METHOD void DoClone_c7840(void* out /* src: GUESS (medium) */); // sub_140ec7840
     SKD_METHOD unsigned int ReadBlockHeader();          // sub_140ec7940
     SKD_METHOD int AllocateDecompressBuffer(int baseOffset /* src: GUESS (medium) */, long long requestedSize /* src: GUESS (high) */, bool aligned /* src: GUESS (medium) */); // sub_140ec71d0
     SKD_METHOD unsigned GetRemainingSize();             // sub_140ec7140

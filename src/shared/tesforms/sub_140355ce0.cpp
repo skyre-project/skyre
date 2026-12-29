@@ -16,8 +16,8 @@ extern "C" bool MapMarkerData_GetTravelLoc(void* a);  // 140190b40
 extern "C" TESFullName* TESObjectREFR_GetMapMarkerData(TESObjectREFR* a);  // 140301120
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
-extern "C" void sub_140190b10(void* a, char b);
-extern "C" void sub_140190b50(void* a, char b);
+extern "C" void MapMarkerData_SetVisible(void* a, char b);  // 140190b10
+extern "C" void MapMarkerData_SetTravelLoc(void* a, char b);  // 140190b50
 extern "C" char* DAT_1420ad220;
 
 typedef char* (*P301_t)(char*);
@@ -35,13 +35,13 @@ extern "C" char sub_140355ce0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             bool failed = false;  // src: GUESS (medium)
             if (!MapMarkerData_GetVisible(name)) failed = true;
             TESFile* ref = (TESFile*)(((P301_t)TESObjectREFR_GetMapMarkerData)((char*)target));  // src: GUESS (low)
-            sub_140190b10(ref, true);
+            MapMarkerData_SetVisible(ref, true);
             (*(void (**)(void*, unsigned))(*(char**)target + 0x50))((void*)target, 0x80000000u);
             if (flagOut) {
                 char* name2 = ((P301_t)TESObjectREFR_GetMapMarkerData)((char*)target);  // src: GUESS (low)
                 if (!MapMarkerData_GetTravelLoc(name2)) failed = true;
                 TESFile* ref2 = (TESFile*)(((P301_t)TESObjectREFR_GetMapMarkerData)((char*)target));  // src: GUESS (low)
-                sub_140190b50(ref2, true);
+                MapMarkerData_SetTravelLoc(ref2, true);
             }
             if (failed) {
                 char* fmt = sMapMarkerAdded;  // src: GUESS (medium)

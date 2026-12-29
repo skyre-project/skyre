@@ -85,12 +85,12 @@ struct Struct_140b07b40_v14 {
 static_assert(sizeof(Struct_140b07b40_v14) == 0x38, "Struct_140b07b40_v14 layout");
 }
 
-extern "C" void* sub_140ad7f70(void* a1);
+extern "C" void* hkbCharacter_getRaycastInterface(void* a1);  // 140ad7f70
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
 extern "C" void hkbGeneratorOutputUtils_calcBoneModelSpace(int a1, void* a2, void* a3, __m128* a4);  // 140ad8a40
 extern "C" void hkVector4_setTransformedPos_a7390(__m128* a1, __m128* a2, __m128* a3);  // 140aa7390
-extern "C" __m128* sub_140acaea0(void* a1);
-extern "C" char* sub_140acae70(void* a1);
+extern "C" __m128* hkbContext_getWorldUpWS(void* a1);  // 140acaea0
+extern "C" char* hkbContext_getWorld(void* a1);  // 140acae70
 extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
@@ -98,7 +98,7 @@ extern "C" float dword_141867468;
 extern "C" __m128 xmmword_141B5C730;
 
 extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** context, char** output) {
-    void* physicsInterface = sub_140ad7f70(*context);
+    void* physicsInterface = hkbCharacter_getRaycastInterface(*context);
     Struct_140b07b40_v7* attachedBody = nullptr;
     Struct_140b07b40_a3_val* a3_val = (Struct_140b07b40_a3_val*)*output;
     int unk32;
@@ -138,11 +138,11 @@ extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** conte
 
         __m128 negatedDistance = _mm_xor_ps(_mm_set_ss(self->raycastDistanceDown), xmmword_141B5C730);
         v23 = bonePosition;
-        __m128* dir = sub_140acaea0(context);
+        __m128* dir = hkbContext_getWorldUpWS(context);
         __m128 shuf = _mm_shuffle_ps(negatedDistance, negatedDistance, 0);
         v23 = _mm_add_ps(v23, _mm_mul_ps(shuf, *dir));
 
-        char* lock1 = sub_140acae70(context);
+        char* lock1 = hkbContext_getWorld(context);
         hkpWorld_lock((__int64)lock1);
 
         typedef char*(__fastcall * VFunc8)(void*, char*, __m128*, __m128*, uint32_t, float*, __m128*);
@@ -150,7 +150,7 @@ extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** conte
         char* hit_res = fn(physicsInterface, &castResult, &castStart, &v23, self->collisionFilterInfo, &dist, &hitNormal);
         bool hit = (*hit_res != 0);
 
-        char* lock2 = sub_140acae70(context);
+        char* lock2 = hkbContext_getWorld(context);
         hkpWorld_unlock(lock2);
 
         self->isCloseToGround = 0;

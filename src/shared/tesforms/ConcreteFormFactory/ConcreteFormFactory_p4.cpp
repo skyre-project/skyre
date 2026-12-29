@@ -55,7 +55,7 @@ extern "C" char vtbl_14180d128[];
 extern "C" char vtbl_14180d168[];
 extern "C" char vtbl_14180d198[];
 extern "C" TESBoundObject* TESBoundObject_ctor(char* self);  // 140276920
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" TESModel* TESModel_ctor(void** self);  // 1401ea8e0
 extern "C" char* TESImageSpaceModifiableForm_ctor(char* a);  // 1401e8630
 namespace {
@@ -66,7 +66,7 @@ struct Base0 {
 };
 struct FullNameStr {
     void* p;
-    __forceinline FullNameStr() { sub_14020d030(this); }
+    __forceinline FullNameStr() { BGSLocalizedString_ctor(this); }
     ~FullNameStr();
 };
 struct Base30 {

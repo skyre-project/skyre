@@ -365,7 +365,7 @@ extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
 extern "C" void BSSoundCategoryHandle_Pause(void** a1, unsigned short a2);  // 140cd48f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
 extern "C" long long sub_141170220(BSScaleformManager* owner, void** slot, StatsMenu* initName, long long initParam, long long initParam2, int initFlags, float initScale);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -962,7 +962,7 @@ __forceinline unsigned onScaleformEvent(char* self, char* msg) {
     if (ev[0] != 5)
         return 0;
     bool cancel = ev[1] == 9 ||
-                  (!sub_140cf97b0(g_Main_ctor_ptr) && ev[1] == 0x28 && *(unsigned*)&((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk1B8 == 0 && !((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk31C);
+                  (!BSInputManager_QUsingGamepad(g_Main_ctor_ptr) && ev[1] == 0x28 && *(unsigned*)&((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk1B8 == 0 && !((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk31C);
     if (cancel && *(unsigned*)&((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk1B8 != 3) {
         requestClose(self);
         return 0;
@@ -1604,8 +1604,8 @@ static_assert(sizeof(Struct_1409790a0_node) == 0x80, "Struct_1409790a0_node layo
 namespace {
 struct Provider_1409790a0;
 }
-extern "C" bool TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);
-extern "C" void Actor_HasPerk(char* a, char* b);
+extern "C" bool TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
+extern "C" void Actor_HasPerk(char* a, char* b);  // 14069f920
 extern "C" int sub_1409812b0(BGSSkillPerkTreeNode* a1, void* a2);
 extern "C" char vtbl_14196f548[];
 extern "C" char vtbl_141980348[];
@@ -1855,7 +1855,7 @@ StatsMenu* StatsMenu::Construct() {
     MenuControls_RegisterHandler(g_pMenuControls, (MenuEventHandler*)&this->__vftable_MenuEventHandler_);
 
     this->menuFlags = 0x8189;
-    if (!sub_140cf97b0(g_Main_ctor_ptr)) {
+    if (!BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
         this->menuFlags |= 4u;
     }
     this->inputContext = 8;

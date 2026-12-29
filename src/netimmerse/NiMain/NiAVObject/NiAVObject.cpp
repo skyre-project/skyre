@@ -496,14 +496,14 @@ struct AllocF { void* vt; void** arr; };
 struct Node1402fa190;
 extern "C" void* bhkCollisionObject_func(bhkCollisionObject* self);  // 1402fa190
 extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
-extern "C" void sub_140404ff0(void** self);
+extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(void** self);  // 140404ff0
 extern "C" BGSCollisionLayer* BGSCollisionLayer_LookupByFormID(unsigned int formID);  // 14031aa90
 extern "C" void** BSTSmartPointer_bhkRigidBody_assign(void* slot, bhkRigidBody* newObj);  // 1404d31c0
 extern "C" bool NavMeshObstacleManager_UpdateObstacleData(BSNavmeshObstacleData* self);  // 1404cf4a0
 extern "C" void BSTArrayBase_PushBackAddRef(char* dst, void** slot);  // 1404d3ad0
 extern "C" char NavMeshObstacleManager_AddObstaclesFor3DRecursive(NiAVObject*, char** a2, unsigned char a3);  // 1404cf2c0
 extern "C" char NavMeshObstacleManager_FindFirstObstacleFor3D(BSFadeNode*, void* out /* src: GUESS (medium) */);  // 1404d08b0
-extern "C" unsigned long long sub_1406b8be0(char* root /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */);
+extern "C" unsigned long long ClearNodeFlagRecursive_b8be0(char* root /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */);  // 1406b8be0
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
 extern "C" char DAT_143337678[];
 extern "C" unsigned int sub_1406b8cb0(void* obj /* src: GUESS (high) */, void* ctx /* src: GUESS (low) */);
@@ -637,7 +637,7 @@ extern "C" float DAT_141b5bdc4;
 extern "C" volatile long DAT_143337a68;
 extern "C" char DAT_143337a70[];
 extern "C" volatile long DAT_1433389f8;
-extern "C" unsigned int sub_1410527f0(NiAVObject*, int kind /* src: GUESS (low) */);
+extern "C" unsigned int bhkUtilFunctions_ReplaceConstraints(NiAVObject*, int kind /* src: GUESS (low) */);  // 1410527f0
 
 namespace {
 struct Node1402fa190_141052e20 {
@@ -882,7 +882,7 @@ unsigned long long NiAVObject::UpdateEditorMarkerVisibility(void* context /* src
 
 // sub_1402d55d0  name: `anonymous namespace'::QueueParticleUpdate  // src: LE_MAP (?QueueParticleUpdate@?A0x95e86e86@@YAXPAVNiAVObject@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 12.1, 2.9 above the next one)
 // sub_1402d55d0: TLS-guarded ref-tracked array add/remove with deferred release of a1 (refcount at +8).
-int NiAVObject::sub_1402d55d0() {
+int NiAVObject::QueueParticleUpdate() {
     SKD_FN(1402d55d0);
     try {
     BSRecursiveLock_Lock((unsigned*)&g_ProcessDeferredDispatch_lock, 0);
@@ -1105,7 +1105,7 @@ unsigned long long NiAVObject::FindCollisionObjectByLayer(unsigned int* query /*
 
 // sub_140404ff0  name: TESHavokUtilities::RemoveHavokFromSceneGraph  // src: LE_MAP (?RemoveHavokFromSceneGraph@TESHavokUtilities@@YAXPAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 3.0)
 // sub_140404ff0 -- if self: p=self[8]; if p: self[8]=0; if InterlockedExchangeAdd(p+8,-1)==1: vslot1 release(p); p=self[8]; if p && p[2]!=self: vslot 0x128(p,self). Then l=vslot 0x18(self); if l && u16[0x122]: recurse over self[0x23][i].
-void NiAVObject::sub_140404ff0() {
+void NiAVObject::RemoveHavokFromSceneGraph() {
     SKD_FN(140404ff0);
   if (this != nullptr) {
     NiCollisionObject* refObj = (NiCollisionObject*)this->collisionObject;  // src: GUESS (medium) refcounted object held in self+0x40
@@ -1125,7 +1125,7 @@ void NiAVObject::sub_140404ff0() {
     if (children != 0 && ((NiNode*)this)->children.freeIdx != 0) {
       unsigned int index = 0;  // src: GUESS (medium) loop index
       do {
-        ::sub_140404ff0(((void***)((NiNode*)this)->children.data)[index]);
+        ::TESHavokUtilities_RemoveHavokFromSceneGraph(((void***)((NiNode*)this)->children.data)[index]);
         index = index + 1;
       } while (index < ((NiNode*)this)->children.freeIdx);
     }
@@ -1210,7 +1210,7 @@ int NiAVObject::FindCollisionObject(void** out /* src: GUESS (medium) */) {
 // sub_1406b8be0 -- recursive flag clear: the sub-object at p1+0x40 (vt[18]) gets bit 10 (0x0400) cleared in its
 // +0x18 word; children are then walked recursively (early out on 1). Partial: transcribed from the decompiled
 // control flow.
-unsigned long long NiAVObject::sub_1406b8be0(void* ctx /* src: GUESS (low) */) {
+unsigned long long NiAVObject::ClearNodeFlagRecursive(void* ctx /* src: GUESS (low) */) {
     SKD_FN(1406b8be0);
   unsigned long long ret = 0;
   if (this == 0) return 0;
@@ -1230,7 +1230,7 @@ unsigned long long NiAVObject::sub_1406b8be0(void* ctx /* src: GUESS (low) */) {
         // stop walking once a child reports 1
         if ((unsigned int)ret == 1) return ret;
         NiAVObject* child = (NiAVObject*)*(void**)((char*)node->unk118 + off);  // src: GUESS (low)
-        ret = ::sub_1406b8be0((char*)child, ctx);
+        ret = ::ClearNodeFlagRecursive_b8be0((char*)child, ctx);
         off += 8;
         ++i;
       } while (i < n);

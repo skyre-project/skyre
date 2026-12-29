@@ -979,7 +979,7 @@ struct ProcessLists;
 struct BSScript__Internal__VirtualMachine;
 extern "C" char DAT_1420ded08[];
 extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
-extern "C" int sub_1403afeb0(char* self);
+extern "C" int TESActorBase_GetSex(char* self);  // 1403afeb0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" {
 extern char vtbl_1417f9f80[];  // TESForm::vftable
@@ -1242,7 +1242,7 @@ struct AddExtra {
 }
 extern "C" __int64 ExtraDataList_AddAliasToExtraInstanceArray(void* self, TESQuest* a2, BGSRefAlias* a3, __int64 a4);  // 1401728e0
 extern "C" long long BaseExtraList_GetExtraByType(void*, int);  // 14017e840
-extern "C" void* sub_1401820a0(Struct_1401820a0*, long long*, unsigned int);
+extern "C" void* FindValidHandleByKey_820a0(Struct_1401820a0*, long long*, unsigned int);
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_676c0(void*, long long*);  // 1402676c0
 extern "C" void ExtraDataList_Add(void*, long long);  // 14017e0e0
 extern "C" void ExtraReservedMarkers_SetMarkerReserved(long long, unsigned int, TESObjectREFR*, char);  // 140182280
@@ -1342,7 +1342,7 @@ extern "C" char DAT_141838890[];
 extern "C" unsigned char Actor_IsGhost(char* self);  // 1406756b0
 extern "C" char DAT_141837d40[];
 extern "C" const char* TESForm_GetFullName(void* form);  // 1401e8460
-extern "C" bool sub_140285a30(char* self);
+extern "C" bool Actor_IsOnHorse(char* self);  // 140285a30
 extern "C" char str_141837de8[];
 extern "C" char str_141837df8[];
 extern "C" char DAT_141837e5c[];
@@ -1393,7 +1393,7 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char desc_1420de1a8[];
 extern "C" long long sub_14043da10(NiObject* a, void* b);
 extern "C" void* DAT_1431df300;
-extern "C" bool sub_140447270(char* self, Actor* other);
+extern "C" bool GuardUtils_CheckSuspicionsVsForm(char* self, Actor* other);  // 140447270
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" unsigned char sub_14032f600(char* a, char* b);
 extern "C" void TESParameters_SetParameter(void* self, unsigned int index, void* value);  // 1404a8f20
@@ -1536,7 +1536,7 @@ long long TESForm::GetGenderedBipedModel(TESObjectREFR* source /* src: GUESS (lo
         TESForm* owner = source->GetOwner();  // src: GUESS (medium) (owner of source ref)
         int slotIndex = 0;  // src: GUESS (medium) (0 = default slot)
         if (owner && owner->formType == FormType::kNPC)
-            slotIndex = sub_1403afeb0((char*)owner);
+            slotIndex = TESActorBase_GetSex((char*)owner);
         if (!(unsigned)BSFixedString_length((char**)&((Struct_1401df750_base_el*)base)[slotIndex].unk10[0]) && slotIndex == 1)
             slotIndex = 0;
         slot = (TESModel*)&((Struct_1401df750_base_el*)base)[slotIndex].unk08[0];
@@ -1974,7 +1974,7 @@ bool TESForm::SetLinkedRef(unsigned int slotIndex /* src: GUESS (low) */, Actor*
         Struct_1401820a0* handleSlot = (Struct_1401820a0*)BaseExtraList_GetExtraByType((long long*)self + 0xe, 0x12);  // src: GUESS (low)
         if (handleSlot != nullptr) {
             s64 handleOut;  // src: GUESS (low)
-            void* handleRef = sub_1401820a0(handleSlot, &handleOut, slotIndex);  // src: GUESS (low)
+            void* handleRef = FindValidHandleByKey_820a0(handleSlot, &handleOut, slotIndex);  // src: GUESS (low)
             Struct_1402ff520_resolved* resolved = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(handleRef, (long long*)&resolved);
             accepted = (resolved == 0 || (long long)resolved == ((long long)targetRef) || allowMismatch != 0);
@@ -2335,7 +2335,7 @@ char* TESForm::GetImageSpace(unsigned idx /* src: GUESS (high) time-of-day slot 
 
 // sub_14043d430  name: BSFaceGenUtils::UpdateBodyTintOnActor  // src: LE_MAP (?UpdateBodyTintOnActor@BSFaceGenUtils@@YAXPBVActor@@ABVNiColor@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 4.3 above the next one)
 // sub_14043d430: call vtbl+0x380 on obj, then sub_14043da10(result, &copy_of_arg2)
-long long TESForm::sub_14043d430(long long arg2 /* src: GUESS (low) */) {
+long long TESForm::UpdateBodyTintOnActor(long long arg2 /* src: GUESS (low) */) {
     SKD_FN(14043d430);
     s64 arg_copy = arg2;  // src: GUESS (medium) local copy whose address is passed on
     NiObject* result = (NiObject*)((TESObjectREFR*)this)->Get3D2();  // src: GUESS (medium) virtual call result; class: GUESS (confidence: medium) (read, not recorded)
@@ -2344,7 +2344,7 @@ long long TESForm::sub_14043d430(long long arg2 /* src: GUESS (low) */) {
 
 // sub_140447270  name: GuardUtils::CheckSuspicionsVsForm  // src: LE_MAP (?CheckSuspicionsVsForm@GuardUtils@@YA_NPAVTESForm@@AAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140447270 -- type-dispatched containment test: type 0x0b -> sub_14069d3c0 >= 0; type 0x2b -> other->+0x40 == self; type 0x5b -> any child (u32 count @+0x30, array @+0x20) satisfies it recursively.
-bool TESForm::sub_140447270(Actor* other) {
+bool TESForm::CheckSuspicionsVsForm(Actor* other) {
     SKD_FN(140447270);
     char kind = this->formType;  // src: GUESS (medium) (type byte at +0x1a, compared to 0x0b/0x2b/0x5b)
     if (kind == 0xb) {
@@ -2368,7 +2368,7 @@ bool TESForm::sub_140447270(Actor* other) {
                 else
                     end = (long long*)(((Struct_140447270_this*)this)->unk20 + count * 8);  // src: GUESS (low)
                 if (cursor == end) break;
-                char childHit = ::sub_140447270((char*)*cursor, other);  // src: GUESS (medium) (recursive child test)
+                char childHit = ::GuardUtils_CheckSuspicionsVsForm((char*)*cursor, other);  // src: GUESS (medium) (recursive child test)
                 if (childHit == 0) {
                     count = ((Struct_140447270_this*)this)->unk30;
                     cursor = cursor + 1;
@@ -2391,7 +2391,7 @@ bool TESForm::sub_140447270(Actor* other) {
 
 // sub_140559d00  name: `anonymous namespace'::FormToSoundDescriptor<BGSSoundDescriptorForm>  // src: LE_MAP (??$FormToSoundDescriptor@VBGSSoundDescriptorForm@@@?A0x15efc044@@YA_NPAVTESForm@@AAPAVBGSSoundDescriptorForm@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // ResolveSubObjectPtr: resolves a sub-object pointer from refr (kind byte +0x1A == 0x0F or 0x80) into *outPtr; returns non-null.
-bool TESForm::sub_140559d00(Struct_140559d00* outPtr /* src: GUESS (medium) */) {
+bool TESForm::FormToSoundDescriptor(Struct_140559d00* outPtr /* src: GUESS (medium) */) {
     SKD_FN(140559d00);
     char* result = 0;  // src: GUESS (medium)
     outPtr->unk00 = 0;
@@ -2458,7 +2458,7 @@ void TESForm::UpdateMuzzleFlash(Projectile* projectile /* src: GUESS (medium) */
 
 // sub_140973930  name: RaceSexMenu_FindNthEntryByByte  // src: GUESS (confidence: medium) (scans a list at self+0x4A8 by slot, matches entry byte +2, returns the wantedIndex-th match; called )
 // Finds the a4-th entry (0-based) whose byte at +2 equals a3 in the list at a1[a2].+0x4A8 -> +0x90; returns it or null.
-void* TESForm::sub_140973930(int slot /* src: GUESS (medium) */, int byteValue /* src: GUESS (medium) */, int wantedIndex /* src: GUESS (medium) */) {
+void* TESForm::RaceSexMenu_FindNthEntryByByte(int slot /* src: GUESS (medium) */, int byteValue /* src: GUESS (medium) */, int wantedIndex /* src: GUESS (medium) */) {
     SKD_FN(140973930);
     int matchCount = 0;  // src: GUESS (medium)
     Struct_140973930_entry* result = 0;  // src: GUESS (high)

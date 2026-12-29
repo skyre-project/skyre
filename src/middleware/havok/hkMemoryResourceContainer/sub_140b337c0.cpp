@@ -29,7 +29,7 @@ extern "C" hkResourceContainer* /* src: LE_MAP */ sub_140b337c0(hkMemoryResource
 
     long long v7;
     long long v8;
-    hkMemoryResourceContainer* v10 = (hkMemoryResourceContainer*)v6->sub_140b331c0((long long)name, v7, v8);
+    hkMemoryResourceContainer* v10 = (hkMemoryResourceContainer*)v6->ctor((long long)name, v7, v8);
     if (v10)
         v10->AddReference();
 

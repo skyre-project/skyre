@@ -113,7 +113,7 @@ bool ContainerObject::Compare(void* rhs__p) {
     ContainerEntryRecord* rhsPred = (ContainerEntryRecord*)rhs->itemExtra;  // src: GUESS (low)
     if (!rhsPred)
         return false;
-    if (!lhsPred->sub_140155ea0(rhsPred))
+    if (!lhsPred->Compare(rhsPred))
         return false;
     return true;
 }

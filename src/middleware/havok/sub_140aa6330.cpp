@@ -54,7 +54,7 @@ extern "C" hkStreamWriter* /* src: LE_MAP */ sub_140aa6330(hkNativeFileSystem* a
     hkBufferedStreamWriter* v8 = (hkBufferedStreamWriter*)mm->blockAlloc(0x30);
     v8->memSizeAndFlags = 0x30;
 
-    void* v9 = v8->sub_140aac8c0((char*)v6, 0x1000);
+    void* v9 = v8->ctor((char*)v6, 0x1000);
     hkReferencedObject_RemoveReference((RefObj*)v6);
 
     b.len = 0;

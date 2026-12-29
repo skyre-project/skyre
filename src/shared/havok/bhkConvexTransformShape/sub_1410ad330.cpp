@@ -60,12 +60,12 @@ struct Struct_1410ad330_dst {
 static_assert(sizeof(Struct_1410ad330_dst) == 0x48, "Struct_1410ad330_dst layout");
 }
 
-extern "C" hkReferencedObject* sub_141083d00(bhkRefObject* a1, void* a2);
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* a1, void* a2);  // 141083d00
 extern "C" char DAT_14325a850[];
 
 extern "C" void* sub_1410ad330(bhkRefObject* self, Struct_1410ad330_dst* dst /* src: GUESS (medium) */) {
     Struct_1410ad330_src* src;  // src: GUESS (medium)
-    sub_141083d00(self, dst);
+    bhkConvexShape_GetCinfo(self, dst);
     Struct_1410ad330_refTarget* refTarget = (Struct_1410ad330_refTarget*)self->referencedObject;  // src: GUESS (low)
     if (refTarget)
         refTarget = (Struct_1410ad330_refTarget*)refTarget->unk30;

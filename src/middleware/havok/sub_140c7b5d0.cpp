@@ -14,7 +14,7 @@ struct Struct_140c7b5d0_obj {
 static_assert(sizeof(Struct_140c7b5d0_obj) == 0xA, "Struct_140c7b5d0_obj layout");
 }
 
-extern "C" void* sub_140c7b510(void*, void*, void*, void*, void*);
+extern "C" void* hkpBvAgent_ctor(void*, void*, void*, void*, void*);  // 140c7b510
 extern "C" unsigned DAT_14325a844;
 
 // allocates a 0x28-byte node from the TLS allocator, tags it with size, and constructs it
@@ -27,5 +27,5 @@ extern "C" void* sub_140c7b5d0(Opaque_140c7b5d0_a1* a1, Opaque_140c7b5d0_a2* a2,
     unsigned short sz = 0x28;
     Struct_140c7b5d0_obj* obj = (Struct_140c7b5d0_obj*)(char*)mm->blockAlloc(sz);
     obj->unk08 = sz;
-    return sub_140c7b510(obj, a1, a2, a3, a4);
+    return hkpBvAgent_ctor(obj, a1, a2, a3, a4);
 }

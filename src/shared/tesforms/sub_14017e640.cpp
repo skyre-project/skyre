@@ -24,7 +24,7 @@ extern "C" unsigned DAT_14219e55c;
 
 extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
-extern "C" void* sub_14017bdc0(void*, void*);
+extern "C" void* NiPointer_BSHandleRefObject_assign(void*, void*);  // 14017bdc0
 
 extern "C" unsigned* sub_14017e640(unsigned* outHandle /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */) {
     try {
@@ -53,7 +53,7 @@ extern "C" unsigned* sub_14017e640(unsigned* outHandle /* src: GUESS (medium) */
                         unsigned gen = (BSPointerHandleManager_5_HandleEntries[entry * 4] + 0x100000) & 0x3f00000;  // src: GUESS (medium) generation bits
                         BSPointerHandleManager_5_HandleEntries[entry * 4] = gen | (BSPointerHandleManager_5_HandleEntries[entry * 4] & 0xfc0fffff) | 0x4000000;
                         *outHandle = g_BSPointerHandleManager_GetHandle_int | gen;
-                        sub_14017bdc0(((Struct_14017e640_DAT_1421a4288_el*)g_pBSHandleRefObject)[entry].unk00, (void*)((long long)refr + 0x20));
+                        NiPointer_BSHandleRefObject_assign(((Struct_14017e640_DAT_1421a4288_el*)g_pBSHandleRefObject)[entry].unk00, (void*)((long long)refr + 0x20));
                         unsigned idx = g_BSPointerHandleManager_GetHandle_int;  // src: GUESS (medium) handle index stored in refCount
                         refr->_refCount = refr->_refCount & 0x3ff;
                         refr->_refCount = refr->_refCount | idx << 0xb | 0x400;

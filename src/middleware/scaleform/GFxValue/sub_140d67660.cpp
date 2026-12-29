@@ -19,7 +19,7 @@ struct KeyAndValue {  // the part of an entry that moves
 extern "C" void GStringLH_CopyConstructHelper(gfx::String* self, const gfx::String* other);  // 140cfe4b0: copy constructor
 extern "C" void GString_assign_fd1f0(gfx::String* self, const gfx::String* other);  // 140cfd1f0: operator=
 extern "C" void GHashSetBase_GHashNode_GStringLH_unsigned_int_CheckExpand(void** table, void* owner);  // 140d5d610: makes it larger if there is no room for one more entry
-extern "C" void sub_140d5aa30(void** table);  // frees the table
+extern "C" void GHashSetBase_dtor_5aa30(void** table);  // 140d5aa30: frees the table
 
 static __forceinline void Construct(KeyAndValue* to, const KeyAndValue* from) {
     GStringLH_CopyConstructHelper(&to->key, &from->key);
@@ -83,6 +83,6 @@ extern "C" void sub_140d67660(void** tableMember, void* owner, size_t count) {
         clear);
     if (count != 0) {  // the local table, whose block belongs to the member now
         void* nothing = nullptr;
-        sub_140d5aa30(&nothing);
+        GHashSetBase_dtor_5aa30(&nothing);
     }
 }

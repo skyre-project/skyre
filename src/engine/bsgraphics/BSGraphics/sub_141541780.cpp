@@ -13,8 +13,8 @@ static_assert(sizeof(Struct_141541780_self) == 0x10, "Struct_141541780_self layo
 extern "C" char DAT_143331f40[];
 extern "C" float DAT_141b5be28;
 extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* self, const void* data, unsigned int count);  // 141010570
-extern "C" void sub_14100f930(void* self, unsigned int mode, int arg);
-extern "C" void sub_14100f660(void* self, unsigned int mode, void* arg);
+extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void* self, unsigned int mode, int arg);  // 14100f930
+extern "C" void BSGraphics_Renderer_CSSetStructuredBufferUAV(void* self, unsigned int mode, void* arg);  // 14100f660
 extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
 
 extern "C" void sub_141541780(Struct_141541780_self* self /* src: GUESS (medium) */, int param /* src: GUESS (low) */,
@@ -26,11 +26,11 @@ extern "C" void sub_141541780(Struct_141541780_self* self /* src: GUESS (medium)
     scratch[3] = 0.0f;
     // BSGraphics::CopyToLockedBuffer(renderer, scratch, 16 bytes)
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, scratch, 0x10u);
-    sub_14100f930(BSGraphics_gRenderer, 0, param);
+    BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, param);
     // Virtual call at vtable slot 0x60 on the object at self+8, passing sizes shifted down by 5
     (*(void (**)(void*, unsigned, unsigned, int))(*(char**)(self->unk08) + 0x60))(
         self->unk08, (unsigned)sizeX >> 5, (unsigned)sizeY >> 5, 1);
-    sub_14100f660(BSGraphics_gRenderer, 0, 0);
+    BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, 0);
     // BSGraphics::Renderer::ApplyState
     BSGraphics_Renderer_ApplyState(BSGraphics_gRenderer, 0);
 }

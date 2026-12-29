@@ -3,7 +3,7 @@
 #include <windows.h>
 struct BSTCommonScrapHeapMessageQueue;
 
-extern "C" void* sub_140660360(BSTCommonScrapHeapMessageQueue* p);
+extern "C" void* BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor(BSTCommonScrapHeapMessageQueue* p);  // 140660360
 
 extern "C" void** sub_1406609b0(void** self /* src: GUESS (medium) */) {
     char buffer[0x80];  // src: GUESS (low)
@@ -15,5 +15,5 @@ extern "C" void** sub_1406609b0(void** self /* src: GUESS (medium) */) {
     } catch (...) {
         throw;
     }
-    return (void**)sub_140660360((BSTCommonScrapHeapMessageQueue*)self);
+    return (void**)BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor((BSTCommonScrapHeapMessageQueue*)self);
 }

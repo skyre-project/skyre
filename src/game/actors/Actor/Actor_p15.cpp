@@ -116,7 +116,7 @@ static_assert(sizeof(Struct_1406cc490_p) == 0x1B, "Struct_1406cc490_p layout");
 }
 extern "C" long long ExtraDataList_GetForcedTarget(void*, void*);  // 140172410
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(long long, void*);  // 14017ed00
-extern "C" long long* sub_140700c60(AIProcess*);
+extern "C" long long* AIProcess_GetAttackData(AIProcess*);  // 140700c60
 extern "C" long long DAT_1431e7950;
 namespace {
 // Struct_1406cc990_actorSource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -626,7 +626,7 @@ struct Struct_1406d63e0_effects {
 static_assert(sizeof(Struct_1406d63e0_effects) == 0x20, "Struct_1406d63e0_effects layout");
 }
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" void sub_1405d5af0(Actor* self);
+extern "C" void PreloadWornItemEnchants_d5af0(Actor* self);  // 1405d5af0
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dba18[];
 namespace {
@@ -667,7 +667,7 @@ static_assert(sizeof(Struct_1406d6820_castObj) == 0x30, "Struct_1406d6820_castOb
 struct ActionInput;
 struct Obj;
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" Obj* sub_14023fea0(Obj* self);
+extern "C" Obj* ActionOutput_ctor(Obj* self);  // 14023fea0
 struct BSStringPool__Entry;
 extern "C" void TESActionData_Process(char* a);  // 14078db80
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -788,7 +788,7 @@ extern "C" char Actor_FightsInWater(void* a);  // 140673b60
 extern "C" char Actor_IsFalling(void* a);  // 140674890
 extern "C" TESObjectWEAP* Actor_GetCurrentWeapon(void* a, int b);  // 1406ca140
 extern "C" char ActorState_DoGetMoveModeBits(void* a, unsigned int b);  // 1406e1530
-extern "C" char sub_140285a30(void* a);
+extern "C" char Actor_IsOnHorse(void* a);  // 140285a30
 extern "C" void HUDMenu_FlashMeter(int a);  // 14098dbe0
 struct BGSStoryTeller;
 // Opaque_140ebb1b0_c: an object the code only passes on; src: SHAPE (class not known)
@@ -841,7 +841,7 @@ extern "C" float DAT_1420a05e0;
 extern "C" int* Actor_GetCommandingActor(Actor*, void*);  // 14069c120
 extern "C" char TESObjectREFR_GetEditorDead(TESForm*);  // 1402e3c90
 extern "C" char AIProcess_GetReactedToDeadBody(AIProcess*, void*);  // 140727bf0
-extern "C" char sub_1402be800(void*, TESObjectREFR*);
+extern "C" char TESObjectCELL_GetActorInLockList(void*, TESObjectREFR*);  // 1402be800
 extern "C" char Actor_IsKnockedDown(void*);  // 140687a20
 extern "C" char TESObjectCELL_IsActorCellOwner(void*, TESObjectREFR*);  // 1402bb630
 namespace {
@@ -1015,7 +1015,7 @@ Character* Actor::FindMeleeTarget() {
     if (this->currentProcess == 0)
         ctxPtr = &g_Actor_pNiRefObject;
     else
-        ctxPtr = sub_140700c60(this->currentProcess);
+        ctxPtr = AIProcess_GetAttackData(this->currentProcess);
     BGSAttackData* ctx = (BGSAttackData*)(*ctxPtr);  // src: GUESS (medium)
     float speed = this->GetAttackReach();  // src: GUESS (medium)
     result = (Character*)CombatUtilities::GetFacingTarget(this, speed, ctx);
@@ -1556,7 +1556,7 @@ long long Actor::PreloadPermanentMagic() {
         }
     }
 
-    ::sub_1405d5af0(this);
+    ::PreloadWornItemEnchants_d5af0(this);
     TESForm* obj = BGSDefaultObjectManager_GetDefaultObject(0x18);  // src: GUESS (medium)
     long long result = (long long)obj;  // src: GUESS (low)
     if (obj) {
@@ -1681,7 +1681,7 @@ __int64 Actor::HandleMustStopTrigger() {
         char(&inner30)[0x28] = req.s30;  // src: GUESS (low)
         volatile int& counter = req.f58;  // src: GUESS (low)
         ActionInput_ctor(&req, 2, this, form, 0);
-        sub_14023fea0((Obj*)inner28);
+        ActionOutput_ctor((Obj*)inner28);
         counter = 0;
         base[0] = TESActionData_vftable;
         TESActionData_Process((char*)&req);
@@ -2173,7 +2173,7 @@ char Actor::CanTargetActor(Actor* B /* src: GUESS (low) */) {
         unsigned char interior = cell != nullptr ? static_cast<unsigned char>(cell->cellFlags & 1) : 0;
         if (interior != 0) {
             if ((static_cast<unsigned char>(cell->cellFlags >> 9) & 1) != 0) {
-                if (sub_1402be800(cell, this) != 0) {
+                if (TESObjectCELL_GetActorInLockList(cell, this) != 0) {
                     if (B->IsDead(false) == 0 && (B->actorState1.lifeState & 0x1e00000) != 0x200000) {
                         if (Actor_IsKnockedDown(B) == 0) {
                             unsigned int bitsE8 = *(unsigned int*)&B->boolBits;

@@ -117,7 +117,7 @@ struct CellLockGuard {
     }
 };
 }
-extern "C" void sub_140b58e40(ahkpWorld* self, long long value);
+extern "C" void hkArray_pushBack_58e40(ahkpWorld* self, long long value);  // 140b58e40
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
 extern "C" char fn_1420bce08[];
 namespace {
@@ -188,12 +188,12 @@ struct HkPtrArray {
     int capFlags;
 };
 }
-extern "C" void* hkpWorld_castRay(void* a1, void* a2, void* a3);
-extern "C" void* hkpWorldRayCaster_castRay(char* a1, void* a2, __m128i* a3, char* a4, void* a5, void* a6);
-extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);
+extern "C" void* hkpWorld_castRay(void* a1, void* a2, void* a3);  // 140b599e0
+extern "C" void* hkpWorldRayCaster_castRay(char* a1, void* a2, __m128i* a3, char* a4, void* a5, void* a6);  // 140c04b10
+extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void sub_14107f400(void* p);
-extern "C" void bhkPickData_SortHitsByDistance(Struct_14104be80* p);
+extern "C" void bhkPickData_SortHitsByDistance(Struct_14104be80* p);  // 1410a0670
 extern "C" __m128 DAT_1417f3db0;
 extern "C" __m128 DAT_1417f4250;
 extern "C" __m128 DAT_1419ba670;
@@ -351,8 +351,8 @@ struct Struct_14104ccb0_form {
 static_assert(sizeof(Struct_14104ccb0_form) == 0x20, "Struct_14104ccb0_form layout");
 }
 typedef void* VisitFn;
-extern "C" BSXFlags* NiObjectNET_GetTypedExtraData(NiNode* p);
-extern "C" void bhkWorld_DoObjectRec(long long* p1, long long p2, VisitFn cb);
+extern "C" BSXFlags* NiObjectNET_GetTypedExtraData(NiNode* p);  // 140fd2f90
+extern "C" void bhkWorld_DoObjectRec(long long* p1, long long p2, VisitFn cb);  // 14104d720
 extern "C" void* DAT_1420d16c8;
 namespace {
 // Struct_14104d260_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -421,7 +421,7 @@ void bhkWorld::AddEntity(BGSAcousticSpaceListener* item /* src: GUESS (medium) *
     hkpWorld* world = this->GetWorld1();  // src: GUESS (low)
     if (world != 0) {
         WorldLock g(this);  // src: GUESS (low) -- scope guard holding the world lock
-        sub_140b58e40((ahkpWorld*)world, (long long)item);  // src: GUESS (low)
+        hkArray_pushBack_58e40((ahkpWorld*)world, (long long)item);  // src: GUESS (low)
     }
     Struct_14104a1f0_arr* arr = (Struct_14104a1f0_arr*)&this->ownedListeners;  // src: GUESS (medium) -- BSTArray<void*> at C560 (size at +8, capacity at +0xc)
     int n = arr->unk08;  // src: GUESS (medium) -- current element count
@@ -459,7 +459,7 @@ hkpWorld* bhkWorld::AddEntity_14104a3c0(long long entity /* src: GUESS (medium) 
                     ((void (*)(volatile unsigned long* lock))BSReadWriteLock_LockForWrite)((volatile unsigned long*)&((bhkWorld*)lockOwner)->worldLock._writerThread);
             }
         }
-        sub_140b58e40((ahkpWorld*)world, entity);
+        hkArray_pushBack_58e40((ahkpWorld*)world, entity);
         if (world2) {
             long long lockOwner2 = (long long)world2->userData;  // src: GUESS (low)
             if (lockOwner2) {

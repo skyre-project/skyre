@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BShkFloatController;
-extern "C" float sub_140bdd230(BShkFloatController* p, void*);
+extern "C" float BShkFloatController_GetRawValue(BShkFloatController* p, void*);  // 140bdd230
 extern "C" void BSShaderUtil_SetMaterialAlpha(void* p, float f, unsigned char c);  // 141514840
 extern "C" char DAT_1418bc758[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -44,7 +44,7 @@ void BGShkMatFadeController::Sync(void** arOutput /* name src: FO4_PDB */) {
         return;
     unsigned maxFloatBits = 0x7F7FFFEE;  // src: GUESS (high) (retail 0x141867468: the "no value" float, not FLT_MAX)
     float maxFloat = *(float*)&maxFloatBits;  // src: GUESS (high) (float max bit pattern)
-    float rawValue = sub_140bdd230(this, arOutput);  // src: GUESS (medium) (callback return value)
+    float rawValue = BShkFloatController_GetRawValue(this, arOutput);  // src: GUESS (medium) (callback return value)
     if (rawValue != maxFloat || this->lastFade != maxFloat) {
         float clamped = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(rawValue), _mm_setzero_ps()), _mm_set_ss(1.0f)));  // src: GUESS (medium) (rawValue clamped to [0,1])
         if (clamped != this->lastFade) {

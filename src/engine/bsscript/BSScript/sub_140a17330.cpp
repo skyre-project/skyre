@@ -4,7 +4,7 @@
 #include "types/BGSLocAlias.h"
 #include "types/BSScript__Object.h"
 #include "global_names.h"  // global names
-extern "C" unsigned int* sub_141490780(void* variantData /* src: GUESS (low) (payload lookup on the variant) */);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* variantData /* src: GUESS (low) (payload lookup on the variant) */);  // 141490780
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
 // the type word of a script value: a raw type below 0x10, else a class pointer (low bit set: an array of that class)
@@ -30,9 +30,9 @@ extern "C" BGSLocAlias* sub_140a17330(int* variant /* src: GUESS (medium) (Papyr
     BSScript__IObjectHandlePolicy*& policy = *(BSScript__IObjectHandlePolicy**)&BSScript_Object_pHandlePolicy;
     BGSLocAlias* result = 0;
     if (((ScriptTypeInfo*)variant)->GetRawType() == 1) {
-        BSScript__Object* object = *(BSScript__Object**)sub_141490780(variant);  // src: GUESS (medium)
+        BSScript__Object* object = *(BSScript__Object**)BSScript_Variable_AsObjectReference(variant);  // src: GUESS (medium)
         if (object && policy->HandleIsType(0x8D, (uint64_t)object->GetHandle())) {
-            BSScript__Object* held = *(BSScript__Object**)sub_141490780(variant);  // src: GUESS (medium)
+            BSScript__Object* held = *(BSScript__Object**)BSScript_Variable_AsObjectReference(variant);  // src: GUESS (medium)
             if (held) {
                 uint64_t handle = (uint64_t)held->GetHandle();
                 if (policy->IsHandleLoaded(handle))

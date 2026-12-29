@@ -54,14 +54,14 @@ static_assert(sizeof(Struct_140d55680_e) == 0x20, "Struct_140d55680_e layout");
 struct Obj;
 
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* sub_140d45370(void** a1);
+extern "C" void* GHashSetBase_Clear_45370(void** a1);  // 140d45370
 extern "C" void GHashSetBase_GHashNode_GASString_GFxMovieRoot_StickyVarNode_add(void** table, void* a2, void* slot, unsigned hash);  // 140d3cfc0
 extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140d55680(Struct_140d45060* a1, void* a2, unsigned long long a3) {
     if (!a3)
-        return sub_140d45370((void**)a1);
+        return GHashSetBase_Clear_45370((void**)a1);
 
     long long n;
     if (a3 < 8) {

@@ -16,7 +16,7 @@ extern "C" unsigned long long hkpCharacterRigidBody_getRigidBody(void* a);  // 1
 extern "C" void bhkWorld_LockForWrite(void* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(void* a);  // 14104fd00
 extern "C" long long bhkCharacterController_Reset(bhkCharacterController* a);  // 141065ed0
-extern "C" unsigned char* sub_140b4b240(hkpEntity* a, void* b);
+extern "C" unsigned char* hkpEntity_isActive(hkpEntity* a, void* b);  // 140b4b240
 extern "C" void bhkCharRigidBodyController_CheckStickyCollisions(bhkCharRigidBodyController* a);  // 14109bec0
 namespace {
 struct Rel {
@@ -72,7 +72,7 @@ L_call:
     this->SetLinearVelocityImpl(&this->outVelocity);
 L_after: {
     hkpEntity* ctrlHandle = (hkpEntity*)hkpCharacterRigidBody_getRigidBody(this->charRigidBodyCharRigidObject);  // src: GUESS (low)
-    if (*sub_140b4b240(ctrlHandle, &dot))
+    if (*hkpEntity_isActive(ctrlHandle, &dot))
         bhkCharacterController_Reset(this);
 }
     bhkCharRigidBodyController_CheckStickyCollisions(this);

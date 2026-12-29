@@ -42,7 +42,7 @@ struct Opaque_1407ec1f0_candidate;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" void* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 extern "C" float sub_1404202f0();
-extern "C" NiAVObject* sub_141048140(void* p, int flag);
+extern "C" NiAVObject* bhkWorldObject_GetAVObject(void* p, int flag);  // 141048140
 
 namespace {
 struct RefGuard {
@@ -64,7 +64,7 @@ extern "C" void sub_1407ec1f0(NiAVObject* self /* src: GUESS (medium) */,
     if (!owner)
         return;
     hkpWorldObject* resolved = owner->GetBodyImpl();  // src: GUESS (low)
-    NiAVObject* node = sub_141048140(resolved, 0);  // src: GUESS (medium)
+    NiAVObject* node = bhkWorldObject_GetAVObject(resolved, 0);  // src: GUESS (medium)
     if (!node)
         return;
     unsigned handleId = ((Struct_1407ec1f0_self*)self)->unk128;  // src: GUESS (medium)
@@ -84,7 +84,7 @@ extern "C" void sub_1407ec1f0(NiAVObject* self /* src: GUESS (medium) */,
         }
     }
     resolved = owner->GetBodyImpl();
-    node = sub_141048140(resolved, 0);
+    node = bhkWorldObject_GetAVObject(resolved, 0);
     TESObjectREFR* refNode = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(node);  // src: GUESS (medium)
     if (refNode)
         _InterlockedIncrement((volatile long*)&refNode->_refCount);

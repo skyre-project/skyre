@@ -497,7 +497,7 @@ found:
 }
 
 // sub_140fda220  name: ListAppendItem  // src: GUESS (confidence: medium) (appends a node at tail of doubly-linked list, updates head, tail and count fields)
-void BSPortalGraph::sub_140fda220(void* item /* src: GUESS (high) */) {
+void BSPortalGraph::ListAppendItem(void* item /* src: GUESS (high) */) {
     SKD_FN(140fda220);
   if (item != 0) {
     LNode* node = new LNode();  // src: GUESS (high)

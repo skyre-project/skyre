@@ -314,5 +314,5 @@ extern "C" unsigned int sub_140b04330(hkbPoseMatchingGenerator* a1, hkbContext* 
     }
 
     hkbPoseMatchingGenerator_updateInternal((char*)a1, context, 0.0f);
-    return (unsigned int)(unsigned char)(a1->sub_140b018b0(context));
+    return (unsigned int)(unsigned char)(a1->Activate_018b0(context));
 }

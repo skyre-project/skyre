@@ -261,7 +261,7 @@ struct Struct_141056e80_data {
 };
 static_assert(sizeof(Struct_141056e80_data) == 0x100, "Struct_141056e80_data layout");
 }
-extern "C" void sub_141047ba0(void* self);
+extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
 extern "C" void bhkRigidBody_AddLinkedObject(char* self, bhkConstraint* obj);  // 141059220
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -286,7 +286,7 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 extern "C" char* hkpRigidBodyCinfo_ctor(char* a1);  // 140b69bd0
 extern "C" void bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* a1, char* a2);  // 1410484b0
 extern "C" int hkpRigidBody_getCinfo(char* a1, char* a2);  // 140b4cbd0
-extern "C" hkpMotion* sub_140b4d460(void* a1);
+extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(void* a1);  // 140b4d460
 extern "C" float bhkRigidBody_GetInverseMass(char* a1);  // 140b4f4b0
 extern "C" float sub_14105ca70(bhkRefObject* a1);
 extern "C" float sub_14105ca20(bhkRefObject* a1);
@@ -344,7 +344,7 @@ extern "C" float DAT_1417f423c;
 extern "C" float DAT_14333651c;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141895364;
-extern "C" char* sub_140b4c880(void* mem, void* src);
+extern "C" char* hkpRigidBody_ctor(void* mem, void* src);  // 140b4c880
 extern "C" void hkpRigidBody_setMotionType(void* obj, int mode, int a, int b);  // 140b4d3f0
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 namespace {
@@ -448,7 +448,7 @@ NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloni
         HavokCollidableRecord* node = ((bhkWorldObject*)clone)->GetCollidable();  // src: GUESS (low) (node lookup on clone)
         if (node)
             node->collisionFilterInfo = cloneFlags;
-        sub_141047ba0(clone);
+        bhkWorldObject_UpdateCFilter(clone);
     }
     if (this->constraints.size > 0) {
         do {
@@ -482,7 +482,7 @@ long long bhkRigidBody::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
                 hkpRigidBody_getCinfo((char*)refObj, (char*)((Struct_141057090_state*)state)->unk30);
                 hkReferencedObject* refObjAgain = this->referencedObject;  // src: GUESS (medium)
                 if (refObjAgain) {
-                    Struct_141057090_collision* collision = (Struct_141057090_collision*)sub_140b4d460(refObjAgain);  // src: GUESS (low)
+                    Struct_141057090_collision* collision = (Struct_141057090_collision*)hkpRigidBody_getStoredDynamicMotion(refObjAgain);  // src: GUESS (low)
                     if (collision) {
                         state->pos.x = bhkRigidBody_GetInverseMass((char*)collision);
                         *(__m128*)((Struct_141057090_state*)state)->unkC0 = *(__m128*)&collision->unkA0;
@@ -540,7 +540,7 @@ long long bhkRigidBody::Init(char* stateRecord /* src: GUESS (medium) */) {
     hkMemoryAllocator* stateAlloc = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
     hkReferencedObject* stateMem = (hkReferencedObject*)stateAlloc->blockAlloc(0x2d0);  // src: GUESS (medium)
     stateMem->memSizeAndFlags = 0x2d0;
-    hkReferencedObject* stateObj = (hkReferencedObject*)sub_140b4c880(stateMem, (char*)&((Struct_1410572a0_stateRecord*)stateRecord)->unk30);  // src: GUESS (medium)
+    hkReferencedObject* stateObj = (hkReferencedObject*)hkpRigidBody_ctor(stateMem, (char*)&((Struct_1410572a0_stateRecord*)stateRecord)->unk30);  // src: GUESS (medium)
     if (savedMode != 8) {
         ((Struct_1410572a0_stateRecord*)stateRecord)->unkFC = savedMode;
         hkpRigidBody_setMotionType(stateObj, savedMode, 1, 0);
@@ -579,7 +579,7 @@ long long bhkRigidBody::Init(char* stateRecord /* src: GUESS (medium) */) {
             if (!limited) {
                 hkReferencedObject* target = this->referencedObject;  // src: GUESS (low)
                 if (target) {
-                    Struct_1410572a0_r* r = (Struct_1410572a0_r*)sub_140b4d460(target);
+                    Struct_1410572a0_r* r = (Struct_1410572a0_r*)hkpRigidBody_getStoredDynamicMotion(target);
                     long long cls = r ? r->unkCA : ((Struct_1410572a0_target*)target)->unk21A;  // src: GUESS (low)
                     tolerance = str_Empty_11[cls];
                 }

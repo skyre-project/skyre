@@ -57,8 +57,8 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* 
 extern "C" char* BGSPackageDataTopic_GetTopicInfo(char* a, char* b, char* c, void* d);  // 140454530
 extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* a, unsigned b, void* c);  // 14045c380
 extern "C" void BGSProcessContext_SetNodeSucceeded(void* a);  // 1404965e0
-extern "C" void sub_1405ec640(char* self);
-extern "C" void sub_1405ec750(char* self);
+extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
+extern "C" void DialogueItem_FirstResponse(char* self);  // 1405ec750
 extern "C" void DialogueItem_RunResult(char* self, unsigned a, bool b);  // 1405ec7b0
 extern "C" bool Actor_GetEssential(Actor* self, bool alt);  // 140674000
 extern "C" unsigned Actor_GetCurrentProcessType(Actor* self);  // 140675520
@@ -210,10 +210,10 @@ void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
             (Actor_GetEssential(actor, true) && (actor->actorState1.lifeState & 0x1E00000) == 0xE00000)) {
             DialogueItem* dialogueItem = procedureBody->CreateDialogueItem(actor, rbx, procedure, nullptr, nullptr);  // src: GUESS (confidence: high)
             if (dialogueItem) {
-                sub_1405ec750((char*)dialogueItem);
+                DialogueItem_FirstResponse((char*)dialogueItem);
                 DialogueItem_RunResult((char*)dialogueItem, 0, false);
                 DialogueItem_RunResult((char*)dialogueItem, 1, false);
-                sub_1405ec640((char*)dialogueItem);
+                DialogueItem_dtor((char*)dialogueItem);
                 operator_delete_sized(dialogueItem, 0x48);
             }
         } else {

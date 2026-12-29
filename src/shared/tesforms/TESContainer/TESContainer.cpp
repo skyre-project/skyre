@@ -476,7 +476,7 @@ void* TESContainer::AddObject_1401e0450(char* key /* src: GUESS (medium) */, int
         if (entryChild) {
             if (!subKey)
                 continue;
-            keysMatch = !entryChild->sub_140155ea0(subKey);
+            keysMatch = !entryChild->Compare(subKey);
         } else {
             keysMatch = (subKey == 0);
         }

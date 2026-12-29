@@ -39,7 +39,7 @@ struct PairArg {
 
 // sub_1405e9f70  name: TESAudio::ScriptedMusicState::Add  // src: FO4_PDB (?Add@ScriptedMusicState@TESAudio@@QEAAXPEAVBGSMusicType@@@Z, matched within its source file (tools: small pool), confidence: medium: score 16.2, gap 9.7)
 // sub_1405e9f70: BSTArray insert of a2 at a1+0x10 (via sub_140ce0a20), then virtual dispatch on DAT_1431a57a0 +8.
-__int64 TESAudio__ScriptedMusicState::sub_1405e9f70(BGSMusicType* item /* src: GUESS (low) */) {
+__int64 TESAudio__ScriptedMusicState::Add(BGSMusicType* item /* src: GUESS (low) */) {
     SKD_FN(1405e9f70);
     try {
         Struct_1405e9f70_arrayField* arrayField = (Struct_1405e9f70_arrayField*)&this->musicTypeCapacity;  // src: GUESS (low) (BSTArray block at this+0x10)

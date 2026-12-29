@@ -46,7 +46,7 @@ static_assert(offsetof(ActionEnvironment, callStack) == 0x100 && offsetof(Action
 using ReservePages = void(gfx::ArrayData* array, const void* heapOwner, size_t capacity);
 }  // namespace
 
-extern "C" ReservePages GArrayDataBase_GASPagedStack_Page_GAllocatorLH_GArrayDefaultPolicy_Reserve, sub_140d173e0;  // of the two arrays of pages
+extern "C" ReservePages GArrayDataBase_GASPagedStack_Page_GAllocatorLH_GArrayDefaultPolicy_Reserve, GArrayDataBase_Reserve;  // of the two arrays of pages
 extern "C" char vtbl_141a2b968[];  // GASEnvironment
 
 static __forceinline void Clear(gfx::ArrayData* array) {
@@ -97,7 +97,7 @@ extern "C" ActionEnvironment* sub_140d59c80(ActionEnvironment* self) {
     self->target = nullptr;
     self->strings.globalContext = nullptr;
     self->strings.swfVersion = 0;
-    InitStack(&self->callStack, sub_140d173e0);
+    InitStack(&self->callStack, GArrayDataBase_Reserve);
     *self->callStack.current = nullptr;
     self->actionLogger = nullptr;
     Clear(&self->tryBlocks);

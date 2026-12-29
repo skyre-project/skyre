@@ -133,7 +133,7 @@ struct HdrGuard {
     }
 };
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char DAT_1431e7738[];
 extern "C" char DAT_1431e7740[];
@@ -167,14 +167,14 @@ struct RelGuard {
 };
 }
 extern "C" char DAT_141914aa8[];
-extern "C" void sub_14024a510(void** self);
+extern "C" void MiscStatManager_VisitStats(void** self);  // 14024a510
 extern "C" unsigned int GetGlobal_4a670();  // 14024a670
 extern "C" long long DAT_1431e0b30;
 extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* buf, const char* s, unsigned flags);  // 140639b90
 extern "C" unsigned int DAT_14369a278;
 extern "C" void TutorialMenu_SaveGame(BGSSaveGameBuffer*);  // 1409873a0
 extern "C" void JournalMenu_SaveLastTab(BGSSaveGameBuffer*);  // 1409a2950
-extern "C" void sub_1409a3a80(BGSSaveGameBuffer*);
+extern "C" void Journal_StatsTab_SaveGame(BGSSaveGameBuffer*);  // 1409a3a80
 extern "C" void* JournalMenu_SaveGame(BGSSaveGameBuffer*);  // 1409ad0e0
 extern "C" void* sub_140931940(void*, void*);
 extern "C" void* DAT_143245338;
@@ -318,7 +318,7 @@ unsigned long BGSSaveGameBuffer::sub_140442410() {
             this->SaveDataEndian(&item->unk10, 4);
             handle = item->unk00;
             smartPtr = 0;
-            sub_14018ff80(&handle, (char**)&smartPtr);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&smartPtr);
             ref = smartPtr;
             this->WriteTag3((unsigned long long)smartPtr);
             if (ref) {
@@ -445,7 +445,7 @@ void BGSSaveGameBuffer::SaveFormID(unsigned* handle /* src: GUESS (medium) */, u
 
 // sub_14078bf40  name: `anonymous namespace'::ConditionedSaveGameArray  // src: LE_MAP (?ConditionedSaveGameArray@?A0x0fff56be@@YAXPAVBGSSaveGameBuffer@@AAV?$BSTArray@V?$NiPointer@VBSTempEffect@@@@VBSTArrayHeapAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14078bf40: count matching array elements, emit count, then emit each matching element's value via vfuncs.
-long long BGSSaveGameBuffer::sub_14078bf40(Opaque_14078bf40_container__p* container__p /* src: GUESS (low) */) {
+long long BGSSaveGameBuffer::ConditionedSaveGameArray(Opaque_14078bf40_container__p* container__p /* src: GUESS (low) */) {
     clib::BSTArray<void>* container = (clib::BSTArray<void>*)container__p;
     SKD_FN(14078bf40);
     unsigned matchCount = 0;  // src: GUESS (medium)
@@ -485,7 +485,7 @@ long long BGSSaveGameBuffer::sub_14078bf40(Opaque_14078bf40_container__p* contai
 
 // sub_1407d9c60  name: BGSAnimationSystemUtils::GlobalSaveGame  // src: LE_MAP (?GlobalSaveGame@BGSAnimationSystemUtils@@YAXPAVBGSSaveGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 8.7)
 // sub_1407d9c60: sets a bool from DAT_1431e0b30 != 0 and forwards it with flags to sub_140639f00 (returns its result).
-void* BGSSaveGameBuffer::sub_1407d9c60() {
+void* BGSSaveGameBuffer::GlobalSaveGame() {
     SKD_FN(1407d9c60);
     bool flag;  // src: GUESS (medium)
     flag = g_pAnimationFileManagerSingleton != 0;

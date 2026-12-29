@@ -80,7 +80,7 @@ typedef void* (*CreateAgentFn)(CdBody* a, void* b, void* input, void* mgr);
 // dispatcher's agent2 table -- the predictive table (+0x6b0) when input +0x28 asks for predictive agents, else the
 // plain one (+0x2b0), 32 columns per row -- index the create function (dispatcher + 0xab0 + type * 0x28).
 // The child agent goes to +0x18, +0x20 is cleared.
-char* hkpBvAgent::sub_140c7b510(char* bodyA, char* bodyB, char* input, void* mgr) {
+char* hkpBvAgent::ctor(char* bodyA, char* bodyB, char* input, void* mgr) {
     SKD_FN(140c7b510);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
     *(void**)this = vtbl_141a19b38;

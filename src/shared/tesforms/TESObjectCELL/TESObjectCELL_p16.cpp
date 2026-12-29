@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1402c31f0_lock) == 0x8, "Struct_1402c31f0_lock layou
 // Opaque_1402c1720_capturePtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c1720_capturePtr;
 extern "C" char* ExtraDataList_GetCellHfCollision(void*);  // 14016f330
-extern "C" void sub_141047f70(void*, char*, int);
+extern "C" void bhkWorldObject_SetAVObject(void*, char*, int);  // 141047f70
 extern "C" void sub_140eec430(void*);
 namespace {
 struct Ref {
@@ -158,7 +158,7 @@ void TESObjectCELL::ProcessAttachedObjects() {
     CellMopp* holder = (CellMopp*)ExtraDataList_GetCellHfCollision(&this->extraList);  // src: GUESS (low)
     if (holder) {
         for (unsigned i = 0; i < holder->rigidBodySlotCount; i++)
-            sub_141047f70(((void**)holder->rigidBodyEntries)[i], 0, 0);
+            bhkWorldObject_SetAVObject(((void**)holder->rigidBodyEntries)[i], 0, 0);
         Ref r((char*)holder);
         sub_140eec430(&r.p);
     }

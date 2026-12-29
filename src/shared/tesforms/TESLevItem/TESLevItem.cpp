@@ -35,9 +35,9 @@ extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
 extern "C" bool ContainerItemExtra_Load(char* a1, TESFile* a2);  // 140155d30
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" __int64 sub_1401e8790(char* a1);
+extern "C" __int64 LEVELED_OBJECT_dtor(char* a1);  // 1401e8790
 extern "C" void TESLeveledList_SetChanceNone(char* a, unsigned char b);  // 1401e88a0
-extern "C" char* sub_1401e8a60(char* a1, unsigned short a2, unsigned short a3, long long a4, long long a5);
+extern "C" char* TESLeveledList_AddLeveledObject(char* a1, unsigned short a2, unsigned short a3, long long a4, long long a5);  // 1401e8a60
 extern "C" void LEVELED_OBJECT_ctor(char* a1);  // 1401ea700
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
@@ -80,7 +80,7 @@ struct LeveledEntry {
         LEVELED_OBJECT_ctor((char*)this);
     }
     ~LeveledEntry() {
-        sub_1401e8790((char*)this);
+        LEVELED_OBJECT_dtor((char*)this);
     }
 };
 
@@ -207,7 +207,7 @@ bool TESLevItem::Load(TESFile* mod /* src: GUESS (high) */) {
                 lvlo.formID = _byteswap_ulong(lvlo.formID);
                 lvlo.count = _rotr16(lvlo.count, 8);
             }
-            TESLevItem_Load_plastload = ::sub_1401e8a60((char*)&static_cast<TESLeveledList&>(*this), lvlo.level, lvlo.count, lvlo.formID, 0);
+            TESLevItem_Load_plastload = ::TESLeveledList_AddLeveledObject((char*)&static_cast<TESLeveledList&>(*this), lvlo.level, lvlo.count, lvlo.formID, 0);
         } else if (subtag == 0x54434C4C) {
             unsigned char count = 0;  // src: GUESS (medium) (entry count byte)
             mod->ReadData(&count, 1);

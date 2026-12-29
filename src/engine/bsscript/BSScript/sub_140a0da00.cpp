@@ -10,7 +10,7 @@ struct SpellItem;
 
 extern "C" long long SpellItem_ctor(SpellItem* self);  // 140154fe0: SpellItem()
 extern "C" void* BSScript_Object_GetHandle(BSScript__Object* object);  // 14148e250: BSScript::Object::GetHandle
-extern "C" void** sub_141490780(unsigned int* variable);  // where a variable has its object
+extern "C" void** BSScript_Variable_AsObjectReference(unsigned int* variable);  // 141490780: where a variable has its object
 extern "C" unsigned int* BSScript_Stack_GetStackFrameVariable(void* stack, void* frame, unsigned int index, unsigned int pageHint);  // 14149e860: BSScript::Stack::GetStackFrameVariable
 extern "C" void SpellItem_SpellItem_On_ae3a0();  // 1417ae3a0: ~SpellItem for the second one, at the end of the program
 extern "C" void SpellItem_SpellItem_On_ae3b0();  // 1417ae3b0: and for the first
@@ -53,12 +53,12 @@ __forceinline unsigned int RawTypeOf(const unsigned int* variable) {
 __forceinline SpellItem* ToSpell(unsigned int* variable, SpellItem* none) {
     if (RawTypeOf(variable) != kObject)
         return none;
-    void* object = *sub_141490780(variable);
+    void* object = *BSScript_Variable_AsObjectReference(variable);
     if (!object)
         return none;
     if (!BSScript_Object_pHandlePolicy->HandleIsType(kSpellFormType, (uint64_t)BSScript_Object_GetHandle((BSScript__Object*)object)))
         return none;
-    object = *sub_141490780(variable);
+    object = *BSScript_Variable_AsObjectReference(variable);
     if (!object)
         return none;
     const uint64_t handle = (uint64_t)BSScript_Object_GetHandle((BSScript__Object*)object);

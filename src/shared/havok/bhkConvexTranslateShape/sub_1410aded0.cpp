@@ -22,11 +22,11 @@ struct Struct_1410aded0_outRecord {
 };
 static_assert(sizeof(Struct_1410aded0_outRecord) == 0x18, "Struct_1410aded0_outRecord layout");
 }
-extern "C" hkReferencedObject* sub_141083d00(bhkRefObject*, void*);
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject*, void*);  // 141083d00
 extern "C" char DAT_1419ba670[];
 // Fills out-record from this->+0x10 (node +0x30 pointer and +0x40 16-byte payload, or a constant default).
 extern "C" hkReferencedObject* sub_1410aded0(bhkRefObject* self, Struct_1410aded0_outRecord* outRecord /* src: GUESS (medium) */) {
-    sub_141083d00(self, outRecord);
+    bhkConvexShape_GetCinfo(self, outRecord);
     Struct_1410aded0_value* value = (Struct_1410aded0_value*)self->referencedObject;  // src: GUESS (low)
     if (value)
         value = (Struct_1410aded0_value*)value->unk30;

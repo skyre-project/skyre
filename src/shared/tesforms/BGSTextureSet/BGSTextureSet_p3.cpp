@@ -179,7 +179,7 @@ struct Struct_14032da00_self {
 };
 static_assert(sizeof(Struct_14032da00_self) == 0x88, "Struct_14032da00_self layout");
 }
-extern "C" void* sub_1401f3420(TESTexture* a1, const char* a2) throw(...);
+extern "C" void* TESTexture_SetTextureName(TESTexture* a1, const char* a2) throw(...);  // 1401f3420
 namespace {
 struct TagScope_14032da00 {
     unsigned old;
@@ -350,28 +350,28 @@ void BGSTextureSet::SetTexturePath_14032da00(int index, const char* str) {
     TagScope_14032da00 scope(0x65);
     switch (index) {
     case 0:
-        sub_1401f3420((TESTexture*)&self->unk10, str);
+        TESTexture_SetTextureName((TESTexture*)&self->unk10, str);
         break;
     case 1:
-        sub_1401f3420((TESTexture*)&self->unk20, str);
+        TESTexture_SetTextureName((TESTexture*)&self->unk20, str);
         break;
     case 2:
-        sub_1401f3420((TESTexture*)&self->unk40, str);
+        TESTexture_SetTextureName((TESTexture*)&self->unk40, str);
         break;
     case 3:
-        sub_1401f3420((TESTexture*)&self->unk50, str);
+        TESTexture_SetTextureName((TESTexture*)&self->unk50, str);
         break;
     case 4:
-        sub_1401f3420((TESTexture*)&self->unk60, str);
+        TESTexture_SetTextureName((TESTexture*)&self->unk60, str);
         break;
     case 5:
-        sub_1401f3420((TESTexture*)&self->unk30, str);
+        TESTexture_SetTextureName((TESTexture*)&self->unk30, str);
         break;
     case 6:
-        sub_1401f3420((TESTexture*)&self->unk70, str);
+        TESTexture_SetTextureName((TESTexture*)&self->unk70, str);
         break;
     case 7:
-        sub_1401f3420((TESTexture*)&self->unk80, str);
+        TESTexture_SetTextureName((TESTexture*)&self->unk80, str);
         break;
     default:
         break;

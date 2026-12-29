@@ -61,7 +61,7 @@ struct ScrapHeap : public IMemoryStore {
     SKD_METHOD unsigned long long* Allocate(size_t size /* src: GUESS (medium) */, unsigned long long align /* src: GUESS (medium) */); // sub_140cdf660
     SKD_METHOD void Clean();                            // sub_140cdfe20
     SKD_METHOD void InsertFreeBlock(unsigned long long* node /* src: GUESS (medium) (freed block being inserted) */); // sub_140cdff40
-    SKD_METHOD void sub_140fdf4e0(unsigned int param_2, long long points /* src: GUESS (low) */, unsigned int* hullCount /* src: GUESS (medium) */, long long hullLinks /* src: GUESS (medium) */, unsigned int edgeStart /* src: GUESS (low) */, unsigned int edgeEnd /* src: GUESS (low) */, float* line /* src: GUESS (medium) */, unsigned int* pointCount /* src: GUESS (medium) */, unsigned int* pointIdx /* src: GUESS (medium) */); // sub_140fdf4e0
+    SKD_METHOD void QuickHull2D(unsigned int param_2, long long points /* src: GUESS (low) */, unsigned int* hullCount /* src: GUESS (medium) */, long long hullLinks /* src: GUESS (medium) */, unsigned int edgeStart /* src: GUESS (low) */, unsigned int edgeEnd /* src: GUESS (low) */, float* line /* src: GUESS (medium) */, unsigned int* pointCount /* src: GUESS (medium) */, unsigned int* pointIdx /* src: GUESS (medium) */); // sub_140fdf4e0
     SKD_METHOD char* GetSuccessor(unsigned long long* blk /* src: GUESS (high) */); // sub_140cdff10
     SKD_METHOD void RemoveFreeBlock(void* b__p);        // sub_140ce0040
 };

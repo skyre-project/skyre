@@ -72,7 +72,7 @@ extern "C" void CombatPathingSearchPolicyStandard_SaveGame(void* a, BGSSaveGameB
 extern "C" void CombatPathT_Save(void* a, BGSSaveGameBuffer* b);  // 1408dbf70
 extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* a, void* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void* a);  // 1407abb00
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" void CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408e45b0
 extern "C" void CombatPathDestinationRef_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408dbfe0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0

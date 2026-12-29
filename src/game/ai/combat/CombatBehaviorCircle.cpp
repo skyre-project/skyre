@@ -304,7 +304,7 @@ struct BGSLoadGameBuffer;
 namespace {
 }
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
 namespace {
@@ -467,7 +467,7 @@ __int64 CombatBehaviorCircle::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
     SKD_FN(140885450);
     CombatBehaviorCircle* self /* src: GUESS (medium) */ = this;
     AITimer_LoadGame(&self->checkPathTimer.startTime, stream);
-    __int64 newPtr = (__int64)sub_140855090(stream);  // src: GUESS (medium)
+    __int64 newPtr = (__int64)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldPtr = (volatile long*)self->path;  // src: GUESS (medium)
     if ((long long)self->path != newPtr) {
         if (newPtr)

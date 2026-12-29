@@ -45,7 +45,7 @@ extern "C" void* BaseExtraList_GetExtraByType_0x8e(char* a);  // 1401648b0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" const char* TESForm_GetFullName(TESForm* form);  // 1401e8460
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
-extern "C" bool sub_1402286c0(char* self, unsigned char x);
+extern "C" bool InventoryEntryData_HasExtra(char* self, unsigned char x);  // 1402286c0
 extern "C" unsigned int ItemChange_GetSoulLevel(void** a1);  // 140228b40
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
@@ -176,8 +176,8 @@ got_ref_name:
 
                     unsigned int formId = item->formID;
                     ConsoleLog* con = (ConsoleLog*)g_pConsoleLog;
-                    const char* wornLeftStr = sub_1402286c0((char*)entry, 0x17) ? " - Worn Left" : &str_Empty_19;
-                    const char* wornStr = sub_1402286c0((char*)entry, 0x16) ? " - Worn" : &str_Empty_19;
+                    const char* wornLeftStr = InventoryEntryData_HasExtra((char*)entry, 0x17) ? " - Worn Left" : &str_Empty_19;
+                    const char* wornStr = InventoryEntryData_HasExtra((char*)entry, 0x16) ? " - Worn" : &str_Empty_19;
                     unsigned int itemCount = InventoryEntryData_GetCountDelta((char*)entry);
                     ConsoleLog_PrintLine(
                         con,
@@ -222,8 +222,8 @@ got_ref_name:
 
                         unsigned int formId = item->formID;
                         ConsoleLog* con = (ConsoleLog*)g_pConsoleLog;
-                        const char* wornLeftStr = sub_1402286c0((char*)entry, 0x17) ? " - Worn Left" : &str_Empty_19;
-                        const char* wornStr = sub_1402286c0((char*)entry, 0x16) ? " - Worn" : &str_Empty_19;
+                        const char* wornLeftStr = InventoryEntryData_HasExtra((char*)entry, 0x17) ? " - Worn Left" : &str_Empty_19;
+                        const char* wornStr = InventoryEntryData_HasExtra((char*)entry, 0x16) ? " - Worn" : &str_Empty_19;
                         unsigned int itemCount = InventoryEntryData_GetCountDelta((char*)entry);
                         ConsoleLog_PrintLine(
                             con,

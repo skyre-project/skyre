@@ -54,7 +54,7 @@ struct CombatTrackTargetAimController : public CombatAimController {
     SKD_METHOD void* Clone_14080ae40();                 // sub_14080ae40
     SKD_METHOD void Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_14080af40
     SKD_METHOD void Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_14080afa0
-    SKD_METHOD CombatTrackTargetAimController* sub_14080d500(unsigned int flags /* src: GUESS (high) */) noexcept; // sub_14080d500
+    SKD_METHOD CombatTrackTargetAimController* dtor(unsigned int flags /* src: GUESS (high) */) noexcept; // sub_14080d500
     SKD_METHOD unsigned GetObjectType_14080dc00();      // sub_14080dc00
 };
 

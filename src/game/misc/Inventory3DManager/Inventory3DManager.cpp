@@ -211,7 +211,7 @@ extern "C" IOManager* DAT_14331f570;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" void BaseExtraList_RemoveAll(char* self, unsigned char flag);  // 140156a90
 extern "C" unsigned long long IOManager_TryCancelTask(long long* param_1, long long* param_2, void* param_3);  // 140fc2f60
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" UserEvents* DAT_1432048d0;
 extern "C" void* DAT_143204b30;
 extern "C" float DAT_1420bae68;
@@ -314,10 +314,10 @@ struct Struct_14093eb20_req {
 };
 static_assert(sizeof(Struct_14093eb20_req) == 0x20, "Struct_14093eb20_req layout");
 }
-extern "C" BGSMenuDisplayObject* BGSMenuDisplayObject_GetFormAsMenuDisplayObject(TESForm* p);
-extern "C" void UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager* rcx, NiNode* rdx, int r8);
+extern "C" BGSMenuDisplayObject* BGSMenuDisplayObject_GetFormAsMenuDisplayObject(TESForm* p);  // 1401d90d0
+extern "C" void UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager* rcx, NiNode* rdx, int r8);  // 14098ac60
 extern "C" unsigned long sub_140eec430(void* p);
-extern "C" void ExtraDataList_LockedReset(void* self, unsigned char b);
+extern "C" void ExtraDataList_LockedReset(void* self, unsigned char b);  // 140242020
 namespace {
 // Struct_14093e6b0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093e6b0_base {
@@ -676,7 +676,7 @@ bool Inventory3DManager::IsObjectDisplayable(int* obj /* src: GUESS (low) */) {
         if (*(long long*)vtblObj == (long long)globals->rotate.data)
             return true;
         // MenuBase::IsGamepadActive gates the second check
-        if (obj[3] == 1 && !sub_140cf97b0((char*)g_Main_ctor_ptr))
+        if (obj[3] == 1 && !BSInputManager_QUsingGamepad((char*)g_Main_ctor_ptr))
             return true;
     }
     return result;

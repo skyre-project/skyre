@@ -150,7 +150,7 @@ struct ListenerPair {
 
 // sub_140b66080  name: hkpCachingShapePhantom::hkpCachingShapePhantom  // src: EXE (RTTI hkpCachingShapePhantom; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140b66080: hkpCachingShapePhantom ctor (base init, vtable, cache fields zeroed, store a4 at +0x4c)
-char* hkpCachingShapePhantom::sub_140b66080(void* a2, char* a3, int flag) {
+char* hkpCachingShapePhantom::ctor(void* a2, char* a3, int flag) {
     SKD_FN(140b66080);
     hkpShapePhantom_ctor((hkpShapePhantom*)this, (hkpShape*)a2, (const clib::hkTransformf*)a3);
     *(void**)this = (void*)DAT_1419f4688;

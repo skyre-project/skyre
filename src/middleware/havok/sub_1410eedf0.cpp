@@ -28,7 +28,7 @@ struct CompoundBox {
 };
 }
 
-extern "C" long long sub_140c3abd0(void* a1, char* a2);
+extern "C" long long hkpConvexVerticesShape_getOriginalVertices(void* a1, char* a2);  // 140c3abd0
 extern "C" char* hkpConvexVerticesShape_GetPlaneEquationsAddress(void* a);  // 140c3ac90
 extern "C" void hkInplaceArray_8_byte_item_128_ctor(void* a1);  // 141117bc0
 extern "C" void hkGeomConvexHullBuilder_generateConvexHull(__m128* a1, int a2, char* a3, ArrData* a4, int a5);  // 141118490
@@ -45,7 +45,7 @@ extern "C" __int64 sub_1410eedf0(Opaque_1410eedf0_a1* a1) {
     arr2.data = nullptr;
     arr2.size = 0;
 
-    sub_140c3abd0(a1, (char*)&arr2);
+    hkpConvexVerticesShape_getOriginalVertices(a1, (char*)&arr2);
     char* v2 = hkpConvexVerticesShape_GetPlaneEquationsAddress(a1);
 
     arr1.data = nullptr;

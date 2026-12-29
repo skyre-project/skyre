@@ -53,7 +53,7 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" void* TESAttackDamageForm_ctor(char* a);  // 1401df080
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" TESTexture* TESTexture_ctor(char* self);  // 1401f2950
 extern "C" void* sub_140305f40(char* a);
 extern "C" char DAT_14182ac68[];
@@ -156,7 +156,7 @@ TESWaterForm* TESWaterForm::Construct() {
         self->TESForm::Construct();
         TESFullName* fullName = &static_cast<TESFullName&>(*self);  // src: GUESS (medium) TESFullName subobject at +0x20
         *(void**)fullName = vtbl_1417e1430;
-        sub_14020d030(&fullName->fullName);
+        BGSLocalizedString_ctor(&fullName->fullName);
         TESAttackDamageForm_ctor((char*)&static_cast<TESAttackDamageForm&>(*self));
         *(void**)self = vtbl_14182ac68;
         *(void**)fullName = vtbl_14182ae48;

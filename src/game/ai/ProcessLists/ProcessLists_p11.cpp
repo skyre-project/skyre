@@ -89,7 +89,7 @@ struct Struct_14077d350_cached {
 static_assert(sizeof(Struct_14077d350_cached) == 0x10, "Struct_14077d350_cached layout");
 }
 extern "C" long long TESForm_SetInGameFormFlags(void* self, unsigned short mask, bool set);  // 1401e6b60
-extern "C" char sub_1402410c0(char* self, unsigned a);
+extern "C" char ExtraDataList_HasExtra(char* self, unsigned a);  // 1402410c0
 extern "C" bool TESObjectREFR_GetEditorDead(TESForm* a);  // 1402e3c90
 extern "C" bool TESObjectREFR_GetQuestObject(char* a);  // 1402e5a50
 extern "C" char* TESObjectREFR_GetEnableStateChildList(char* a);  // 1403033d0
@@ -310,7 +310,7 @@ void ProcessLists::DisableExcessDeadActors(float deltaTime /* src: GUESS (medium
                             !TESObjectREFR_GetQuestObject((char*)refr) &&
                             !refr->HasQuestObject() &&
                             ((((Struct_14077d350_refr*)(Actor_GetActorBase((char*)refr)))->unk38 >> 5) & 1) == 0 &&
-                            !sub_1402410c0((char*)&refr->extraList, 0x88) &&
+                            !ExtraDataList_HasExtra((char*)&refr->extraList, 0x88) &&
                             !TESObjectREFR_GetEditorDead(refr)) {
                             if (AIProcess_GetGreetingTimer(currentProcess) < 0.0f) {
                                 Struct_14077d350_cached* cached;  // src: GUESS (low) // cached lookup result

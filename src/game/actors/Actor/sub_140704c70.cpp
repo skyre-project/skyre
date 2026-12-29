@@ -425,7 +425,7 @@ extern "C" char* Actor_FindClosestLandingZone(TESObjectREFR* actor, char* a2, bo
 extern "C" void AIProcess_ProcessTravel(char* p1, Actor* p2, unsigned char p3, unsigned char p4, int p5, unsigned char p6);  // 1406e9fd0
 extern "C" void AIProcess_ProcessWander_High(char* p1, Actor* p2, void* p3, float p4);  // 140718dd0
 extern "C" void AIProcess_ProcessActivate_High(char* self, Actor* actor, bool flag);  // 14070dce0
-extern "C" void sub_140717750(char* a1, TESObjectREFR* a2);
+extern "C" void AIProcess_ProcessAcquire_High(char* a1, TESObjectREFR* a2);  // 140717750
 extern "C" void AIProcess_ProcessSleep_High(char* a1, Actor* a2);  // 1407199e0
 extern "C" void AIProcess_ProcessEat_High(char* a1, Actor* a2, long long a3);  // 1407135d0
 extern "C" void AIProcess_ProcessFollow(char* p1, Actor* p2, unsigned char p3, int p4, unsigned char p5);  // 1406e9cd0
@@ -979,7 +979,7 @@ L19f: {
         case 0x0: AIProcess_ProcessTravel(self, actor, doE84, 1, -1, 0); break;
         case 0x1: AIProcess_ProcessWander_High(self, actor, 0, -1.0f); break;
         case 0x2: AIProcess_ProcessActivate_High(self, actor, true); break;
-        case 0x3: sub_140717750(self, actor); break;
+        case 0x3: AIProcess_ProcessAcquire_High(self, actor); break;
         case 0x4: AIProcess_ProcessSleep_High(self, actor); break;
         case 0x5: AIProcess_ProcessEat_High(self, actor, 0); break;
         case 0x6: AIProcess_ProcessFollow(self, actor, 1, -1, 0); break;

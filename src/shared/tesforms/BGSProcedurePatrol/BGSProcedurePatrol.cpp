@@ -377,7 +377,7 @@ extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
 extern "C" bool Actor_DidPathingFail(void* self);  // 1406a69e0
 extern "C" unsigned short AIProcess_CalculateMoveMode(long long param_1, long long* param_2, float param_3, float param_4, float param_5, char param_6, char param_7);  // 1406f59a0
-extern "C" PackageProcedureNodeState* sub_1407220d0(AIProcess* self);
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* self);  // 1407220d0
 extern "C" bool PatrolActorPackageData_SetNextReferenceForPatrol(__int64 a1, bool a2, bool a3);  // 1407bc2c0
 extern "C" float DAT_1417ff7dc;
 extern "C" float DAT_141b5be68;
@@ -498,7 +498,7 @@ extern "C" float Actor_GetCurrentSpeed(char* a1);  // 140685d70
 extern "C" PathingLockData* PathingLockData_ctor_e2480(char* self, unsigned* idp, unsigned char flag);  // 1404e2480
 extern "C" void* Pathing_MakePathingLocation_d71a0(char* self, char* out, Actor* key);  // 1404d71a0
 extern "C" void* Pathing_MakePathingLocation(char* a, char* b, char* c);  // 1404d7280
-extern "C" float sub_1404d9a50(char* unused, char* start, char* goal, float cost, char* cb, unsigned flags);
+extern "C" float Pathing_BuildTeleportDoorPath(char* unused, char* start, char* goal, float cost, char* cb, unsigned flags);  // 1404d9a50
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" void PathingLockData_dtor(char* s);  // 1404e2550
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
@@ -563,7 +563,7 @@ typedef unsigned long long u64;
 extern "C" char BGSAIOperationsMeter_CheckPermissionForPathing(unsigned int* a1);  // 1404478e0
 extern "C" void BGSAIOperationsMeter_LogPathing(char* a);  // 140447920
 extern "C" __m128 BGSPatrolUtils_GetWaitTimeForPatrolPoint(char* a1);  // 14047c560
-extern "C" unsigned int sub_1406ff0e0(void* self);
+extern "C" unsigned int AIProcess_GetCurrentHeadTrackType(void* self);  // 1406ff0e0
 extern "C" float DAT_141b5be44;
 extern "C" void* DAT_1431df268;
 extern "C" char* DAT_1431e7768;
@@ -624,8 +624,8 @@ struct Struct_14047ac50_refCounted {
 static_assert(sizeof(Struct_14047ac50_refCounted) == 0x30, "Struct_14047ac50_refCounted layout");
 }
 extern "C" float AIProcess_GetTimeDelta(AIProcess* a);  // 1406e8300
-extern "C" float sub_14047b250(BGSProcedurePatrol* a1, char** a2, bool b, float f);
-extern "C" float sub_14047b5c0(BGSProcedurePatrol* a1, char** a2, bool b, float f);
+extern "C" float BGSProcedurePatrol_TravelingToNextRefLow(BGSProcedurePatrol* a1, char** a2, bool b, float f);  // 14047b250
+extern "C" float BGSProcedurePatrol_AtRefLow(BGSProcedurePatrol* a1, char** a2, bool b, float f);  // 14047b5c0
 namespace {
 // Struct_140479880_DAT_1431eae18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140479880_DAT_1431eae18 {
@@ -1160,7 +1160,7 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
     HandleObjGuard objGuard(hPtr);
 
     if (objGuard.p) {
-        PackageProcedureNodeState* pInfo = sub_1407220d0(pkgHandle);
+        PackageProcedureNodeState* pInfo = AIProcess_GetActorPackage(pkgHandle);
         bool bDistOk = false;
         float dist = 0.0f;
         int code;
@@ -1368,7 +1368,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** a2 /* src: GUESS (low) */
         if (cont) {
             unsigned code = 0x41;
             bool flag = false;
-            if ((((PackageProcedureNodeState*)(sub_1407220d0(proc)))->stateId >> 0xd) & 1) {
+            if ((((PackageProcedureNodeState*)(AIProcess_GetActorPackage(proc)))->stateId >> 0xd) & 1) {
                 float d = actor->GetDistanceSqFromReference(target, false, false);
                 flag = d > 4096.0f;
                 if (flag) {
@@ -1391,7 +1391,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** a2 /* src: GUESS (low) */
                     PathingLockData_ctor_e2480(lock, ((Actor*)actor)->GetActorHandle(&idbuf), 1);
                     Pathing_MakePathingLocation_d71a0(Pathing_pInstance, startPos, actor);
                     Pathing_MakePathingLocation(Pathing_pInstance, goalPos, (char*)target);
-                    dist = sub_1404d9a50(Pathing_pInstance, startPos, goalPos, 4096.0f, lock, 0);
+                    dist = Pathing_BuildTeleportDoorPath(Pathing_pInstance, startPos, goalPos, 4096.0f, lock, 0);
                     BSPathingLocation_dtor_b6ab0(goalPos);
                     BSPathingLocation_dtor_b6ab0(startPos);
                     PathingLockData_dtor(lock);
@@ -1700,7 +1700,7 @@ __forceinline bool SetHeadingAtMarker(Actor* actor, PathingRequest* request, TES
     const unsigned char kIdleMarker = 0x2F;  // src: COMMONLIB (FormType)
     const float kRadiansPerDegree = kFloat_0p01745329;
     const TESForm* const base = (const TESForm*)place->data.objectReference;
-    const bool looksAtNothing = sub_1406ff0e0(actor->currentProcess) == 0;
+    const bool looksAtNothing = AIProcess_GetCurrentHeadTrackType(actor->currentProcess) == 0;
     const bool isIdleMarker = base->formType == kIdleMarker;
     const bool isHeadingMarker = !isIdleMarker && (const void*)base == pXMarkerHeading;
     if (looksAtNothing && (isIdleMarker || isHeadingMarker)) {
@@ -1862,10 +1862,10 @@ char BGSProcedurePatrol::ProcessLow(Struct_1404797c0* ctx /* src: GUESS (low) */
                 ((void (*)(char*, char**))(*(BGSProcedurePatrol_vtbl**)(this))->InitExecState)((char*)this, (char**)ctx);
             } else if (stage == 1) {
             } else if (stage == 2) {
-                remaining = ::sub_14047b250(this, (char**)ctx, flagSet, remaining);
+                remaining = ::BGSProcedurePatrol_TravelingToNextRefLow(this, (char**)ctx, flagSet, remaining);
                 continue;
             } else if (stage == 3) {
-                remaining = ::sub_14047b5c0(this, (char**)ctx, flagSet, remaining);
+                remaining = ::BGSProcedurePatrol_AtRefLow(this, (char**)ctx, flagSet, remaining);
                 continue;
             } else {
                 break;

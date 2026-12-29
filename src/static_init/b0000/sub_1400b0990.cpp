@@ -5,7 +5,7 @@
 // then the destructor stub at 0x1417a2c50 is atexit()ed.  Template family: thunks differ only in these addresses.
 #include "types/CombatPathingRequestStandard.h"
 extern "C" {
-char* sub_1404fa1b0();
+char* BSTSingletonImplicit_QInstance_fa1b0();
 void BSTScatterTable_Insert_f34a0(void* mgr, unsigned* key, void** creator, void* out);
 extern const void* G_143255938;
 extern const char vtbl_1419687d8[];
@@ -20,7 +20,7 @@ extern "C" void sub_1400b0990()
         G_143255938 = vtbl_1419687d8;
         void* creator = &G_143255938;
         char out;
-        try { BSTScatterTable_Insert_f34a0(sub_1404fa1b0() + 8, &key, &creator, &out); } catch (...) { throw; }
+        try { BSTScatterTable_Insert_f34a0(BSTSingletonImplicit_QInstance_fa1b0() + 8, &key, &creator, &out); } catch (...) { throw; }
     }
     atexit(dtor_1417a2c50);
 }

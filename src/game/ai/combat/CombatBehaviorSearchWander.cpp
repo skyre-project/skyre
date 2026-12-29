@@ -195,7 +195,7 @@ struct Struct_1408c7860_oldRef {
 };
 static_assert(sizeof(Struct_1408c7860_oldRef) == 0xC, "Struct_1408c7860_oldRef layout");
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
 // Struct_1408c77b0_obj_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408c77b0_obj::unk00; class not known)
 struct Struct_1408c77b0_obj_unk00 {
@@ -211,9 +211,9 @@ struct Struct_1408c77b0_obj {
 };
 static_assert(sizeof(Struct_1408c77b0_obj) == 0x8, "Struct_1408c77b0_obj layout");
 }
-extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (medium) */);
-extern "C" void CombatBehaviorThread_SetStatus(void* thread /* src: GUESS (medium) */, void* flag /* src: GUESS (low) */);
-extern "C" void CombatPath_Update(void* nodeObj /* src: GUESS (medium) */);
+extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (medium) */);  // 140872fa0
+extern "C" void CombatBehaviorThread_SetStatus(void* thread /* src: GUESS (medium) */, void* flag /* src: GUESS (low) */);  // 1408732d0
+extern "C" void CombatPath_Update(void* nodeObj /* src: GUESS (medium) */);  // 1408d8da0
 extern "C" unsigned int DAT_14369a278;
 
 // sub_1408c7430  name: CombatBehaviorSearchWander::Enter  // src: FO4_PDB (order: between 1408c7380 and 1408c8990; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 763, here 877)
@@ -286,7 +286,7 @@ void CombatBehaviorSearchWander::Enter() {
 void* CombatBehaviorSearchWander::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408c7860);
     volatile long** refSlot /* src: GUESS (medium) */ = (volatile long**)this;
-    CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_1408c7860_oldRef* oldRef = (Struct_1408c7860_oldRef*)*refSlot;  // src: GUESS (medium)
     // Refcount lives at +8 of the object; it is bumped for the new ref and dropped for the old one.
     if (*refSlot != (volatile long*)newRef) {

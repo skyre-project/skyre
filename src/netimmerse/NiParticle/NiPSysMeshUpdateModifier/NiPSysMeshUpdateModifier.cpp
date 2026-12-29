@@ -79,7 +79,7 @@ extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
 extern "C" int DAT_14331c600;
 extern "C" unsigned char DAT_1420cedf4;
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" NiAVObject* NiObject_Clone_dc920(void* self, void* x);  // 140edc920
 extern "C" __int64 sub_140ef8400(void* self, float f);
@@ -119,7 +119,7 @@ struct Map1 {
         f20 = 0;
     }
     __forceinline ~Map1() noexcept {
-        sub_14020ade0((char*)this);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)this);
     }
 };
 
@@ -176,9 +176,9 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a60ab0[];
 extern "C" void* vtbl_141a46530[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);
-extern "C" void NiPSysMeshUpdateModifier_CopyMembers(void* self, void* dst, void* cloningProcess);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
+extern "C" void NiPSysMeshUpdateModifier_CopyMembers(void* self, void* dst, void* cloningProcess);  // 140fa1510
 // 140fa1510
 namespace {
 

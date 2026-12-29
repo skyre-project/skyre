@@ -96,7 +96,7 @@ struct Struct_140258c00_cursor {
 };
 static_assert(sizeof(Struct_140258c00_cursor) == 0x10, "Struct_140258c00_cursor layout");
 }
-extern "C" char sub_140258c00(Struct_140258c00_list* list /* src: GUESS (medium) */, TESRegionGrassObject* target /* src: GUESS (medium) */, unsigned char skipFilter /* src: GUESS (low) */, unsigned char useFilter /* src: GUESS (low) */);
+extern "C" char TESRegionObjectList_IsInListTOL(Struct_140258c00_list* list /* src: GUESS (medium) */, TESRegionGrassObject* target /* src: GUESS (medium) */, unsigned char skipFilter /* src: GUESS (low) */, unsigned char useFilter /* src: GUESS (low) */);
 extern "C" void* RTDynamicCast_a97da(void* obj, long edx, void* from, void* to, int flag);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e2358[];
@@ -367,7 +367,7 @@ char TESRegionObjectList::IsInListTOL(TESRegionGrassObject* target /* src: GUESS
              (*(void* (**)(void*))((Struct_140258c00_unk00*)node->unk00)->unk10)(node) &&
              (node = (Struct_140258c00_cursor*)cursor->unk00) &&
              RTDynamicCast_a97da(node->unk08, 0, TESForm_TypeDescriptor, TESLandTexture_TypeDescriptor, 0))) {
-            if (sub_140258c00(((Struct_140258c00_unk00_2*)cursor->unk00)->unk40, target, skipFilter, useFilter))  // src: GUESS (low)
+            if (TESRegionObjectList_IsInListTOL(((Struct_140258c00_unk00_2*)cursor->unk00)->unk40, target, skipFilter, useFilter))  // src: GUESS (low)
                 return 1;
         }
         cursor = cursor->unk08;

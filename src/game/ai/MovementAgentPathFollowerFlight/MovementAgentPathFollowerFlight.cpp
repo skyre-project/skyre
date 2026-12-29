@@ -212,7 +212,7 @@ struct LockGuard_141228580 {
     }
 };
 }
-extern "C" float sub_141574900(void* a1);
+extern "C" float BSBezierCurve_QApproximateLength(void* a1);  // 141574900
 struct MovementAgentPathFollowerStandard;
 extern "C" void MovementAgentPathFollowerFlight_GetPositionAtDistance(void* curve, float distance, void* outPos);  // 141574750
 extern "C" unsigned BSPathingSolution_ComputeApproxLocationForDistance(MovementAgentPathFollowerStandard* self, float pathT, float arcLen, float* outParam, int* outPoint);  // 1411d9670
@@ -305,8 +305,8 @@ static_assert(sizeof(Struct_141228eb0_out) == 0x14, "Struct_141228eb0_out layout
 namespace {
 struct Vec3 { float x, y, z; };
 }
-extern "C" float IMovementState_NormalizeSpeed(void* self, float dt);
-extern "C" float atan2f_a996c(float y, float x);
+extern "C" float IMovementState_NormalizeSpeed(void* self, float dt);  // 1411d6a50
+extern "C" float atan2f_a996c(float y, float x);  // 1415a996c
 namespace {
 // Struct_141229100_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141229100_vtbl {
@@ -356,13 +356,13 @@ struct Struct_141229100_pathData {
 };
 static_assert(sizeof(Struct_141229100_pathData) == 0x88, "Struct_141229100_pathData layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" unsigned* BSPathingLocation_ctor_b6810(unsigned* self, unsigned* key, char** ref);
-extern "C" void BSPathingLocation_dtor_b6ab0(void* self);
-extern "C" char* BSPathingLocation_GetCell(char* a);
-extern "C" float IMovementState_DenormalizeSpeed(void** obj, float scale);
-extern "C" void MovementUtils_ComputeHeadingFromVector(char* a);
-extern "C" float MovementUtils_ComputePitchFromVector(char* a);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" unsigned* BSPathingLocation_ctor_b6810(unsigned* self, unsigned* key, char** ref);  // 1411b6810
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
+extern "C" float IMovementState_DenormalizeSpeed(void** obj, float scale);  // 1411d6ac0
+extern "C" void MovementUtils_ComputeHeadingFromVector(char* a);  // 14120e4a0
+extern "C" float MovementUtils_ComputePitchFromVector(char* a);  // 14120e4c0
 extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_141b5bde4;
 extern "C" float DAT_141b5be28;
@@ -431,16 +431,16 @@ struct EventObj : RefObj {
 };
 
 }
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void dtor_1417b74e0(void);
 extern "C" int DAT_143351068;
 extern "C" char DAT_143351060[];
 extern "C" unsigned int DAT_14369a278;
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 #define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
 
 // sub_141227cd0  name: MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight  // src: FO4_PDB (??0MovementAgentPathFollowerFlight@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 7.0 above the next one)
@@ -595,7 +595,7 @@ unsigned int MovementAgentPathFollowerFlight::CalculateAnticipatedLocation(float
       IMovementState* target = *(IMovementState**)&((Struct_141228600_self_b*)self)[-1].unk00;  // src: GUESS (low)
       float speed = target->DoGetMovementSpeed();  // src: GUESS (low)
       float pos = speed * dt + self->unk14;  // src: GUESS (low)
-      float threshold = sub_141574900(&self->unk38);  // src: GUESS (low)
+      float threshold = BSBezierCurve_QApproximateLength(&self->unk38);  // src: GUESS (low)
       if (pos >= threshold) {
         float zero = 0.0f;  // src: GUESS (low)
         BSPathingSolution_ComputeApproxLocationForDistance((MovementAgentPathFollowerStandard*)self->unk20, (float)(unsigned int)(self->unk30 - 1),
@@ -622,7 +622,7 @@ unsigned int MovementAgentPathFollowerFlight::CalculateAnticipatedLocationAndDir
             IMovementState* owner = *(IMovementState**)&((Struct_141228700_this_b*)this)[-1].unk10; // src: GUESS (low)
             float rate = owner->DoGetMovementSpeed(); // src: GUESS (low)
             float elapsed = (rate * scale) + ((Struct_141228700_this*)this)->unk14; // src: GUESS (low)
-            float limit = sub_141574900((uint32_t*)&((MovementAgentPathFollowerFlight*)&((Struct_141228700_this_b*)this)[-1].unk00[0])->curve); // src: GUESS (low)
+            float limit = BSBezierCurve_QApproximateLength((uint32_t*)&((MovementAgentPathFollowerFlight*)&((Struct_141228700_this_b*)this)[-1].unk00[0])->curve); // src: GUESS (low)
             if (elapsed >= limit) {
                 float t = 0.0f; // src: GUESS (low)
                 BSPathingSolution_ComputeApproxLocationForDistance((MovementAgentPathFollowerStandard*)((Struct_141228700_this*)this)->unk20,
@@ -812,7 +812,7 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(float* scale /* src: GUESS (
         float delta = dt * *scale;  // src: GUESS (medium)
         float accum = delta + this->stateCurveDistanceTraveled;  // src: GUESS (medium)
         this->stateCurveDistanceTraveled = accum;
-        float threshold = ((float (*)(const void* self))sub_141574900)(&this->curve);  // src: GUESS (medium)
+        float threshold = ((float (*)(const void* self))BSBezierCurve_QApproximateLength)(&this->curve);  // src: GUESS (medium)
         if (accum >= threshold || !this->curPathNodeIndex) {
             if (this->curPathNodeIndex) {
                 int count = this->curve.size;  // src: GUESS (medium)

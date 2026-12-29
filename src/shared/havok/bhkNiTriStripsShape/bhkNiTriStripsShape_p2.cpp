@@ -18,7 +18,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a83b28[];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" unsigned long long sub_141082fb0(bhkRefObject* self, void* data);
+extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject* self, void* data);  // 141082fb0
 extern "C" void hkNiTriStripsShape_CopyShapeData(void* shape, void* data);  // 141084920
 namespace {
 
@@ -92,7 +92,7 @@ bhkSerializable* bhkNiTriStripsShape::GetOrCreateShapeData(bool* outCreated /* s
         ShapeDataBlock* blk = new ShapeDataBlock();  // src: GUESS (medium)
         *(ShapeDataBlock**)&this->serializable = blk;
         if (this->referencedObject != nullptr) {
-            sub_141082fb0(this, blk);
+            bhkShape_GetCinfo(this, blk);
             hkReferencedObject* inner = this->referencedObject;  // src: GUESS (medium)
             if (inner) {
                 hkNiTriStripsShape_CopyShapeData(inner, blk);

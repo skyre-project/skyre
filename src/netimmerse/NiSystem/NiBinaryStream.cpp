@@ -171,7 +171,7 @@ static_assert(sizeof(Struct_140eae250_obj) == 0x20, "Struct_140eae250_obj layout
 
 // sub_140541600  name: `anonymous namespace'::ReadBoundAnimData  // src: LE_MAP (?ReadBoundAnimData@?A0xdf7d7778@@YA_NAAVBSResourceNiBinaryStream@@AAV?$BSTArray@VBoundAnimationData@@VBSTArrayHeapAllocator@@@@AAV?$BSScrapArray@F@@H@Z, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 8.7)
 // sub_140541600: parses animation/keyframe tracks from a stream into scrap arrays and populates the target array
-bool NiBinaryStream::sub_140541600(char* outArr__p /* src: GUESS (medium) */, char* idArr__p /* src: GUESS (medium) */, int maxLines /* src: GUESS (medium) */) {
+bool NiBinaryStream::ReadBoundAnimData(char* outArr__p /* src: GUESS (medium) */, char* idArr__p /* src: GUESS (medium) */, int maxLines /* src: GUESS (medium) */) {
     clib::BSTArray<void>* outArr = (clib::BSTArray<void>*)outArr__p;
     clib::BSScrapArray<void>* idArr = (clib::BSScrapArray<void>*)idArr__p;
     SKD_FN(140541600);

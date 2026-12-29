@@ -35,7 +35,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self /* src: GUESS (medium) */);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* constraint /* src: GUESS (medium) */, void* refObject /* src: GUESS (low) */, void* context /* src: GUESS (low) */);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* constraint /* src: GUESS (medium) */, void* refObject /* src: GUESS (low) */, void* context /* src: GUESS (low) */);  // 141091ca0
 extern "C" unsigned int DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -51,7 +51,7 @@ struct TagScope {
 }
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* self, char* p);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141a7db48[];
 namespace {
 struct TagGuard {
@@ -141,7 +141,7 @@ void** bhkBallAndSocketConstraint::CreateRefObject(void* context /* src: GUESS (
         obj = 0;
     }
     SpinLock_Acquire();
-    sub_141091ca0(this, obj, context);  // src: GUESS (low)
+    bhkConstraint_CopyMembers(this, obj, context);  // src: GUESS (low)
     SpinLock_Release();
     return obj;  // src: GUESS (low)
 }
@@ -168,7 +168,7 @@ bhkSerializable* bhkBallAndSocketConstraint::GetCinfo(bool* isNull /* src: GUESS
         if (this->referencedObject) {
             u64 blockSerializableAddr = (u64)&block->unk08;  // src: GUESS (low)
             char* cinfoBase = blockSerializableAddr ? (char*)(blockSerializableAddr - 8) : 0;  // src: GUESS (low)
-            sub_141092320(this, cinfoBase);
+            bhkConstraint_GetCinfo(this, cinfoBase);
         }
     }
     return this->serializable;

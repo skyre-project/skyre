@@ -75,7 +75,7 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void MenuControls_RegisterHandler(MenuControls* self, MenuEventHandler* entry);  // 14095f4b0
 extern "C" void sub_14098e650(char** a1, char** a2);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" bool sub_140cf9840(char* a1);
+extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
 extern "C" bool UI_GetMenuOpen_69530(char* self, Struct_141169d20* lookupKey);  // 141169530
 extern "C" unsigned long sub_14116b270(void* a1);
 extern "C" void SendUIMessage_6eaa0(void* a1, unsigned int a2, void* a3);  // 14116eaa0
@@ -244,7 +244,7 @@ __forceinline void* MovieEvent(MenuControls* controls, InputEvent* event) {
     if (event->eventType == kButton)
         return controls->ProcessButtonEvent((ButtonEvent*)event);
     if (event->eventType == kMouseMove) {
-        if (sub_140cf9840((char*)g_Main_ctor_ptr))  // a gamepad is in use
+        if (BSInputManager_IsGamepadConnected((char*)g_Main_ctor_ptr))  // a gamepad is in use
             return nullptr;
         const TagScope tag(0x46);
         return NewMouseEvent(kMouseMoved);

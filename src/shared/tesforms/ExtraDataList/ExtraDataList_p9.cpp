@@ -206,7 +206,7 @@ struct ExtraLargeRefOwnerCellsT : BSExtraData {
     int value;
     ExtraLargeRefOwnerCellsT() : BSExtraData(ExtraLargeRefOwnerCells_vftable) {}
 };
-extern "C" void sub_14017e150(ExtraLargeRefOwnerCellsT* x /* src: GUESS (low) */, TESObjectCELL* cell /* src: GUESS (low) */);
+extern "C" void BSTArray_AddUniqueLocked_7e150(ExtraLargeRefOwnerCellsT* x /* src: GUESS (low) */, TESObjectCELL* cell /* src: GUESS (low) */);  // 14017e150
 extern "C" void* ExtraTerminalState_vftable[];
 struct ExtraTerminalStateT : BSExtraData {
     char state;
@@ -529,7 +529,7 @@ void ExtraDataList::AddLargeRefOwnerCell(TESObjectCELL* cell /* src: GUESS (high
         x = new ExtraLargeRefOwnerCellsT();
         this->Add(x);
     }
-    sub_14017e150(x, cell);
+    BSTArray_AddUniqueLocked_7e150(x, cell);
     SpinLock();
     x->value = value;
     SpinUnlock();

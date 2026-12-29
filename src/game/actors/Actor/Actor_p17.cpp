@@ -184,7 +184,7 @@ extern "C" void BSTScatterTable_u64_u64_insertOrAssign(char* a, long long* b, lo
 extern "C" float sub_140420900(Actor* a1, float a2);
 extern "C" float DAT_1420aa460;
 struct Opaque_140547910_ctx;
-extern "C" unsigned char sub_140547a50(void*, unsigned, void*, void*);
+extern "C" unsigned char AnimationSystemUtils_GetClipInfoFromEvent(void*, unsigned, void*, void*);  // 140547a50
 namespace {
 struct Ref19 {
     char* obj;  // src: GUESS (medium) refcounted object; refcount at +8
@@ -246,7 +246,7 @@ extern "C" float DAT_1417f423c;
 extern "C" float DAT_1420d1980;
 extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* p);  // 140722110
 extern "C" int hkpCharacterContext_getState(void* p);  // 140b97880
-extern "C" long long sub_140727440(long long);
+extern "C" long long AIProcess_GetHeadNode(long long);  // 140727440
 extern "C" void NiMatrix3_ToEulerAnglesZXY(void*, void*, void*, void*);  // 140edf800
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(void*);  // 140edbe70
 extern "C" char sub_140723560(long long);
@@ -543,7 +543,7 @@ static_assert(sizeof(Struct_140679330_refObj) == 0x48, "Struct_140679330_refObj 
 extern "C" bool TESFurniture_CanSitOn(TESFurniture* p);  // 14026e680
 extern "C" bool TESFurniture_CanSleepOn(TESFurniture* p);  // 14026e6a0
 extern "C" bool sub_14026e6c0(TESFurniture* p);
-extern "C" char sub_140285a30(Actor*);
+extern "C" char Actor_IsOnHorse(Actor*);  // 140285a30
 extern "C" char DAT_143244368[];
 extern "C" float DAT_14219e5f0;
 extern "C" float DAT_1420a1048;
@@ -628,7 +628,7 @@ unsigned char Actor::InvokeOnProvidedObject(void* ctx__p, unsigned id /* src: GU
     Ref19 ref;  // src: GUESS (medium) holds the fetched object until scope exit
     ref.obj = 0;
     static_cast<IAnimationGraphManagerHolder&>(*this).GetAnimationGraphManagerImpl(&ref.obj);
-    if (ref.obj != 0) result = sub_140547a50(ref.obj, id, ctx, extra);
+    if (ref.obj != 0) result = AnimationSystemUtils_GetClipInfoFromEvent(ref.obj, id, ctx, extra);
     return result;
 }
 
@@ -767,7 +767,7 @@ bool Actor::CalculateIsFacingActor(TESObjectREFR* target /* src: GUESS (medium) 
     SKD_FN(140674dc0);
     long long process = (long long)this->currentProcess;  // src: GUESS (medium)
     if (process != 0) {
-        NiAVObject* subject = (NiAVObject*)sub_140727440(process);  // src: GUESS (medium)
+        NiAVObject* subject = (NiAVObject*)AIProcess_GetHeadNode(process);  // src: GUESS (medium)
         if (subject != nullptr) {
             float delta[3];  // src: GUESS (medium)
             delta[0] = target->data.location.x - subject->world.translate.x;
@@ -1421,7 +1421,7 @@ bool Actor::IsCurrentProcessTargetOfClass(int expectedClass /* src: GUESS (mediu
 bool Actor::IsInSittingSleepingState(char force /* src: GUESS (medium) skip the veto check when set */) {
     SKD_FN(140679460);
     if (force == 0) {
-        if (sub_140285a30(this) != 0) return false;
+        if (Actor_IsOnHorse(this) != 0) return false;
     }
     uint32_t flags = this->actorState1.lifeState;  // src: GUESS (medium) raw state word at +0xc8
     if ((flags & 0x3c000) != 0) {

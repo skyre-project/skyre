@@ -56,7 +56,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void PrepareActorForSyncAnim(char* self);  // 140551e40
 extern "C" void BGSSynchronizedAnimationInstance_SetSceneGeneratorManager(char* self);  // 14054d400
 extern "C" void* ActionInput_ctor(void* self, int a2, char* a3, void* a4, char* a5);  // 1401f3a20
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" char TESActionData_Process(char* a);  // 14078db80
 extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
 extern "C" void hkReferencedObject_RemoveReference(char* obj);  // 140aa2770
@@ -402,7 +402,7 @@ unsigned char BGSSynchronizedAnimationManager::EvaluateAction(TESActionData* req
                             int pad;
                         } req;
                         ActionInput_ctor(&req, request->priority, (char*)request->target, request->action, (char*)request->source);
-                        sub_14023fea0(&req.s28);
+                        ActionOutput_ctor(&req.s28);
                         req.f58 = 0;
                         req.base[0] = vtbl_1418058f8;
                         ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)(&req.s28, (char**)&request->targetAnimEvent);

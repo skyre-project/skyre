@@ -89,8 +89,8 @@ static_assert(sizeof(Struct_140475820_entry) == 0x18, "Struct_140475820_entry la
 }
 extern "C" char DAT_1418cd490[];
 extern "C" char DAT_1418c6910[];
-extern "C" void* sub_140449860(void);
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 namespace {
 struct RcSlot {
     void** s;
@@ -135,8 +135,8 @@ void** BGSProcedureHoverExecState::Destruct() {
         char* child = (char*)((void**)this)[1];  // src: GUESS (medium) object at +0x8, released below
         if (child) {
             Opaque_140475630_key* key = (Opaque_140475630_key*)(*(void* (**)(void*))(*(char**)child + 0x98))(child);  // src: GUESS (low) key from child vcall
-            Opaque_140475630_mgr* mgr = (Opaque_140475630_mgr*)sub_140449860();  // src: GUESS (low) manager singleton lookup
-            char* ref = (char*)sub_140461a70((char*)mgr, (unsigned long long*)key);  // src: GUESS (low) resolved ref
+            Opaque_140475630_mgr* mgr = (Opaque_140475630_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) manager singleton lookup
+            char* ref = (char*)BSTFactoryManager_GetFactory((char*)mgr, (unsigned long long*)key);  // src: GUESS (low) resolved ref
             if (ref)
                 (*(void (**)(void*, void*))(*(char**)ref + 0x10))(ref, child);
         }
@@ -154,8 +154,8 @@ void BGSProcedureHoverExecState::RecycleChildren() {
     char* hoverObj = (char*)this->targetLocation;  // src: GUESS (medium)
     if (hoverObj) {
         Opaque_1404756f0_key* key = (Opaque_1404756f0_key*)(*(void* (**)(void*))(*(char**)hoverObj + 0x98))(hoverObj);  // src: GUESS (low)
-        Opaque_1404756f0_manager* manager = (Opaque_1404756f0_manager*)sub_140449860();  // src: GUESS (low)
-        char* handler = (char*)sub_140461a70((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
+        Opaque_1404756f0_manager* manager = (Opaque_1404756f0_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        char* handler = (char*)BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
         if (handler)
             (*(void (**)(void*, void*))(*(char**)handler + 0x10))(handler, hoverObj);
         this->targetLocation = 0;
@@ -195,7 +195,7 @@ void BGSProcedureHoverExecState::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (
         keyStr[0] = 0;
         src->LoadStringA_140637c30(keyStr);
         void* component = 0;  // src: GUESS (medium) (result cached into this->unk08)
-        Struct_140475820_mgr* mgr = (Struct_140475820_mgr*)sub_140449860();  // src: GUESS (low) (global manager, offsets unknown)
+        Struct_140475820_mgr* mgr = (Struct_140475820_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) (global manager, offsets unknown)
         BSCRC32_CRC_8Bytes(&hash, keyStr[0]);
         char* table = (char*)mgr->unk1A0;  // src: GUESS (low) (hash table base)
         if (table) {
@@ -248,8 +248,8 @@ BGSProcedureHoverExecState* BGSProcedureHoverExecState::DeletingDtor(unsigned in
     void* owner = this->targetLocation;  // src: GUESS (medium) object at +8 with vtable slot 0x98
     if (owner) {
         Opaque_140475b60_procKey* procKey = (Opaque_140475b60_procKey*)(*(void* (**)(void*))(*(char**)owner + 0x98))(owner);  // src: GUESS (medium) key returned by owner
-        Opaque_140475b60_manager* manager = (Opaque_140475b60_manager*)sub_140449860();  // src: GUESS (low) global lookup result
-        unsigned long long handle = sub_140461a70((char*)manager, (unsigned long long*)procKey);  // src: GUESS (low) registry handle
+        Opaque_140475b60_manager* manager = (Opaque_140475b60_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) global lookup result
+        unsigned long long handle = BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)procKey);  // src: GUESS (low) registry handle
         if (handle)
             (*(void (**)(void*, void*))(*(char**)handle + 0x10))((void*)handle, owner);
     }

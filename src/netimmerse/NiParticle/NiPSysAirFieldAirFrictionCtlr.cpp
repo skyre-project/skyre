@@ -62,7 +62,7 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a61228[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** sub_140fc0d30(void** self);
+extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 namespace {
 struct TagScope {
     unsigned* p;
@@ -115,7 +115,7 @@ void** NiPSysAirFieldAirFrictionCtlr::CreateClone(NiCloningProcess* kCloning /* 
     void** block = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium)
     void** obj;  // src: GUESS (medium)
     if (block) {
-        ::sub_140fc0d30(block);
+        ::NiPSysModifierFloatCtlr_ctor(block);
         *block = NiPSysAirFieldAirFrictionCtlr_vftable;
         obj = block;
     } else {
@@ -198,7 +198,7 @@ NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::CreateObject() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium) (allocated controller object)
     if (ctlr) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self /* src: GUESS (medium) */)) sub_140fc0d30)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
+        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self /* src: GUESS (medium) */)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
         *ctlr = NiPSysAirFieldAirFrictionCtlr_vftable;
     } else {
         ctlr = nullptr;
@@ -232,7 +232,7 @@ void** NiPSysAirFieldAirFrictionCtlr::Create() {
     void** obj = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (high)
     void** result = nullptr;  // src: GUESS (high)
     if (obj) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) sub_140fc0d30)((NiPSysModifierFloatCtlr*)obj);
+        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)obj);
         *obj = NiPSysAirFieldAirFrictionCtlr_vftable;
         result = obj;
     }

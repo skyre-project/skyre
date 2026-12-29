@@ -174,11 +174,11 @@ extern "C" void* TESIcon_ctor(void** p);  // 1401e85b0
 extern "C" void* BGSModelMaterialSwap_ctor(void* self);  // 1401ecce0
 extern "C" char* TESValueForm_ctor(char* a);  // 1401f3480
 extern "C" char* TESWeightForm_ctor(char* a);  // 1401f3700
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void TESEnchantableForm_ctor(char* a);  // 1401e1e30
 extern "C" void TESDescription_ctor(char* a);  // 1401e1200
-extern "C" void sub_1401d9150(char* a);
+extern "C" void BGSMessageIcon_ctor(char* a);  // 1401d9150
 namespace {
 struct Home {
     ~Home() {}
@@ -303,7 +303,7 @@ extern "C" void TESFileChunkBuffer_dtor(void** p) noexcept;  // 1401cec10
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
 extern "C" unsigned* BGSKeywordForm_Load(char* self, TESFile* s);  // 1401d87b0
 extern "C" void BGSMessageIcon_LoadMessageIcon(char* a, char* rec);  // 1401d9240
-extern "C" void sub_1401e12f0(char* a1, TESFile* a2);
+extern "C" void TESDescription_LoadDescriptionData(char* a1, TESFile* a2);  // 1401e12f0
 extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -432,7 +432,7 @@ __forceinline char* Mod3Obj(char* selfArg) {
     return obj;
 }
 }
-extern "C" void sub_1401d2270(char* a1, char* a2);
+extern "C" void BGSBlockBashData_InitComponent(char* a1, char* a2);  // 1401d2270
 extern "C" void* BGSBlockBashData_CopyComponent(void* a1, void* a2);  // 1401d2340
 extern "C" void BGSDestructibleObjectForm_CopyComponent(char* a1, void* a2);  // 1401d2af0
 extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, char* p2);  // 1401d2dc0
@@ -543,7 +543,7 @@ struct TagScope_14028be50 {
     ~TagScope_14028be50() { *slot = old; }
 };
 }
-extern "C" float sub_14041ec50(int a, void* p, int b);
+extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(int a, void* p, int b);  // 14041ec50
 extern "C" float crt_powf(float, float);  // 1415a98ca
 extern "C" float DAT_1420aab20;
 extern "C" float DAT_1420aab08;
@@ -566,7 +566,7 @@ extern "C" float DAT_1420a7928;
 extern "C" float DAT_1420a78e0;
 extern "C" float* DAT_14207b2a0[];
 struct TESModel;
-extern "C" TESModel* TESModel_ctor(TESModel* self);
+extern "C" TESModel* TESModel_ctor(TESModel* self);  // 1401ea8e0
 
 // sub_140288f40  name: TESObjectWEAP::TESObjectWEAP  // src: LE_MAP (??0TESObjectWEAP@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 TESObjectWEAP* TESObjectWEAP::Construct() {
@@ -574,7 +574,7 @@ TESObjectWEAP* TESObjectWEAP::Construct() {
     Home home;
     this->TESBoundObject::Construct();
     (*(void**)&static_cast<TESFullName&>(*this)) = TESFullName_vftable;
-    sub_14020d030(&this->fullName);
+    BGSLocalizedString_ctor(&this->fullName);
     BGSModelMaterialSwap_ctor(&static_cast<TESModelTextureSwap&>(*this));
     TESIcon_ctor((void**)&static_cast<TESIcon&>(*this));
     TESEnchantableForm_ctor((char*)&static_cast<TESEnchantableForm&>(*this));
@@ -584,7 +584,7 @@ TESObjectWEAP* TESObjectWEAP::Construct() {
     BGSDestructibleObjectForm_ctor((char*)&static_cast<BGSDestructibleObjectForm&>(*this));
     BGSEquipType_ctor((char*)&static_cast<BGSEquipType&>(*this));
     (*(void**)&static_cast<BGSPreloadable&>(*this)) = BGSPreloadable_vftable;
-    ::sub_1401d9150((char*)&static_cast<BGSMessageIcon&>(*this));
+    ::BGSMessageIcon_ctor((char*)&static_cast<BGSMessageIcon&>(*this));
     BGSPickupPutdownSounds_ctor((char*)&static_cast<BGSPickupPutdownSounds&>(*this));
     BGSBlockBashData_ctor((char*)&static_cast<BGSBlockBashData&>(*this));
     BGSKeywordForm_ctor((char*)&static_cast<BGSKeywordForm&>(*this));
@@ -752,7 +752,7 @@ bool TESObjectWEAP::Load(TESFile* mod) {
             ((TESForm*)this)->LoadVMData(mod);
             break;
         case 0x43534544:  // DESC
-            ::sub_1401e12f0(this ? (char*)&static_cast<TESDescription&>(*this) : 0, mod);
+            ::TESDescription_LoadDescriptionData(this ? (char*)&static_cast<TESDescription&>(*this) : 0, mod);
             break;
         case 0x41544144:  // DATA
             TESForm_LoadData((char*)this, mod, 0, 0);
@@ -1119,7 +1119,7 @@ void TESObjectWEAP::InitItemImpl() {
         TESModelTextureSwap_InitItem((char*)static_cast<TESModelTextureSwap*>(this), (char*)this);
         BGSPickupPutdownSounds_InitComponent((char*)static_cast<BGSPickupPutdownSounds*>(this), (char*)this);
         BGSEquipType_InitComponent((char*)static_cast<BGSEquipType*>(this), (char*)this);
-        ::sub_1401d2270((char*)static_cast<BGSBlockBashData*>(this), (char*)this);
+        ::BGSBlockBashData_InitComponent((char*)static_cast<BGSBlockBashData*>(this), (char*)this);
         BGSKeywordForm_InitComponent((char*)static_cast<BGSKeywordForm*>(this), (char*)this);
 
         void* scopeEffect = this->scopeArt ? ((Struct_14028b110_scopeArt*)this->scopeArt)->unk28 : nullptr;  // a TESEffectShader
@@ -1394,7 +1394,7 @@ long long TESObjectWEAP::SetNumProjectiles(unsigned int key /* src: GUESS (low) 
 // sub_14028c120 -- return (int)sub_14041ec50(0, p, 0) (float result truncated).
 int TESObjectWEAP::GetOwnerScaledWeightInt() {
     SKD_FN(14028c120);
-    float f = sub_14041ec50(0, this, 0);
+    float f = CombatFormulas_CalcWeaponDamagePerSecond(0, this, 0);
     return f;
 }
 

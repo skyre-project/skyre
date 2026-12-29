@@ -73,7 +73,7 @@ struct Tmp {
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" float Actor_GetTurningSpeed(Actor* a1);  // 140685cd0
 extern "C" float Actor_GetCurrentMovementSpeed_Process(char* a);  // 1406af0d0
-extern "C" bool sub_140cf9840(char* a1);
+extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
 extern "C" float AIProcess_GetCurrentMovementSpeed(AIProcess* a1);  // 140723330
 extern "C" float AIProcess_GetPitch(AIProcess* a1);  // 1407233d0
 extern "C" float DAT_1420b78a0;
@@ -165,7 +165,7 @@ void PlayerCharacter::UpdateMagnetism(float a2, void* a3, float* a4) {
         if (v8->formType == 0x3E)
             v7 = v8;
         if (!v7 || !v7->IsDead(false)) {
-            if (sub_140cf9840(g_Main_ctor_ptr)) {
+            if (BSInputManager_IsGamepadConnected(g_Main_ctor_ptr)) {
                 PlayerControls* v9 = PlayerControls_pInstance;
                 float c0 = NiPoint2_ZERO;
                 float c1 = g_PlayerControls_Ctor_float;

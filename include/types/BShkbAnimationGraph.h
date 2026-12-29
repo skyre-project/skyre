@@ -117,7 +117,7 @@ struct BShkbAnimationGraph : public BSIRagdollDriver, public BSIntrusiveRefCount
     SKD_METHOD void Destruct();                         // sub_140bc9cf0
     SKD_METHOD int* GetVariableSlot(long long* key /* src: GUESS (medium) */);       // sub_140bca010
     SKD_METHOD void UpdateSubsystems(void* context /* src: GUESS (low) */); // sub_140bca0d0
-    SKD_METHOD long long sub_140bca490(int tag /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, unsigned long long value /* src: GUESS (medium) */); // sub_140bca490
+    SKD_METHOD long long InsertSortedRecord(int tag /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, unsigned long long value /* src: GUESS (medium) */); // sub_140bca490
     SKD_METHOD void RemoveVariableBinding(int tag /* src: GUESS (high) */, unsigned key /* src: GUESS (high) */, unsigned long long value /* src: GUESS (high) */); // sub_140bca620
     SKD_METHOD char GetRootTransformImpl(void* arg /* src: GUESS (low) */); // sub_140bd3000
     SKD_METHOD bool SetGraphVariableBool(long long* key /* src: GUESS (medium) */, unsigned char val /* src: GUESS (medium) */); // sub_140bd3040

@@ -126,11 +126,11 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsig
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" bool sub_1411d69f0(long long* a1);
+extern "C" bool IMovementState_CanStrafe(long long* a1);  // 1411d69f0
 extern "C" float IMovementState_DenormalizeSpeed(void** obj, float scale);  // 1411d6ac0
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2);  // 14120e310
 extern "C" void MovementPlannerArbiter_ModifyTranslationForObstacles(MovementPlannerArbiter* a1, void* a2, float* a3);  // 141225d60
-extern "C" void sub_141226ed0(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7);
+extern "C" void ComputeAccelerationDeceleration_26ed0(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7);  // 141226ed0
 extern "C" void ComputeRotationSpeed(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);  // 141227060
 
 extern "C" char vtbl_1417e1408[];
@@ -386,7 +386,7 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
             void* obj10 = self->movementState;
             p1 = ((void* (*)(void*))(*(IMovementState_vtbl**)obj10)->DoGetDefaultMovementParameters)(obj10);
         }
-        sub_141226ed0(self->movementState, p1, ctx908, &ret->unk40, &ret->unk70, &ret->unk74, &ret->unk80);
+        ComputeAccelerationDeceleration_26ed0(self->movementState, p1, ctx908, &ret->unk40, &ret->unk70, &ret->unk74, &ret->unk80);
 
         void* p2 = moveParams;
         if (!p2) {
@@ -438,7 +438,7 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
             }
             MovementPlannerArbiter_ModifyTranslationForObstacles(self, ret, &rot.x);
             if (NiPoint3_INFINITY_POINT3 == out50[0] && g_ConstructElem34Range_float == out50[1] && g_ConstructElem34Range_float_2 == out50[2]) {
-                if (bFacePathVector_Pathfinding && sub_1411d69f0((long long*)self->movementState)) {
+                if (bFacePathVector_Pathfinding && IMovementState_CanStrafe((long long*)self->movementState)) {
                     out50[0] = rx;
                     out50[1] = ry;
                     out50[2] = rz;
@@ -492,7 +492,7 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
 
         IMovementState* obj10_b = self->movementState;
         MovementParameters* p1 = (MovementParameters*)obj10_b->DoGetDefaultMovementParameters();
-        sub_141226ed0(self->movementState, p1, ctx908, &ret->unk40, &ret->unk70, &ret->unk74, &ret->unk80);
+        ComputeAccelerationDeceleration_26ed0(self->movementState, p1, ctx908, &ret->unk40, &ret->unk70, &ret->unk74, &ret->unk80);
 
         IMovementState* obj10_c = self->movementState;
         MovementParameters* p2 = (MovementParameters*)obj10_c->DoGetDefaultMovementParameters();

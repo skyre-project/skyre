@@ -184,7 +184,7 @@ extern "C" float DAT_14185c194;
 extern "C" float DAT_14191c7c4;
 extern "C" float Calendar_GetHour(char* a);  // 140645fe0
 extern "C" signed char Calendar_GetDay(char* a);  // 140645fc0
-extern "C" int sub_140645fa0(char* a);
+extern "C" int Calendar_GetMonth(char* a);  // 140645fa0
 extern "C" unsigned int Calendar_GetYear(char* a);  // 140645ef0
 extern "C" float Calendar_GetTimeScale(char* a);  // 140646160
 extern "C" unsigned int AIProcess_GetProcessedDay(char* a);  // 1406e8420
@@ -230,7 +230,7 @@ extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
 extern "C" ActorMover* Actor_GetCurrentActorMover(Actor* self);  // 1406a5540
 extern "C" unsigned char AIProcess_QTalkingtoPC(char* a);  // 1406f5180
 extern "C" unsigned* AIProcess_GetCurrentHeadTrackTarget(AIProcess* self, unsigned* out, int type);  // 1406ff0a0
-extern "C" int sub_1406ff0e0(AIProcess* self);
+extern "C" int AIProcess_GetCurrentHeadTrackType(AIProcess* self);  // 1406ff0e0
 extern "C" bool ActorMover_IsPathing(ActorMover* self);  // 140791c00
 extern "C" bool sub_1407be890(SandBoxActorPackageData* self, Actor* obj);
 extern "C" char* sub_1407bf310(char* a, char* b);
@@ -266,12 +266,12 @@ extern "C" float DAT_1420a8b88;
 extern "C" bool ActorState_DoGetMoveModeBits(char* subObj /* src: GUESS (low) */, unsigned flags /* src: GUESS (medium) */);  // 1406e1530
 extern "C" void ActorState_DoSetMoveModeBits(ActorState* subObj, unsigned flags);  // 1406e14b0
 extern "C" unsigned char ActorState_DoClearMoveModeBits(char* subObj /* src: GUESS (low) */, unsigned flags /* src: GUESS (medium) */);  // 1406e14d0
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" unsigned int* Actor_GetMountHandle(char* actor /* src: GUESS (low) */, unsigned int* out /* src: GUESS (low) */);  // 1406d3120
-extern "C" float sub_1406bdda0(Actor* actor /* src: GUESS (low) */);
+extern "C" float Actor_GetEquippedWeight(Actor* actor /* src: GUESS (low) */);  // 1406bdda0
 extern "C" float sub_1404214c0(float lhs /* src: GUESS (low) */, float rhs /* src: GUESS (low) */);
 extern "C" void HUDMenu_FlashMeter(int avIndex /* src: GUESS (low) */);  // 14098dbe0
-extern "C" void sub_1407001c0(AIProcess* self, int av /* src: GUESS (low) */, float f /* src: GUESS (low) */);
+extern "C" void AIProcess_SetRegenDelay(AIProcess* self, int av /* src: GUESS (low) */, float f /* src: GUESS (low) */);  // 1407001c0
 extern "C" void ExtraDataList_GetFactionChangesExtra(char* a);  // 140171100
 extern "C" void FactionUtil_IntegrateFactionArrays(unsigned* param_1, long long* param_2, long long* param_3);  // 1401dc190
 extern "C" void FactionUtil_CopyFactionArray(unsigned* self, char* src);  // 1401dc3e0
@@ -286,9 +286,9 @@ struct Struct_1406b5f30_pl {
 };
 static_assert(sizeof(Struct_1406b5f30_pl) == 0xC60, "Struct_1406b5f30_pl layout");
 }
-extern "C" void sub_14018ff80(void*, void*);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
-extern "C" bool sub_1406be200(Actor*);
+extern "C" bool Actor_IsBeingRidden(Actor*);  // 1406be200
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" const float DAT_1420a0fa0;
 // Opaque_1406b6720_arg3: an object the code only passes on; src: SHAPE (class not known)
@@ -396,7 +396,7 @@ struct ActionInput;
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" void ActionInput_ctor(ActionInput* self, unsigned int a2, void* a3, void* a4, void* a5);  // 1401f3a20
 struct Obj_1406b6cb0;
-extern "C" Obj_1406b6cb0* sub_14023fea0(Obj_1406b6cb0* self);
+extern "C" Obj_1406b6cb0* ActionOutput_ctor(Obj_1406b6cb0* self);  // 14023fea0
 extern "C" int PathingRequestFlyAction_GetClassType();  // 1404f5b00
 extern "C" long long Actor_SetFlyState(long long param_1, unsigned param_2, long long param_3, long long param_4);  // 1406ae9c0
 extern "C" void Actor_SetupGraphTweener(TESObjectREFR* self, void* pos, float* rot);  // 1406b6920
@@ -444,7 +444,7 @@ struct BGSActionDataWrap : ActionInputBase {
 
     __forceinline BGSActionDataWrap(unsigned int a2, void* a3, void* a4)
         : ActionInputBase(a2, a3, a4) {
-        sub_14023fea0((Obj_1406b6cb0*)&str1);
+        ActionOutput_ctor((Obj_1406b6cb0*)&str1);
         field58 = 0;
     }
     __forceinline ~BGSActionDataWrap() {
@@ -535,7 +535,7 @@ extern "C" unsigned char sub_1401e0a10(InventoryChanges* self, long long key);
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" unsigned long long InventoryChanges_GetOwnerContainer(char* a);  // 1402310d0
 extern "C" long long* IntrusivePtr_Assign(long long* self, long long* p);  // 1402b60c0
-extern "C" int sub_1403afeb0(void* a1);
+extern "C" int TESActorBase_GetSex(void* a1);  // 1403afeb0
 extern "C" void sub_1406b7260(char* a1);
 extern "C" long long sub_1406b78f0(char* a1, char* a2);
 extern "C" QueuedFile* QueuedFile_ctor(char* self, unsigned char prio, void* arg);  // 140fc7900
@@ -1042,7 +1042,7 @@ float Actor::GetUpdateTimeSinceLastUpdate() {
         idC = AIProcess_GetProcessedYear((char*)this->currentProcess);
 L10:
     curId = Calendar_GetDay(Calendar_pInstance);
-    otherId = sub_140645fa0(Calendar_pInstance);
+    otherId = Calendar_GetMonth(Calendar_pInstance);
     result = 0.0f;
     if (Calendar_GetYear(Calendar_pInstance) == idC && otherId == (int)idB) {
         result = ctxValue;
@@ -1224,7 +1224,7 @@ bool Actor::ShouldRotateToTrack() {
     refhandle::ReferencePointer target;
     HeadtrackTarget(this, &target);
     PlayerCharacter* const player = (PlayerCharacter*)g_pPlayer;
-    if (!sub_1406ff0e0(this->currentProcess)) return false;
+    if (!AIProcess_GetCurrentHeadTrackType(this->currentProcess)) return false;
     if (Actor_IsInDialoguewithPlayer(this) && target.object != player) return false;
     if (IsHeadTurnedAside(this)) return false;
     const int kPriority = 3;  // src: GUESS (low)
@@ -1315,7 +1315,7 @@ long long Actor::UpdateSprinting_1406b5520() {
         char pad[7];
         unsigned valueOut;  // +0x68  // src: GUESS (medium)
     } scratch;  // src: GUESS (low)
-    if (ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*this), 0x100) && !sub_140285a30(this) &&
+    if (ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*this), 0x100) && !Actor_IsOnHorse(this) &&
         !static_cast<MagicTarget&>(*this).IsInvulnerable()) {
         unsigned* lhsPtr;  // src: GUESS (low)
         unsigned* rhsPtr;  // src: GUESS (low)
@@ -1324,7 +1324,7 @@ long long Actor::UpdateSprinting_1406b5520() {
              (lhsPtr = Actor_GetMountHandle(g_pPlayer, (unsigned*)&scratch.flagOut), rhsPtr = this->GetHandle(&scratch.valueOut), *rhsPtr == *lhsPtr))) {
             ActorValueOwner* modifier = &static_cast<ActorValueOwner&>(*this);  // src: COMMONLIB (ActorValueOwner base)
             float oldValue = modifier->GetActorValue(0x1a);  // src: GUESS (medium)
-            float delta = sub_1404214c0(sub_1406bdda0(this), appTimer_2);  // src: GUESS (low)
+            float delta = sub_1404214c0(Actor_GetEquippedWeight(this), appTimer_2);  // src: GUESS (low)
             modifier->ModActorValue(2, 0x1a, -delta);
             float newValue = modifier->GetActorValue(0x1a);  // src: GUESS (medium)
             if (newValue > 0.0f) {
@@ -1341,7 +1341,7 @@ long long Actor::UpdateSprinting_1406b5520() {
                     if (((char*)this) == TESObjectREFR_pPlayerRefr) HUDMenu_FlashMeter(0x1a);
                 }
                 AIProcess* process2 = this->currentProcess;  // src: GUESS (medium)
-                if (process2) sub_1407001c0(process2, 0x1a, fOutOfBreathStaminaRegenDelay);
+                if (process2) AIProcess_SetRegenDelay(process2, 0x1a, fOutOfBreathStaminaRegenDelay);
             }
         }
     }
@@ -1390,13 +1390,13 @@ Actor* Actor::FindFirstActorInRangeOfPos(bool skipAux /* src: GUESS (medium) */)
         more = 1;
         H72 g;  // src: GUESS (medium) smart-pointer holder for resolved ref
         g.p = 0;
-        sub_14018ff80(&handle, &g.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &g.p);
         Actor* o = (Actor*)(g.p);  // src: GUESS (medium) resolved actor
         if (o) {
             Struct_1406b5f30_pl* pl = (Struct_1406b5f30_pl*)BGSDefaultObjectManager_func();  // src: GUESS (medium) player object or null
             BGSKeyword* keyword /* src: GUESS (medium) */ = pl->unkC5B ? (BGSKeyword*)pl->unk4F8 : 0;
             if (o->HasKeywordHelper(keyword)) {
-                if (!sub_1406be200(o)) {
+                if (!Actor_IsBeingRidden(o)) {
                     float rr = fAIHorseSearchDistance;  // src: GUESS (medium) global search radius
                     if (o->GetDistanceSqFromReference(this, 0, 0) <= rr * rr && (o->boolFlags & 8) == 0 && (skipAux || o->IsAnOwner((long long*)this, 1, 1))) {
                         found = o;
@@ -1710,7 +1710,7 @@ void Actor::QueueWornItemModels() {
 
     AutoQueued aq(dropper->h);
     QueueCtx ctx;
-    int itemFlag = sub_1403afeb0(a1->data.objectReference);  // src: GUESS (low)
+    int itemFlag = TESActorBase_GetSex(a1->data.objectReference);  // src: GUESS (low)
     ctx.q = &aq;
     ctx.flag = itemFlag;
 

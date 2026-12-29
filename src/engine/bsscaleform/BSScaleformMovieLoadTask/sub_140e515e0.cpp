@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140e515e0_FindCursor_composition) == 0x78, "Struct_1
 extern "C" bool GFxTextEditorKit_HasCompositionString(Struct_140e52100* a1);
 extern "C" bool sub_140e50e80(unsigned long long a1, unsigned long long a2, float* a3, unsigned int* a4, unsigned int* a5, bool a6, unsigned int* a7);  // where a letter stands
 extern "C" void* GFxTextHighlighter_GetPosIterator(void* a1, void* a2, void* a3, void* a4);  // 140e76fe0
-extern "C" unsigned int sub_140e332c0(const void* self);  // how far the text is scrolled down
+extern "C" unsigned int GFxTextLineBuffer_GetVScrollOffsetInTwips(const void* self);  // 140e332c0: how far the text is scrolled down
 extern "C" long long GFxTextDocView_GetLineIndexOfChar(long long a1, unsigned long long a2);  // 140e4d6a0
 extern "C" bool Scaleform_Render_Text_LineBuffer_IsLineVisible(void* a1, unsigned int a2, float a3);  // is a part of the line to be seen?  // 140e33470
 extern "C" void GFx_RecalculateRectToFit16Bit(float* a1, const float* a2, float* a3);  // 140e33070
@@ -156,7 +156,7 @@ __forceinline bool PlaceInView(const Editor* editor, int line, gfx::Rect* place)
     Document* const document = editor->document;
     const gfx::Rect& view = document->view;
     *place = editor->place;
-    const float x = -(float)(unsigned long long)document->scrolledRight, y = -(float)(unsigned long long)sub_140e332c0(document->lines);
+    const float x = -(float)(unsigned long long)document->scrolledRight, y = -(float)(unsigned long long)GFxTextLineBuffer_GetVScrollOffsetInTwips(document->lines);
     place->left = x + place->left + view.left;
     place->right = x + place->right + view.left;
     place->top = place->top + y + view.top;
@@ -164,7 +164,7 @@ __forceinline bool PlaceInView(const Editor* editor, int line, gfx::Rect* place)
     if (place->bottom > view.bottom) {  // the last line may be cut off
         if (line == -1) line = (int)GFxTextDocView_GetLineIndexOfChar((long long)editor->document, editor->cursor);
         void* const lines = editor->document->lines;
-        const float scrolled = -(float)(unsigned long long)sub_140e332c0(lines);
+        const float scrolled = -(float)(unsigned long long)GFxTextLineBuffer_GetVScrollOffsetInTwips(lines);
         if (Scaleform_Render_Text_LineBuffer_IsLineVisible(lines, line, scrolled)) place->bottom = view.bottom;
     }
     return !(view.right < place->right) && !(view.bottom < place->bottom) && !(place->left < view.left) && !(place->top < view.top);

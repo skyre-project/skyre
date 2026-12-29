@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140a49b30_reader) == 0x10, "Struct_140a49b30_reader 
 
 // Opaque_140a51b00_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a51b00_src;
-extern "C" bool sub_1409d1ad0(void* a, void* b);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* a, void* b);  // 1409d1ad0
 extern "C" int BinaryWriter_WriteFloat(void* a, float f);  // 140a29800
 extern "C" char SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;  // class: SkyrimVM (te: singleton (methods retail calls on it + heap scan))
@@ -66,7 +66,7 @@ bool SkyrimScript___A0xa72c052e__SetScaleFunctor::IsTargetValidInRange(void* oth
     SKD_FN(140a49ad0);
     if (!((SkyrimScript__DelayFunctor*)this)->Save(other))
         return false;
-    if (!sub_1409d1ad0(other, &this->objectToChangeHandle[0]))  // src: GUESS (low)
+    if (!SkyrimScript_SaveObjectReferenceHandle(other, &this->objectToChangeHandle[0]))  // src: GUESS (low)
         return false;
     if (BinaryWriter_WriteFloat(other, this->scale) == 0)  // src: GUESS (low)
         return true;

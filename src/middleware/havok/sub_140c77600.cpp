@@ -7,7 +7,7 @@ extern "C" void sub_140c77600(hkTempDetectAllocator* self, void* block, int byte
     if (!block) return;
     auto* lock = (CRITICAL_SECTION*)&self->lock;
     EnterCriticalSection(lock);
-    self->sub_140c77890((long long)block, bytes);
+    self->internalFree((long long)block, bytes);
     self->child->blockFree(block, bytes);
     LeaveCriticalSection(lock);
 }

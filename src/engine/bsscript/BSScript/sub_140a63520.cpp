@@ -14,7 +14,7 @@ struct Opaque_140a63520_result;
 
 struct Variant;
 
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -51,12 +51,12 @@ extern "C" __int64 sub_140a63520(int* srcVar /* src: GUESS (medium) */,
     }
     bool ok = false;  // src: GUESS (medium)
     if (varKind == 1) {
-        BSScript__Object* obj = (BSScript__Object*)(*(void**)sub_141490780(srcVar));  // src: GUESS (medium)
+        BSScript__Object* obj = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(srcVar));  // src: GUESS (medium)
         if (obj) {
             char* vtblA = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
             void* handle = obj->GetHandle();  // src: GUESS (medium)
             if (((bool (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtblA)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x4B, handle)) {
-                BSScript__Object* obj2 = (BSScript__Object*)(*(void**)sub_141490780(srcVar));  // src: GUESS (medium)
+                BSScript__Object* obj2 = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(srcVar));  // src: GUESS (medium)
                 if (obj2) {
                     void* handle2 = obj2->GetHandle();  // src: GUESS (medium)
                     char* vt = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)

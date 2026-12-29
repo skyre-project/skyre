@@ -124,7 +124,7 @@ struct BSShadowDirectionalLight {
     SKD_METHOD __int64 Destruct();                      // sub_14157e8f0
     SKD_METHOD void UpdateFullFrustumCulling(char** contextTable /* src: GUESS (medium) */, void* dispatchArg /* src: GUESS (medium) */); // sub_14157ed80
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141581e90
-    SKD_METHOD void sub_141581730(float* dir /* src: GUESS (high) */, int oldMoving /* src: GUESS (medium) */); // sub_141581730
+    SKD_METHOD void BSShadowDirectionalLight_BlendSunDirection(float* dir /* src: GUESS (high) */, int oldMoving /* src: GUESS (medium) */); // sub_141581730
     SKD_METHOD unsigned int UpdateSunDirection(char* outVec /* src: GUESS (medium) */); // sub_1415819c0
     SKD_METHOD void ComputeCullingPlanesFromHull(void* out__p, void* verts__p, const unsigned int* indices, unsigned int count, void* normal__p, void* offset__p, unsigned int refIdx); // sub_141581a80
 };

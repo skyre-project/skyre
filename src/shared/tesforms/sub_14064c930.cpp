@@ -25,7 +25,7 @@ extern "C" char DAT_1421a4278[];  // manager lock
 extern "C" char DAT_1421a4280[];  // entries[] {u32 bits; u32; ptr}
 extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
-extern "C" void* sub_14017bdc0(void* slot, void* ref);
+extern "C" void* NiPointer_BSHandleRefObject_assign(void* slot, void* ref);  // 14017bdc0
 
 namespace {
 struct Entry {
@@ -65,7 +65,7 @@ extern "C" unsigned* sub_14064c930(unsigned* out /* src: GUESS (high) */, TESObj
                     unsigned b = e->bits;  // src: GUESS (medium)
                     e->bits = ((b + 0x100000) & 0x3f00000) | (b & 0xfc0fffff) | 0x4000000;
                     *out = g_BSPointerHandleManager_GetHandle_int | (e->bits & 0x3f00000);
-                    ::sub_14017bdc0(&e->ptr, &(((Struct_14064c930_a0*)obj)->unk20));  // ref = BSHandleRefObject sub-object (+0x20)
+                    ::NiPointer_BSHandleRefObject_assign(&e->ptr, &(((Struct_14064c930_a0*)obj)->unk20));  // ref = BSHandleRefObject sub-object (+0x20)
                     unsigned hd = g_BSPointerHandleManager_GetHandle_int;  // src: GUESS (medium)
                     obj->_refCount &= 0x3ff;
                     obj->_refCount |= (hd << 11) | 0x400;

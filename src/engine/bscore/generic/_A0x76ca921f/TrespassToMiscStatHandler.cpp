@@ -5,7 +5,7 @@
 #include "skd.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" int sub_14024a2a0(long long* key, char notify);
+extern "C" int MiscStatManager_Increment(long long* key, char notify);  // 14024a2a0
 extern "C" long long DAT_1431df300;
 extern "C" long long DAT_1431a52f8;
 
@@ -16,6 +16,6 @@ BSEventNotifyControl TrespassToMiscStatHandler::ProcessEvent(s64* valuePtr /* sr
     _A0x76ca921f__TrespassToMiscStatHandler* self /* src: GUESS (low) */ = (_A0x76ca921f__TrespassToMiscStatHandler*)this;
     // Notify only when the pointed-to value matches the global sentinel.
     if (*valuePtr && *valuePtr == TESObjectREFR_pPlayerRefr)
-        sub_14024a2a0(&TESTrackedEvents_strTrespasses, 0);
+        MiscStatManager_Increment(&TESTrackedEvents_strTrespasses, 0);
     return BSEventNotifyControl::kContinue;
 }

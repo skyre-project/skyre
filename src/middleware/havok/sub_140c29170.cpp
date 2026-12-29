@@ -6,7 +6,7 @@ extern "C" char DAT_141a10478[];
 extern "C" char DAT_141a104f8[];
 
 extern "C" hkpStorageExtendedMeshShape* sub_140c29170(hkpStorageExtendedMeshShape* self, float radius, int numBitsForSubpartIndex) {  // xmm1/r8d untouched: pass through to the base ctor
-    self->sub_140c56dc0(radius, numBitsForSubpartIndex);
+    self->ctor(radius, numBitsForSubpartIndex);
     *(void**)self = DAT_141a10478;
     *(void**)&static_cast<hkpShapeContainer&>(*self) = DAT_141a104f8;
     self->meshstorage.data = 0;

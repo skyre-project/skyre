@@ -9,7 +9,7 @@
 #include "types/NiAVObject.h"
 struct NiObject;
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" long long sub_140404e40(NiObject* a, void* p, bool);
+extern "C" long long TESHavokUtilities_AddVelocity(NiObject* a, void* p, bool);  // 140404e40
 
 namespace {
 struct Vec3Pack {
@@ -39,7 +39,7 @@ extern "C" char sub_140372aa0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             break;
         }
         NiAVObject* obj = apRefObject->Get3D2();  // src: GUESS (low) vtable getter result
-        sub_140404e40(obj, &vec, 1);
+        TESHavokUtilities_AddVelocity(obj, &vec, 1);
     }
     return 1;
 }

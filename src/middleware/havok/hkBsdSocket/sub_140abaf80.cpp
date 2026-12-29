@@ -117,7 +117,7 @@ extern "C" hkBsdSocket* sub_140abaf80(hkBsdSocket* self) {
     hkMemoryAllocator* memAlloc = tlsPtr->heap;
     hkBsdSocket* rawMem = (hkBsdSocket*)memAlloc->blockAlloc(0x48);
     rawMem->memSizeAndFlags = 0x48;
-    hkBsdSocket* result = (hkBsdSocket*)rawMem->sub_140abaa80(clientSock);
+    hkBsdSocket* result = (hkBsdSocket*)rawMem->ctor(clientSock);
 
     strBuf.m_size = 0;
     if (strBuf.m_capFlags >= 0) {

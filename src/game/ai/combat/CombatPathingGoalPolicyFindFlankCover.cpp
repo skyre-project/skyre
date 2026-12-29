@@ -14,14 +14,14 @@ struct Struct_1408d4f20_oldObj {
 };
 static_assert(sizeof(Struct_1408d4f20_oldObj) == 0xC, "Struct_1408d4f20_oldObj layout");
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408d4f20  name: CombatPathingGoalPolicyFindFlankCover::operator=  // src: FO4_PDB (??4CombatPathingGoalPolicyFindFlankCover@@QEAAAEAV0@AEBV0@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 2.1 above the next one)
 __int64 CombatPathingGoalPolicyFindFlankCover::sub_1408d4f20(BGSLoadGameBuffer* source /* src: GUESS (medium) */) {
     SKD_FN(1408d4f20);
     volatile long** smartPtr /* src: GUESS (high) */ = (volatile long**)this;
     // resolve the new object from the source; it is returned as the result
-    CombatProjectileAimController* newObj = sub_140855090(source);  // src: GUESS (medium) [retyped newObj -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(source);  // src: GUESS (medium) [retyped newObj -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     volatile Struct_1408d4f20_oldObj* oldObj = (Struct_1408d4f20_oldObj*)*smartPtr;  // src: GUESS (high)
     if (&oldObj->unk00 != (volatile long*)newObj) {
         // take a reference on the new object before dropping the old one

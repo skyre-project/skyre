@@ -121,7 +121,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" unsigned long long* sub_140cff5f0(unsigned long long* param_1, unsigned long long* param_2);
+extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
 extern "C" void* GString_Substring(unsigned long long* a1, void** a2, unsigned long long a3, unsigned long long a4);  // 140cff530
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" long GFxResource_AddRef_077d0(char* obj);  // 140d077d0
@@ -171,7 +171,7 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* a1, Struct_140d97610_a2* a2)
                 unsigned long long nameHandle;  // src: GUESS (low)
                 unsigned long long imgPrefix;  // src: GUESS (low)
                 unsigned long long imgpsPrefix;  // src: GUESS (low)
-                sub_140cff5f0(name, &nameHandle);
+                GString_ToLower(name, &nameHandle);
                 GString* r = (GString*)GString_Substring(&nameHandle, (void**)&imgPrefix, 0, 6);
                 const unsigned char* s = (const unsigned char*)((GString__DataDesc*)(r->_dataDesc.unk00 & ~3ull))->Data;
                 long long k = 0;

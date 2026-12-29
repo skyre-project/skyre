@@ -58,7 +58,7 @@ const int64_t kEndOfChain = -1;
 static __forceinline void CopyInto(Struct_140dcc740_entry* dst, Struct_140dcc740_entry* src);
 }
 
-extern "C" void* sub_140dced00(void** a1, long long a2, unsigned long long a3);
+extern "C" void* GHashSetBase_setRawCapacity_ced00(void** a1, long long a2, unsigned long long a3);  // 140dced00
 extern "C" long long GHashNode_assign_ccd60(void* a1, const void* a2);  // 140dccd60
 
 extern "C" void* vtbl_141a37a48[];
@@ -78,9 +78,9 @@ extern "C" void sub_140dcc740(Struct_140dcc740_table** table /* src: GUESS (high
                               const Struct_140dcc740_keyAndValue* entry /* src: GUESS (high) */, size_t hash /* src: GUESS (high) */) {
     Struct_140dcc740_table* current = *table;
     if (!current)
-        sub_140dced00((void**)table, (long long)heapOwner, 8);
+        GHashSetBase_setRawCapacity_ced00((void**)table, (long long)heapOwner, 8);
     else if (current->entryCount * 5 > (current->sizeMask + 1) * 4)
-        sub_140dced00((void**)table, (long long)heapOwner, (current->sizeMask + 1) * 2);
+        GHashSetBase_setRawCapacity_ced00((void**)table, (long long)heapOwner, (current->sizeMask + 1) * 2);
 
     size_t index = hash & (*table)->sizeMask;
     (*table)->entryCount++;

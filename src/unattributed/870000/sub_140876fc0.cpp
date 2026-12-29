@@ -53,7 +53,7 @@ struct Struct_140876fc0_arr {
 static_assert(sizeof(Struct_140876fc0_arr) == 0x20, "Struct_140876fc0_arr layout");
 }
 // sub_140876fc0: resize 0x38-byte element array to stream count, load elements from stream, swap refcounted source at +0x18
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 extern "C" void sub_140875cb0(void* elem, BGSLoadGameBuffer* stream);
@@ -112,7 +112,7 @@ extern "C" unsigned long long sub_140876fc0(Struct_140876fc0_arr* arr /* src: GU
     }
 
     // swap the refcounted source held at +0x18; release the old one when its count hits 1 -> 0
-    unsigned long long newSrc = (unsigned long long)sub_140855090(stream);  // src: GUESS (medium)
+    unsigned long long newSrc = (unsigned long long)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldSrc = (volatile long*)arr->unk18;  // src: GUESS (medium)
     if (oldSrc != (volatile long*)newSrc) {
         if (newSrc)

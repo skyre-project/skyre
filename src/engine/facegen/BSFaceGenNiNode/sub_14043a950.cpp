@@ -24,7 +24,7 @@ struct Struct_14043a950_obj {
 static_assert(sizeof(Struct_14043a950_obj) == 0x280, "Struct_14043a950_obj layout");
 }
 
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 
 namespace {
 // Drops the reference taken by sub_14018ff80 when the scope ends.
@@ -43,7 +43,7 @@ struct RefRelease {
 extern "C" unsigned int sub_14043a950(unsigned* handle /* src: GUESS (medium) */) {
     bool valid = false;  // src: GUESS (low)
     Struct_14043a950_obj* obj = nullptr;  // src: GUESS (medium)
-    sub_14018ff80(handle, &obj);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &obj);
     RefRelease g{(char*)obj};
     if (obj && ((obj->unk27C) & 7) == 7) {
         BSFaceGenNiNode* target = ((TESObjectREFR*)obj)->GetFaceNodeSkinned();  // src: GUESS (low)

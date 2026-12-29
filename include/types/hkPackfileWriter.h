@@ -72,7 +72,7 @@ struct hkPackfileWriter : public hkReferencedObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct_140b98340(char deletingFlags); // sub_140b98340
-    SKD_METHOD void sub_140c59740(uint64_t pointer /* name src: FO4_PDB */, hkClass* klass /* src: FO4_PDB */ /* name src: FO4_PDB */, unsigned long long pointerIn /* name src: FO4_PDB */, char* klassIn /* name src: FO4_PDB */, void* sectionTag /* name src: FO4_PDB */); // sub_140c59740
+    SKD_METHOD void addPendingWrite(uint64_t pointer /* name src: FO4_PDB */, hkClass* klass /* src: FO4_PDB */ /* name src: FO4_PDB */, unsigned long long pointerIn /* name src: FO4_PDB */, char* klassIn /* name src: FO4_PDB */, void* sectionTag /* name src: FO4_PDB */); // sub_140c59740
 };
 
 static_assert(sizeof(hkPackfileWriter) == 0x140, "hkPackfileWriter layout");

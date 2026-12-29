@@ -15,9 +15,9 @@ extern "C" void BSGraphics_State_SetCameraData(void* a1, void* a2, unsigned int 
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* a1, int a2, int a3, int a4, char a5);  // 141015670
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 extern "C" unsigned int Return6();  // 1410157b0
-extern "C" void sub_14100f930(void* a1, unsigned int a2, int a3);
-extern "C" void sub_14100f7e0(void* a1, unsigned int a2, int a3);
-extern "C" void sub_14100f850(void* a1, unsigned int a2, int a3, int a4);
+extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void* a1, unsigned int a2, int a3);  // 14100f930
+extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(void* a1, unsigned int a2, int a3);  // 14100f7e0
+extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* a1, unsigned int a2, int a3, int a4);  // 14100f850
 extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* a1, const void* a2, unsigned int a3);  // 141010570
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
 extern "C" unsigned int sub_14153c940();
@@ -74,17 +74,17 @@ void ShrinkNormalsWithComputeShader() {
     void* const shader = EffectShader(kEffect);
     ShrinkConstants constants(false);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, kNoTarget, 3, 1);
-    sub_14100f930(BSGraphics_gRenderer, 0, Return6());  // the output
-    sub_14100f7e0(BSGraphics_gRenderer, 0, ImageSpaceEffectTemporalAA_GetHistoryTarget());
-    sub_14100f7e0(BSGraphics_gRenderer, 1, sub_14153c940());
-    sub_14100f7e0(BSGraphics_gRenderer, 2, kNormals);
-    sub_14100f850(BSGraphics_gRenderer, 0, 4, 1);
+    BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, Return6());  // the output
+    BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, ImageSpaceEffectTemporalAA_GetHistoryTarget());
+    BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 1, sub_14153c940());
+    BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 2, kNormals);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 4, 1);
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, &constants, sizeof(constants));
     const unsigned columns = (PropertiesOf(Return6()).width * constants.factor + kGroupWidth - 1) / kGroupWidth;
     const unsigned rows = PropertiesOf(Return6()).height;
     typedef void (*Dispatch)(void*, unsigned, unsigned, unsigned);
     ((void (*)(void*, unsigned int, unsigned int, unsigned int))(*(const ComputeDispatcher_vtbl**)shader)->Dispatch)(shader, columns, rows, 1);  // class: GUESS (confidence: low) (placeholder: class not known)
-    sub_14100f930(BSGraphics_gRenderer, 0, kNoTarget);
+    BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, kNoTarget);
 }
 
 __forceinline unsigned long long TextureOf(int target) {

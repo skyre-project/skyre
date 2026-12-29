@@ -15,7 +15,7 @@ struct Opaque_140331500_arg2;
 // Opaque_140331500_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140331500_arg3;
 
-extern "C" int sub_1403afeb0(TESNPC* a);
+extern "C" int TESActorBase_GetSex(TESNPC* a);  // 1403afeb0
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void* DAT_1431dfb70;
@@ -35,8 +35,8 @@ extern "C" char sub_140331500(TESObjectREFR* self /* src: GUESS (medium) */, Opa
     if (playerRef && ((char*)*(char**)&playerRef->data.objectReference)[0x1a] == 0x2b)
         playerForm = playerRef->data.objectReference;
     if (selfForm && playerForm) {
-        int keyPlayer = sub_1403afeb0((TESNPC*)playerForm);  // src: GUESS (low) (hash of player form)
-        if (sub_1403afeb0((TESNPC*)selfForm) == keyPlayer)
+        int keyPlayer = TESActorBase_GetSex((TESNPC*)playerForm);  // src: GUESS (low) (hash of player form)
+        if (TESActorBase_GetSex((TESNPC*)selfForm) == keyPlayer)
             *(unsigned long long*)outValue = 0x3FF0000000000000ULL;
     }
     char* tebTls = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TLS base from GS)

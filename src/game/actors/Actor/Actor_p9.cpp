@@ -554,7 +554,7 @@ struct Opaque_14066fe00_refA;
 // Opaque_14066fe00_refB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14066fe00_refB;
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 extern "C" void AIProcess_MiddleHigh_Forward(char* a);  // 140728500
@@ -587,7 +587,7 @@ static_assert(sizeof(Struct_140671dc0_defaults) == 0xC30, "Struct_140671dc0_defa
 }
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
-extern "C" void sub_14023fea0(void* self);
+extern "C" void ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" void TESActionData_Process(void* a);  // 14078db80
 extern "C" void sub_1406b7b30(IAnimationGraphManagerHolder* self, void* p);
 extern "C" void sub_1406b8080(IAnimationGraphManagerHolder* self, void* p);
@@ -626,7 +626,7 @@ struct BGSStoryTeller;
 // Opaque_1406735d0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406735d0_target;
 extern "C" CustomActorPackageData* ExtraDataList_GetActorPackageData(void* a);  // 14016db10
-extern "C" void* sub_1407220d0(AIProcess* a);
+extern "C" void* AIProcess_GetActorPackage(AIProcess* a);  // 1407220d0
 extern "C" long long BGSTopicSubtypeUnion_GetTopicInfo(void* p, Actor* a1, void* g, unsigned char* d);  // 1403ae570
 extern "C" long long TESPackage_GetDialogueTopic(const TESPackage* a);  // 140497680
 extern "C" BGSStoryTeller* DAT_1421a36e8;
@@ -1440,10 +1440,10 @@ char Actor::ResetStateAfterTeleport() {
         targetHandle = BSUntypedPointerHandle_16_10_hNull;
     }
     char updateResult;  // src: GUESS (low) (return value of the last call chain)
-    if (targetHandle == camera->cameraTarget || (updateResult = sub_140285a30(this)))  // src: GUESS (low)
+    if (targetHandle == camera->cameraTarget || (updateResult = Actor_IsOnHorse(this)))  // src: GUESS (low)
         updateResult = PlayerCamera_pInstance->UpdateThirdPerson(0);  // UpdateThirdPerson (src: GUESS (low))
     if ((char*)this == ((char*)TESObjectREFR_pPlayerRefr)) {
-        updateResult = sub_140285a30((Actor*)(*(PlayerCharacter**)&g_pPlayer));  // src: GUESS (low)
+        updateResult = Actor_IsOnHorse((Actor*)(*(PlayerCharacter**)&g_pPlayer));  // src: GUESS (low)
         if (updateResult)
             return ((char (*)(char*))SendHUDMessage_PopHUDMode)(str_WarHorseMode_copy2);  // SendHUDMessage::PopHUDMode
     }
@@ -1495,7 +1495,7 @@ void Actor::RagdollInstant(void* actionData__p) {
         ownerObj = 0;
     ActionObj action;  // src: GUESS (low)
     ActionInput_ctor(&action, 2, this, ownerObj, actionData->unk00);  // src: GUESS (low)
-    sub_14023fea0(action.v9);  // src: GUESS (low)
+    ActionOutput_ctor(action.v9);  // src: GUESS (low)
     action.v11 = 0;
     action.head[0] = TESActionData_vftable;
     TESActionData_Process(&action);  // src: GUESS (low)
@@ -1619,7 +1619,7 @@ TESTopicInfo* Actor::GetForceGreetTopic() {
     if (!process)
         goto L11;
     {
-        PackageProcedureNodeState* procInfo = (PackageProcedureNodeState*)sub_1407220d0(process);  // src: GUESS (low)
+        PackageProcedureNodeState* procInfo = (PackageProcedureNodeState*)AIProcess_GetActorPackage(process);  // src: GUESS (low)
         targetRef = (ActorPackageData*)(procInfo ? procInfo->ownerNode : (void*)0);
     }
     {

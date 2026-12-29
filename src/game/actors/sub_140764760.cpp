@@ -9,7 +9,7 @@
 #include "global_names.h"  // global names
 struct Actor;
 
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" bool Actor_GetMount(Actor* self, void* out);  // 1406d32c0
 
@@ -106,7 +106,7 @@ extern "C" unsigned int* sub_140764760(unsigned int* outHandle /* src: GUESS (hi
     Actor_GetMount((Actor*)g_pPlayer, &mount.p);
 
     RefPtr target;
-    sub_14018ff80(&g_TargetLockList_data[g_PlayerCharacter_UpdateHighSpeedLoadingFlag_count], &target.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&g_TargetLockList_data[g_PlayerCharacter_UpdateHighSpeedLoadingFlag_count], &target.p);
 
     unsigned int count = 0;
     while (true) {

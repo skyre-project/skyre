@@ -58,11 +58,11 @@ extern "C" int BSModelDB_Demand_c92c0(const char*, void*, const void*);  // 140f
 extern "C" int TES_GetUnusedCachedParticleObject(TES*, NiAVObject*, void*);  // 1401a9080
 extern "C" NiObject* NiObject_Clone_dc920(NiObject*, NiCloningProcess*);  // 140edc920
 extern "C" void BSTArrayBase_ClearAndDeallocate(void*);  // 14020aea0
-extern "C" void sub_14020ade0(void*);
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void*);  // 14020ade0
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL*);  // 1402be360
 extern "C" void BSTempEffectDebris_InitHavok(BSTempEffectDebris*, Actor*);  // 1404aa630
 extern "C" void NiAVObject_Update(NiAVObject*, NiUpdateData*);  // 140ee0930
-extern "C" long long sub_140404e40(NiObject*, void*, bool);
+extern "C" long long TESHavokUtilities_AddVelocity(NiObject*, void*, bool);  // 140404e40
 extern "C" void sub_140404f90(void*, void*, unsigned char);
 extern "C" void ProcessLists_AddTempEffect(ProcessLists*, BSTempEffect*);  // 140784ad0
 extern "C" TES* DAT_1432303b8;
@@ -128,7 +128,7 @@ extern "C" void sub_1404aaa60(BSTempEffectDebris* self, Actor* a2 /* src: GUESS 
             RcDec(prevObj);
         }
         BSTArrayBase_ClearAndDeallocate(paramsB);
-        sub_14020ade0(paramsA);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor(paramsA);
     }
     if (*debrisSlot) {
         TESObjectCELL* cell = self->cell;  // src: GUESS (medium)
@@ -154,7 +154,7 @@ extern "C" void sub_1404aaa60(BSTempEffectDebris* self, Actor* a2 /* src: GUESS 
             flagPair[0] = fCellAppTime;
             flagPair[1] = 1;
             NiAVObject_Update((NiAVObject*)*debrisSlot, (NiUpdateData*)flagPair);
-            sub_140404e40((NiObject*)*debrisSlot, a5, true);
+            TESHavokUtilities_AddVelocity((NiObject*)*debrisSlot, a5, true);
             sub_140404f90(*debrisSlot, a6, true);
             ProcessLists_AddTempEffect(ProcessLists_pInstance, self);
             if ((*(char*)&self->useDebrisCounter)) {

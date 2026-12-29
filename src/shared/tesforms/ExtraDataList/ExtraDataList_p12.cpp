@@ -25,7 +25,7 @@ struct E {
 }
 extern "C" char vtbl_1417ea118[];
 extern "C" void SaveGameWarning(const char*);  // 140614100
-extern "C" void sub_140185100(void*);
+extern "C" void ExtraSavedHavokData_DeleteBuffer(void*);  // 140185100
 namespace {
 struct E_14016ff90 {
     void* vptr;
@@ -58,7 +58,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
 struct ExtraDismemberedLimbs;
 namespace {
 }
-extern "C" void* ExtraDismemberedLimbs_ctor(ExtraDismemberedLimbs*);
+extern "C" void* ExtraDismemberedLimbs_ctor(ExtraDismemberedLimbs*);  // 140180520
 // 140180520
 namespace {
 struct E_140171280 {
@@ -115,7 +115,7 @@ void ExtraDataList::SetSavedHavokData(s64* arBuffer /* name src: FO4_PDB */) {
         if (savedExtra) {
             // Already present: warn, then clear the old extra before re-adding.
             SaveGameWarning("SetSavedHavokData() is being called when there is already saved havok data.");  // DebugLog_Printf
-            sub_140185100(savedExtra);  // FreeMemoryBlock
+            ExtraSavedHavokData_DeleteBuffer(savedExtra);  // FreeMemoryBlock
         } else {
             savedExtra = new E_14016ff90();
             this->Add((BSExtraData*)savedExtra);  // ExtraDataList::Add

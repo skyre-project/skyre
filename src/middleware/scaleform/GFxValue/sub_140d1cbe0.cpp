@@ -18,17 +18,17 @@ static_assert(sizeof(Struct_140d1cbe0_self) == 0x568, "Struct_140d1cbe0_self lay
 }
 
 extern "C" char DAT_141a28d10[];
-extern "C" void sub_140d1c880(void* p);
-extern "C" void sub_140d1c910(void* p);
-extern "C" void sub_140d1c9c0(void* p);
-extern "C" void sub_140d1cae0(void* p);
+extern "C" void GHashSetBase_dtor_1c880(void* p);  // 140d1c880
+extern "C" void GHashSetBase_dtor_1c910(void* p);  // 140d1c910
+extern "C" void GHashSetBase_dtor_1c9c0(void* p);  // 140d1c9c0
+extern "C" void GHashSetBase_dtor_1cae0(void* p);  // 140d1cae0
 extern "C" void GASStringBuiltinManager_dtor(void* p);  // 140d77c80
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
 extern "C" void sub_140d1cbe0(GVClass_141a28d10* self) {
     *(void**)self = DAT_141a28d10;
-    sub_140d1c880(((Struct_140d1cbe0_self*)self)->unk560);
+    GHashSetBase_dtor_1c880(((Struct_140d1cbe0_self*)self)->unk560);
     GVClass_141a290c0* c = self->unk550;
     if (c) {
         int v = c->unk10;
@@ -37,9 +37,9 @@ extern "C" void sub_140d1cbe0(GVClass_141a28d10* self) {
             GRefCountBaseGC_323_ReleaseInternal((char*)c);
         }
     }
-    sub_140d1c910(&self->unk510);
-    sub_140d1c9c0(&self->unk508);
-    sub_140d1cae0(&self->unk500);
+    GHashSetBase_dtor_1c910(&self->unk510);
+    GHashSetBase_dtor_1c9c0(&self->unk508);
+    GHashSetBase_dtor_1cae0(&self->unk500);
     GASStringBuiltinManager_dtor(((Struct_140d1cbe0_self*)self)->unk10);
     return GRefCountImplCore_dtor_f3100((void**)self);
 }

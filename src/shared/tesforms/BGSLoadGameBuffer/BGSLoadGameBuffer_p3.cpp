@@ -80,7 +80,7 @@ typedef void (*ReadFn)(void*, void*);
 //                       obj = factory->vt[1](factory);
 //                       sub_140855790(ctx, tag & ~1, obj); obj->vt[4](obj, stream); return obj.
 // (A missing factory yields obj == null and retail still calls through it -- reproduced as-is.)
-CombatProjectileAimController* BGSLoadGameBuffer::sub_140855090() {
+CombatProjectileAimController* BGSLoadGameBuffer::ReadTaggedObject() {
     SKD_FN(140855090);
     CombatProjectileAimController* obj = 0;  // src: GUESS (medium) (object read from factory)
     unsigned tag = 0;  // src: GUESS (high) (type tag read from stream)

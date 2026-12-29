@@ -308,7 +308,7 @@ __forceinline void hkDealloc(void* allocGlobal, void* ptr, unsigned int bytes) {
 
 // sub_140b08130  name: hkbEvaluateExpressionModifier::update  // src: LE_MAP (?update@hkbEvaluateExpressionModifier@@UAEXABVhkbContext@@M@Z in bsanimation:hkbEvaluateExpressionModifier.obj, pair by vtable; the FO4 pair, by string, has the same name; CommonLib: hkbEvaluateExpressionModifier::Update)
 // sub_140b08130: hkbEvaluateExpressionModifier::update
-void hkbEvaluateExpressionModifier::sub_140b08130(uint64_t* ctx) {
+void hkbEvaluateExpressionModifier::update(uint64_t* ctx) {
     SKD_FN(140b08130);
     hkbExpressionDataArray* list = this->expressions;
     if (!list || list->expressionsData.size == 0)
@@ -440,7 +440,7 @@ unsigned long long hkbEvaluateExpressionModifier::activate() {
 
 // sub_140b084a0  name: hkbEvaluateExpressionModifier::precompute  // src: LE_MAP (?precompute@hkbEvaluateExpressionModifier@@UAEXABVhkbContext@@@Z, matched by vtable slot 0xb of hkbEvaluateExpressionModifier)
 // sub_140b084a0: initializes +0x58 map and processes entries from +0x50
-void hkbEvaluateExpressionModifier::sub_140b084a0(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+void hkbEvaluateExpressionModifier::precompute_084a0(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(140b084a0);
     if (this->compiledExpressionSet != nullptr)
         return;
@@ -526,7 +526,7 @@ void hkbEvaluateExpressionModifier::sub_140b084a0(hkbContext* context /* src: FO
 
 // sub_140b08ae0  name: hkbEvaluateExpressionModifier::getActiveVariablesSpecial  // src: LE_MAP (?getActiveVariablesSpecial@hkbEvaluateExpressionModifier@@UBEXAAV?$hkPointerMap@H_NUhkContainerHeapAllocator@@@@@Z, matched by vtable slot 0x14 of hkbEvaluateExpressionModifier)
 // Adds the variables the expressions use, and those they set, to the set of active variables.
-long long hkbEvaluateExpressionModifier::sub_140b08ae0(void* activeVariables /* name src: FO4_PDB */) {
+long long hkbEvaluateExpressionModifier::getActiveVariablesSpecial_08ae0(void* activeVariables /* name src: FO4_PDB */) {
     SKD_FN(140b08ae0);
     if (this->compiledExpressionSet) hkbCompiledExpressionSet_getVariables(this->compiledExpressionSet, activeVariables);
     if (!this->expressions) return 0;
@@ -541,7 +541,7 @@ long long hkbEvaluateExpressionModifier::sub_140b08ae0(void* activeVariables /* 
 
 // sub_140b08b70  name: hkbEvaluateExpressionModifier::getInternalStateUser  // src: LE_MAP (?getInternalStateUser@hkbEvaluateExpressionModifier@@UBEXABVhkbBehaviorGraph@@AAVhkReferencedObject@@@Z, matched by vtable slot 0xf of hkbEvaluateExpressionModifier)
 // sub_140b08b70: extract 2-byte expression flags into output array
-void hkbEvaluateExpressionModifier::sub_140b08b70(void* rootBehavior /* name src: FO4_PDB */, char* a3) {
+void hkbEvaluateExpressionModifier::getInternalStateUser_08b70(void* rootBehavior /* name src: FO4_PDB */, char* a3) {
     SKD_FN(140b08b70);
     (void)rootBehavior;
     hkbExpressionDataArray* exprArr = this->expressions;
@@ -576,7 +576,7 @@ void hkbEvaluateExpressionModifier::sub_140b08b70(void* rootBehavior /* name src
 // sub_140b08c20  name: hkbEvaluateExpressionModifier::setInternalStateUser  // src: LE_MAP (?setInternalStateUser@hkbEvaluateExpressionModifier@@UAEXABVhkbContext@@ABVhkReferencedObject@@AAV?$hkPointerMap@FPBVhkbNodeInternalStateInfo@@UhkContainerHeapAllocator@@@@@Z, matched by vtable slot 0x11 of hkbEvaluateExpressionModifier)
 // sub_140b08c20: copy 2-byte pairs from a3->0x10 into a1->0x50->0x10 stride-0x18 table; clear a1->0x68
 // locals: src: GUESS (confidence: medium) (named from their use)
-__int64 hkbEvaluateExpressionModifier::sub_140b08c20(__int64 unusedSelf /* src: GUESS (low) */, char* context) {
+__int64 hkbEvaluateExpressionModifier::setInternalStateUser_08c20(__int64 unusedSelf /* src: GUESS (low) */, char* context) {
     SKD_FN(140b08c20);
     hkbExpressionDataArray* p = this->expressions;
     __int64 result = (__int64)p;
@@ -601,7 +601,7 @@ __int64 hkbEvaluateExpressionModifier::sub_140b08c20(__int64 unusedSelf /* src: 
 
 // sub_140b09270  name: hkbEvaluateExpressionModifier::getInternalState  // src: LE_MAP (?getInternalState@hkbEvaluateExpressionModifier@@UBEXAAVhkReferencedObject@@@Z, matched by vtable slot 0xe of hkbEvaluateExpressionModifier)
 // Saves what the modifier remembers of each expression.
-unsigned short* hkbEvaluateExpressionModifier::sub_140b09270(char* internalStateOut /* name src: FO4_PDB */) {
+unsigned short* hkbEvaluateExpressionModifier::getInternalState_09270(char* internalStateOut /* name src: FO4_PDB */) {
     SKD_FN(140b09270);
     auto* state = (hkbEvaluateExpressionModifierInternalState*)internalStateOut;
     AssignStates(state->internalExpressionsData, (const ExpressionStates&)this->internalExpressionsData);
@@ -610,7 +610,7 @@ unsigned short* hkbEvaluateExpressionModifier::sub_140b09270(char* internalState
 
 // sub_140b09350  name: hkbEvaluateExpressionModifier::setInternalState  // src: LE_MAP (?setInternalState@hkbEvaluateExpressionModifier@@UAEXABVhkReferencedObject@@@Z, matched by vtable slot 0x10 of hkbEvaluateExpressionModifier)
 // Restores what the modifier remembers of each expression.
-unsigned short* hkbEvaluateExpressionModifier::sub_140b09350(char* internalStateIn /* name src: FO4_PDB */) {
+unsigned short* hkbEvaluateExpressionModifier::setInternalState_09350(char* internalStateIn /* name src: FO4_PDB */) {
     SKD_FN(140b09350);
     const auto* state = (const hkbEvaluateExpressionModifierInternalState*)internalStateIn;
     AssignStates((ExpressionStates&)this->internalExpressionsData, state->internalExpressionsData);

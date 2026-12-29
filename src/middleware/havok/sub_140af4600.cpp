@@ -60,7 +60,7 @@ extern "C" void* off_1420BCE08;
 extern "C" void sub_140af4600(hkbStateMachine* a1, unsigned int stateId /* name src: FO4_PDB */, Struct_140c40020* context /* name src: FO4_PDB */, bool ignoreTransitions /* name src: FO4_PDB */, bool forceTransition /* name src: FO4_PDB */, unsigned char clearStateHistory /* name src: FO4_PDB */) {
     Struct_140af4600* v9 = (Struct_140af4600*)((Struct_140af4600_unk00*)context->unk00)->unk58;
     if (a1->isActive && !ignoreTransitions) {
-        if (a1->sub_140af51f0((char*)v9)) {
+        if (a1->canTransition((char*)v9)) {
             void* v11 = ((Struct_140c40020_unk08*)context->unk08)->unkB8;
             unsigned int v12 = a1->currentStateID;
             TempArr arr;
@@ -95,5 +95,5 @@ extern "C" void sub_140af4600(hkbStateMachine* a1, unsigned int stateId /* name 
     v9->unk12E = ((char)v9->unk12E != 0) | 1;
     context->unk30 = 1;
     hkbStateMachine_setStateInternal((char*)a1, stateId, clearStateHistory, (void**)context, false);
-    a1->sub_140af8b20((long long*)context, stateId);
+    a1->setSyncVariable((long long*)context, stateId);
 }

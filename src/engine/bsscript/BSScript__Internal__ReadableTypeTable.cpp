@@ -13,8 +13,8 @@ struct ScrapHeap;
 namespace {
 }
 typedef unsigned long long u64;
-extern "C" void BSScrapHashMap_Clear_ae460(void* p) throw(...);
-extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p) throw(...);
+extern "C" void BSScrapHashMap_Clear_ae460(void* p) throw(...);  // 1414ae460
+extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p) throw(...);  // 140cdfc60
 namespace {
 // Struct_1414ac250_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ac250_unk00 {
@@ -91,17 +91,17 @@ struct ScrapArray;
 extern "C" int DAT_1421a3cb8;
 extern "C" unsigned long long DAT_1421a3cb0;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void* InputEvent_QUserEvent_7eed0(void);
-extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
-extern "C" void AtExit_BSFixedString_41290();
+extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" void AtExit_BSFixedString_41290();  // 141741290
 extern "C" unsigned char sub_1414aea00(void* a, void* b, volatile long** out);
 extern "C" unsigned char sub_1414af250(void* self, unsigned int n);
-extern "C" unsigned char BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(void** a, void* b, void* c);
+extern "C" unsigned char BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(void** a, void* b, void* c);  // 1414ac550
 extern "C" void sub_1414af1d0(volatile long* p);
 namespace {
 struct RefGuard {
@@ -138,16 +138,15 @@ static_assert(sizeof(Struct_1414ac550_dstArray) == 0x20, "Struct_1414ac550_dstAr
 struct IAllocatorFunctor;
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
-extern "C" void* GetEmptyUserEvent(void);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);
+extern "C" void* GetEmptyUserEvent(void);  // 140545380
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 namespace {
 struct Cl {
     __int64 p;
     __forceinline ~Cl() { ((void (*)(void* p))sub_1414af1d0)((void*)p); }
 };
 }
-extern "C" unsigned char sub_1414ac550(void** keyPtr, __int64 outerKey, Struct_1414ac550_dstArray* dstArray);
 namespace {
 // Struct_1414ac200_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ac200_block {
@@ -287,7 +286,7 @@ unsigned char BSScript__Internal__ReadableTypeTable::BuildTypeIndexArrayRecursiv
         guard.p = (__int64)node;
         if (found_ok && node &&
             (node->unk08 == *(__int64*)GetEmptyUserEvent() ||
-             sub_1414ac550(keyPtr, (long long)&node->unk08, dstArray))) {
+             BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(keyPtr, &node->unk08, dstArray))) {
             unsigned needed = dstArray->unk18 + node->unk28;  // src: GUESS (medium)
             unsigned curCount = dstArray->unk10;  // src: GUESS (medium)
             unsigned char grown = 1;  // src: GUESS (medium) — capacity-ensure succeeded

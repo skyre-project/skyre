@@ -54,11 +54,11 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* TESActorBase_dtor_cb6e0(TESNPC* p);  // 1403cb6e0
 extern "C" void BSSimpleList_Clear_cd740(void* a1, void* a2, long long a3);  // 1403cd740
-extern "C" void sub_1403cd9e0(void* a, void* b);
+extern "C" void BSTEventSource_UnregisterSink(void* a, void* b);  // 1403cd9e0
 
 // sub_1403afeb0  name: TESActorBase::GetSex  // src: FO4_PDB (TESActorBase::GetSex, confidence: high; stands at the same place in 4 paired functions; 3 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
 // sub_1403afeb0: returns bit 0 of byte at +0x38 if form type at +0x1A is 0x2B, else -1
-int TESNPC::sub_1403afeb0() {
+int TESNPC::GetSex() {
     SKD_FN(1403afeb0);
     // +0x1A holds the this type byte; 0x2B gates the flag read at +0x38
     if ((const uint8_t)this->formType == 0x2B)
@@ -122,7 +122,7 @@ void* TESNPC::Destruct() {
     }
 LABEL_14:
     if (UI_pInstance)
-        ::sub_1403cd9e0(((Struct_1403bbb40_DAT_14219e5c0*)UI_pInstance)->unk08, &(*(void**)&static_cast<BSTEventSink&>(*(this))));
+        ::BSTEventSource_UnregisterSink(((Struct_1403bbb40_DAT_14219e5c0*)UI_pInstance)->unk08, &(*(void**)&static_cast<BSTEventSink&>(*(this))));
     BSFixedString_Release(&this->shortName);
     (*(void**)&static_cast<BSTEventSink&>(*(this))) = BSTEventSink_MenuOpenCloseEvent_vftable;
     BaseFormComponent_dtor_daab0(&(*(void**)&static_cast<BGSOverridePackCollection&>(*(this))));

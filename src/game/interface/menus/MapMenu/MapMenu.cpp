@@ -356,7 +356,7 @@ struct Obj140ccb320;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
 extern "C" void TES_SetWorldSpace(char* self, TESWorldSpace* cell, char reset);  // 1401a2620
-extern "C" void sub_1403ccde0(void* self, void* a2);
+extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* a2);  // 1403ccde0
 extern "C" void* AppResourceCaching_Pause();  // 14063bf40
 extern "C" char* LocalMapRenderer_SetTextureDimensions(char* a1);  // 140992f30
 extern "C" MapCamera* MapCamera_ctor(void* a1, unsigned long long a2);  // 1409962b0
@@ -372,7 +372,7 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" bool sub_140cf9840(void* self);
+extern "C" bool BSInputManager_IsGamepadConnected(void* self);  // 140cf9840
 extern "C" void* IMenu_ctor(void* self);  // 14116ed40
 extern "C" void dtor_14116ed40(void*);
 extern "C" void dtor_140992f30(void*);
@@ -566,7 +566,7 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 extern "C" MenuControls* DAT_1431dfd78;
 extern "C" long long* DAT_143230740;
 extern "C" void UIMessageQueue_AddMessage(char* self, void* src, int type, void* data);  // 1401b47f0
-extern "C" void sub_1403cd9e0(char* a1, void* a2);
+extern "C" void BSTEventSource_UnregisterSink(char* a1, void* a2);  // 1403cd9e0
 extern "C" void SceneGraph_RestoreDefaultNearDistance(char* a);  // 1406656e0
 extern "C" void SceneGraph_RestoreDefaultFarDistance(char* a);  // 140665710
 struct MenuControls;
@@ -717,7 +717,7 @@ struct MapMenuLayout : BaseIMenu, BaseEventSink, BaseCameraCallbacks {
             sub_14099a280();
         }
 
-        sub_1403cd9e0(UI_pInstance + 8, self + 0x30);
+        BSTEventSource_UnregisterSink(UI_pInstance + 8, self + 0x30);
         TESForm* form = BGSDefaultObjectManager_GetDefaultObject(0x8f);  // src: GUESS (medium)
         if (form) {
             void* handleTmp;  // src: GUESS (low)
@@ -828,7 +828,7 @@ extern "C" MapLookHandler* MapMenu_SetRenderLocalMap(MapMenu* self, char enabled
 extern "C" char MapMenu_ShowCurrentLocation(char* a1);  // 14099ec70
 extern "C" char MapMenu_ToggleMap(MapMenu* a1);  // 14099ed20
 extern "C" void* sub_1409a0020(unsigned char a1);
-extern "C" long long sub_1409acff0(unsigned char a1);
+extern "C" long long JournalMenu_ToggleOpenJournal(unsigned char a1);  // 1409acff0
 extern "C" bool GFxValue_ObjectInterface_HasMember(char** a1, char* a2, const char* a3, bool a4);  // 140cf5ef0
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" float GetAspectRatioAdjustedValue_703b0(void* a1);  // 1411703b0
@@ -1042,7 +1042,7 @@ struct FunctorScope {
 
 }
 extern "C" void TESCamera_AddTranslationInput(char* a, float b, float c, float d);  // 140558d80
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" float DAT_1420bc4e8;
 extern "C" float DAT_1420bc500;
 struct BSStr;
@@ -1146,7 +1146,7 @@ MapMenu* MapMenu::Construct() {
     this->RegisterHandlers(1, 7);
 
     float fVal;
-    if (sub_140cf9840(g_Main_ctor_ptr)) {
+    if (BSInputManager_IsGamepadConnected(g_Main_ctor_ptr)) {
         fVal = fGamepadCursorSensitivity_MapMenu;
     } else {
         fVal = kFloat_1_copy9;
@@ -1162,7 +1162,7 @@ MapMenu* MapMenu::Construct() {
     }
     g_MapMenu_ctor_flag = 1;
     *(char*)&this->unk30590 = MapMarker_CreatePlayerMarker();
-    sub_1403ccde0(UI_pInstance + 8, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
+    BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
 
     TESForm* s8f = BGSDefaultObjectManager_GetDefaultObject(0x8F);
     if (s8f) {
@@ -1514,7 +1514,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                 } else if (v36 == (void*)v37->localMap.data) {
                     MapMenu_ToggleMap(this);
                 } else if (v36 == (void*)v37->journal.data) {
-                    sub_1409acff0(1);
+                    JournalMenu_ToggleOpenJournal(1);
                 }
             }
             return 0;
@@ -1682,7 +1682,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
 void* MapMenu::RefreshPlatform_14099cd70() {
     SKD_FN(14099cd70);
     IMenu_RefreshPlatform((char*)this);
-    bool flagClear = (unsigned char)sub_140cf9840(g_Main_ctor_ptr) == 0;  // src: GUESS (low)
+    bool flagClear = (unsigned char)BSInputManager_IsGamepadConnected(g_Main_ctor_ptr) == 0;  // src: GUESS (low)
     MenuCursorState* target = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low)
     if (flagClear)
         target->cursorSpeedScale = 1.0f;
@@ -1929,7 +1929,7 @@ void MapMenu::UpdateEdgePan(float scale /* src: GUESS (low) */) {
         float vy = ny * factorY;  // src: GUESS (medium)
         float vx = factorX * nx;  // src: GUESS (medium)
 
-        bool flag = sub_140cf97b0(g_Main_ctor_ptr);  // src: GUESS (low)
+        bool flag = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);  // src: GUESS (low)
         float zeroX = g_PlayerCamera_SetCameraRoot_float;  // src: GUESS (low)
         if (flag) {
             // Reuse the previous pan direction when it still points the same way.

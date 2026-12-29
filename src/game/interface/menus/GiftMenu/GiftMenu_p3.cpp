@@ -35,7 +35,7 @@ static_assert(sizeof(FxResponseArgs) == 0x28, "FxResponseArgs layout");
 extern "C" unsigned int DAT_143256688;
 extern "C" unsigned int DAT_14325668c;
 extern "C" const char vtbl_14196f560[];
-extern "C" void sub_14018ff80(unsigned int* handle, TESObjectREFR** reference);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned int* handle, TESObjectREFR** reference);  // 14018ff80
 extern "C" InventoryChanges* TESObjectREFR_GetInventoryChanges(TESObjectREFR* reference);  // 14022b2c0
 extern "C" void ItemList_RemoveItems(ItemList* list, TESBoundObject* const* object);  // 140903920
 extern "C" void ItemList_ClearItems(ItemList* list);  // 140904f70
@@ -69,7 +69,7 @@ __forceinline void AddItems(GiftMenu* menu) {
     refhandle::ReferencePointer giver;  // src: GUESS (high)
     if (changed.size == 0) {
         ItemList_ClearItems(menu->itemList);
-        sub_14018ff80(&GiftMenu_hSourceRef, &giver.object);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&GiftMenu_hSourceRef, &giver.object);
         InventoryChanges* changes = giver.object->MakeInventoryChanges();  // src: GUESS (high)
         GiftValidFunc_call(menu->itemList, changes, &filter);
         return;
@@ -78,7 +78,7 @@ __forceinline void AddItems(GiftMenu* menu) {
         TESBoundObject* removed = *object;  // src: GUESS (high)
         ItemList_RemoveItems(menu->itemList, &removed);
     }
-    sub_14018ff80(&GiftMenu_hSourceRef, &giver.object);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&GiftMenu_hSourceRef, &giver.object);
     for (auto** object = Begin<TESBoundObject*>(changed); object != End<TESBoundObject*>(changed); ++object) {
         InventoryChanges* changes = TESObjectREFR_GetInventoryChanges(giver.object);  // src: GUESS (high)
         GiftMenu_PopulateFilteredItemList(menu->itemList, changes, *object, &filter);

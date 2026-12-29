@@ -29,7 +29,7 @@ struct SkyrimScript___A0xa72c052e__MoveToFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* DelayedMoveTo(unsigned long long* result /* src: GUESS (medium) */); // sub_140a41d60
-    SKD_METHOD char sub_140a41fe0(void* stream /* src: GUESS (medium) */); // sub_140a41fe0
+    SKD_METHOD char Save(void* stream /* src: GUESS (medium) */); // sub_140a41fe0
     SKD_METHOD __int64 Load(char* stream /* src: GUESS (medium) */, unsigned version /* src: GUESS (low) */); // sub_140a42180
     SKD_METHOD SkyrimScript___A0xa72c052e__MoveToFunctor* Destruct_140a4fdd0(unsigned int freeSelf /* src: GUESS (medium) */); // sub_140a4fdd0
 };

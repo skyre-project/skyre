@@ -22,12 +22,12 @@ struct Struct_141089810_src {
 };
 static_assert(sizeof(Struct_141089810_src) == 0x10, "Struct_141089810_src layout");
 }
-extern "C" hkReferencedObject* sub_141083d00(bhkRefObject* self, void* out);
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* self, void* out);  // 141083d00
 extern "C" char DAT_1419ba670[];
 
 extern "C" void* sub_141089810(bhkRefObject* self, unsigned int* out /* src: GUESS (medium) */) {
     // Base helper, known as bhkRefObject::GetHavokObjectAndMargin.
-    sub_141083d00(self, out);
+    bhkConvexShape_GetCinfo(self, out);
     // Source is the referenced object's embedded block at +0x30, or a global fallback when none is set.
     Struct_141089810_refData* refData = (Struct_141089810_refData*)self->referencedObject;  // src: GUESS (medium)
     Struct_141089810_src* src;  // src: GUESS (medium)

@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_140e34760_head) == 0x10, "Struct_140e34760_head layo
 
 extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
-extern "C" long long sub_140e34980(void* self);
-extern "C" long long sub_140e346b0(void* self);
+extern "C" long long GHashSetBase_Clear_34980(void* self);  // 140e34980
+extern "C" long long GHashSetBase_dtor_346b0(void* self);  // 140e346b0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e34760(Struct_140e34760* table /* src: GUESS (medium) */) {
@@ -70,10 +70,10 @@ extern "C" long long sub_140e34760(Struct_140e34760* table /* src: GUESS (medium
         }
     }
     // ReleaseRefCountedEntryTable on the table itself
-    sub_140e34980(table);
+    GHashSetBase_Clear_34980(table);
     // drop the refcount held at table[2] (low two bits are tag bits); free when it hits zero
     if (_InterlockedExchangeAdd((volatile long*)(((long long)table->unk10 & 0xFFFFFFFFFFFFFFFCull) + 8), -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((long long)table->unk10 & 0xFFFFFFFFFFFFFFFCull));
     // tail call: BSScaleformMovieLoadTask_ReleaseRecordTable (base teardown)
-    return sub_140e346b0(table);
+    return GHashSetBase_dtor_346b0(table);
 }

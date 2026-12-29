@@ -552,7 +552,7 @@ struct Dst449390 {
 
 // sub_140447b30  name: BGSAIWorldLocation::SaveLocation  // src: FO4_PDB (order: between 140447af0 and 140447bb0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 149, here 113)
 // sub_140447b30: bool-guarded init of a2 via sub_140639f00, then vcall +0x98/+0xa0 on a1 around sub_140639b90.
-void BGSAIWorldLocationInteriorCell::sub_140447b30(BGSSaveGameBuffer* buffer /* src: GUESS (medium) */) {
+void BGSAIWorldLocationInteriorCell::SaveLocation(BGSSaveGameBuffer* buffer /* src: GUESS (medium) */) {
     SKD_FN(140447b30);
     bool present = this != 0;  // src: GUESS (medium) — written to the buffer as a flag first
     buffer->SaveDataEndian(&present, 1);  // BGSSaveGameBuffer::SaveDataEndian

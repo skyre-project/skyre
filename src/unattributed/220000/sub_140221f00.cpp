@@ -75,7 +75,7 @@ static_assert(sizeof(Struct_140221f00_owner) == 0x48, "Struct_140221f00_owner la
 
 struct IAllocatorFunctor;
 
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" NiAVObject* NiObject_Clone_dc920(void* self, void* x);  // 140edc920
@@ -152,7 +152,7 @@ extern "C" unsigned sub_140221f00(Struct_140221f00_head* head /* src: GUESS (med
                     // BSTArrayBase::ClearAndDeallocate
                     BSTArrayBase_ClearAndDeallocate((char*)&((Struct_140221f00_req*)req)->unk38[0]);
                     // ElementArray::ClearStorage
-                    sub_14020ade0((char*)&((Struct_140221f00_req*)req)->unk08[0]);
+                    NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&((Struct_140221f00_req*)req)->unk08[0]);
                 } while (index < owner->unk40);
                 nextSlot = nextSlotKeep;
             }

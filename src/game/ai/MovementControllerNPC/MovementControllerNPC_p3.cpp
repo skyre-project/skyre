@@ -14,7 +14,7 @@ extern "C" char DAT_143350a40[];
 extern "C" void* DAT_143242328;
 extern "C" char DAT_143350f88[];
 extern "C" __int64 MovementControllerAI_ActivateSet(MovementControllerAI* ai /* src: GUESS (low) */, void* key /* src: GUESS (low) */);  // 141214580
-extern "C" unsigned char sub_1411d69f0(IMovementState* ctx /* src: GUESS (low) */);
+extern "C" unsigned char IMovementState_CanStrafe(IMovementState* ctx /* src: GUESS (low) */);  // 1411d69f0
 
 // sub_140798c30  name: MovementControllerNPC::PlayIdleInternal  // src: LE_MAP (?PlayIdleInternal@MovementControllerNPC@@AAEXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 3.8 above the next one)
 // sub_140798c30: conditionally query and release the refcounted object at self+0x1b0
@@ -52,7 +52,7 @@ __int64 MovementControllerNPC::DoSetKeepOffsetFromActor() {
     __int64 dispatchResult = MovementControllerAI_ActivateSet((MovementControllerAI*)this, g_Main_Shutdown_ptr);  // src: GUESS (medium)
     if ((char)dispatchResult) {
         IMovementState* driver = (IMovementState*)(((__int64 (*)(void*))(*(MovementControllerNPC_vtbl**)(this))->QCurrentState)(this));  // src: GUESS (low)
-        dispatchResult = sub_1411d69f0(driver);  // src: GUESS (low)
+        dispatchResult = IMovementState_CanStrafe(driver);  // src: GUESS (low)
         unsigned char flagByte = dispatchResult;  // src: GUESS (low)
         if (this->movementType != 0xe) {
             dispatchResult = ((__int64 (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(this))->GetInterface_3)(this, IMovementSetTranslationControllerType_TypeString);

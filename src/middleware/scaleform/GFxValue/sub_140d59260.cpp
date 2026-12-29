@@ -19,7 +19,7 @@ extern "C" unsigned int sub_140d35d50(char* a);
 extern "C" long long GFx_SpriteGetTarget(char* self);  // 140d606c0
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void GFxSprite_AcquirePath(GFxSprite* self, int flag);  // 140d5b600
-extern "C" void sub_140e070a0(void* p, float a, float b);
+extern "C" void GFxDrawingContext_MoveTo(void* p, float a, float b);  // 140e070a0
 extern "C" float DAT_141b5be8c;
 
 extern "C" long long sub_140d59260(Struct_140d59260_a1* a1) {
@@ -36,7 +36,7 @@ extern "C" long long sub_140d59260(Struct_140d59260_a1* a1) {
             GFxSprite_AcquirePath(v3, 0);
             x6 = x6 * kFloat_20;
             x7 = x7 * kFloat_20;
-            sub_140e070a0(v3->pDrawingAPI, x7, x6);
+            GFxDrawingContext_MoveTo(v3->pDrawingAPI, x7, x6);
             return sub_140d35d50((char*)v3);
         }
     }

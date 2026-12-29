@@ -197,7 +197,7 @@ struct Struct_140439830_ctx {
 };
 static_assert(sizeof(Struct_140439830_ctx) == 0x8, "Struct_140439830_ctx layout");
 }
-extern "C" NiExtraData_140439830* NiObjectNET_GetExtraData(NiObjectNET* self, void* keyPtr);
+extern "C" NiExtraData_140439830* NiObjectNET_GetExtraData(NiObjectNET* self, void* keyPtr);  // 140eeae90
 struct BSFaceGenMorphDataHead;
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
 // Opaque_14043a220_obj: an object the code only passes on; src: SHAPE (class not known)
@@ -230,8 +230,8 @@ static_assert(sizeof(Struct_14043a3b0_vtbl) == 0x10, "Struct_14043a3b0_vtbl layo
 }
 // Opaque_14043a3b0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14043a3b0_ctx;
-extern "C" unsigned int BSFaceGenNiNode_DecRef(BSFaceGenNiNode* obj);
-extern "C" void BSJobs_JobList_AddJob(char** self /* src: GUESS (medium) */, void* key /* src: GUESS (low) */, void* value /* src: GUESS (low) */);
+extern "C" unsigned int BSFaceGenNiNode_DecRef(BSFaceGenNiNode* obj);  // 14043a900
+extern "C" void BSJobs_JobList_AddJob(char** self /* src: GUESS (medium) */, void* key /* src: GUESS (low) */, void* value /* src: GUESS (low) */);  // 140ebb070
 // 140ebb070
 namespace {
 struct RefObj {
@@ -271,7 +271,7 @@ struct Struct_14043a950_obj {
 };
 static_assert(sizeof(Struct_14043a950_obj) == 0x280, "Struct_14043a950_obj layout");
 }
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 namespace {
 // Drops the reference taken by sub_14018ff80 when the scope ends.
 struct RefRelease {

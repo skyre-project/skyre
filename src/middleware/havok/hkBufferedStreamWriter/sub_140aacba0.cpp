@@ -7,7 +7,7 @@ extern "C" __int64 sub_140aacba0(hkBufferedStreamWriter* a1, unsigned int a2, un
     __int64 result;
     int v7;
     if (self->stream) {
-        a1->sub_140aaccf0();
+        a1->flushBuffer();
         hkStreamWriter* o = self->stream;
         return ((__int64 (*)(void*, unsigned int, unsigned int))(*(hkStreamWriter_vtbl**)o)->seek)(o, a2, a3);
     }

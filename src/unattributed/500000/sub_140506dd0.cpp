@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140506dd0_subsystem) == 0x34, "Struct_140506dd0_subs
 
 extern "C" char DAT_1431eeb80[];
 // BSResource::PushToReleaseList
-extern "C" void sub_140509820(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push(void* base, void* val, unsigned int param3);  // 140509820
 
 // Releases one reference on the object at *handle; the last release hands off to sub_140509820.
 extern "C" void sub_140506dd0(s64* handle /* src: GUESS (medium) */) {
@@ -54,5 +54,5 @@ extern "C" void sub_140506dd0(s64* handle /* src: GUESS (medium) */) {
         }
     }
     Struct_140506dd0_subsystem* subsystem = (Struct_140506dd0_subsystem*)&manager->unk1F8;  // src: GUESS (low)
-    sub_140509820(subsystem, obj, subsystem->unk30 + 1);
+    BSResource_EntryQueue_Push(subsystem, obj, subsystem->unk30 + 1);
 }

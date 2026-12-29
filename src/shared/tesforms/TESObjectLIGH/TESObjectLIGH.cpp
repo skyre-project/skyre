@@ -212,7 +212,7 @@ extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
 extern "C" float DAT_141b5be28;
 extern "C" unsigned int TESForm_SetFlag0x10(char* a, char* b);  // 1401e6030
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
@@ -250,7 +250,7 @@ extern "C" float sub_140300250(long long*);
 extern "C" void sub_1401e6230(long long*, int);
 extern "C" float TESObjectREFR_GetFOV(long long*);  // 1402fff70
 extern "C" float TESObjectREFR_GetRadius(long long*);  // 1402ffd70
-extern "C" void TESObjectLIGH_StopParticlesRecursive(long long*);  // 140274ae0
+extern "C" void TESObjectLIGH_StopParticlesRecursive(void* node);  // 140274ae0
 extern "C" void TESObjectREFR_RemoveMasterParticleAddonNodes(long long*);  // 1402e5f10
 extern "C" void ShadowSceneNode_AddLight_0c810(long long, long long*, void*);  // 14150c810
 extern "C" FixedStrings* FixedStrings_GetSingleton();  // 1401544f0
@@ -356,7 +356,6 @@ struct Struct_140274ae0_child {
 static_assert(sizeof(Struct_140274ae0_child) == 0x130, "Struct_140274ae0_child layout");
 }
 extern "C" char DAT_1433d49d8[];
-extern "C" void sub_140274ae0(LightAttachParentNode* node);
 struct TESObjectREFR;
 struct TESBoundObject;
 namespace {
@@ -609,7 +608,7 @@ NiAVObject* TESObjectLIGH::Clone3D(TESObjectREFR* ref /* src: GUESS (medium) */)
         }
         this->GenDynamic((long long*)ref, (long long*)result, 0, 0, 0);
         BSTArrayBase_ClearAndDeallocate((char*)processMap);
-        sub_14020ade0((char*)cloneMap);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)cloneMap);
     } else {
         result = 0;
     }
@@ -985,7 +984,7 @@ void TESObjectLIGH::StopParticlesRecursive(LightAttachParentNode* node /* src: G
                     }
                 }
             } else {
-                sub_140274ae0((LightAttachParentNode*)child);
+                TESObjectLIGH_StopParticlesRecursive((LightAttachParentNode*)child);
             }
         }
         index = (unsigned int)(index + 1);

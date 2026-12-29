@@ -88,7 +88,7 @@ extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, unsigned long long
 extern "C" void sub_1414e8810();
 extern "C" void BSTArray_BSTreeBone_Assign(void* p1, void* p2);  // 1414e9930
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
-extern "C" bool sub_140ce0d50(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void BSLeafAnimNode_LoadBinary(char*, char*);  // 1414e8820
 extern "C" void* BSLeafAnimNode_LinkObject(char* self, void* stream);  // 1414e8830
@@ -147,8 +147,8 @@ struct Struct_1414e9450_resolved {
 };
 static_assert(sizeof(Struct_1414e9450_resolved) == 0x128, "Struct_1414e9450_resolved layout");
 }
-extern "C" unsigned int FindFirstCollisionNode(NiRefObject* a, void* b);
-extern "C" int DoFindBones_call(BSTreeNode* a, void* arr);
+extern "C" unsigned int FindFirstCollisionNode(NiRefObject* a, void* b);  // 1414e9c00
+extern "C" int DoFindBones_call(BSTreeNode* a, void* arr);  // 1414e9ae0
 
 // sub_140440330  name: UpdateBranchAnimations_Impl  // src: LE_MAP (?UpdateBranchAnimations_Impl@@YAXPAVBSTreeNode@@ABUOBJ_TREE@@PBUBoneData@@PBVNiMatrix3@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140440330: per-particle orientation update. For each particle i in [a1.+0x174, min(a1.+0x1b0,
@@ -313,7 +313,7 @@ void BSTreeNode::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
         } while (i < count);
         countIsZero = count == 0;
     }
-    if (countIsZero || (int)slotCount == (int)(this->trunkBones.size) || slotCount <= this->trunkBones.capacity || (this->trunkBones.capacity ? sub_140ce0d50((void**)&this->trunkBones, slotCount, this->trunkBones.size, 0, 0, 8) : BSTArrayHeapAllocator_Allocate((void**)&this->trunkBones, slotCount, this->trunkBones.capacity + 8))) {
+    if (countIsZero || (int)slotCount == (int)(this->trunkBones.size) || slotCount <= this->trunkBones.capacity || (this->trunkBones.capacity ? BSTArrayHeapAllocator_Reallocate((void**)&this->trunkBones, slotCount, this->trunkBones.size, 0, 0, 8) : BSTArrayHeapAllocator_Allocate((void**)&this->trunkBones, slotCount, this->trunkBones.capacity + 8))) {
         this->trunkBones.size = slotCount;
     }
     NiBinaryStream* ioStr2 = stream->iStr;  // src: GUESS (medium)
@@ -329,7 +329,7 @@ void BSTreeNode::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
         } while (j < count2);
     }
     int count3 = count2;  // src: GUESS (medium)
-    if (!count2 || (int)(this->branchBones.size) == count2 || this->branchBones.capacity >= (unsigned)count2 || (this->branchBones.capacity ? sub_140ce0d50((void**)&this->branchBones, count2, this->branchBones.size, 0, 0, 8) : BSTArrayHeapAllocator_Allocate((void**)&this->branchBones, count2, 8))) {
+    if (!count2 || (int)(this->branchBones.size) == count2 || this->branchBones.capacity >= (unsigned)count2 || (this->branchBones.capacity ? BSTArrayHeapAllocator_Reallocate((void**)&this->branchBones, count2, this->branchBones.size, 0, 0, 8) : BSTArrayHeapAllocator_Allocate((void**)&this->branchBones, count2, 8))) {
         this->branchBones.size = count3;
     }
     count2 = count;

@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140e49170_fmt) == 0x20, "Struct_140e49170_fmt layout
 
 extern "C" void GFxTextParagraphFormat_CopyTabStops(void* param_1, void* param_2);  // 140dfe500
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
-extern "C" StyledTextContextRecord* sub_140e3e8f0(void* p1);
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* p1);  // 140e3e8f0
 extern "C" long long StyledText_GetTextLength(void* p1);  // 140e40800
 extern "C" void* GFxStyledText_GetParagraphByIndex(GFxStyledText* self, void* out, unsigned long long key, void* outOff);  // 140e41280
 extern "C" long long GFxStyledText_InsertString_429a0(void* a1, void* a2, unsigned long long a3, unsigned long long a4, int a5);  // fwdwidth: rdx is a UTF-16 pointer, r8/r9 u64 (retail: lea rdx,[rsi+8]; mov r8,[rsi]);  // 140e429a0 called via InsertFn
@@ -270,7 +270,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
                     style.f1a |= 6;
                     *(uint32_t*)&style.f10 = 0;
                 }
-                StyledTextContextRecord* ctx = sub_140e3e8f0(self->unk10);
+                StyledTextContextRecord* ctx = GFxStyledText_GetAllocator(self->unk10);
                 GFxTextParagraph_SetFormat_45450(elem, ctx, &style);
                 ((void (*)(char*, unsigned long long))(*(const TextView_vtbl**)((char*)self))->TextChanged)((char*)self, 2);  // class: GUESS (confidence: low) (placeholder: class not known)
                 GFxTextParagraphFormat_FreeTabStops(&style);

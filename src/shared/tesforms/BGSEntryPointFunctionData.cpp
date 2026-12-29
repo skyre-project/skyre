@@ -10,10 +10,10 @@
 #include "global_names.h"  // global names
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141854ae8[];
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
-extern "C" void* sub_14020d030(void* self);
-extern "C" void UpdateTaggedString(const void* a1, const char* str);
-extern "C" void BSFixedString_Release_Thunk_4c670(void* self) noexcept;
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
+extern "C" void UpdateTaggedString(const void* a1, const char* str);  // 14020d150
+extern "C" void BSFixedString_Release_Thunk_4c670(void* self) noexcept;  // 14014c670
 extern "C" char vtbl_141854b30[];
 extern "C" char vtbl_141854b78[];
 extern "C" char vtbl_141854bc0[];
@@ -25,7 +25,7 @@ namespace {
 
 struct FixedStr {
     const char* data;
-    __forceinline FixedStr() { sub_14020d030(this); }
+    __forceinline FixedStr() { BGSLocalizedString_ctor(this); }
     __forceinline ~FixedStr() { BSFixedString_Release_Thunk_4c670(this); }
     __forceinline void Set(const char* s) { UpdateTaggedString(&data, s); }
 };

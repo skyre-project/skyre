@@ -133,7 +133,7 @@ extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(ch
 // sub_140b032c0  name: hkbManualSelectorGenerator::hkbManualSelectorGenerator  // src: EXE (RTTI hkbManualSelectorGenerator; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140b032c0: hkbManualSelectorGenerator copy-init (base init, reallocate array if needed, copy pointers, call sub_140aa26b0 per element)
 // locals: src: GUESS (confidence: medium) (named from their use)
-char* hkbManualSelectorGenerator::sub_140b032c0(hkbManualSelectorGenerator* gen /* name src: FO4_PDB */) {
+char* hkbManualSelectorGenerator::ctor(hkbManualSelectorGenerator* gen /* name src: FO4_PDB */) {
     SKD_FN(140b032c0);
     long long index = 0;
     hkbNode_ctor((void**)this, (char*)gen);
@@ -176,7 +176,7 @@ char* hkbManualSelectorGenerator::sub_140b032c0(hkbManualSelectorGenerator* gen 
 
 // sub_140b034e0  name: hkbManualSelectorGenerator::Activate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of hkbNode; the name our header has for it from CommonLib; LE: activate)
 // Calls sub_140b03970(self), stores the returned byte at self+0x59, returns it.
-unsigned char hkbManualSelectorGenerator::sub_140b034e0() {
+unsigned char hkbManualSelectorGenerator::Activate_034e0() {
     SKD_FN(140b034e0);
     unsigned char r = sub_140b03970(this);
     this->currentGeneratorIndex = r;
@@ -186,7 +186,7 @@ unsigned char hkbManualSelectorGenerator::sub_140b034e0() {
 // sub_140b03500  name: hkbManualSelectorGenerator::Update  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of hkbNode; the name our header has for it from CommonLib; LE: update)
 // sub_140b03500: TtMSG::requestUpdateActiveNodes - trace record, index-change check, dirty flag, trace record.
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* hkbManualSelectorGenerator::sub_140b03500(void* a2) {
+void* hkbManualSelectorGenerator::Update_03500(void* a2) {
     SKD_FN(140b03500);
     long long currentGeneratorIndex = (signed char)this->currentGeneratorIndex;
     this->currentGeneratorIndex = ((char (*)(void*))sub_140b03970)(this);
@@ -223,7 +223,7 @@ void* hkbManualSelectorGenerator::sub_140b03500(void* a2) {
 }
 
 // sub_140b03710  name: hkbManualSelectorGenerator::isValid  // src: LE_MAP (?isValid@hkbManualSelectorGenerator@@UBE_NAAVhkStringPtr@@@Z, matched by vtable slot 0xa of hkbManualSelectorGenerator)
-char hkbManualSelectorGenerator::sub_140b03710(void* a2) {
+char hkbManualSelectorGenerator::isValid_03710(void* a2) {
     SKD_FN(140b03710);
     long long n = this->generators.size;
     if ((int)n == 0) {
@@ -254,7 +254,7 @@ check_index: {
 
 // sub_140b03820  name: hkbManualSelectorGenerator::UpdateSync  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x19 of hkbGenerator; the name our header has for it from CommonLib; LE: updateSync)
 // locals: src: GUESS (confidence: medium) (named from their use)
-int hkbManualSelectorGenerator::sub_140b03820(char** contextPtr /* src: GUESS (medium) */, char* context) {
+int hkbManualSelectorGenerator::UpdateSync_03820(char** contextPtr /* src: GUESS (medium) */, char* context) {
     SKD_FN(140b03820);
     Struct_140b03820_v3* character = (Struct_140b03820_v3*)*contextPtr;
     Struct_140b03820_v6* unk58 = (Struct_140b03820_v6*)character->unk58;

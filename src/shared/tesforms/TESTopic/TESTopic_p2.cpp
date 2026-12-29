@@ -100,7 +100,7 @@ extern "C" void dtor_14173f640(void);
 struct ConditionEvalContext;
 struct TESCondition;
 struct TESPackage;
-extern "C" Struct_1403ba390* sub_1404a6660(Struct_1403ba390* self, Actor* first, Actor* second, TESPackage* package);
+extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(Struct_1403ba390* self, Actor* first, Actor* second, TESPackage* package);  // 1404a6660
 extern "C" char sub_14075c610(long long, long long);
 extern "C" void MersenneTwister_ctor(void*);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(void*, unsigned);  // 140ce44e0
@@ -216,7 +216,7 @@ struct TagScope_1403efe80 {
 extern "C" char DAT_14209ce5c[];
 struct Opaque_1403ee820_item;
 struct MemoryManager;
-extern "C" unsigned char TESTopic_CompareTopics(void* a, void* b, unsigned char c);
+extern "C" unsigned char TESTopic_CompareTopics(void* a, void* b, unsigned char c);  // 1403ee9b0
 // 1403ee9b0
 namespace {
 struct Node {
@@ -245,8 +245,8 @@ struct Struct_1403ee9b0_objB {
 };
 static_assert(sizeof(Struct_1403ee9b0_objB) == 0x38, "Struct_1403ee9b0_objB layout");
 }
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void operator_delete_sized(void*, unsigned long long);
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // Opaque_1403f0420_newData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403f0420_newData;
 namespace {
@@ -481,7 +481,7 @@ __forceinline bool CanTalkAbout(TESQuest* quest, Actor* speaker, Actor* listener
     const signed char kEnabled = 1 << 0;  // and 1 << 7: src: GUESS (medium)
     if (!(flags & kEnabled) || flags < 0 || quest->promoteTask) return false;
     alignas(8) char context[96];
-    sub_1404a6660((Struct_1403ba390*)context, speaker, listener, (TESPackage*)quest);
+    ConditionCheckParams_ctor_a6660((Struct_1403ba390*)context, speaker, listener, (TESPackage*)quest);
     return ((TESCondition*)quest->QConditions())->IsTrue((ConditionEvalContext*)context);
 }
 
@@ -583,7 +583,7 @@ bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (me
     if ((this->formFlags & 0x20) == 0) {
         TESQuest* ownerQuest = this->ownerQuest;
         char buf[88];
-        sub_1404a6660((Struct_1403ba390*)buf, a4, a5, (TESPackage*)ownerQuest);
+        ConditionCheckParams_ctor_a6660((Struct_1403ba390*)buf, a4, a5, (TESPackage*)ownerQuest);
         Opaque_1403ef8f0_conds* conds /* src: GUESS (medium) */ = (Opaque_1403ef8f0_conds*)ownerQuest->QConditions();
         if (((TESCondition*)conds)->IsTrue((ConditionEvalContext*)buf)) {
             unsigned i = 0;

@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140c65cd0_v6) == 0xA, "Struct_140c65cd0_v6 layout");
 struct RefObj;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" unsigned int DAT_14325a844;
-extern "C" int sub_140c5ae30(void* a);
+extern "C" int hkDataObject_isNull(void* a);  // 140c5ae30
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
@@ -57,7 +57,7 @@ extern "C" long long sub_140c65cd0(Opaque_140c65cd0_a1* a1, long long a2) {
     FR_Q(0x68) = a2;
     FR_Q(0x70) = 0;
     FR_D(0x78) = 0;
-    if (!sub_140c5ae30(a1)) {
+    if (!hkDataObject_isNull(a1)) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* o = Value->heap;
         unsigned int sz = 0x98;

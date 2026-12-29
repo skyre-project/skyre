@@ -17,12 +17,12 @@ extern "C" unsigned char TES_IsCellLoaded(TES*, TESObjectCELL* obj, unsigned cha
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" char DAT_1419a73c0[];
 extern "C" long long DAT_1432303b8;
-extern "C" long long sub_1402be610(TESObjectCELL* self, unsigned int enable, char force) throw(...);  // 1402be610 TESObjectCELL::SetDetachTime
+extern "C" long long TESObjectCELL_SetDetachTime_be610(TESObjectCELL* self, unsigned int enable, char force) throw(...);  // 1402be610 TESObjectCELL::SetDetachTime
 
 // body: MUDCRAB (unmapped/support/Obja3ed90.cpp)
 extern "C" void sub_140a3ed90(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, TESObjectCELL* item /* src: GUESS (medium) */) {
     // Check the item against the global; if it matches, report it before the final call.
     if (TES_IsCellLoaded((TES*)g_tes, item, 0))
         SkyrimScript_LogFormError((const TESForm*)item, str_IsLoadedOrBufferedToBeLoadedResettingWillBe, self, flags, 1);
-    sub_1402be610(item, 0xFFFFFFFF, 0);
+    TESObjectCELL_SetDetachTime_be610(item, 0xFFFFFFFF, 0);
 }

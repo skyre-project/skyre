@@ -77,8 +77,8 @@ __forceinline bool HasBit5(unsigned v) {
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
 extern "C" int BSStream_WriteUInt32(char* self, unsigned v);  // 1409b0ce0
-extern "C" char sub_1409d1ad0(BSMemStorage* s, int* p);
-extern "C" char sub_1409cf9b0(void* s, unsigned v);
+extern "C" char SkyrimScript_SaveObjectReferenceHandle(BSMemStorage* s, int* p);  // 1409d1ad0
+extern "C" char GameScript_WriteFormIDToSave(void* s, unsigned v);  // 1409cf9b0
 extern "C" unsigned char SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" unsigned char SkyrimScript_ReadFormIDFromSave(BSMemStorage* a, void* b);  // 1409cfa00
 extern "C" SkyrimVM* DAT_1421a36e0;
@@ -166,7 +166,7 @@ char SkyrimScript___A0xa72c052e__RemoveItemFunctor::Save(BSMemStorage* stream /*
     SKD_FN(140a41b80);
     bool flag;  // src: GUESS (medium)
     // Each predicate must succeed in order before the bool is written.
-    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && sub_1409d1ad0(stream, (int*)&this->containerHandle[0]) && sub_1409d1ad0(stream, (int*)&this->destContainerHandle[0]) && sub_1409cf9b0(stream, this->itemFormID) && !BSStream_WriteUInt32((char*)stream, this->count)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && SkyrimScript_SaveObjectReferenceHandle(stream, (int*)&this->containerHandle[0]) && SkyrimScript_SaveObjectReferenceHandle(stream, (int*)&this->destContainerHandle[0]) && GameScript_WriteFormIDToSave(stream, this->itemFormID) && !BSStream_WriteUInt32((char*)stream, this->count)) {
         flag = (char)this->silent != 0;
         if (stream->useStreamBuffer && stream->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer((Stream*)stream, 1u)) {

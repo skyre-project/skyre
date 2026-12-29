@@ -616,8 +616,8 @@ static_assert(sizeof(Struct_140517800_handles) == 0x30, "Struct_140517800_handle
 }
 extern "C" char* DAT_1431eeb80;
 extern "C" char* DAT_1431fd0e8;
-extern "C" char sub_140509820(char* pool, char* obj, unsigned n);
-extern "C" char sub_140514ca0(char* pool, char* obj, unsigned n);
+extern "C" char BSResource_EntryQueue_Push(char* pool, char* obj, unsigned n);  // 140509820
+extern "C" char BSResource_EntryQueue_Push_14ca0(char* pool, char* obj, unsigned n);  // 140514ca0
 extern "C" char BSResource_PushDeferredRelease(char* pool, char* obj, unsigned n);  // 14050f110
 // 14050f110
 namespace {
@@ -1911,15 +1911,15 @@ char BGSTerrainNode::Destruct_140517800() {
     core1_tlsAllocTag = saved;
     Struct_140518070* handle;  // src: GUESS (medium)
     if ((handle = (Struct_140518070*)handles->mapBlockHandle) != 0)
-        result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtoDB_DB_pInstance, sub_140509820, result);
+        result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtoDB_DB_pInstance, BSResource_EntryQueue_Push, result);
     if ((handle = (Struct_140518070*)handles->mapChunkHandle) != 0)
-        result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtrDB_DB_pInstance, sub_140514ca0, result);
+        result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtrDB_DB_pInstance, BSResource_EntryQueue_Push_14ca0, result);
     if ((handle = (Struct_140518070*)handles->treeHandle) != 0)
         result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBttDB_DB_pInstance, BSResource_PushDeferredRelease, result);
     if ((handle = handles->blockHandle) != 0)
-        result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtoDB_DB_pInstance, sub_140509820, result);
+        result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtoDB_DB_pInstance, BSResource_EntryQueue_Push, result);
     if ((handle = (Struct_140518070*)handles->chunkHandle) != 0)
-        result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtrDB_DB_pInstance, sub_140514ca0, result);
+        result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtrDB_DB_pInstance, BSResource_EntryQueue_Push_14ca0, result);
     return result;
 }
 

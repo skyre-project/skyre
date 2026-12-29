@@ -1516,7 +1516,7 @@ static_assert(sizeof(Struct_14075cae0_src2Arr) == 0x18, "Struct_14075cae0_src2Ar
 }
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
-extern "C" float sub_1403cc660(char* t);
+extern "C" float RaceTintingTemplateEntry_GetDefaultTintingValue(char* t);  // 1403cc660
 extern "C" int Actor_GetSex(char* a);  // 140675bc0
 namespace {
 
@@ -1673,7 +1673,7 @@ struct M3 {
 };
 
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void sub_14041cbb0(Sun* self, void* outVec3);
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
 extern "C" float Actor_GetAimHeading(Actor* self);  // 1406add10
@@ -1765,9 +1765,9 @@ struct Hnd {
 }
 extern "C" char* MapMarkerData_GetLocationName(void*** a);  // 140190a90
 extern "C" bool MapMarkerData_GetVisible(char* a);  // 140190b00
-extern "C" void sub_140190b10(TESFile* a, bool b);
+extern "C" void MapMarkerData_SetVisible(TESFile* a, bool b);  // 140190b10
 extern "C" bool MapMarkerData_GetTravelLoc(char* a);  // 140190b40
-extern "C" void sub_140190b50(TESFile* a, bool b);
+extern "C" void MapMarkerData_SetTravelLoc(TESFile* a, bool b);  // 140190b50
 extern "C" unsigned short MapMarkerData_GetMarkerType(char* a);  // 140190bc0
 extern "C" char* TESObjectREFR_GetMapMarkerData(char* a);  // 140301120
 extern "C" LocationDiscoveryEventSource* LocationDiscovery_GetEventSource();  // 14076ee80
@@ -1885,7 +1885,7 @@ extern "C" void CombatGroup_AddTarget(void*, TESObjectREFR*);  // 140818870
 extern "C" void AIProcess_SetHigh_NumberGuardsPursuing(char* a, char* b);  // 1406fd9e0
 extern "C" void CombatGroup_RemoveMember(Struct_140818d90* self, Actor* ref);  // 140819190
 extern "C" float Actor_GetDamagedActorValueRegenDelay(Actor* self, int n);  // 1406c6380
-extern "C" void sub_1407001c0(char* self, int n, float v);
+extern "C" void AIProcess_SetRegenDelay(char* self, int n, float v);  // 1407001c0
 extern "C" void sub_140779090(void* obj, void* out);
 namespace {
 // Struct_140776a80_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -4723,7 +4723,7 @@ void PlayerCharacter::CreateTintingTextureArrayFromRace() {
                             dstEntry->f10 = srcItem->unk02;
                             Struct_14075cae0_srcSub* srcSub = srcItem->unk18;  // src: GUESS (medium)
                             dstEntry->f8 = srcSub ? srcSub->unk30 : 0xFFFFFFFFu;
-                            dstEntry->fC = sub_1403cc660((char*)srcItem);
+                            dstEntry->fC = RaceTintingTemplateEntry_GetDefaultTintingValue((char*)srcItem);
                         }
                     }
                 }
@@ -4970,7 +4970,7 @@ __forceinline unsigned char& Flags2(PlayerCharacter* player) { return *(unsigned
 __forceinline void UpdateChase() {
     struct ActorPointer {
         Actor* p;
-        __forceinline explicit ActorPointer(unsigned int* handle) : p(nullptr) { sub_14018ff80(handle, (char**)&p); }
+        __forceinline explicit ActorPointer(unsigned int* handle) : p(nullptr) { BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, (char**)&p); }
         __forceinline ~ActorPointer() {
             if (p)
                 refs::Release(static_cast<BSHandleRefObject*>(p));
@@ -5228,8 +5228,8 @@ void PlayerCharacter::UpdateNearbyMapMarkers() {
                                 char* s = MapMarkerData_GetLocationName((void***)extra);
                                 HUDMenu_ShowLocationName(s);
                             } else {
-                                sub_140190b10(extra, true);
-                                sub_140190b50(extra, true);
+                                MapMarkerData_SetVisible(extra, true);
+                                MapMarkerData_SetTravelLoc(extra, true);
                                 obj->AddChange(0x80000000u);
                                 unsigned int markerType = MapMarkerData_GetMarkerType((char*)extra);  // src: GUESS (confidence: high)
                                 char* s = MapMarkerData_GetLocationName((void***)extra);
@@ -5392,7 +5392,7 @@ char PlayerCharacter::UpdatePlayerCombat(float delta /* src: GUESS (medium) */) 
             // Refresh the child's value while the 0x20 flag is set.
             if (this->currentProcess) {
                 float value = Actor_GetDamagedActorValueRegenDelay(this, 0x18);  // src: GUESS (low)
-                sub_1407001c0((char*)this->currentProcess, 0x18, value);
+                AIProcess_SetRegenDelay((char*)this->currentProcess, 0x18, value);
                 flags = *(char*)&this->playerFlags.attemptedYieldInCurrentCombat;
             }
         }

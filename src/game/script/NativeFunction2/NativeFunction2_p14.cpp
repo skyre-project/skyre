@@ -64,7 +64,7 @@ struct Variant;
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* self);  // 140a0d920
 struct Struct_14149c7d0;
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(Variant* variant);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
@@ -127,7 +127,7 @@ __forceinline Variant_140a11f90::~Variant_140a11f90() {
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* self);  // 140a56b20
-extern "C" void* sub_141490600(Variant* variant);
+extern "C" void* BSScript_Variable_AsStringReference(Variant* variant);  // 141490600
 // (table, addr): addr was missing
 namespace {
 struct TmpGuard {
@@ -220,12 +220,12 @@ long long NativeFunction2::Invoke(unsigned* arg /* src: GUESS (low) */, void* ct
                 tag = 0xB;
         }
         if (tag == 1) {
-            BSScript__Object* handle = (BSScript__Object*)(*(unsigned long long*)sub_141490780((unsigned*)tagPtr));  // src: GUESS (medium)
+            BSScript__Object* handle = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)tagPtr));  // src: GUESS (medium)
             if (handle) {
                 void** vtblFn = *(void***)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
                 void* form = handle->GetHandle();  // src: GUESS (medium)
                 if (((bool (*)(void*, unsigned int, void*))((const BSScript__IObjectHandlePolicy_vtbl*)vtblFn)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x7C, form)) {
-                    BSScript__Object* handle2 = (BSScript__Object*)(*(unsigned long long*)sub_141490780((unsigned*)tagPtr));  // src: GUESS (medium)
+                    BSScript__Object* handle2 = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)tagPtr));  // src: GUESS (medium)
                     if (handle2) {
                         void* form2 = handle2->GetHandle();  // src: GUESS (medium)
                         if (((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)form2)) {
@@ -378,7 +378,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringBool(int* 
     void* resultPtr;  // src: GUESS (low)
     if ((int)args->size != 0) {
         Variant* argVariant = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)args->parent, args, nullptr, selector);  // src: GUESS (low) [retyped argVariant -> Variant: GUESS (confidence: low), read off the code]
-        resultPtr = sub_141490600(argVariant);
+        resultPtr = BSScript_Variable_AsStringReference(argVariant);
     } else {
         resultPtr = InputEvent_QUserEvent_7eed0();
     }
@@ -471,7 +471,7 @@ bool NativeFunction2::MarshallAndDispatch_140a66680(void* unusedArg /* src: GUES
     void* defaultVal;  // src: GUESS (low)
     if (((Struct_140a66680_argFrame*)argFrame)->unk38 > 0) {
         Variant_140a66680* entry = (Variant_140a66680*)BSScript_Stack_GetStackFrameVariable(*argFrame, argFrame, 0, idx);  // src: GUESS (low)
-        defaultVal = sub_141490600((Variant*)entry);
+        defaultVal = BSScript_Variable_AsStringReference((Variant*)entry);
     } else {
         defaultVal = InputEvent_QUserEvent_7eed0();
     }

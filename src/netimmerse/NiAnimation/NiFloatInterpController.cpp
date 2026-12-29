@@ -31,7 +31,7 @@ extern "C" void NiFloatInterpolator_SetPoseValue(NiFloatInterpolator* p, float f
 extern "C" char DAT_141a5e620[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" void NiTimeController_dtor_f82c0(NiFloatInterpController* self) throw(...);  // 140ef82c0
-extern "C" long long sub_140f62de0(void*, void*, void*);
+extern "C" long long NiSingleInterpController_CopyMembers(void*, void*, void*);  // 140f62de0
 
 // sub_140f97f30  name: NiFloatInterpController::CreatePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x37 of NiFloatInterpController, by order between named slots)
 // sub_140f97f30: vtbl+0x1e8 float query, lazy MM init, alloc 0x30 bytes, then sub_140f61650(alloc, value) or 0.
@@ -155,5 +155,5 @@ NiFloatInterpController* NiFloatInterpController::DeletingDtor(unsigned int free
 long long NiFloatInterpController::CopyMembers_140f97ed0(void* b, void* c) {
     SKD_FN(140f97ed0);
     void* a = (void*)this;
-    return sub_140f62de0(a, b, c);
+    return NiSingleInterpController_CopyMembers(a, b, c);
 }

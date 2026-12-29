@@ -155,7 +155,7 @@ struct MemoryManager;
 ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // MemoryManager::GetThreadScrapHeap
 extern "C" void* ScrapHeap_Allocate(void*, unsigned long long, unsigned long long);  // 140cdf660: ScrapHeap::Allocate(size, align)
 void BSScrapMap_dtor_edcb0(void*);  // BSScrapMap dtor
-void sub_1401ee0e0(long long, void*, void*);
+void SwapTexturesRecurse_ee0e0(long long, void*, void*);
 }
 namespace {
 struct Node {
@@ -365,7 +365,7 @@ void TESModelTextureSwap::SwapTextures(NiNode* dst /* src: GUESS (medium) */) {
     }
     if (map.count) {
         int zero = 0;  // src: GUESS (low)
-        sub_1401ee0e0((long long)dst, &map, &zero);
+        SwapTexturesRecurse_ee0e0((long long)dst, &map, &zero);
     }
     _InterlockedDecrement((volatile long*)&g_TESDataHandler_CompileFiles_int);
     if (g_TESDataHandler_CompileFiles_int < 0) g_TESDataHandler_CompileFiles_int = 0;

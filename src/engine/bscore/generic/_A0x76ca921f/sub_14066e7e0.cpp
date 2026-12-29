@@ -3,9 +3,9 @@
 #include "types/MiscStatIncrementer.h"
 #include "skd.h"
 // Forwards the stored key and notify flag to the event counter bump.
-extern "C" int sub_14024a2a0(void* key /* src: GUESS (low) */, char notify /* src: GUESS (low) */);
+extern "C" int MiscStatManager_Increment(void* key /* src: GUESS (low) */, char notify /* src: GUESS (low) */);  // 14024a2a0
 
 extern "C" BSEventNotifyControl sub_14066e7e0(MiscStatIncrementer* self /* src: GUESS (low) */) {
-    sub_14024a2a0(self->statID, self->shouldSendUpdateEvent);
+    MiscStatManager_Increment(self->statID, self->shouldSendUpdateEvent);
     return BSEventNotifyControl::kContinue;
 }

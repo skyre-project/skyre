@@ -148,7 +148,7 @@ static_assert(sizeof(Struct_14087eab0_DAT_143254a78) == 0x30, "Struct_14087eab0_
 }
 // Opaque_14087eab0_cached: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14087eab0_cached;
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* a, void* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void* a);  // 1407abb00
@@ -339,8 +339,8 @@ void CombatBehaviorDodgeThreat::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (m
     SKD_FN(14087eab0);
     CombatBehaviorDodgeThreat* self /* src: GUESS (medium) */ = this;
     Frame frame;  // src: GUESS (low) scoped temp whose dtor releases it
-    setRc((char*)self, sub_140855090(src));
-    setRc((char*)&self->aimController, sub_140855090(src));
+    setRc((char*)self, ReadTaggedObject_55090(src));
+    setRc((char*)&self->aimController, ReadTaggedObject_55090(src));
     AITimer_LoadGame(&self->waitTimer.startTime, src);
     AITimer_LoadGame(&self->checkThreatTimer.startTime, src);
     int count = 0;  // src: GUESS (medium) out-param of sub_140637ab0

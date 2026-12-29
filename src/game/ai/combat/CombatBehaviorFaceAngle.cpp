@@ -101,7 +101,7 @@ struct Struct_1408bb690_slot {
 };
 static_assert(sizeof(Struct_1408bb690_slot) == 0x10, "Struct_1408bb690_slot layout");
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408bb330  name: CombatBehaviorFaceAngle::CombatBehaviorFaceAngle  // src: FO4_PDB (order: between 1408bb0c0 and 1408bb690; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 407, here 409)
 // sub_1408bb330: refresh refcounted handle *a1 from TLS object, store float at a1+8, optionally add virtual getter result.
@@ -200,7 +200,7 @@ void* CombatBehaviorFaceAngle::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
     SKD_FN(1408bb690);
     volatile long** slot /* src: GUESS (medium) */ = (volatile long**)this;
     stream->LoadDataEndian(((Struct_1408bb690_slot*)slot)->unk08, 4);
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldObj = *slot;  // src: GUESS (medium)
     if (oldObj != (volatile long*)newObj) {
         if (newObj)

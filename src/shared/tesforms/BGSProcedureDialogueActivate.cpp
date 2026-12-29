@@ -75,7 +75,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void IAIWorldLocation_Destroy(void** p1);  // 140450980
 extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned mode, __int64 obj);  // 14045c380
 struct BGSAIWorldLocationRefRadius;
-extern "C" BGSAIWorldLocationRefRadius* sub_140448940(char** objRef, float limit);
+extern "C" BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(char** objRef, float limit);  // 140448940
 extern "C" char DAT_1421a4280[];
 extern "C" unsigned DAT_14219e55c;
 extern "C" unsigned DAT_14369a278;
@@ -98,7 +98,7 @@ struct Hold {
 extern "C" __int64 BGSVisitProceduresInitActorLocation_SetInitialLocation(void* a, void* b);  // 1404964b0
 extern "C" int Actor_GetProcessLevel_af250(void* a1);  // 1406af250
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
 extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
@@ -208,7 +208,7 @@ void BGSProcedureDialogueActivate::InitExecState(__int64** ctx /* src: GUESS (lo
                         unsigned savedFlag = tls->allocTag;  // src: GUESS (low)
                         tls->allocTag = 0x73;
                         IAIWorldLocation_Destroy((void**)cacheEntry->unk08);
-                        *(long long*)&cacheEntry->unk08 = (__int64)sub_140448940((char**)guard.v, 128.0f);
+                        *(long long*)&cacheEntry->unk08 = (__int64)BGSAIWorldLocationRefRadius_Allocate((char**)guard.v, 128.0f);
                         tls->allocTag = savedFlag;
                     }
                 }
@@ -266,7 +266,7 @@ void BGSProcedureDialogueActivate::Process(char*** actionArgs /* src: GUESS (low
         {
             TagScope ts(0x73);
             RefGuard gTemp(target);
-            stateBlock->waitLocation = (IAIWorldLocation*)sub_140448940(&gTemp.p, kFloat_128);
+            stateBlock->waitLocation = (IAIWorldLocation*)BGSAIWorldLocationRefRadius_Allocate(&gTemp.p, kFloat_128);
         }
         target = targetGuard.p;
     }
@@ -279,7 +279,7 @@ void BGSProcedureDialogueActivate::Process(char*** actionArgs /* src: GUESS (low
             RefGuard formGuard;  // src: GUESS (medium)
             Actor* actor = (Actor*)(**actionArgs);  // src: GUESS (medium)
             if (actor->currentProcess) {
-                sub_14018ff80(&stateBlock->actorToSpeakToHandle, &formGuard.p);
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&stateBlock->actorToSpeakToHandle, &formGuard.p);
                 Actor* formTarget = (Actor*)(formGuard.p);  // src: GUESS (medium)
                 if (formTarget) {
                     unsigned formFlags = formTarget->formFlags;  // src: GUESS (medium)

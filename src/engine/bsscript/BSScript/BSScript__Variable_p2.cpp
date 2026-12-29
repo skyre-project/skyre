@@ -20,9 +20,9 @@ struct Struct_Arr_data_2 {
     unsigned long long unk08;  // 08
 };
 }
-extern "C" void BSScript_RefCountedRelease(void* payload);
-extern "C" void BSFixedString_Release(void* payload);
-extern "C" void BSScript_Object_ReleaseHeld(void* payload);
+extern "C" void BSScript_RefCountedRelease(void* payload);  // 1409c00e0
+extern "C" void BSFixedString_Release(void* payload);  // 140eb1100
+extern "C" void BSScript_Object_ReleaseHeld(void* payload);  // 140383b70
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct Variant {
@@ -35,14 +35,14 @@ static __forceinline unsigned KindOf(const Variant* v, unsigned t) {
     return (t - 0xb < 5 || (v->tag & 1)) ? 0xb : 1;
 }
 }
-extern "C" void BSScript_Variable_Cleanup(unsigned long long* v);  // Variant::Destroy
-extern "C" unsigned long long* sub_141490780(const unsigned long long* v);  // object payload slot
-extern "C" const void* sub_141490600(const unsigned long long* v);  // string payload
-extern "C" void BSFixedString_ctor_b1040(void* dst, const void* src);  // BSFixedString copy-ctor
-extern "C" void BSScript_Object_IncRef(void* obj);  // Object::IncRef
-extern "C" int BSScript_Object_DecRef(void* obj);  // Object::DecRef -> new count
-extern "C" void BSScript_Object_Dtor(void* obj);  // Object::Destroy
-extern "C" void BSScript_Array_dtor(void* arr);  // Array::Destroy
+extern "C" void BSScript_Variable_Cleanup(unsigned long long* v);  // 141491a00: Variant::Destroy
+extern "C" unsigned long long* BSScript_Variable_AsObjectReference(const unsigned long long* v);  // 141490780: object payload slot
+extern "C" const void* BSScript_Variable_AsStringReference(const unsigned long long* v);  // 141490600: string payload
+extern "C" void BSFixedString_ctor_b1040(void* dst, const void* src);  // 140eb1040: BSFixedString copy-ctor
+extern "C" void BSScript_Object_IncRef(void* obj);  // 14148eeb0: Object::IncRef
+extern "C" int BSScript_Object_DecRef(void* obj);  // 14148ef60: Object::DecRef -> new count
+extern "C" void BSScript_Object_Dtor(void* obj);  // 14148e1a0: Object::Destroy
+extern "C" void BSScript_Array_dtor(void* arr);  // 14149bce0: Array::Destroy
 extern "C" extern __declspec(thread) int _Init_thread_epoch;
 extern "C" void __cdecl _Init_thread_header(int* guard);
 extern "C" void __cdecl _Init_thread_footer(int* guard);
@@ -159,10 +159,10 @@ void BSScript__Variable::Assign(unsigned long long* src /* src: GUESS (high) */)
         ((Struct_Arr_data_2*)dst)->unk08 = (unsigned long long)tmp.p;
         if (tmp.p) _InterlockedIncrement((volatile long*)tmp.p);
     } else if (KindOf_141491b00(src) == 2) {
-        FixedStr tmp(sub_141490600(src));  // src: GUESS (medium)
+        FixedStr tmp(BSScript_Variable_AsStringReference(src));  // src: GUESS (medium)
         BSFixedString_ctor_b1040(&((Struct_Arr_data_2*)dst)->unk08, &tmp);
     } else if (KindOf_141491b00(src) == 1) {
-        ObjRef tmp(*(void**)sub_141490780(src));  // src: GUESS (medium)
+        ObjRef tmp(*(void**)BSScript_Variable_AsObjectReference(src));  // src: GUESS (medium)
         ((Struct_Arr_data_2*)dst)->unk08 = (unsigned long long)tmp.p;
         if (tmp.p) BSScript_Object_IncRef(tmp.p);
     } else {

@@ -513,7 +513,7 @@ char* make_collector(int mode /* src: GUESS (medium) */) {
     return nullptr;
 }
 }
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -673,7 +673,7 @@ extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 extern "C" char DAT_141b58020[];
 extern "C" void* _alloca(size_t);
 extern "C" void TESForm_FinishLoadGame();  // 1401e5840
-extern "C" void sub_140204250(QueuedPromoteReferencesTask*);
+extern "C" void QueuedPromoteReferencesTask_QueueMe(QueuedPromoteReferencesTask*);  // 140204250
 extern "C" void TESForm_Revert(void* a1, void* a2);  // 1401e5850
 extern "C" void EmptyFunction_97b70(void* a1, void* a2);  // 140297b70
 extern "C" void EmptyFunction_14a40(void* a1, void* a2);  // 140314a40
@@ -984,21 +984,21 @@ struct Rec {
 typedef unsigned int u32;
 typedef unsigned long long u64;
 extern "C" bool sub_1405f1250(void* tbl, TESQuest* obj);
-extern "C" void sub_14018ff80(int* id, long long* out);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(int* id, long long* out);  // 14018ff80
 extern "C" void** sub_1406f4be0(AIProcess* a, volatile long** out);
-extern "C" void sub_1405ec640(volatile long* p);
+extern "C" void DialogueItem_dtor(volatile long* p);  // 1405ec640
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" ProcessLists* DAT_14219e570;  // class: ProcessLists (te: singleton (methods retail calls on it))
 namespace {
 __forceinline void Release(volatile long* handle /* src: GUESS (medium) refcounted handle */) {
     if (handle && _InterlockedExchangeAdd(handle, -1) == 1) {
-        sub_1405ec640(handle);
+        DialogueItem_dtor(handle);
         ((void (*)(void* p, u32 size))operator_delete_sized)((void*)handle, 0x48);
     }
 }
 }
 extern "C" char DAT_14209ce58[];
-extern "C" void* sub_1403daea0(TESQuest* a, unsigned int b, void* c);
+extern "C" void* TESQuest_GetTopicArray(TESQuest* a, unsigned int b, void* c);  // 1403daea0
 extern "C" void BSTScatterTable_u64_u64_InsertOrAssign_dd510(void* a, void* b, void* c, void* d);  // 1403dd510
 extern "C" void sub_1403ded00(void* self, int v);
 extern "C" char* DAT_14219e5c0;
@@ -1080,7 +1080,7 @@ TESQuest* TESQuest::Construct() {
     this->lastVisitorID = 0;
     Struct_1403cdf70_sub* sub = (Struct_1403cdf70_sub*)&static_cast<TESFullName&>(*obj);  // src: GUESS (low) (reused pointer to a sub-object)
     sub->unk00 = TESFullName_vftable;
-    sub_14020d030(&obj->fullName);  // TESBoundObject ctor; src: GUESS (low)
+    BGSLocalizedString_ctor(&obj->fullName);  // TESBoundObject ctor; src: GUESS (low)
     *(void**)obj = TESQuest_vftable;
     sub->unk00 = TESQuest_vftable_TESFullName;
     sub = (Struct_1403cdf70_sub*)&obj->instanceData;
@@ -1930,7 +1930,7 @@ void TESQuest::FinishLoadGame(BGSLoadFormBuffer* buf) {
     TESForm_FinishLoadGame();
     QueuedPromoteQuestTask* promoteTask = this->promoteTask;
     if (promoteTask)
-        sub_140204250(promoteTask);
+        QueuedPromoteReferencesTask_QueueMe(promoteTask);
 }
 
 // sub_1403d28a0  name: TESQuest::Revert  // src: COMMONLIB (vtable slot 0x12: void Revert(BGSLoadFormBuffer* a_buf) override)
@@ -2809,7 +2809,7 @@ bool TESQuest::IsNotTargetedByTrackedActors() {
         for (; idIt != idEnd; ++idIt) {
             refId = *idIt;
             Struct_1403da770_ref* ref = 0;  // src: GUESS (medium) resolved reference
-            sub_14018ff80(&refId, (long long*)&ref);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&refId, (long long*)&ref);
             if (ref) {
                 volatile long* tmp = nullptr;  // src: GUESS (low) extra handle released at end
                 volatile Struct_1403da770_h* h = nullptr;  // src: GUESS (medium) target handle
@@ -2824,7 +2824,7 @@ bool TESQuest::IsNotTargetedByTrackedActors() {
                 }
                 noActiveTarget = !h || !((Struct_1403da770_h_2*)h)->unk20 || *(char**)&h->unk30 != (char*)this;
                 if (h && _InterlockedExchangeAdd(&h->unk00, -1) == 1) {
-                    sub_1405ec640(&h->unk00);
+                    DialogueItem_dtor(&h->unk00);
                     ((void (*)(void* p, u32 size))operator_delete_sized)((void*)h, 0x48);
                 }
             }
@@ -2846,7 +2846,7 @@ void TESQuest::RemoveTypedListEntry(Struct_1403dab70* entry /* src: GUESS (mediu
     if (entry) {
         // entry type id at +0x32 indexes a table of 10-int rows
         int listKind = ((int*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype)[entry->unk32 * 10];  // src: GUESS (medium)
-        Struct_14038ce30* list = (Struct_14038ce30*)::sub_1403daea0(this, listKind, entry->unk38);  // src: GUESS (medium)
+        Struct_14038ce30* list = (Struct_14038ce30*)::TESQuest_GetTopicArray(this, listKind, entry->unk38);  // src: GUESS (medium)
         Struct_14038ce30* listCopy = list;  // src: GUESS (medium)
         if (list) {
             unsigned int count = list->unk10;  // src: GUESS (medium)

@@ -149,7 +149,7 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" void hkpWorld_addEntityBatch(char* w, long long* ents, int n, int mode);  // 140b54e20
 extern "C" void hkpWorld_removeEntityBatch(char* self, void** ents, int n);  // 140b55500
 extern "C" void hkpWorld_addPhantomBatch(char* self, char* arr, unsigned n);  // 140b56160
-extern "C" void sub_140b56780(char* self, long long* ents, unsigned n);
+extern "C" void hkpWorld_removePhantomBatch(char* self, long long* ents, unsigned n);  // 140b56780
 extern "C" void hkpWorld_shiftBroadPhase(char* self, unsigned long long p2, float* p3, int p4);  // 140b5ac50
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
@@ -380,7 +380,7 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
         }
 
         if (outPhantoms.d.size > 0) {
-            sub_140b56780((char*)world, (long long*)outPhantoms.d.data, outPhantoms.d.size);
+            hkpWorld_removePhantomBatch((char*)world, (long long*)outPhantoms.d.data, outPhantoms.d.size);
             hkpWorld_addPhantomBatch((char*)world, (char*)outPhantoms.d.data, outPhantoms.d.size);
         }
     }

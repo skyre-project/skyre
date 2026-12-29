@@ -20,7 +20,7 @@ extern "C" char DAT_141b5a5a8[];
 extern "C" char DAT_141b5c180[];
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void sub_1415fe890(UI_homePage* page);
+extern "C" void UI_homePage_SelectNextList(UI_homePage* page);  // 1415fe890
 extern "C" void sub_1415c1cc0(unsigned int code, const char* event);
 extern "C" bool sub_1415d0ee0(void* category, unsigned int count);
 // asks the server for more entries
@@ -167,7 +167,7 @@ void UI_homePage::SelectNextList() {
     if (this->unk68 != 1)
         KeepColumn(List(this, this->unk68 - 1), List(this, this->unk68));
     if ((int)EntryCount(List(this, this->unk68)) == 0)
-        sub_1415fe890(this);
+        UI_homePage_SelectNextList(this);
 
     const int emptyAbove = CountEmptyAbove(this, this->unk68);  // src: GUESS (high)
     ui::Slots(List(this, this->unk68))->SetFocus(true);

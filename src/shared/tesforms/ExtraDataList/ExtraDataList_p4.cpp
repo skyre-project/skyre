@@ -527,14 +527,14 @@ void ExtraDataList::UpdateHighProcessData() {
     if (entry)
         ExtraDataList_RemoveExtra(this, (ExtraPersistentCell*)entry, true);
 }
-extern "C" void sub_140ce3520(char* lock) throw(...);  // BSReadWriteLock::UnlockForWrite, may unwind here
+extern "C" void SKD_MAY_THROW(140ce3520)(char* lock) throw(...);  // BSReadWriteLock::UnlockForWrite, may unwind here
 namespace {
 // holds the list's write lock for the scope
 struct ListWriteGuard14016db40 {
     char* lock;
     explicit ListWriteGuard14016db40(char* l) : lock(l) { BSReadWriteLock_LockForWrite(lock); }
     ~ListWriteGuard14016db40() {
-        if (lock) sub_140ce3520(lock);  // BSReadWriteLock::UnlockForWrite
+        if (lock) SKD_MAY_THROW(140ce3520)(lock);  // BSReadWriteLock::UnlockForWrite
     }
 };
 }
@@ -664,14 +664,14 @@ void ExtraDataList::SetNorthRotation(float rotation /* src: GUESS (high) */) {
     if (lock)
         BSReadWriteLock_UnlockForWrite(lock);
 }
-extern "C" void sub_140ce3520(char* lock) throw(...);  // BSReadWriteLock::UnlockForWrite, may unwind here
+extern "C" void SKD_MAY_THROW(140ce3520)(char* lock) throw(...);  // BSReadWriteLock::UnlockForWrite, may unwind here
 namespace {
 // holds the list's write lock for the scope
 struct ListWriteGuard14016e9f0 {
     char* lock;
     explicit ListWriteGuard14016e9f0(char* l) : lock(l) { BSReadWriteLock_LockForWrite(lock); }
     ~ListWriteGuard14016e9f0() {
-        if (lock) sub_140ce3520(lock);  // BSReadWriteLock::UnlockForWrite
+        if (lock) SKD_MAY_THROW(140ce3520)(lock);  // BSReadWriteLock::UnlockForWrite
     }
 };
 }

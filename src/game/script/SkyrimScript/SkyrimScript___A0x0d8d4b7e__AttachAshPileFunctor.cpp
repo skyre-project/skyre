@@ -25,7 +25,7 @@ struct Struct_1409ff330_handleObj {
 static_assert(sizeof(Struct_1409ff330_handleObj) == 0x18, "Struct_1409ff330_handleObj layout");
 }
 extern "C" bool SkyrimScript_DelayFunctor_Save(SkyrimScript__DelayFunctor* a, void* b);  // 1409b2680
-extern "C" bool sub_1409cf9b0(BSStorage* a, unsigned int v);
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* a, unsigned int v);  // 1409cf9b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 namespace {
 struct ObjGuard {
@@ -50,7 +50,7 @@ extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void* a);  // 1409b2650
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1409ff330  name: SkyrimScript::`anonymous namespace'::AttachAshPileFunctor::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of SkyrimScript::DelayFunctor; the LE vtables of the classes with this slot have it there)
-unsigned int SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor::sub_1409ff330(SaveStorageWrapper* other /* src: GUESS (low) */) {
+unsigned int SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor::Save(SaveStorageWrapper* other /* src: GUESS (low) */) {
     SKD_FN(1409ff330);
     ObjGuard g;
     bool passedFirst = SkyrimScript_DelayFunctor_Save((SkyrimScript__DelayFunctor*)this, other);  // src: GUESS (low)
@@ -60,10 +60,10 @@ unsigned int SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor::sub_1409ff330(Sav
     g.p = (char*)handleObj;
     unsigned firstValue = 0;  // src: GUESS (low)
     if (handleObj) firstValue = handleObj->unk14;
-    bool firstPassed = passedFirst && sub_1409cf9b0(other, firstValue);  // src: GUESS (low)
+    bool firstPassed = passedFirst && GameScript_WriteFormIDToSave(other, firstValue);  // src: GUESS (low)
     TESForm* secondObj = (TESForm*)this->ashObject;  // src: GUESS (low)
     if (secondObj) secondValue = secondObj->formID;
-    bool result = firstPassed && sub_1409cf9b0(other, secondValue);  // src: GUESS (low)
+    bool result = firstPassed && GameScript_WriteFormIDToSave(other, secondValue);  // src: GUESS (low)
     return (unsigned int)(bool)(result);
 }
 

@@ -37,7 +37,7 @@ struct Writer {
 };
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* stream, unsigned long long bytes);  // 1402fec00: makes room in the buffer; 0 = success
-extern "C" bool sub_1409cf9b0(BSStorage* stream, unsigned int formID);  // GameScript::WriteFormIDToSave
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* stream, unsigned int formID);  // 1409cf9b0: GameScript::WriteFormIDToSave
 extern "C" unsigned char sub_1409c94f0(void* table, void* writer);  // writes the inner table
 
 static __forceinline bool Write(SaveStorageWrapper* stream, unsigned int value) {
@@ -56,7 +56,7 @@ static __forceinline bool Write(SaveStorageWrapper* stream, unsigned int value) 
 static __forceinline bool WriteKey(const Writer* writer, unsigned int key) {
     if (!writer->ok)
         return false;
-    return writer->keysAreFormIDs ? sub_1409cf9b0(writer->stream, key) : Write(writer->stream, key);
+    return writer->keysAreFormIDs ? GameScript_WriteFormIDToSave(writer->stream, key) : Write(writer->stream, key);
 }
 
 static __forceinline bool WriteValue(const Writer* writer, MapValue* value) {

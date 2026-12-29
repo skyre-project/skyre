@@ -16,7 +16,7 @@ struct AIProcess;
 struct Actor;
 struct VATS;
 // sub_1407898e0: resolve handle, run per-object update chain, then release the ref-counted object at +0x20.
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" float VATS_GetTargetUpdateMult(VATS* self);  // 1408083d0
 extern "C" unsigned char Actor_UpdateHavokTransforms(Actor* p);  // 14067da60
 extern "C" void AIProcess_UpdateKnockState(AIProcess* a, Actor* b);  // 140723b60
@@ -27,7 +27,7 @@ extern "C" char* DAT_1431a5720;
 extern "C" int sub_1407898e0(int handle /* src: GUESS (high) */) {
     unsigned handleValue = handle;  // src: GUESS (medium)
     TESObjectREFR* objectOut = 0;  // src: GUESS (medium)
-    char result = sub_14018ff80(&handleValue, &objectOut);  // src: GUESS (medium)
+    char result = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handleValue, &objectOut);  // src: GUESS (medium)
     Actor* actor = (Actor*)objectOut;  // src: GUESS (medium)
     if (actor) {
         float scale = VATS_GetTargetUpdateMult((VATS*)VATS_pInstance) * appTimer_2;  // src: GUESS (low)

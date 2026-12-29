@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 struct IMenu;
 extern "C" void SendHUDMessage_PopHUDMode(const void* modeName /* src: GUESS (medium) */);  // 1409350a0
-extern "C" void sub_1403cd9e0(void* hudRoot /* src: GUESS (low) */, void* sinkRef /* src: GUESS (low) */);
+extern "C" void BSTEventSource_UnregisterSink(void* hudRoot /* src: GUESS (low) */, void* sinkRef /* src: GUESS (low) */);  // 1403cd9e0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* objectInterface /* src: GUESS (medium) */, void* valueAddr /* src: GUESS (medium) */, void* valueData /* src: GUESS (medium) */);  // 140cf6890
 extern "C" void IMenu_dtor_6ed80(IMenu* self);  // 14116ed80
 extern "C" char vtbl_141981158[];
@@ -79,7 +79,7 @@ struct TrainingMenu_1409854a0 : IMenuBase, EventSinkBase {
         vftable = vtbl_141981158;
         sink_vftable = vtbl_1419811a8;
         SendHUDMessage_PopHUDMode("BarterMode");
-        sub_1403cd9e0(UI_pInstance + 8, &sink_vftable);
+        BSTEventSource_UnregisterSink(UI_pInstance + 8, &sink_vftable);
     }
 };
 static_assert(sizeof(GFxValueMember) == 0x18, "GFxValue is 0x18 bytes");

@@ -500,7 +500,7 @@ struct Struct_14049e750_p {
 };
 static_assert(sizeof(Struct_14049e750_p) == 0x20, "Struct_14049e750_p layout");
 }
-extern "C" void sub_14049c530();
+extern "C" void TESPackage_CalculateProcedureType();  // 14049c530
 
 // sub_140496ca0  name: TESPackage::TESPackage  // src: LE_MAP (??0TESPackage@@IAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140496ca0 -- TESPackage constructor: base ctor, vtable, member ctors, default fields
@@ -2129,7 +2129,7 @@ void TESPackage::RebuildProcedureTypeIfNecessary() {
     char* a = (char*)this;
     unsigned int t1 = *(unsigned int*)(a + 0xd8);
     if (t1 == 0xffffffffu) {
-        ((void (*)())sub_14049c530)();
+        ((void (*)())TESPackage_CalculateProcedureType)();
         return;
     }
     return;

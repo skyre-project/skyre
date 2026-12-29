@@ -4,12 +4,12 @@
 #include "types/CombatProjectileAimController.h"
 #include <intrin.h>
 // Smart-pointer reassign: *slot = sub_140855090(stream) with intrusive refcount at +8; releases old via vtbl[1] at zero.
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 extern "C" long long sub_1408c4040(volatile long** slot /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     long long newObj;  // src: GUESS (medium) new object returned by the source call
     volatile long* oldObj;  // src: GUESS (medium) previous value of *slot
-    newObj = (long long)sub_140855090(stream);  // src: GUESS (low)
+    newObj = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (low)
     oldObj = *slot;
     if (*slot != (volatile long*)newObj) {
         if (newObj)

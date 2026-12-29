@@ -22,7 +22,7 @@ extern "C" void PathingRequest_Write();  // 1404e3380
 extern "C" int PathingStreamSaveGame_GetClassType();  // 1407ac310
 extern "C" unsigned int PathingStreamLoadGame_GetClassType();  // 1407abb60
 extern "C" void PathingRequest_Read();  // 1404e3390
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
@@ -44,7 +44,7 @@ extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" long long RTDynamicCast_a97da(void* p, long off, void* from, void* to, int isRef);  // 1415a97da
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
-extern "C" CombatProjectileAimController* sub_140855090(void* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df628[];
 extern "C" unsigned DAT_14219e55c;
@@ -174,7 +174,7 @@ void CombatPathingRequest::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name 
     ((void (*)(char*, void*))PathingRequest_Write)((char*)this, g.v);
     unsigned handleKey = this->actorHandle;  // src: GUESS (medium) key passed to the handle manager
     TESObjectREFR* handleOut = 0;  // src: GUESS (medium) resolved smart pointer
-    sub_14018ff80(&handleKey, (char**)&handleOut);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handleKey, (char**)&handleOut);
     TESObjectREFR* refObj = handleOut;  // src: GUESS (medium) refcounted object being saved
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)apSaveGameBuffer, (unsigned long long)refObj, 0);
     if (refObj) {
@@ -214,7 +214,7 @@ void CombatPathingRequest::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name 
     (*(void (**)(void*, void*))(*(char**)g.v + 0x70))(g.v, &this->updatingPath);
     CombatProjectileAimController* held = 0;  // src: GUESS (low)
     CombatProjectileAimController* heldCopy = 0;  // src: GUESS (low)
-    CombatProjectileAimController* acquired = sub_140855090(apLoadGameBuffer);  // src: GUESS (low)
+    CombatProjectileAimController* acquired = ReadTaggedObject_55090(apLoadGameBuffer);  // src: GUESS (low)
     if (acquired) {
         _InterlockedIncrement((volatile long*)(&acquired->_refCount));
         held = acquired;

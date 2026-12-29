@@ -112,7 +112,7 @@ struct Actor;
 namespace {
 struct Entry;
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" void sub_1405651c0(HighProcessData* a1, char** a2, char** a3, int a4);
 extern "C" void CombatGroup_UpdateSearchLocations(char* a1);  // 14081dac0
@@ -206,7 +206,7 @@ __forceinline void SayLost(CombatGroup* group, CombatTarget* lost) {
     typedef Actor* (*FindClosest)(void* group, void* place, void* except, float range);
     typedef void (*Say)(unsigned long long manager, Actor* speaker, Actor* target, int type, int subtype, char unk, void* unk2);
     RefGuard pointer;
-    sub_14018ff80(&lost->actor, &pointer.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&lost->actor, &pointer.p);
     Actor* const target = (Actor*)pointer.p;
     if (!target)
         return;
@@ -948,12 +948,12 @@ int CombatGroup::CalculateDetectionLevel(unsigned* ctx /* src: GUESS (low) */) {
     // Reset the best-score slot to the sentinel before scanning.
     ctxInts[1] = 0xFFFFFC18;
     ctxInts[0x28] = BSUntypedPointerHandle_16_10_hNull;
-    sub_14018ff80(ctx, (char**)&target);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(ctx, (char**)&target);
     if (target) {
         for (unsigned idx = 0; idx < self->memberArray.size; idx = idx + 1) {
             int* entry = (int*)ARRAY_ELEMENT(Struct_140820f50_unk20_el, self->memberArray.data, idx);  // src: GUESS (medium)
             candidate = 0;
-            sub_14018ff80((unsigned*)entry, (char**)&candidate);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)entry, (char**)&candidate);
             Actor* candidateRef = (Actor*)candidate;  // src: GUESS (medium)
             if (candidateRef) {
                 int score = 0xFFFFFC18;  // src: GUESS (medium)
@@ -992,7 +992,7 @@ void CombatGroup::RemoveTarget(unsigned index /* src: GUESS (medium) */) {
     payloadGuard.p = 0;
     TESObjectREFR* handleOut = 0;  // src: GUESS (medium) out-param filled by GetSmartPointer
     // array data pointer is at self+8, entry count is the int at self+0x18
-    sub_14018ff80((unsigned*)((Struct_140821480_refr_el*)self->targetArray.data)[(unsigned long long)index].unk00, (char**)&handleOut);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)((Struct_140821480_refr_el*)self->targetArray.data)[(unsigned long long)index].unk00, (char**)&handleOut);
     TESObjectREFR* obj = handleOut;  // src: GUESS (medium) object at the removed slot
     payloadGuard.p = (char*)obj;
     if (obj)
@@ -1015,7 +1015,7 @@ bool CombatGroup::CanAddTarget(Actor* arg /* src: GUESS (low) (passed as the tar
     for (unsigned idx = 0; idx < count; ++idx, entryOffset += 0xc) {  // src: GUESS (medium) (entry index)
         unsigned handle = F_(unsigned, (*(char**)&self->unk20), entryOffset);  // src: GUESS (medium) (form id read from entry)
         RefP ref;  // src: GUESS (medium) (ref-counted smart pointer holder)
-        ((bool (*)(void*, void*))sub_14018ff80)(&handle, &ref.p);
+        ((bool (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&handle, &ref.p);
         if (ref.p != 0 && Actor_CanAttackActor(ref.p, arg) == 0) return false;
     }
     return true;
@@ -1183,7 +1183,7 @@ void CombatGroup::BuildTargetLastSeenLocationArray(clib::BSTArray<void>* dstList
             }
         } else {
             HandleRef handle;  // src: GUESS (medium)
-            ((bool (*)(void* handle, void* out))sub_14018ff80)(srcEntry, &handle.p);
+            ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(srcEntry, &handle.p);
             TESObjectREFR* refr = (TESObjectREFR*)handle.p;  // src: GUESS (medium)
             if (refr) {
                 unsigned slot;  // src: GUESS (medium)
@@ -1477,7 +1477,7 @@ float CombatGroup::GetAverageEntryWeight(char* target /* src: GUESS (medium) */)
     do {
         Struct_14081f950_entry* entry = (Struct_14081f950_entry*)(entries + offset);  // src: GUESS (medium)
         Struct_14081f950_ref* ref = 0;  // src: GUESS (medium)
-        ((bool (*)(void* handle, void* out))sub_14018ff80)(entry, &ref);
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(entry, &ref);
         if (ref) {
             RefGuard_14081f950 guard(((char*)ref));  // src: GUESS (low)  // releases the resolved ref on scope exit
             Struct_14081f950_linked* linked = (Struct_14081f950_linked*)ref->unk160;  // src: GUESS (low)
@@ -1514,7 +1514,7 @@ bool CombatGroup::CheckRemoveCombatTarget(void* target__p) {
     Struct_140821560_target* target /* src: GUESS (low) */ = (Struct_140821560_target*)target__p;
     bool result = false;  // src: GUESS (medium) (return value of the forget check)
     RefGuard_140821560 g1;  // src: GUESS (medium) (holds the resolved target reference)
-    ((bool (*)(void* handle, void* out))sub_14018ff80)(target, &g1.p);
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(target, &g1.p);
     Struct_140821560_targetRef* targetRef = (Struct_140821560_targetRef*)g1.p;  // src: GUESS (medium)
     if (targetRef) {
         if (!test_bit1(target->unkA6))

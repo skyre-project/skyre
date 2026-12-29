@@ -85,7 +85,7 @@ void BSPointerHandleManagerInterface_GetSmartPointer(void* handle, long long* re
 void BGSLoadGameBuffer_LoadFormID_TESForm(void* buf, void* dst);  // read a form pointer
 void BGSLoadGameBuffer_LoadFormID_TESPackage(void* buf, void* dst);
 void sub_14017a600(void* buf, void* dst);
-void sub_14017a8e0(void* buf, void* dst);
+void ReadTESObjectREFRFromLoadBuffer_7a8e0(void* buf, void* dst);
 void BGSLoadGameBuffer_LoadFormID_TESFaction(void* buf, void* dst);
 void ExtraDataList_SetWorn(void* list, long long v, ...);
 void ExtraCannotWear_ctor(void* list, long long v);
@@ -130,7 +130,7 @@ void sub_14018b200(void* x, void* buf);
 void ExtraRefrPath_LoadGame(void* x, void* buf);
 void TESObjectCELL_AddMovingRef(void* a, void* b);
 void ExtraGroupConstraint_LoadGame(void* x, void* buf);
-void sub_14018cbd0(void* x, void* buf);
+void ExtraScriptedAnimDependence_LoadGame(void* x, void* buf);
 void RefrInteraction_LoadGame(void* buf);
 void ExtraPoison_SetPoison(void* x, void* v);
 void* ActorPackageData_CreateActorPackageDataFromType(int v);
@@ -846,7 +846,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                     x = ADD(e);
                 } else
                     x = FIND(type);
-                sub_14017a8e0(buf, x + 0x28);
+                ReadTESObjectREFRFromLoadBuffer_7a8e0(buf, x + 0x28);
                 ActiveEffect_LoadActiveEffectList(buf, x + 0x30);
                 break;
             }
@@ -1611,7 +1611,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                 if (type == 0xae)
                     ExtraGroupConstraint_LoadGame(x, buf);
                 else
-                    sub_14018cbd0(x, buf);
+                    ExtraScriptedAnimDependence_LoadGame(x, buf);
                 break;
             }
             case 0xb0: {  // ExtraCachedScale

@@ -62,23 +62,23 @@ extern "C" char DAT_141a970d0[];
 extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-extern "C" long long sub_1410ebfc0(void* list);
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset(void* list);  // 1410ebfc0
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor(void*);  // 1410eb7f0
-extern "C" void sub_1410ec050(void*);
+extern "C" void hkgpAbstractMeshDefinitions_List_reset_ec050(void*);  // 1410ec050
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_eb860(void*);  // 1410eb860
 extern "C" char DAT_141a97678[];
-extern "C" __int64 sub_141100aa0(void* listHead);
+extern "C" __int64 hkgpAbstractMeshDefinitions_List_reset_00aa0(void* listHead);  // 141100aa0
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_f9b40(void* p);  // 1410f9b40
-extern "C" void sub_141100b30(void* p);
+extern "C" void hkgpAbstractMeshDefinitions_List_reset_00b30(void* p);  // 141100b30
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_f9bb0(void* p);  // 1410f9bb0
 extern "C" char DAT_141a99168[];
-extern "C" long long sub_141157fb0(void* a1);
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset_57fb0(void* a1);  // 141157fb0
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50ab0(void*);  // 141150ab0
-extern "C" void sub_1411580d0(void*);
+extern "C" void hkgpAbstractMeshDefinitions_List_reset_580d0(void*);  // 1411580d0
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50b90(void*);  // 141150b90
-extern "C" long long sub_141158040(void* a1);
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset_58040(void* a1);  // 141158040
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50b20(void*);  // 141150b20
-extern "C" void sub_141158160(void*);
+extern "C" void hkgpAbstractMeshDefinitions_List_reset_58160(void*);  // 141158160
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50c00(void*);  // 141150c00
 extern "C" char DAT_141a98f00[];
 
@@ -89,9 +89,9 @@ hkgpAbstractMesh* hkgpAbstractMesh::DeletingDtor_1410ebca0(unsigned int flags /*
     hkgpAbstractMesh* self /* src: GUESS (high) */ = this;
     // Reset vtable to the base type before tearing down members.
     *(void**)self = hkgpAbstractMesh_hkgpIndexedMeshDefinitions_Triangle_hkContainerHeapAllocator_vftable;
-    sub_1410ebfc0(((Struct_1410ebca0_self*)self)->unk28);
+    hkgpAbstractMeshDefinitions_List_reset(((Struct_1410ebca0_self*)self)->unk28);
     hkGeometryProcessing_PoolAllocator_dtor(((Struct_1410ebca0_self*)self)->unk28);
-    sub_1410ec050(((Struct_1410ebca0_self*)self)->unk10);
+    hkgpAbstractMeshDefinitions_List_reset_ec050(((Struct_1410ebca0_self*)self)->unk10);
     hkGeometryProcessing_PoolAllocator_dtor_eb860(((Struct_1410ebca0_self*)self)->unk10);
     *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -117,8 +117,8 @@ hkgpAbstractMesh* hkgpAbstractMesh::DeletingDtor_1410ebca0(unsigned int flags /*
 // Calls sub_1410ec050(this+0x10), then tail-calls sub_1410ebfc0(this+0x28).
 long long hkgpAbstractMesh::Reset() {
     SKD_FN(1410ec0e0);
-    sub_1410ec050(((Struct_1410ebca0_self*)this)->unk10);
-    return sub_1410ebfc0(((Struct_1410ebca0_self*)this)->unk28);
+    hkgpAbstractMeshDefinitions_List_reset_ec050(((Struct_1410ebca0_self*)this)->unk10);
+    return hkgpAbstractMeshDefinitions_List_reset(((Struct_1410ebca0_self*)this)->unk28);
 }
 
 // sub_1410f9d70  name: hkgpAbstractMesh<hkgpConvexHullImpl::Edge,hkgpConvexHullImpl::Vertex,hkgpConvexHullImpl::Triangle,hkContainerHeapAllocator>::~Triangle,hkContainerHeapAllocator>  // src: EXE (stores the vtables hkgpAbstractMesh<hkgpConvexHullImpl::Edge,hkgpConvexHullImpl::Vertex,hkgpConvexHullImpl::Triangle,hkContainerHeapAllocator> -> hkBaseObject into its object in this order (RTTI))
@@ -127,9 +127,9 @@ void* hkgpAbstractMesh::DeletingDtor_1410f9d70(unsigned int flags) {
     SKD_FN(1410f9d70);
     Struct_1410f9d70_mesh* mesh = (Struct_1410f9d70_mesh*)this;  // src: GUESS (medium) hkgpAbstractMesh instance
     mesh->unk00 = hkgpAbstractMesh_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_vftable;
-    sub_141100aa0(&mesh->unk28);  // src: GUESS (low)
+    hkgpAbstractMeshDefinitions_List_reset_00aa0(&mesh->unk28);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_f9b40(&mesh->unk28);  // src: GUESS (low)
-    sub_141100b30(&mesh->unk10);  // src: GUESS (low)
+    hkgpAbstractMeshDefinitions_List_reset_00b30(&mesh->unk10);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_f9bb0(&mesh->unk10);  // src: GUESS (low)
     mesh->unk00 = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -150,8 +150,8 @@ void* hkgpAbstractMesh::DeletingDtor_1410f9d70(unsigned int flags) {
 // sub_141100bc0: calls sub_141100b30(a1+0x10), then tail-returns sub_141100aa0(a1+0x28)
 long long hkgpAbstractMesh::Shutdown() {
     SKD_FN(141100bc0);
-    sub_141100b30(((Struct_1410ebca0_self*)this)->unk10);
-    return sub_141100aa0(((Struct_1410ebca0_self*)this)->unk28);
+    hkgpAbstractMeshDefinitions_List_reset_00b30(((Struct_1410ebca0_self*)this)->unk10);
+    return hkgpAbstractMeshDefinitions_List_reset_00aa0(((Struct_1410ebca0_self*)this)->unk28);
 }
 
 // sub_141151200  name: hkgpAbstractMesh::`scalar deleting destructor'  // src: FO4_PDB (order: between 141151040 and 1411512c0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 152, here 191)
@@ -160,9 +160,9 @@ void* hkgpAbstractMesh::DeletingDtor_hkContainerHeapAllocator(unsigned int flags
     SKD_FN(141151200);
     Struct_141151200_base* base = (Struct_141151200_base*)this;  // src: GUESS (medium) object base, same pointer as self
     base->unk00 = hkgpAbstractMesh_0_Triangle_hkContainerHeapAllocator_vftable;
-    sub_141157fb0(&base->unk28);  // src: GUESS (low)
+    hkgpAbstractMeshDefinitions_List_reset_57fb0(&base->unk28);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_50ab0(&base->unk28);  // src: GUESS (low)
-    sub_1411580d0(&base->unk10);  // src: GUESS (low)
+    hkgpAbstractMeshDefinitions_List_reset_580d0(&base->unk10);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_50b90(&base->unk10);  // src: GUESS (low)
     base->unk00 = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -188,9 +188,9 @@ hkgpAbstractMesh* hkgpAbstractMesh::DeletingDtor_1411512c0(unsigned int flags /*
     SKD_FN(1411512c0);
     Struct_1411512c0_self* self /* src: GUESS (high) */ = (Struct_1411512c0_self*)this;
     self->unk00 = hkgpAbstractMesh_hkgpMeshBase_Triangle_hkContainerHeapAllocator_vftable;
-    sub_141158040(&self->unk28);  // src: GUESS (low)
+    hkgpAbstractMeshDefinitions_List_reset_58040(&self->unk28);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_50b20(&self->unk28);  // src: GUESS (low)
-    sub_141158160(&self->unk10);  // src: GUESS (low)
+    hkgpAbstractMeshDefinitions_List_reset_58160(&self->unk10);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_50c00(&self->unk10);  // src: GUESS (low)
     self->unk00 = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -217,14 +217,14 @@ hkgpAbstractMesh* hkgpAbstractMesh::DeletingDtor_1411512c0(unsigned int flags /*
 // sub_1411582a0: calls sub_1411580d0(this+0x10), then tail-calls sub_141157fb0(this+0x28).
 __int64 hkgpAbstractMesh::reset_hkgpTriangulatorType() {
     SKD_FN(1411582a0);
-    sub_1411580d0(((Struct_1410ebca0_self*)this)->unk10);
-    return sub_141157fb0(((Struct_1410ebca0_self*)this)->unk28);
+    hkgpAbstractMeshDefinitions_List_reset_580d0(((Struct_1410ebca0_self*)this)->unk10);
+    return hkgpAbstractMeshDefinitions_List_reset_57fb0(((Struct_1410ebca0_self*)this)->unk28);
 }
 
 // sub_1411582c0  name: hkgpAbstractMesh<hkgpMeshBase::Edge,hkgpMeshBase::Vertex,hkgpMeshBase::Triangle,hkContainerHeapAllocator>::reset  // src: LE_MAP (?reset@?$hkgpAbstractMesh@UEdge@hkgpMeshBase@@UVertex@2@UTriangle@2@UhkContainerHeapAllocator@@@@UAEXXZ, matched by vtable slot 0x3 of ?$hkgpAbstractMesh@UEdge@hkgpMeshBase@@UVertex@2@UTriangle@2@UhkContainerHeapAllocator@@)
 // sub_1411582c0: calls sub_141158160(this+0x10), then tail-jumps sub_141158040(this+0x28)
 long long hkgpAbstractMesh::reset_1411582c0() {
     SKD_FN(1411582c0);
-    sub_141158160(((Struct_1410ebca0_self*)this)->unk10);
-    return sub_141158040(((Struct_1410ebca0_self*)this)->unk28);
+    hkgpAbstractMeshDefinitions_List_reset_58160(((Struct_1410ebca0_self*)this)->unk10);
+    return hkgpAbstractMeshDefinitions_List_reset_58040(((Struct_1410ebca0_self*)this)->unk28);
 }

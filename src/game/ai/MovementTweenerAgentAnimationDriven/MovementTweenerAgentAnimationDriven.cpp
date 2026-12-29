@@ -36,7 +36,7 @@ extern "C" char DAT_141932118[];
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 140687400
 extern "C" void Actor_FreezeGraphLocomotionChannel(Actor* self, char flag);  // 1406aded0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 namespace {
 // Drops the reference taken by GetSmartPointer: atomic decrement of the count at +0x28;
 // when the low bits reach zero, calls the release slot (+8) of the object's vtable at +0x20.
@@ -69,11 +69,11 @@ struct RefHold {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void BSFixedString_Release_On_9e1f0(void);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" void BSFixedString_Release_On_9e1f0(void);  // 14179e1f0
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14324fe90;
 extern "C" char DAT_14324fe88[];
@@ -135,7 +135,7 @@ void MovementTweenerAgentAnimationDriven::ResetTweenTarget() {
     SKD_FN(1407aac20);
     if (this->isTweening == 1) {
         Actor* refObj = 0;  // src: GUESS (medium) refcounted actor fetched from unk30 handle
-        sub_14018ff80(&this->refHandle, (char**)&refObj);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->refHandle, (char**)&refObj);
         RefRelease g = {(char*)refObj};  // scope guard drops the fetched reference on exit
         if (refObj)
             Actor_FreezeGraphLocomotionChannel(refObj, 0);
@@ -172,7 +172,7 @@ void MovementTweenerAgentAnimationDriven::LoadGame(PathingStreamLoadGame* query 
         // unk30 holds a smart-pointer handle; the RefHold releases the object it resolves to
         RefHold holder;  // src: GUESS (medium)
         holder.p = 0;
-        sub_14018ff80(&this->refHandle, &holder.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->refHandle, &holder.p);
         if (holder.p)
             Actor_FreezeGraphLocomotionChannel((Actor*)holder.p, 0);
     }

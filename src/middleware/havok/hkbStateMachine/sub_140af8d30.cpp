@@ -179,7 +179,7 @@ extern "C" int sub_140af8d30(char* a1, hkbContext* a2, long long /*unused: retai
                 } while (j < self_->states.size);
             }
             if (n) {
-                int pick = self_->sub_140af9070(ids, n, *(char**)((char*)a2->character + offsetof(hkbCharacter, behaviorGraph)));
+                int pick = self_->getRandomState(ids, n, *(char**)((char*)a2->character + offsetof(hkbCharacter, behaviorGraph)));
                 st = (Struct_140af8d30_st*)((char**)self_->states.data)[(long long)ids[pick]];
             } else {
                 st = (Struct_140af8d30_st*)*(char**)self_->states.data;

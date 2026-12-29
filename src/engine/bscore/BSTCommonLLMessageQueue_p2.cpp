@@ -13,7 +13,7 @@ struct Struct_1414c9c40_head {
 };
 static_assert(sizeof(Struct_1414c9c40_head) == 0x20, "Struct_1414c9c40_head layout");
 }
-extern "C" long long sub_1414c7950(void* p);
+extern "C" long long BSScript_Internal_FunctionMessage_dtor(void* p);  // 1414c7950
 extern "C" char* BSScript_Internal_FunctionMessage_assign(void* a, void* b);  // 1414c7eb0
 
 // sub_1414c9c40  name: BSTCommonLLMessageQueue<BSScript::Internal::FunctionMessage>::PopInternal  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x6 of BSTCommonMessageQueue<BSScript::Internal::FunctionMessage>; the name our header has for it from CommonLib; LE: DoTryPop)
@@ -26,7 +26,7 @@ bool BSTCommonLLMessageQueue::PopInternal_FunctionMessage(void* dst /* src: GUES
         BSScript_Internal_FunctionMessage_assign(dst, head);
         this->head = head->unk18;
         BSTStaticFreeList* targetList = this->freeList;  // src: GUESS (medium)
-        sub_1414c7950(head);
+        BSScript_Internal_FunctionMessage_dtor(head);
         // spin-lock at targetList+8 guards the push
         while (_InterlockedCompareExchange((volatile long*)&targetList->lock, 1, 0));
         _mm_mfence();

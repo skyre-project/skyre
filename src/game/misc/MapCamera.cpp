@@ -261,7 +261,7 @@ extern "C" __m128 DAT_141b5c730;
 extern "C" float DAT_1420bc378;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* TESWorldSpace_GetWorldMapData(void* a1);  // 14030e0c0
-extern "C" __int64 sub_1405590f0(char* a1, __int64* a2, float a3);
+extern "C" __int64 TransitionState_SetTarget(char* a1, __int64* a2, float a3);  // 1405590f0
 extern "C" void MapCameraStates_World_Init(void* a1, void* a2);  // 140998060
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
@@ -352,8 +352,8 @@ extern "C" void* Pathing_MakePathingLocation_d74c0(Pathing* a1, void* out, void*
 extern "C" bool Pathing_BuildLowPath(Pathing* self, void* from, void* to, void* out, BSPathingLockData* actor, int flags, bool allowFallback);  // 1404d9c30
 extern "C" PathingLockData* PathingLockData_ctor_e2480(PathingLockData* self, void* idp, unsigned char flag);  // 1404e2480
 extern "C" void PathingLockData_dtor(PathingLockData* s);  // 1404e2550
-extern "C" void* sub_1404e6a50(void* self);
-extern "C" void sub_1404e6b80(void* self);
+extern "C" void* TeleportPath_ctor(void* self);  // 1404e6a50
+extern "C" void TeleportPath_dtor(void* self);  // 1404e6b80
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" float DAT_141b5be14;
 extern "C" Pathing* DAT_1431df208;
@@ -361,8 +361,8 @@ extern "C" unsigned int DAT_143230774;
 namespace {
 struct PathGuard {
     Path data;
-    __forceinline PathGuard() { sub_1404e6a50(&data); }
-    __forceinline ~PathGuard() { sub_1404e6b80(&data); }
+    __forceinline PathGuard() { TeleportPath_ctor(&data); }
+    __forceinline ~PathGuard() { TeleportPath_dtor(&data); }
 };
 
 struct LocFromGuard {
@@ -593,7 +593,7 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
         if (!g_pPlayer->GetInterior()) {
             delay = fMapTransitionSpeed_MapMenu * kFloat_1000;
         }
-        sub_1405590f0((char*)this->transitionState, (__int64*)&sp1.p, delay);
+        TransitionState_SetTarget((char*)this->transitionState, (__int64*)&sp1.p, delay);
 
         {
             RefObj* controller = (RefObj*)this->transitionState;  // src: GUESS (medium)
@@ -792,7 +792,7 @@ __int64 MapCamera::TransitionToTarget(void* param2__p, float seconds /* src: GUE
         if (held)
             _InterlockedIncrement((volatile long*)&held->unk08);
         ((Struct_140997010_unk80*)this->transitionState)->unk80 = 0;
-        ((long long (*)(MapCameraState* self, void* pp, float t))sub_1405590f0)((MapCameraState*)this->transitionState, &r.p, seconds * 1000.0f);
+        ((long long (*)(MapCameraState* self, void* pp, float t))TransitionState_SetTarget)((MapCameraState*)this->transitionState, &r.p, seconds * 1000.0f);
         TESCameraState* slot = (TESCameraState*)this->transitionState;  // src: GUESS (medium)
         volatile long* slotRefCount = (volatile long*)&slot->_refCount;  // src: GUESS (medium)
         if (slot)
@@ -815,7 +815,7 @@ void MapCamera::ResetCamera() {
     SmartPtr_140996a20 ref78((RefObj_140996a20*)this->exitState);  // src: GUESS (low)
     Struct_140996a20_target* target = (Struct_140996a20_target*)this->transitionState;  // src: GUESS (medium)
     target->unk80 = 2;
-    ((long long (*)(MapCameraState* state /* src: GUESS (medium) */, void* rootRef /* src: GUESS (low) */, float timeScale /* src: GUESS (low) */))sub_1405590f0)((MapCameraState*)this->transitionState, &ref78.p, fMapTransitionSpeed_MapMenu * kFloat_1000);  // src: GUESS (low)
+    ((long long (*)(MapCameraState* state /* src: GUESS (medium) */, void* rootRef /* src: GUESS (low) */, float timeScale /* src: GUESS (low) */))TransitionState_SetTarget)((MapCameraState*)this->transitionState, &ref78.p, fMapTransitionSpeed_MapMenu * kFloat_1000);  // src: GUESS (low)
     {
         // Second reference keeps the +0x80 object alive across the TESCamera call
         SmartPtr_140996a20 ref80((RefObj_140996a20*)this->transitionState);  // src: GUESS (low)

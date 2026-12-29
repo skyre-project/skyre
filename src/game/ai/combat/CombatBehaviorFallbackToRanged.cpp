@@ -44,7 +44,7 @@ extern "C" float DAT_1420a1f48;
 extern "C" float DAT_14324430c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool CombatController_CheckStraightPath(CombatController* self, float* pos, float f2, float r);  // 1405631b0
-extern "C" bool sub_14086a950(float* a1, float* a2);
+extern "C" bool CombatUtilities_IsActorMovingToward(float* a1, float* a2);  // 14086a950
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** a1, volatile long* a2);  // 140887e20
@@ -165,8 +165,8 @@ struct Struct_140884960_self {
 static_assert(sizeof(Struct_140884960_self) == 0x10, "Struct_140884960_self layout");
 }
 struct VObj;
-extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
+extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
 namespace {
 // Struct_1408849a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -177,8 +177,8 @@ struct Struct_1408849a0_self {
 };
 static_assert(sizeof(Struct_1408849a0_self) == 0x10, "Struct_1408849a0_self layout");
 }
-extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_140884330  name: CombatBehaviorFallbackToRanged::Enter  // src: FO4_PDB (order: between 140884280 and 140884960; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 757, here 797)
 // sub_140884330: AI flee/retreat target point calculation and pathing request setup
@@ -232,7 +232,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
         guard2.ptr = (char*)target;
     }
 
-    if (!sub_14086a950((float*)target, (float*)&subject->data.location)) {
+    if (!CombatUtilities_IsActorMovingToward((float*)target, (float*)&subject->data.location)) {
         if (subject->IsPointInViewCone(&target->data.location.x, kFloat_1p047198)) {
             float z1 = subject->data.location.z;
             float dz = z1 - target->data.location.z;
@@ -367,7 +367,7 @@ void CombatBehaviorFallbackToRanged::Update() {
 
                 float* pos2 = &p2->unk54;  // src: GUESS (medium) target position
                 // line-of-sight and vertex-angle checks; failing either resets the path via Ascend
-                if (sub_14086a950(f1, pos2) ||
+                if (CombatUtilities_IsActorMovingToward(f1, pos2) ||
                     !CombatUtilities_CheckMovementAngle(f1 + 0x15, anchor.data, pos2, fCombatFallbackMaxAngle * kFloat_0p01745329)) {
                     CombatBehaviorThread_Ascend(tls_6a0);
                 }
@@ -392,7 +392,7 @@ void CombatBehaviorFallbackToRanged::SaveGame(BGSSaveGameBuffer* stream /* src: 
 void CombatBehaviorFallbackToRanged::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408849a0);
     Struct_1408849a0_self* self /* src: GUESS (medium) */ = (Struct_1408849a0_self*)this;
-    CombatProjectileAimController* resolved = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* resolved = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldRef = (NiRefObject*)self->unk00;  // src: GUESS (medium)
     if ((char*)self->unk00 != (char*)resolved) {
         if (resolved)

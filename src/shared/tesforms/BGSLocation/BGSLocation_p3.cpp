@@ -120,7 +120,7 @@ struct AllocFunctor {  // retail's {BSTArrayAllocatorFunctor vtable, array}
 }
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" long long sub_140204250(QueuedPromoteReferencesTask* p);
+extern "C" long long QueuedPromoteReferencesTask_QueueMe(QueuedPromoteReferencesTask* p);  // 140204250
 extern "C" char DAT_1417eeea8[];
 extern "C" char DAT_1417fe698[];
 extern "C" char DAT_14181d290[];
@@ -368,7 +368,7 @@ unsigned int BGSLocation::LoadLocation() {
             if (old && _InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
                 ((PolymorphicObject*)old)->DeletingDtor(1);
         }
-        sub_140204250(this->promoteRefsTask);
+        QueuedPromoteReferencesTask_QueueMe(this->promoteRefsTask);
     }
     BGSLocation* parent = this->parentLoc;  // src: GUESS (medium)
     if (parent)

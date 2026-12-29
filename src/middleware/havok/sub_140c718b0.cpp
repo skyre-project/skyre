@@ -19,7 +19,7 @@ struct DataClass {  // hkDataClass
 }  // namespace
 using havok::DataObjectRef;
 using havok::ObjectHandle;
-extern "C" int sub_140c5ae30(const DataObjectRef* self);  // hkDataObject::isNull
+extern "C" int hkDataObject_isNull(const DataObjectRef* self);  // 140c5ae30: hkDataObject::isNull
 extern "C" const ObjectHandle* hkDataObject_getHandle(const DataObjectRef* self, ObjectHandle* result);  // 140c5adb0: hkDataObject::getHandle
 extern "C" DataClass* hkDataObject_getClass(const DataObjectRef* self, DataClass* result);  // 140c5ae00: hkDataObject::getClass
 extern "C" void hkDataClass_dtor(DataClass* self);  // 140c5b3e0: ~hkDataClass
@@ -31,7 +31,7 @@ extern "C" void SeenObjects_scanMembers(SeenObjects* self, const DataObjectRef* 
 
 extern "C" void sub_140c718b0(SeenObjects* self, const DataObjectRef* object) {
     constexpr int kNotSeen = -1;
-    if (sub_140c5ae30(object)) return;
+    if (hkDataObject_isNull(object)) return;
     ObjectHandle handle;
     ObjectHandle key = *hkDataObject_getHandle(object, &handle);
     if (hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault(self, &key, kNotSeen) != kNotSeen) return;

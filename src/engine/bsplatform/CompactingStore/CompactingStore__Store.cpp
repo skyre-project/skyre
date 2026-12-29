@@ -46,7 +46,7 @@ struct Struct_140ce5450_block {
 };
 }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" void CompactingStore_Store_ProcessBatchDeallocate(void*, void*);
+extern "C" void CompactingStore_Store_ProcessBatchDeallocate(void*, void*);  // 140ce61d0
 namespace {
 // Struct_140ce5660_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce5660_owner {
@@ -63,9 +63,9 @@ struct Struct_140ce5660_this {
 }
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();
 extern "C" __declspec(dllimport) void Sleep(unsigned long ms);
-extern "C" void CompactingStore_Store_DeallocateBlock(CompactingStore__Store* self, void* ctx, unsigned char flags, void* owner);
-extern "C" unsigned long long CompactingStore_Store_MergeFrom(void* self, void* blk);
-extern "C" void CompactingStore_Store_TryDecommit(void*);
+extern "C" void CompactingStore_Store_DeallocateBlock(CompactingStore__Store* self, void* ctx, unsigned char flags, void* owner);  // 140ce5fd0
+extern "C" unsigned long long CompactingStore_Store_MergeFrom(void* self, void* blk);  // 140ce64a0
+extern "C" void CompactingStore_Store_TryDecommit(void*);  // 140ce5d20
 namespace {
 // Struct_140ce5280_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce5280_self {
@@ -106,11 +106,11 @@ struct Struct_140ce5280_tls {
 };
 static_assert(sizeof(Struct_140ce5280_tls) == 0x40, "Struct_140ce5280_tls layout");
 }
-extern "C" void AllocateFromScrapHeap(void* a, void* b);
-extern "C" char* CompactingStore_Accessor_BeginStoreBlockAccess(void* p);
+extern "C" void AllocateFromScrapHeap(void* a, void* b);  // 140ce3f70
+extern "C" char* CompactingStore_Accessor_BeginStoreBlockAccess(void* p);  // 140ce49c0
 extern "C" char DAT_1420ccae8[];
 extern "C" long DAT_143275638;
-extern "C" unsigned long long CompactingStore_Store_RequestCompact(void* self, unsigned long long want) throw(...);
+extern "C" unsigned long long CompactingStore_Store_RequestCompact(void* self, unsigned long long want) throw(...);  // 140ce5c10
 // 140ce5c10
 namespace {
 struct SpinLockGuard {
@@ -173,11 +173,11 @@ struct Struct_140ce5c10_self {
 };
 static_assert(sizeof(Struct_140ce5c10_self) == 0x40, "Struct_140ce5c10_self layout");
 }
-extern "C" unsigned long long CompactingStore_Store_MergeBlockList(Struct_140ce4c40*, void*, unsigned long long);
-extern "C" long long CompactingStore_Store_PushFree(void*, void*, unsigned char);
-extern "C" unsigned long long CompactingStore_Store_UpdateFree(void*, void*);
-extern "C" void CompactingStore_Store_RemoveFreeBlock(void*, void*, unsigned long long);
-extern "C" void CompactingStore_Store_InsertFreeBlock(void*, void*, unsigned long long);
+extern "C" unsigned long long CompactingStore_Store_MergeBlockList(Struct_140ce4c40*, void*, unsigned long long);  // 140ce6c70
+extern "C" long long CompactingStore_Store_PushFree(void*, void*, unsigned char);  // 140ce6670
+extern "C" unsigned long long CompactingStore_Store_UpdateFree(void*, void*);  // 140ce69f0
+extern "C" void CompactingStore_Store_RemoveFreeBlock(void*, void*, unsigned long long);  // 140ce60c0
+extern "C" void CompactingStore_Store_InsertFreeBlock(void*, void*, unsigned long long);  // 140ce6150
 namespace {
 // Struct_140ce60c0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce60c0_unk08 {
@@ -320,7 +320,7 @@ struct Struct_140ce69f0_desc {
 static_assert(sizeof(Struct_140ce69f0_desc) == 0xC, "Struct_140ce69f0_desc layout");
 }
 typedef long long i64;
-extern "C" void CompactingStore_ExecuteMove(void* dst, void* src, unsigned long long hdr);
+extern "C" void CompactingStore_ExecuteMove(void* dst, void* src, unsigned long long hdr);  // 140ce7360
 namespace {
 // Struct_140ce6c70_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce6c70_unk08 {
@@ -345,7 +345,6 @@ struct Struct_140ce6c70_merged {
 };
 static_assert(sizeof(Struct_140ce6c70_merged) == 0x18, "Struct_140ce6c70_merged layout");
 }
-extern "C" unsigned long long* sub_140ce6c70(Struct_140ce4c40*, Struct_140ce6c70_head* head /* src: GUESS (medium) */, unsigned long long* lim /* src: GUESS (medium) */);
 namespace {
 // Struct_140ce6fd0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce6fd0_v8 {
@@ -371,7 +370,7 @@ struct Struct_140ce6fd0_a2 {
 };
 static_assert(sizeof(Struct_140ce6fd0_a2) == 0x18, "Struct_140ce6fd0_a2 layout");
 }
-extern "C" bool CompactingStore_Store_QBlockIsValid(void* a1, void* a2);
+extern "C" bool CompactingStore_Store_QBlockIsValid(void* a1, void* a2);  // 140ce6fd0
 namespace {
 // Struct_140ce7100_prevBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce7100_prevBlock {
@@ -397,7 +396,7 @@ struct Struct_140ce7100_store {
 static_assert(sizeof(Struct_140ce7100_store) == 0x290, "Struct_140ce7100_store layout");
 }
 extern "C" char DAT_141a222b8[];
-extern "C" void BSprintf(const char*, unsigned long long, unsigned long long, unsigned long long);
+extern "C" void BSprintf(const char*, unsigned long long, unsigned long long, unsigned long long);  // 14062e600
 
 // sub_140ce4a40  name: CompactingStore::Store::Store  // src: EXE (RTTI CompactingStore::Store; constructor stores vtbl_141a22268)
 // CompactingStore::Store constructor: reserves/commits arena via VirtualAlloc, inits fields

@@ -6,7 +6,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct BSScript__Stack;
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
@@ -26,12 +26,12 @@ extern "C" long long sub_140a2aef0(BSScript__StackFrame* list /* src: GUESS (med
     }
     // Type-1 records only proceed when the global checker accepts the object's handle.
     if (recordType == 1) {
-        BSScript__Object* obj = (BSScript__Object*)(*(void**)sub_141490780(record));  // src: GUESS (medium) (object stored in the type-1 record)
+        BSScript__Object* obj = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(record));  // src: GUESS (medium) (object stored in the type-1 record)
         if (obj) {
             char* vtbl = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (low) (vtable of the global checker)
             void* handle = obj->GetHandle();  // src: GUESS (medium) (handle from BSScript::Object::GetHandle)
             if (BSScript_Object_pHandlePolicy->HandleIsType(0x76, (uint64_t)handle)) {
-                BSScript__Object* obj2 = (BSScript__Object*)(*(void**)sub_141490780(record));  // src: GUESS (medium) (second fetch of the same record object)
+                BSScript__Object* obj2 = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(record));  // src: GUESS (medium) (second fetch of the same record object)
                 if (obj2) {
                     void* handle2 = obj2->GetHandle();  // src: GUESS (medium) (handle from BSScript::Object::GetHandle)
                     if (BSScript_Object_pHandlePolicy->IsHandleLoaded((uint64_t)handle2))

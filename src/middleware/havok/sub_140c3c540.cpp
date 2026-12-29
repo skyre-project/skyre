@@ -4,7 +4,7 @@
 #include "types/hkClass.h"
 #include "types/hkLoader.h"
 extern "C" void hkIstream_ctor_59d60(void* obj, long long a2);  // 140c59d60
-extern "C" void sub_140c59eb0(void* obj);
+extern "C" void hkIstream_dtor(void* obj);  // 140c59eb0
 extern "C" char* hkIstream_isOk(void* obj, void* out);  // 140c59ef0
 
 namespace {
@@ -25,6 +25,6 @@ extern "C" long long sub_140c3c540(hkLoader* a1, long long filename /* name src:
     } else {
         r = 0;
     }
-    sub_140c59eb0(f.v10);
+    hkIstream_dtor(f.v10);
     return r;
 }

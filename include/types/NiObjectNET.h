@@ -106,9 +106,9 @@ struct NiObjectNET : public NiObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int GetExtraDataFlags();        // sub_14025bbb0
-    SKD_METHOD unsigned sub_1402f7610(char* out__p /* src: GUESS (medium) */); // sub_1402f7610
+    SKD_METHOD unsigned TraverseScenegraphAVObjects(char* out__p /* src: GUESS (medium) */); // sub_1402f7610
     SKD_METHOD int RemoveControllerByType();            // sub_140305080
-    SKD_METHOD char sub_140549600(void* unused /* src: GUESS (low) */, clib::BSFixedString* dest /* src: GUESS (medium) */); // sub_140549600
+    SKD_METHOD char RetrieveBehaviorGraphDataFrom3D(void* unused /* src: GUESS (low) */, clib::BSFixedString* dest /* src: GUESS (medium) */); // sub_140549600
     SKD_METHOD void CopyMembers(NiObjectNET* dst /* src: GUESS (medium) */, char* ctx__p /* src: GUESS (medium) */); // sub_140eea3e0
     SKD_METHOD void RemoveController(NiTransformController* ctrlArg /* src: GUESS (medium) */); // sub_140eeb3a0
     SKD_METHOD long long ProcessClone(void* cloning /* src: GUESS (medium) */);           // sub_140eeb8c0

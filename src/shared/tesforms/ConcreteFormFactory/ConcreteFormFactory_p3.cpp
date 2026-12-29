@@ -19,7 +19,7 @@
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 extern "C" TESBoundObject* TESBoundObject_ctor(char* self);  // 140276920
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" TESModel* TESModel_ctor(void** self);  // 1401ea8e0
 extern "C" void* TESEnchantableForm_ctor(void* self);  // 1401e1e30
 extern "C" char* TESImageSpaceModifiableForm_ctor(char* a);  // 1401e8630
@@ -39,7 +39,7 @@ struct Base0 {
 };
 struct FullNameStr {
     char pad[0x8];
-    __forceinline FullNameStr() { sub_14020d030(this); }
+    __forceinline FullNameStr() { BGSLocalizedString_ctor(this); }
     __forceinline ~FullNameStr() { _ReadWriteBarrier(); }
 };
 struct Base30 {
@@ -227,12 +227,12 @@ struct Music : TForm_1403277a0 {
 }
 extern "C" char vtbl_141834910[];
 extern "C" char vtbl_141834af0[];
-extern "C" long long* sub_1401e3020(long long* self) throw(...);  // TESForm::TESForm
+extern "C" long long* SKD_MAY_THROW(1401e3020)(long long* self) throw(...);  // TESForm::TESForm
 namespace {
 struct Reverb : FormAlloc {
     char d[0x38];
     Reverb() {
-        sub_1401e3020((long long*)this);  // TESForm::TESForm, may throw
+        SKD_MAY_THROW(1401e3020)((long long*)this);  // TESForm::TESForm, may throw
         *(void**)this = vtbl_141834910;
         ((BGSReverbParameters*)d)->__vftable_BSIReverbType_ = vtbl_141834af0;
         d[0x1a] = 0x86;

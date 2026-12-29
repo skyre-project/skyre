@@ -31,7 +31,7 @@ extern "C" void* DAT_1431df300;
 extern "C" PlayerCamera* DAT_1431a5478;
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" ActionInput* ActionInput_ctor(ActionInput*, int, void*, BGSKeyword*, void*);  // 1401f3a20
-extern "C" void* sub_14023fea0(void*);
+extern "C" void* ActionOutput_ctor(void*);  // 14023fea0
 extern "C" void TESActionData_Process(TESActionData*);  // 14078db80
 extern "C" void PlayerCamera_StartBleedoutMode(PlayerCamera*);  // 1408f9e40
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
@@ -51,7 +51,7 @@ extern "C" void sub_1407360d0(Actor* obj /* src: GUESS (medium) (event target ob
     else
         actor = (BGSKeyword*)playerRef->unk378;
     ActionInput_ctor((ActionInput*)&ad, 2, obj, actor, 0);
-    sub_14023fea0(ad.l40);
+    ActionOutput_ctor(ad.l40);
     ad.l10 = 0;
     ad.vtbl[0] = vtbl_1418058f8;
     TESActionData_Process((TESActionData*)&ad);

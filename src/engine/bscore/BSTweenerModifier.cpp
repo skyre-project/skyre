@@ -77,7 +77,7 @@ extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_141a04f90[];
 extern "C" char DAT_1419c09c0[];
 extern "C" char DAT_14183dd50[];
-extern "C" void sub_140bbc2e0(BSTweenerModifier* a, char* b, char* c, float d, void* e);
+extern "C" void QuaternionNlerp_bc2e0(BSTweenerModifier* a, char* b, char* c, float d, void* e);  // 140bbc2e0
 struct Obj;
 extern "C" void hkStringPtr_dtor(void* p, unsigned int a2, long long a3, long long a4);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
@@ -189,7 +189,7 @@ void* BSTweenerModifier::modify(hkbContext* unusedArg /* src: FO4_PDB */ /* src:
     }
     if (this->tweenRotation) {
         __m128 blendOut;  // src: GUESS (medium) (secondary blend result)
-        ::sub_140bbc2e0(this, (char*)&this->startTransformRotation[0], (char*)&this->targetRotation[0], _mm_cvtss_f32(blend), &blendOut);  // retail: the blend factor in xmm3 (was the TLS pointer)
+        ::QuaternionNlerp_bc2e0(this, (char*)&this->startTransformRotation[0], (char*)&this->targetRotation[0], _mm_cvtss_f32(blend), &blendOut);  // retail: the blend factor in xmm3 (was the TLS pointer)
         Struct_140bbc1b0_buf* buf = (Struct_140bbc1b0_buf*)*(char**)inOut;  // src: GUESS (low)
         *(__m128*)&((Struct_140bbc1b0_buf_b*)((char*)buf + buf->unk14))->unk10[0] = blendOut;
     }

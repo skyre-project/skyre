@@ -60,21 +60,21 @@ struct BGSSaveGameBuffer {
     unsigned int unk10;
     unsigned int writtenSize;
 };
-extern "C" const char* TESObjectREFR_GetBaseFullName(void* a);
-extern "C" uint16_t sub_1403afeb0(void* a1);
-extern "C" unsigned int GetGlobal_23450(void* a1);
+extern "C" const char* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
+extern "C" uint16_t TESActorBase_GetSex(void* a1);  // 1403afeb0
+extern "C" unsigned int GetGlobal_23450(void* a1);  // 140623450
 extern "C" unsigned int sub_140624d30(void* a1);
-extern "C" char* BGSSaveGameBuffer_ctor(BGSSaveGameBuffer* a);
-extern "C" void BGSSaveGameBuffer_dtor(BGSSaveGameBuffer* self);
-extern "C" long long BGSSaveGameBuffer_Save_39990(BGSSaveGameBuffer* a1, NiBinaryStream* a2);
-extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* buf, const char* s, unsigned int a3);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned int n, unsigned int a4, unsigned int a5);
-extern "C" void BSGraphics_SetupBufferedScreenshot(void** a1, unsigned int a2);
+extern "C" char* BGSSaveGameBuffer_ctor(BGSSaveGameBuffer* a);  // 140639900
+extern "C" void BGSSaveGameBuffer_dtor(BGSSaveGameBuffer* self);  // 140639920
+extern "C" long long BGSSaveGameBuffer_Save_39990(BGSSaveGameBuffer* a1, NiBinaryStream* a2);  // 140639990
+extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* buf, const char* s, unsigned int a3);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned int n, unsigned int a4, unsigned int a5);  // 140639f00
+extern "C" void BSGraphics_SetupBufferedScreenshot(void** a1, unsigned int a2);  // 140665d30
 extern "C" void sub_140665eb0(void* a1, unsigned int a2, NiBinaryStream* a3);
-extern "C" uint16_t Actor_GetLevel(void* a);
-extern "C" __int64 CharacterProgression_GetLevelInfo(void* a1, unsigned int* a2, float* a3);
+extern "C" uint16_t Actor_GetLevel(void* a);  // 1406797a0
+extern "C" __int64 CharacterProgression_GetLevelInfo(void* a1, unsigned int* a2, float* a3);  // 14078dc60
 extern "C" long long sub_14153c960(void* a1, void* a2);
-extern "C" void* crt_memset(void* a1, int Val, size_t Size);
+extern "C" void* crt_memset(void* a1, int Val, size_t Size);  // 1415a97f8
 extern "C" char* DAT_1420b53d8;
 extern "C" BGSSaveLoadManager* DAT_143223e60;
 extern "C" PlayerCharacter* DAT_143230778;
@@ -145,9 +145,9 @@ static_assert(sizeof(Struct_14061ee40_src) == 0xBD0, "Struct_14061ee40_src layou
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned short sub_1406148f0(void* a);
-extern "C" BGSLoadGameBuffer* BGSLoadGameBuffer_ctor(void* a);
-extern "C" void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* self);
-extern "C" void BGSLoadGameBuffer_Load_378a0(BGSLoadGameBuffer* a, NiBinaryStream* b);
+extern "C" BGSLoadGameBuffer* BGSLoadGameBuffer_ctor(void* a);  // 140637820
+extern "C" void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* self);  // 140637850
+extern "C" void BGSLoadGameBuffer_Load_378a0(BGSLoadGameBuffer* a, NiBinaryStream* b);  // 1406378a0
 extern "C" void sub_14061efe0(BGSLoadGameBuffer* a, void* b);
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_141a41400;
@@ -206,7 +206,7 @@ unsigned int BGSSaveLoadHeader::SaveHeader(BSSaveDataSystemUtilityFile* a1) {
     const char* raceEdid = (*(const char*(__fastcall**)(void*))(*(char**)raceForm + 0x190))(raceForm);
     BGSSaveGameBuffer_SaveString(&saveBuf.buf, raceEdid, 0);
 
-    uint16_t sex = sub_1403afeb0(racePtr);
+    uint16_t sex = TESActorBase_GetSex(racePtr);
     WriteData(&saveBuf.buf, &sex, 2);
 
     unsigned int exp1 = 0;

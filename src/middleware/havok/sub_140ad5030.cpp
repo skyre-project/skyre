@@ -80,11 +80,11 @@ struct Lifo {
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
-extern "C" __m128* sub_140acaea0(void* a1);
+extern "C" __m128* hkbContext_getWorldUpWS(void* a1);  // 140acaea0
 extern "C" void sub_140acb120();
 extern "C" uint8_t hkbFootIkDriver_fitPlaneToPoints(int64_t a1, __m128* a2, int a3, __m128* a4, __m128* a5, __m128* a6);  // 140ad68f0
 extern "C" void hkbFootIkDriver_computeAxis(float a1, __m128* a2, __m128* a3);  // 140ad6d00
-extern "C" void* sub_140ad7f70(int64_t a1);
+extern "C" void* hkbCharacter_getRaycastInterface(int64_t a1);  // 140ad7f70
 
 extern "C" __m128 DAT_141829450;
 extern "C" __m128 DAT_1419ba520;
@@ -204,7 +204,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
         planeNormal = normalValue;
     }
 
-    __m128 alignedUp = *sub_140acaea0(a4);
+    __m128 alignedUp = *hkbContext_getWorldUpWS(a4);
     float slopeCosine = vec3_dot(forwardWorld, alignedUp);
     if (slopeCosine < DAT_1419c0f48 || slopeCosine > DAT_1419c0f44) {
         __m128 reloadedRotation = *pelvisRotation;
@@ -227,16 +227,16 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
         _mm_mul_ps(_mm_shuffle_ps(alignedUp, alignedUp, 0xC9), forwardZxy),
         _mm_mul_ps(_mm_shuffle_ps(alignedUp, alignedUp, 0xD2), forwardYzx));
     __m128 v159 = vec3_norm(sideFromUp, zeroVector, three, half);
-    __m128* alignedOwnerBlock = sub_140acaea0(a4);
+    __m128* alignedOwnerBlock = hkbContext_getWorldUpWS(a4);
     float f3c = raycastInfo->unk3C;
     __m128 v158 = vec3_cross(v159, *alignedOwnerBlock);
 
     if (f3c != 0.0f) {
-        __m128* r1 = sub_140acaea0(a4);
+        __m128* r1 = hkbContext_getWorldUpWS(a4);
         __m128 s20 = _mm_load_ss((float*)&raycastInfo->unk20[0]);
         __m128 product = _mm_mul_ps(_mm_shuffle_ps(s20, s20, 0), *r1);
 
-        __m128* r2 = sub_140acaea0(a4);
+        __m128* r2 = hkbContext_getWorldUpWS(a4);
         __m128 s24 = _mm_xor_ps(_mm_load_ss((float*)&raycastInfo->unk24[0]), kMask_AllS_copy3);
         __m128 downOffset = _mm_mul_ps(_mm_shuffle_ps(s24, s24, 0), *r2);
 
@@ -267,7 +267,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
             raycastInterface = (*(void*(__fastcall**)(void*, int64_t))(*(uint64_t*)BSIFootIkRaycastInterfaceDB_pInstanceS + 8))(BSIFootIkRaycastInterfaceDB_pInstanceS, (int64_t)(*a4));
         }
         if (!raycastInterface) {
-            raycastInterface = sub_140ad7f70((int64_t)(*a4));
+            raycastInterface = hkbCharacter_getRaycastInterface((int64_t)(*a4));
         }
 
         __m128 neg_one = kVec4_Neg1;

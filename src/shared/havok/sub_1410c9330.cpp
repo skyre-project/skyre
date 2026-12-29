@@ -16,7 +16,7 @@ struct Transform64 {
 };
 }
 
-extern "C" NiAVObject* sub_141048140(void* t, int key);
+extern "C" NiAVObject* bhkWorldObject_GetAVObject(void* t, int key);  // 141048140
 extern "C" long long bhkRefObject_SetTransform(void* a1, void* a2);  // 1410873f0
 extern "C" void bhkRefObject_SetPosition(void* self, void* arg);  // 141087480
 
@@ -30,7 +30,7 @@ extern "C" void sub_1410c9330(NiAVObject* self /* src: GUESS (high) */) {
         NiNode* parent = self->parent;
         if (parent) {
             NiParticles* table = parent->AsParticlesGeom();  // src: GUESS (medium)
-            NiAVObject* target = sub_141048140(table, 0);  // src: GUESS (medium)
+            NiAVObject* target = bhkWorldObject_GetAVObject(table, 0);  // src: GUESS (medium)
             float scale = kFloat_0p0142875;
             __m128 vec;  // src: GUESS (low) (scratch vector for the centre and translation)
             float centerX, centerY, centerZ;  // src: GUESS (medium) (worldBound center copied out)

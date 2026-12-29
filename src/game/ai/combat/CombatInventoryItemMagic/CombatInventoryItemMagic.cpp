@@ -146,7 +146,7 @@ struct Struct_14082e9f0_refCounted {
 };
 static_assert(sizeof(Struct_14082e9f0_refCounted) == 0x30, "Struct_14082e9f0_refCounted layout");
 }
-extern "C" void sub_14086aca0(TESObjectREFR* p, TESForm* a2, void* pa, void* pb, TESAmmo* pc);
+extern "C" void CombatUtilities_CalculateItemRanges(TESObjectREFR* p, TESForm* a2, void* pa, void* pb, TESAmmo* pc);  // 14086aca0
 struct CombatMagicItemData;
 extern "C" CombatMagicItemData* CombatMagicItemData_ctor(CombatMagicItemData* out, const MagicItem* a2, CombatController* a1);  // 140832a90
 extern "C" bool CombatMagicItemData_GatherData(CombatMagicItemData* out);  // 140832b20
@@ -381,7 +381,7 @@ float CombatInventoryItemMagic::CalculateScore_14082e9f0(Struct_14082d3c0* self 
     } else {
         ownerSave = (__int64)ownerPtr;
     }
-    sub_14086aca0(ownerPtr, ctx, &hitCount, &resultBits, nullptr);
+    CombatUtilities_CalculateItemRanges(ownerPtr, ctx, &hitCount, &resultBits, nullptr);
     float result = ((float (*)(CombatController* a1, MagicItem* a2, int a3, float a4))CombatInventoryItemMagic_CalculateScore_2eaf0)((CombatController*)self, ctx, flags, *(float*)&resultBits);  // retail xmm3 = the float sub_14086aca0 wrote to v14
     if (refCounted) {
         // Release the handle; free the object when the refcount reaches zero.

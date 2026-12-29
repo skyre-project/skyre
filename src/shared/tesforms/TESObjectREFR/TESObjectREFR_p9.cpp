@@ -456,8 +456,8 @@ extern "C" void DialogueItem_RunResult(DialogueItem* self, unsigned a, bool b); 
 extern "C" long long AIProcess_ProcessGreet_e9d90(long long param_1, long long* param_2, long long param_3, long long param_4, char param_5);  // 1406e9d90
 extern "C" void AIProcess_CreateFollownoEscort(char* a1, char* a2, bool a3, bool a4);  // 1406f3370
 extern "C" unsigned char AIProcess_GetGreetingFlag(char* a);  // 1406f5250
-extern "C" void sub_140983e80(char* self, Actor* ref, const DialogueSoundQueueNode* name, bool flag);
-extern "C" void sub_1405ec750(DialogueItem* self);
+extern "C" void SubtitleManager_ShowSubtitle(char* self, Actor* ref, const DialogueSoundQueueNode* name, bool flag);  // 140983e80
+extern "C" void DialogueItem_FirstResponse(DialogueItem* self);  // 1405ec750
 extern "C" char* sub_1406f4030(char* a);
 extern "C" char TESForm_SetHasSpokenFlag(TESForm* self, bool flag);  // 1401e5f10
 extern "C" long long DAT_143230778;
@@ -850,7 +850,7 @@ extern "C" void* DAT_1431df280;
 extern "C" int DAT_1420a8588;
 extern "C" float DAT_141b5bdc4;
 extern "C" float DAT_1417eab78;
-extern "C" int sub_1401f3560(void*);
+extern "C" int TESValueForm_GetFormValue(void*);  // 1401f3560
 struct NiAVObject;
 struct NiNode;
 namespace {
@@ -1331,14 +1331,14 @@ char TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* ctx /* src: GUESS 
             }
             if (dialogueItem) {
                 ((Fe9d90)AIProcess_ProcessGreet_e9d90)(gateRef->currentProcess, gateRef, ctx, dialogueItem->info, flag, 1, 1, 0);
-                sub_1405ec750(dialogueItem);
+                DialogueItem_FirstResponse(dialogueItem);
                 DialogueItem_RunResult(dialogueItem, 0, false);
                 DialogueItem_RunResult(dialogueItem, 1, false);
             }
             if (AIProcess_GetGreetingFlag((char*)gateRef->currentProcess)) {
                 Opaque_1402e0660_soundList* soundList = (Opaque_1402e0660_soundList*)SubtitleManager_pInstance;  // src: GUESS (medium) (passed to SoundCallBackList::AddEntry)
                 DialogueSoundQueueNode* entryName = (DialogueSoundQueueNode*)sub_1406f4030((char*)gateRef->currentProcess);  // src: GUESS (low)
-                sub_140983e80((char*)soundList, gateRef, entryName, true);
+                SubtitleManager_ShowSubtitle((char*)soundList, gateRef, entryName, true);
             }
         }
     } else {
@@ -2176,7 +2176,7 @@ float TESObjectREFR::GetMagnitude() {
 // sub_140300ed0  name: TESObjectREFR::CallObjectReference  // src: GUESS (confidence: medium) (passes on the field at that offset; nothing else happens)
 int TESObjectREFR::CallObjectReference() {
     SKD_FN(140300ed0);
-    return sub_1401f3560(this->data.objectReference);
+    return TESValueForm_GetFormValue(this->data.objectReference);
 }
 
 // sub_1407e8440  name: TESObjectREFR::RefreshSounds  // src: GUESS (confidence: low) (stops two handles on self, then for each of two base-object sound slots gets a handle from BSAudioMa)

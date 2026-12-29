@@ -29,7 +29,7 @@ extern "C" char DAT_14180dd68[];
 extern "C" char DAT_14180dda0[];
 extern "C" char DAT_14180ddc8[];
 extern "C" char DAT_14180e068[];
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" char* BGSDestructibleObjectForm_ctor(char* a);  // 1401d26d0
 extern "C" void TESObjectSTAT_ctor(void* self);  // 140287460
 extern "C" char DAT_1417df548[];
@@ -63,7 +63,7 @@ BGSMovableStatic* BGSMovableStatic::Construct() {
     SKD_FN(140263f70);
     // First vptr is the base-class vtable, overwritten below with the derived one.
     *(void**)this = TESFullName_vftable;
-    sub_14020d030(&this->fullName);
+    BGSLocalizedString_ctor(&this->fullName);
     BGSDestructibleObjectForm_ctor((char*)&static_cast<BGSDestructibleObjectForm&>(*this));
     TESObjectSTAT_ctor(&static_cast<TESObjectSTAT&>(*this));
     // Derived vtables replace the base ones once the member ctors have run.

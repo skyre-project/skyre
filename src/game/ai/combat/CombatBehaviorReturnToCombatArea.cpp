@@ -7,8 +7,8 @@
 #include <intrin.h>
 #include "types/NiRefObject.h"
 struct VObj;
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140854fa0
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408bc6b0  name: CombatBehaviorReturnToCombatArea::SaveGame  // src: FO4_PDB (order: between 1408bc1b0 and 1408bcc40; same size, bytes alike, no other candidate close; FO4 size 49, here 49)
 // sub_1408bc6b0: calls sub_140854fa0(stream, a1[0]) then tail-calls sub_140854fa0(stream, a1[1]).
@@ -23,7 +23,7 @@ void CombatBehaviorReturnToCombatArea::SaveGame(BGSSaveGameBuffer* stream /* src
 long long CombatBehaviorReturnToCombatArea::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (low) */) {
     SKD_FN(1408bc6f0);
     volatile long** refPair /* src: GUESS (medium) */ = (volatile long**)this;
-    CombatProjectileAimController* newFirst = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newFirst = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldFirst = (NiRefObject*)*refPair;  // src: GUESS (medium)
     if ((volatile long*)oldFirst != (volatile long*)newFirst) {
         if (newFirst)
@@ -33,7 +33,7 @@ long long CombatBehaviorReturnToCombatArea::LoadGame(BGSLoadGameBuffer* stream /
         if (oldFirst && _InterlockedExchangeAdd((volatile long*)&oldFirst->_refCount, -1) == 1)
             oldFirst->DeleteThis();
     }
-    CombatProjectileAimController* newSecond = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newSecond = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldSecond = refPair[1];  // src: GUESS (medium)
     if (oldSecond != (volatile long*)newSecond) {
         if (newSecond)

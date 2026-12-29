@@ -39,7 +39,7 @@ extern "C" char* hkDataObject_Value_asObject(void* a1, void* a2);  // 140c5ac60
 extern "C" char* hkDataObject_Value_asVec(void* a1, unsigned int a2);  // 140c5ac90
 extern "C" unsigned int hkDataObject_Value_getType(void* a1);  // 140c5acb0
 extern "C" __m128i* hkDataObject_getHandle(void** a1, __m128i* a2);  // 140c5adb0
-extern "C" void sub_140c5b120(void* a);
+extern "C" void hkDataArray_dtor(void* a);  // 140c5b120
 extern "C" int hkDataArray_getSize(void* a);  // 140c5b160
 extern "C" int hkDataArray_getType(void* a);  // 140c5b1e0
 extern "C" char* hkDataArray_getClass(char** a1, char* a2);  // 140c5b1f0
@@ -61,7 +61,7 @@ extern "C" void sub_140c6cf30(char* object /* src: GUESS (low) */, Struct_140c5a
         hkDataObject_Value_asArray(a2, &v22);
         int count = hkDataArray_getSize(&v22);
         Writer_writeArrayItems(object, &v22, count);
-        sub_140c5b120(&v22);
+        hkDataArray_dtor(&v22);
         return;
     }
 
@@ -77,7 +77,7 @@ extern "C" void sub_140c6cf30(char* object /* src: GUESS (low) */, Struct_140c5a
             hkDataClass_dtor(&v20);
         }
         Writer_writeArrayItems(object, &v22, count);
-        sub_140c5b120(&v22);
+        hkDataArray_dtor(&v22);
     } else {
         switch (hkDataObject_Value_getType(a2)) {
         case 1: {

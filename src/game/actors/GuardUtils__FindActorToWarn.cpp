@@ -33,14 +33,14 @@ struct Actor;
 struct BGSKeyword;
 struct TESForm;
 struct TESObjectREFR;
-extern "C" unsigned int PackageTarget_GetTargType(void*);
-extern "C" TESForm* PackageTarget_GetTargObject(void*);
+extern "C" unsigned int PackageTarget_GetTargType(void*);  // 1404a5b10
+extern "C" TESForm* PackageTarget_GetTargObject(void*);  // 1404a5b20
 extern "C" unsigned int sub_1404a5b60(const void*);
-extern "C" BGSKeyword* PackageTarget_GetTargLinkedRefKeyword(const void*);
-extern "C" unsigned int* PackageTarget_GetRef(void*, void*, void*);
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);
-extern "C" TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR*, void*);
-extern "C" bool sub_140447270(TESForm*, Actor*);
+extern "C" BGSKeyword* PackageTarget_GetTargLinkedRefKeyword(const void*);  // 1404a5bb0
+extern "C" unsigned int* PackageTarget_GetRef(void*, void*, void*);  // 1404a5a30
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
+extern "C" TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR*, void*);  // 140302050
+extern "C" bool GuardUtils_CheckSuspicionsVsForm(TESForm*, Actor*);  // 140447270
 namespace {
 // Releases the held handle target (at +0x20) when the scope ends.
 struct Ref {
@@ -108,7 +108,7 @@ bool GuardUtils__FindActorToWarn::CheckSuspicions(TESObjectREFR* candidate /* sr
     }
     case 1: {
         TESForm* nestedMatcher = PackageTarget_GetTargObject(nestedSpec);  // src: GUESS (medium)
-        result = sub_140447270(nestedMatcher, (Actor*)candidate) != 0;
+        result = GuardUtils_CheckSuspicionsVsForm(nestedMatcher, (Actor*)candidate) != 0;
         break;
     }
     case 2:

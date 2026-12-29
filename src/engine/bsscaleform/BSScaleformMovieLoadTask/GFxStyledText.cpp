@@ -42,7 +42,7 @@ struct Struct_140e42840_prev {
 };
 static_assert(sizeof(Struct_140e42840_prev) == 0x40, "Struct_140e42840_prev layout");
 }
-extern "C" StyledTextContextRecord* sub_140e3e8f0(void* self);
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* self);  // 140e3e8f0
 extern "C" long long* GFxTextAllocator_AllocateParagraph_3bf70(StyledTextContextRecord* x);  // 140e3bf70
 extern "C" ScaleformStyledTextRecord* Scaleform_Render_Text_StyledText_AppendNewParagraph(void* self, void* p);  // 140e3c150
 extern "C" void GArrayDataBase_ResizeNoConstruct(void*, void*, unsigned long long);  // 140e44f80
@@ -82,13 +82,13 @@ constexpr size_t kToTheEnd = ~(size_t)0;
 constexpr size_t kNotInDocument = ~(size_t)0;
 
 }
-extern "C" void GFxTextParagraphFormat_FreeTabStops(void* format);
-extern "C" void DestroyEntryArray(void* formats);
-extern "C" void StyledText_InsertStyledRange(void* target, BSScaleformResourceTable* allocator, void* source, long long sourceStart, long long targetStart, unsigned long long length);
+extern "C" void GFxTextParagraphFormat_FreeTabStops(void* format);  // 140dfeaf0
+extern "C" void DestroyEntryArray(void* formats);  // 140e3b6a0
+extern "C" void StyledText_InsertStyledRange(void* target, BSScaleformResourceTable* allocator, void* source, long long sourceStart, long long targetStart, unsigned long long length);  // 140e3d7a0
 extern "C" long long sub_140e3e4a0(void* paragraph);
-extern "C" unsigned long long* GFxStyledText_EnsureTermNull(void* self);
-extern "C" long long StyledText_GetTextLength(void* self);
-extern "C" void GFxTextParagraph_Remove(void* paragraph, unsigned long long start, unsigned long long end);
+extern "C" unsigned long long* GFxStyledText_EnsureTermNull(void* self);  // 140e3e600
+extern "C" long long StyledText_GetTextLength(void* self);  // 140e40800
+extern "C" void GFxTextParagraph_Remove(void* paragraph, unsigned long long start, unsigned long long end);  // 140e444c0
 extern "C" void sub_140e44680(void* self, void* place, void* paragraph);
 // 140e44f80: resizes the array
 static __forceinline bool Contains(const Paragraph* paragraph, size_t position) {
@@ -160,7 +160,7 @@ static __forceinline void JoinTo(Document* self, Paragraph* target, long long in
 // (length at +8 minus a trailing 0 wchar, plus its start at +0x38), creates a record
 // (sub_140e3bf70(sub_140e3e8f0(self))), grows the array by one, shifts the tail up, stores the record, sets its
 // format (sub_140e45450((char*)rec, self+0x10, a3 ? a3 : self+0x30)) and start offset, and returns it.
-char* GFxStyledText::sub_140e42840(void* iter__p, Struct_140dfd750* fmt /* src: GUESS (medium) */) {
+char* GFxStyledText::GFxStyledText_InsertNewParagraph(void* iter__p, Struct_140dfd750* fmt /* src: GUESS (medium) */) {
     SKD_FN(140e42840);
     Struct_140e42840_iter* iter /* src: GUESS (high) */ = (Struct_140e42840_iter*)iter__p;
     Struct_140e42840_arr* arr = (Struct_140e42840_arr*)iter->unk00;  // src: GUESS (medium)
@@ -185,7 +185,7 @@ char* GFxStyledText::sub_140e42840(void* iter__p, Struct_140dfd750* fmt /* src: 
         start = len + prevStart;
     }
 
-    Opaque_140e42840_rec* rec = (Opaque_140e42840_rec*)GFxTextAllocator_AllocateParagraph_3bf70(sub_140e3e8f0(this));  // src: GUESS (medium)
+    Opaque_140e42840_rec* rec = (Opaque_140e42840_rec*)GFxTextAllocator_AllocateParagraph_3bf70(GFxStyledText_GetAllocator(this));  // src: GUESS (medium)
     unsigned long long oldSize = (unsigned long long)this->Paragraphs_Size;  // src: GUESS (high)
     unsigned long long newSize = oldSize + 1;  // src: GUESS (high)
     GArrayDataBase_ResizeNoConstruct(&this->Paragraphs, &this->Paragraphs, newSize);

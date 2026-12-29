@@ -324,7 +324,7 @@ extern "C" long long LowListIndex_ctor(long long a1, float a2, float a3, char a4
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" float Calendar_GetHour(void* a1);  // 140645fe0
 extern "C" unsigned int Calendar_GetYear(void* a1);  // 140645ef0
-extern "C" unsigned int sub_140645fa0(void* a1);
+extern "C" unsigned int Calendar_GetMonth(void* a1);  // 140645fa0
 extern "C" char Calendar_GetDay(void* a1);  // 140645fc0
 extern "C" void CommentOnPlayerAction(unsigned int a1, char* a2, float* a3, float a4);  // 140788c60
 extern "C" void ProcessLists_UpdateMiddleHighList(char* a1, void* a2, char* a3, float a4, char a5);  // 14077c5f0
@@ -419,7 +419,7 @@ static_assert(sizeof(Struct_14077b9b0_holder) == 0x8, "Struct_14077b9b0_holder l
 extern "C" char DAT_143246580[];
 extern "C" char DAT_14324a590[];
 extern "C" unsigned int DAT_14219e55c;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Add(char* q, void* item);  // 14078bc10
 extern "C" void MovementControllerNPC_ProcessMessages(char* self);  // 1407977b0
@@ -859,7 +859,7 @@ struct Struct_140786c50_child {
 static_assert(sizeof(Struct_140786c50_child) == 0x10, "Struct_140786c50_child layout");
 }
 extern "C" void BGSDecalManager_SaveAllDecals(void* mgr, BGSSaveGameBuffer* buf);  // 140200010
-extern "C" void sub_14078bf40(BGSSaveGameBuffer* buf, char* arr, __int64 a3, __int64 a4);
+extern "C" void ConditionedSaveGameArray_8bf40(BGSSaveGameBuffer* buf, char* arr, __int64 a3, __int64 a4);  // 14078bf40
 extern "C" void* DAT_1421a3df8;
 extern "C" unsigned int DAT_1420b2ea0;
 namespace {
@@ -1222,7 +1222,7 @@ struct PeriodicTimer {  // PeriodicUpdateTimer; src: LE_MAP (the name)
 __forceinline void NoteTime() {
     AIProcess_fCurrentGameHour = Calendar_GetHour(Calendar_pInstance);
     g_ProcessLists_UpdateProcessLists_int_2 = Calendar_GetYear(Calendar_pInstance);
-    g_ProcessLists_UpdateProcessLists_int = sub_140645fa0(Calendar_pInstance);
+    g_ProcessLists_UpdateProcessLists_int = Calendar_GetMonth(Calendar_pInstance);
     g_ProcessLists_UpdateProcessLists_flag = Calendar_GetDay(Calendar_pInstance);
 }
 
@@ -1354,7 +1354,7 @@ void ProcessLists::LowMovementMessages() {
         int* node = (int*)BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Next(g_ProcessLists_lock);  // src: GUESS (medium)
         while (node) {
             TESObjectREFR* resolved = 0;  // src: GUESS (medium)
-            sub_14018ff80((unsigned*)node, (char**)&resolved);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)node, (char**)&resolved);
             TESObjectREFR* refObj = resolved;  // src: GUESS (medium)
             if (refObj && *(void**)Actor_QMovementControllerNPC((char*)refObj)) {
                 Struct_14077b9b0_holder* holder = (Struct_14077b9b0_holder*)Actor_QMovementControllerNPC((char*)refObj);  // src: GUESS (low)
@@ -1575,7 +1575,7 @@ unsigned char ProcessLists::UpdateLowProcessStaticGameTimeValues() {
     SKD_FN(14077d080);
     AIProcess_fCurrentGameHour = Calendar_GetHour(Calendar_pInstance);
     g_ProcessLists_UpdateProcessLists_int_2 = ((int (*)(void*))Calendar_GetYear)(Calendar_pInstance);
-    g_ProcessLists_UpdateProcessLists_int = ((int (*)(void*))sub_140645fa0)(Calendar_pInstance);
+    g_ProcessLists_UpdateProcessLists_int = ((int (*)(void*))Calendar_GetMonth)(Calendar_pInstance);
     unsigned char cachedByte = ((unsigned char (*)(void*))Calendar_GetDay)(Calendar_pInstance);  // src: GUESS (medium) (value stored to (*(unsigned char*)&DAT_143244178) and returned)
     g_ProcessLists_UpdateProcessLists_flag = cachedByte;
     return cachedByte;  // src: GUESS (low)
@@ -1928,7 +1928,7 @@ int ProcessLists::ProcessTrackedHandles() {
         unsigned handle = ((unsigned*)this->highActorHandles.data)[index];  // src: GUESS (medium) handle from first array
         Ref guard = {0};  // src: GUESS (medium) RAII release of resolved ref
         char* resolved = 0;  // src: GUESS (medium) smart pointer out-param
-        sub_14018ff80(&handle, &resolved);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &resolved);
         char* target = resolved;  // src: GUESS (medium) resolved object to call
         guard.p = target;
         if (target)
@@ -1941,7 +1941,7 @@ int ProcessLists::ProcessTrackedHandles() {
         unsigned handle = ((unsigned*)this->middleHighActorHandles.data)[index2];  // src: GUESS (medium) handle from second array
         Ref guard = {0};  // src: GUESS (medium) RAII release of resolved ref
         char* resolved = 0;  // src: GUESS (medium) smart pointer out-param
-        sub_14018ff80(&handle, &resolved);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &resolved);
         char* target = resolved;  // src: GUESS (medium) resolved object to call
         guard.p = target;
         if (target)
@@ -1954,7 +1954,7 @@ int ProcessLists::ProcessTrackedHandles() {
         unsigned handle = ((unsigned*)this->middleLowActorHandles.data)[index3];  // src: GUESS (medium) handle from third array
         Ref guard = {0};  // src: GUESS (medium) RAII release of resolved ref
         char* resolved = 0;  // src: GUESS (medium) smart pointer out-param
-        sub_14018ff80(&handle, &resolved);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &resolved);
         char* target = resolved;  // src: GUESS (medium) resolved object to call
         guard.p = target;
         if (target)
@@ -1991,7 +1991,7 @@ void ProcessLists::ForEachValidHandle(void* dispatcher__p) {
         do {
             unsigned int handle = ((unsigned int*)(this->highActorHandles.data))[index];  // src: GUESS (medium)
             RefGuard_140783c60 guard;  // src: GUESS (medium)
-            sub_14018ff80(&handle, &guard.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &guard.p);
             Opaque_140783c60_obj* obj = (Opaque_140783c60_obj*)guard.p;  // src: GUESS (medium)
             if (obj) {
                 // Dispatch the callback for each handle that resolves to a live object.
@@ -2166,13 +2166,13 @@ void ProcessLists::SaveTempEffects(BGSSaveGameBuffer* buf /* src: GUESS (high) *
     buf->SaveDataEndian(&saveVersion, 4u);
 
     SpinLockGuard guard(reinterpret_cast<SpinLock*>((char*)&this->globalEffectsLock));  // src: GUESS (medium) (RAII lock over the array at +0xE8)
-    sub_14078bf40(buf, (char*)&this->globalTempEffects, 0, 0);
+    ConditionedSaveGameArray_8bf40(buf, (char*)&this->globalTempEffects, 0, 0);
 
     guard.Assign(reinterpret_cast<SpinLock*>((char*)&this->magicEffectsLock));
-    sub_14078bf40(buf, (char*)&this->magicEffects, 0, 0);
+    ConditionedSaveGameArray_8bf40(buf, (char*)&this->magicEffects, 0, 0);
 
     guard.Assign(reinterpret_cast<SpinLock*>((char*)&this->interfaceEffectsLock));
-    sub_14078bf40(buf, (char*)&this->interfaceEffects, 0, 0);
+    ConditionedSaveGameArray_8bf40(buf, (char*)&this->interfaceEffects, 0, 0);
 }
 
 // sub_140787750  name: ProcessLists::RevertTempEffects  // src: FO4_PDB (?RevertTempEffects@ProcessLists@@QEAAXPEAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.3, gap 9.2)

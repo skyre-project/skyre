@@ -17,7 +17,7 @@ extern "C" hkpCachingShapePhantom* sub_140b663f0(hkpCachingShapePhantom* self) {
     hkMemoryAllocator* p58 = tls->heap;
     hkpCachingShapePhantom* cachingShapePhantom = (hkpCachingShapePhantom*)p58->blockAlloc(0x1c0);
     cachingShapePhantom->memSizeAndFlags = 0x1c0;
-    hkpCachingShapePhantom* result = (hkpCachingShapePhantom*)cachingShapePhantom->sub_140b66080((void*)a->collidable.shape, (char*)&a->motionState, a->collidable.broadPhaseHandle.collisionFilterInfo);
+    hkpCachingShapePhantom* result = (hkpCachingShapePhantom*)cachingShapePhantom->ctor((void*)a->collidable.shape, (char*)&a->motionState, a->collidable.broadPhaseHandle.collisionFilterInfo);
     int capacityAndFlags = result->overlapListeners.capacityAndFlags;
     if ((capacityAndFlags & 0x3fffffff) < a->overlapListeners.size) {
         if (capacityAndFlags >= 0)

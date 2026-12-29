@@ -178,8 +178,8 @@ static_assert(sizeof(Struct_1408839f0_obj) == 0x8, "Struct_1408839f0_obj layout"
 // Opaque_1408839f0_tlsObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408839f0_tlsObj;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void CombatPath_Update(void* behaviorNode /* src: GUESS (low) */);
-extern "C" bool CombatBehavior_CheckTargetChanged(void* obj /* src: GUESS (low) */);
+extern "C" void CombatPath_Update(void* behaviorNode /* src: GUESS (low) */);  // 1408d8da0
+extern "C" bool CombatBehavior_CheckTargetChanged(void* obj /* src: GUESS (low) */);  // 14086d700
 // 14086d700
 namespace {
 __forceinline char* TlsSlot6A0() {
@@ -187,7 +187,7 @@ __forceinline char* TlsSlot6A0() {
     return *(char**)(base + 0x6a0);
 }
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408835e0  name: CombatBehaviorSurround::Enter  // src: FO4_PDB (order: between 1408832b0 and 140884280; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1251, here 1030)
 // sub_1408835e0: creates or updates an actor movement/follow procedure based on target distance thresholds
@@ -392,7 +392,7 @@ char CombatBehaviorSurround::Update() {
 __int64 CombatBehaviorSurround::LoadGame(BGSLoadGameBuffer* source /* src: GUESS (low) */) {
     SKD_FN(140883ab0);
     volatile long** slot /* src: GUESS (medium) */ = (volatile long**)this;
-    __int64 newObj = (__int64)sub_140855090(source);  // src: GUESS (medium)
+    __int64 newObj = (__int64)ReadTaggedObject_55090(source);  // src: GUESS (medium)
     volatile long* oldObj = *slot;  // src: GUESS (medium)
     // Only swap when the slot actually changes: addref the new object, then release the old one.
     if (*slot != (volatile long*)newObj) {

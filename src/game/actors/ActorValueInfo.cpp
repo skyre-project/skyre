@@ -42,7 +42,7 @@ struct Struct_140446550;
 struct TESTexture;
 extern "C" void TESForm_ctor(void* self);  // 1401e3020
 extern "C" void* TESForm_dtor_e3350(TESForm* self) throw(...);  // 1401e3350
-extern "C" void sub_14020d030(void* self);
+extern "C" void BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void TESFullName_ctor_4c680(void* self);  // 14014c680
 extern "C" void BaseFormComponent_dtor_46400(void* self);  // 140146400
 extern "C" void TESDescription_ctor(void* self);  // 1401e1200
@@ -65,7 +65,7 @@ struct FormPart {
 };
 struct NamePart {
     void* p;
-    __forceinline NamePart() { sub_14020d030(this); }
+    __forceinline NamePart() { BGSLocalizedString_ctor(this); }
 };
 // BaseFormComponent part: vptr stored ahead of the name member. Its dtor (vptr reset only) also
 // runs after ~TESFullName on unwind, which is idempotent (~TESFullName ends with the same store).
@@ -221,7 +221,7 @@ extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
-extern "C" void sub_1401e12f0(char* a1, TESFile* a2);
+extern "C" void TESDescription_LoadDescriptionData(char* a1, TESFile* a2);  // 1401e12f0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void TESTexture_LoadTextureChunk(void* self, TESFile* rec);  // 1401f3100
@@ -450,7 +450,7 @@ bool ActorValueInfo::Load(TESFile* mod) {
             TESFullName_LoadFullNameChunk(this ? (char*)&static_cast<TESFullName&>(*this) : 0, mod);
             break;
         case 0x43534544:  // DESC
-            ::sub_1401e12f0(this ? (char*)&static_cast<TESDescription&>(*this) : 0, mod);
+            ::TESDescription_LoadDescriptionData(this ? (char*)&static_cast<TESDescription&>(*this) : 0, mod);
             break;
         case 0x44414D56:  // VMAD
             this->LoadVMData(mod);

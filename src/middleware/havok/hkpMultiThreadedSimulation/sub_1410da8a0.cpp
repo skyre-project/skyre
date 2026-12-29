@@ -289,7 +289,7 @@ extern "C" unsigned int sub_140bf9080(char* a);
 extern "C" void hkJobQueue_setMasterThreadFinishingFlags(void* self, int a2, long long a3, long long a4);  // 140bf9090
 extern "C" void sub_140c03d90(PairArr* added, PairArr* removed);
 extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* a1, __int64 a2, __int64 a3);  // 140c05d80
-extern "C" char* sub_140c07010(char* a1, char* a2);
+extern "C" char* hkAgentNnMachine_FindAgent(char* a1, char* a2);  // 140c07010
 extern "C" void hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock(char* a1, void* a2, void* a3, char* a4);  // 1410dbcb0
 extern "C" void NormalizeAndSortPairArray(void* a1);  // 1410dcfb0
 extern "C" char* sub_1410dd030(char* a, char* b, char* c);
@@ -435,7 +435,7 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* a1, char* a2, char* a3) {
                 char* arrBase = *(char**)removed;
                 Struct_1410da8a0_p0* p0 = (Struct_1410da8a0_p0*)*(char**)(arrBase + offset);
                 Struct_1410da8a0_p0* p1 = (Struct_1410da8a0_p0*)((Struct_1410da8a0_arrBase*)((char*)arrBase + offset))->unk08;
-                char* ag = sub_140c07010((char*)p0 + p0->unk05, (char*)p1 + p1->unk05);
+                char* ag = hkAgentNnMachine_FindAgent((char*)p0 + p0->unk05, (char*)p1 + p1->unk05);
                 if (ag) {
                     hkpWorldAgentUtil_removeAgentAndItsToiEvents(ag);
                 }

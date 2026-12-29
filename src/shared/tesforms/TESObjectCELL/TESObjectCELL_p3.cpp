@@ -377,7 +377,7 @@ extern "C" int ExtraDataList_GetRank(void* sub);  // 140164600
 extern "C" BGSListForm* ExtraDataList_GetLockList(void* self);  // 1401645a0
 extern "C" unsigned int BGSListForm_QSizeOfArray(char* form /* src: GUESS (low) */);  // 140320390
 struct Pathing;
-extern "C" bool sub_1402be800(TESObjectCELL* self, TESObjectREFR* other);
+extern "C" bool TESObjectCELL_GetActorInLockList(TESObjectCELL* self, TESObjectREFR* other);  // 1402be800
 extern "C" char Pathing_GetPathingCell_daf00(Pathing* self, TESObjectCELL* cell, long long outParam);  // 1404daf00
 extern "C" void sub_1402cec80(char* self, void** args);
 extern "C" Pathing* DAT_1431df208;
@@ -687,8 +687,8 @@ __forceinline float maxss(float a, float b) {
 }
 
 }
-extern "C" void* sub_1401645d0(void*);
-extern "C" unsigned int sub_1401697f0(void*);
+extern "C" void* ExtraDataList_GetGlobal(void*);  // 1401645d0
+extern "C" unsigned int ExtraDataList_GetDetachTime(void*);  // 1401697f0
 
 // sub_1402bbc80  name: TESObjectCELL::CreateCellData  // src: LE_MAP (?CreateCellData@TESObjectCELL@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1402bbc80 -- under alloc-tag scope 0x6a: (re)create the owner's +0x68 sub-object, whose
@@ -1110,7 +1110,7 @@ char TESObjectCELL::GetHasLockList() {
 // sub_1402be8b0: gate on sub_1402be800, look up object via sub_1404daf00, dispatch into sub_1402cec80, then release the held ref.
 unsigned char TESObjectCELL::IsLastLockListActorLeaving(Actor* other /* src: GUESS (high) */) {
     SKD_FN(1402be8b0);
-    bool gate_passed = ::sub_1402be800(this, other);  // src: GUESS (medium)
+    bool gate_passed = ::TESObjectCELL_GetActorInLockList(this, other);  // src: GUESS (medium)
     unsigned char ret = gate_passed;  // src: GUESS (medium)
     if (gate_passed) {
         long long held_ref = 0;  // src: GUESS (medium)
@@ -1703,14 +1703,14 @@ LOADED_CELL_DATA* TESObjectCELL::AcquireLightingTemplateRef() {
 void* TESObjectCELL::GetOwnershipGlobal() {
     SKD_FN(1402be5d0);
     char* a = (char*)this;
-    return sub_1401645d0(a + 0x48);
+    return ExtraDataList_GetGlobal(a + 0x48);
 }
 
 // sub_1402be600  name: TESObjectCELL::GetDetachTime  // src: FO4_PDB (TESObjectCELL::GetDetachTime; confidence: high; stands at the same place in 3 paired functions; size 1.0)
 unsigned int TESObjectCELL::GetDetachTime() {
     SKD_FN(1402be600);
     char* a = (char*)this;
-    return sub_1401697f0(a + 0x48);
+    return ExtraDataList_GetDetachTime(a + 0x48);
 }
 
 // sub_1402bf550  name: TESObjectCELL::SetInterior  // src: FO4_PDB (TESObjectCELL::SetInterior; confidence: high; stands at the same place in 3 paired functions; size 1.29)

@@ -80,7 +80,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* size, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
-extern "C" void** sub_141490780(void* variant);
+extern "C" void** BSScript_Variable_AsObjectReference(void* variant);  // 141490780
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" long long* BSFixedString_ctor_b1090(void* dst, BSStringPool__Entry* src);  // 140eb1090
@@ -145,7 +145,7 @@ extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */,
             kindCode = (typeTag & 1) ? 0xB : 1;
         Struct_14149fc70* nameHeld = 0;  // src: GUESS (medium)
         if (kindCode == 1) {
-            BSScript__Object* selfObj = (BSScript__Object*)*sub_141490780(variant);  // src: GUESS (medium)
+            BSScript__Object* selfObj = (BSScript__Object*)*BSScript_Variable_AsObjectReference(variant);  // src: GUESS (medium)
             if (selfObj)
                 selfObj->IncRef();
             const char* typeName = 0;  // src: GUESS (medium)

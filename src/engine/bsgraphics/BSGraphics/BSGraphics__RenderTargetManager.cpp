@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_14153b680_DAT_1433363c4) == 0x8, "Struct_14153b680_D
 extern "C" long long BSGraphics_CreateRenderTarget(void* tbl, int idx, const void* desc);  // 141015420: render target (0x1C-byte desc)
 extern "C" long long BSGraphics_RenderTargetManager_CreateDepthStencilTarget(void* tbl, int idx, const void* desc);  // 141015470: depth/stencil target (16-byte desc)
 extern "C" long long BSGraphics_RenderTargetManager_CreateCubeMapRenderTarget(void* tbl, int idx, const void* desc);  // 1410154a0: cubemap target (12-byte desc)
-extern "C" void sub_1415550d0(void* p);
+extern "C" void ImageSpaceTexture_ClearTexture(void* p);  // 1415550d0
 extern "C" extern char DAT_1420d7608[];
 extern "C" extern char DAT_143335600[];
 extern "C" extern char DAT_1433363c4[];  // {unsigned w, h}
@@ -193,7 +193,7 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
     memset(&savedDesc, 0, sizeof(savedDesc));
 
     void* const tbl = BSGraphics_gRenderTargetManager;  // src: GUESS (medium) (table base passed to every register call)
-    sub_1415550d0(g_ImageSpaceEffectHDR_data);
+    ImageSpaceTexture_ClearTexture(g_ImageSpaceEffectHDR_data);
     unsigned width = *(unsigned*)(g_BSGraphics_Renderer_Init_07b70_int_33);  // src: GUESS (medium) (screen width)
     unsigned height = ((Struct_14153b680_DAT_1433363c4*)g_BSGraphics_Renderer_Init_07b70_int_33)->unk04;  // src: GUESS (medium) (screen height)
     unsigned scale = iShadowMaskQuarter_Display;  // src: GUESS (low) (resolution scale setting)

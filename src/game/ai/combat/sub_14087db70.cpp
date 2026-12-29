@@ -66,7 +66,7 @@ extern "C" float DAT_14324430c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" bool RollRandomChance(float a1);  // 1404270d0
 extern "C" float CombatAIFormulas_CalcAvoidThreatChance(Actor* a1);  // 1408f3720
-extern "C" bool sub_1411d69f0(IMovementInterface* a1);
+extern "C" bool IMovementState_CanStrafe(IMovementInterface* a1);  // 1411d69f0
 extern "C" bool CombatUtilities_IsStaggeredOrRecoiling(const Actor* p);  // 14086aa30
 
 namespace {
@@ -127,7 +127,7 @@ extern "C" unsigned int sub_14087db70() {
         }
         v8 = (char*)target;
         float threshold = CombatAIFormulas_CalcAvoidThreatChance(target);  // src: GUESS (low)
-        if (RollRandomChance(threshold) && sub_1411d69f0(&static_cast<ActorState&>(*target))) {
+        if (RollRandomChance(threshold) && IMovementState_CanStrafe(&static_cast<ActorState&>(*target))) {
             unsigned flagBits = target->actorState1.lifeState & 0x1C0000;  // src: GUESS (medium)
             if (flagBits == 0 || flagBits == 0x140000)
                 result = !CombatUtilities_IsStaggeredOrRecoiling(target);

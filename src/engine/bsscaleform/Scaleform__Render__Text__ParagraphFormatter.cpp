@@ -219,8 +219,8 @@ static_assert(sizeof(Struct_140e49670_layout) == 0xB28, "Struct_140e49670_layout
 }
 typedef long long i64;
 extern "C" i64 sub_140e33360(void* arr, int idx, i64 a, i64 b, int flag);
-extern "C" void* sub_140e331c0(i64 line);
-extern "C" void GFxTextLineBuffer_Line_Begin(i64 line, void* it);
+extern "C" void* GFxTextLineBuffer_Line_GetFormatData(i64 line);  // 140e331c0
+extern "C" void GFxTextLineBuffer_Line_Begin(i64 line, void* it);  // 140e087c0
 extern "C" void sub_140e48220(void* it);
 namespace {
 struct LineIter {
@@ -478,33 +478,33 @@ struct Block {
 typedef int64_t i64;
 typedef uint64_t u64;
 extern "C" char str_141b58020[];
-extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);
-extern "C" unsigned long long* GString_ctor_fc9d0(unsigned long long* self);
-extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);
+extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
+extern "C" unsigned long long* GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
+extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
 extern "C" void sub_140cfd1d0(char* a);
-extern "C" unsigned long long GString_GetLength(unsigned long long* p);
-extern "C" void GMatrix2D_Transform(void* self, void* outRect, void* arg3);
-extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);
-extern "C" ScaleformFontRecord* GFxFontManager_CreateFontHandle(void* a1, const char* s, unsigned a3, char split, void* a5);
-extern "C" char* sub_140dfebb0(GFxTextFormatRecord* self);
-extern "C" int* sub_140dff010(void* a1, void* a2);
-extern "C" unsigned long long* GFxTextParagraph_CharactersIterator_times(unsigned long long* it);
+extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
+extern "C" void GMatrix2D_Transform(void* self, void* outRect, void* arg3);  // 140d03e90
+extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
+extern "C" ScaleformFontRecord* GFxFontManager_CreateFontHandle(void* a1, const char* s, unsigned a3, char split, void* a5);  // 140dfb120
+extern "C" char* GFxTextFormat_GetFontList(GFxTextFormatRecord* self);  // 140dfebb0
+extern "C" int* GFxTextParagraphFormat_GetTabStops(void* a1, void* a2);  // 140dff010
+extern "C" unsigned long long* GFxTextParagraph_CharactersIterator_times(unsigned long long* it);  // 140e3b880
 extern "C" void sub_140e3bc70(char* self, long long n);
-extern "C" StyledTextContextRecord* sub_140e3e8f0(char* p1);
-extern "C" unsigned long long GetWideStringLength_40870(void* p);
-extern "C" long long GParagraph_CharactersIterator_GetRemainingTextPtr(void* a1, void* a2);
-extern "C" Block* ScaleformTextBlock_assign(Block* self, const Block* o);
-extern "C" char* GFxLineCursor_times(char* a1);
-extern "C" bool GFxParagraphFormatter_CheckWordWrap(char* self);
-extern "C" i64 Scaleform_Render_Text_ParagraphFormatter_FinalizeLine(char* a1);
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(char* p1);  // 140e3e8f0
+extern "C" unsigned long long GetWideStringLength_40870(void* p);  // 140e40870
+extern "C" long long GParagraph_CharactersIterator_GetRemainingTextPtr(void* a1, void* a2);  // 140e41390
+extern "C" Block* ScaleformTextBlock_assign(Block* self, const Block* o);  // 140e47e10
+extern "C" char* GFxLineCursor_times(char* a1);  // 140e48020
+extern "C" bool GFxParagraphFormatter_CheckWordWrap(char* self);  // 140e488e0
+extern "C" i64 Scaleform_Render_Text_ParagraphFormatter_FinalizeLine(char* a1);  // 140e49670
 extern "C" unsigned long long Scaleform_Render_Text_DocView_FindFont(Struct_140e49d30* p1, long long* p2, char p3);
-extern "C" long long Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(long long* arr, long long str, long long len, unsigned long long* out);
-extern "C" float Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(ScaleformTextLayoutContext* self);
-extern "C" u64 Scaleform_Render_Text_ParagraphFormatter_InitParagraph(u64* a1, u64* a2);
-extern "C" bool Scaleform_Render_Text_WordWrapHelper_IsAsianChar(unsigned a1, unsigned short a2);
-extern "C" void Scaleform_Render_Text_LineBuffer_GlyphEntry_SetFontSize(void* a1, float a2);
+extern "C" long long Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(long long* arr, long long str, long long len, unsigned long long* out);  // 140e4a220
+extern "C" float Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(ScaleformTextLayoutContext* self);  // 140e4c750
+extern "C" u64 Scaleform_Render_Text_ParagraphFormatter_InitParagraph(u64* a1, u64* a2);  // 140e4ea40
+extern "C" bool Scaleform_Render_Text_WordWrapHelper_IsAsianChar(unsigned a1, unsigned short a2);  // 140e4f000
+extern "C" void Scaleform_Render_Text_LineBuffer_GlyphEntry_SetFontSize(void* a1, float a2);  // 140e4fd20
 extern "C" void Scaleform_Render_Text_GFxLineCursor_TrackFontParams(void* a1, Struct_140e50360* a2, float a3);
-extern "C" bool GFxWWHelper_CheckCharProperty(unsigned fl, unsigned short key, unsigned char mask);
+extern "C" bool GFxWWHelper_CheckCharProperty(unsigned fl, unsigned short key, unsigned char mask);  // 140e6ce60
 namespace {
 // Struct_140e4c750_obj158: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4c750_obj158 {
@@ -695,9 +695,9 @@ struct TextContext {
 };
 
 }
-extern "C" void GFxTextLineBuffer_GlyphInserter_ResetTo(GlyphInserter* self, const GlyphInserter* source);
-extern "C" State* Scaleform_Render_Text_GFxLineCursor_ctor(State* self);
-extern "C" const State* GFxTextFormattingState_assign(State* self, const State* source);
+extern "C" void GFxTextLineBuffer_GlyphInserter_ResetTo(GlyphInserter* self, const GlyphInserter* source);  // 140e33a70
+extern "C" State* Scaleform_Render_Text_GFxLineCursor_ctor(State* self);  // 140e472c0
+extern "C" const State* GFxTextFormattingState_assign(State* self, const State* source);  // 140e47c00
 // 140e47e10: the same
 static __forceinline gfx::Font* FontOf(const State& state) { return state.font->resource->font; }
 static __forceinline int Round(float value) { return value > 0.0f ? value + 0.5 : value - 0.5; }
@@ -783,7 +783,7 @@ static __forceinline bool AskListener(Formatter* self) {
     desc.wordWrapPoint = proposed;
     float* widths = widthsOnStack;
     if (desc.numCharsInLine + 1 > kNumWidthsOnStack) {
-        TemporaryMemory* memory = ((TextContext * (*)(void* document)) sub_140e3e8f0)(self->view->document)->memory;
+        TemporaryMemory* memory = ((TextContext * (*)(void* document)) GFxStyledText_GetAllocator)(self->view->document)->memory;
         widths = (float*)memory->Allocate((desc.numCharsInLine + 1) * sizeof(float), nullptr);
     }
     desc.widths = widths;
@@ -799,7 +799,7 @@ static __forceinline bool AskListener(Formatter* self) {
             GoBack(self, desc.wordWrapPoint);
     }
     if (widths != widthsOnStack) {
-        ((TextContext * (*)(void* document)) sub_140e3e8f0)(self->view->document);  // retail does nothing with it
+        ((TextContext * (*)(void* document)) GFxStyledText_GetAllocator)(self->view->document);  // retail does nothing with it
         gfx::Free(widths);
     }
     State empty;
@@ -958,8 +958,8 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
     if (!(char)isLongLine)
         dstOffset = 0x2A;
     memcpy((void*)(allocRec + dstOffset), source, 8 * glyphCount);
-    const void* alignedEnd = sub_140e331c0((i64)layout->unk18);
-    void* destination = sub_140e331c0(newLine);
+    const void* alignedEnd = GFxTextLineBuffer_Line_GetFormatData((i64)layout->unk18);
+    void* destination = GFxTextLineBuffer_Line_GetFormatData(newLine);
     memcpy(destination, alignedEnd, 8 * styleCount);
     int* v40 = (int*)layout->unk18;
     unsigned v41 = v40[2];
@@ -1179,7 +1179,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
     ((ScaleformTextLayoutContext*)this)->unkF0 = 20 * unk10[12];
 
     int* imageDesc = nullptr;
-    int* widthTable = sub_140dff010(unk10, &((ScaleformTextLayoutContext*)this)->unk494);  // src: GUESS (low)
+    int* widthTable = GFxTextParagraphFormat_GetTabStops(unk10, &((ScaleformTextLayoutContext*)this)->unk494);  // src: GUESS (low)
 
     Struct_140e4a3c0_result* result = 0;
     while (1) {
@@ -1344,7 +1344,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
                     uint16_t unk42 = textFormatRecord->unk42;
                     uint8_t unk1C6 = ((ScaleformTextLayoutContext*)this)->unk00->unk1C6;
                     uint8_t unk40 = textFormatRecord->unk40;
-                    Struct_140cfea00* loadParams = (Struct_140cfea00*)sub_140dfebb0(textFormatRecord);
+                    Struct_140cfea00* loadParams = (Struct_140cfea00*)GFxTextFormat_GetFontList(textFormatRecord);
                     ScaleformFontRecord* fontHandle = GFxFontManager_CreateFontHandle(
                         ((ScaleformTextLayoutContext*)this)->unk00->unk18,
                         (const char*)((loadParams->unk00 & ~3ULL) + 0xC),
@@ -1386,7 +1386,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
                     const char* v58 = logObj.v157[0] ? logObj.v157[0] : str_141b58020;
                     uint64_t v60 = v144 & ~3ULL;
                     uint64_t v61 = v145 & ~3ULL;
-                    Struct_140cfea00* v62 = (Struct_140cfea00*)sub_140dfebb0((GFxTextFormatRecord*)(*imageSlot));
+                    Struct_140cfea00* v62 = (Struct_140cfea00*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*imageSlot));
                     uint16_t ch = textRun->unk10;
                     GFxLogBase_LogError_FromSubobject(
                         (char*)((Struct_140e4a3c0_unkB10*)((ScaleformTextLayoutContext*)this)->unkB10)->unk18,
@@ -1647,7 +1647,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
     if (pendingBuf) {
         result = (Struct_140e4a3c0_result*)&((ScaleformTextLayoutContext*)this)->unk4AE;
         if (pendingBuf != (char*)&((ScaleformTextLayoutContext*)this)->unk4AE) {
-            sub_140e3e8f0((char*)((ScaleformTextLayoutContext*)this)->unk00->unk10);
+            GFxStyledText_GetAllocator((char*)((ScaleformTextLayoutContext*)this)->unk00->unk10);
             ((void(__fastcall*)(void*, char*))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), (char*)((ScaleformTextLayoutContext*)this)->unk6B0);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }

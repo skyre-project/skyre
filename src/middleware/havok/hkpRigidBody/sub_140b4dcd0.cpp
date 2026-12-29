@@ -9,7 +9,7 @@ extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 extern "C" void hkpWorld_queueOperation(char* a);  // 140b5c280
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
-extern "C" char* sub_140b4b240(char* a, void* out);
+extern "C" char* hkpEntity_isActive(char* a, void* out);  // 140b4b240
 extern "C" void hkpWorldCallbackUtil_fireInactiveEntityMoved(hkpWorld* a, char* b);  // 140b6c550
 extern "C" void hkpSimulation_collideEntitiesBroadPhaseDiscrete(void* a, int b, hkpWorld* c);  // 140b6d390
 
@@ -35,7 +35,7 @@ extern "C" void sub_140b4dcd0(hkpEntity* a1) {
     v3->resetCollisionInformationForEntities(&v9, 1, v1, 7);
     if ((char*)a1->collidable.shape)
         hkpSimulation_collideEntitiesBroadPhaseDiscrete(&v9, 1, v1);
-    if (!*sub_140b4b240((char*)a1, v8)) {
+    if (!*hkpEntity_isActive((char*)a1, v8)) {
         if (v1->shouldActivateOnRigidBodyTransformChange && ((char*)a1)[0x160] != 5)
             hkpEntity_Activate((char*)a1);
         hkpWorldCallbackUtil_fireInactiveEntityMoved(v1, (char*)a1);

@@ -52,8 +52,8 @@ struct VObj;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void TESObjectREFR_VoiceSoundFunction(long long* self, int* out, TESTopic* p3, Actor* p4, long long p5);  // 1402dfef0
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
-extern "C" void sub_1405ec640(DialogueItem* self);
-extern "C" void sub_1405ec750(DialogueItem* self);
+extern "C" void DialogueItem_dtor(DialogueItem* self);  // 1405ec640
+extern "C" void DialogueItem_FirstResponse(DialogueItem* self);  // 1405ec750
 extern "C" void DialogueItem_RunResult(DialogueItem* self, unsigned a, bool b);  // 1405ec7b0
 extern "C" bool Actor_GetEssential(char* self, bool alt);  // 140674000
 extern "C" unsigned Actor_GetCurrentProcessType(char* self);  // 140675520
@@ -166,10 +166,10 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
                     (Actor_GetEssential((char*)actor, true) && (actor->unkC8 & 0x1E00000u) == 0xE00000u)) {
                     DialogueItem* dialogueObj = topicInfo->CreateDialogueItem((Actor*)actor, nullptr, nullptr, nullptr, nullptr);  // src: GUESS (low)
                     if (dialogueObj) {
-                        sub_1405ec750(dialogueObj);
+                        DialogueItem_FirstResponse(dialogueObj);
                         DialogueItem_RunResult(dialogueObj, 0, false);
                         DialogueItem_RunResult(dialogueObj, 1, false);
-                        sub_1405ec640(dialogueObj);
+                        DialogueItem_dtor(dialogueObj);
                         operator_delete_sized(dialogueObj, 0x48);
                     }
                 } else {

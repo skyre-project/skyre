@@ -12,8 +12,8 @@
 #include "types/TESFile.h"
 #include "types/BaseFormComponent.h"
 extern "C" char vtbl_1417e1430[];
-extern "C" void* sub_14020d030(void* self);
-extern "C" void BaseFormComponent_dtor_46400(void*);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
+extern "C" void BaseFormComponent_dtor_46400(void*);  // 140146400
 namespace {
 struct Base {
     void* vptr;
@@ -24,7 +24,7 @@ struct Base {
 namespace {
 struct FixedStr {
     void* p;
-    FixedStr() { sub_14020d030(this); }
+    FixedStr() { BGSLocalizedString_ctor(this); }
 };
 }
 namespace {
@@ -34,13 +34,13 @@ struct FullName : Base {
     FullName() { len = 0; }
 };
 }
-extern "C" void BSFixedString_Release(void* p);
+extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" char vtbl_1417df548[];
 struct TESFile;
 struct TESFullName;
 namespace {
 }
-extern "C" void TESFullName_LoadFullNameChunk(TESFullName*, TESFile*);
+extern "C" void TESFullName_LoadFullNameChunk(TESFullName*, TESFile*);  // 1401e83d0
 struct BaseFormComponent;
 namespace {
 // Struct_140190a40_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -62,7 +62,7 @@ struct Struct_140190a40_lhs {
 };
 static_assert(sizeof(Struct_140190a40_lhs) == 0x18, "Struct_140190a40_lhs layout");
 }
-extern "C" bool TESFullName_CompareComponent(void*, BaseFormComponent*);
+extern "C" bool TESFullName_CompareComponent(void*, BaseFormComponent*);  // 1401e8370
 namespace {
 // Struct_140190b50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140190b50_self {

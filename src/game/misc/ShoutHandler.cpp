@@ -23,7 +23,7 @@ extern "C" unsigned int sub_1406d9250(char* a);
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" unsigned char sub_140758200(PlayerCharacter* a, TESForm* b);
 extern "C" UserEvents* DAT_1432048d0;
-extern "C" bool sub_140285a30(char* self);
+extern "C" bool Actor_IsOnHorse(char* self);  // 140285a30
 
 // sub_1407b1ce0  name: ShoutHandler::~ShoutHandler  // src: COMMONLIB (vtable slot 0x0: ~ShoutHandler() override)
 // PlayerInputHandler scalar deleting dtor: member dtor at +0x18, vptr store, conditional free (size 0x20).
@@ -82,7 +82,7 @@ bool ShoutHandler::CanProcess(InputEvent* event__p /* src: GUESS (medium) */) {
     }
     if (canProcess) {
         // Actor must not be performing an action or be mounted to pass the shout check.
-        if (!sub_140285a30((char*)(g_pPlayer))) {
+        if (!Actor_IsOnHorse((char*)(g_pPlayer))) {
             canProcess = true;
         } else {
             canProcess = g_pPlayer->IsOnMount();  // src: GUESS (low)

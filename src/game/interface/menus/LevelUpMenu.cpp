@@ -29,7 +29,7 @@ struct ScaleformStr {
 };
 }
 extern "C" void IMenu_RefreshPlatform(void* menu /* src: GUESS (low) */);  // 14116eef0
-extern "C" bool sub_140cf97b0(void* self);
+extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* gfxValue /* src: GUESS (medium) */, void* data /* src: GUESS (low) */);  // 140cf6890
 extern "C" __int64 GFxMovieView_Invoke(char* view /* src: GUESS (medium) */, void* name /* src: GUESS (medium) */, char* target /* src: GUESS (low) */, ...);  // 140d00200
 extern "C" char* DAT_143204b30;
@@ -82,7 +82,7 @@ void LevelUpMenu::Accept(FxDelegateHandler__CallbackProcessor* a_cbReg__p /* src
 void LevelUpMenu::RefreshPlatform() {
     SKD_FN(14094acb0);
     IMenu_RefreshPlatform(this);
-    if (!sub_140cf97b0(g_Main_ctor_ptr)) {
+    if (!BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
         GFxValue arg;  // src: GUESS (medium) (argument for setFocus call)
         char* view = (char*)this->uiMovie;  // src: GUESS (medium) (GFxMovieView held at +0x10)
         (*(void(__fastcall**)(char*, const char*, void*, GFxValue*, int))(*(char**)view + 0xB8))(
@@ -94,7 +94,7 @@ void LevelUpMenu::RefreshPlatform() {
     }
 }
 
-extern "C" void sub_14116ed80(void* menu) throw(...);  // IMenu's destructor
+extern "C" void IMenu_dtor_6ed80(void* menu) throw(...);  // 14116ed80: IMenu's destructor
 namespace {
 // the two deletes of a Scaleform-allocated menu: the GFx heap, or the global delete when bit 2 of the flags is set
 struct ScaleformHeapDelete {
@@ -106,7 +106,7 @@ struct GlobalSizedDelete {
     static void operator delete(void* menu, size_t size) { crt_global_delete(menu, (int)size); }
 };
 struct LevelUpMenuBasePart {
-    ~LevelUpMenuBasePart() { sub_14116ed80(this); }
+    ~LevelUpMenuBasePart() { IMenu_dtor_6ed80(this); }
 };
 }
 

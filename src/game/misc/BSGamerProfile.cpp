@@ -91,7 +91,7 @@ struct Profile : Sink {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_1406309a0(void*, void*);
+extern "C" void BSTEventSource_UnregisterSink_309a0(void*, void*);  // 1406309a0
 extern "C" char DAT_141a27538[];
 extern "C" char DAT_14190ac28[];
 // Opaque_140d02b90_buf: an object the code only passes on; src: SHAPE (class not known)
@@ -101,12 +101,12 @@ struct Opaque_140d02b90_s;
 struct ControlMap;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" ControlMap* DAT_1431a5690;
-extern "C" INISettingCollection* SettingT_INIPrefSettingCollection_InitCollection();
-extern "C" void EmptyFunction_ef3a0(void*, void*, unsigned int);
+extern "C" INISettingCollection* SettingT_INIPrefSettingCollection_InitCollection();  // 1401b5310
+extern "C" void EmptyFunction_ef3a0(void*, void*, unsigned int);  // 140cef3a0
 extern "C" char* sub_140cfac30(void* a, void* b, void* c, void* d);
-extern "C" void BSTEventSource_SendEvent_03100(void* a1, void* a2);
-extern "C" unsigned short BSSaveDataEvent_GetResult(void* a);
-extern "C" unsigned short BSSaveDataEvent_GetKind(void* a);
+extern "C" void BSTEventSource_SendEvent_03100(void* a1, void* a2);  // 140d03100
+extern "C" unsigned short BSSaveDataEvent_GetResult(void* a);  // 14159b3e0
+extern "C" unsigned short BSSaveDataEvent_GetKind(void* a);  // 14159b3f0
 extern "C" unsigned long long sub_14159b400(void* a);
 extern "C" char* sub_14159b4e0(void* a);
 extern "C" unsigned short sub_14159b4f0(void* a);
@@ -157,7 +157,7 @@ BSGamerProfile* BSGamerProfile::DeletingDtor(unsigned int deleteFlag /* src: GUE
     SKD_FN(140d03090);
     (*(void**)this) = BSGamerProfile_vftable;
     BSWin32SaveDataSystemUtility* saveUtil = (BSWin32SaveDataSystemUtility*)((void* (*)(void*))BSWin32SaveDataSystemUtility_GetSingleton)(this);  // src: GUESS (medium)
-    sub_1406309a0(&saveUtil->sinks, this);
+    BSTEventSource_UnregisterSink_309a0(&saveUtil->sinks, this);
     sub_140d02f90(&this->profileEventSource);
     (*(void**)this) = BSTEventSink_BSSaveDataEvent_vftable;
     if ((deleteFlag & 1) != 0)

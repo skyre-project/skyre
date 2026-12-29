@@ -120,7 +120,7 @@ extern "C" char* DAT_1431df300;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* DAT_1431a5720;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, void* out);  // 14017ed00
-extern "C" bool sub_140285a30(char* self);
+extern "C" bool Actor_IsOnHorse(char* self);  // 140285a30
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
 namespace {
 struct RefRel {
@@ -420,7 +420,7 @@ unsigned Projectile::GetCollisionGroup() {
         Actor* candidate = 0;  // src: GUESS (medium)
         if (refr->formType == 0x3e)
             candidate = refr;
-        if (candidate && !sub_140285a30((char*)candidate)) {
+        if (candidate && !Actor_IsOnHorse((char*)candidate)) {
             group = ((Struct_1407ff590_storedHandle*)(refr->GetCollisionFilter(&storedHandle)))->unk02;  // src: GUESS (low)
             goto LABEL_14;
         }

@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_14086d570_entries) == 0x18, "Struct_14086d570_entrie
 }
 
 // HasActiveChildren
-extern "C" bool sub_14086b1b0(TESForm* p);
+extern "C" bool CombatUtilities_IsOffensiveItem(TESForm* p);  // 14086b1b0
 
 extern "C" void sub_14086d570(AIProcess* self /* src: GUESS (medium) */, unsigned int* flags /* src: GUESS (medium) */) {
     Struct_14086d570_entries* entries = (Struct_14086d570_entries*)&self->equippedForms;  // sub-array at +0xA0 (src: GUESS (low))
@@ -38,7 +38,7 @@ extern "C" void sub_14086d570(AIProcess* self /* src: GUESS (medium) */, unsigne
     char** end = cur + 2ULL * count;  // one past last entry (src: GUESS (medium))
     if (cur == end) return;
     do {
-        if (*cur && sub_14086b1b0((TESForm*)*cur)) {
+        if (*cur && CombatUtilities_IsOffensiveItem((TESForm*)*cur)) {
             Struct_14086d570_item* item = (Struct_14086d570_item*)*cur;  // src: GUESS (medium)
             // item type byte selects which flag bit decides bit 30
             switch (item->unk1A) {

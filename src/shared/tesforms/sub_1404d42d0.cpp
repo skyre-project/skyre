@@ -54,7 +54,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* sizep);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" long long GetCellListForObstacle(void* a1, void* a2);  // 1404d3fc0
 extern "C" bool BSNavmesh_GetBounds(BSNavmesh* self, void* outMin, void* outMax);  // 1411e22c0
-extern "C" bool sub_1411bc2c0(void* a1, void* mn, void* mx, void* a4, void* a5);
+extern "C" bool BSPathing_DoAABBsOverlap(void* a1, void* mn, void* mx, void* a4, void* a5);  // 1411bc2c0
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" Pathing* DAT_1431df208;
@@ -105,7 +105,7 @@ extern "C" char sub_1404d42d0(Struct_1404cdfb0* actorHandle /* src: GUESS (mediu
                             if (!((((TESForm*)childRef)->formFlags >> 5) & 1)) {
                                 boxMax[2] = boxMax[2] + 128.0f;
                                 Struct_1404d3fc0* actor = (Struct_1404d3fc0*)actorHandle->unk00;  // src: GUESS (medium)
-                                if (sub_1411bc2c0(Pathing_pInstance, boxMin, boxMax, &actor->unk7C, &actor->unk88)) {
+                                if (BSPathing_DoAABBsOverlap(Pathing_pInstance, boxMin, boxMax, &actor->unk7C, &actor->unk88)) {
                                     AllocFunctor allocFunc;  // src: GUESS (medium)
                                     allocFunc.vtbl = vtbl_1417efb40;
                                     allocFunc.arr = scrap;

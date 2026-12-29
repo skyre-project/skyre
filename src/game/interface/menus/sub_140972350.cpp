@@ -13,7 +13,7 @@ struct Struct_140972350_list {
 };
 static_assert(sizeof(Struct_140972350_list) == 0x18, "Struct_140972350_list layout");
 }
-extern "C" void sub_14096a860(BGSHeadPart* p);
+extern "C" void RaceSexMenu_PrecacheHeadPartData(BGSHeadPart* p);  // 14096a860
 extern "C" long long sub_140972350(Struct_140972350_list* list /* src: GUESS (medium) */, s64* parentKey /* src: GUESS (low) */);
 
 extern "C" long long sub_140972350(Struct_140972350_list* list /* src: GUESS (low) */, s64* parentKey /* src: GUESS (low) */) {
@@ -26,7 +26,7 @@ extern "C" long long sub_140972350(Struct_140972350_list* list /* src: GUESS (lo
         return 1;
     do {
         BGSHeadPart* elem = *cursor;  // src: GUESS (medium) element pointer
-        sub_14096a860(elem);
+        RaceSexMenu_PrecacheHeadPartData(elem);
         long long childKey = *parentKey;  // src: GUESS (low) copy passed to child walk
         sub_140972350((Struct_140972350_list*)(&elem->extraParts), &childKey);
         ++cursor;

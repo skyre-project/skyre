@@ -14,7 +14,7 @@ struct Struct_14066d1e0_pair {
 };
 static_assert(sizeof(Struct_14066d1e0_pair) == 0x10, "Struct_14066d1e0_pair layout");
 }
-extern "C" int sub_14024a2a0(void* key, char notify);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 extern "C" long long DAT_1431df300;
 extern "C" char DAT_1431a5068[];
 extern "C" char DAT_1431a5258[];
@@ -35,20 +35,20 @@ BSEventNotifyControl ActorItemEquippedToMiscStatHandler::ProcessEvent(void* pair
                 if (typeByte == 0x2e) {
                     // vtable slot 0x2e8 gates the first notification
                     if (obj->IsFood()) {
-                        sub_14024a2a0(TESTrackedEvents_strFoodEaten, 0);
+                        MiscStatManager_Increment(TESTrackedEvents_strFoodEaten, 0);
                         return BSEventNotifyControl::kContinue;
                     }
                     // slot 0x308 false -> notify with the secondary key
                     if (!obj->IsPoison()) {
-                        sub_14024a2a0(TESTrackedEvents_strPotionsUsed, 0);
+                        MiscStatManager_Increment(TESTrackedEvents_strPotionsUsed, 0);
                         return BSEventNotifyControl::kContinue;
                     }
                 } else if (typeByte == 0x1e) {
                     // same gate as above, but picks the alternate key when it fails
                     if (obj->IsFood()) {
-                        sub_14024a2a0(TESTrackedEvents_strFoodEaten, 0);
+                        MiscStatManager_Increment(TESTrackedEvents_strFoodEaten, 0);
                     } else {
-                        sub_14024a2a0(TESTrackedEvents_strIngredientsEaten, 0);
+                        MiscStatManager_Increment(TESTrackedEvents_strIngredientsEaten, 0);
                     }
                 }
             }

@@ -8,7 +8,7 @@
 struct NiAVObject;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417fca20[];
-extern "C" char sub_14104ca70(NiAVObject* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(NiAVObject* obj, unsigned char b, unsigned char force);  // 14104ca70
 
 // sub_1401f7ed0  name: BGSHavokGeometryAttach::DetachPolicy::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSHavokGeometryAttach::ActionPolicy; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 BGSHavokGeometryAttach* BGSHavokGeometryAttach__DetachPolicy::Destruct_1401f7ed0(char flags /* src: GUESS (medium) */) {
@@ -29,6 +29,6 @@ char BGSHavokGeometryAttach__DetachPolicy::Detach(Struct_1401f8630* arData /* na
     if (!arData->unk30)
         return 0;
     NiNode* target = (NiNode*)arData->unk10;  // src: GUESS (medium)
-    sub_14104ca70(target, 1, 0);
+    bhkWorld_RemoveObjects(target, 1, 0);
     return 1;
 }

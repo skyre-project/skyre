@@ -253,7 +253,7 @@ static_assert(sizeof(Struct_14078da40_clone) == 0x58, "Struct_14078da40_clone la
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void TESActionData_Ctor(void* self);  // 14078db90
-extern "C" void sub_1401f3980(BGSActionData* self, void* arg);
+extern "C" void ActionInput_SetRef(BGSActionData* self, void* arg);  // 1401f3980
 extern "C" void ActionInput_Set(void* self, void* arg);  // 1401f39d0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" MemoryManager DAT_14369a810;
@@ -320,7 +320,7 @@ BGSActionData* TESActionData::Clone_14078da40() {
     SKD_FN(14078da40);
     BGSActionData* src /* src: GUESS (high) */ = this;
     BGSActionData* clone = (BGSActionData*)(new TESActionData_14078da40());  // src: GUESS (medium)
-    sub_1401f3980(clone, src->source);  // src: GUESS (low)
+    ActionInput_SetRef(clone, src->source);  // src: GUESS (low)
     ActionInput_Set(clone, src->target);  // src: GUESS (low)
     clone->action = src->action;
     clone->priority = src->priority;

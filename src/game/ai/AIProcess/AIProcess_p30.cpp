@@ -6,7 +6,7 @@
 #include "types/AIProcess.h"
 #include "placeholder_slots.h"
 extern "C" char DAT_14219e55c[];
-extern "C" void sub_14071fec0();
+extern "C" void AIProcess_ClearFurniture();  // 14071fec0
 
 // sub_1406e9720  name: AIProcess::GetFollowTarget  // src: FO4_PDB (AIProcess::GetFollowTarget; confidence: high; stands at the same place in 2 paired functions; size 1.0)
 char* AIProcess::GetFollowTarget(char* b) {
@@ -518,12 +518,12 @@ void AIProcess::SetFurniture(char* b, char* c) {
     unsigned int t2 = *(unsigned int*)(c);
     unsigned int t3 = *(unsigned int*)(DAT_14219e55c);
     if (t2 == t3) {
-        ((void (*)(char*, unsigned long long, unsigned long long, char*))sub_14071fec0)(a, (unsigned long long)(0), (unsigned long long)(t2), t1);
+        ((void (*)(char*, unsigned long long, unsigned long long, char*))AIProcess_ClearFurniture)(a, (unsigned long long)(0), (unsigned long long)(t2), t1);
         return;
     }
     unsigned int t4 = *(unsigned int*)(b + 0xc8);
     if ((unsigned int)(t4 & 0x3c000u) == 0x24000u) {
-        ((void (*)(char*, unsigned long long, unsigned long long, char*))sub_14071fec0)(a, (unsigned long long)(0), (unsigned long long)(t2), t1);
+        ((void (*)(char*, unsigned long long, unsigned long long, char*))AIProcess_ClearFurniture)(a, (unsigned long long)(0), (unsigned long long)(t2), t1);
         return;
     }
     *(unsigned int*)(t1 + 0x208) = t2;

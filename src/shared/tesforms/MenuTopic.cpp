@@ -61,20 +61,20 @@ struct Struct_1405ed830_linkNode {
 };
 static_assert(sizeof(Struct_1405ed830_linkNode) == 0x10, "Struct_1405ed830_linkNode layout");
 }
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, void* key);
-extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);
-extern "C" void BGSQuestInstanceText_ParseString(DialogueResponseEntry* self, TESQuest* a2, unsigned n);
-extern "C" void Actor_ReplaceTokensInString(void* self, char** p);
+extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, void* key);  // 140ce25f0
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" void BGSQuestInstanceText_ParseString(DialogueResponseEntry* self, TESQuest* a2, unsigned n);  // 140399c40
+extern "C" void Actor_ReplaceTokensInString(void* self, char** p);  // 1405f1980
 extern "C" long long* sub_1403f4a40(TESTopicInfo* p);
-extern "C" void TESTopicInfo_GetResponseList_Thunk(char* v20, long long* out);
-extern "C" void TESTopicInfo_ClearResponseList(long long* p);
-extern "C" unsigned BGSLocalizedStringIL_QLength(char* p);
-extern "C" void sub_14020d030(void* p);
-extern "C" void BSFixedString_assign_b11e0(void* dst, char* src);
-extern "C" const char* SkipIDTagPrefix(void* p);
-extern "C" void BSFixedString_Release(void* p);
-extern "C" void* DialogueResponse_ctor(void* mem, TESTopic* a3, TESTopicInfo* a20, char* a5, long long item);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
+extern "C" void TESTopicInfo_GetResponseList_Thunk(char* v20, long long* out);  // 1403f2a60
+extern "C" void TESTopicInfo_ClearResponseList(long long* p);  // 1403f1010
+extern "C" unsigned BGSLocalizedStringIL_QLength(char* p);  // 14020dbd0
+extern "C" void BGSLocalizedString_ctor(void* p);  // 14020d030
+extern "C" void BSFixedString_assign_b11e0(void* dst, char* src);  // 140eb11e0
+extern "C" const char* SkipIDTagPrefix(void* p);  // 14020d100
+extern "C" void BSFixedString_Release(void* p);  // 140eb1100
+extern "C" void* DialogueResponse_ctor(void* mem, TESTopic* a3, TESTopicInfo* a20, char* a5, long long item);  // 1405ed020
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* DAT_14209ded0;
 extern "C" unsigned DAT_14209deb4;
 extern "C" char* DAT_14209dec0;
@@ -83,7 +83,7 @@ extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct NameTmp {
     long long a, b, c;
-    NameTmp() { sub_14020d030(this); }
+    NameTmp() { BGSLocalizedString_ctor(this); }
     ~NameTmp() { BSFixedString_Release(this); }
 };
 struct Holder {

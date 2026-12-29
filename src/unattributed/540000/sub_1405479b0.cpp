@@ -23,7 +23,7 @@ struct Struct_1405479b0_self {
 static_assert(sizeof(Struct_1405479b0_self) == 0x40, "Struct_1405479b0_self layout");
 }
 
-extern "C" char sub_140547a50(void* a1, int a2, void* a3, void* a4);
+extern "C" char AnimationSystemUtils_GetClipInfoFromEvent(void* a1, int a2, void* a3, void* a4);  // 140547a50
 
 extern "C" unsigned char sub_1405479b0(Struct_1405479b0_self* self /* src: GUESS (medium) */, long long a2, Struct_140547a50* a3) {
     unsigned char result = 0;  // src: GUESS (medium)
@@ -31,7 +31,7 @@ extern "C" unsigned char sub_1405479b0(Struct_1405479b0_self* self /* src: GUESS
     try {
         (*(void (**)(void*, long long*))(self->unk38)->unk10)(&self->unk38, &refObj);
         if (refObj) {
-            result = sub_140547a50((void*)refObj, -1, (void*)a2, a3);
+            result = AnimationSystemUtils_GetClipInfoFromEvent((void*)refObj, -1, (void*)a2, a3);
         }
     } catch (...) {
         throw;

@@ -533,7 +533,7 @@ extern "C" unsigned AIFormulas_GetSoundLevelValue(unsigned);  // 14041d3f0
 extern "C" void AIProcess_SetActorsDetectionEvent(void*, void*, void*, unsigned, void*);  // 1406f2560
 extern "C" void Actor_SetActionSoundValue(void*, unsigned);  // 14069fe50
 struct Obj;
-extern "C" long long sub_1405cefc0(MagicCaster* self, unsigned char b, float f, long long a2, void* a3, void* a4);
+extern "C" long long MagicCaster_FindPickTarget(MagicCaster* self, unsigned char b, float f, long long a2, void* a3, void* a4);  // 1405cefc0
 extern "C" char* DAT_1431e0b70;
 extern "C" float DAT_1420aac88;
 extern "C" float DAT_1418f8898;
@@ -1537,7 +1537,7 @@ long long MagicCaster::FindPickTarget(long long a2, void* a3, void* a4) {
         rangeOut = 0.0f;
         useFlag = 0;
     }
-    return ::sub_1405cefc0(this, useFlag, rangeOut, a2, a3, a4);
+    return ::MagicCaster_FindPickTarget(this, useFlag, rangeOut, a2, a3, a4);
 }
 
 // sub_1405cefc0  name: MagicCaster::FindPickTarget  // src: LE_MAP (?FindPickTarget@MagicCaster@@IAEPAVMagicTarget@@AAVNiPoint3@@PAPAVTESObjectCELL@@AAVbhkPickData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

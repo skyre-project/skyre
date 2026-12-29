@@ -108,7 +108,7 @@ struct hkp3AxisSweep : public hkpBroadPhase {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long sub_140c10f90(unsigned int a2); // sub_140c10f90
-    SKD_METHOD unsigned long long sub_140c11660(int a2, int a3, char* object /* src: GUESS (low) */, unsigned short a5, unsigned int* a6); // sub_140c11660
+    SKD_METHOD unsigned long long setBitsBasedOnXInterval(int a2, int a3, char* object /* src: GUESS (low) */, unsigned short a5, unsigned int* a6); // sub_140c11660
     SKD_METHOD void* Destruct_140c124c0(unsigned int a2); // sub_140c124c0
     SKD_METHOD unsigned int areAabbsOverlapping_140c0cfe0(const int* a2, const int* a3); // sub_140c0cfe0
     SKD_METHOD void calcAabbCache_140c0e710(void* a2__p, long long a3); // sub_140c0e710

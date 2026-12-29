@@ -576,7 +576,7 @@ extern "C" void* BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" void ItemList_FillItemReference(void* self, ContainerMenuItemEntry* a);  // 140940270
 extern "C" long long ControlMap_PopInputContext(char* self, int v);  // 140cef980
 extern "C" long long ControlMap_PushInputContext(char* self, int v);  // 140cef8a0
-extern "C" bool sub_140cf97b0(void* self);
+extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
 extern "C" char* DAT_1431a5690;
 extern "C" char* DAT_143204b30;
 // Opaque_1409120d0_extra: an object the code only passes on; src: SHAPE (class not known)
@@ -1472,12 +1472,12 @@ long long ContainerMenu::QuantitySliderOpen(FxDelegateArgs* self /* src: GUESS (
     if (*((char*)self->_args + 0x10)) {
         ret = ControlMap_PopInputContext(ControlMap_pInstance, 3);  // src: GUESS (low)
         if (owner[0xb9]) {
-            ret = sub_140cf97b0(g_Main_ctor_ptr);  // src: GUESS (low) (gamepad check; result reused as the return value)
+            ret = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);  // src: GUESS (low) (gamepad check; result reused as the return value)
             if (!(bool)ret)
                 return ControlMap_PushInputContext(ControlMap_pInstance, 9);
         }
     } else {
-        if (owner[0xb9] && !sub_140cf97b0(g_Main_ctor_ptr))
+        if (owner[0xb9] && !BSInputManager_QUsingGamepad(g_Main_ctor_ptr))
             ((ControlMap*)ControlMap_pInstance)->PopInputContext(9);
         return ControlMap_PushInputContext(ControlMap_pInstance, 3);
     }

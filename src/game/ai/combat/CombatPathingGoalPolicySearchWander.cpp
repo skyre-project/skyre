@@ -68,7 +68,7 @@ struct Struct_1408c9d50_table {
 };
 static_assert(sizeof(Struct_1408c9d50_table) == 0x58, "Struct_1408c9d50_table layout");
 }
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" float DAT_1420a3b80;
 struct MemoryManager;
 namespace {
@@ -125,14 +125,14 @@ struct Struct_1408c9eb0_xform {
 };
 static_assert(sizeof(Struct_1408c9eb0_xform) == 0x78, "Struct_1408c9eb0_xform layout");
 }
-extern "C" bool sub_14018ff80(void* handle, void* out);
-extern "C" float BSRandom_Float(float a, float b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void operator_delete_sized(void* block, unsigned long long size);
-extern "C" void* BSTSmartPointer_CombatSearchVolume_assign(void* a, void* b);
-extern "C" char* BSPathingLOSMap_ctor(void* obj, void* triple, float r);
-extern "C" long long BSPathingLOSMap_dtor(void* obj);
-extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(void* obj, void* slot);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
+extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void* BSTSmartPointer_CombatSearchVolume_assign(void* a, void* b);  // 1408ce8f0
+extern "C" char* BSPathingLOSMap_ctor(void* obj, void* triple, float r);  // 141202bd0
+extern "C" long long BSPathingLOSMap_dtor(void* obj);  // 141202c70
+extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(void* obj, void* slot);  // 141200650
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b5c730[];
@@ -181,9 +181,9 @@ extern "C" int DAT_14369a278;
 extern "C" int DAT_1432556e8;
 extern "C" int DAT_1432556e4;
 extern "C" char DAT_141964bc8[];
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_1408c9d50  name: CombatPathingGoalPolicySearchWander::IsGoal  // src: LE_MAP (?IsGoal@CombatPathingGoalPolicySearchWander@@QAE?AW4RESULT@CombatPathingGoalPolicy@@ABUBSFastNavmeshTriLocation@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1408c9d50: squared-distance gate, then hashed lookup of a keyed entry; returns 0/1/2.
@@ -233,7 +233,7 @@ void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* s
     char* newObj = 0;  // src: GUESS (medium)
     if (!self->unk08) {
         TESObjectREFR* handleOut = 0;  // src: GUESS (medium)
-        sub_14018ff80(self, &handleOut);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(self, &handleOut);
         TESObjectREFR* smartPtr = handleOut;  // src: GUESS (medium)
         if (smartPtr) {
             void** hostRec = (void**)((Struct_1408c9eb0_smartPtr*)smartPtr)->unk160;  // src: GUESS (low)

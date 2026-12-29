@@ -305,7 +305,7 @@ extern "C" float DAT_1418de6c0;
 extern "C" float DAT_141b5be80;
 extern "C" bool BSTScatterTable_InsertOrAssign_e8cf0(long long param_1, long long* param_2, long long* param_3, void* param_4);  // 1404e8cf0
 extern "C" char* PagePool_Allocate(char* self);  // 1404ea810
-extern "C" void sub_1404ed3f0(void* a1, char* a2, char* a3, unsigned short a4);
+extern "C" void NavMeshSearchFlee_SetNodeData(void* a1, char* a2, char* a3, unsigned short a4);  // 1404ed3f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" unsigned char BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(char* a1, unsigned short a2, unsigned long long* a3, float* a4);  // 1411b8e30
@@ -459,11 +459,11 @@ struct Struct_1404ecf40_self {
 };
 static_assert(sizeof(Struct_1404ecf40_self) == 0x1A8, "Struct_1404ecf40_self layout");
 }
-extern "C" void CombatNavmeshSearchT_FlattenHitList(long long param_1, long long param_2, NavmeshPathResult* param_3, Struct_1404f01e0* param_4);
-extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(float* a1, char* a2);
-extern "C" bool CombatNavmeshSearchT_AdvanceSearch(long long* self);
-extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);
-extern "C" float BSPathingAvoidNodeArray_ComputeCenter(long long* arr, float* pt, float* out);
+extern "C" void CombatNavmeshSearchT_FlattenHitList(long long param_1, long long param_2, NavmeshPathResult* param_3, Struct_1404f01e0* param_4);  // 1404e8990
+extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(float* a1, char* a2);  // 1404e97f0
+extern "C" bool CombatNavmeshSearchT_AdvanceSearch(long long* self);  // 1404ea080
+extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
+extern "C" float BSPathingAvoidNodeArray_ComputeCenter(long long* arr, float* pt, float* out);  // 1411feb10
 namespace {
 struct Vec3 {
     float x;
@@ -760,7 +760,7 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
 
                 have_node:
                     if (status == 0) {
-                        ::sub_1404ed3f0(this, (char*)node, (char*)adj_mesh, adj_tri);
+                        ::NavMeshSearchFlee_SetNodeData(this, (char*)node, (char*)adj_mesh, adj_tri);
                     } else if (status != 1) {
                         goto restore_iter;
                     }
@@ -991,7 +991,7 @@ node_ready:
         self->unk128 = (long long)node;
     }
 
-    ((void (*)(long long a1, char* a2, long long a3, unsigned short a4))sub_1404ed3f0)((long long)self, (char*)node, query->navMesh, query->triangle);
+    ((void (*)(long long a1, char* a2, long long a3, unsigned short a4))NavMeshSearchFlee_SetNodeData)((long long)self, (char*)node, query->navMesh, query->triangle);
 
     if ((((Struct_1404ecf40_goalRef*)(*goalRef))->unk82 & 2) == 0) {
         unsigned int* navInfo = (unsigned int*)self->currentRequest;  // src: GUESS (low)

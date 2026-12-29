@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_140b15190_world) == 0x30, "Struct_140b15190_world la
 }
 
 extern "C" const __m128* hkpCharacterProxy_GetVelocityAddress(void* characterProxy);  // 140b9ddd0: the proxy's linear velocity  // src: GUESS (medium)
-extern "C" const __m128* sub_140acaea0(Struct_140b15190_context* context);  // the up direction of the character's world  // src: GUESS (medium)
-extern "C" const Struct_140b15190_world* sub_140acae70(Struct_140b15190_context* context);  // the character's physics world  // src: GUESS (medium)
+extern "C" const __m128* hkbContext_getWorldUpWS(Struct_140b15190_context* context);  // 140acaea0: the up direction of the character's world  // src: GUESS (medium)
+extern "C" const Struct_140b15190_world* hkbContext_getWorld(Struct_140b15190_context* context);  // 140acae70: the character's physics world  // src: GUESS (medium)
 
 extern "C" void sub_140b15190(hkbProxyModifier* self /* src: GUESS (high) */, Struct_140b15190_context* context /* src: GUESS (high) */,
                               const Struct_140b15190_qsTransform* worldFromModel /* src: GUESS (high) */, __m128* velocity /* src: GUESS (high) */) {
@@ -51,12 +51,12 @@ extern "C" void sub_140b15190(hkbProxyModifier* self /* src: GUESS (high) */, St
     *velocity = _mm_add_ps(linearVelocity, *velocity);
 
     if (self->includeDownwardMomentum && !self->ignoreIncomingTranslation) {
-        const __m128 up = *sub_140acaea0(context);
+        const __m128 up = *hkbContext_getWorldUpWS(context);
         const float along = Dot3(up, *hkpCharacterProxy_GetVelocityAddress(self->characterProxy));
         const float downward = along < 0.0f ? along : 0.0f;  // minss: 0 also for a NaN
         *velocity = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(downward), up), *velocity);
     }
 
     const float timestep = self->timestep;
-    *velocity = _mm_add_ps(_mm_mul_ps(sub_140acae70(context)->gravity, _mm_set1_ps(timestep)), *velocity);
+    *velocity = _mm_add_ps(_mm_mul_ps(hkbContext_getWorld(context)->gravity, _mm_set1_ps(timestep)), *velocity);
 }

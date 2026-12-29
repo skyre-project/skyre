@@ -420,7 +420,7 @@ struct Struct_1403707a0_knowledge {
 };
 static_assert(sizeof(Struct_1403707a0_knowledge) == 0x10, "Struct_1403707a0_knowledge layout");
 }
-extern "C" bool sub_14018ff80(void* handle, void* actor);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* actor);  // 14018ff80
 extern "C" clib::BSReadWriteLock* sub_140704c30(AIProcess* process);
 extern "C" char* AIProcess_QKnowledgeArray(void* process);  // 140704c50
 extern "C" void ActorKnowledge_ReleaseDetectionState(ActorKnowledge* knowledge);  // 1407c4090
@@ -438,7 +438,7 @@ __forceinline void ForgetDetection(AIProcess* process) {
 
 __forceinline void ForgetDetection(unsigned int handle) {
     refhandle::ReferencePointer reference;
-    sub_14018ff80(&handle, &reference.object);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &reference.object);
     Actor* actor = static_cast<Actor*>(reference.object);
     if (actor && actor->currentProcess && actor->currentProcess->high)
         ForgetDetection(actor->currentProcess);
@@ -493,7 +493,7 @@ struct DummyEH {
 }
 extern "C" unsigned int Script_GetProcessScripts();  // 1403463a0
 extern "C" void Script_SetProcessScripts(unsigned char enable);  // 140346390
-extern "C" unsigned char sub_1409daf60(SkyrimVM* settings);
+extern "C" unsigned char SkyrimVM_IsFrozen(SkyrimVM* settings);  // 1409daf60
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
@@ -2259,7 +2259,7 @@ char Script::ToggleScriptsFunction() {
     char processScriptsState = Script_GetProcessScripts();  // src: GUESS (medium) current process-scripts state, inverted when set
     Script_SetProcessScripts(processScriptsState == 0);
     SkyrimVM* settingsObj = GameVM_pInstance;  // src: GUESS (low) global whose flag is toggled
-    unsigned char newFlag = sub_1409daf60(settingsObj) == 0;  // src: GUESS (low) inverted current flag
+    unsigned char newFlag = SkyrimVM_IsFrozen(settingsObj) == 0;  // src: GUESS (low) inverted current flag
     settingsObj->Freeze(newFlag);
     ConsoleLog* logger = (ConsoleLog*)(*(void**)&g_pConsoleLog);  // src: GUESS (medium) log sink passed to the printf-style call
     char processScriptsOn = Script_GetProcessScripts();  // src: GUESS (medium) state re-read for the message

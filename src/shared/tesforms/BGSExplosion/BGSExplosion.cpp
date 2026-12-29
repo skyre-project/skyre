@@ -103,7 +103,7 @@ struct Struct_140261490_obj {
 static_assert(sizeof(Struct_140261490_obj) == 0x28, "Struct_140261490_obj layout");
 }
 extern "C" TESModel* TESModel_ctor(void** self);  // 1401ea8e0
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void TESEnchantableForm_ctor(void* self);  // 1401e1e30
 extern "C" char* TESImageSpaceModifiableForm_ctor(char* a);  // 1401e8630
 extern "C" char DAT_1417e1430[];
@@ -199,7 +199,7 @@ extern "C" int DAT_14331c600;
 extern "C" char DAT_1420cedf4;
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" NiAVObject* NiObject_Clone_dc920(void* self, void* x);  // 140edc920
 extern "C" int BSModelDB_Demand_c92c0(char* modelDb, char** outOwner, long long lookupParam);  // 140fc92c0
@@ -231,7 +231,7 @@ BGSExplosion* BGSExplosion::Construct() {
     SKD_FN(140260870);
     this->TESBoundObject::Construct();
     *(void**)&static_cast<TESFullName&>(*this) = TESFullName_vftable;
-    sub_14020d030(&this->fullName);
+    BGSLocalizedString_ctor(&this->fullName);
     TESModel_ctor((void**)&static_cast<TESModel&>(*this));
     TESEnchantableForm_ctor(&static_cast<TESEnchantableForm&>(*this));
     *(void**)&static_cast<BGSPreloadable&>(*this) = BGSPreloadable_vftable;
@@ -494,7 +494,7 @@ void* BGSExplosion::Clone3D(TESObjectREFR* a2, unsigned long long a3) {
             ((Struct_140261140_blob*)blob)->unk68 = 0x3F800000;
             v2 = NiObject_Clone_dc920(sploadedArt, blob);
             BSTArrayBase_ClearAndDeallocate((char*)&((Struct_140261140_blob*)blob)->unk38[0]);
-            sub_14020ade0((char*)&((Struct_140261140_blob*)blob)->unk08[0]);
+            NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&((Struct_140261140_blob*)blob)->unk08[0]);
             v5 = sploadedArt;
         }
         if (v5) {

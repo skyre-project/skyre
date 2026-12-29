@@ -54,7 +54,7 @@ struct RefGuard {
     }
 };
 }
-extern "C" bool sub_1409d1ad0(void* a, void* b);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* a, void* b);  // 1409d1ad0
 extern "C" bool SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650
@@ -131,14 +131,14 @@ done:
 
 // sub_140a443e0  name: SkyrimScript::`anonymous namespace'::ResetFunctor::Save  // src: LE_MAP (order: between 140a44130 and 140a446e0, callees or strings agree)
 // sub_140a443e0: short-circuit check: sub_1409b2680(a1,a2), then sub_1409d1ad0(a2,a1+0x10) and sub_1409d1ad0(a2,a1+0x14).
-bool SkyrimScript___A0xa72c052e__ResetFunctor::sub_140a443e0(void* other /* src: GUESS (low) */) {
+bool SkyrimScript___A0xa72c052e__ResetFunctor::Save(void* other /* src: GUESS (low) */) {
     SKD_FN(140a443e0);
     // Each check short-circuits: any failure returns false immediately.
     if (!((SkyrimScript__DelayFunctor*)this)->Save(other))
         return false;
-    if (!sub_1409d1ad0(other, &this->objectToResetHandle[0]))
+    if (!SkyrimScript_SaveObjectReferenceHandle(other, &this->objectToResetHandle[0]))
         return false;
-    if (!sub_1409d1ad0(other, &this->targetObjectHandle[0]))
+    if (!SkyrimScript_SaveObjectReferenceHandle(other, &this->targetObjectHandle[0]))
         return false;
     return true;
 }

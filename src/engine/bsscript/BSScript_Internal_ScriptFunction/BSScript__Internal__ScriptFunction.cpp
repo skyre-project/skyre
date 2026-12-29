@@ -246,7 +246,7 @@ long long BSScript__Internal__ScriptFunction::InitializeLocalVariables(long long
 
 // sub_1414e5520  name: BSScript::Internal::ScriptFunction::Call  // src: FO4_PDB (BSScript::Internal::ScriptFunction::Call, vtable sim 0.88)
 // sub_1414e5520: validates *target (non-null, dword at +0x58 nonzero), returns 1 if flag, else 3 - (sub_1414ba260 != 0), 4 on invalid.
-int BSScript__Internal__ScriptFunction::sub_1414e5520(BSScript__Internal__ScriptFunction** target /* src: GUESS (medium) */, SkyrimScript__Logger* unusedArg3 /* src: GUESS (low) */, void* other /* src: GUESS (low) */, char flag /* src: GUESS (medium) */) {
+int BSScript__Internal__ScriptFunction::Call_e5520(BSScript__Internal__ScriptFunction** target /* src: GUESS (medium) */, SkyrimScript__Logger* unusedArg3 /* src: GUESS (low) */, void* other /* src: GUESS (low) */, char flag /* src: GUESS (medium) */) {
     SKD_FN(1414e5520);
     try {
         BSScript__Internal__ScriptFunction* func = *target;  // src: GUESS (medium)

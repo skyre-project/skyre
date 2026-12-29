@@ -44,7 +44,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" long long TESFile_ReadUInt32_46260(TESFile* file, unsigned* out);  // 140146260
-extern "C" void sub_1401e12f0(void* a, TESFile* b);
+extern "C" void TESDescription_LoadDescriptionData(void* a, TESFile* b);  // 1401e12f0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -190,7 +190,7 @@ bool BGSCollisionLayer::Load(TESFile* mod) {
                 this->LoadVMData(mod);
                 break;
             case 0x43534544:  // 'DESC'
-                ::sub_1401e12f0(this ? (&static_cast<TESDescription&>(*this)) : nullptr, mod);
+                ::TESDescription_LoadDescriptionData(this ? (&static_cast<TESDescription&>(*this)) : nullptr, mod);
                 break;
             case 0x4D414E42:  // 'BNAM'
                 TESFile_ReadUInt32_46260(mod, &this->collisionIdx);

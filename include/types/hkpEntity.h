@@ -80,7 +80,7 @@ struct hkpEntity : public hkpWorldObject {
     unsigned char _pad_2C4[0xC];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* sub_140b4ad60(bhkObstacleDeactivationListener* val); // sub_140b4ad60
+    SKD_METHOD void* addContactListener(bhkObstacleDeactivationListener* val); // sub_140b4ad60
     SKD_METHOD void AddContactListener(void* v);        // sub_140b4aea0
     SKD_METHOD void RemoveContactListener(long long a2); // sub_140b4af40
     SKD_METHOD void Activate();                         // sub_140b4aff0

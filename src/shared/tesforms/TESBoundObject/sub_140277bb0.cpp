@@ -73,7 +73,7 @@ extern "C" char DAT_142079514[];
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
 extern "C" __declspec(dllimport) int strcat_s(char*, unsigned long long, const char*);
 
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -150,7 +150,7 @@ extern "C" BSFadeNode* sub_140277bb0(TESForm* form /* src: GUESS (high) */, Opaq
         NiObjectNET_SetName((char*)result, editorIdStr);
         BSFixedString_Release((char**)&editorIdBuf);
         BSTArrayBase_ClearAndDeallocate((char*)&cloneMap->unk30);
-        sub_14020ade0((char*)cloneMap);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)cloneMap);
         rc = spmodel;
     }
     if (rc && _InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)

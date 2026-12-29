@@ -93,7 +93,7 @@ struct Struct_1407dbe30_self {
 static_assert(sizeof(Struct_1407dbe30_self) == 0xB8, "Struct_1407dbe30_self layout");
 }
 
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" NiNode* Actor_GetClosestBone(void* a1, float* a2, float* a3);  // 140697030
 extern "C" char* TESObjectREFR_FindReferenceFor3D(char* node);  // 1402eece0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
@@ -131,7 +131,7 @@ extern "C" void sub_1407dbe30(Struct_1407dbe30_self* self /* src: GUESS (high) *
             continue;
         if (((Struct_1407dbe30_byteOff*)((char*)(tab((Struct_1407dbe30_tab_self*)self)) + byteOff))->unk1C < appTimer) {
             Actor* target = 0;  // src: GUESS (medium) object resolved from handle [retyped target -> Actor: GUESS (confidence: medium), read off the code]
-            sub_14018ff80((unsigned*)(tab((Struct_1407dbe30_tab_self*)self) + byteOff + 0x18), (char**)&target);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)(tab((Struct_1407dbe30_tab_self*)self) + byteOff + 0x18), (char**)&target);
             ((Struct_1407dbe30_byteOff*)((char*)(tab((Struct_1407dbe30_tab_self*)self)) + byteOff))->unk18 = BSUntypedPointerHandle_16_10_hNull;
             if (target) {
                 if (!target->ShouldBeRagdolled() && !(target->actorState1.lifeState & 0x3c000))
@@ -144,7 +144,7 @@ extern "C" void sub_1407dbe30(Struct_1407dbe30_self* self /* src: GUESS (high) *
             continue;
 
         Actor* target = 0;  // src: GUESS (medium) object resolved from handle
-        sub_14018ff80((unsigned*)(tab((Struct_1407dbe30_tab_self*)self) + byteOff + 0x18), (char**)&target);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)(tab((Struct_1407dbe30_tab_self*)self) + byteOff + 0x18), (char**)&target);
         if (target) {
             Struct_1407dbe30_entry* entry = (Struct_1407dbe30_entry*)(tab((Struct_1407dbe30_tab_self*)self) + byteOff);  // src: GUESS (medium) pending impulse entry
             NiNode* hitObj = Actor_GetClosestBone(target, (float*)entry, &entry->unk0C);  // src: GUESS (low) hit object

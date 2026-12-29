@@ -42,7 +42,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" char* Scaleform_Render_Text_DocView_CreateHighlighterManager(void* a);  // 140e48c80
 extern "C" bool GFxTextHighlighter_FreeHighlighter(BSScaleformLoadedMovieRecord* a, int b);  // 140e76d50
-extern "C" long long sub_140e3e8c0(void* self, void* a);
+extern "C" long long GFxTextParagraph_TextBuffer_Free(void* self, void* a);  // 140e3e8c0
 extern "C" void DestroyEntryArray(void* v);  // 140e3b6a0
 extern "C" void EmptyFunction_3b7a0(void*);  // 140e3b7a0
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
@@ -60,7 +60,7 @@ extern "C" GVClass_141a3f438* sub_140e50b50(GVClass_141a3f438* self /* src: GUES
         cursor++;
         --remaining;
     } while (remaining);
-    sub_140e3e8c0(&self->unk28, (self->unk20));
+    GFxTextParagraph_TextBuffer_Free(&self->unk28, (self->unk20));
     DestroyEntryArray(&((Struct_140e50b50_self_2*)self)->unk48);
     GFxTextParagraphFormat* childObj = (GFxTextParagraphFormat*)self->unk40;  // src: GUESS (medium)
     if (childObj) {

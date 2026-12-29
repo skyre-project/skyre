@@ -35,7 +35,7 @@ extern volatile unsigned DAT_1421a4270;  // free list tail
 extern char DAT_1421a4280[];  // handle entries {u32 bits; ptr at +8}
 void BSReadWriteLock_LockForWrite(void*);
 void BSReadWriteLock_UnlockForWrite(void*);
-void sub_14017bdc0(void*, void*);
+void NiPointer_BSHandleRefObject_assign(void*, void*);
 }
 
 namespace {
@@ -73,7 +73,7 @@ extern "C" unsigned* sub_1405c8a80(unsigned* out /* src: GUESS (high) */, TESObj
             bits = age | (bits & 0xfc0fffff) | 0x4000000;
             Bits(slot) = bits;
             *out = g_BSPointerHandleManager_GetHandle_int | (bits & 0x3f00000);
-            ::sub_14017bdc0((char*)&((Struct_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[slot].unk08, &(((Struct_1405c8a80_a0*)ref)->unk20));
+            ::NiPointer_BSHandleRefObject_assign((char*)&((Struct_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[slot].unk08, &(((Struct_1405c8a80_a0*)ref)->unk20));
             unsigned head = g_BSPointerHandleManager_GetHandle_int;  // src: GUESS (low)
             *(volatile unsigned*)&ref->_refCount &= 0x3ff;
             *(volatile unsigned*)&ref->_refCount |= (head << 11) | 0x400;

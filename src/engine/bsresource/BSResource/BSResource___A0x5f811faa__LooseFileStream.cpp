@@ -135,7 +135,7 @@ extern "C" int BSResource_LooseFileLocation_CreateAsyncStreamFromNames(void* han
 extern "C" char BSFixedString_write(void* out, const char* s);  // 140eb1120
 extern "C" int BSResource_LooseFileStreamBase_OpenFile(void* self, bool a, bool b);  // 140ed6b20
 extern "C" int BSSystemFile_DoGetSize(void* base, void* outSize);  // 140ec0710
-extern "C" void* sub_140edb9b0(unsigned bytes);
+extern "C" void* BSResource_ReadBuffer_Allocate(unsigned bytes);  // 140edb9b0
 namespace {
 // held-pointer form of the alloc-tag scope: retail keeps the TLS slot address in a register for both scopes
 struct TagP {
@@ -290,7 +290,7 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Open() {
                 unsigned long long bufSize;  // src: GUESS (medium)
                 Hdr* hdr;  // src: GUESS (medium)
                 if (!(self->unk10 & 4) ||
-                    (bufSize = ((BSResource__StreamBase*)self)->totalSize, (hdr = (Hdr*)sub_140edb9b0(bufSize + 0x40)) == 0)) {
+                    (bufSize = ((BSResource__StreamBase*)self)->totalSize, (hdr = (Hdr*)BSResource_ReadBuffer_Allocate(bufSize + 0x40)) == 0)) {
                     TagP innerTag(tagSlot, 0xA);  // src: GUESS (medium)
                     Struct_140ed5e60_handle* handle = (Struct_140ed5e60_handle*)(*(void**)&this->unk18.data);  // src: GUESS (medium)
                     bufSize = ((unsigned int (*)(void*))(*(const BSResource__Location_vtbl**)handle)->DoQBufferHint)(handle);  // class: RECORDED (memory, call not seen)

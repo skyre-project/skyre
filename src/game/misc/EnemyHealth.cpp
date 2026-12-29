@@ -58,7 +58,7 @@ extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
 extern "C" float Actor_GetActorValuePercentage(char* self, unsigned int a2);  // 140679a00
 extern "C" void sub_14075d520(PlayerCharacter* self, bool a2);
-extern "C" long long sub_140909030(char* a1, double a2);
+extern "C" long long GFxValue_SetNumber(char* a1, double a2);  // 140909030
 extern "C" void EnemyHealth_SetPercent(EnemyHealth* a1);  // 140939320
 extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf5500
 extern "C" char GFxValue_ObjectInterface_GotoAndPlay_f5dc0(void** a1, void* a2, int a3, unsigned char a4);  // 140cf5dc0
@@ -175,7 +175,7 @@ struct NumberArgument {
     char value[sizeof(gfx::PlayerValue)];  // an array of one GFxValue
     __forceinline explicit NumberArgument(double number) {
         EHVectorConstructorIterator(value, sizeof(value), 1, (void (*)(void*))GFxValue_ctor_75550, (void (*)(void*))GFxValue_Release);
-        sub_140909030(value, number);
+        GFxValue_SetNumber(value, number);
     }
     __forceinline ~NumberArgument() { CRT_EHVectorDestructorIterator(value, sizeof(value), 1, (void (*)(void*))GFxValue_Release); }
 };

@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140d3a7d0_child) == 0x98, "Struct_140d3a7d0_child la
 }
 extern "C" long long GFxDisplayContext_PopMask(GFxDisplayContext* ctx);  // 140df09b0
 extern "C" void GFxMatrix2D_SetIdentity(void* out);  // 140d03aa0
-extern "C" unsigned char sub_140d35f00(char* node, int arg);
+extern "C" unsigned char GFxASCharacter_IsUsedAsMask(char* node, int arg);  // 140d35f00
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* node, void* out);  // 140d35960
 extern "C" long long GFxDisplayContext_PushAndDrawMask(char* ctx, char* child);  // 140df0e00
 extern "C" char DAT_1420cce50[];
@@ -88,7 +88,7 @@ extern "C" void sub_140d3a7d0(GFxDisplayList* a1, GFxDisplayContext* a2) {
                             Cxf v22;
                             GFxMatrix2D_SetIdentity(&v22);
                             void* sel;
-                            if (sub_140d35f00(node, 0) || a2->Is3D) {
+                            if (GFxASCharacter_IsUsedAsMask(node, 0) || a2->Is3D) {
                                 sel = g_MapMenu_GetVisibleRect_vector;
                             } else {
                                 GFxCharacter_GetWorldMatrix_35960(node, &v22);

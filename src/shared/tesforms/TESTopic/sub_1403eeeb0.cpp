@@ -12,7 +12,7 @@
 
 extern "C" unsigned char sub_1403f0ab0(char* a);
 extern "C" unsigned int ListNode_CountNonNullItems(void* a);  // 1403f0ad0
-extern "C" void sub_1405ec640(DialogueItem* self);
+extern "C" void DialogueItem_dtor(DialogueItem* self);  // 1405ec640
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
@@ -64,7 +64,7 @@ extern "C" unsigned int sub_1403eeeb0(Actor* ctxA /* src: GUESS (low) */, Actor*
         while (!sub_1403f0ab0((char*)list)) {
             DialogueItem* item = (DialogueItem*)(list->item);
             if (item) {
-                sub_1405ec640(item);
+                DialogueItem_dtor(item);
                 operator_delete_sized(item, 0x48);
             }
             ListNode* next = list->next;

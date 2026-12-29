@@ -33,7 +33,7 @@ struct Struct_1404e6330_node {
 static_assert(sizeof(Struct_1404e6330_node) == 0x58, "Struct_1404e6330_node layout");
 }
 
-extern "C" bool sub_1404e6460(AStarSearch* param_1);
+extern "C" bool AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStep(AStarSearch* param_1);  // 1404e6460
 
 extern "C" long long sub_1404e6330(TeleportDoorSearch* taskPool /* src: GUESS (medium) */) {
     AStarSearch* const self_ = taskPool;
@@ -68,7 +68,7 @@ LABEL_9:
     pollCount = 0;
     self_->bestNodeSoFar = (long long)node;
     do {
-        done = sub_1404e6460(taskPool);
+        done = AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStep(taskPool);
         // Throttle: yield briefly every 50 polls when the flag at +0x148 is set.
         if (self_->isRunningInTasklet) {
             if (++pollCount == 0x32) {

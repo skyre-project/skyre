@@ -335,7 +335,7 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" char sub_141064b30(bhkCharacterController* a1, unsigned a2, long long a3);
-extern "C" void sub_141067390(char* a1, char* a2);
+extern "C" void bhkCharacterController_Init(char* a1, char* a2);  // 141067390
 extern "C" long long bhkSerializable_SetReferencedObject(void* self, long long v);  // 1410829c0
 extern "C" void sub_140cde330(char* mm, void* ptr, bool aligned);
 extern "C" void* vtbl_141827120[];
@@ -1040,7 +1040,7 @@ char bhkCharRigidBodyController::ConsiderCollisionEntryForSlope(hkpWorld* world 
 // sub_14109a720: initializes a rigid body for a physics object and registers it with the world
 char bhkCharRigidBodyController::Initialize(char* a2) {
     SKD_FN(14109a720);
-    ::sub_141067390((char*)this, a2);
+    ::bhkCharacterController_Init((char*)this, a2);
 
     int idx = this->currentShapeIndex;
     RefObj* raw = (idx < 2 ? NiPtr(((RefObj**)this->shapes)[idx]) : NiPtr(nullptr)).p;

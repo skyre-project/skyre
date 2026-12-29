@@ -159,7 +159,7 @@ static_assert(sizeof(Struct_1408c44d0_ref) == 0x8, "Struct_1408c44d0_ref layout"
 extern "C" void CombatPath_Update(void* s /* src: GUESS (low) */);  // 1408d8da0
 extern "C" bool CombatBehavior_CheckTargetChanged(void* target /* src: GUESS (medium) passed the ref */);  // 14086d700
 extern "C" unsigned int DAT_14369a278;
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1419644d0[];
@@ -335,7 +335,7 @@ char CombatBehaviorStrafe::Update() {
 long long CombatBehaviorStrafe::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
     SKD_FN(1408c4550);
     volatile long** smartPtr /* src: GUESS (medium) */ = (volatile long**)this;
-    long long newObj = (long long)sub_140855090(stream);  // src: GUESS (low)
+    long long newObj = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (low)
     volatile long* oldObj = *smartPtr;  // src: GUESS (medium)
     if (oldObj != (volatile long*)newObj) {
         // Take a reference on the new object before dropping the old one.

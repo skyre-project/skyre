@@ -260,7 +260,7 @@ struct MovementControllerNPC_140794e70 : Base0, Base120, Base128, Base130, Base1
 extern "C" char DAT_143350f88[];
 struct IMovementInterface;
 extern "C" bool MovementControllerAI_ActivateSet(MovementControllerAI* self, void* arg);  // 141214580
-extern "C" bool sub_1411d69f0(IMovementInterface* self);
+extern "C" bool IMovementState_CanStrafe(IMovementInterface* self);  // 1411d69f0
 extern "C" long long DAT_1432423a0;
 extern "C" void* DAT_143242390;
 extern "C" void* DAT_143242388;
@@ -285,8 +285,8 @@ extern "C" long long MovementControllerNPC_DoSetKeepOffsetFromActor(MovementCont
 extern "C" long long MovementControllerNPC_DoSetMotionDrivenHorseControls(MovementControllerNPC* a1);  // 1407985d0
 extern "C" long long sub_1406a98a0(void* p1, MovementMessageMovementTypeChange* p2);
 extern "C" int Actor_GetDesiredProcessLevel(void*);  // 140688e40
-extern "C" unsigned char sub_141216030(void* p, void* a2, void* a3);
-extern "C" bool sub_1412160b0(void* obj, void* arg);
+extern "C" unsigned char FindArbiterByNameFunctor_16030(void* p, void* a2, void* a3);  // 141216030
+extern "C" bool FindAgentByNameFunctor_160b0(void* obj, void* arg);  // 1412160b0
 namespace {
 // Struct_1407968e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407968e0_a1 {
@@ -322,7 +322,7 @@ long long MovementControllerNPC::DoSetMotionDrivenLand() {
     long long status = MovementControllerAI_ActivateSet((MovementControllerAI*)this, (void*)ActiveSetForMotionDrivenActorDes_pInstance);  // src: GUESS (low)
     if ((char)status) {
         IMovementState* target = (IMovementState*)(((void* (*)(void*))(*(MovementControllerNPC_vtbl**)(this))->QCurrentState)(this));  // src: GUESS (low)
-        bool driven = sub_1411d69f0(target);  // src: GUESS (low)
+        bool driven = IMovementState_CanStrafe(target);  // src: GUESS (low)
         if ((int)this->movementType != 0xE) {
             status = ((long long (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(this))->GetInterface_3)(this, IMovementSetTranslationControllerType_TypeString);  // class: GUESS (confidence: medium) (read, not recorded)
             if (status)
@@ -375,7 +375,7 @@ long long MovementControllerNPC::DoSetMotionDrivenHorseControls() {
     long long ret = ((long long (*)(MovementControllerAI*, void*))MovementControllerAI_ActivateSet)((MovementControllerAI*)this, *(void**)g_Main_Shutdown_ptr_6);  // src: GUESS (low)
     if ((char)ret) {
         IMovementState* stateObj = (IMovementState*)(((void* (*)(void*))(*(MovementControllerNPC_vtbl**)(this))->QCurrentState)(this));  // src: GUESS (low)
-        sub_1411d69f0(stateObj);  // MovementControllerNPC_QueryAndValidate
+        IMovementState_CanStrafe(stateObj);  // MovementControllerNPC_QueryAndValidate
         ret = ((long long (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(this))->GetInterface_3)(this, IMovementSetTranslationControllerType_TypeString);
         if (ret) {
             ret = ((long long (*)(long long, int))(*(const IMovementSetTranslationControllerType_vtbl**)ret)->SetTranslationControllerType)(ret, 2);
@@ -428,7 +428,7 @@ long long MovementControllerNPC::DoSetStaticPathing() {
     long long handled = ((long long (*)(MovementControllerAI* movementAI /* src: GUESS (low) */, void* pathData /* src: GUESS (low) */))MovementControllerAI_ActivateSet)((MovementControllerAI*)this, g_Main_Shutdown_ptr_2);  // src: GUESS (medium)
     if ((char)handled) {
         IMovementState* component = (IMovementState*)(((long long (*)(void*))(*(MovementControllerNPC_vtbl**)(this))->QCurrentState)(this));  // src: GUESS (low)
-        handled = sub_1411d69f0(component);  // src: GUESS (low)
+        handled = IMovementState_CanStrafe(component);  // src: GUESS (low)
         unsigned char flagResult = handled;  // src: GUESS (low)
         if (this->movementType != 0xe) {
             handled = ((long long (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(this))->GetInterface_3)(this, IMovementSetTranslationControllerType_TypeString);
@@ -534,7 +534,7 @@ bool MovementControllerNPC::FindMatchingEntry(void* key /* src: GUESS (low) */, 
             // Flag at 0x10 selects an indirect (heap) array instead of inline storage.
             if (this->arbiterCapacity >= 0)
                 entries = *(unsigned long long**)entries;
-            if (sub_141216030((void*)(entries[scanIndex] & ~1ULL), key, resultRef))
+            if (FindArbiterByNameFunctor_16030((void*)(entries[scanIndex] & ~1ULL), key, resultRef))
                 matchIndex = scanIndex;
             scanIndex++;
             if (scanIndex >= entryCount)

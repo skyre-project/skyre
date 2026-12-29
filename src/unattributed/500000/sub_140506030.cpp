@@ -90,7 +90,7 @@ struct Struct_140506030_self {
 static_assert(sizeof(Struct_140506030_self) == 0x20, "Struct_140506030_self layout");
 }
 
-extern "C" void sub_140509820(char* base, char* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push(char* base, char* val, unsigned int param3);  // 140509820
 extern "C" char DAT_1420b3328[];
 extern "C" char* DAT_1431eeb80;
 
@@ -160,7 +160,7 @@ extern "C" long long sub_140506030(Struct_140506030_self* self /* src: GUESS (me
             if (rcVal == 0x30000001u)
                 break;
         }
-        sub_140509820((char*)&mgr->unk1F8, (char*)entry, mgr->unk228 + 1);
+        BSResource_EntryQueue_Push((char*)&mgr->unk1F8, (char*)entry, mgr->unk228 + 1);
     LABEL_18:;
     }
     return 0;

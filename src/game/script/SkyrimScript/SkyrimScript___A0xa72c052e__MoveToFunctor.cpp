@@ -53,7 +53,7 @@ struct RefRelease {
 };
 }
 struct Stream;
-extern "C" char sub_1409d1ad0(void* a, void* b);
+extern "C" char SkyrimScript_SaveObjectReferenceHandle(void* a, void* b);  // 1409d1ad0
 extern "C" int BinaryWriter_WriteFloat(void* a, float f);  // 140a29800
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
 extern "C" char SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
@@ -133,12 +133,12 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToFunctor::DelayedMoveTo(uns
 
 // sub_140a41fe0  name: SkyrimScript::`anonymous namespace'::MoveToFunctor::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 7 of 13 other sourced functions in this slot have the name)
 // sub_140a41fe0: validates a1 fields against a2 via callees, then writes two bool bytes to stream a2.
-char SkyrimScript___A0xa72c052e__MoveToFunctor::sub_140a41fe0(void* stream /* src: GUESS (medium) */) {
+char SkyrimScript___A0xa72c052e__MoveToFunctor::Save(void* stream /* src: GUESS (medium) */) {
     SKD_FN(140a41fe0);
     SkyrimScript___A0xa72c052e__MoveToFunctor* settingsData = this;  // src: GUESS (medium)
     SaveStorageWrapper* streamBase = (SaveStorageWrapper*)stream;  // src: GUESS (medium)
     bool flag;  // src: GUESS (low)
-    if (!((SkyrimScript__DelayFunctor*)this)->Save(stream) || !sub_1409d1ad0(stream, &settingsData->sourceHandle[0]) || !sub_1409d1ad0(stream, &settingsData->targetHandle[0]) || BinaryWriter_WriteFloat(stream, this->xOffset) || BinaryWriter_WriteFloat(stream, this->yOffset) || BinaryWriter_WriteFloat(stream, this->zOffset) || BinaryWriter_WriteFloat(stream, this->angleOffset.x) || BinaryWriter_WriteFloat(stream, this->angleOffset.y) || BinaryWriter_WriteFloat(stream, this->angleOffset.z))
+    if (!((SkyrimScript__DelayFunctor*)this)->Save(stream) || !SkyrimScript_SaveObjectReferenceHandle(stream, &settingsData->sourceHandle[0]) || !SkyrimScript_SaveObjectReferenceHandle(stream, &settingsData->targetHandle[0]) || BinaryWriter_WriteFloat(stream, this->xOffset) || BinaryWriter_WriteFloat(stream, this->yOffset) || BinaryWriter_WriteFloat(stream, this->zOffset) || BinaryWriter_WriteFloat(stream, this->angleOffset.x) || BinaryWriter_WriteFloat(stream, this->angleOffset.y) || BinaryWriter_WriteFloat(stream, this->angleOffset.z))
         return 0;
     flag = this->matchRotation != 0;
     if (streamBase->useStreamBuffer && streamBase->streamBuffer) {

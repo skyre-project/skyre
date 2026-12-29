@@ -196,7 +196,7 @@ struct Struct_14086b240_entry_el {
 };
 }
 extern "C" void* DAT_1431df300;
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -204,7 +204,7 @@ extern "C" float DAT_1417ed6a0;
 extern "C" VATS* DAT_1431a5720;
 #pragma pack(push, 1)
 #pragma pack(pop)
-extern "C" float sub_140866600(Actor* a, char* b, char flag, char* c);
+extern "C" float CombatUtilities_GetDistanceBetweenFacingActors(Actor* a, char* b, char flag, char* c);  // 140866600
 extern "C" char DAT_141b5be28[];
 #pragma comment(linker, "/alternatename:sub_1406797a0_ret=Actor_GetLevel")
 extern "C" unsigned int Actor_CalculateLOS_a2830(char* a, char* b, float c);  // 1406a2830
@@ -280,9 +280,9 @@ struct Struct_1406b3360_list {
 };
 }
 extern "C" float sub_1406874a0(long long);
-extern "C" float sub_1408669a0(Actor* p1, Actor* p2);
-extern "C" bool sub_14086b1b0(char* p);
-extern "C" void sub_14086aca0(Actor* self, char* obj, int* pi, float* pf, void* extra);
+extern "C" float CombatUtilities_GetAttackerTargetExtents(Actor* p1, Actor* p2);  // 1408669a0
+extern "C" bool CombatUtilities_IsOffensiveItem(char* p);  // 14086b1b0
+extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, char* obj, int* pi, float* pf, void* extra);  // 14086aca0
 namespace {
 // Struct_140866220_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140866220_holder {
@@ -294,7 +294,7 @@ static_assert(sizeof(Struct_140866220_holder) == 0x10, "Struct_140866220_holder 
 }
 extern "C" void* DAT_1421a0598;
 extern "C" char DAT_143254bc0[];
-extern "C" void* bhkWorld_GetGravity(void*);
+extern "C" void* bhkWorld_GetGravity(void*);  // 141049b50
 
 // sub_140866260  name: CombatUtilities::GetFacingTarget  // src: LE_MAP (order: between 140865ce0 and 140866880, callees or strings agree)
 // static
@@ -305,13 +305,13 @@ Actor* CombatUtilities::GetFacingTarget(Actor* self, float maxDist, BGSAttackDat
     RefGuard_140866260 curTargetRef;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetHandle, &curTargetRef.p);  // src: GUESS (low)
 
-    if (sub_140285a30(self)) {
+    if (Actor_IsOnHorse(self)) {
         maxDist = fMountedAttackRange_Combat;
     }
 
     Actor* combatTarget = (Actor*)(curTargetRef.p);  // src: GUESS (high)
     if (combatTarget) {
-        if (CombatUtilities::IsTargetWithinStrikeAngle(self, (TESObjectREFR*)combatTarget, (float*)&self->data.location, (float*)&combatTarget->data.location, (char*)arg3, (*(float*)&kFloat_1_copy10), nullptr, 1) && ((float (*)(Actor* a, Actor* b, char flag, char* c))::sub_140866600)(self, combatTarget, 1, nullptr) <= maxDist) {
+        if (CombatUtilities::IsTargetWithinStrikeAngle(self, (TESObjectREFR*)combatTarget, (float*)&self->data.location, (float*)&combatTarget->data.location, (char*)arg3, (*(float*)&kFloat_1_copy10), nullptr, 1) && ((float (*)(Actor* a, Actor* b, char flag, char* c))::CombatUtilities_GetDistanceBetweenFacingActors)(self, combatTarget, 1, nullptr) <= maxDist) {
             outTarget = (char*)combatTarget;
         }
     } else {
@@ -333,7 +333,7 @@ Actor* CombatUtilities::GetFacingTarget(Actor* self, float maxDist, BGSAttackDat
                     if ((unsigned int)(*(VATS**)&VATS_pInstance)->mode == 4 && candidate->IsDead(0)) {
                         // entryRef dtor releases candidate
                     } else {
-                        if (((char*)candidate) != ((char*)self) && (!candidate->IsDead(0) || ((char*)self) == (char*)g_pPlayer) && (void*)candidate->Get3D2() != nullptr && (!mountRef.p || mountRef.p != (char*)candidate) && ((float (*)(Actor* a, Actor* b, char flag, char* c))::sub_140866600)(self, candidate, 0, mountRef.p) <= maxDist) {
+                        if (((char*)candidate) != ((char*)self) && (!candidate->IsDead(0) || ((char*)self) == (char*)g_pPlayer) && (void*)candidate->Get3D2() != nullptr && (!mountRef.p || mountRef.p != (char*)candidate) && ((float (*)(Actor* a, Actor* b, char flag, char* c))::CombatUtilities_GetDistanceBetweenFacingActors)(self, candidate, 0, mountRef.p) <= maxDist) {
                             unsigned bits = 0x7F7FFFFF;
                             float val = *(float*)&bits;
                             if (CombatUtilities::IsTargetWithinStrikeAngle(self, (TESObjectREFR*)candidate, (float*)&self->data.location, (float*)&candidate->data.location, (char*)arg3, one, &val, 1) && val <= bestScore) {
@@ -350,7 +350,7 @@ Actor* CombatUtilities::GetFacingTarget(Actor* self, float maxDist, BGSAttackDat
 
         char* playerRef = (char*)g_pPlayer;  // src: GUESS (medium)
         if (((char*)self) != playerRef) {
-            float dist = ((float (*)(Actor* a, Actor* b, char flag, char* c))::sub_140866600)(self, (Actor*)playerRef, 0, nullptr);  // src: GUESS (medium)
+            float dist = ((float (*)(Actor* a, Actor* b, char flag, char* c))::CombatUtilities_GetDistanceBetweenFacingActors)(self, (Actor*)playerRef, 0, nullptr);  // src: GUESS (medium)
             unsigned bits = 0x7F7FFFFF;
             float playerScore = *(float*)&bits;  // src: GUESS (medium)
             PlayerCharacter* playerRef2 = g_pPlayer;  // src: GUESS (low)
@@ -392,7 +392,7 @@ bool CombatUtilities::IsTargetWithinStrikeAngle(Actor* self, TESObjectREFR* refC
     float offsetAngle = 0.0f;  // src: GUESS (medium)
     char* targetRef = nullptr;  // src: GUESS (medium)
 
-    if (((char*)self) == (char*)g_pPlayer && !sub_140285a30(self)) {
+    if (((char*)self) == (char*)g_pPlayer && !Actor_IsOnHorse(self)) {
         float playerOffset = 0.0f;  // src: GUESS (medium)
         int playerIdx = 0;  // src: GUESS (medium)
         PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (medium)
@@ -519,8 +519,8 @@ float CombatUtilities::CalculateAttackRange(Actor* self_14086b240, Actor* a2 /* 
     char** entryEnd;  // src: GUESS (medium) -- one past last entry
     Opaque_14086b240_candidate* candidate;  // src: GUESS (medium) -- object stored in entry
     char* proc;  // src: GUESS (medium) -- process re-read for the fallback check
-    int outInt;  // src: GUESS (low) -- out param of ::sub_14086aca0
-    float outFloat;  // src: GUESS (low) -- out param of ::sub_14086aca0
+    int outInt;  // src: GUESS (low) -- out param of ::CombatUtilities_CalculateItemRanges
+    float outFloat;  // src: GUESS (low) -- out param of ::CombatUtilities_CalculateItemRanges
     float scale;  // src: GUESS (medium) -- TESObjectREFR scale
     float bonus;  // src: GUESS (low) -- additive term
     if (!self_14086b240)
@@ -538,10 +538,10 @@ float CombatUtilities::CalculateAttackRange(Actor* self_14086b240, Actor* a2 /* 
         for (; entry != entryEnd; entry += 2) {
             candidate = (Opaque_14086b240_candidate*)*entry;
             if (candidate) {
-                if (sub_14086b1b0((char*)candidate)) {
+                if (CombatUtilities_IsOffensiveItem((char*)candidate)) {
                     outInt = 0;
                     outFloat = 0.0f;
-                    ::sub_14086aca0(self, (char*)candidate, &outInt, &outFloat, (void*)0);
+                    ::CombatUtilities_CalculateItemRanges(self, (char*)candidate, &outInt, &outFloat, (void*)0);
                     if (!(result > outFloat))
                         result = outFloat;
                 }
@@ -559,7 +559,7 @@ LABEL_12:
     }
 LABEL_16:
     if (result > 0.0f) {
-        bonus = ::sub_1408669a0(self, a2);
+        bonus = ::CombatUtilities_GetAttackerTargetExtents(self, a2);
         result = result + bonus;
     }
     return result;

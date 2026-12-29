@@ -142,14 +142,14 @@ struct Ref {
     }
 };
 }
-extern "C" unsigned char* sub_140b4b240(hkpEntity* self, uint8_t* out);
+extern "C" unsigned char* hkpEntity_isActive(hkpEntity* self, uint8_t* out);  // 140b4b240
 extern "C" char DAT_141823fe8[];
 extern "C" char DAT_141866678[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void bhkWorld_LockForWrite(void* p);
-extern "C" void bhkWorld_UnlockForWrite(void* p) throw(...);
-extern "C" void hkpWorld_addIslandActivationListener(ahkpWorld* b, void* a);
-extern "C" void sub_140b58e40(ahkpWorld* b, long long a) throw(...);
+extern "C" void bhkWorld_LockForWrite(void* p);  // 14104fce0
+extern "C" void bhkWorld_UnlockForWrite(void* p) throw(...);  // 14104fd00
+extern "C" void hkpWorld_addIslandActivationListener(ahkpWorld* b, void* a);  // 140b58fc0
+extern "C" void hkArray_pushBack_58e40(ahkpWorld* b, long long a) throw(...);  // 140b58e40
 namespace {
 struct Guard {
     char* obj;
@@ -162,8 +162,8 @@ struct Guard {
     }
 };
 }
-extern "C" void hkpWorld_removeContactListener(void*, FOIslandActivationListener*);
-extern "C" void hkpWorld_RemoveListener(void*, void*) throw(...);
+extern "C" void hkpWorld_removeContactListener(void*, FOIslandActivationListener*);  // 140b59020
+extern "C" void hkpWorld_RemoveListener(void*, void*) throw(...);  // 140b58ea0
 // 140b58ea0
 namespace {
 struct Scope {
@@ -355,7 +355,7 @@ void FOIslandActivationListener::entityAddedCallback(hkpWorldObject* self /* src
         char* ref;  // src: GUESS (medium) result of FindReferenceFor3D
         char* container;  // src: GUESS (low) userData object with vtable
         Struct_1403fd240_entry* entry;  // src: GUESS (low) walked list entry
-        if (*sub_140b4b240((hkpEntity*)self, (uint8_t*)&lookupResult)) {
+        if (*hkpEntity_isActive((hkpEntity*)self, (uint8_t*)&lookupResult)) {
             unsigned char state = ((hkpEntity*)self)->motion.type;  // src: GUESS (low) state byte at +0x160
             if ((((unsigned char)(state - 4)) & 0xFC) != 0 || state == 6)
                 ((void (*)(char* self, int x))HandleActiveDynamicEntity)((char*)self, 0);
@@ -414,7 +414,7 @@ void FOIslandActivationListener::entitySetMotionTypeCallback(void* a2) {
     (void)((void*)this);
     if (a2) {
         char lookupFlag;  // src: GUESS (low) out-param filled by sub_140b4b240
-        if (*sub_140b4b240((hkpEntity*)a2, (uint8_t*)&lookupFlag)) {
+        if (*hkpEntity_isActive((hkpEntity*)a2, (uint8_t*)&lookupFlag)) {
             unsigned char state = ((hkpEntity*)a2)->motion.type;  // src: GUESS (medium) state byte at +0x160
             // Values 4..7 are skipped, except 6 which still dispatches.
             if (((unsigned)(state - 4) & 0xFC) != 0 || state == 6) {
@@ -443,7 +443,7 @@ void FOIslandActivationListener::AddToWorld(ahkpWorld* owner /* src: GUESS (medi
     if (owner != 0) {
         Guard g((char*)owner);  // src: GUESS (medium) -- RAII scope for the +0x430 notify
         hkpWorld_addIslandActivationListener(owner, this);
-        sub_140b58e40(owner, (long long)(this ? (char*)&static_cast<hkpEntityListener&>(*this) : 0));
+        hkArray_pushBack_58e40(owner, (long long)(this ? (char*)&static_cast<hkpEntityListener&>(*this) : 0));
     }
 }
 

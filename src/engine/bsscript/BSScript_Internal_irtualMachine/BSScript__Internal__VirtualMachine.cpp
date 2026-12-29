@@ -991,7 +991,7 @@ struct RefRelease {
     }
 };
 }
-extern "C" bool sub_1414bd670(BSScript__Internal__VirtualMachine* a1, long long* a2, unsigned a3, volatile int** a4);
+extern "C" bool BSScript_Internal_VirtualMachine_CreateArrayImpl(BSScript__Internal__VirtualMachine* a1, long long* a2, unsigned a3, volatile int** a4);  // 1414bd670
 namespace {
 // sub_1401b4d80 is BSRecursiveLock::Lock; the destructor releases the recursive lock.
 struct SpinLockGuard_1414b1de0 {
@@ -1603,7 +1603,7 @@ struct LockGuard_1414b4770 {
 namespace {
 struct Rec_1414b4840;
 }
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSTScatterTable_Remove_ccc00(char* a1, int* a2);  // 1414ccc00
 namespace {
 
@@ -1953,7 +1953,6 @@ struct SpinLockGuard_1414b7d90 {
 extern "C" unsigned char sub_1414ca460(clib::BSTScatterTable* self, __int64* ref, void** out);
 extern "C" void ReleaseRefCountedObject_cc9e0(__int64 p);  // 1414cc9e0
 extern "C" unsigned char BSTHashMap_Find_ca3b0(clib::BSTScatterTable* self, __int64* key, __int64* out);  // 1414ca3b0
-extern "C" void* BSScript_Internal_CodeTasklet_ctor(void* p, void* a, void* b, void* c, long long st);  // 1414ce5e0
 namespace {
 struct TagScope_1414b8eb0 {
     int* p;  // src: GUESS (medium)
@@ -2371,7 +2370,7 @@ unsigned int BSScript__Internal__VirtualMachine::ReleaseRecursiveLockAndCheckSta
 
 // sub_1414b0ab0  name: BSScript::Internal::VirtualMachine::PostErrorToLogger  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x3 of BSScript::IVirtualMachine; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
 // sub_1414b0ab0: fills a 1 KiB stack buffer via sub_14149b120, then dispatches it through the object's +0x80 member via sub_141499d90.
-void BSScript__Internal__VirtualMachine::sub_1414b0ab0(char* src /* src: GUESS (medium) */, unsigned kind /* src: GUESS (medium) */) {
+void BSScript__Internal__VirtualMachine::PostErrorToLogger(char* src /* src: GUESS (medium) */, unsigned kind /* src: GUESS (medium) */) {
     SKD_FN(1414b0ab0);
     char buffer[0x400];  // src: GUESS (medium) 1 KiB scratch buffer filled before dispatch
     BSScript_FormatError_9b120(src, kind, buffer, 0x400u);
@@ -2556,7 +2555,7 @@ unsigned int BSScript__Internal__VirtualMachine::RebindObjectHandle(int key /* s
 
 // sub_1414b0f80  name: BSScript::Internal::VirtualMachine::GetScriptObjectType  // src: FO4_PDB (order: between 1414afeb0 and 1414b1a80; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 167, here 196)
 // sub_1414b0f80: locks self+0xC0 with TLS alloc tag 0x14 and forwards to sub_1414bc440
-unsigned int BSScript__Internal__VirtualMachine::sub_1414b0f80(char* request /* src: GUESS (low) */, volatile long** handle /* src: GUESS (low) */) {
+unsigned int BSScript__Internal__VirtualMachine::GetScriptObjectType(char* request /* src: GUESS (low) */, volatile long** handle /* src: GUESS (low) */) {
     SKD_FN(1414b0f80);
     TagScope_1414b0f80 tag(0x14);
     SpinLockGuard_1414b0f80 guard((unsigned*)&this->typeInfoLock);
@@ -2777,7 +2776,7 @@ unsigned int BSScript__Internal__VirtualMachine::TryHandleEvent(void* asObjectTy
 
 // sub_1414b1d20  name: BSScript::Internal::VirtualMachine::CreateObject  // src: LE_MAP (?CreateObject@VirtualMachine@Internal@BSScript@@UAE_NABVBSFixedStringCI@@ABV?$BSTScrapHashMap@VBSFixedStringCI@@VVariable@BSScript@@@@AAV?$BSTSmartPointer@VObject@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1414b1d20: refcounted guard; pre-check (+0x48) and apply (+0x50) on inner object, release ref and dispose on zero.
-unsigned int BSScript__Internal__VirtualMachine::sub_1414b1d20(void* ctx /* src: GUESS (low) */, char* range /* src: GUESS (medium) */, void* out /* src: GUESS (low) */) {
+unsigned int BSScript__Internal__VirtualMachine::CreateObject_b1d20(void* ctx /* src: GUESS (low) */, char* range /* src: GUESS (medium) */, void* out /* src: GUESS (low) */) {
     SKD_FN(1414b1d20);
     RefRelease ownerGuard((char*)this);  // src: GUESS (medium) keeps this alive for the call
     bool ok = (*(unsigned char (**)(void*, void*, unsigned int))(*(char**)&static_cast<BSScript__IVMObjectBindInterface&>(*this) + 0x48))(  // src: GUESS (low)
@@ -2816,7 +2815,7 @@ unsigned int BSScript__Internal__VirtualMachine::ResolveHandleAndDispatch(unsign
     }
 
     SpinLockGuard_1414b1de0 guard((unsigned*)&this->arraysLock);
-    success = ::sub_1414bd670(this, &objOrHandle, flags, out);
+    success = ::BSScript_Internal_VirtualMachine_CreateArrayImpl(this, &objOrHandle, flags, out);
     return (unsigned int)(bool)(success);
 }
 
@@ -2850,7 +2849,7 @@ L5f:
         normalized = keyValue & 0xFFFFFFFFFFFFFFFEull;
     }
 L8:
-    unsigned char result = ((unsigned char (*)(void* self, unsigned long long* v, unsigned a3, void* a4))::sub_1414bd670)(this, &normalized, a3, a4);  // src: GUESS (medium) callee return value
+    unsigned char result = ((unsigned char (*)(void* self, unsigned long long* v, unsigned a3, void* a4))::BSScript_Internal_VirtualMachine_CreateArrayImpl)(this, &normalized, a3, a4);  // src: GUESS (medium) callee return value
     return (unsigned int)(unsigned char)(result);
 }
 
@@ -2919,7 +2918,7 @@ unsigned long long BSScript__Internal__VirtualMachine::GetOrCreateHandleRecord(v
 
 // sub_1414b2260  name: BSScript::Internal::VirtualMachine::SetCallableFromTasklets  // src: FO4_PDB (BSScript::Internal::VirtualMachine::SetCallableFromTasklets, tufill sim 1.00)
 // Virtual-dispatch thunk: calls vtable slot +0xC8 with (this, a2, 0, a3, a4).
-long long BSScript__Internal__VirtualMachine::sub_1414b2260(void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
+long long BSScript__Internal__VirtualMachine::SetCallableFromTasklets(void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(1414b2260);
     return ((long long (*)(void*, void*, void*, void*, char))(*(BSScript__Internal__VirtualMachine_vtbl**)(this))->SetCallableFromTasklets1)(this, ctx, nullptr, extra, flag);
 }
@@ -2996,7 +2995,7 @@ miss:
 
 // sub_1414b2600  name: BSScript::Internal::VirtualMachine::ForEachBoundObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of BSScript::IVirtualMachine; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
 // sub_1414b2600: drain a pending-callback list under a recursive spin lock, then release the lock (RAII).
-void BSScript__Internal__VirtualMachine::sub_1414b2600(unsigned long long key /* src: GUESS (low) */, void* visitor /* src: GUESS (low) */) {
+void BSScript__Internal__VirtualMachine::ForEachBoundObject_b2600(unsigned long long key /* src: GUESS (low) */, void* visitor /* src: GUESS (low) */) {
     SKD_FN(1414b2600);
     RecLockGuard g = {(char*)&this->attachedScriptsLock};  // src: GUESS (medium) (lock released by destructor on exit)
     BSRecursiveLock_Lock((unsigned*)g.p, 0);
@@ -3603,8 +3602,8 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
             Struct_1414b4840_waitedOn* waitedOn = (Struct_1414b4840_waitedOn*)*(char**)&waitFrame->previousFrame;  // src: GUESS (low)
             if (waitedOn) {
                 unsigned* ownerSlot = &((Struct_1414b4840_waitFrame*)waitFrame)->unk28;  // src: GUESS (low)
-                ObjPtr_1414b4840 p1(*(char**)sub_141490780(ownerSlot));
-                ObjPtr_1414b4840 p2(*(char**)sub_141490780(&waitedOn->unk28));
+                ObjPtr_1414b4840 p1(*(char**)BSScript_Variable_AsObjectReference(ownerSlot));
+                ObjPtr_1414b4840 p2(*(char**)BSScript_Variable_AsObjectReference(&waitedOn->unk28));
                 if (p1.p && p2.p && p1.p == p2.p) {
                     BSScript_Variable_Assign((unsigned long long*)ownerSlot, (unsigned long long*)BSScript_GetNoneVariable());
                 }
@@ -4229,7 +4228,7 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
 
 // sub_1414b7c80  name: BSScript::Internal::VirtualMachine::MarkSaveInvalid  // src: FO4_PDB (order: between 1414b3ca0 and 1414b9b10; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 101, here 121)
 // sub_1414b7c80: conditional 16-bit marker write to a stream (ROR-swapped 0xFFFF, vcall or sub_1402fec00 + append).
-long long BSScript__Internal__VirtualMachine::sub_1414b7c80(char* stream /* src: GUESS (low) */) {
+long long BSScript__Internal__VirtualMachine::MarkSaveInvalid_b7c80(char* stream /* src: GUESS (low) */) {
     SKD_FN(1414b7c80);
     unsigned short marker = 0xFFFF;  // src: GUESS (medium)
     // Flag at +0xC selects big-endian output of the end marker.
@@ -4406,7 +4405,7 @@ unsigned int BSScript__Internal__VirtualMachine::ReleaseHandleAndRelookup(int lo
 }
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
-extern "C" void* sub_1414ce5e0(void* self, void* stack, void* vm, void* owner) throw(...);  // CodeTasklet::CodeTasklet
+extern "C" void* BSScript_Internal_CodeTasklet_ctor(void* self, void* stack, void* vm, void* owner) throw(...);  // 1414ce5e0: CodeTasklet::CodeTasklet
 namespace {
 // marks the thread-local allocation tag for a scope
 struct MemTagScope_1414b8eb0 {
@@ -4432,7 +4431,7 @@ __forceinline CodeTasklet_1414b8eb0* NewCodeTasklet_1414b8eb0(void* stack, char*
                 operator_delete_sized(block, sizeof(CodeTasklet_1414b8eb0));
         }
     } guard = { memory };
-    CodeTasklet_1414b8eb0* made = memory ? (CodeTasklet_1414b8eb0*)sub_1414ce5e0(memory, stack, machine - 0x18, *(void**)(machine + 0x68)) : nullptr;
+    CodeTasklet_1414b8eb0* made = memory ? (CodeTasklet_1414b8eb0*)BSScript_Internal_CodeTasklet_ctor(memory, stack, machine - 0x18, *(void**)(machine + 0x68)) : nullptr;
     guard.block = nullptr;
     return made;
 }
@@ -4614,7 +4613,7 @@ BSScript__Internal__VirtualMachine* BSScript__Internal__VirtualMachine::Destruct
 
 // sub_1414cd4a0  name: BSScript::Internal::VirtualMachine::SetLoader  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1 of BSScript::IVirtualMachine; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
 // sub_1414cd4a0: call lock acquire, vcall on +0xC8 object, then conditional lock release (owner tid check, count==1 -> cmpxchg, else lock dec)
-unsigned BSScript__Internal__VirtualMachine::sub_1414cd4a0(BSScript__CompiledScriptLoader* arg /* src: GUESS (low) */) {
+unsigned BSScript__Internal__VirtualMachine::SetLoader_cd4a0(BSScript__CompiledScriptLoader* arg /* src: GUESS (low) */) {
     SKD_FN(1414cd4a0);
     unsigned result;  // src: GUESS (medium)
     try {

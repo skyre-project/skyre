@@ -7,12 +7,12 @@ struct BSGraphics__State;
 
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
 extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" void sub_14100f660(void* a1, unsigned int a2, void* a3);
+extern "C" void BSGraphics_Renderer_CSSetStructuredBufferUAV(void* a1, unsigned int a2, void* a3);  // 14100f660
 extern "C" void BSGraphics_State_SetShaderResourceSlot(BSGraphics__State* a1, unsigned int a2, void* a3);  // 14100f720
-extern "C" void sub_14100f7e0(void* a1, unsigned int a2, unsigned int a3);
-extern "C" void sub_14100f850(void* a1, unsigned int a2, int a3, int a4);
+extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(void* a1, unsigned int a2, unsigned int a3);  // 14100f7e0
+extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* a1, unsigned int a2, int a3, int a4);  // 14100f850
 extern "C" void BSGraphics_UpdateCachedShaderConstant(void* a1, unsigned int a2, int a3);  // 14100f8b0
-extern "C" void sub_14100f930(void* a1, unsigned int a2, unsigned int a3);
+extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void* a1, unsigned int a2, unsigned int a3);  // 14100f930
 extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* a1, const void* a2, unsigned int a3);  // 141010570
 extern "C" int sub_141015790();
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -88,18 +88,18 @@ extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const 
 
     int srv0 = sub_141015790();
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 0, srv0);
-    sub_14100f930(BSGraphics_gRenderer, 0, 0x32u);
-    sub_14100f930(BSGraphics_gRenderer, 1u, 0x33u);
-    sub_14100f930(BSGraphics_gRenderer, 2u, 0x34u);
+    BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, 0x32u);
+    BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 1u, 0x33u);
+    BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 2u, 0x34u);
 
     unsigned int halfW = width >> 1;  // src: GUESS (medium) half-res width
     unsigned int halfH = height >> 1;  // src: GUESS (medium) half-res height
     DispatchCS(state->cs0, (halfW + 7u) >> 3, (halfH + 7u) >> 3, 1u);
 
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 0, nullptr);
-    sub_14100f660(BSGraphics_gRenderer, 0, nullptr);
-    sub_14100f660(BSGraphics_gRenderer, 1u, nullptr);
-    sub_14100f660(BSGraphics_gRenderer, 2u, nullptr);
+    BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, nullptr);
+    BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 1u, nullptr);
+    BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 2u, nullptr);
 
     if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
@@ -167,11 +167,11 @@ extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const 
     unsigned int mode = g_ImageSpaceEffectComposite_ctor_flag;  // src: GUESS (medium)
     unsigned int baseSlot = mode + 2u * curFlag;  // src: GUESS (medium)
 
-    sub_14100f7e0(BSGraphics_gRenderer, 0, 0x31u);
-    sub_14100f850(BSGraphics_gRenderer, 0, 0, 2u);
-    sub_14100f7e0(BSGraphics_gRenderer, 1u, mode + 2u * (0x20u - curFlag));
-    sub_14100f7e0(BSGraphics_gRenderer, 2u, 7u);
-    sub_14100f930(BSGraphics_gRenderer, 0, baseSlot + 0x3Eu);
+    BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, 0x31u);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 2u);
+    BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 1u, mode + 2u * (0x20u - curFlag));
+    BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 2u, 7u);
+    BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, baseSlot + 0x3Eu);
 
     DispatchCS(state->cs1, (width + 0xFu) >> 4, (height + 0xFu) >> 4, 1u);
 
@@ -191,7 +191,7 @@ extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const 
 
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 1u, nullptr);
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 2u, nullptr);
-    sub_14100f660(BSGraphics_gRenderer, 0, nullptr);
+    BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, nullptr);
 
     float cb2[4];
     cb2[0] = fW;
@@ -200,14 +200,14 @@ extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const 
     cb2[3] = invH;
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, cb2, 0x10u);
 
-    sub_14100f7e0(BSGraphics_gRenderer, 0, baseSlot + 0x3Eu);
-    sub_14100f930(BSGraphics_gRenderer, 0, (unsigned int)g_ImageSpaceEffectComposite_ctor_flag + 0x42u);
+    BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, baseSlot + 0x3Eu);
+    BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, (unsigned int)g_ImageSpaceEffectComposite_ctor_flag + 0x42u);
 
     unsigned int groupsX = width / 0x3C0u + (width % 0x3C0u != 0 ? 1u : 0u);  // src: GUESS (medium) ceil-div dispatch groups
     DispatchCS(state->cs2, groupsX, height, 1u);
 
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 0, nullptr);
-    sub_14100f660(BSGraphics_gRenderer, 0, nullptr);
+    BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, nullptr);
 
     float cb3[4];
     cb3[0] = fW;
@@ -216,12 +216,12 @@ extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const 
     cb3[3] = invH;
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, cb3, 0x10u);
 
-    sub_14100f7e0(BSGraphics_gRenderer, 0, (unsigned int)g_ImageSpaceEffectComposite_ctor_flag + 0x42u);
-    sub_14100f930(BSGraphics_gRenderer, 0, (unsigned int)g_ImageSpaceEffectComposite_ctor_flag + 0x2Eu);
+    BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, (unsigned int)g_ImageSpaceEffectComposite_ctor_flag + 0x42u);
+    BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, (unsigned int)g_ImageSpaceEffectComposite_ctor_flag + 0x2Eu);
 
     unsigned int groupsY = height / 0x21Cu + (height % 0x21Cu != 0 ? 1u : 0u);  // src: GUESS (medium) ceil-div dispatch groups
     DispatchCS(state->cs3, width, groupsY, 1u);
 
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 0, nullptr);
-    sub_14100f660(BSGraphics_gRenderer, 0, nullptr);
+    BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, nullptr);
 }

@@ -70,7 +70,7 @@ struct Actor;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char* Actor_GetCurrentAttackData(char* a);  // 1406ca270
 extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* a1, int a2);  // 14080e4c0
-extern "C" float sub_140866b20(char* a1, TESObjectWEAP* a2);
+extern "C" float CombatUtilities_GetWeaponReach(char* a1, TESObjectWEAP* a2);  // 140866b20
 extern "C" float CombatUtilities_CalculateAnticipatedDistanceSquared(char* a1, char* a2, float t);  // 14086a530
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* a, void* b);  // 14086a730
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
@@ -162,7 +162,7 @@ extern "C" void sub_14087fad0(float* outVec /* src: GUESS (medium) */) {
             if (CombatUtilities::IsTargetWithinStrikeAngle(refB, (TESObjectREFR*)refA, (float*)&refB->data.location, (float*)(refA + 0x54), (char*)unkVal, fCombatBlockAttackStrikeAngleMult, nullptr, 0)) {
                 float scale = fCombatBlockAttackReachMult;  // src: GUESS (low)
                 TESObjectWEAP* arg2 = refB->GetCurrentWeapon(0);  // src: GUESS (low)
-                float dist = sub_140866b20((char*)refB, arg2) * scale;  // src: GUESS (low)
+                float dist = CombatUtilities_GetWeaponReach((char*)refB, arg2) * scale;  // src: GUESS (low)
                 Struct_14087fad0_cfgBlock* cfgBlock = (Struct_14087fad0_cfgBlock*)((Struct_14087fad0_x20*)(((Struct_14087fad0_unk158_b*)(((Struct_14087fad0_unk_tls6a0*)unk_tls6a0)->unk158))->unk20))->unk10;  // src: GUESS (low)
                 float thresh = cfgBlock->unk1A8 + dist;  // src: GUESS (low)
                 float threshSq = thresh * thresh;  // src: GUESS (low)

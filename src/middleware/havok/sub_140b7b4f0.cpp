@@ -18,11 +18,11 @@ struct Struct_140b7b4f0_hkpTypedBroadPhaseHandle_2 {
     signed char unk05;  // 05
 };
 }
-extern "C" void* sub_140c07010(void* a, void* b);
+extern "C" void* hkAgentNnMachine_FindAgent(void* a, void* b);  // 140c07010
 extern "C" void* hkpWorldAgentUtil_removeAgent(void* a);  // 140b7ef10
 
 extern "C" void* sub_140b7b4f0(hkpEntityEntityBroadPhaseListener* a1 /* src: LE_MAP */, hkpTypedBroadPhaseHandlePair* a2 /* src: LE_MAP */) {
-    void* r = sub_140c07010(
+    void* r = hkAgentNnMachine_FindAgent(
         (void*)((long long)a2->a + *(char*)&((Struct_140b7b4f0_hkpTypedBroadPhaseHandle*)a2->a)->unk05),
         (void*)((long long)a2->b + *(char*)&((Struct_140b7b4f0_hkpTypedBroadPhaseHandle_2*)a2->b)->unk05));
     if (r)

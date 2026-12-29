@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_1405b9290_this) == 0x48, "Struct_1405b9290_this layo
 // Opaque_1405b9090_form: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405b9090_form;
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" void sub_1401b5440(void* self, void* sink);
+extern "C" void BSTEventSource_AddEventSink(void* self, void* sink);  // 1401b5440
 extern "C" void* BSWin32GamerProfile_GetSingleton(void);  // 140cfac80
 extern "C" void sub_1405b9800(void* self, void* sink);
 extern "C" char DAT_1418f5140[];
@@ -85,7 +85,7 @@ extern "C" char DAT_1418f5128[];
 extern "C" char DAT_1418f5110[];
 extern "C" char DAT_1417f3e70[];
 extern "C" void** DAT_143275ae0;
-extern "C" void sub_1405b9a40(void* a, void* b);
+extern "C" void BSTEventSource_UnregisterSink_b9a40(void* a, void* b);  // 1405b9a40
 extern "C" void sub_1405b9bd0(void* a, void* b);
 extern "C" void BSTEventSource_RemoveEventSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -142,7 +142,7 @@ LoadWaitSpinner* LoadWaitSpinner::Construct() {
         this->inputContext = 0x13;
         this->depthPriority = 0x0A;
         BSWin32SystemUtility* util = BSWin32SystemUtility_func();  // src: GUESS (medium)
-        ::sub_1401b5440(&util->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this)));
+        ::BSTEventSource_AddEventSink(&util->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this)));
         BSWin32GamerProfile* eventSource = (BSWin32GamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
         ::sub_1405b9800(&eventSource->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
     } catch (...) {
@@ -241,7 +241,7 @@ BSEventNotifyControl LoadWaitSpinner::ProcessEvent(const BSSystemEvent* event_ /
 }
 
 // sub_1405b9090  name: LoadWaitSpinner::ProcessEvent  // src: GUESS (confidence: medium) (by vtable slot: slot 0x1 of BSTEventSink<BSGamerProfileEvent>; 1 of 1 other sourced functions in this slot have the name)
-BSEventNotifyControl LoadWaitSpinner::sub_1405b9090(Opaque_1405b9090_form* form /* src: GUESS (medium) */) {
+BSEventNotifyControl LoadWaitSpinner::ProcessEvent_b9090(Opaque_1405b9090_form* form /* src: GUESS (medium) */) {
     SKD_FN(1405b9090);
     Struct_1405b9090_self* self /* src: GUESS (high) */ = (Struct_1405b9090_self*)this;
     int messageType;  // src: GUESS (medium)
@@ -262,7 +262,7 @@ BSEventNotifyControl LoadWaitSpinner::sub_1405b9090(Opaque_1405b9090_form* form 
 
 // sub_1405b9100  name: LoadWaitSpinner::ProcessEvent  // src: GUESS (confidence: medium) (by vtable slot: slot 0x1 of BSTEventSink<BGSSaveLoadManagerEvent>; 1 of 1 other sourced functions in this slot have the name)
 // Refcount transition on object at +0x20; on 0<->1 edge calls sub_1401b47f0 with type 3 or 1.
-BSEventNotifyControl LoadWaitSpinner::sub_1405b9100(Struct_1405b9100* info /* src: GUESS (medium) */) {
+BSEventNotifyControl LoadWaitSpinner::ProcessEvent_b9100(Struct_1405b9100* info /* src: GUESS (medium) */) {
     SKD_FN(1405b9100);
     LoadWaitSpinner* obj /* src: GUESS (medium) */ = this;
     int msgType;  // src: GUESS (medium)
@@ -294,7 +294,7 @@ LoadWaitSpinner* LoadWaitSpinner::DeletingDtor(unsigned int flags /* src: GUESS 
         *(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this) = LoadWaitSpinner_vftable_BSTEventSink;
         ((Struct_1405b9290_this*)this)->unk38 = LoadWaitSpinner_vftable_BSTEventSink_2;
         ((Struct_1405b9290_this*)this)->unk40 = LoadWaitSpinner_vftable_BSTEventSink_3;
-        sub_1405b9a40((*(char**)&pSaveLoadManager) + 0x18, &static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this));
+        BSTEventSource_UnregisterSink_b9a40((*(char**)&pSaveLoadManager) + 0x18, &static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this));
         BSWin32GamerProfile* sinkOwner = (BSWin32GamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
         sub_1405b9bd0(&sinkOwner->profileEventSource, &static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this));
         BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium)
@@ -331,7 +331,7 @@ void LoadWaitSpinner::Destruct_1405b8d40() {
     ((Struct_1405b8d40_self*)self)->unk38 = LoadWaitSpinner_vftable_BSTEventSink_2;
     ((Struct_1405b8d40_self*)self)->unk40 = LoadWaitSpinner_vftable_BSTEventSink_3;
     // sub_1405b9a40 = MenuEventSource::RemoveTarget
-    ((void (*)(void* a, BSTEventSink* b))sub_1405b9a40)(&(*(BGSSaveLoadManager**)&pSaveLoadManager)->sinks, (BSTEventSink*)&((Struct_1405b8d40_self*)self)->unk40);
+    ((void (*)(void* a, BSTEventSink* b))BSTEventSource_UnregisterSink_b9a40)(&(*(BGSSaveLoadManager**)&pSaveLoadManager)->sinks, (BSTEventSink*)&((Struct_1405b8d40_self*)self)->unk40);
     BSGamerProfile* manager = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low) singleton returned by sub_140cfac80 (BSWin32GamerProfile::GetSingleton)
     // sub_1405b9bd0 = MenuManager::UnregisterMenuPointer
     sub_1405b9bd0(&manager->profileEventSource, &((Struct_1405b8d40_self*)self)->unk38);
@@ -393,7 +393,7 @@ LoadWaitSpinner* LoadWaitSpinner::Create() {
         spinner->inputContext = 0x13;
         spinner->depthPriority = 0xA;
         BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium)
-        sub_1401b5440(&sysUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*spinner));  // src: GUESS (low)
+        BSTEventSource_AddEventSink(&sysUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*spinner));  // src: GUESS (low)
         BSGamerProfile* target = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
         sub_1405b9800(&target->profileEventSource, &static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*spinner));  // src: GUESS (low)
     }

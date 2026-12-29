@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140389c40_self) == 0xF0, "Struct_140389c40_self layo
 }
 extern "C" TESModel* TESModel_ctor(TESModel* self);  // 1401ea8e0
 extern "C" void TESModel_InitializeDataComponent(void* self);  // 1401eaaf0
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void* vtbl_141853230[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -59,7 +59,7 @@ namespace {
 
 struct Sub18 {
     char pad[0x8];
-    __forceinline Sub18() { sub_14020d030(this); }
+    __forceinline Sub18() { BGSLocalizedString_ctor(this); }
     __forceinline ~Sub18() { TESModel_InitializeDataComponent(this); }
 };
 

@@ -132,7 +132,7 @@ __forceinline void AssignBytes(char* dstArr, const char* srcArr) {
 
 }  // namespace
 
-extern "C" void sub_140af94f0(hkbStateMachine* self, unsigned int v);
+extern "C" void hkbStateMachine_setCurrentStateID(hkbStateMachine* self, unsigned int v);  // 140af94f0
 
 extern "C" void sub_140b1e0b0(hkbStateMachine* self, Struct_140b1e0b0_internalStateIn* internalStateIn /* name src: FO4_PDB */) {
     AssignRecords((char*)&self->activeTransitions, (char* const*)&internalStateIn->unk10, internalStateIn->unk18, 0x28, true);
@@ -141,7 +141,7 @@ extern "C" void sub_140b1e0b0(hkbStateMachine* self, Struct_140b1e0b0_internalSt
     AssignRecords((char*)&self->delayedTransitions, (char* const*)&internalStateIn->unk40, internalStateIn->unk48, 0x18, false);
     *(unsigned int*)&self->timeInState = internalStateIn->unk50;
     *(unsigned int*)&self->lastLocalTime = internalStateIn->unk54;
-    sub_140af94f0(self, internalStateIn->unk58);
+    hkbStateMachine_setCurrentStateID(self, internalStateIn->unk58);
     self->previousStateID = internalStateIn->unk5C;
     self->nextStartStateIndexOverride = internalStateIn->unk60;
     *(unsigned char*)&self->stateOrTransitionChanged = internalStateIn->unk64;

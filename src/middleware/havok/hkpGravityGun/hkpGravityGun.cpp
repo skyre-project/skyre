@@ -125,7 +125,7 @@ extern "C" float DAT_141b5be14;
 
 // sub_140ba79e0  name: hkpGravityGun::pickBody  // src: LE_MAP (?pickBody@hkpGravityGun@@ABEPAVhkpRigidBody@@ABVhkTransform@@PBV2@PBVhkpWorld@@@Z, matched by call graph: the one unmatched caller of a matched callee)
 // Reconstructs sub_140ba79e0: searches entity lists for closest visible target within cone.
-void* hkpGravityGun::sub_140ba79e0(void* a2__p, void* a3, char* a4) {
+void* hkpGravityGun::pickBody(void* a2__p, void* a3, char* a4) {
     SKD_FN(140ba79e0);
     const __m128* a2 = (const __m128*)a2__p;
     float bestScore = kFloat_0p35;
@@ -219,7 +219,7 @@ void* hkpGravityGun::sub_140ba79e0(void* a2__p, void* a3, char* a4) {
 
 // sub_140ba7ca0  name: hkpGravityGun::takeObject  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.750))
 // Appends a2 to the pointer array at self+0x38 (grow when full), then tail-calls sub_140b4cdf0(a2).
-void hkpGravityGun::sub_140ba7ca0(char* a2) {
+void hkpGravityGun::takeObject(char* a2) {
     SKD_FN(140ba7ca0);
     hkReferencedObject_AddReference(a2);
     if (this->grabbedBodies.size == (int)((unsigned int)this->grabbedBodies.capacityAndFlags & 0x3fffffffu))
@@ -236,7 +236,7 @@ void hkpGravityGun::sub_140ba7ca0(char* a2) {
 
 // sub_140ba7d20  name: hkpGravityGun::dropObject  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.761))
 // Reconstructs sub_140ba7d20: removes element at index from array, updates and decrements refcount.
-void* hkpGravityGun::sub_140ba7d20(int a2) {
+void* hkpGravityGun::dropObject(int a2) {
     SKD_FN(140ba7d20);
     char** arr = (char**)this->grabbedBodies.data;
     Struct_140ba7d20_elem* elem = (Struct_140ba7d20_elem*)arr[a2];
@@ -261,10 +261,10 @@ void* hkpGravityGun::sub_140ba7d20(int a2) {
 // sub_140ba7db0  name: hkpGravityGun::gravityGunPull  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.651))
 // sub_140ba7db0: resolve child via sub_140ba79e0, then either tail-call sub_140ba7ca0 or sign-flip *a2 scaled by a1+0x54 and dispatch vfunc+0x98 on child+0x150.
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* hkpGravityGun::sub_140ba7db0(void* a2__p, void* viewTransform /* src: GUESS (medium) */, void* characterBody /* src: GUESS (medium) */) {
+void* hkpGravityGun::gravityGunPull(void* a2__p, void* viewTransform /* src: GUESS (medium) */, void* characterBody /* src: GUESS (medium) */) {
     SKD_FN(140ba7db0);
     __m128* a2 = (__m128*)a2__p;
-    Struct_140ba79e0* r = (Struct_140ba79e0*)this->sub_140ba79e0(a2, viewTransform, (char*)characterBody);
+    Struct_140ba79e0* r = (Struct_140ba79e0*)this->pickBody(a2, viewTransform, (char*)characterBody);
     if (!r)
         return r;
     float t = r->unk22C * this->maxMassOfObjectPicked;
@@ -274,20 +274,20 @@ void* hkpGravityGun::sub_140ba7db0(void* a2__p, void* viewTransform /* src: GUES
         hkpEntity_Activate((char*)r);
         return (*(void* (**)(void*, void*))((Struct_140ba7db0_unk150*)r->unk150)->unk98)(&r->unk150, &impulse);
     }
-    this->sub_140ba7ca0((char*)r);
+    this->takeObject((char*)r);
     return nullptr;
 }
 
 // sub_140ba7e70  name: hkpGravityGun::gravityGunPush  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.782))
 // sub_140ba7e70: if self->+0x40 set, scale vec by +0x58 + offset vec and vcall +0x80 on sub-object; else fetch sub-object via sub_140ba79e0 and vcall +0x98.
-long long hkpGravityGun::sub_140ba7e70(void* a2__p, void* a3__p, void* a4) {
+long long hkpGravityGun::gravityGunPush(void* a2__p, void* a3__p, void* a4) {
     SKD_FN(140ba7e70);
     __m128* a2 = (__m128*)a2__p;
     __m128* a3 = (__m128*)a3__p;
     long long result;
     __m128 v10;
     if (this->grabbedBodies.size) {
-        hkpEntity* v7 = (hkpEntity*)this->sub_140ba7d20(0);
+        hkpEntity* v7 = (hkpEntity*)this->dropObject(0);
         v10 = _mm_mul_ps(_mm_set1_ps(this->throwVelocity), *a2);
         float s = _mm_cvtss_f32(_mm_shuffle_ps(v10, v10, 0x55)) + kFloat_0p5_copy3;
         ((float*)&v10)[1] = s;
@@ -297,7 +297,7 @@ long long hkpGravityGun::sub_140ba7e70(void* a2__p, void* a3__p, void* a4) {
         result = (*(long long (**)(void*, void*))(*(char**)o + 0x80))(o, &v10);
         v7->collidable.broadPhaseHandle.objectQualityType = 6;
     } else {
-        Struct_140ba7e70_v9* v9 = (Struct_140ba7e70_v9*)this->sub_140ba79e0(a2, a3, (char*)a4);
+        Struct_140ba7e70_v9* v9 = (Struct_140ba7e70_v9*)this->pickBody(a2, a3, (char*)a4);
         result = (long long)v9;
         if (v9) {
             v10 = _mm_mul_ps(_mm_set1_ps(this->impulseAppliedWhenObjectNotPicked), *a2);

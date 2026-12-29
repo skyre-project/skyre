@@ -273,16 +273,16 @@ struct TagScope_14151bcb0 {
 };
 }
 extern "C" unsigned sub_141519cc0(BSShaderProperty* a1, void* a6);
-extern "C" void sub_14151d030(void* list, unsigned id);
-extern "C" void sub_14151cfd0(BSLightingShaderProperty* list, unsigned id);
+extern "C" void BSLightingShaderProperty_AddTechniqueBase(void* list, unsigned id);  // 14151d030
+extern "C" void BSLightingShaderProperty_AddTechniqueLightSet(BSLightingShaderProperty* list, unsigned id);  // 14151cfd0
 namespace {
 __forceinline void Grp(void* list /* src: GUESS (medium) */, unsigned x /* src: GUESS (medium) */) {
-    sub_14151d030(list, x);
-    sub_14151d030(list, x | 0x6000);
+    BSLightingShaderProperty_AddTechniqueBase(list, x);
+    BSLightingShaderProperty_AddTechniqueBase(list, x | 0x6000);
     if (x & 0x200) {
         unsigned y = x & 0xFFFFFDFF;  // src: GUESS (medium) skinned-bit-cleared copy
-        sub_14151d030(list, y);
-        sub_14151d030(list, y | 0x6000);
+        BSLightingShaderProperty_AddTechniqueBase(list, y);
+        BSLightingShaderProperty_AddTechniqueBase(list, y | 0x6000);
     }
 }
 }
@@ -310,7 +310,7 @@ struct Struct_1415199b0_node1 {
     unsigned char _pad_124[0x4];
 };
 }
-extern "C" void* sub_141519a90(char* self);
+extern "C" void* BSLightingShaderProperty_FindPerPixelLighting_Recurse(char* self);  // 141519a90
 namespace {
 typedef void* (*VFn0)(void*);
 }
@@ -710,7 +710,7 @@ struct BSLightingShader;
 extern "C" void BSShaderProperty_RenderPassArray_ClearAfter(clib::BSShaderProperty__RenderPassArray* passes, BSRenderPass* last);  // 1414e7830: frees those behind `last`, or all
 // Sets up the old pass, or appends a new one if that is null.
 extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Replace(clib::BSShaderProperty__RenderPassArray* passes, BSRenderPass* old, void* shader, BSShaderProperty* property, BSGeometry* geometry, unsigned int technique);  // 1414e79f0
-extern "C" void sub_141555390(BSRenderPass* pass, unsigned char count, BSLight* const* lights);  // sets its lights
+extern "C" void BSRenderPass_SetLights(BSRenderPass* pass, unsigned char count, BSLight* const* lights);  // 141555390: sets its lights
 extern "C" int sub_141569380(BSShaderLightData* lightData, BSShaderProperty* property);  // the number of lamps that cast shadows on it
 // Lists the lights for a pass, the sun first, and returns their number.
 extern "C" unsigned int sub_141569550(BSShaderLightData* lightData, BSLight** lights, unsigned int maxCount, unsigned int* shadowLightCount, ShadowSceneNode* scene, BSShaderProperty* property, bool withShadows, bool* sunShadows, bool firstPerson, unsigned int firstPersonMask);
@@ -813,7 +813,7 @@ __forceinline BSRenderPass* Head(const PassList* passes) { return static_cast<BS
 
 __forceinline void FreePasses(PassList* passes) { BSShaderProperty_RenderPassArray_Clear(reinterpret_cast<s64*>(passes)); }
 
-__forceinline void SetNoLights(BSRenderPass* pass) { sub_141555390(pass, 0, nullptr); }
+__forceinline void SetNoLights(BSRenderPass* pass) { BSRenderPass_SetLights(pass, 0, nullptr); }
 
 // Makes passes from the old ones of a list, in order.
 struct PassWriter {
@@ -836,7 +836,7 @@ struct PassWriter {
         const uint8_t mode = OtherLODMode(property->fadeNode);
         for (const BSRenderPass* source = first; source && source->accumulationHint != kGroupOtherLOD; source = source->next) {
             BSRenderPass* pass = Add(shader ? shader : source->shader, source->geometry, source->passEnum);
-            sub_141555390(pass, source->numLights, source->numLights ? source->sceneLights : nullptr);
+            BSRenderPass_SetLights(pass, source->numLights, source->numLights ? source->sceneLights : nullptr);
             if (withExtraParam)
                 pass->extraParam = source->extraParam;
             pass->LODMode = mode;
@@ -1062,7 +1062,7 @@ __forceinline void AddLightingPass(PassWriter* writer, BSLightingShaderProperty*
     const unsigned int lightCount =
         sub_141569550(LightData(property), lights, kMaxLights, &lighting->shadowLightCount, scene, property, lighting->withShadows,
                       &lighting->sunShadows, isFirstPerson, scene->firstPersonShadowMask);
-    sub_141555390(pass, lightCount, lights);
+    BSRenderPass_SetLights(pass, lightCount, lights);
     pass->shadowLightCount = lighting->shadowLightCount;
     lighting->otherLightCount = lightCount - 1;
 
@@ -1403,7 +1403,7 @@ __forceinline void AddShadowMaskPasses(PassWriter* writer, BSLightingShaderPrope
         }
         pass->passEnum = (technique | maskBit) + utilitytech::kFirst;
         BSLight* const lights[] = {light};
-        sub_141555390(pass, 1, lights);
+        BSRenderPass_SetLights(pass, 1, lights);
     }
 }
 
@@ -1563,11 +1563,11 @@ short BSLightingShaderProperty::Unk_3B(void* techIdList__p /* src: GUESS (medium
     if (shaderData) {
         if (((Struct_14151c400_shaderData*)shaderData)->unk30 & 0x200) {
             techId |= 0x100000;
-            sub_14151cfd0(techIdList, techId);
-            sub_14151cfd0(techIdList, techId | 0x800000);
+            BSLightingShaderProperty_AddTechniqueLightSet(techIdList, techId);
+            BSLightingShaderProperty_AddTechniqueLightSet(techIdList, techId | 0x800000);
             if (!(techId & 0x8000)) {
-                sub_14151cfd0(techIdList, techId | 0x400000);
-                sub_14151cfd0(techIdList, techId | 0xC00000);
+                BSLightingShaderProperty_AddTechniqueLightSet(techIdList, techId | 0x400000);
+                BSLightingShaderProperty_AddTechniqueLightSet(techIdList, techId | 0xC00000);
             }
         }
     }
@@ -1585,8 +1585,8 @@ short BSLightingShaderProperty::Unk_3B(void* techIdList__p /* src: GUESS (medium
         Grp(techIdList, maskedId);
         Grp(techIdList, maskedId | 0x800000);
         if (!(maskedId & 0x8000)) {
-            sub_14151cfd0(techIdList, maskedId | 0x400000);
-            sub_14151cfd0(techIdList, maskedId | 0xC00000);
+            BSLightingShaderProperty_AddTechniqueLightSet(techIdList, maskedId | 0x400000);
+            BSLightingShaderProperty_AddTechniqueLightSet(techIdList, maskedId | 0xC00000);
         }
     }
 
@@ -1722,7 +1722,7 @@ void* BSLightingShaderProperty::FindPerPixelLighting(NiNode* self) {
                 }
             }
         }
-        if (next == 0) return ::sub_141519a90((char*)self);
+        if (next == 0) return ::BSLightingShaderProperty_FindPerPixelLighting_Recurse((char*)self);
     }
 }
 
@@ -1755,7 +1755,7 @@ long long* BSLightingShaderProperty::FindPerPixelLighting_Recurse(NiNode* self_1
                     }
                 }
             } else {
-                result = ((long long* (*)(long long* node /* src: GUESS (medium) */))::sub_141519a90)((long long*)child);  // src: GUESS (low)
+                result = ((long long* (*)(long long* node /* src: GUESS (medium) */))::BSLightingShaderProperty_FindPerPixelLighting_Recurse)((long long*)child);  // src: GUESS (low)
             }
         }
         ++index;

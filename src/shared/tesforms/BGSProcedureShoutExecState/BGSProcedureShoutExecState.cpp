@@ -97,10 +97,10 @@ extern "C" void AIProcess_SetHigh_DetectAlert(char* a, char* b);  // 1406f22b0
 extern "C" void AIProcess_SetMiddleHigh_AlwaysHit(char* a, char* b);  // 140727d10
 extern "C" void AIProcess_SetMiddleHigh_DoNoDamage(char* a, char* b);  // 140727d50
 extern "C" void AIProcess_SetMiddleHigh_PreventCombat(char* a, char* b);  // 140727d90
-extern "C" void* sub_140449860(void);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 extern "C" void* sub_14045adc0(void);
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
-extern "C" unsigned long long sub_140461a70(char* self, u64* keyPtr);
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, u64* keyPtr);  // 140461a70
 typedef uint64_t u64;
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
@@ -131,7 +131,7 @@ typedef unsigned long long u64;
 extern "C" char DAT_1418d0280[];
 extern "C" char DAT_1418c6910[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_140485830(void* a, void* b);
+extern "C" void BSTEventSource_RemoveListener(void* a, void* b);  // 140485830
 
 // sub_1404848a0  name: BGSProcedureShoutExecState::BGSProcedureShoutExecState  // src: LE_MAP (??0BGSProcedureShoutExecState@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 6.1)
 // BGSProcedureShoutExecState-style ctor: sets two vtables, zeroes fields, calls sub_140485650 on a sub-object.
@@ -207,8 +207,8 @@ void BGSProcedureShoutExecState::RecycleChildren() {
     char* held18 = (char*)this->shoutLocation;  // src: GUESS (medium)
     if (held18) {
         unsigned long long key18 = (*(unsigned long long (**)(void*))(*(char**)held18 + 0x98))(held18);  // src: GUESS (medium)
-        Opaque_140484b80_lookup18* lookup18 = (Opaque_140484b80_lookup18*)sub_140449860();  // src: GUESS (low)
-        char* entry18 = (char*)sub_140461a70((char*)lookup18, (unsigned long long*)key18);  // src: GUESS (low)
+        Opaque_140484b80_lookup18* lookup18 = (Opaque_140484b80_lookup18*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        char* entry18 = (char*)BSTFactoryManager_GetFactory((char*)lookup18, (unsigned long long*)key18);  // src: GUESS (low)
         if (entry18)
             (*(void (**)(void*, void*))(*(char**)entry18 + 0x10))(entry18, held18);
     }
@@ -234,7 +234,7 @@ void BGSProcedureShoutExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         FixedStr editorKey;  // src: GUESS (medium) form key read from stream
         stream->LoadStringA_140637c30(&editorKey);
         void* loadedObj = 0;  // src: GUESS (medium) object built by the registered factory
-        Struct_140484e30_procMgr* procMgr = (Struct_140484e30_procMgr*)sub_140449860();  // src: GUESS (medium) BGSProcedureManager singleton
+        Struct_140484e30_procMgr* procMgr = (Struct_140484e30_procMgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium) BGSProcedureManager singleton
         unsigned keyHash;  // src: GUESS (high) hash of editorKey for table lookup
         BSCRC32_CRC_8Bytes(&keyHash, editorKey.data);
         ScatterEntry* bucketTable = (ScatterEntry*)procMgr->unk1A0;  // src: GUESS (medium) scatter table base
@@ -323,8 +323,8 @@ unsigned long long* BGSProcedureShoutExecState::DeletingDtor(unsigned int delete
     char* heldA = (char*)self->shoutLocation;  // src: GUESS (medium)
     if (heldA) {
         Opaque_140485330_keyA* keyA = (Opaque_140485330_keyA*)(*(void* (**)(void*))(*(char**)heldA + 0x98))(heldA);  // src: GUESS (low)
-        Opaque_140485330_ownerA* ownerA = (Opaque_140485330_ownerA*)sub_140449860();  // src: GUESS (low)
-        u64 handlerA = sub_140461a70((char*)ownerA, (u64*)keyA);  // src: GUESS (low)
+        Opaque_140485330_ownerA* ownerA = (Opaque_140485330_ownerA*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        u64 handlerA = BSTFactoryManager_GetFactory((char*)ownerA, (u64*)keyA);  // src: GUESS (low)
         if (handlerA)
             (*(void (**)(void*, void*))(*(char**)handlerA + 0x10))((void*)handlerA, heldA);
     }
@@ -341,7 +341,7 @@ unsigned long long* BGSProcedureShoutExecState::DeletingDtor(unsigned int delete
     self->travelState = 0;
     // singleton sub-object at +0xE18 is re-registered against this object's event sink
     Struct_140485330_singleton* singleton = (Struct_140485330_singleton*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-    ::sub_140485830(&singleton->unkE18, &(*(void**)((char*)(self) + 0x8)));
+    ::BSTEventSource_RemoveListener(&singleton->unkE18, &(*(void**)((char*)(self) + 0x8)));
     (*(void**)((char*)(self) + 0x8)) = BSTEventSink_TESSpellCastEvent_vftable;
     (*(void**)(self)) = IProcedureTreeExecState_vftable;
     // bit 0 requests freeing this object (0x48 bytes)

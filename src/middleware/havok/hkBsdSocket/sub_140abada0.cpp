@@ -44,7 +44,7 @@ extern "C" int sub_140abada0(hkBsdSocket* a1, unsigned int a2) {
     char v17[520];
     int optval;
 
-    if (a1->sub_140abb1f0())
+    if (a1->createSocket())
         return 1;
     name.z = 0;
     name.fam = 2;

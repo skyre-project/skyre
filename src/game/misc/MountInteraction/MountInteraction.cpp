@@ -239,12 +239,12 @@ struct RefGuard {
     }
 };
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void Actor_SetMountDismount(char* self, char flag);  // 140686420
 extern "C" bool RefrInteraction_EndInteraction(long long* self, int mode);  // 14078cce0
 extern "C" void ProcessLists_AddToSyncQueue(ProcessLists* self, char** refSlot);  // 140788650
 extern "C" void MountInteraction_BeginMountState(MountInteraction* self);  // 14073d930
-extern "C" bool sub_14078d580(MountInteraction* self);
+extern "C" bool RefrInteraction_GetTargetHas3D(MountInteraction* self);  // 14078d580
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" void IAnimationGraphManagerHolder_SetGraphVariableBool(void* p1, void* p2, unsigned char p3);  // 140553560
 extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* p1, void* p2, unsigned int p3);  // 140553580
@@ -403,14 +403,14 @@ unsigned int MountInteraction::BeginInteractionImpl(char* callbackObj /* src: GU
     Struct_14073cb60_targetPtr* targetPtr = 0;  // src: GUESS (medium) -- smart pointer from targetRefr handle
     MountInteraction* refrCopy = 0;  // src: GUESS (low) -- ref-counted copy of this
     long long holder[6];  // src: GUESS (low) -- scratch ref holder
-    Actor* auxPtr = 0;  // src: GUESS (low) -- second smart pointer from ::sub_14078c890
+    Actor* auxPtr = 0;  // src: GUESS (low) -- second smart pointer from ::RefrInteraction_GetTargetAsActor
     holder[1] = -2;  // sentinel in the holder's ref-count slot
-    sub_14018ff80(&this->targetRefr, (char**)&targetPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->targetRefr, (char**)&targetPtr);
     auxPtr = 0;
     if (targetPtr && this->GetTargetAsActor((void**)&auxPtr)) {
         if (((TESActionData*)callbackObj)->Process()) {  // src: GUESS (confidence: medium) (read off the code: vcall TESActionData)
             MountInteraction_BeginMountState(this);
-            if (::sub_14078d580(this)) {
+            if (::RefrInteraction_GetTargetHas3D(this)) {
                 result = 0;
             } else {
                 refrCopy = this;
@@ -452,7 +452,7 @@ unsigned int MountInteraction::BeginInteractionImpl(char* callbackObj /* src: GU
 unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (low) */, char keepAnims /* src: GUESS (low) */) {
     SKD_FN(14073cd00);
     unsigned char postStepRan = 0;  // src: GUESS (medium) (returned as result)
-    Struct_14073cd00_mountNode* mountNode = 0;  // src: GUESS (low) (out of ::sub_14078c890)
+    Struct_14073cd00_mountNode* mountNode = 0;  // src: GUESS (low) (out of ::RefrInteraction_GetTargetAsActor)
     Struct_14073cd00_refA* refA = 0;  // src: GUESS (low) (released via InterlockedExchangeAdd)
     BSAnimationGraphManager* refB = 0;  // src: GUESS (low) (released via InterlockedExchangeAdd)
     char* varNameStr[1];  // src: GUESS (low)
@@ -470,7 +470,7 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
     NiRefObject* base;  // src: GUESS (low)
     int zeroArg;  // src: GUESS (low)
     targetPtr = 0;
-    sub_14018ff80(&this->targetRefr, &targetPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->targetRefr, &targetPtr);
     mountNode = 0;
     target = (Struct_14073cd00_target*)targetPtr;
     if (targetPtr && this->GetTargetAsActor((void**)&mountNode)) {
@@ -553,10 +553,10 @@ unsigned MountInteraction::ProcessMountRequest() {
     unsigned result = 2;  // src: GUESS (medium) returned status, 2 = default
     long neg = -1;  // src: GUESS (high) decrement operand for _InterlockedExchangeAdd
     TESObjectREFR* targetPtr = 0;  // src: GUESS (low) smart pointer fetched from targetRefr handle
-    sub_14018ff80(&this->targetRefr, (char**)&targetPtr);
-    Struct_14073cf80_auxPtr* auxPtr = 0;  // src: GUESS (low) second ref-counted object from ::sub_14078c890
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->targetRefr, (char**)&targetPtr);
+    Struct_14073cf80_auxPtr* auxPtr = 0;  // src: GUESS (low) second ref-counted object from ::RefrInteraction_GetTargetAsActor
     if (targetPtr && this->GetTargetAsActor((void**)&auxPtr)) {
-        if (::sub_14078d580(this)) {
+        if (::RefrInteraction_GetTargetHas3D(this)) {
             result = MountInteraction_SyncWithMount(this, (char**)&targetPtr, (char**)&auxPtr);
         } else {
             MountInteraction* selfRef = this;  // src: GUESS (medium) this reference passed to sub_140788650
@@ -592,7 +592,7 @@ unsigned int MountInteraction::DesyncImpl(bool skipRefresh /* src: GUESS (medium
     bool hadFirst = false;  // src: GUESS (medium) -- return value: first handle was present
     Guard20 targetGuard;  // src: GUESS (medium) -- holds the target handle's object
     targetGuard.p = 0;
-    sub_14018ff80(&this->targetRefr, &targetGuard.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->targetRefr, &targetGuard.p);
     if (targetGuard.p) {
         TESObjectREFRSync_Remove(targetGuard.p);
         if (clearSynced)
@@ -668,7 +668,7 @@ unsigned MountInteraction::Process() {
     unsigned targetHandle = this->targetRefr;  // src: GUESS (high) handle read from targetRefr
     Struct_14073d300_obj* target = 0;  // src: GUESS (medium) object resolved from the handle
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetHandle, (char**)&target);
-    Struct_14073d300_holder* holder = 0;  // src: GUESS (medium) second ref-counted object filled by ::sub_14078c890
+    Struct_14073d300_holder* holder = 0;  // src: GUESS (medium) second ref-counted object filled by ::RefrInteraction_GetTargetAsActor
     Struct_14073d300_obj* obj = target;  // src: GUESS (medium) working copy of target
     if (target && (int)Actor_GetProcessLevel_af250((char*)target) <= 1 && this->GetTargetAsActor((void**)&holder)) {
         if ((((obj->unkC8) & 0x3C000) - 0xC000) & 0xFFFEFFFF) {
@@ -702,7 +702,7 @@ unsigned MountInteraction::Process() {
 char MountInteraction::UpdateMountedWeaponAnimVars() {
     SKD_FN(14073d430);
     Struct_14073d430_targetRefr* targetRefr = 0;  // src: GUESS (medium) resolved from this->targetRefr handle
-    Actor* rider = 0;  // src: GUESS (low) actor returned by ::sub_14078c890
+    Actor* rider = 0;  // src: GUESS (low) actor returned by ::RefrInteraction_GetTargetAsActor
     unsigned collisionLayer = 0;  // src: GUESS (low) low half-word read from collision info
     unsigned collisionOut = 0;  // src: GUESS (low) out-param for sub_140690be0
     char* boolVarName = 0;  // src: GUESS (medium) BSFixedString for bWantMountedWeaponAnims
@@ -711,7 +711,7 @@ char MountInteraction::UpdateMountedWeaponAnimVars() {
     char result;  // src: GUESS (low) return value
     RefRel targetGuard;  // src: GUESS (medium) releases ref on scope exit
     targetGuard.p = 0;
-    result = sub_14018ff80(&this->targetRefr, (char**)&targetRefr);
+    result = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->targetRefr, (char**)&targetRefr);
     targetGuard.p = (char*)targetRefr;
     if (targetRefr) {
         rider = 0;
@@ -758,13 +758,13 @@ char MountInteraction::UpdateMountedWeaponAnimVars() {
 char MountInteraction::BeginMountState() {
     SKD_FN(14073d930);
     char* heldRef = 0;  // src: GUESS (medium) (released at exit)
-    char* actor = 0;  // src: GUESS (medium) (out of ::sub_14078c890)
+    char* actor = 0;  // src: GUESS (medium) (out of ::RefrInteraction_GetTargetAsActor)
     char* smartPtr = 0;  // src: GUESS (medium) (out of GetSmartPointer)
     char* boolSettingName = 0;  // src: GUESS (medium) (BSFixedString for bWantMountedWeaponAnims)
     char* intSettingName = 0;  // src: GUESS (medium) (BSFixedString for iWantMountedWeaponAnims)
-    char ret = 0;  // src: GUESS (medium) (result of ::sub_14078c890, returned as-is)
+    char ret = 0;  // src: GUESS (medium) (result of ::RefrInteraction_GetTargetAsActor, returned as-is)
     char* refr;  // src: GUESS (medium) (dereferenced smart pointer target)
-    sub_14018ff80(&this->targetRefr, &smartPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->targetRefr, &smartPtr);
     actor = 0;
     refr = smartPtr;
     if (smartPtr) {

@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BShkFloatController;
-extern "C" float sub_140bdd230(BShkFloatController* a1, void* a2);
+extern "C" float BShkFloatController_GetRawValue(BShkFloatController* a1, void* a2);  // 140bdd230
 extern "C" char DAT_1418bc758[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
@@ -17,7 +17,7 @@ void BShkVisibilityController::Sync(void** updateData /* src: GUESS (low) */) {
     SKD_FN(140bde460);
     NiNode* obj = this->target;  // src: GUESS (medium)
     if (obj) {
-        float sample = sub_140bdd230(this, updateData);  // src: GUESS (low)
+        float sample = BShkFloatController_GetRawValue(this, updateData);  // src: GUESS (low)
         unsigned char curBit = *(unsigned char*)&obj->flags & 1;  // src: GUESS (medium)
         bool wantBit = (sample == 0.0f);  // src: GUESS (medium)
         // only touch the flag when it differs from the wanted state

@@ -160,7 +160,7 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(unsigned* size, void* functor, unsigned n, unsigned a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned TESObjectCELL_GetDataXandY(char* a, int* outX, int* outY);  // 1402bc660
-extern "C" bool sub_1411bc2c0(void* a1, float* mn, float* mx, float* a4, float* a5);
+extern "C" bool BSPathing_DoAABBsOverlap(void* a1, float* mn, float* mx, float* a4, float* a5);  // 1411bc2c0
 extern "C" TESWorldSpace* TESObjectCELL_GetWorldSpace(TESObjectCELL* a1);  // 140294230
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
@@ -262,7 +262,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                     bmax[0] = 4096.0f + bmin[0];
                     bmax[1] = 4096.0f + bmin[1];
                     *(unsigned*)&bmax[2] = 0x7F7FFFFFu;
-                    if (sub_1411bc2c0(BSPathing_pInstance, bmin, bmax, qmin, qmax)) {
+                    if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, bmin, bmax, qmin, qmax)) {
                         TESWorldSpace* cells = TESObjectCELL_GetWorldSpace(world);
                         unsigned key = ((unsigned)((int)(short)gx) << 16) | (unsigned short)gy;
                         Struct_1404dbef0_val* val = 0;
@@ -403,7 +403,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                             float emin[4] = {0, 0, 0, 0};
                             float emax[4] = {0, 0, 0, 0};
                             if (BSNavmesh_GetBounds(v64, emin, emax)) {
-                                if (sub_1411bc2c0(BSPathing_pInstance, emin, emax, qmin, qmax)) {
+                                if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, emin, emax, qmin, qmax)) {
                                     AllocFunctor f;
                                     f.vtbl = vtbl_1417efb40;
                                     f.arr = scrap;

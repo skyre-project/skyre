@@ -28,7 +28,7 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 
 // MenuControls::ProcessButtonEvent
 // HasActiveInputDevice
-extern "C" bool sub_140cf9840(void* a1);
+extern "C" bool BSInputManager_IsGamepadConnected(void* a1);  // 140cf9840
 extern "C" void* AppendFixedEntry(void* self, int a, bool b);  // 141172bf0
 extern "C" char* sub_141172c40(void* self, int a, int b, float c, float d, float e, int f);
 // QueueUIMessage
@@ -52,7 +52,7 @@ extern "C" void sub_14095fb80(MenuControls* owner /* src: GUESS (low) */, Struct
     if (kind == 0) {
         task = owner->ProcessButtonEvent((ButtonEvent*)request);
     } else if (kind == 1) {
-        if (sub_140cf9840(g_Main_ctor_ptr))
+        if (BSInputManager_IsGamepadConnected(g_Main_ctor_ptr))
             return;
         TagScope scope(0x46);  // src: GUESS (medium) restores tag on exit
         float* cfg = g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low) config floats

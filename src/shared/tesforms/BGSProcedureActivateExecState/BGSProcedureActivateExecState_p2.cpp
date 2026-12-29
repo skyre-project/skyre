@@ -10,7 +10,7 @@ struct BGSProcedureActivateExecState;
 extern "C" void BGSProcessContext_SetNodeFailed(void* a);  // 140496600
 extern "C" long long Actor_GetProcessLevel_af250(Actor* a);  // 1406af250
 extern "C" void BGSProcedureActivateExecState_ProcessLow(BGSProcedureActivateExecState* a, void* b);  // 140460f40
-extern "C" void sub_14045f920(BGSProcedureActivateExecState* a, void* b);
+extern "C" void BGSProcedureActivateExecState_ProcessHigh(BGSProcedureActivateExecState* a, void* b);  // 14045f920
 namespace {
 // Struct_14045f240_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14045f240_self {
@@ -49,7 +49,7 @@ void BGSProcedureActivateExecState::Process(Struct_14045c070* arContext /* name 
     int procResult = Actor_GetProcessLevel_af250((Actor*)*(void**)arContext->params);  // src: GUESS (medium)
     if (procResult >= 0) {
         if (procResult <= 1) {
-            ::sub_14045f920(this, arContext);
+            ::BGSProcedureActivateExecState_ProcessHigh(this, arContext);
             return;
         }
         if (procResult <= 3) {

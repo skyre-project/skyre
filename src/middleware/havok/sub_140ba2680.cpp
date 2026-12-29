@@ -24,7 +24,7 @@ struct Struct_140ba2680_a2 {
 };
 static_assert(sizeof(Struct_140ba2680_a2) == 0x68, "Struct_140ba2680_a2 layout");
 }
-extern "C" unsigned char* sub_140b4b240(void* a, void* out);
+extern "C" unsigned char* hkpEntity_isActive(void* a, void* out);  // 140b4b240
 extern "C" void hkpPhysicsSystem_addRigidBody(void* a2, void* a3);  // 140b7ae20
 extern "C" void hkpPhysicsSystem_removeRigidBody(void* a1, int idx);  // 140b7afa0
 
@@ -64,7 +64,7 @@ extern "C" void sub_140ba2680(Struct_140ba2680_a1* a1, Struct_140ba2680_a2* a2, 
         if (idx2 != -1) return;
     }
     if (v8 == -1) return;
-    bool v14 = a2->unk60 != 0 || *sub_140b4b240(a3, &buf) != 0;
+    bool v14 = a2->unk60 != 0 || *hkpEntity_isActive(a3, &buf) != 0;
     a2->unk60 = v14;
     hkpPhysicsSystem_addRigidBody(a2, a3);
     hkpPhysicsSystem_removeRigidBody(a1, v8);

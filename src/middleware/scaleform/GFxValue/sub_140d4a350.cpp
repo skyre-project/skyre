@@ -17,7 +17,7 @@ extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03
 extern "C" void GMatrix2D_TransformByInverse(float* a1, float* a2, float* a3);  // 140d03ee0
 extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
-extern "C" bool sub_140d35f00(void* a1, bool a2);
+extern "C" bool GFxASCharacter_IsUsedAsMask(void* a1, bool a2);  // 140d35f00
 extern "C" long long GFxMovieRoot_GetTopMostEntity(char* a1, float* a2, int a3, bool a4, long long a5);  // 140d48ea0
 
 extern "C" bool sub_140d4a350(GFxMovieRoot* a1, float* a2, float a3, float a4, int a5) {
@@ -73,7 +73,7 @@ extern "C" bool sub_140d4a350(GFxMovieRoot* a1, float* a2, float a3, float a4, i
     }
 
     float outZ;
-    if (sub_140d35f00(hitObj, true)) {
+    if (GFxASCharacter_IsUsedAsMask(hitObj, true)) {
         float localX = a1->ScreenToWorld_LastX;
         float localY = a1->ScreenToWorld_LastY;
 

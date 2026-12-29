@@ -9,7 +9,7 @@ using havok::DataObjectRef;
 using havok::XmlReader;
 extern "C" int hkXmlStreamParser_getIntAttribute(XmlReader* reader, const char* attribute, int* value);  // 140cc0df0: getIntAttribute
 extern "C" void Reader_parseClassDefinition(XmlReader* reader);  // 140c6e960: _parseClassDefinition
-extern "C" int sub_140c6e5c0(XmlReader* reader, const void* klass, DataObjectRef* object);  // reads an object
+extern "C" int Reader_parseAndCreateObject(XmlReader* reader, const void* klass, DataObjectRef* object);  // 140c6e5c0: reads an object
 extern "C" int sub_140c6e1e0(XmlReader* reader);  // fills the places that wait for an object
 extern "C" void hkRefPtr_ctor(DataObjectRef* self, hkDataObjectImpl* impl);  // 140c5a8f0: the constructors
 extern "C" void sub_140c5a8d0(DataObjectRef* self);
@@ -32,7 +32,7 @@ __forceinline int ReadObjects(XmlReader* reader, DataObjectRef* last) {
         if (token != havok::kTokenBlockStart && token != havok::kTokenBlockEmpty) break;
         DataObjectRef object;
         sub_140c5a8d0(&object);
-        const bool failed = sub_140c6e5c0(reader, nullptr, &object) == havok::kFailure;
+        const bool failed = Reader_parseAndCreateObject(reader, nullptr, &object) == havok::kFailure;
         if (!failed) hkRefPtr_hkStreamReader_setAndDontIncrementRefCount(last, &object);
         hkRefPtr_Release(&object);
         if (failed) return havok::kFailure;

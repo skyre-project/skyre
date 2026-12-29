@@ -16,7 +16,7 @@ extern "C" unsigned char sub_141295990(void* src);
 extern "C" unsigned char BSPlatform_BSBNETFile_IsComplete(void* src);  // 141295800
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* obj);  // 141293b10
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_dtor(void* obj);  // 141293e60
-extern "C" void sub_141295180(void* obj, void* src);
+extern "C" void ParseDelimitedRecord_95180(void* obj, void* src);  // 141295180
 extern "C" long long BSBNETFile_RequestMarketplaceModDownload(void* obj, long long a2, long long a3, void* p4, void* p5);  // 141296270
 
 namespace {
@@ -51,7 +51,7 @@ extern "C" long long sub_141292a50(char* Source, long long a2, long long a3, Str
         v14_ff_t& copy = *reinterpret_cast<v14_ff_t*>(v13_ff + 0x38);
         {
             Obj176 recordStorage;
-            sub_141295180(&recordStorage, Source);
+            ParseDelimitedRecord_95180(&recordStorage, Source);
             copy = 0;
             char* unk38 = callback->unk38;
             if (unk38)

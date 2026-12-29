@@ -383,7 +383,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* sizeHolder);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* scrapArr);  // 140ce11f0
 extern "C" void TraverseChildGraph(void* arr, unsigned idx, void* node);  // 140ef59a0
 extern "C" void BSTArrayBase_ClearAndDeallocate(void* p);  // 14020aea0
-extern "C" void sub_14020ade0(void* p);
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* p);  // 14020ade0
 extern "C" void BSFixedString_assign_b11e0(void* dst, void* src);  // 140eb11e0
 extern "C" unsigned long long BSFixedString_length(void* s);  // 140eb1380
 extern "C" void BSTScatterTable_Insert_f51b0(void* map, void* key, void* idxPtr, void* treePtr);  // 140ef51b0
@@ -456,7 +456,7 @@ void NiNode::CompactChildren() noexcept {
 // children (count: 16-bit at +0x122, array at +0x118); a child named "Scb" is activated through
 // the node's vslot 0x3a (with the child index) and true is returned; a child whose name starts
 // with "FadeNode " is descended into (its vslot 3 result becomes the new node). False otherwise.
-bool NiNode::sub_1402237f0() {
+bool NiNode::RemoveScabbard() {
     SKD_FN(1402237f0);
     NiNode* node /* src: GUESS (high) */ = this;
     while (node) {
@@ -1295,7 +1295,7 @@ struct CloningProcess : NiCloningProcess {
     }
     __forceinline ~CloningProcess() {
         BSTArrayBase_ClearAndDeallocate(SCATTER_BODY(&processMap));
-        sub_14020ade0(SCATTER_BODY(&cloneMap));
+        NiCloningProcess_TableType_NiObject_NiObject_dtor(SCATTER_BODY(&cloneMap));
     }
 };
 

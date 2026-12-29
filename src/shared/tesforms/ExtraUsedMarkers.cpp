@@ -125,7 +125,7 @@ void ExtraUsedMarkers::SetMarkerUsed(int key /* src: GUESS (high) */, Actor* for
 // key (+4) equals `key`; if the handle still resolves in the global handle table (validity bit,
 // generation bits and owner index all check out) return it through *out, otherwise remove the
 // stale entry via sub_140ce0980 and decrement the count. *out is zero when not found.
-unsigned* ExtraUsedMarkers::sub_1401820a0(unsigned* out /* src: GUESS (medium) */, int key /* src: GUESS (medium) */) {
+unsigned* ExtraUsedMarkers::FindValidHandleByKey(unsigned* out /* src: GUESS (medium) */, int key /* src: GUESS (medium) */) {
     SKD_FN(1401820a0);
     ExtraUsedMarkers* self /* src: GUESS (high) */ = this;
     unsigned* countPtr = &self->usedMarkers.size;  // count lives at +0x20, past the padded header (src: GUESS (low))

@@ -92,7 +92,7 @@ extern "C" void sub_14152b0e0(void* a1, unsigned int a2, float a3, float a4, flo
 extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b170(ImageSpaceShaderParam* a1, unsigned int a2, float a3, float a4, float a5, float a6);  // 14152b170
 extern "C" void ImageSpaceEffect_SetEffectTexture(ImageSpaceEffect* a1, unsigned int a2, void* a3, unsigned int a4);  // 141554640
 extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** a1);  // 141554ed0
-extern "C" void sub_141554f40(void* self, int a2);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
 extern "C" unsigned int sub_1415550b0(char* a);
 extern "C" void* ImageSpaceTextureRef_assign(void* a1, void* a2);  // 1415552e0
 extern "C" __m128 DAT_1417eab80;
@@ -492,8 +492,8 @@ void ImageSpaceEffectWaterDisplacement::Render(BSTriShape* screen /* src: GUESS 
     *(float*)&this->timeFromLastRipple = this->time + *(float*)&this->timeFromLastRipple;
 
     RenderTarget last, now, helper;
-    sub_141554f40(&last, g_TESWaterSystem_UpdateWaterDisplacementSimulation_index);
-    sub_141554f40(&now, g_TESWaterSystem_UpdateWaterDisplacementSimulation_int);
+    ImageSpaceTexture_SetTextureRenderTarget(&last, g_TESWaterSystem_UpdateWaterDisplacementSimulation_index);
+    ImageSpaceTexture_SetTextureRenderTarget(&now, g_TESWaterSystem_UpdateWaterDisplacementSimulation_int);
     const bool volatile& isOn = *(const bool volatile*)&g_TESWaterSystem_UpdateWaterDisplacementSimulation_flag;
     if (isOn) {
         RenderWaves(Step(this, kMoveWaves), this, screen, now, last, false);

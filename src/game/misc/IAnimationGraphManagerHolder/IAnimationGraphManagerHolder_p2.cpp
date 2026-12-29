@@ -129,7 +129,7 @@ struct LockGuard_1406b7b30 {
     }
 };
 }
-extern "C" int sub_140555f30(void* arg, void* elem);
+extern "C" int RagdollSystemUtils_HasRagdollFunctor_call(void* arg, void* elem);  // 140555f30
 extern "C" int sub_1405560e0(char* a1, void** a2);
 namespace {
 struct TagScope_1406b7f70 {
@@ -221,7 +221,7 @@ void IAnimationGraphManagerHolder::VisitCollisionObjects(void* arg) {
                 if (callResult != 1) break;
                 char* base = (char*)&container->unk48;
                 if (container->unk40 >= 0) base = (char* volatile)container->unk48;
-                callResult = sub_140555f30(arg, (char*)&((Struct_1406b7c40_a1_el*)base)[(unsigned long long)idx]);
+                callResult = RagdollSystemUtils_HasRagdollFunctor_call(arg, (char*)&((Struct_1406b7c40_a1_el*)base)[(unsigned long long)idx]);
                 idx = idx + 1;
             } while (idx < container->unk50);
         }

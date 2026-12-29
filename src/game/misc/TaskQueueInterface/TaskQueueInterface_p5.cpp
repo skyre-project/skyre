@@ -40,13 +40,13 @@ struct Rec {
 }
 struct Opaque_140667d80_payload;
 struct Opaque_140667d80_queue;
-extern "C" void* sub_1407ef890(void*, const void*);
+extern "C" void* HitData_ctor(void*, const void*);  // 1407ef890
 namespace {
 struct Obj90 {
     char b[0x90];
     static void* operator new(size_t n) { return MMAlloc(n); }
     static void operator delete(void* p) { MMFree(p); }
-    __declspec(noinline) Obj90(void* a) { sub_1407ef890(this, a); }
+    __declspec(noinline) Obj90(void* a) { HitData_ctor(this, a); }
 };
 }
 struct Opaque_140667f10_q;
@@ -223,7 +223,7 @@ struct Rec_140669010 {
     void* p;
 };
 }
-extern "C" unsigned* BSPointerHandleManager_TESObjectREFR_CreateHandle(unsigned* out, TESObjectREFR* ref);
+extern "C" unsigned* BSPointerHandleManager_TESObjectREFR_CreateHandle(unsigned* out, TESObjectREFR* ref);  // 1405c8a80
 extern "C" int DAT_14219e55c;
 struct Opaque_140669220_self;
 // 14066bfc0

@@ -721,10 +721,10 @@ struct TagScope_1406e9d90 {
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" void sub_1405ec750(DialogueItem*);
-extern "C" Struct_14068ddc0* sub_1405ec790(DialogueItem* self);
+extern "C" void DialogueItem_FirstResponse(DialogueItem*);  // 1405ec750
+extern "C" Struct_14068ddc0* DialogueItem_GetCurrentResponse(DialogueItem* self);  // 1405ec790
 extern "C" void DialogueItem_RunResult(DialogueItem* self, unsigned tag, bool notify);  // 1405ec7b0
-extern "C" void sub_1405ec640(DialogueItem* self);
+extern "C" void DialogueItem_dtor(DialogueItem* self);  // 1405ec640
 extern "C" void MemoryManager_FreeBlock_0ba70(long long, int);  // 14010ba70
 extern "C" void Actor_SayToCallBack(unsigned, int);  // 1406a1d70
 extern "C" void Actor_DialogueConversationCallBack(unsigned, int);  // 1406a1e50
@@ -979,7 +979,7 @@ extern "C" void ActorState_DoSetMoveMode(long long, int);  // 1406e1490
 extern "C" float Actor_GetNormalizedAngleAcceleration(long long);  // 140686220
 extern "C" void* MemoryManager_Allocate_0b9f0(size_t size);  // 14010b9f0
 extern "C" float Actor_GetNormalizedDeceleration(long long);  // 1406861e0
-extern "C" PackageProcedureNodeState* sub_1407220d0(AIProcess*);
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess*);  // 1407220d0
 extern "C" float Actor_GetNormalizedSpeedFromMoveMode(long long, int, int);  // 1406860d0
 extern "C" unsigned short ActorState_GetMoveModeForMaxSpeed(long long, unsigned char);  // 1406e1410
 extern "C" void Actor_GetCurrentPathingRequest(long long, long long**);  // 1406a5bc0
@@ -1056,7 +1056,7 @@ extern "C" char CheckShouldAvoid(Actor*, Actor*);  // 14071d790
 extern "C" char CheckShouldWarnToLeave(Actor*, Actor*);  // 14071db80
 extern "C" char CheckShouldCallTrespassAlarm(Actor*, Actor*);  // 14071d8c0
 extern "C" char CheckShouldReactToDeadBody(Actor*, Actor*);  // 14071d9d0
-extern "C" void sub_1407c3dc0(void*, void*);
+extern "C" void ActorKnowledge_RemoveDetectionListener(void*, void*);  // 1407c3dc0
 extern "C" void BGSAIOperationsMeter_LogUpdateDetection(void*);  // 1404479c0
 extern "C" float DAT_1420a47f0;
 extern "C" float DAT_1420a0e80;
@@ -1175,8 +1175,8 @@ struct RefGuard_140709000 {
 };
 }
 typedef uint64_t u64;
-extern "C" long long sub_1403f2930(TESTopicInfo* key);
-extern "C" void sub_1405ec770(DialogueItem* self);
+extern "C" long long BSTHashMap_Find_f2930(TESTopicInfo* key);  // 1403f2930
+extern "C" void DialogueItem_NextResponse(DialogueItem* self);  // 1405ec770
 extern "C" void Actor_SetEditorLocCoord(char* a, unsigned long long b);  // 1406ea7e0
 extern "C" void PlaySoundFile(HighProcessData* a1, char* a2, Actor* a3, BSFaceGenAnimationData* a4);  // 14071eb00
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
@@ -1191,7 +1191,7 @@ struct RefObj {
 
 static __forceinline void ReleaseRefObj_14070abf0(RefObj* p) {
     if (_InterlockedExchangeAdd(&p->refCount, -1) == 1) {
-        sub_1405ec640((DialogueItem*)p);
+        DialogueItem_dtor((DialogueItem*)p);
         operator_delete_sized(p, 0x48);
     }
 }
@@ -1264,7 +1264,7 @@ struct Struct_140710480_ref114 {
 static_assert(sizeof(Struct_140710480_ref114) == 0x48, "Struct_140710480_ref114 layout");
 }
 extern "C" char* TESPackage_GetUseWeaponPackageData(const TESPackage* a1);  // 14049b340
-extern "C" void sub_14071a170(char* self, char* actor);
+extern "C" void AIProcess_CleanUpAfterProcessUseWeapon(char* self, char* actor);  // 14071a170
 extern "C" char Actor_RequestRotate_a5cc0(Actor* self, float a, float b);  // 1406a5cc0
 extern "C" void Actor_StopMoving(char* self, float a);  // 1406a6050
 extern "C" unsigned int PackageTarget_GetTargType(char* a);  // 1404a5b10
@@ -1569,7 +1569,7 @@ extern "C" char* BGSDefaultObjectManager_GetDefaultObject(unsigned idx);  // 140
 extern "C" unsigned BGSListForm_QSizeOfArray(char* form);  // 140320390
 extern "C" char* BGSListForm_GetItemAtFormListIndex(char* form, unsigned idx);  // 1403202d0
 extern "C" char** sub_14068be20(TESObjectREFR* actor);
-extern "C" void sub_140717750(AIProcess* proc, TESObjectREFR* actor);
+extern "C" void AIProcess_ProcessAcquire_High(AIProcess* proc, TESObjectREFR* actor);  // 140717750
 extern "C" void AIProcessPriv_EvaluateReferenceforAcquire();  // 1406ef320
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(char* mgr, char* loc, void* pos, float radius, void* pos2, float radius2,
                                                           void (*fn)(), void* ctx);
@@ -1829,13 +1829,13 @@ long long AIProcess::ProcessGreet(Actor* actorRef /* src: GUESS (low) */, TESTop
     if (process == nullptr) {
         result = 0;
     } else {
-        sub_1405ec750(process);
-        Struct_14068ddc0* processState = sub_1405ec790(process);  // src: GUESS (low) (status returned by sub_1405ec790)
+        DialogueItem_FirstResponse(process);
+        Struct_14068ddc0* processState = DialogueItem_GetCurrentResponse(process);  // src: GUESS (low) (status returned by sub_1405ec790)
         if (processState != 0) {
             DialogueItem_RunResult(process, 0, 0);
             if (activateNow == '\0') {
                 DialogueItem_RunResult(process, 1, 0);
-                sub_1405ec640(process);
+                DialogueItem_dtor(process);
                 MemoryManager_FreeBlock_0ba70((long long)process, 0x48);
             } else {
                 actorRef->SetSayToTopic(processTarget);
@@ -2302,7 +2302,7 @@ void AIProcess::SetActorsAnimation(Actor* pathHandle /* src: GUESS (medium) */, 
     if (this->high->unequippedArmorToSwim != '\0')
         return;
 
-    PackageProcedureNodeState* followState = sub_1407220d0(this);  // src: GUESS (low)
+    PackageProcedureNodeState* followState = AIProcess_GetActorPackage(this);  // src: GUESS (low)
     Ref28_1406f5b00 _rs;
     _rs.p = 0;
     long long& path = _rs.p;  // src: GUESS (medium)
@@ -2600,7 +2600,7 @@ void AIProcess::UpdateDetection(Actor* a /* src: GUESS (low) */, Actor* b /* src
         entry->AddDetectionListener((char*)this->high->detectionListener, 3);
     } else {
         if (entry != 0)
-            sub_1407c3dc0(entry, this->high->detectionListener);
+            ActorKnowledge_RemoveDetectionListener(entry, this->high->detectionListener);
     }
 done:
     BGSAIOperationsMeter_LogUpdateDetection(BGSAIOperationsMeter_pInstance);
@@ -3068,8 +3068,8 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
         AssignPtr((RefObj**)&this->high->greetTopic, smartPtr.p);
 
         if (smartPtr.p) {
-            if (sub_1405ec790((DialogueItem*)smartPtr.p)) {
-                Struct_14068ddc0* topicName = sub_1405ec790((DialogueItem*)smartPtr.p);  // src: GUESS (low) [retyped topicName -> Struct_14068ddc0: GUESS (confidence: low), read off the code]
+            if (DialogueItem_GetCurrentResponse((DialogueItem*)smartPtr.p)) {
+                Struct_14068ddc0* topicName = DialogueItem_GetCurrentResponse((DialogueItem*)smartPtr.p);  // src: GUESS (low) [retyped topicName -> Struct_14068ddc0: GUESS (confidence: low), read off the code]
                 const char* str = topicName->unk00 ? (const char*)topicName->unk00 : str_Empty_19;
                 BSFixedString_write((u64*)&this->high->voiceSubtitle, str);
             }
@@ -3086,7 +3086,7 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
                 }
             }
 
-            Struct_14068ddc0* v19 = sub_1405ec790((DialogueItem*)smartPtr.p);  // src: GUESS (low)
+            Struct_14068ddc0* v19 = DialogueItem_GetCurrentResponse((DialogueItem*)smartPtr.p);  // src: GUESS (low)
             if (v19) {
                 if (v19->unk30 != nullptr) {
                     BSFaceGenAnimationData* v9 = this->middleHigh->faceAnimationData;
@@ -3094,7 +3094,7 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
                 } else if (TestBit32(ref->boolBits, 7)) {
                     TESTopicInfo* v20 = (TESTopicInfo*)((Struct_14070abf0_p*)smartPtr.p)->unk20;
                     if (TestBit16(v20->data.flags, 13)) {
-                        payloadKey = sub_1403f2930(v20);
+                        payloadKey = BSTHashMap_Find_f2930(v20);
                     }
                     Actor_SetEditorLocCoord((char*)this, ((Struct_14070abf0_p*)smartPtr.p)->unk28);  // src: GUESS (low)
                     this->high->StartSpeech(v19, ref, target, payloadKey, flag);
@@ -3104,7 +3104,7 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
                 if (v2b->greetTopic) {
                     if (!this->GetWaitingforLipFile()) {
                         DialogueItem_RunResult(this->high->greetTopic, 0, false);
-                        sub_1405ec770(this->high->greetTopic);
+                        DialogueItem_NextResponse(this->high->greetTopic);
                     }
                 }
             }
@@ -3221,7 +3221,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
         center = (Struct_140710480_center*)ref118;
 
     if (!PackageCheck((char*)pkg, (char*)actor)) {
-        ::sub_14071a170((char*)this, (char*)actor);
+        ::AIProcess_CleanUpAfterProcessUseWeapon((char*)this, (char*)actor);
         this->AddToProcedureIndexRunning(actor, -1);
         ret = false;
         goto release_handles;
@@ -3333,14 +3333,14 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
     {
         char* obj = (char*)pkg->packTarg;  // src: GUESS (medium) (package object)
         if (!AIProcess_CheckIfHasObject_High(this, actor, 1) && (int)self_->middleHigh->useItem != 0x12) {
-            ::sub_14071a170((char*)this, (char*)actor);
+            ::AIProcess_CleanUpAfterProcessUseWeapon((char*)this, (char*)actor);
             this->AddToProcedureIndexRunning(actor, 2);
             goto done_false;
         }
         if (weapon) {
             unsigned t = PackageTarget_GetTargType(obj);  // src: GUESS (low) (object kind)
             if (t == 0 || t == 3) {
-                unsigned h = *(unsigned*)(((char* (*)(char* a1))sub_1407220d0)((char*)this) + 0x18);  // src: GUESS (low) (handle)
+                unsigned h = *(unsigned*)(((char* (*)(char* a1))AIProcess_GetActorPackage)((char*)this) + 0x18);  // src: GUESS (low) (handle)
                 Struct_1406edb80_targetRef* r = nullptr;  // src: GUESS (low) (resolved ref)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, (char**)&r);
                 if (r && weapon != r->unk40) {
@@ -3452,7 +3452,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
             if (found) {
                 Equip((char*)actor, found);
             } else {
-                ::sub_14071a170((char*)this, (char*)actor);
+                ::AIProcess_CleanUpAfterProcessUseWeapon((char*)this, (char*)actor);
                 this->AddToProcedureIndexRunning(actor, 2);
             }
             if (item) {
@@ -3473,7 +3473,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
         if (ok) {
             Struct_140710480_pd* pd = (Struct_140710480_pd*)pkgData;  // src: GUESS (medium) (package data)
             if (!pd->unk1D && ((Struct_140710480_hi*)hi)->unk44C >= (int)pd->unk1E) {
-                ::sub_14071a170((char*)this, (char*)actor);
+                ::AIProcess_CleanUpAfterProcessUseWeapon((char*)this, (char*)actor);
                 this->AddToProcedureIndexRunning(actor, 2);
                 ret = true;
                 goto release_target;
@@ -3921,7 +3921,7 @@ void AIProcess::ProcessAmbushWait_High(Actor* actor /* src: GUESS (high) */) {
 void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
     SKD_FN(1407121d0);
     TESPackage* pkg = this->GetPackageThatIsRunning();
-    PackageProcedureNodeState* data = (PackageProcedureNodeState*)((char* (*)(AIProcess* proc))sub_1407220d0)(this);
+    PackageProcedureNodeState* data = (PackageProcedureNodeState*)((char* (*)(AIProcess* proc))AIProcess_GetActorPackage)(this);
     Struct_140710480* entry = actor->ResolvePackageTargetForm();
     TESForm* target = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&target);
@@ -4246,7 +4246,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
 
     if (!found && !this->itemBeingUsed) {
         if (target && !((target->unk10 >> 5) & 1) && !((target->unk10 >> 0xB) & 1)) {
-            ::sub_140717750(this, actor);
+            ::AIProcess_ProcessAcquire_High(this, actor);
         } else if (!this->objects.next && !this->objects.item) {
             if (pkg->GetPackageSearchLocation()) {
                 unsigned count = pkg->GetSearchLocationRadius(actor);
@@ -5032,7 +5032,7 @@ void AIProcess::SetRagdollPenetrationUtil(long long* newRef /* src: GUESS (mediu
 }
 
 // sub_140727440  name: AIProcess::GetHeadNode  // src: FO4_PDB (AIProcess::GetHeadNode, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
-NiAVObject* AIProcess::sub_140727440() {
+NiAVObject* AIProcess::GetHeadNode() {
     SKD_FN(140727440);
     MiddleHighProcessData* middleHigh = this->middleHigh;
     if (middleHigh) return middleHigh->headNode;

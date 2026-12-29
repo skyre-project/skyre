@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 // Opaque_14066dda0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14066dda0_key;
-extern "C" int sub_14024a2a0(void* key, char notify);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 extern "C" char DAT_1431a5028[];
 extern "C" char DAT_1431a5030[];
 
@@ -16,6 +16,6 @@ BSEventNotifyControl HoursPassedToMiscStatHandler::ProcessEvent(char* selector /
     SKD_FN(14066dda0);
     _A0x76ca921f__HoursPassedToMiscStatHandler* self /* src: GUESS (low) */ = (_A0x76ca921f__HoursPassedToMiscStatHandler*)this;
     Opaque_14066dda0_key* key = (Opaque_14066dda0_key*)(*selector ? (long long*)TESTrackedEvents_strHoursSlept : (long long*)TESTrackedEvents_strHoursWaiting);  // src: GUESS (medium)
-    sub_14024a2a0(key, 0);
+    MiscStatManager_Increment(key, 0);
     return BSEventNotifyControl::kContinue;
 }

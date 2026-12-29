@@ -13,8 +13,8 @@
 #include "global_names.h"  // global names
 
 extern "C" char* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
-extern "C" void sub_140d6e3e0(float* a, float* b);
-extern "C" unsigned char sub_140d35f00(char* node, int arg);
+extern "C" void GRenderer_Cxform_Concatenate(float* a, float* b);  // 140d6e3e0
+extern "C" unsigned char GFxASCharacter_IsUsedAsMask(char* node, int arg);  // 140d35f00
 extern "C" char* sub_140d008a0(char* out, char* src);
 extern "C" void MultiplyMatrix4x4(void* dst, void* lhs, void* rhs);  // 140d015b0
 extern "C" long long GFxCharacter_GetView3D(char* node, int arg);  // 140d35730
@@ -47,12 +47,12 @@ extern "C" char sub_140df0aa0(GFxDisplayContext* self, GFxDisplayContextTransfor
     ((unsigned long long*)pcxform)[1] = cur[1];
     ((unsigned long long*)pcxform)[2] = cur[2];
     ((unsigned long long*)pcxform)[3] = cur[3];
-    sub_140d6e3e0((float*)pcxform, (float*)&pchar->ColorTransform);
+    GRenderer_Cxform_Concatenate((float*)pcxform, (float*)&pchar->ColorTransform);
     bool noView2 = self->Is3D == 0;
     *(void**)&self->pParentCxform = pcxform;
     char ret;
     if (noView2) {
-        ret = sub_140d35f00((char*)pchar, 0);
+        ret = GFxASCharacter_IsUsedAsMask((char*)pchar, 0);
         if (!ret)
             return ret;
     }
@@ -64,7 +64,7 @@ extern "C" char sub_140df0aa0(GFxDisplayContext* self, GFxDisplayContextTransfor
     M4 v25 = *m2;
     M4 v29;
     char matrixStorage[64];
-    if (sub_140d35f00((char*)pchar, 0) && !self->Is3D) {
+    if (GFxASCharacter_IsUsedAsMask((char*)pchar, 0) && !self->Is3D) {
         char* parentMatrix = sub_140d008a0(matrixStorage, (char*)(void*)self->pParentMatrix);
         v29 = v25;
         MultiplyMatrix4x4(&v25, &v29, parentMatrix);

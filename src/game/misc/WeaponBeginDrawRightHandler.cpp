@@ -12,7 +12,7 @@
 struct BGSSoundDescriptorForm;
 struct NiAVObject;
 extern "C" void BGSAudio_PlayOneShot_598c0(const BGSSoundDescriptorForm* self, unsigned int edx, void* r8, NiAVObject* r9);  // 1405598c0
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" PlayerCamera* DAT_1431a5478;
 extern "C" char DAT_141937e30[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -33,7 +33,7 @@ char WeaponBeginDrawRightHandler::executeHandler(Actor* actor /* src: GUESS (hig
     if ((actor->actorState2.weaponState & 0xe0u) < 0x60u) {
         PlayerCamera* camera = PlayerCamera_pInstance;  // src: GUESS (medium)
         unsigned* handle = ((Actor*)actor)->GetActorHandle(&outFlags);  // src: GUESS (low)
-        if (*handle == camera->cameraTarget || sub_140285a30(actor)) {
+        if (*handle == camera->cameraTarget || Actor_IsOnHorse(actor)) {
             PlayerCamera_pInstance->UpdateThirdPerson(true);
         }
     }

@@ -85,7 +85,7 @@ struct Struct_140511fd0_table {
 static_assert(sizeof(Struct_140511fd0_table) == 0x20, "Struct_140511fd0_table layout");
 }
 
-extern "C" void sub_140514ca0(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_14ca0(void* base, void* val, unsigned int param3);  // 140514ca0
 
 extern "C" char DAT_1420b3360[];
 extern "C" char* DAT_1431fd0e8;
@@ -108,7 +108,7 @@ struct EntryPtr {
                     cur = _InterlockedCompareExchange((volatile long*)&((BSResourceEntry*)p)->refCount, 0x40000000, 0x30000001);
                     if (cur == 0x30000001) {
                         char* mgrBase = manager + 0x1F8;  // src: GUESS (medium)
-                        sub_140514ca0(mgrBase, p, *(unsigned int*)&((Struct_140511fd0_EntryPtr_mgrBase*)mgrBase)->unk30 + 1);
+                        BSResource_EntryQueue_Push_14ca0(mgrBase, p, *(unsigned int*)&((Struct_140511fd0_EntryPtr_mgrBase*)mgrBase)->unk30 + 1);
                         break;
                     }
                 } else {

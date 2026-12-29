@@ -3,8 +3,8 @@
 #include <stdint.h>
 
 extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
-extern "C" int sub_140c5ae30(char* a);
-extern "C" void sub_140c5b120(char* a);
+extern "C" int hkDataObject_isNull(char* a);  // 140c5ae30
+extern "C" void hkDataArray_dtor(char* a);  // 140c5b120
 extern "C" void hkDataArray_getSize(char* a);  // 140c5b160
 extern "C" void hkDataObject_Value_asInt(char* a);  // 140c5abd0
 extern "C" void hkDataObject_Value_asReal(char* a);  // 140c5abf0
@@ -18,7 +18,7 @@ extern "C" int sub_140c6a7a0(void* a1, long long* a2) {
     if ((int)hkDataObject_Value_getType(a2) >= 16) {
         char* p = hkDataObject_Value_asArray((char*)a2, tmp);
         bool res = ((int (*)(char*))hkDataArray_getSize)(p) != 0;
-        sub_140c5b120(tmp);
+        hkDataArray_dtor(tmp);
         return res;
     }
     switch (hkDataObject_Value_getType(a2)) {
@@ -34,7 +34,7 @@ extern "C" int sub_140c6a7a0(void* a1, long long* a2) {
     case 8:
     case 9: {
         char* p = hkDataObject_Value_asObject((char**)a2, tmp);
-        bool res = sub_140c5ae30(p) == 0;
+        bool res = hkDataObject_isNull(p) == 0;
         hkRefPtr_Release(tmp);
         return res;
     }
@@ -43,7 +43,7 @@ extern "C" int sub_140c6a7a0(void* a1, long long* a2) {
     case 16: {
         char* p = hkDataObject_Value_asArray((char*)a2, tmp);
         bool res = ((int (*)(char*))hkDataArray_getSize)(p) != 0;
-        sub_140c5b120(tmp);
+        hkDataArray_dtor(tmp);
         return res;
     }
     default:

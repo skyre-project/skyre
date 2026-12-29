@@ -12,7 +12,7 @@ extern "C" unsigned int DAT_1434866c8;
 extern "C" unsigned int DAT_1434866c0;
 extern "C" char DAT_1434666c0[];
 extern "C" char DAT_1434466b0[];
-extern "C" long long sub_141555390(BSRenderPass* self, unsigned char v, long long p);
+extern "C" long long BSRenderPass_SetLights(BSRenderPass* self, unsigned char v, long long p);  // 141555390
 namespace {
 // Struct_141555390_sceneLights: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141555390_sceneLights {
@@ -70,7 +70,7 @@ long long BSRenderPass::Init(long long qword0 /* src: GUESS (low) */, long long 
     *(long long*)&base->geometry = qword10;
     base->passEnum = value18;
     base->accumulationHint = 0;
-    long long callResult = sub_141555390(this, mode, (long long)arg);  // src: GUESS (medium) result of init call
+    long long callResult = BSRenderPass_SetLights(this, mode, (long long)arg);  // src: GUESS (medium) result of init call
     *(unsigned short*)&base->extraParam = 0x300;  // flag bytes set after the call
     return callResult;  // src: GUESS (low)
 }

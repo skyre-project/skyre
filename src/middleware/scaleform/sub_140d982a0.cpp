@@ -48,7 +48,7 @@ extern "C" void GFxLogBase_LogParse_634c0(void* stream, const char* fmt, ...);  
 extern "C" int GFxStream_ReadUInt(void* stream, int nbits);  // 140d79a00
 extern "C" void GFxStream_PopulateBuffer(void* stream, int n);  // 140d78540
 extern "C" void GFxStream_PopulateBuffer1(void* stream);  // 140d78530
-extern "C" void sub_140d79300(void* stream, void* rgba);
+extern "C" void GFxStream_ReadRgba(void* stream, void* rgba);  // 140d79300
 extern "C" void sub_140d795c0(void* stream, long long* str);
 extern "C" void GFxMovieDataDef_LoadTaskData_GetResourceHandle(long long table, void* out, unsigned* key);  // 140d80f70
 extern "C" void GFxResource_AddRef_077d0(long long p);  // 140d077d0
@@ -143,7 +143,7 @@ extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, Struct_140d91b00* objec
             GFxResource_Release_07fb0(v.ptr);
     }
     if (hasMaxLength) {
-        sub_140d79300(unk3E8, &self->unk48);
+        GFxStream_ReadRgba(unk3E8, &self->unk48);
         GFxLogBase_LogParse_634c0(unk3E8, "  HasColor\n");
     }
     if (hasTextColor) {

@@ -12,10 +12,10 @@ struct Struct_1408a0190_slot {
 static_assert(sizeof(Struct_1408a0190_slot) == 0x8, "Struct_1408a0190_slot layout");
 }
 
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 extern "C" long long sub_1408a0190(Struct_1408a0190_slot* slot /* src: GUESS (medium) */, BGSLoadGameBuffer* source /* src: GUESS (low) */) {
-    long long newObj = (long long)sub_140855090(source);  // src: GUESS (medium)
+    long long newObj = (long long)ReadTaggedObject_55090(source);  // src: GUESS (medium)
     CombatProjectileAimController* oldObj = (CombatProjectileAimController*)slot->unk00;  // src: GUESS (medium)
     if (slot->unk00 != (void*)newObj) {
         // Take a reference on the new object before releasing the old one.

@@ -161,8 +161,8 @@ extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
 extern "C" long long* hkaDefaultAnimationControl_ctor_f5ca0(long long* self, long long a, char flag, unsigned c);  // 140bf5ca0
 extern "C" float hkbClipGenerator_getDurationLocalTime(char* a1);  // 140ae9710
-extern "C" float sub_140aea5c0(char* a1);
-extern "C" long long sub_140ae9f10(char* a1, float f1, float f2, bool b, long long a5, long long a6);
+extern "C" float hkbClipGenerator_computeSpeed(char* a1);  // 140aea5c0
+extern "C" long long hkbClipGenerator_processCyclicTriggersNoLoop(char* a1, float f1, float f2, bool b, long long a5, long long a6);  // 140ae9f10
 struct RingBuf {
     char* data;
     int32_t cap;
@@ -224,7 +224,7 @@ extern "C" float DAT_1419e36f4;
 // sub_140ae7820  name: hkbClipGenerator::hkbClipGenerator  // src: EXE (RTTI hkbClipGenerator; stores its vtable into this last (constructor), in no vtable slot)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // hkbClipGenerator ctor: init members, optional TLS-allocated child node, ref-swap pointers.
-char* hkbClipGenerator::sub_140ae7820(hkbClipGenerator* clipGenerator) {
+char* hkbClipGenerator::ctor(hkbClipGenerator* clipGenerator) {
     SKD_FN(140ae7820);
     hkbNode_ctor((void**)this, (char*)clipGenerator);
     *(void**)this = DAT_1419e3418;
@@ -280,31 +280,31 @@ char* hkbClipGenerator::sub_140ae7820(hkbClipGenerator* clipGenerator) {
 // sub_140ae9b60  name: hkbClipGenerator::processCyclicTriggers  // src: HAVOK_SDK (declared in hkbClipGenerator.h (begin, end, loops, eventQueue, context); fires the triggers of each loop passed)
 // sub_140ae9b60: guarded multi-step dispatch over sub_140ae9f10 with per-step toggle of +0x106.
 // locals: src: GUESS (confidence: medium) (named from their use)
-long long hkbClipGenerator::sub_140ae9b60(float value0 /* src: GUESS (low) */, float endLocalTime, int a4, long long eventQueue, long long context) {
+long long hkbClipGenerator::processCyclicTriggers(float value0 /* src: GUESS (low) */, float endLocalTime, int a4, long long eventQueue, long long context) {
     SKD_FN(140ae9b60);
     Struct_140ae9b60_result* result = (Struct_140ae9b60_result*)*(long long*)&this->triggers;
     if (result && result->unk18 > 0) {
         unsigned char ch = *(unsigned char*)&this->pingPongBackward;
         if (a4) {
             float r = hkbClipGenerator_getDurationLocalTime((char*)this);
-            float s = this->sub_140aea5c0();
-            this->sub_140ae9f10(value0, s > 0.0f ? r : 0.0f, true, (void*)eventQueue, (char**)context);
+            float s = this->computeSpeed();
+            this->processCyclicTriggersNoLoop(value0, s > 0.0f ? r : 0.0f, true, (void*)eventQueue, (char**)context);
             if (this->mode == 3)
                 *(unsigned char*)&this->pingPongBackward = (*(unsigned char*)&this->pingPongBackward == 0);
             if (a4 > 1) {
                 unsigned n = a4 - 1;
                 do {
-                    s = this->sub_140aea5c0();
-                    this->sub_140ae9f10(s > 0.0f ? 0.0f : r, s > 0.0f ? r : 0.0f, true, (void*)eventQueue, (char**)context);
+                    s = this->computeSpeed();
+                    this->processCyclicTriggersNoLoop(s > 0.0f ? 0.0f : r, s > 0.0f ? r : 0.0f, true, (void*)eventQueue, (char**)context);
                     if (this->mode == 3)
                         *(unsigned char*)&this->pingPongBackward = (*(unsigned char*)&this->pingPongBackward == 0);
                     --n;
                 } while (n);
             }
-            s = this->sub_140aea5c0();
-            result = (Struct_140ae9b60_result*)::sub_140ae9f10((char*)this, s > 0.0f ? 0.0f : r, endLocalTime, *(unsigned char*)&this->atEnd != 0, eventQueue, context);
+            s = this->computeSpeed();
+            result = (Struct_140ae9b60_result*)::hkbClipGenerator_processCyclicTriggersNoLoop((char*)this, s > 0.0f ? 0.0f : r, endLocalTime, *(unsigned char*)&this->atEnd != 0, eventQueue, context);
         } else {
-            result = (Struct_140ae9b60_result*)::sub_140ae9f10((char*)this, value0, endLocalTime, *(unsigned char*)&this->atEnd != 0, eventQueue, context);
+            result = (Struct_140ae9b60_result*)::hkbClipGenerator_processCyclicTriggersNoLoop((char*)this, value0, endLocalTime, *(unsigned char*)&this->atEnd != 0, eventQueue, context);
         }
         *(unsigned char*)&this->pingPongBackward = ch;
     }
@@ -313,7 +313,7 @@ long long hkbClipGenerator::sub_140ae9b60(float value0 /* src: GUESS (low) */, f
 
 // sub_140ae9d30  name: hkbClipGenerator::processAcyclicTriggers  // src: HAVOK_SDK (declared in hkbClipGenerator.h (begin, end, eventQueue, context); fires the triggers with an absolute time)
 // sub_140ae9d30: filters trigger entries in [a2, a3) and pushes 24-byte event records into RingBuf
-void hkbClipGenerator::sub_140ae9d30(float a2, float a3, void* a4__p, char** a5) {
+void hkbClipGenerator::processAcyclicTriggers(float a2, float a3, void* a4__p, char** a5) {
     SKD_FN(140ae9d30);
     RingBuf* a4 = (RingBuf*)a4__p;
     hkbClipTriggerArray* v5 = this->triggers;
@@ -382,7 +382,7 @@ void hkbClipGenerator::sub_140ae9d30(float a2, float a3, void* a4__p, char** a5)
 
 // sub_140ae9f10  name: hkbClipGenerator::processCyclicTriggersNoLoop  // src: HAVOK_SDK (declared in hkbClipGenerator.h (begin, end, endInclusive, eventQueue, context))
 // sub_140ae9f10: Havok animation event collection within time interval into ring buffer
-void hkbClipGenerator::sub_140ae9f10(float a2, float a3, bool a4, void* a5__p, char** a6) {
+void hkbClipGenerator::processCyclicTriggersNoLoop(float a2, float a3, bool a4, void* a5__p, char** a6) {
     SKD_FN(140ae9f10);
     RingBuf_140ae9f10* a5 = (RingBuf_140ae9f10*)a5__p;
     float hi = a3;
@@ -494,7 +494,7 @@ void hkbClipGenerator::sub_140ae9f10(float a2, float a3, bool a4, void* a5__p, c
 // sub_140aea1b0  name: hkbClipGenerator::computeBeginAndEndLocalTime  // src: GUESS (confidence: medium) (the local times before and after a step, the loops between them and whether the clip ends (hkbClipGenerator.h has a function with these outputs))
 // sub_140aea1b0: computes animation/controller time and range outputs based on mode flags
 // locals: src: GUESS (confidence: medium) (named from their use)
-void hkbClipGenerator::sub_140aea1b0(float value /* src: GUESS (low) */, float* a3, float* a4, uint32_t* a5, bool* out /* src: GUESS (medium) */) {
+void hkbClipGenerator::computeBeginAndEndLocalTime(float value /* src: GUESS (low) */, float* a3, float* a4, uint32_t* a5, bool* out /* src: GUESS (medium) */) {
     SKD_FN(140aea1b0);
     *out = *(uint8_t*)&this->atEnd != 0;
     if (this->mode == 2) {
@@ -506,7 +506,7 @@ void hkbClipGenerator::sub_140aea1b0(float value /* src: GUESS (low) */, float* 
     }
 
     *a3 = this->localTime;
-    float playbackSpeed = this->sub_140aea5c0();
+    float playbackSpeed = this->computeSpeed();
     hkaDefaultAnimationControl* animationControl = this->animationControl;
     animationControl->playbackSpeed = playbackSpeed;
 
@@ -566,7 +566,7 @@ void hkbClipGenerator::sub_140aea1b0(float value /* src: GUESS (low) */, float* 
 
 // sub_140aea3c0  name: hkbClipGenerator::computeExtractedMotion  // src: GUESS (confidence: medium) (the motion of the animation between two times, scaled, mapped and mirrored)
 // How far the animation moves the character between two times of the clip, as a transform; no movement if it has none.
-long long hkbClipGenerator::sub_140aea3c0(char* contextPointer, float time, float nextTime, unsigned int numLoops, char* motionOut) {
+long long hkbClipGenerator::computeExtractedMotion(char* contextPointer, float time, float nextTime, unsigned int numLoops, char* motionOut) {
     SKD_FN(140aea3c0);
     constexpr char kModeUserControlled = 3;  // src: GUESS (confidence: low) (loops do not count in this mode)
 
@@ -604,7 +604,7 @@ long long hkbClipGenerator::sub_140aea3c0(char* contextPointer, float time, floa
 
 // sub_140aea5c0  name: hkbClipGenerator::computeSpeed  // src: HAVOK_SDK (declared in hkbClipGenerator.h; length / enforced length * playback speed, backwards for the ping-pong mode)
 // locals: src: GUESS (confidence: medium) (named from their use)
-float hkbClipGenerator::sub_140aea5c0() {
+float hkbClipGenerator::computeSpeed() {
     SKD_FN(140aea5c0);
     __m128 r;
     float timeRemaining = hkbClipGenerator_getDurationLocalTime((char*)this);
@@ -625,11 +625,11 @@ float hkbClipGenerator::sub_140aea5c0() {
 
 // sub_140aeb5c0  name: hkbClipGenerator::checkAtEnd  // src: GUESS (confidence: medium) (keeps the at-end flag only while the clip would still run on past its end by its speed (declared in hkbClipGenerator.h))
 // sub_140aeb5c0: if cached flag at +0x104 set, recompute flag from sub_140aea5c0 result vs threshold at this->88->9c / this+0xf0.
-bool hkbClipGenerator::sub_140aeb5c0() {
+bool hkbClipGenerator::checkAtEnd() {
     SKD_FN(140aeb5c0);
     bool result;
     if (((char*)this)[0x104]) {
-        __m128 x = ((__m128(*)(hkbClipGenerator * self))::sub_140aea5c0)(this);
+        __m128 x = ((__m128(*)(hkbClipGenerator * self))::hkbClipGenerator_computeSpeed)(this);
         float v = x.m128_f32[0];
         if (this->animationControl->cropStartAmountLocalTime < this->localTime) {
             result = (v >= 0.0f);

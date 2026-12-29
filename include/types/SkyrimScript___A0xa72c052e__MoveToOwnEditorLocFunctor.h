@@ -21,7 +21,7 @@ struct SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* SkyrimScript_MoveObjectHandleToVariant(unsigned long long* dst /* src: GUESS (medium) */); // sub_140a423e0
-    SKD_METHOD bool sub_140a424b0(void* other /* src: GUESS (low) */); // sub_140a424b0
+    SKD_METHOD bool Save(void* other /* src: GUESS (low) */); // sub_140a424b0
     SKD_METHOD unsigned int ValidateAndRebind(void* other /* src: GUESS (low) */); // sub_140a42500
     SKD_METHOD SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor* Destruct_140a4ffa0(unsigned int flags /* src: GUESS (medium) */); // sub_140a4ffa0
 };

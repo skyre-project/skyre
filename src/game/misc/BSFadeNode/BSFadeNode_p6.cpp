@@ -58,7 +58,7 @@ void bhkNiCollisionObject_SetWorldObject(void* a, void* b);
 struct MemoryManager;
 void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void* sub_14107f900(void* p);
-void sub_141047ba0(void* p);
+void bhkWorldObject_UpdateCFilter(void* p);
 extern unsigned DAT_14369ac98;
 extern MemoryManager DAT_14369a810;
 extern char DAT_143337678[];
@@ -137,6 +137,6 @@ done:
     HavokCollidableRecord* ext = target->GetCollidable();  // src: GUESS (low)
     if (ext)
         ext->collisionFilterInfo = ((unsigned)flags << 8) | (oldFlags & 0xFFFFE088) | 8;
-    sub_141047ba0(target);
+    bhkWorldObject_UpdateCFilter(target);
     return true;
 }

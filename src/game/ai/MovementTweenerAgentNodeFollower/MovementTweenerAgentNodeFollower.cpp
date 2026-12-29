@@ -50,10 +50,10 @@ static_assert(sizeof(Struct_1407ab5c0_a1_2) == 0x28, "Struct_1407ab5c0_a1_2 layo
 }
 namespace {
 }
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void dtor_14179e220(void);
 extern "C" int DAT_14324feb0;
 extern "C" char DAT_14324fea8[];
@@ -69,9 +69,9 @@ struct Struct_1407ab700_self {
 static_assert(sizeof(Struct_1407ab700_self) == 0x30, "Struct_1407ab700_self layout");
 }
 struct TESObjectREFR;
-extern "C" bool sub_14018ff80(void* handle, void* out);
-extern "C" void BSReadWriteLock_LockForRead(void* lock);
-extern "C" void BSReadWriteLock_UnlockForRead(void* lock);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
+extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -263,7 +263,7 @@ void MovementTweenerAgentNodeFollower::Update(void* /*unused*/, float* out /* sr
     out[11] = 1.0f;
 
     RefGuard ref;
-    sub_14018ff80(&((Struct_1407ab700_self*)this)->unk1C, &ref.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407ab700_self*)this)->unk1C, &ref.p);
     if (ref.p && ((Struct_1407ab700_self*)this)->unk20) {
         RefTransform t;
         t.pos[0] = 0.0f;

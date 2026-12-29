@@ -294,10 +294,10 @@ extern "C" char DAT_1418c6910[];
 struct Struct_140645ef0;
 struct Struct_1411b6ab0;
 extern "C" void BGSProcedureSandboxExecState_ReleaseReservations(BGSProcedureSandboxExecState* self /* src: GUESS (high) */);  // 140482320
-extern "C" void* sub_140449860();
+extern "C" void* BSTSingletonImplicit_QInstance();  // 140449860
 extern "C" void* sub_14045adc0();
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
-extern "C" unsigned long long sub_140461a70(char* self, u64* keyPtr);
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, u64* keyPtr);  // 140461a70
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 struct BGSPackageDataPointerTemplate;
@@ -755,8 +755,8 @@ void** BGSProcedureSandboxExecState::Destruct() {
     IAIWorldLocation* handler2 = this->location;  // src: GUESS (low)
     if (handler2) {
         u64* key2 = ((u64 * (*)(void*))(*(IAIWorldLocation_vtbl**)handler2)->QType)(handler2);  // src: GUESS (medium)
-        Opaque_14047df30_mgr2* mgr2 = (Opaque_14047df30_mgr2*)sub_140449860();  // src: GUESS (low)
-        char* found2 = (char*)sub_140461a70((char*)mgr2, key2);  // src: GUESS (low)
+        Opaque_14047df30_mgr2* mgr2 = (Opaque_14047df30_mgr2*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        char* found2 = (char*)BSTFactoryManager_GetFactory((char*)mgr2, key2);  // src: GUESS (low)
         if (found2)
             (*(void (**)(void*, void*))(*(char**)found2 + 0x10))(found2, handler2);
     }
@@ -814,8 +814,8 @@ unsigned long long BGSProcedureSandboxExecState::RecycleChildren() {
     this->procedureExecState = nullptr;
     if (ownedB) {
         Opaque_14047e0d0_keyB* keyB = (Opaque_14047e0d0_keyB*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)ownedB)->QType)(ownedB);  // src: GUESS (low)
-        Opaque_14047e0d0_lookupB* lookupB = (Opaque_14047e0d0_lookupB*)sub_140449860();  // src: GUESS (medium)
-        lastResult = sub_140461a70((char*)lookupB, (unsigned long long*)keyB);  // src: GUESS (low)
+        Opaque_14047e0d0_lookupB* lookupB = (Opaque_14047e0d0_lookupB*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
+        lastResult = BSTFactoryManager_GetFactory((char*)lookupB, (unsigned long long*)keyB);  // src: GUESS (low)
         if (lastResult)
             lastResult = (*(unsigned long long (**)(void*, void*))(*(char**)lastResult + 0x10))((void*)lastResult, ownedB);
     }
@@ -1944,7 +1944,7 @@ void BGSProcedureSandboxExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS
         char* loadedKey = nullptr;  // src: GUESS (medium)
         buf->LoadStringA_140637c30(&loadedKey);
         char* obj = nullptr;  // src: GUESS (medium)
-        Opaque_140481b10_tbl* tbl = (Opaque_140481b10_tbl*)sub_140449860();
+        Opaque_140481b10_tbl* tbl = (Opaque_140481b10_tbl*)BSTSingletonImplicit_QInstance();
         unsigned h;
         BSCRC32_CRC_8Bytes(&h, (unsigned long long)loadedKey);
         BSTDerivedCreator* hit = (BSTDerivedCreator*)lookup((char*)tbl, 0x1a0, (unsigned long long)loadedKey, h);
@@ -2223,8 +2223,8 @@ BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::DeletingDtor(unsigne
     IAIWorldLocation* heldTask = this->location;  // src: GUESS (medium) -- object released via vcall 0x98
     if (heldTask) {
         char* taskKey = (char*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)heldTask)->QType)(heldTask);  // src: GUESS (medium)
-        Opaque_140482bc0_mgr2* mgr2 = (Opaque_140482bc0_mgr2*)sub_140449860();  // src: GUESS (low)
-        BSTDerivedCreator* entry2 = (BSTDerivedCreator*)sub_140461a70((char*)mgr2, (unsigned long long*)taskKey);  // src: GUESS (low)
+        Opaque_140482bc0_mgr2* mgr2 = (Opaque_140482bc0_mgr2*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        BSTDerivedCreator* entry2 = (BSTDerivedCreator*)BSTFactoryManager_GetFactory((char*)mgr2, (unsigned long long*)taskKey);  // src: GUESS (low)
         if (entry2)
             entry2->Destroy(heldTask);
     }

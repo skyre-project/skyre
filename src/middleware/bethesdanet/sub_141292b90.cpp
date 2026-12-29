@@ -15,7 +15,7 @@ extern "C" char DAT_141ad3d28[];
 extern "C" unsigned char sub_141295990(char* s);
 extern "C" char BSPlatform_BSBNETFile_IsComplete(char* s);  // 141295800
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* p);  // 141293b10
-extern "C" void sub_141295180(void* p, char* s);
+extern "C" void ParseDelimitedRecord_95180(void* p, char* s);  // 141295180
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void sub_141292e50(void* p);
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
@@ -32,7 +32,7 @@ extern "C" bool sub_141292b90(char* Source) {
         return 0;
     char buf[0xb0];
     BSPlatform_BSBNETFile_marketplaceDownload_ctor(buf);
-    sub_141295180(buf, Source);
+    ParseDelimitedRecord_95180(buf, Source);
     bool r = ((Struct_141292b90_buf*)buf)->unkA8 != 0;
     *(void**)buf = DAT_141ad3dd0;
     FreeBlockAndNull((void**)(buf + 0xa0));

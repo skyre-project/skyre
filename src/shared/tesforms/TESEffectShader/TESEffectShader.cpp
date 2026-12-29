@@ -394,7 +394,7 @@ struct Struct_14026c750_container {
 };
 static_assert(sizeof(Struct_14026c750_container) == 0x128, "Struct_14026c750_container layout");
 }
-extern "C" void sub_14026c750(TESEffectShader* self, Struct_14026c750_node* node, Struct_14026c750_filter* filter);
+extern "C" void TESEffectShader_StopEffectShader(TESEffectShader* self, Struct_14026c750_node* node, Struct_14026c750_filter* filter);
 struct NiAVObject;
 struct NiUpdateData;
 namespace {
@@ -415,7 +415,7 @@ struct RefObj_14026d020 {
     char pad0C[0x11C];
     void* subObj;
 };
-extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);
+extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 extern "C" unsigned long sub_140eec430(void* guardRef /* src: GUESS (low) */);
 extern "C" void BSParticleShaderProperty_UpdateGeometryBounds(Struct_141533780* obj /* src: GUESS (low) */);
 namespace {
@@ -1133,7 +1133,7 @@ void TESEffectShader::StopEffectShader(void* node__p, void* filter__p) {
             unsigned index = 0;  // src: GUESS (medium)
             if (container->children.freeIdx != 0) {
                 do {
-                    sub_14026c750(this, (Struct_14026c750_node*)(((long long**)container->children.data)[(unsigned long long)index]), filter);
+                    TESEffectShader_StopEffectShader(this, (Struct_14026c750_node*)(((long long**)container->children.data)[(unsigned long long)index]), filter);
                     index++;
                 } while (index < container->children.freeIdx);
             }

@@ -52,7 +52,7 @@ struct ArrData;
 
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];
-extern "C" void sub_140c3abd0(void* a, void* b);
+extern "C" void hkpConvexVerticesShape_getOriginalVertices(void* a, void* b);  // 140c3abd0
 extern "C" void hkVector4_setTransformedPos_a71c0(void* a, void* b, void* c);  // 140aa71c0
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
@@ -73,7 +73,7 @@ extern "C" void* sub_1410efef0(Opaque_1410efef0_a1* object /* src: GUESS (low) *
     } else {
         vertices = 0;
     }
-    sub_140c3abd0(object, vertices);
+    hkpConvexVerticesShape_getOriginalVertices(object, vertices);
     for (int i = 0; i < (int)vertices->unk08; ++i)
         hkVector4_setTransformedPos_a71c0((char*)&((Struct_hkpCdBody_motion_el*)vertices->unk00)[(long long)i], a3,
                                           (char*)&((Struct_hkpCdBody_motion_el*)vertices->unk00)[(long long)i]);

@@ -44,7 +44,7 @@ struct TESRegionDataMap_140251d00 : Base {
     }
 };
 }
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -86,7 +86,7 @@ TESRegionDataMap* TESRegionDataMap::Construct_140251d60(TESRegionDataMap* other 
         // base ctor on both objects, then install this class's vtable
         TESRegionData_ctor_4fe90((char*)this, (char*)other);
         *(char**)this = TESRegionDataMap_vftable;
-        sub_14020d030(&this->mapName);
+        BGSLocalizedString_ctor(&this->mapName);
         // copy-init mapName only when the source reports type 4
         if (((unsigned (*)(void*))(*(const TESRegionDataMap_vtbl**)(other))->GetType)(other) == 4)
             BSFixedString_assign_b11e0((char**)&this->mapName, (char**)&other->mapName);

@@ -483,7 +483,7 @@ struct Struct_1411bef90_v16 {
 }
 extern "C" char DAT_141abc9f0[];
 extern "C" char* sub_141241940(char* a);
-extern "C" unsigned char sub_1411bf0c0(Pathing* a1, long long a2, Struct_1411c7090* a3, IPathSmootherRayCast* a4, void* a5, long long a6, long long a7, long long a8, long long a9, long long a10);
+extern "C" unsigned char BSPathing_PiecewiseSmoothPath_bf0c0(Pathing* a1, long long a2, Struct_1411c7090* a3, IPathSmootherRayCast* a4, void* a5, long long a6, long long a7, long long a8, long long a9, long long a10);  // 1411bf0c0
 extern "C" void** TrianglePathWaterAndLedgeSplitter_dtor(char* self);  // 1411c0890
 namespace {
 // retail object at rsp+0x60, 0x70 bytes: +0 vtbl, +8 a2, +0x10 dword, +0x14 sub_141241940 member,
@@ -628,7 +628,7 @@ extern "C" char DAT_1417efb40[];
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" unsigned BSTScrapArray_Push_e9760(char* self, char* e);  // 1404e9760
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
-extern "C" Struct_1411b6600* sub_141203c80(void* a1, void* a2);
+extern "C" Struct_1411b6600* BSPathingNode_ctor_03c80(void* a1, void* a2);  // 141203c80
 extern "C" void BSPathingNode_SetActionAtNode(void* a1, void* a2);  // 141204030
 extern "C" void* BSPathSmootherPOVSearch_ctor(void* self, unsigned long long a2, unsigned long long a3, unsigned long long a4,
                                               unsigned long long a5, unsigned long long a6, unsigned long long a7,
@@ -636,7 +636,7 @@ extern "C" void* BSPathSmootherPOVSearch_ctor(void* self, unsigned long long a2,
 extern "C" unsigned char BSPathSmootherPOVSearch_SmoothPath(char* a1, char* a2, char* a3);  // 141238340
 extern "C" long long BSPathSmootherPOVSearch_dtor_381e0(void* a1);  // 1412381e0
 extern "C" int MovementMessageJump_GetClassType();  // 14121b360
-extern "C" char* sub_1411c7090(Struct_1411c7090* a);
+extern "C" char* BSPathingSolution_GetLastNode_c7090(Struct_1411c7090* a);
 extern "C" void sub_1411c4a10(char* a1);
 namespace {
 struct ScrapArr_1411bf0c0 {
@@ -1849,7 +1849,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* ctx /* src: GUESS (
     s.v21 = 0;
     s.v22 = 0;
     ((char* (*)(char* a))BSTArrayBase_ctor)((char*)s.v23);
-    result = ::sub_1411bf0c0(self, (long long)ctx, a3, rayCast, &s, a5, a6, a7, a8, a9);
+    result = ::BSPathing_PiecewiseSmoothPath_bf0c0(self, (long long)ctx, a3, rayCast, &s, a5, a6, a7, a8, a9);
     return result;
 }
 
@@ -2030,13 +2030,13 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* a2, Struct_1411c709
                 unsigned pieceCount = arr2.size;  // src: GUESS (medium) (number of pieces produced by the expansion)
                 if (pieceCount < 2) {
                     if (segIdx) {
-                        Struct_1411bf0c0_c* c = (Struct_1411bf0c0_c*)sub_1411c7090(a3);
+                        Struct_1411bf0c0_c* c = (Struct_1411bf0c0_c*)BSPathingSolution_GetLastNode_c7090(a3);
                         if (c->unk30) {
-                            Struct_1411bf0c0_obj* obj = (Struct_1411bf0c0_obj*)((Struct_1411bf0c0_a0*)(sub_1411c7090(a3)))->unk30;
+                            Struct_1411bf0c0_obj* obj = (Struct_1411bf0c0_obj*)((Struct_1411bf0c0_a0*)(BSPathingSolution_GetLastNode_c7090(a3)))->unk30;
                             int h = ((int (*)(void*))(*(const ITrianglePathSplitter_vtbl**)obj)->ShouldSplit)(obj);
                             if (h == MovementMessageJump_GetClassType()) {
                                 Opaque_1411bf0c0_tmp* tmp = 0;
-                                BSPathingNode_SetActionAtNode(sub_1411c7090(a3), &tmp);
+                                BSPathingNode_SetActionAtNode(BSPathingSolution_GetLastNode_c7090(a3), &tmp);
                                 release((char*)tmp);
                             }
                         }
@@ -2068,7 +2068,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* a2, Struct_1411c709
                                 unsigned r = BSTArrayBase_AddUninitialized(&a3->unkA0, f, a3->unk98, 0x48);
                                 f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                                 if (r != 0xFFFFFFFFu)
-                                    sub_141203c80((char*)&((Struct_1411bf0c0_pieceArr_el*)(*(char**)pieceArr))[r], src);
+                                    BSPathingNode_ctor_03c80((char*)&((Struct_1411bf0c0_pieceArr_el*)(*(char**)pieceArr))[r], src);
                                 ++src;
                             } while ((char*)src != end);
                         }

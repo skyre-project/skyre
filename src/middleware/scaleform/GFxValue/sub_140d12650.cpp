@@ -24,7 +24,7 @@ struct NameWithoutCase {
 };
 }  // namespace
 
-extern "C" bool sub_140d12770(MemberTable* const* members, gfx::ActionStringNode* const* name, gfx::Value* member);  // GHash::Get
+extern "C" bool GHash_Get(MemberTable* const* members, gfx::ActionStringNode* const* name, gfx::Value* member);  // 140d12770: GHash::Get
 extern "C" gfx::Value* GASValue_assign(gfx::Value* self, const gfx::Value* other);  // 140d0be80: GASValue::operator=
 extern "C" void GASString_ResolveLowercase_Impl(gfx::ActionStringNode* node);  // 140d0aa20: makes the text in lower case
 extern "C" long long GHashSetBase_GHashNode_GASString_GASMember_findIndex_NoCase(MemberTable* const* members, const NameWithoutCase* name);  // 140d10c40: the index, or -1
@@ -32,7 +32,7 @@ extern "C" long long GHashSetBase_GHashNode_GASString_GASMember_findIndex_NoCase
 extern "C" bool sub_140d12650(const char* self, const gfx::StringContext* strings, gfx::ActionStringNode* const* name, gfx::Value* member) {
     auto* members = (MemberTable* const*)(self + 0x18);
     if (strings->swfVersion > kLastVersionWithoutCase)
-        return sub_140d12770(members, name, member);
+        return GHash_Get(members, name, member);
 
     if (!(*name)->lowerCase)
         GASString_ResolveLowercase_Impl(*name);

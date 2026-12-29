@@ -32,7 +32,7 @@ struct Variant {
 };
 }
 extern "C" long long BSScript_TypeTraits_TESLevCharacter_ExtractFromVariable(int* a1);  // 140a3b460
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* a);  // 14149e7f0
@@ -81,13 +81,13 @@ unsigned int NativeFunction2::Invoke(int* argList /* src: GUESS (low) */, void* 
     if (argCount != 0) {
         unsigned* argVar = (unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, 0, idx);  // src: GUESS (medium)
         if (GetVarType(argVar) == 1) {
-            BSScript__Object* name1 = (BSScript__Object*)*(char**)sub_141490780(argVar);  // src: GUESS (low)
+            BSScript__Object* name1 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(argVar);  // src: GUESS (low)
             if (name1) {
                 SkyrimScript__HandlePolicy* mgr = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
                 Struct_140a3b6a0_vtbl* vtbl = (Struct_140a3b6a0_vtbl*)*(void**)mgr;
                 void* r1 = name1->GetHandle();
                 if (((bool (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(mgr, 0, r1)) {
-                    BSScript__Object* name2 = (BSScript__Object*)*(char**)sub_141490780(argVar);  // src: GUESS (low)
+                    BSScript__Object* name2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(argVar);  // src: GUESS (low)
                     if (name2) {
                         void* r2 = name2->GetHandle();
                         SkyrimScript__HandlePolicy* mgr2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;

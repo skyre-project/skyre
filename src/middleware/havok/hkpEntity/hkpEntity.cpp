@@ -224,7 +224,7 @@ static_assert(sizeof(Struct_1404041b0_tlsBlock) == 0x60, "Struct_1404041b0_tlsBl
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 // sub_140b4ad60  name: hkpEntity::addContactListener  // src: GUESS (confidence: medium) (makes the extended listeners when there are none, puts the listener into their contact list and resets the contact delay (declared in hkpEntity.h))
-void* hkpEntity::sub_140b4ad60(bhkObstacleDeactivationListener* val) {
+void* hkpEntity::addContactListener(bhkObstacleDeactivationListener* val) {
     SKD_FN(140b4ad60);
     int v2 = 0;
     if (!this->extendedListeners) {

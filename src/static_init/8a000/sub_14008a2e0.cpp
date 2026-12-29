@@ -8,7 +8,7 @@
 // Template family: thunks differ only in the key getter, creator slot, vftable and dtor.
 extern "C" {
 int   PathingRequestFlyLand_GetClassType();
-char* sub_1404fa1b0();                                           // path-builder manager singleton
+char* BSTSingletonImplicit_QInstance_fa1b0();                                           // path-builder manager singleton
 void  BSTScatterTable_Insert_f34a0(void* table, int* key, void** creator, char* out);   // table register
 extern void* DAT_1431eea58;                                      // static creator object (vftable slot)
 extern const char vtbl_1418e0988[];                                   // factory vftable
@@ -23,7 +23,7 @@ extern "C" void sub_14008a2e0()
         int key = PathingRequestFlyLand_GetClassType();
         DAT_1431eea58 = (void*)vtbl_1418e0988;
         void* creator = &DAT_1431eea58;
-        try { BSTScatterTable_Insert_f34a0(sub_1404fa1b0() + 8, &key, &creator, &out); } catch (...) { throw; }
+        try { BSTScatterTable_Insert_f34a0(BSTSingletonImplicit_QInstance_fa1b0() + 8, &key, &creator, &out); } catch (...) { throw; }
     }
     atexit(dtor_14178df40);
 }

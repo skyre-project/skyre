@@ -439,7 +439,7 @@ struct Frame {
 
 // sub_14017a8e0  name: ReadTESObjectREFRFromLoadBuffer  // src: GUESS (confidence: medium) (reads a key via ReadTag3, maps it with LookupByID, dynamic-casts to TESObjectREFR, stores in out par)
 // sub_14017a8e0: calls sub_140637ab0 for a key, maps it via sub_1401e5860, dynamic-casts to TESObjectREFR, stores result, returns bool.
-bool BGSLoadGameBuffer::sub_14017a8e0(void** outRef /* src: GUESS (medium) */) {
+bool BGSLoadGameBuffer::ReadTESObjectREFRFromLoadBuffer(void** outRef /* src: GUESS (medium) */) {
     SKD_FN(14017a8e0);
     unsigned key = 0;  // src: GUESS (medium)
     bool ok = this->ReadTag3((int*)&key);  // src: GUESS (medium)

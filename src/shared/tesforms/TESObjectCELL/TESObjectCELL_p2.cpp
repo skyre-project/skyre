@@ -737,7 +737,7 @@ struct BufGuard {
 extern "C" bhkWorld* ExtraDataList_GetbhkWorld(BaseExtraList* self);  // 14016f140
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void sub_140274bc0(char* a, char* b, char* c);
-extern "C" int sub_1402d55d0(NiAVObject* a1);
+extern "C" int QueueParticleUpdate_d55d0(NiAVObject* a1);  // 1402d55d0
 extern "C" void sub_1402e7560(char* a);
 extern "C" void TaskQueueInterface_QueueCellTransformChildTask(char* a1, NiAVObject* a2, int a3);  // 1406676f0
 extern "C" void sub_140667a50(char* a1, char* a2);
@@ -1881,7 +1881,7 @@ __forceinline void releaseRef(char* ref /* src: GUESS (medium) */) {
 }
 
 }
-extern "C" char sub_1402410c0(char* self, unsigned a);
+extern "C" char ExtraDataList_HasExtra(char* self, unsigned a);  // 1402410c0
 extern "C" void BSTArray_int_PushBackUnique(int** arr, int* val);  // 1402db830
 namespace {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -2452,7 +2452,7 @@ void TESObjectCELL::UpdateLightingAndProximity(float a2) {
                 ((void (*)(void*, UpdateData*, void*))(*(const NiAVObject_vtbl**)(nodeObj))->UpdateSelectedDownwardPass)(nodeObj, &upd, nullptr);
                 TaskQueueInterface_QueueCellTransformChildTask(TaskQueueInterface_pInstance, nodeObj, 0);
                 if ((unsigned char)(upd.flags >> 8) & 1) {
-                    sub_1402d55d0(nodeObj);
+                    QueueParticleUpdate_d55d0(nodeObj);
                 }
                 if ((unsigned char)(upd.flags >> 9) & 1) {
                     sub_140667a50(TaskQueueInterface_pInstance, (char*)nodeObj);
@@ -5456,7 +5456,7 @@ bool TESObjectCELL::AddMovingRef(int* lookupKey /* src: GUESS (low) */) {
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)lookupKey, (char**)&lookupResult);
     TESObjectREFR* target = lookupResult;  // src: GUESS (low)
     bool result;  // src: GUESS (medium)
-    if (this->loadedData && target && (target->Get3D2() || ((pSaveLoadGame->globalFlags) & 2) != 0) && sub_1402410c0((char*)&target->extraList, 0xA1)) {
+    if (this->loadedData && target && (target->Get3D2() || ((pSaveLoadGame->globalFlags) & 2) != 0) && ExtraDataList_HasExtra((char*)&target->extraList, 0xA1)) {
         result = true;
         // append the handle to the array at lightingTemplate+0x118, unique push
         BSTArray_int_PushBackUnique((int**)(char*)&this->loadedData->movingRefs, lookupKey);

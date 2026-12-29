@@ -78,7 +78,7 @@ extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 
 extern "C" int GFxStream_ReadMatrix(Struct_140d271d0* a1, void* a2);  // 140d78d90
 extern "C" int GFxStream_ReadRect(Struct_140d271d0* a1, float* a2);  // 140d79150
 extern "C" void GFxStream_ReadRgb(Struct_140d271d0* s, unsigned char* out);  // 140d79230
-extern "C" __int64 sub_140d79300(Struct_140d271d0* a1, char* a2);
+extern "C" __int64 GFxStream_ReadRgba(Struct_140d271d0* a1, char* a2);  // 140d79300
 extern "C" unsigned int ReadSBits(char* a1, int a2);  // 140d79400
 extern "C" unsigned int GFxStream_ReadUInt(Struct_140d271d0* a1, int a2);  // 140d79a00
 extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* a1, char* a2, unsigned* a3);  // 140d80f70
@@ -214,7 +214,7 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
                 if (version == 11)
                     GFxStream_ReadRgb(reader, (unsigned char*)&color);
                 else
-                    sub_140d79300(reader, (char*)&color);
+                    GFxStream_ReadRgba(reader, (char*)&color);
                 GFxLogBase_LogParse_634c0(reader, str_HasColor);
             }
 

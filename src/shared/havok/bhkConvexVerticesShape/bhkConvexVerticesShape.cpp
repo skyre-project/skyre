@@ -119,8 +119,8 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float DAT_1433378e4;
 extern "C" void** DAT_1420bce08;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" hkReferencedObject* sub_141083d00(bhkRefObject* a1, float* a2);
-extern "C" long long sub_140c3abd0(char* a1, char* a2);
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* a1, float* a2);  // 141083d00
+extern "C" long long hkpConvexVerticesShape_getOriginalVertices(char* a1, char* a2);  // 140c3abd0
 extern "C" char* hkpConvexVerticesShape_GetPlaneEquationsAddress(char* a);  // 140c3ac90
 namespace {
 struct TagScope_1410ae460 {
@@ -329,10 +329,10 @@ void* bhkConvexVerticesShape::GetCachedGeometry(bool* created /* src: GUESS (hig
         *(CachedGeom**)&this->serializable = geom;
 
         if (this->referencedObject != nullptr) {
-            sub_141083d00(this, (float*)geom);
+            bhkConvexShape_GetCinfo(this, (float*)geom);
             hkReferencedObject* obj = this->referencedObject;
             if (obj) {
-                sub_140c3abd0((char*)obj, (char*)&geom->arr0Data);
+                hkpConvexVerticesShape_getOriginalVertices((char*)obj, (char*)&geom->arr0Data);
                 SrcArray* src = (SrcArray*)hkpConvexVerticesShape_GetPlaneEquationsAddress((char*)obj);  // src: GUESS (medium)
                 int32_t count = src->size;  // src: GUESS (medium)
                 int32_t capFlags = geom->arr1Cap;  // src: GUESS (low) (high bit = externally owned)

@@ -256,7 +256,7 @@ struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 namespace {
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
 __forceinline void RefSwap(char** slot /* src: GUESS (medium) */, char* nv /* src: GUESS (medium) */) {
     char* old = *slot;  // src: GUESS (medium) previous value of the slot
@@ -461,9 +461,9 @@ void* CombatBehaviorFleeToCover::SaveGame(BGSSaveGameBuffer* stream /* src: GUES
 CombatProjectileAimController* CombatBehaviorFleeToCover::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408a07f0);
     CombatBehaviorFleeToCover* slots /* src: GUESS (medium) */ = this;
-    RefSwap(&*(char**)&slots->path, (char*)sub_140855090(stream));
-    RefSwap(&*(char**)&slots->coverSearch, (char*)sub_140855090(stream));
-    CombatProjectileAimController* result = sub_140855090(stream);  // src: GUESS (medium) third value is returned to the caller
+    RefSwap(&*(char**)&slots->path, (char*)ReadTaggedObject_55090(stream));
+    RefSwap(&*(char**)&slots->coverSearch, (char*)ReadTaggedObject_55090(stream));
+    CombatProjectileAimController* result = ReadTaggedObject_55090(stream);  // src: GUESS (medium) third value is returned to the caller
     RefSwap(&*(char**)&slots->coverSearchResult, (char*)result);
     return result;
 }

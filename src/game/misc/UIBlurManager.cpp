@@ -22,7 +22,7 @@ extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" char DAT_1419844a0[];
 extern "C" char DAT_1418fd688[];
 extern "C" UIBlurManager* DAT_143230018;
-extern "C" void sub_14031b800(BSTEventSink*);
+extern "C" void DefaultObjectsReadyEvent_UnregisterSink(BSTEventSink*);  // 14031b800
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14098c9c0  name: UIBlurManager::ProcessEvent  // src: LE_MAP (?ProcessEvent@UIBlurManager@@UAE?AW4NotifyControl@BSEvent@@ABUEvent@DefaultObjectsReadyEvent@@PAV?$BSTEventSource@UEvent@DefaultObjectsReadyEvent@@@@@Z, matched by vtable slot 0x1 of UIBlurManager)
@@ -56,7 +56,7 @@ UIBlurManager* UIBlurManager::DeletingDtor(unsigned int freeFlags /* src: GUESS 
     SKD_FN(14098cb10);
     try {
         *(void**)this = UIBlurManager_vftable;
-        sub_14031b800(this);  // src: GUESS (low)
+        DefaultObjectsReadyEvent_UnregisterSink(this);  // src: GUESS (low)
         *(void**)this = BSTEventSink_DefaultObjectsReadyEvent_Event_vftable;
         g_pUIBlurManager = 0;
         // deleting-dtor variant: bit 0 requests freeing the 0x20-byte object

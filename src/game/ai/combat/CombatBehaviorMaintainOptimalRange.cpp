@@ -115,7 +115,7 @@ struct BGSLoadGameBuffer;
 namespace {
 }
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408c45b0  name: CombatBehaviorMaintainOptimalRange::Enter  // src: LE_MAP (?Enter@CombatBehaviorMaintainOptimalRange@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 17.5, gap 3.0)
 // sub_1408c45b0: resolves source/target actor refs from TLS +0x6a0, computes aim offset, and spawns/attaches projectile
@@ -251,7 +251,7 @@ __int64 CombatBehaviorMaintainOptimalRange::LoadGame(BGSLoadGameBuffer* stream /
     __int64 newRef;  // src: GUESS (medium)
     volatile long* oldRef;  // src: GUESS (medium)
     AITimer_LoadGame(&holder->checkPathTimer.startTime, stream);
-    newRef = (__int64)sub_140855090(stream);  // src: GUESS (low)
+    newRef = (__int64)ReadTaggedObject_55090(stream);  // src: GUESS (low)
     oldRef = (volatile long*)holder->path;
     if ((long long)holder->path != newRef) {
         // take a reference on the new object before swapping it in

@@ -26,7 +26,7 @@ extern "C" long long sub_140af4520(hkbStateMachine* self, unsigned int stateId /
     long long stateIndex = ri;
     long long result = ri;
     if (ri != -1) {
-        self->sub_140af7d10((int)v2);
+        self->removeTransitionsToState((int)v2);
         hkReferencedObject_RemoveReference(((RefObj**)self->states.data)[stateIndex]);
         int cnt = --self->states.size;
         result = cnt;

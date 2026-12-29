@@ -40,7 +40,7 @@ extern "C" char DAT_1417faaa8[];
 extern "C" char DAT_1417df548[];
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* p, unsigned long long size);  // 1415a7f50
-extern "C" void sub_1401e8790(void* p);
+extern "C" void LEVELED_OBJECT_dtor(void* p);  // 1401e8790
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -85,7 +85,7 @@ struct LeveledObject {
         LEVELED_OBJECT_ctor(this);
     }
     ~LeveledObject() {
-        sub_1401e8790(this);
+        LEVELED_OBJECT_dtor(this);
     }
 
     static void* operator new[](size_t size) {
@@ -114,7 +114,7 @@ struct ContainerExtra {
 };
 
 }
-extern "C" char* sub_1401e8a60(TESLeveledList* a1, unsigned short a2, unsigned short a3, long long a4, long long a5);
+extern "C" char* TESLeveledList_AddLeveledObject(TESLeveledList* a1, unsigned short a2, unsigned short a3, long long a4, long long a5);  // 1401e8a60
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 namespace {
 struct TagScope_1401ea230 {
@@ -189,7 +189,7 @@ void TESLeveledList::ClearEntries() {
         char* entryData = *(char**)&this->entries;  // src: GUESS (medium)
         if (entryData) {
             char* entryHeader = entryData - 8;  // src: GUESS (medium)  // count prefix sits 8 bytes before the data
-            CRT_EHVectorDestructorIterator(entryData, 0x18, *(unsigned long long*)entryHeader, sub_1401e8790);
+            CRT_EHVectorDestructorIterator(entryData, 0x18, *(unsigned long long*)entryHeader, LEVELED_OBJECT_dtor);
             operator_delete_array_sized(entryHeader, 0x18 * *(unsigned long long*)entryHeader + 8);
         }
         *(unsigned long long*)&this->entries = 0;
@@ -259,7 +259,7 @@ void TESLeveledList::CopyComponent(BaseFormComponent* rhs) {
                 0x18,
                 n,
                 (void(__cdecl*)(void*))LEVELED_OBJECT_ctor,
-                (void(__cdecl*)(void*))sub_1401e8790);
+                (void(__cdecl*)(void*))LEVELED_OBJECT_dtor);
         }
         this->entries.unk00 = arr;
 
@@ -324,7 +324,7 @@ void TESLeveledList::CopyComponent(BaseFormComponent* rhs) {
 void TESLeveledList::AddScriptAddedLeveledObject(TESForm* form /* src: GUESS (high) */, unsigned short arg3 /* src: GUESS (low) */, unsigned short arg4 /* src: GUESS (low) */, TESForm* arg5 /* src: GUESS (low) */) {
     SKD_FN(1401ea230);
     TagScope_1401ea230 scope(0x65);  // src: GUESS (medium) -- tag for item allocations
-    char* item = ::sub_1401e8a60(this, arg3, arg4, (long long)arg5, 0);  // src: GUESS (medium)
+    char* item = ::TESLeveledList_AddLeveledObject(this, arg3, arg4, (long long)arg5, 0);  // src: GUESS (medium)
     if (item) {
         PtrSlot* oldArr = (PtrSlot*)this->scriptAddedEntries;  // src: GUESS (medium)
         size_t newCount = (size_t)this->scriptAddedCount + 1;  // src: GUESS (medium)
@@ -388,7 +388,7 @@ void TESLeveledList::LoadGame(char* stream__p /* src: GUESS (medium) */) {
                     uint16_t unk = rawUnk;  // src: GUESS (medium) copied from rawUnk
                     TESForm* owner = BGSLoadFormData_GetForm((char*)&stream->formID);
                     TagScope_1401ea490 tag(0x65);
-                    char* entry = ::sub_1401e8a60(this, unk, idx, (long long)texSet, 0);
+                    char* entry = ::TESLeveledList_AddLeveledObject(this, unk, idx, (long long)texSet, 0);
                     if (entry) {
                         Opaque_1401e8970_unk18Data* oldArr = (Opaque_1401e8970_unk18Data*)this->scriptAddedEntries;  // src: GUESS (medium) previous entry array
                         size_t newCount = (size_t)this->scriptAddedCount + 1;  // src: GUESS (medium) grown count

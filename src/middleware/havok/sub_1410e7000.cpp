@@ -29,7 +29,7 @@ extern "C" hkpCompressedMeshShape* sub_1410e7000(hkpCompressedMeshShapeBuilder* 
     void** obj = (void**)tls->heap;
     hkpCompressedMeshShape* compressedMeshShape = (hkpCompressedMeshShape*)((hkMemoryAllocator*)obj)->blockAlloc(0x130);
     compressedMeshShape->memSizeAndFlags = 0x130;
-    hkpCompressedMeshShape* result = (hkpCompressedMeshShape*)compressedMeshShape->sub_1410e55b0(bitsPerIndex, *(float*)hkConvexShapeDefaultRadius);
+    hkpCompressedMeshShape* result = (hkpCompressedMeshShape*)compressedMeshShape->ctor(bitsPerIndex, *(float*)hkConvexShapeDefaultRadius);
     result->error = quantizationError;
     result->materialType = materialType;
     *(__m128*)&result->bounds = *(__m128*)kVec4_3p40282e38;

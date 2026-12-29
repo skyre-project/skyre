@@ -48,7 +48,7 @@ struct Struct_140c44d00_root {
 };
 static_assert(sizeof(Struct_140c44d00_root) == 0x60, "Struct_140c44d00_root layout");
 }
-extern "C" long long sub_140bca490(BShkbAnimationGraph* p, int a, int b, unsigned long long c);
+extern "C" long long InsertSortedRecord_ca490(BShkbAnimationGraph* p, int a, int b, unsigned long long c);  // 140bca490
 extern "C" long long BShkbAnimationGraph_RemoveVariableBinding(BShkbAnimationGraph* p, int a, int b, long long c);  // 140bca620
 extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
@@ -64,20 +64,20 @@ BSiStateTaggingUtils__BSiStateTaggingStateListener* BSiStateTaggingUtils__BSiSta
 
 // sub_140c44d00  name: BSiStateTaggingUtils::BSiStateTaggingStateListener::onEnterImplementation  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of hkbStateListener; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_140c44d00: forwards (a1[+0x10], a1[+0x14], a3) to sub_140bca490 on (*a2)->+0x58->+0x30 when present.
-long long BSiStateTaggingUtils__BSiStateTaggingStateListener::sub_140c44d00(void** owner /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */) {
+long long BSiStateTaggingUtils__BSiStateTaggingStateListener::onEnterImplementation_44d00(void** owner /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */) {
     SKD_FN(140c44d00);
     Struct_140c44d00_root* root = (Struct_140c44d00_root*)*owner;  // src: GUESS (medium) (object loaded from *owner)
     Struct_140c44d00_child* child = (Struct_140c44d00_child*)root->unk58;  // src: GUESS (medium) (sub-object at +0x58)
     if (child) {
         BShkbAnimationGraph* target = (BShkbAnimationGraph*)child->unk30;  // src: GUESS (medium) (sub-object at +0x30)
-        if (target) return sub_140bca490(target, ((Struct_140c44d00_this*)this)->unk10, ((Struct_140c44d00_this*)this)->unk14, arg3);
+        if (target) return InsertSortedRecord_ca490(target, ((Struct_140c44d00_this*)this)->unk10, ((Struct_140c44d00_this*)this)->unk14, arg3);
     }
     return (long long)root;
 }
 
 // sub_140c44d30  name: BSiStateTaggingUtils::BSiStateTaggingStateListener::onExitImplementation  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of hkbStateListener; the LE vtable of the class has the same number of slots and this function there)
 // sub_140c44d30: same as sub_140c44d00 but forwards to sub_140bca620 (rax is left as *a2 when absent).
-long long BSiStateTaggingUtils__BSiStateTaggingStateListener::sub_140c44d30(void** outRef /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */) {
+long long BSiStateTaggingUtils__BSiStateTaggingStateListener::onExitImplementation_44d30(void** outRef /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */) {
     SKD_FN(140c44d30);
     Struct_140c44d30_owner* owner = (Struct_140c44d30_owner*)*outRef;  // src: GUESS (medium)
     Struct_140c44d00_child* innerObj = owner->unk58;  // src: GUESS (medium)

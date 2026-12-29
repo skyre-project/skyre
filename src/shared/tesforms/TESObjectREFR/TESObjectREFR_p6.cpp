@@ -88,7 +88,7 @@ struct Lk {
 };
 }
 extern "C" unsigned DAT_14219e55c;
-extern "C" unsigned* sub_1401820a0(void* rec, void* tmp, unsigned a);
+extern "C" unsigned* FindValidHandleByKey_820a0(void* rec, void* tmp, unsigned a);  // 1401820a0
 extern "C" unsigned* sub_1401824d0(ExtraReservedMarkers* rec, void* tmp, unsigned a);
 namespace {
 struct Lk_1402ff140 {
@@ -264,7 +264,7 @@ unsigned* TESObjectREFR::GetMarkerUser(unsigned* out /* src: GUESS (high) */, un
         tmp = &this->extraList._lock;
         rec7e = (ExtraReservedMarkers*)BaseExtraList_GetComponentByTypeId(&this->extraList, 0x7e);
     }
-    if (rec12 && this->data.objectReference->formType == 0x28) *out = *sub_1401820a0(rec12, &tmp, a);
+    if (rec12 && this->data.objectReference->formType == 0x28) *out = *FindValidHandleByKey_820a0(rec12, &tmp, a);
     if (rec7e && *out == BSUntypedPointerHandle_16_10_hNull && !flag) *out = *sub_1401824d0(rec7e, &tmp, a);
     return out;
 }

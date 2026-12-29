@@ -26,7 +26,7 @@ extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
 extern "C" char* DAT_14219e5c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" void InputZones_SetStickZones(float x, float y, bool active);  // 1415ba5b0
-extern "C" unsigned char sub_140cf9840(void*);
+extern "C" unsigned char BSInputManager_IsGamepadConnected(void*);  // 140cf9840
 extern "C" void sub_1415ba590(float a, float b);
 extern "C" void* DAT_143204b30;
 extern "C" void* DAT_143210e38;
@@ -68,13 +68,13 @@ constexpr unsigned char kEscape = 0x1B;  // src: GUESS (high)
 constexpr size_t kMaxStringSize = 0x7FFFFFFFFFFFFFFF;  // src: CRT_LIB (basic_string::max_size)
 }
 extern "C" ControlMap* DAT_1431a5690;
-extern "C" void MessageBoxMenu_ShowPendingMessage(Struct_140580bf0_menu* menu);
-extern "C" unsigned int* std_vector_int_Emplace_reallocate_81e50(msvc::Vector<unsigned int>* vector, unsigned int* where, const unsigned int* value);
-extern "C" void* BSString_Assign_0d190(msvc::String* string, const char* text);
-extern "C" void* MemoryManager_AllocAligned_0ec50(size_t bytes);
-extern "C" void* crt_memmove(void* to, const void* from, size_t bytes);
+extern "C" void MessageBoxMenu_ShowPendingMessage(Struct_140580bf0_menu* menu);  // 1405814f0
+extern "C" unsigned int* std_vector_int_Emplace_reallocate_81e50(msvc::Vector<unsigned int>* vector, unsigned int* where, const unsigned int* value);  // 140581e50
+extern "C" void* BSString_Assign_0d190(msvc::String* string, const char* text);  // 14010d190
+extern "C" void* MemoryManager_AllocAligned_0ec50(size_t bytes);  // 14010ec50
+extern "C" void* crt_memmove(void* to, const void* from, size_t bytes);  // 1415a97f2
 extern "C" void sub_1415b9e10(unsigned int state, unsigned char character);
-extern "C" void MenuControls_UpdateInputFlagsFromAction(unsigned int device, unsigned int state, const char* control);
+extern "C" void MenuControls_UpdateInputFlagsFromAction(unsigned int device, unsigned int state, const char* control);  // 1415b9e20
 // 1415b9e20: a control for the movie
 namespace {
 // std::string::assign(text, length) as retail inlined it for a literal: in place when it fits, otherwise into a new block
@@ -165,7 +165,7 @@ __forceinline bool IsZero(float value) { return !(value < 0.0f) && !(value > 0.0
 }
 
 // sub_140580b90  name: MarketplaceMenu::InputHandler::CanProcess  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of MenuEventHandler; 15 of 15 other sourced functions in this slot have the name)
-bool MarketplaceMenu__InputHandler::sub_140580b90() {
+bool MarketplaceMenu__InputHandler::CanProcess_80b90() {
     SKD_FN(140580b90);
     return !UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->console);
 }
@@ -186,7 +186,7 @@ char MarketplaceMenu__InputHandler::HandleCursorEvent(Struct_140580bc0* params /
 // sub_140581480: if sub_140cf9840(global) fails, call sub_1415ba590 with two floats from a global and two dwords from a2; always returns 1.
 char MarketplaceMenu__InputHandler::ProcessInputEvent(Struct_140581480* argBlock /* src: GUESS (low) */) {
     SKD_FN(140581480);
-    if (!sub_140cf9840(g_Main_ctor_ptr)) {
+    if (!BSInputManager_IsGamepadConnected(g_Main_ctor_ptr)) {
         MenuCursorState* floatPair = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low) float pair global
         Struct_140581480* argData = argBlock;  // src: GUESS (low) argument block passed as argBlock
         typedef void (*fn_t)(float, float, unsigned, unsigned);

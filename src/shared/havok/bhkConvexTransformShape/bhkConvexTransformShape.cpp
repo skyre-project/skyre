@@ -161,7 +161,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float DAT_1433378e4;
 extern "C" __m128 DAT_14325a850[4];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" hkReferencedObject* sub_141083d00(bhkRefObject* a1, float* a2);
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* a1, float* a2);  // 141083d00
 namespace {
 struct TagScope_1410ace60 {
     unsigned old;
@@ -416,7 +416,7 @@ bhkSerializable* bhkConvexTransformShape::GetOrCreateState(bool* outIsNull /* sr
         StateObj* obj = new StateObj();  // src: GUESS (medium) newly created state object
         *(StateObj**)&this->serializable = obj;
         if (this->referencedObject != nullptr) {
-            sub_141083d00(this, (float*)obj);
+            bhkConvexShape_GetCinfo(this, (float*)obj);
             hkReferencedObject* refBase = this->referencedObject;  // src: GUESS (low) ref object base
             uint64_t refField30 = refBase ? ((Struct_1410ace60_refBase*)refBase)->unk30 : 0;  // src: GUESS (low) value at ref+0x30
             obj->f8 = refField30;

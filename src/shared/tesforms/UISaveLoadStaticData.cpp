@@ -12,22 +12,22 @@
 #include "global_names.h"  // global names
 // Opaque_140991910_helperResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140991910_helperResult;
-extern "C" void TutorialMenu_SaveGame(BGSSaveGameBuffer*);
-extern "C" void JournalMenu_SaveLastTab(BGSSaveGameBuffer*);
-extern "C" void sub_1409a3a80(BGSSaveGameBuffer*);
-extern "C" void* JournalMenu_SaveGame(BGSSaveGameBuffer*);
+extern "C" void TutorialMenu_SaveGame(BGSSaveGameBuffer*);  // 1409873a0
+extern "C" void JournalMenu_SaveLastTab(BGSSaveGameBuffer*);  // 1409a2950
+extern "C" void Journal_StatsTab_SaveGame(BGSSaveGameBuffer*);  // 1409a3a80
+extern "C" void* JournalMenu_SaveGame(BGSSaveGameBuffer*);  // 1409ad0e0
 extern "C" void* sub_140931940(void*, void*);
 extern "C" void* DAT_143245338;
 struct BGSLoadGameBuffer;
 // Opaque_140991960_updateResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140991960_updateResult;
-extern "C" void TutorialMenu_LoadGame(BGSLoadGameBuffer* p);
-extern "C" void* JournalMenu_LoadLastTab(BGSLoadGameBuffer* p);
+extern "C" void TutorialMenu_LoadGame(BGSLoadGameBuffer* p);  // 140987430
+extern "C" void* JournalMenu_LoadLastTab(BGSLoadGameBuffer* p);  // 1409a2980
 extern "C" void sub_1409a3b70(BGSLoadGameBuffer* p);
-extern "C" void* JournalMenu_LoadGame(BGSLoadGameBuffer* p);
+extern "C" void* JournalMenu_LoadGame(BGSLoadGameBuffer* p);  // 1409ad110
 extern "C" void* sub_140931ab0(void* a, BGSLoadGameBuffer* b);
 extern "C" void sub_140935660();
-extern "C" void TutorialMenu_Revert(BGSLoadGameBuffer*);
+extern "C" void TutorialMenu_Revert(BGSLoadGameBuffer*);  // 140987590
 extern "C" void sub_1409a29c0(BGSLoadGameBuffer*);
 extern "C" unsigned int sub_1409a3de0(BGSLoadGameBuffer*);
 extern "C" void sub_1409ad150(BGSLoadGameBuffer*);
@@ -40,7 +40,7 @@ void* UISaveLoadStaticData::SaveGame(BGSSaveGameBuffer* self) {
     SKD_FN(140991910);
     TutorialMenu_SaveGame(self);  // TutorialMenu::Save
     JournalMenu_SaveLastTab(self);
-    ::sub_1409a3a80(self);  // SaveGlobalFormArrays
+    ::Journal_StatsTab_SaveGame(self);  // SaveGlobalFormArrays
     Opaque_140991910_helperResult* helperResult = (Opaque_140991910_helperResult*)JournalMenu_SaveGame(self);  // src: GUESS (low) JournalMenu::SaveData return value
     if (g_UIMessageQueue_QueueLocationMessage_ptr)
         return sub_140931940(g_UIMessageQueue_QueueLocationMessage_ptr, self);  // TargetObj::Serialize

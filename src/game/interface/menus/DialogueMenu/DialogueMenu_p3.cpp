@@ -44,10 +44,10 @@ extern "C" char DAT_1419749e8[];
 extern "C" char DAT_1419749f8[];
 extern "C" char DAT_141974a08[];
 extern "C" char DAT_1432563f9;
-extern "C" void SendHUDMessage_PushHUDMode(const void* modeName /* src: GUESS (medium) */);
-extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);
-extern "C" void sub_1403ccde0(void* handlerList /* src: GUESS (low) */, void* handler /* src: GUESS (low) */);
+extern "C" void SendHUDMessage_PushHUDMode(const void* modeName /* src: GUESS (medium) */);  // 140935090
+extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);  // 140ce0cb0
+extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* handlerList /* src: GUESS (low) */, void* handler /* src: GUESS (low) */);  // 1403ccde0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct TagScope {
@@ -88,7 +88,7 @@ DialogueMenu* DialogueMenu::Construct_14092bbe0() {
         menu->depthPriority = 3;
         DialogueMenu_bMenuFadingOut = 0;
         SendHUDMessage_PushHUDMode("DialogueMode");
-        sub_1403ccde0(*(char**)UI_pInstance + 8, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // src: GUESS (low)
+        BSTEventSource_MenuOpenCloseEvent_RegisterSink(*(char**)UI_pInstance + 8, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // src: GUESS (low)
     } else {
         menu = 0;
     }

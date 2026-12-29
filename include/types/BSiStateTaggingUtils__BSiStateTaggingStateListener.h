@@ -38,8 +38,8 @@ struct BSiStateTaggingUtils__BSiStateTaggingStateListener : public hkbStateListe
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSiStateTaggingUtils__BSiStateTaggingStateListener* AddReferenceAndReturnSelf(); // sub_140c44ce0
-    SKD_METHOD long long sub_140c44d00(void** owner /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */); // sub_140c44d00
-    SKD_METHOD long long sub_140c44d30(void** outRef /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */); // sub_140c44d30
+    SKD_METHOD long long onEnterImplementation_44d00(void** owner /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */); // sub_140c44d00
+    SKD_METHOD long long onExitImplementation_44d30(void** outRef /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */); // sub_140c44d30
     SKD_METHOD BSiStateTaggingUtils__BSiStateTaggingStateListener* Destruct_140c44f60(char flags /* src: GUESS (medium) */); // sub_140c44f60
 };
 

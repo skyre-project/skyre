@@ -31,7 +31,7 @@ extern "C" void sub_140610d20(void* a1);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSFixedString_Release(void* elem);  // 140eb1100
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 
@@ -55,7 +55,7 @@ extern "C" long long sub_140610440(Struct_140610230* self /* src: GUESS (low) */
         arr->unk10 = 0;
     }
     BSWin32SystemUtility_func();
-    BSGameDataSystemUtility* globals = sub_1415999d0();  // src: GUESS (low) global table owner
+    BSGameDataSystemUtility* globals = BSGameDataSystemUtility_QInstance();  // src: GUESS (low) global table owner
     unsigned tableCount = globals->installedDlcIds.size;  // src: GUESS (medium) table size
     ret = 0;
     if (tableCount) {

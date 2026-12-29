@@ -33,7 +33,7 @@ extern "C" unsigned int BGSBtrDB_Request(void*, BGSTerrainNode*, int, unsigned s
 extern "C" char DAT_1418e3088[];
 extern "C" void BGSTerrainChunk_Attach(void* p /* src: GUESS (medium) */);  // 1405111e0
 extern "C" void BSResource_ReleaseEntryRef_14e00(QueuedTerrainDowngradeLink* entry);  // 140514e00
-extern "C" void sub_140514ca0(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_14ca0(void* base, void* val, unsigned int param3);  // 140514ca0
 extern "C" void operator_delete_sized(void*, unsigned int);  // 1415a743c
 extern "C" char* DAT_1431fd0e8;
 extern "C" char DAT_1418e3018[];
@@ -110,7 +110,7 @@ struct ReleaseQueue_14051c340 {
     int count;  // 30
     // queues an entry behind everything already counted
     void Enqueue_14051c340(void* entry) {
-        sub_140514ca0(this, entry, (unsigned int)(count + 1));
+        BSResource_EntryQueue_Push_14ca0(this, entry, (unsigned int)(count + 1));
     }
 };
 // Holds one reference to the chunk at +0x18: the destructor releases it, and the last holder hands the link to the manager's release queue.

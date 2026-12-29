@@ -29,7 +29,7 @@ extern "C" float BSFixedString_Release(void);  // 140eb1100
 extern "C" void* BSSystemDir_ctor(char* self, const char* path);  // 140ec0af0
 extern "C" void BSFindFile_dtor(void* self);  // 140ec0b30
 extern "C" unsigned BSSystemDir_NextEntry(char* self, bool* done);  // 140ec0ce0
-extern "C" void* sub_1415999d0(void);
+extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 
 extern "C" void SaveFileList_ParseNameList(void* a1, void* a2);  // 14060bd20
 extern "C" int RegisterDataFile(void* a1, const char* a2);  // 14060cfd0
@@ -114,7 +114,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     sub_14060ca70((char*)&a1->unk08);
     a1->unk38 = ~0ULL;
 
-    BSWin32GameDataSystemUtility* base1 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
+    BSWin32GameDataSystemUtility* base1 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
     BSString_Format_c9390(p3.buf, "%s%s", (char*)&base1->modsStagingDirectory, "data");
 
     const char* defStr = str_Empty_19;
@@ -127,7 +127,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     p1.ptr = nullptr;
     p1.len = 0;
     const char* g1 = g_pszMods;
-    BSWin32GameDataSystemUtility* base2 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
+    BSWin32GameDataSystemUtility* base2 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
     BSString_Format_c9390(p1.buf, "%s%s", (char*)&base2->modsStagingDirectory, g1);
 
     const char* s2 = defStr;
@@ -139,7 +139,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     p2.ptr = nullptr;
     p2.len = 0;
     const char* g2 = g_pszCreations;
-    BSWin32GameDataSystemUtility* base3 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
+    BSWin32GameDataSystemUtility* base3 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
     BSString_Format_c9390(p2.buf, "%s%s", (char*)&base3->modsStagingDirectory, g2);
 
     const char* s3 = defStr;
@@ -166,7 +166,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     PathBuf p4;
     p4.ptr = nullptr;
     p4.len = 0;
-    BSWin32GameDataSystemUtility* base4 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
+    BSWin32GameDataSystemUtility* base4 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
     BSString_Format_c9390(p4.buf, "%sdata", (char*)&base4->modsStagingDirectory);
 
     char* selfHolder = (char*)a1;

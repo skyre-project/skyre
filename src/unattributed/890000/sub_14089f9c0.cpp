@@ -3,10 +3,10 @@
 #include "types/CombatProjectileAimController.h"
 #include <intrin.h>
 
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 extern "C" __int64 sub_14089f9c0(volatile long** referentSlot /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
-    __int64 newObj = (__int64)sub_140855090(stream);  // src: GUESS (medium) lookup result, becomes the new referent
+    __int64 newObj = (__int64)ReadTaggedObject_55090(stream);  // src: GUESS (medium) lookup result, becomes the new referent
     volatile long* oldObj = *referentSlot;  // src: GUESS (medium) previous referent
     if (oldObj != (volatile long*)newObj) {
         // Take a reference on the new object before dropping the old one.

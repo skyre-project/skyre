@@ -272,7 +272,7 @@ struct M3 {
 typedef long long i64;
 
 }
-extern "C" bool sub_1402237f0(long long* node);
+extern "C" bool RemoveScabbard_237f0(long long* node);  // 1402237f0
 extern "C" void sub_140224420(char* a);
 extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float a2, float a3, float a4);  // 140ede280
 extern "C" void bhkNiCollisionObject_ResetSim(void* p1, unsigned char p2);  // 14106b550
@@ -732,7 +732,7 @@ __forceinline void UseLogo(MistMenu* self, const NiNode* model) {
     if (shader) shader->SetMaterial(*(BSShaderMaterial**)&shader->material, true);
 }
 __forceinline void UseThing(MistMenu* self, ModelFile* file) {
-    sub_1402237f0((long long*)file->model);  // takes the scabbard of a weapon away
+    RemoveScabbard_237f0((long long*)file->model);  // takes the scabbard of a weapon away
     self->loadScreenModel = (BSFadeNode*)file->model->AsFadeNode();
     if (!self->loadScreenModel) return;
     NiNode* const copy = (NiNode*)self->loadScreenModel->Clone();

@@ -53,8 +53,8 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 #include "global_names.h"  // global names
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" bool sub_140541e60(char* a1, char* a2, char* a3, unsigned char* a4, int a5);
-extern "C" bool sub_140541600(char* a1, char* a2, char* a3, int a4);
+extern "C" bool ReadClipGeneratorData_41e60(char* a1, char* a2, char* a3, unsigned char* a4, int a5);  // 140541e60
+extern "C" bool ReadBoundAnimData_41600(char* a1, char* a2, char* a3, int a4);  // 140541600
 extern "C" void* sub_140540780(char* a1, void* a2);
 extern "C" bool SplitPathExtension(const char* path, void* out1, void* out2);  // 140ec10e0
 extern "C" char BSScatterTable_Insert_40a50(char* table, char** key, char** entry, char* inserted);  // 140540a50
@@ -67,7 +67,7 @@ extern "C" unsigned long long AnimationSystemUtils_BuildFileArrayFromDirectoryFi
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned want);  // 14019ebc0
 extern "C" unsigned short SplitPathAtLastSeparator(long long src, char* p2, char* p3);  // 140ec0f70
 extern "C" char* BSString_Append_bacf0(char* p1, const char* p2);  // 1403bacf0
-extern "C" void AnimationClipDataSingleton_dtor_410e0(void* self);
+extern "C" void AnimationClipDataSingleton_dtor_410e0(void* self);  // 1405410e0
 extern "C" char DAT_1418e8db8[];
 namespace {
 // Struct_14053fbb0_refEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -229,10 +229,10 @@ struct ProjectPointer {
         operator_delete_sized(p, sizeof(Project));
     }
     __forceinline bool ReadClips(TextStream& stream, bool* hasAnimations, unsigned int numLines) {
-        return p && sub_140541e60(stream.object, (char*)&p->behaviors, (char*)&p->clips, (unsigned char*)hasAnimations, numLines);
+        return p && ReadClipGeneratorData_41e60(stream.object, (char*)&p->behaviors, (char*)&p->clips, (unsigned char*)hasAnimations, numLines);
     }
     __forceinline bool ReadAnimations(TextStream& stream, Animations& read, unsigned int numLines) {
-        return sub_140541600(stream.object, (char*)&p->animations, (char*)&read, numLines);
+        return ReadBoundAnimData_41600(stream.object, (char*)&p->animations, (char*)&read, numLines);
     }
     // The clips have numbers of animations; now that they are read, they get pointers.
     __forceinline void ConnectClips(Animations& read) {
@@ -320,8 +320,8 @@ __forceinline void ReadProject(AnimationClipDataSingleton* all, String& path, co
 }
 
 }  // namespace animation_text
-extern "C" FixedStrings* FixedStrings_GetSingleton(void);
-extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);
+extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
+extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280
 namespace {
 // Struct_1405410e0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405410e0_refObj {
@@ -353,7 +353,7 @@ struct Struct_1405410e0_self {
 };
 static_assert(sizeof(Struct_1405410e0_self) == 0x28, "Struct_1405410e0_self layout");
 }
-extern "C" void EmptyFunction_415e0(void*, void*);
+extern "C" void EmptyFunction_415e0(void*, void*);  // 1405415e0
 
 // sub_14053ebf0  name: AnimationClipDataSingleton::AnimationClipDataSingleton  // src: LE_MAP (??0AnimationClipDataSingleton@@QAE@XZ, LE matcher string pair, its LE name = the FO4 name (exact key); FO4 side agrees: none (LE pair already landed))
 // When which animation has its events, and how it moves the one who plays it: read from text files, so that nobody has to load the animations for that.

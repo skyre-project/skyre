@@ -279,7 +279,7 @@ extern "C" void* DAT_1431e7768;
 extern "C" int DAT_143230774;
 extern "C" float DAT_143275608;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(void* a1);  // 140447930
 extern "C" char BGSProcedureBase_MountOrDismountHorse(char** a1, char a2);  // 14045c650
 extern "C" unsigned char ContainsHandle(void* a1, void* a2);  // 140467ad0
@@ -302,7 +302,7 @@ extern "C" unsigned short AIProcess_CalculateMoveMode(AIProcess* param_1, long l
 extern "C" void sub_1406fe770(char* a);
 extern "C" void AIProcess_ClearActionHeadtrackTarget(char* a, char* b);  // 1406fe7a0
 extern "C" bool AIProcess_ShouldWaitForEscortTarget(AIProcess* a1, TESObjectREFR* a2, char* a3, void* a4, float a5, char* a6, char* a7, void* a8, float* a9);  // 140700290
-extern "C" char* sub_1407220d0(AIProcess* self);
+extern "C" char* AIProcess_GetActorPackage(AIProcess* self);  // 1407220d0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 // 1411b6ab0
 namespace {
@@ -774,7 +774,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
     }
 
     TESPackage* procId = process->GetPackageThatIsRunning();  // src: GUESS (low)
-    PackageProcedureNodeState* procState = (PackageProcedureNodeState*)sub_1407220d0(process);  // src: GUESS (low)
+    PackageProcedureNodeState* procState = (PackageProcedureNodeState*)AIProcess_GetActorPackage(process);  // src: GUESS (low)
 
     char* prevTarget = nullptr;  // src: GUESS (medium)
     Actor_GetCurrentPathingRequest(actor, &prevTarget);
@@ -845,7 +845,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
         if (cursor != handlesEnd) {
             do {
                 char* v76 = nullptr;
-                sub_14018ff80(cursor, &v76);
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80(cursor, &v76);
                 Struct_140465810_v32* object = (Struct_140465810_v32*)v76;
                 if (object) {
                     if (((object->unk10 >> 11) & 1) == 0) {
@@ -923,7 +923,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                     }
                 } else if (((bool (*)(Actor* a1))Actor_IsPathingComplete)(actor) && array->size > 0) {
                     TESObjectREFR* refr = nullptr;
-                    sub_14018ff80(array->data, (char**)&refr);
+                    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(array->data, (char**)&refr);
                     TESObjectREFR* v45 = refr;
                     if (v45) {
                         PathingRequest* pathingRequest = nullptr;
@@ -1121,7 +1121,7 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
             if (cursor != v26) {
                 do {
                     RefrPtr refrPtr;
-                    sub_14018ff80(cursor, &refrPtr.p);
+                    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(cursor, &refrPtr.p);
                     Actor* target = (Actor*)(refrPtr.p);  // src: GUESS (medium)
                     if (target) {
                         if (((target->formFlags >> 11) & 1) == 0) {
@@ -1196,7 +1196,7 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
                     uint32_t* v42 = v40 ? (*v61 + v40) : nullptr;
                     for (; srcCursor != v42; ++srcCursor) {
                         RefrPtr refrPtr;
-                        sub_14018ff80(srcCursor, &refrPtr.p);
+                        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(srcCursor, &refrPtr.p);
                         Actor* v43 = (Actor*)(refrPtr.p);
                         if (v43) {
                             IAIWorldLocation* subObj2 = (IAIWorldLocation*)state->unk08;

@@ -918,7 +918,7 @@ extern "C" void sub_140bc3410(void* obj, void* a3, void* out);
 // &results) into a local scrap array of 0x20-byte entries, then for every entry resolves its key (sub_14053fa80 against the
 // global registry) to a (ptr, ptr) pair and, if both are non-null, appends {ptr0, ptr1, f(+8), f(+0x10), byte(+0x18)} to a4.
 // Returns whether anything was appended. Cleans up the local array (element dtors sub_140eb1100, free, size reset).
-char BSAnimationGraphManager::sub_140547a50(int flags /* src: GUESS (low) */, long long scope /* src: GUESS (low) */, Struct_140547a50* outArr /* src: GUESS (medium) */) {
+char BSAnimationGraphManager::GetClipInfoFromEvent(int flags /* src: GUESS (low) */, long long scope /* src: GUESS (low) */, Struct_140547a50* outArr /* src: GUESS (medium) */) {
     SKD_FN(140547a50);
     char result = 0;  // src: GUESS (high) returned as the "appended" flag
     ScrapArr sa;  // src: GUESS (medium) local scrap array of 0x20-byte entries
@@ -2018,7 +2018,7 @@ unsigned char BSAnimationGraphManager::ReconcileBoundChannels_140bc2740(
 
 // sub_140bc3190  name: BSAnimationGraphManager::UnregisterChannels<BSScrapArrayAllocator>  // src: FO4_PDB (BSAnimationGraphManager::UnregisterChannels<BSScrapArrayAllocator>, confidence: medium; stands at the same place in 1 paired function; 3 neighbours of the same source file paired; size 1.04; callees same 1, other 0)
 // sub_140bc3190: replaces matching ref-counted entries in a1+0x10 from a1+0x28 and appends to a3
-void BSAnimationGraphManager::sub_140bc3190(char* srcList__p /* src: GUESS (medium) */, char* outList__p /* src: GUESS (medium) */) {
+void BSAnimationGraphManager::UnregisterChannels(char* srcList__p /* src: GUESS (medium) */, char* outList__p /* src: GUESS (medium) */) {
     clib::BSScrapArray<void>* outList = (clib::BSScrapArray<void>*)outList__p;
     Struct_140bc2bb0* srcList = (Struct_140bc2bb0*)srcList__p;
     SKD_FN(140bc3190);

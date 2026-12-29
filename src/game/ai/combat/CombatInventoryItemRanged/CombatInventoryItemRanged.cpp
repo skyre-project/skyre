@@ -68,7 +68,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct TESAmmo;
 struct TESForm;
 struct TESObjectREFR;
-extern "C" void sub_14086aca0(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e);
+extern "C" void CombatUtilities_CalculateItemRanges(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e);  // 14086aca0
 extern "C" float CombatInventoryItemRanged_CalculateScore_2d8b0(CombatController* a1, TESObjectWEAP* a2, TESAmmo* a3, float f);  // 14082d8b0
 namespace {
 struct RefGuard {
@@ -253,7 +253,7 @@ float CombatInventoryItemRanged::CalculateScore(CombatController* self, TESObjec
         refObj = (TESObjectREFR*)resolvedRef;
     }
     guard.heldRef = resolvedRef;
-    sub_14086aca0(refObj, context, &tmpInt, &rawFloatBits, extra);
+    CombatUtilities_CalculateItemRanges(refObj, context, &tmpInt, &rawFloatBits, extra);
     float score = *(float*)&rawFloatBits;  // src: GUESS (medium) float reinterpreted from out-param
     float refinedScore = CombatInventoryItemRanged_CalculateScore_2d8b0(self, context, extra, score);  // src: GUESS (medium) final score returned to caller
     return refinedScore;  // src: GUESS (low)

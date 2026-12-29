@@ -82,7 +82,7 @@ struct BSTweenerModifier : public hkbModifier {
     SKD_METHOD void* Clone();                           // sub_140bbc0c0
     SKD_METHOD void* modify(hkbContext* unusedArg /* src: FO4_PDB */ /* src: GUESS (low) */, void* inOut /* name src: FO4_PDB */);     // sub_140bbc1b0
     SKD_METHOD BSTweenerModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */, long long param3 /* src: GUESS (low) */, long long param4 /* src: GUESS (low) */);       // sub_140bbc4c0
-    SKD_METHOD void sub_140bbc2e0(void* quatA__p, void* quatB__p, float blend /* src: GUESS (medium) */, void* out__p); // sub_140bbc2e0
+    SKD_METHOD void QuaternionNlerp(void* quatA__p, void* quatB__p, float blend /* src: GUESS (medium) */, void* out__p); // sub_140bbc2e0
     SKD_METHOD BSTweenerModifier* Construct_140bbc410(BSTweenerModifier* mod /* name src: FO4_PDB */); // sub_140bbc410
     SKD_METHOD int Activate_140bbc110(const hkbContext* context); // sub_140bbc110
     SKD_METHOD void modifySyncInfo_140bbc170(void* unusedArg /* src: GUESS (low) */, void* syncInfo__p); // sub_140bbc170

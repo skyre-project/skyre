@@ -14,5 +14,5 @@ extern "C" void* sub_140b04b30(hkbPoseMatchingGenerator* a1) {
     unsigned int sz = 0xF0;
     hkbPoseMatchingGenerator* v3 = (hkbPoseMatchingGenerator*)obj->blockAlloc(sz);
     v3->memSizeAndFlags = 0xF0;
-    return v3->sub_140b04210(a1);
+    return v3->ctor(a1);
 }

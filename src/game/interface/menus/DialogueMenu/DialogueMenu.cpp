@@ -64,7 +64,7 @@ extern "C" char* DAT_14219e5c0;
 extern "C" char* BSTArrayBase_ctor(char* sub /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* sub /* src: GUESS (low) */);  // 140ce0cb0
 extern "C" void SendHUDMessage_PushHUDMode(char* hudMode /* src: GUESS (low) */);  // 140935090
-extern "C" void sub_1403ccde0(char* handlers /* src: GUESS (low) */, char* key /* src: GUESS (low) */);
+extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(char* handlers /* src: GUESS (low) */, char* key /* src: GUESS (low) */);  // 1403ccde0
 namespace {
 struct Held {
     char* p;
@@ -203,10 +203,10 @@ extern "C" long long BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Cre
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void SendDialogueMenuUpdate();  // 14098e5a0
 extern "C" char DAT_14185ec08[];
-extern "C" void sub_1403cd9e0(void*, void*);
+extern "C" void BSTEventSource_UnregisterSink(void*, void*);  // 1403cd9e0
 extern "C" void BSTArray_BSString_dtor(char* self);  // 140144690
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-extern "C" bool MenuTopicManager_GoToTopic(MenuTopicManager* p, int v);
+extern "C" bool MenuTopicManager_GoToTopic(MenuTopicManager* p, int v);  // 1405ee6d0
 
 // sub_14092a450  name: DialogueMenu::DialogueMenu  // src: GUESS (confidence: high) (writes vtables to a1, registers movie via LoadMovie, returns this, in DialogueMenu folder)
 // DialogueMenu ctor: base init, vtables, member init, menu registration (sub_14092a450).
@@ -224,7 +224,7 @@ DialogueMenu* DialogueMenu::Construct() {
     this->depthPriority = 3;
     DialogueMenu_bMenuFadingOut = 0;
     SendHUDMessage_PushHUDMode(str_DialogueMode);
-    ::sub_1403ccde0(UI_pInstance + 8, (char*)&(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
+    ::BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, (char*)&(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
     return this;
 }
 
@@ -396,7 +396,7 @@ DialogueMenu* DialogueMenu::DeletingDtor(unsigned int flags /* src: GUESS (mediu
     // install DialogueMenu primary vtable before base teardown
     (*(const DialogueMenu_vtbl**)this) = (const DialogueMenu_vtbl*)DialogueMenu_vftable;
     (*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)) = DialogueMenu_vftable_BSTEventSink;
-    ::sub_1403cd9e0(&((UI*)UI_pInstance)->sinks, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
+    ::BSTEventSource_UnregisterSink(&((UI*)UI_pInstance)->sinks, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
     BSTArray_BSString_dtor((char*)&this->lastTopicTexts);
     (*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)) = BSTEventSink_MenuOpenCloseEvent_vftable;
     this->IMenu::Destruct();

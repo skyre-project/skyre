@@ -74,7 +74,7 @@ extern "C" char* sub_1410c4840(hkpConvexVerticesShape* a1, float a2, char a3) {
         verts.size = 0;
         verts.capacityAndFlags = 0x80000000u;
 
-        a1->sub_140c3abd0((char*)&verts);
+        a1->getOriginalVertices((char*)&verts);
 
         void* geomBuilder[5];
         hkgpConvexHull_ctor(geomBuilder);
@@ -130,7 +130,7 @@ extern "C" char* sub_1410c4840(hkpConvexVerticesShape* a1, float a2, char a3) {
                 src2->size = verts.size;
                 src2->stride = 0x10;
 
-                hkpConvexVerticesShape* resShape = (hkpConvexVerticesShape*)newShapeMem->sub_1410ee650(src2, (char*)errStream);
+                hkpConvexVerticesShape* resShape = (hkpConvexVerticesShape*)newShapeMem->ctor(src2, (char*)errStream);
                 hkgpConvexHull_dtor_f0f00(geomBuilder);
 
                 int cap = verts.capacityAndFlags;

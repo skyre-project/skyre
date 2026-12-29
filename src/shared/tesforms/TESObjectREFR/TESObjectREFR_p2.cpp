@@ -538,7 +538,7 @@ extern "C" void* ExtraSayToTopicInfo_GetTopic(void* x);  // 140186f90
 struct BSScript__Internal__VirtualMachine;
 struct BaseExtraList;
 struct PlayerCharacter;
-extern "C" void* sub_1405ec790(void* a);
+extern "C" void* DialogueItem_GetCurrentResponse(void* a);  // 1405ec790
 struct ExtraDataList;
 extern "C" void sub_14016edb0(void* a);
 extern "C" void* sub_14016e0c0(BaseExtraList* self);
@@ -549,7 +549,7 @@ extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr); 
 extern "C" int BSSoundHandle_GetDuration(void* o);  // 140cc9990
 extern "C" bool BSSoundHandle_IsValid(void* o);  // 140cc9730
 extern "C" void* sub_1405edf10(void* a);
-extern "C" void sub_140983e80(void* a, void* b, const char* name, int c);
+extern "C" void SubtitleManager_ShowSubtitle(void* a, void* b, const char* name, int c);  // 140983e80
 extern "C" void TESObjectREFR_VoiceSoundFunction(TESObjectREFR* p, void* rec, long long, long long, long long c);  // 1402dfef0
 extern "C" char DAT_14369a278[];
 struct MemoryManager;
@@ -580,14 +580,14 @@ extern "C" void BSAudioManager_GetSoundHandleByNumericID(void* mgr, void* h, uns
 extern "C" void BSSoundHandle_SetPosition_c99c0(void* h, float x, float y, float z);  // 140cc99c0
 extern "C" void BSSoundHandle_SetObjectToFollow(void* h, void* owner);  // 140cc9bb0
 extern "C" void BSSoundHandle_Play(void* h);  // 140cc95d0
-extern "C" void* sub_1403f2930(TESTopicInfo* p);
+extern "C" void* BSTHashMap_Find_f2930(TESTopicInfo* p);  // 1403f2930
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int id);  // 140154440
 extern "C" char* BSResource_PrepareName(char* buf, unsigned size, const char* a, const char* b);  // 140ecdeb0
 extern "C" void BSResource_ID_ctor(void* out, char* s);  // 140ed3e80
 extern "C" void BSAudioManager_GetSoundHandleByFile(void* mgr, void* h, void* d, int a, int b, const char* name);  // 140ccb170
 extern "C" void BSSoundHandle_CloneState(void* h, int v);  // 140cc9f60
 extern "C" void BSSoundHandle_SetOutputModel(void* h, void* p);  // 140cc97e0
-extern "C" void sub_1405ec770(void* p);
+extern "C" void DialogueItem_NextResponse(void* p);  // 1405ec770
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char str_141806250[];
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
@@ -629,7 +629,7 @@ struct BipedPtr {
 }
 extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
 extern "C" void* ActionInput_ctor(void* self, unsigned int a2, void* a3, void* a4, void* a5);  // 1401f3a20
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" void TaskQueueInterface_QueueActorSetPosition(void* a, char* obj, float* v, float f, unsigned char c);  // 140668bd0
 extern "C" void Actor_SetHeading_740b0(void* self, float a2);  // 1406740b0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
@@ -670,7 +670,7 @@ struct BGSActionData : ActionInput {
 
     __forceinline BGSActionData(unsigned int a2, void* a3, void* a4, void* a5)
         : ActionInput(a2, a3, a4, a5) {
-        sub_14023fea0(&s1);
+        ActionOutput_ctor(&s1);
         f58 = 0;
     }
     __forceinline ~BGSActionData() {
@@ -688,7 +688,7 @@ struct TESActionData : BGSActionData {
 }
 extern "C" TES* DAT_1432303b8;
 extern "C" ProcessLists* DAT_14219e570;
-extern "C" char sub_1402410c0(void* list, unsigned type);
+extern "C" char ExtraDataList_HasExtra(void* list, unsigned type);  // 1402410c0
 extern "C" void BGSLocation_SetRefMetaDataFlag(unsigned id, int a, int b);  // 14029b1f0
 extern "C" void* ExtraDataList_GetWater(void* list);  // 140174040
 extern "C" void sub_1405266e0(void* p, char b);
@@ -1030,7 +1030,7 @@ static inline float wrap(float a) {
     return a;
 }
 extern "C" bool ActorState_DoGetMoveModeBits(void*, int);  // 1406e1530
-extern "C" float sub_1408669a0(Actor*, Actor*);
+extern "C" float CombatUtilities_GetAttackerTargetExtents(Actor*, Actor*);  // 1408669a0
 extern "C" float DAT_1420a6ab8;
 extern "C" float Actor_GetCachedScaledBoundExtent(Actor*);  // 1406859f0
 typedef void* (*vfn_t)(void*, void*);
@@ -1067,11 +1067,11 @@ extern "C" float DAT_1420a1f48;
 extern "C" float DAT_1420a1f60;
 extern "C" float DAT_1420a15e8;
 extern "C" float sub_14041fba0(float x);
-extern "C" float sub_140866b20(Actor* a1, void* obj);
+extern "C" float CombatUtilities_GetWeaponReach(Actor* a1, void* obj);  // 140866b20
 extern "C" float sub_140261290(const BGSExplosion* p);
 extern "C" TESForm* MagicItem_GetAVEffect(void* obj);  // 140150aa0
 extern "C" int TESShout_GetHighestVariation(void* obj);  // 140387e20
-extern "C" void sub_14086aca0(Actor* self, char* form, float* outFloor, float* outClamp, char* extraForm);
+extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, char* form, float* outFloor, float* outClamp, char* extraForm);  // 14086aca0
 extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, int mode);  // 1408d95e0
 extern "C" char DAT_141969dd8[];
@@ -1348,7 +1348,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
             Opaque_1402e02d0_a4* a4 = (Opaque_1402e02d0_a4*)ExtraSayToTopicInfo_GetTopic(lVar3);
             if (a4) {
                 DialogueItem* u5 = (DialogueItem*)ExtraSayToTopicInfo_GetTopic(lVar3);
-                if (sub_1405ec790(u5)) {
+                if (DialogueItem_GetCurrentResponse(u5)) {
                     lVar3->unk18 = 0;
                     return;
                 }
@@ -1359,9 +1359,9 @@ void TESObjectREFR::UpdateSoundCallBack() {
         }
         DialogueItem* r = (DialogueItem*)(sub_14016e0c0((BaseExtraList*)&this->extraList));
         if (r) {
-            Struct_14068ddc0* r2 = (Struct_14068ddc0*)sub_1405ec790(r);
+            Struct_14068ddc0* r2 = (Struct_14068ddc0*)DialogueItem_GetCurrentResponse(r);
             if (r2) {
-                Struct_14068ddc0* r3 = (Struct_14068ddc0*)sub_1405ec790(r);
+                Struct_14068ddc0* r3 = (Struct_14068ddc0*)DialogueItem_GetCurrentResponse(r);
                 if (!r3)
                     return;
                 lVar3->unk18 = 0;
@@ -1407,7 +1407,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
             const char* name = str_Empty_19;
             if (puVar7->unk00)
                 name = (const char*)puVar7->unk00;
-            sub_140983e80(SubtitleManager_pInstance, this, name, 1);
+            SubtitleManager_ShowSubtitle(SubtitleManager_pInstance, this, name, 1);
         }
     }
     float fVar9 = *(float*)fGameplayVoiceFilePadding;
@@ -1512,7 +1512,7 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
         handle2.state = 0;
         this->StopCurrentDialogue();
         char* fileName = (char*)record->unk18;  // src: GUESS (medium) sound file name
-        Struct_1402e6af0_node* node = (Struct_1402e6af0_node*)sub_1403f2930(topicInfo);  // src: GUESS (low) attachment node
+        Struct_1402e6af0_node* node = (Struct_1402e6af0_node*)BSTHashMap_Find_f2930(topicInfo);  // src: GUESS (low) attachment node
         if (fileName) {
             if (!node)
                 node = (Struct_1402e6af0_node*)BGSDefaultObjectManager_GetDefaultObject(0x93);
@@ -1528,7 +1528,7 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
         }
         result = 1;
         if (extraRec) {
-            sub_1405ec770(ExtraSayToTopicInfo_GetTopic(extraRec));
+            DialogueItem_NextResponse(ExtraSayToTopicInfo_GetTopic(extraRec));
             extraRec->unk18 = 0;
             extraRec->unk28 = handle2.id;
             extraRec->unk2C = handle2.flag;
@@ -1833,7 +1833,7 @@ char TESObjectREFR::Disable() {
     if ((isDisabled & 1) || (char*)this == (char*)g_pPlayer) return isDisabled;
     ExtraDataList* const extras = (ExtraDataList*)&this->extraList;
     const unsigned kUnk36 = 0x36;
-    if (!sub_1402410c0(extras, kUnk36)) BGSLocation_SetRefMetaDataFlag(this->formID, 1, 1);
+    if (!ExtraDataList_HasExtra(extras, kUnk36)) BGSLocation_SetRefMetaDataFlag(this->formID, 1, 1);
     HideWater(this);
     sub_14017fcd0(this, nullptr, 0);
 
@@ -2427,7 +2427,7 @@ bool TESObjectREFR::IsTargetBehindDirection(float* target /* src: GUESS (medium)
 
 // sub_14086a950  name: CombatUtilities::IsActorMovingToward  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; CombatUtilities::IsActorMovingToward: true if the actor moves and its velocity points to the given position; the fallback and backoff behaviours ask for it)
 // Predicate: virtual vec query on a1, length^2 > 1e-8 and dot(a2 - a1[0x15..0x16], v) > 0.
-bool TESObjectREFR::sub_14086a950(float* target /* src: GUESS (low) */) {
+bool TESObjectREFR::IsActorMovingToward(float* target /* src: GUESS (low) */) {
     SKD_FN(14086a950);
     TESObjectREFR* self /* src: GUESS (medium) */ = this;
     if (!self)
@@ -2447,7 +2447,7 @@ bool TESObjectREFR::sub_14086a950(float* target /* src: GUESS (low) */) {
 // Combat AI: compute two scalar estimates for the object `form` (e.g. a weapon/projectile/spell form)
 // as seen from actor `actor`: *outFloor (a floor/priority value) and *outClamp (a clamped quantity), by form type
 // (byte +0x1A). Recurses into nested forms (type 0x29 child at +0x90, type 0x77 slot array at +0x68).
-void TESObjectREFR::sub_14086aca0(char* form /* src: GUESS (medium) */, float* outFloor /* src: GUESS (medium) */, float* outClamp /* src: GUESS (medium) */, TESAmmo* extraForm /* src: GUESS (medium) */) {
+void TESObjectREFR::CalculateItemRanges(char* form /* src: GUESS (medium) */, float* outFloor /* src: GUESS (medium) */, float* outClamp /* src: GUESS (medium) */, TESAmmo* extraForm /* src: GUESS (medium) */) {
     SKD_FN(14086aca0);
     Actor* self /* src: GUESS (medium) */ = (Actor*)this;
     *outFloor = 0.0f;
@@ -2484,14 +2484,14 @@ void TESObjectREFR::sub_14086aca0(char* form /* src: GUESS (medium) */, float* o
         case 0x29: {
             int k = (signed char)form[0x19D];
             if ((unsigned)(k + 1) <= 7) {
-                *outClamp = ::sub_140866b20(self, form);
+                *outClamp = ::CombatUtilities_GetWeaponReach(self, form);
                 break;
             }
             if (((k - 7) & 0xFD) != 0) {
                 if ((char)k == 8) {
                     char* child = ((Struct_14086aca0_form*)form)->unk90;
                     if (child)
-                        ::sub_14086aca0(self, child, outFloor, outClamp, 0);
+                        ::CombatUtilities_CalculateItemRanges(self, child, outFloor, outClamp, 0);
                 }
                 break;
             }
@@ -2549,7 +2549,7 @@ void TESObjectREFR::sub_14086aca0(char* form /* src: GUESS (medium) */, float* o
         case 0x77: {
             int slot = TESShout_GetHighestVariation(form);
             char* child = ((Struct_14086aca0_form_el*)((Struct_14086aca0_form_h*)form)->unk68)[slot].unk00;
-            ::sub_14086aca0(self, child, outFloor, outClamp, 0);
+            ::CombatUtilities_CalculateItemRanges(self, child, outFloor, outClamp, 0);
             break;
         }
         default:
@@ -2645,10 +2645,10 @@ float TESObjectREFR::EvaluateTargetScore(TESObjectREFR* ref /* src: GUESS (low) 
     if (CombatUtilities_IsActorUsingMagic((Actor*)ref))
         baseValue = 0.0f;
     float blendedTerm = CombatAIFormulas_Interpolate_ByFactor(baseValue, fCombatBlockStartDistanceMin, fCombatBlockStartDistanceMax);  // src: GUESS (low)
-    float extraTerm = ((float (*)(char* p1, char* p2))::sub_1408669a0)((char*)this, (char*)ref);  // src: GUESS (low)
+    float extraTerm = ((float (*)(char* p1, char* p2))::CombatUtilities_GetAttackerTargetExtents)((char*)this, (char*)ref);  // src: GUESS (low)
     // Same call as the original cast-to-function-pointer form: second argument is passed as 0.
     TESObjectWEAP* weapon = ((Actor*)ref)->GetCurrentWeapon(0);  // src: GUESS (low)
-    return ((float (*)(char* p1, TESObjectWEAP* p2))::sub_140866b20)((char*)ref, weapon) + (blendedTerm + extraTerm);
+    return ((float (*)(char* p1, TESObjectWEAP* p2))::CombatUtilities_GetWeaponReach)((char*)ref, weapon) + (blendedTerm + extraTerm);
 }
 
 // sub_1408f2a50  name: CombatAIFormulas::CalcBlockStopDistance  // src: LE_MAP (?CalcBlockStopDistance@CombatAIFormulas@@SAMPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -2659,10 +2659,10 @@ float TESObjectREFR::ScoreCombatTarget(Actor* target /* src: GUESS (low) */) {
     if (CombatUtilities_IsActorUsingMagic(target))
         score = 0.0f;
     float blend = CombatAIFormulas_Interpolate_ByFactor(score, fCombatBlockStopDistanceMin, fCombatBlockStopDistanceMax);  // src: GUESS (low)
-    float distance = ((float (*)(char* p1, Actor* p2))::sub_1408669a0)((char*)this, target);  // src: GUESS (low)
+    float distance = ((float (*)(char* p1, Actor* p2))::CombatUtilities_GetAttackerTargetExtents)((char*)this, target);  // src: GUESS (low)
     // Call goes through a (char*, int) cast; the result is the target's current weapon.
     TESObjectWEAP* weapon = target->GetCurrentWeapon(0);  // src: GUESS (medium)
-    return ::sub_140866b20(target, weapon) + (blend + distance);
+    return ::CombatUtilities_GetWeaponReach(target, weapon) + (blend + distance);
 }
 
 // sub_140a564c0  name: SkyrimScript::`anonymous namespace'::AddRefItem  // src: LE_MAP (?AddRefItem@?A0xfa5e5c7d@SkyrimScript@@YAXPAVTESObjectREFR@@0_NIPAVIVirtualMachine@BSScript@@@Z, matched by unique string "failed to find in believed container '%s' (%08X)...")

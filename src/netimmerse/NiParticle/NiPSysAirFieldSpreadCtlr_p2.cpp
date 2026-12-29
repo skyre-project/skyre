@@ -14,8 +14,8 @@ extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" char DAT_141a618f8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" NiPSysModifierFloatCtlr* sub_140fc0d30(NiPSysModifierFloatCtlr* self);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 namespace {
 struct TagScope {
     unsigned* slot;
@@ -36,7 +36,7 @@ NiPSysAirFieldSpreadCtlr* NiPSysAirFieldSpreadCtlr::CreateObject_140fa62e0() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** ctlr = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
     if (ctlr) {
-        sub_140fc0d30((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
+        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
         *ctlr = NiPSysAirFieldSpreadCtlr_vftable;
     } else {
         ctlr = nullptr;

@@ -34,7 +34,7 @@ struct hkaSkeletonMapper : public hkReferencedObject {
     hkaSkeletonMapperData mapping;            // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* sub_140beca00(hkaSkeletonMapperData* mapping /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140beca00
+    SKD_METHOD void* ctor(hkaSkeletonMapperData* mapping /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140beca00
 };
 
 static_assert(sizeof(hkaSkeletonMapper) == 0x90, "hkaSkeletonMapper layout");

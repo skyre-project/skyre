@@ -139,11 +139,11 @@ struct Struct_1414e1430_entry {
 };
 static_assert(sizeof(Struct_1414e1430_entry) == 0x18, "Struct_1414e1430_entry layout");
 }
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p);
-extern "C" int BSScript_PropertyTypeCheck_call(void* functor, char* rec, char* recName);
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p);  // 141491e00
+extern "C" int BSScript_PropertyTypeCheck_call(void* functor, char* rec, char* recName);  // 1414e3890
 extern "C" unsigned int sub_1414e1fb0(void* obj, void* functor, int mode);
-extern "C" int BSScript_ParentTypeCheck_call(void* functor, void* member);
+extern "C" int BSScript_ParentTypeCheck_call(void* functor, void* member);  // 1414e3750
 extern "C" unsigned int sub_1414e2220(void* obj, const void* key, void* functor, unsigned int mode);
 extern "C" unsigned int sub_1414e20c0(void* obj, void* pfunctor, unsigned int mode);
 extern "C" char DAT_1433d3b50[];
@@ -181,9 +181,9 @@ static __forceinline unsigned& F20(BSScript__ObjectTypeInfo* o) { return o->link
 static __forceinline bool Loaded(char* o) { return (F20((BSScript__ObjectTypeInfo*)o) & 3) == 3; }
 }
 struct BSScript__LinkerProcessor;
-extern "C" char BSScript_ObjectTypeInfo_GetStateFunction(Struct_141492010*, void*, void*, void*, bool);
-extern "C" bool BSScript_LinkerProcessor_FunctionSignaturesMatch(BSScript__LinkerProcessor*, void*, void*);
-extern "C" bool sub_1414e1790(BSScript__LinkerProcessor*, void*, Struct_141492010*, unsigned char);
+extern "C" char BSScript_ObjectTypeInfo_GetStateFunction(Struct_141492010*, void*, void*, void*, bool);  // 1414928d0
+extern "C" bool BSScript_LinkerProcessor_FunctionSignaturesMatch(BSScript__LinkerProcessor*, void*, void*);  // 1414e1900
+extern "C" bool BSScript_LinkerProcessor_InheritedFunctionMatch(BSScript__LinkerProcessor*, void*, Struct_141492010*, unsigned char);  // 1414e1790
 namespace {
 struct RefGuard {
     void* p;
@@ -504,7 +504,7 @@ bool BSScript__LinkerProcessor::InheritedFunctionMatch(void* ref /* src: GUESS (
     }
     // no direct match: recurse on the candidate
     if (!foundMatch && ownedCount) {
-        innerResult = sub_1414e1790(this, ref, (Struct_141492010*)ownedCount, requireAll);
+        innerResult = BSScript_LinkerProcessor_InheritedFunctionMatch(this, ref, (Struct_141492010*)ownedCount, requireAll);
         foundMatch = innerResult;
     }
     if (requireAll) {

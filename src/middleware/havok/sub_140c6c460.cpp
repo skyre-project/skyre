@@ -86,7 +86,7 @@ extern "C" DataObject* hkDataObject_Value_asObject(const MemberValue* value, Dat
 extern "C" DataArray* hkDataObject_Value_asArray(const MemberValue* value, DataArray* array);  // 140c5ac30: hkDataObject::Value::asArray  src: GUESS (high)
 extern "C" const Handle* hkDataObject_getHandle(const DataObject* object, Handle* handle);  // 140c5adb0: hkDataObject::getHandle  src: GUESS (high)
 extern "C" void hkRefPtr_Release(DataObject* object);  // 140c5aa10: ~hkDataObject
-extern "C" void sub_140c5b120(DataArray* array);  // ~hkDataArray
+extern "C" void hkDataArray_dtor(DataArray* array);  // 140c5b120: ~hkDataArray
 extern "C" int hkDataArray_getSize(const DataArray* array);  // 140c5b160: hkDataArray::getSize  src: GUESS (high)
 extern "C" ArrayValue* hkDataArray_at(const DataArray* array, ArrayValue* element, int index);  // 140c5b1a0: hkDataArray::operator[]  src: GUESS (high)
 extern "C" DataObject* hkDataArray_Value_asObject(const ArrayValue* element, DataObject* object);  // 140c5b010: hkDataArray::Value::asObject  src: GUESS (high)
@@ -158,11 +158,11 @@ extern "C" void sub_140c6c460(Writer* writer /* src: GUESS (high) */, const Data
         case kTypeTuple | kTypeObject: {
             DataArray countArray;
             const int count = hkDataArray_getSize(hkDataObject_Value_asArray(&value, &countArray));
-            sub_140c5b120(&countArray);
+            hkDataArray_dtor(&countArray);
             DataArray array;
             hkDataObject_Value_asArray(&value, &array);
             QueueElements(array, count, *pending);
-            sub_140c5b120(&array);
+            hkDataArray_dtor(&array);
             break;
         }
         case kTypeArray | kTypeStruct:
@@ -171,7 +171,7 @@ extern "C" void sub_140c6c460(Writer* writer /* src: GUESS (high) */, const Data
             {
                 DataArray array;
                 hkDataArray_getClass(hkDataObject_Value_asArray(&value, &array), &structClass);
-                sub_140c5b120(&array);
+                hkDataArray_dtor(&array);
             }
             Writer_writeClass(writer, &structClass);
             for (int i = 0; i < hkDataClass_getNumMembers(&structClass); ++i) {
@@ -181,14 +181,14 @@ extern "C" void sub_140c6c460(Writer* writer /* src: GUESS (high) */, const Data
                     DataArray array;
                     DataArray objects;
                     hkDataArray_swizzleObjectMember(hkDataObject_Value_asArray(&value, &array), &objects, info.name);
-                    sub_140c5b120(&array);
+                    hkDataArray_dtor(&array);
                     QueueElements(objects, hkDataArray_getSize(&objects), *pending);
-                    sub_140c5b120(&objects);
+                    hkDataArray_dtor(&objects);
                 } else if (info.type == kTypeStruct) {
                     DataArray array;
                     DataArray structs;
                     hkDataArray_swizzleObjectMember(hkDataObject_Value_asArray(&value, &array), &structs, info.name);
-                    sub_140c5b120(&array);
+                    hkDataArray_dtor(&array);
                     const int count = hkDataArray_getSize(&structs);
                     for (int k = 0; k < count; ++k) {
                         ArrayValue element;
@@ -196,7 +196,7 @@ extern "C" void sub_140c6c460(Writer* writer /* src: GUESS (high) */, const Data
                         sub_140c6c460(writer, hkDataArray_Value_asObject(hkDataArray_at(&structs, &element, k), &child), pending, 1);
                         hkRefPtr_Release(&child);
                     }
-                    sub_140c5b120(&structs);
+                    hkDataArray_dtor(&structs);
                 }
             }
             hkDataClass_dtor(&structClass);

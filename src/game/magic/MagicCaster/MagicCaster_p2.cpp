@@ -164,7 +164,7 @@ bool NavMeshSearchFitSphere_FindClosestLocationForSphere(char* self, char* loc, 
                                                          bool flagB);
 void NavMeshSearchFitSphere_dtor_ea9e0(char* self);
 void BSPathingLocation_dtor_b6ab0(char* p);
-char* sub_1405cefc0(char* self, bool b, float f, float* pos, char** cell, char* spec);
+char* MagicCaster_FindPickTarget(char* self, bool b, float f, float* pos, char** cell, char* spec);
 unsigned char EffectSetting_DoesExplosionHandleMagicFindTargets(char* effSetting);
 void ProcessLists_GetActorsWithinRangeOfPointFilter_87d30(void* mgr, float* pos, float radius, char* arr, char* filter, unsigned char f);
 int EffectItem_GetArea(char* effect);
@@ -254,11 +254,11 @@ struct Arr0 {  // rbp+0x00, BSTArray + extra dword
 static_assert(__builtin_offsetof(Arr0, u18) == 0x18, "retail writes the extra dword at +0x18");
 
 }
-extern "C" bool BSSoundHandle_IsValid(void*);
-extern "C" bool BSSoundHandle_IsPlaying(void*);
-extern "C" bool BSSoundHandle_Stop(void*);
-extern "C" bool BSSoundHandle_SetPosition_c99c0(void*, float, float, float);
-extern "C" bool BSSoundHandle_Play(void*);
+extern "C" bool BSSoundHandle_IsValid(void*);  // 140cc9730
+extern "C" bool BSSoundHandle_IsPlaying(void*);  // 140cc96e0
+extern "C" bool BSSoundHandle_Stop(void*);  // 140cc96a0
+extern "C" bool BSSoundHandle_SetPosition_c99c0(void*, float, float, float);  // 140cc99c0
+extern "C" bool BSSoundHandle_Play(void*);  // 140cc95d0
 
 // sub_1405caca0  name: MagicCaster::FindTargets  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1405caca0 -- MagicCaster: acquire the cast target / location for the current spell (by delivery type),
@@ -356,7 +356,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                         f = 0.0f;
                         b = false;
                     }
-                    ::sub_1405cefc0((char*)self, b, f, pos, (char**)&cell, spec);
+                    ::MagicCaster_FindPickTarget((char*)self, b, f, pos, (char**)&cell, spec);
                     if (spec[0xc0] || !((Struct_1405caca0_spec*)spec)->unk80) {
                         ok = false;
                         goto cleanup;
@@ -474,7 +474,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                     f = 0.0f;
                     b = false;
                 }
-                char* r = ::sub_1405cefc0((char*)self, b, f, pos, (char**)&cell, spec);
+                char* r = ::MagicCaster_FindPickTarget((char*)self, b, f, pos, (char**)&cell, spec);
                 if (r) {
                     r = MagicTarget_GetTargetAsActor(r);
                     if (r) {

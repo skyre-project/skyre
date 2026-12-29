@@ -37,7 +37,7 @@ struct Struct_1409ff5e0_handleOut {
 };
 static_assert(sizeof(Struct_1409ff5e0_handleOut) == 0x30, "Struct_1409ff5e0_handleOut layout");
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" char DAT_141994fc8[];
@@ -54,7 +54,7 @@ struct RelGuard {
 };
 }
 extern "C" bool SkyrimScript_DelayFunctor_Save(void* a, void* b);  // 1409b2680
-extern "C" bool sub_1409cf9b0(SaveStorageWrapper* a, unsigned b);
+extern "C" bool GameScript_WriteFormIDToSave(SaveStorageWrapper* a, unsigned b);  // 1409cf9b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char SkyrimScript_ReadFormIDFromSave(BSMemStorage* a, unsigned* out);  // 1409cfa00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -70,7 +70,7 @@ void* SkyrimScript___A0x0d8d4b7e__ResurrectFunctor::sub_1409ff500(unsigned long 
     RelGuard guard;  // src: GUESS (low)
     guard.p = 0;
     char* handleObj = 0;  // src: GUESS (medium) resolved from the handle at this+0x10
-    sub_14018ff80(&this->targetActorHandle, &handleObj);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->targetActorHandle, &handleObj);
     char* heldRef = handleObj;  // src: GUESS (medium) ref kept alive until guard releases it
     guard.p = heldRef;
     if (handleObj) {
@@ -101,7 +101,7 @@ unsigned int SkyrimScript___A0x0d8d4b7e__ResurrectFunctor::Evaluate(SaveStorageW
     Struct_1409ff5e0_handleOut* ref = handleOut;  // src: GUESS (medium)
     if (handleOut)
         value = handleOut->unk14;
-    bool ok = gate && sub_1409cf9b0(ctx, value);  // src: GUESS (medium)
+    bool ok = gate && GameScript_WriteFormIDToSave(ctx, value);  // src: GUESS (medium)
     if (ref) {
         // Release the reference; the object is destroyed when the count hits zero.
         volatile long* refCount = (volatile long*)&ref->unk28;  // src: GUESS (medium)

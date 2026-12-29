@@ -102,7 +102,7 @@ struct HkAlloc {
 
 // sub_140bfe6a0  name: hkaQuantizedAnimation::hkaQuantizedAnimation  // src: EXE (RTTI hkaQuantizedAnimation; stores its vtable into this last (constructor), in no vtable slot)
 // hkaQuantizedAnimation ctor: sets vtable/fields, allocates+fills two 16B-element arrays, calls helpers, frees.
-char* hkaQuantizedAnimation::sub_140bfe6a0(char* binding /* name src: FO4_PDB */, char* skeleton /* name src: FO4_PDB */, void* a4__p) {
+char* hkaQuantizedAnimation::ctor(char* binding /* name src: FO4_PDB */, char* skeleton /* name src: FO4_PDB */, void* a4__p) {
     SKD_FN(140bfe6a0);
     Q16* a4 = (Q16*)a4__p;
     long long v7 = 0;
@@ -179,7 +179,7 @@ char* hkaQuantizedAnimation::sub_140bfe6a0(char* binding /* name src: FO4_PDB */
 
 // sub_140bfeaf0  name: hkaQuantizedAnimation::hkaQuantizedAnimation  // src: EXE (RTTI hkaQuantizedAnimation; stores its vtable into this last (constructor), in no vtable slot)
 // hkaQuantizedAnimation ctor: init base/members, run two sub-inits, release two arrays via allocator vtable.
-char* hkaQuantizedAnimation::sub_140bfeaf0(char* binding /* name src: FO4_PDB */, long long skeleton /* name src: FO4_PDB */, char* transformParamsPerTrack /* name src: FO4_PDB */, char* floatParamsPerTrack /* name src: FO4_PDB */) {
+char* hkaQuantizedAnimation::ctor_feaf0(char* binding /* name src: FO4_PDB */, long long skeleton /* name src: FO4_PDB */, char* transformParamsPerTrack /* name src: FO4_PDB */, char* floatParamsPerTrack /* name src: FO4_PDB */) {
     SKD_FN(140bfeaf0);
     char v12[56];
     ((void (*)(char* a, char* b, int))hkaAnimation_ctor)((char*)this, ((Struct_140bfeaf0_binding*)binding)->unk18, skeleton);

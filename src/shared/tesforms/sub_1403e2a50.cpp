@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_1403e2a50_self) == 0x20, "Struct_1403e2a50_self layo
 struct Node;
 
 extern "C" void TESCondition_dtor(void* list);  // 1404a6810
-extern "C" void sub_1404e6b80(void* self);
+extern "C" void TeleportPath_dtor(void* self);  // 1404e6b80
 
 extern "C" void sub_1403e2a50(Struct_1403e2a50_self* self) {
-    sub_1404e6b80(&self->unk18);
+    TeleportPath_dtor(&self->unk18);
     TESCondition_dtor(&self->unk08);
 }

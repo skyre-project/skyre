@@ -334,9 +334,9 @@ static __forceinline char* tlsObj(unsigned int idx /* src: GUESS (medium) TLS sl
 }
 
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct VObj;
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140854fa0
 
 // sub_140897130  name: CombatBehaviorFlank::Enter  // src: FO4_PDB (?Enter@CombatBehaviorFlank@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_140897130: a fighter begins to get around an enemy who hasn't noticed them: starts a search for a good place, makes the path there, that keeps
@@ -432,7 +432,7 @@ char CombatBehaviorFlank::Update() {
 __int64 CombatBehaviorFlank::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140897a80);
     volatile signed __int32** slots /* src: GUESS (medium) */ = (volatile signed __int32**)this;
-    CombatProjectileAimController* newRef0 = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef0 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile signed __int32* oldRef0 = slots[0];  // src: GUESS (medium)
     if (oldRef0 != (volatile signed __int32*)newRef0) {
         // take a reference on the new object before storing it
@@ -443,7 +443,7 @@ __int64 CombatBehaviorFlank::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (m
         if (oldRef0 && _InterlockedExchangeAdd((volatile long*)(oldRef0 + 2), -1) == 1)
             (*(void(__fastcall**)(volatile signed __int32*))(*(__int64*)oldRef0 + 8))(oldRef0);
     }
-    CombatProjectileAimController* newRef1 = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef1 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile signed __int32* oldRef1 = slots[1];  // src: GUESS (medium)
     if (oldRef1 != (volatile signed __int32*)newRef1) {
         if (newRef1)
@@ -452,7 +452,7 @@ __int64 CombatBehaviorFlank::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (m
         if (oldRef1 && _InterlockedExchangeAdd((volatile long*)(oldRef1 + 2), -1) == 1)
             (*(void(__fastcall**)(volatile signed __int32*))(*(__int64*)oldRef1 + 8))(oldRef1);
     }
-    CombatProjectileAimController* newRef2 = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef2 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile signed __int32* oldRef2 = slots[2];  // src: GUESS (medium)
     if (oldRef2 != (volatile signed __int32*)newRef2) {
         if (newRef2)
@@ -461,7 +461,7 @@ __int64 CombatBehaviorFlank::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (m
         if (oldRef2 && _InterlockedExchangeAdd((volatile long*)(oldRef2 + 2), -1) == 1)
             (*(void(__fastcall**)(volatile signed __int32*))(*(__int64*)oldRef2 + 8))(oldRef2);
     }
-    CombatProjectileAimController* newRef3 = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef3 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile signed __int32* oldRef3 = slots[3];  // src: GUESS (medium)
     if (oldRef3 != (volatile signed __int32*)newRef3) {
         if (newRef3)

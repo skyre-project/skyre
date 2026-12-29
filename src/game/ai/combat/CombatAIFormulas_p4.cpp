@@ -81,16 +81,16 @@
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-extern "C" void BSFixedString_Release(void* self);
-extern "C" char* BSTArrayBase_ctor(char* self);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);
-extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void*);
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);  // 140ce0a20
+extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void*);  // 140547760
 extern "C" char sub_140547910(void*, void*, unsigned, void*);
-extern "C" float AnimationSystemUtils_GetAnimationEndTime(void*);
+extern "C" float AnimationSystemUtils_GetAnimationEndTime(void*);  // 140548290
 extern "C" extern "C" long long AnimationSystemUtils_GetAnimationDataAtTime(void*, float, float*, void*);  // 140547cf0
 extern "C" extern char vtbl_1417efb40[];
 extern "C" extern char vtbl_1417e1408[];
@@ -127,11 +127,11 @@ struct ScrapArr {
     }
 };
 }
-extern "C" float sub_1408669a0(Actor*, Actor*);
-extern "C" float CombatAIFormulas_Interpolate_ByFactor(float a, float b, float c);
-extern "C" float BSRandom_Float(float a, float b);
-extern "C" void CombatUtilities_CalculateDistanceSquared_6a730(Actor* a, Actor* b);
-extern "C" float CombatAIFormulas_CalcModifiedOffensiveMult(char* p);
+extern "C" float CombatUtilities_GetAttackerTargetExtents(Actor*, Actor*);  // 1408669a0
+extern "C" float CombatAIFormulas_Interpolate_ByFactor(float a, float b, float c);  // 1408f1b70
+extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
+extern "C" void CombatUtilities_CalculateDistanceSquared_6a730(Actor* a, Actor* b);  // 14086a730
+extern "C" float CombatAIFormulas_CalcModifiedOffensiveMult(char* p);  // 1408f1ad0
 extern "C" float DAT_1420a2bc0;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420a2b78;
@@ -146,7 +146,7 @@ float CombatAIFormulas::CalcCastOffensiveImmediateMagicHoldTime(TESObjectREFR* s
     float combatValue = CombatAIFormulas_CalcModifiedOffensiveMult((char*)self);  // src: GUESS (medium)
     float rangeOffset = fCombatCastImmediateOffensiveMagicHoldTimeMinDistance;  // src: GUESS (medium)
     float score = combatValue;  // src: GUESS (medium)
-    float combinedRadius = ((float (*)(char* p1, Actor* p2))::sub_1408669a0)((char*)self, other);  // src: GUESS (medium)
+    float combinedRadius = ((float (*)(char* p1, Actor* p2))::CombatUtilities_GetAttackerTargetExtents)((char*)self, other);  // src: GUESS (medium)
     float distSq = reinterpret_cast<FnFloat2>(&CombatUtilities_CalculateDistanceSquared_6a730)(self, other);  // src: GUESS (low)
     float reach = rangeOffset + combinedRadius;  // src: GUESS (low)
     // Clamp to the fallback value when the range test fails.

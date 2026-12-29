@@ -17,9 +17,9 @@ struct Struct_140d45a80_v9 {
 static_assert(sizeof(Struct_140d45a80_v9) == 0x14, "Struct_140d45a80_v9 layout");
 }
 
-extern "C" void sub_140d70350(char* self, void* args);
+extern "C" void GMsgFormat_ctor(char* self, void* args);  // 140d70350
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
-extern "C" unsigned char sub_140d72dd0(char* self);
+extern "C" unsigned char GMsgFormat_NextFormatter(char* self);  // 140d72dd0
 extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
 extern "C" void GMsgFormat_FinishFormatD(char* self);  // 140d71e70
 extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
@@ -58,9 +58,9 @@ extern "C" void** sub_140d45a80(GFxMovieRoot* self, void** out) {
     args.arr = (void**)f.v19;
     args.n = 2;
     args.cnt = 0x30;
-    sub_140d70350(f.ctx, &args);
+    GMsgFormat_ctor(f.ctx, &args);
     GMsgFormat_Parse(f.ctx, "instance{0}");
-    while (sub_140d72dd0(f.ctx)) {
+    while (GMsgFormat_NextFormatter(f.ctx)) {
         void* v5;
         if (f.v18 < 0x60) {
             void* heap = (void*)f.v16;

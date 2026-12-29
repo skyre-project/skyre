@@ -40,7 +40,7 @@ struct ScrapArray {
 }
 
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool Actor_GetMount(char* self, char** out);  // 1406d32c0
 extern "C" unsigned int BinarySearchHandleByDistance(void* arr, unsigned* handle, float* pos, char* outFlag);  // 140764fd0
 extern "C" __int64 ProcessLists_GetActorsWithinRangeOfPointFilter_87c50(void* a1, void* a2, float a3, char* a4, __int64 a5, char a6);  // 140787c50
@@ -177,7 +177,7 @@ extern "C" void sub_1407643d0() {
 
     if (handle != BSUntypedPointerHandle_16_10_hNull) {
         ActorRef handleActor;  // src: GUESS (medium) actor behind the handle
-        sub_14018ff80(&targetHandle, &handleActor.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&targetHandle, &handleActor.p);
         centerPos.x = ((Struct_1407643d0_p*)handleActor.p)->unk54;
         centerPos.y = ((Struct_1407643d0_p*)handleActor.p)->unk58;
         centerPos.z = ((Struct_1407643d0_p*)handleActor.p)->unk5C;

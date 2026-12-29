@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_1408bcc40_refObj) == 0x30, "Struct_1408bcc40_refObj 
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141962d30[];
 extern "C" long DAT_14331c620;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void** NiRefObject_dtor_54f30(NiRefObject* self);  // 140854f30
 namespace {
 struct HandleRel {
@@ -92,9 +92,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" int DAT_143255590;
 extern "C" unsigned DAT_14325558c;
 extern "C" unsigned int DAT_14369a278;
-extern "C" unsigned int BSCRC32_Hash(const char* s);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_1408bcb50  name: CombatDisableActionController::CombatDisableActionController  // src: FO4_PDB (order: between 1408bc6b0 and 1408bcc40; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 86, here 100)
 char* CombatDisableActionController::Construct(Actor* target /* src: GUESS (medium) */) {
@@ -114,7 +114,7 @@ void** CombatDisableActionController::Destruct() {
     SKD_FN(1408bcbc0);
     (*(void**)this) = CombatDisableActionController_vftable;
     Struct_1408bcbc0_target* target = 0;  // src: GUESS (medium) smart pointer result
-    sub_14018ff80(&this->actor, (char**)&target);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, (char**)&target);
     {
         // clear flag bits 20-21 on the resolved object
         if (target)
@@ -132,7 +132,7 @@ __int64 CombatDisableActionController::GetTarget(BGSSaveGameBuffer* dest /* src:
     s.obj = 0;
     CombatObject_SaveGame();
     s.handle = this->actor;
-    sub_14018ff80(&s.handle, &s.obj);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&s.handle, &s.obj);
     Struct_1408bcc40_refObj* refObj = (Struct_1408bcc40_refObj*)s.obj;  // src: GUESS (medium)
     dest->WriteTag3((unsigned long long)refObj);
     if (refObj) {
@@ -173,7 +173,7 @@ CombatDisableActionController* CombatDisableActionController::DeletingDtor(unsig
     SKD_FN(1408c0bb0);
     (*(void**)this) = CombatDisableActionController_vftable;
     Struct_1408bcbc0_target* target = 0;  // src: GUESS (low)
-    sub_14018ff80(&this->actor, (char**)&target);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, (char**)&target);
     Struct_1408c0bb0_refTarget* refTarget = (Struct_1408c0bb0_refTarget*)target;  // src: GUESS (low)
     if (target)
         target->unk204 &= 0xffcfffffu;

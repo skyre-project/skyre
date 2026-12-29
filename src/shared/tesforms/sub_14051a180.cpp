@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_14051a180_obj) == 0x10, "Struct_14051a180_obj layout
 }
 
 extern "C" void BSResource_ReleaseEntry_09980(void* p);  // 140509980
-extern "C" void sub_140509820(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push(void* base, void* val, unsigned int param3);  // 140509820
 extern "C" char* DAT_1431eeb80;
 
 extern "C" void sub_14051a180(Struct_14051a180_dst* dstSlot /* src: GUESS (medium) */, Struct_14051a180_dst* srcSlot /* src: GUESS (medium) */) {
@@ -70,5 +70,5 @@ extern "C" void sub_14051a180(Struct_14051a180_dst* dstSlot /* src: GUESS (mediu
         }
         count = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000, 0x30000001);
     } while (count != 0x30000001);
-    sub_140509820(&manager->unk1F8, obj, manager->unk228 + 1);
+    BSResource_EntryQueue_Push(&manager->unk1F8, obj, manager->unk228 + 1);
 }

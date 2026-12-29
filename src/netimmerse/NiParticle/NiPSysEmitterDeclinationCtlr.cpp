@@ -74,7 +74,7 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a63050[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** sub_140fc0d30(void** self);
+extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 namespace {
 // Restores the previous TLS tag when the scope exits.
 struct TagScope {
@@ -108,7 +108,7 @@ void** NiPSysEmitterDeclinationCtlr::CreateClone(NiCloningProcess* initArg /* sr
     void** alloc = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (alloc) {
-        ::sub_140fc0d30(alloc);
+        ::NiPSysModifierFloatCtlr_ctor(alloc);
         *alloc = NiPSysEmitterDeclinationCtlr_vftable;
         result = alloc;
     } else {

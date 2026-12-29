@@ -29,7 +29,7 @@ struct Ctx {
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void ExtraDataList_AddToPlayerCrimeList(char* list, void* item, float time);  // 140161c50
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" unsigned* BSPointerHandleManagerInterface_GetHandle(unsigned* out, TESObjectREFR* obj);  // 140240f50
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" int* TESObjectREFR_GetHandle_6d8a0(int* out, char* obj);  // 14036d8a0
@@ -139,7 +139,7 @@ void Actor::WerewolfAlarm(Actor* target /* src: GUESS (medium) */) {
             unsigned h = arrGuard.arr.data[i];  // src: GUESS (medium) witness handle
             RefGuard gw;  // src: GUESS (medium) keeps witness alive for this iteration
             char* w = nullptr;  // src: GUESS (medium) witness this
-            sub_14018ff80(&h, &w);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&h, &w);
             gw.p = w;
             if (w && !Actor_GetIgnoreCrime((long long*)w, 6, (long long)this, nullptr, 1000)) {
                 unsigned hCopy = arrGuard.arr.data[i];  // src: GUESS (low) copy of witness handle

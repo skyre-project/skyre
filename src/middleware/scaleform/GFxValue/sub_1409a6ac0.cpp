@@ -14,7 +14,7 @@ extern "C" void* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154
 extern "C" __int64 Journal_HelpMessages_FillList(char* a1, char* a2);  // 1409a7d60
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" bool sub_140cf9840(char* a1);
+extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
 
 extern "C" char* DAT_143204b30;
 
@@ -52,7 +52,7 @@ struct DispatchData {
 
 extern "C" void sub_1409a6ac0(Struct_1409a6ac0_a1* a1) {
     GFxValue v(*(const GFxValue*)a1->unk28);
-    bool flag = sub_140cf9840(g_Main_ctor_ptr);
+    bool flag = BSInputManager_IsGamepadConnected(g_Main_ctor_ptr);
     char* target = (char*)BGSDefaultObjectManager_GetDefaultObject((int)flag + 0xBA);
     if (target && (v.type & 0x8F) == 7) {
         DispatchData d;

@@ -16,8 +16,8 @@ struct Struct_14086fb00_list {
 static_assert(sizeof(Struct_14086fb00_list) == 0x28, "Struct_14086fb00_list layout");
 }
 struct Opaque_14086fb70_target;
-extern "C" void* CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
-extern "C" bool sub_14086fa60(CombatBehaviorTreeNodeObjectBase* a1, void* p);
+extern "C" void* CombatBehaviorTreeValueNode_unsigned_int_GetClassType();  // 1408712e0
+extern "C" bool ChildSelectorBase_ValidateChildren(CombatBehaviorTreeNodeObjectBase* a1, void* p);  // 14086fa60
 
 // sub_14086fb00  name: PriorityChildSelector::SelectChild  // src: FO4_PDB (order: between 14086ec30 and 14086ffe0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 105, here 105)
 unsigned int PriorityChildSelector::SelectChild(void* list__p, unsigned int startIndex /* src: GUESS (medium) */) {
@@ -47,5 +47,5 @@ unsigned int PriorityChildSelector::SelectChild(void* list__p, unsigned int star
 bool PriorityChildSelector::Validate(CombatBehaviorTreeNodeObjectBase* a1 /* src: GUESS (low) */) {
     SKD_FN(14086fb70);
     Opaque_14086fb70_target* target = (Opaque_14086fb70_target*)(CombatBehaviorTreeValueNode_unsigned_int_GetClassType());  // src: GUESS (low)
-    return sub_14086fa60(a1, target);
+    return ChildSelectorBase_ValidateChildren(a1, target);
 }

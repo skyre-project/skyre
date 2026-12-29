@@ -105,7 +105,7 @@ extern "C" __int64 sub_140c07e90(hkp3AxisSweep* a1, unsigned int* a2, unsigned i
         n = bytes / 4;
     }
     int cap = n ? n : (int)0x80000000;
-    a1->sub_140c11660(count, (int)lo0, (char*)node, (uint16_t)id, (unsigned int*)buf);
+    a1->setBitsBasedOnXInterval(count, (int)lo0, (char*)node, (uint16_t)id, (unsigned int*)buf);
 
     unsigned int* w = (unsigned int*)buf;
     unsigned int* wend = w + (((long long)a1->nodes.size >> 5) + 1);

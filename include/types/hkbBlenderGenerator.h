@@ -93,14 +93,14 @@ struct hkbBlenderGenerator : public hkbGenerator {
     unsigned char _pad_9E[0x2];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long sub_140b01840(void** collector /* name src: FO4_PDB */); // sub_140b01840
-    SKD_METHOD unsigned int sub_140b018b0(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140b018b0
-    SKD_METHOD unsigned long long sub_140b01990(char** a2, float a3); // sub_140b01990
-    SKD_METHOD __int64 sub_140b01b00();                 // sub_140b01b00
-    SKD_METHOD char sub_140b01cd0(void* a2);            // sub_140b01cd0
-    SKD_METHOD void sub_140b01e50(__int64* a2, char* a3); // sub_140b01e50
-    SKD_METHOD __int64 sub_140b02f20(char* internalStateOut /* name src: FO4_PDB */); // sub_140b02f20
-    SKD_METHOD unsigned int sub_140b030b0(char* internalStateIn /* name src: FO4_PDB */); // sub_140b030b0
+    SKD_METHOD long long collectBindables_01840(void** collector /* name src: FO4_PDB */); // sub_140b01840
+    SKD_METHOD unsigned int Activate_018b0(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140b018b0
+    SKD_METHOD unsigned long long update(char** a2, float a3); // sub_140b01990
+    SKD_METHOD __int64 Deactivate_01b00();                 // sub_140b01b00
+    SKD_METHOD char isValid_01cd0(void* a2);            // sub_140b01cd0
+    SKD_METHOD void updateSync(__int64* a2, char* a3); // sub_140b01e50
+    SKD_METHOD __int64 getInternalState_02f20(char* internalStateOut /* name src: FO4_PDB */); // sub_140b02f20
+    SKD_METHOD unsigned int setInternalState_030b0(char* internalStateIn /* name src: FO4_PDB */); // sub_140b030b0
     SKD_METHOD unsigned int getMaxNumChildren_140b01b90(unsigned char flags); // sub_140b01b90
     SKD_METHOD uint64_t Generate_140b01df0(void* a2__p, void* a3__p, void* a4__p, void* unusedArg /* src: GUESS (low) */); // sub_140b01df0
     SKD_METHOD bool canRecycleOutput_140b01e30();       // sub_140b01e30

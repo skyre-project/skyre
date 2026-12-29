@@ -117,7 +117,7 @@ struct RefG {
     }
 };
 }
-extern "C" void sub_1402f52b0(TESObjectREFR* self, BSFadeNode* node, bool inheritedRemove);
+extern "C" void TESObjectREFR_UpdateAddonNodeSoundsRecursive(TESObjectREFR* self, BSFadeNode* node, bool inheritedRemove);  // 1402f52b0
 
 // sub_1402f52b0  name: TESObjectREFR::UpdateAddonNodeSoundsRecursive  // src: LE_MAP (order: between 1402f5240 and 1402f56e0, callees or strings agree)
 // sub_1402f52b0 - recursive walk over a node tree: for nodes of a given RTTI chain, add / remove an attached
@@ -174,7 +174,7 @@ next:
     if (childHolder && childHolder->children.freeIdx) {
         do {
             Opaque_1402f52b0_child* child = (Opaque_1402f52b0_child*)((char**)childHolder->children.data)[childIndex];  // src: GUESS (medium)
-            if (child) ::sub_1402f52b0(this, (BSFadeNode*)child, removeFlag);
+            if (child) ::TESObjectREFR_UpdateAddonNodeSoundsRecursive(this, (BSFadeNode*)child, removeFlag);
             ++childIndex;
         } while (childIndex < childHolder->children.freeIdx);
     }

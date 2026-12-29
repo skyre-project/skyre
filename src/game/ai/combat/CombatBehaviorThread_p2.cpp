@@ -200,9 +200,9 @@ struct Struct_1408730d0_p {
 static_assert(sizeof(Struct_1408730d0_p) == 0x168, "Struct_1408730d0_p layout");
 }
 struct CombatBehaviorThread;
-extern "C" void CombatBehaviorThread_SetAborted(CombatBehaviorThread*);  // 140873530
+extern "C" void CombatBehaviorThread_SetAborted(void* self /* src: GUESS (medium) */);  // 140873530
 extern "C" void CombatBehaviorController_QueueThread(void*, void*);  // 14086e1c0
-extern "C" void sub_140873220(CombatBehaviorThread* self);
+extern "C" void CombatBehaviorThread_Unsuspend(CombatBehaviorThread* self);  // 140873220
 // sub_140873530: set the state word at +0x148 to 2, then recurse over the
 // child array at +0x170 (inline when the count at +0x168 is negative, else via
 // the pointer at +0x170) for the count at +0x190.
@@ -221,7 +221,6 @@ struct Struct_140873530_self {
 };
 static_assert(sizeof(Struct_140873530_self) == 0x198, "Struct_140873530_self layout");
 }
-extern "C" void sub_140873530(Struct_140873530_self* self /* src: GUESS (medium) */);
 namespace {
 // Struct_1408735a0_unk138: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408735a0_unk138 {
@@ -526,7 +525,7 @@ void CombatBehaviorThread::Unsuspend() {
                 char* childArray = (char*)&self->children.data;  // src: GUESS (low)
                 if ((*(int32_t*)&self->children.capacity) >= 0)
                     childArray = (char*)self->children.data;  // inline storage vs. heap-allocated array
-                sub_140873220((CombatBehaviorThread*)(*(char**)(childArray + 8 * i)));
+                CombatBehaviorThread_Unsuspend((CombatBehaviorThread*)(*(char**)(childArray + 8 * i)));
                 i = i + 1;
             } while (i < self->children.size);
         }
@@ -552,7 +551,7 @@ void CombatBehaviorThread::SetAborted() {
         Struct_140873530_self** children = (Struct_140873530_self**)&self->unk170;  // src: GUESS (medium) inline child array
         if ((int)self->unk168 >= 0)
             children = (Struct_140873530_self**)self->unk170;  // child array is behind a pointer
-        sub_140873530(children[i]);
+        CombatBehaviorThread_SetAborted(children[i]);
         ++i;
     } while (i < self->unk190);
 }

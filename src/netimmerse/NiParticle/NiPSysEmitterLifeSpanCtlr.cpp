@@ -74,7 +74,7 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a637d0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** sub_140fc0d30(void** self);
+extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 namespace {
 struct TagScope {
     unsigned* p;
@@ -117,7 +117,7 @@ void** NiPSysEmitterLifeSpanCtlr::CreateClone(NiCloningProcess* data /* src: FO4
     void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (obj) {
-        ::sub_140fc0d30(obj);
+        ::NiPSysModifierFloatCtlr_ctor(obj);
         *obj = NiPSysEmitterLifeSpanCtlr_vftable;
         result = obj;
     } else {
@@ -222,7 +222,7 @@ void** NiPSysEmitterLifeSpanCtlr::Create() {
     void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
     void** result = nullptr;  // src: GUESS (medium)
     if (ctlr) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) sub_140fc0d30)((NiPSysModifierFloatCtlr*)ctlr);
+        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);
         *ctlr = NiPSysEmitterLifeSpanCtlr_vftable;
         result = ctlr;
     }

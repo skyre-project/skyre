@@ -90,7 +90,7 @@ struct Container {
 // sub_1410e4c90  name: hkCpuJobThreadPool::hkCpuJobThreadPool  // src: EXE (RTTI hkCpuJobThreadPool; stores its vtable into this last (constructor), in no vtable slot)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // hkCpuJobThreadPool constructor: init job slots, sync object, spawn worker threads.
-char* hkCpuJobThreadPool::sub_1410e4c90(char* object /* src: GUESS (low) */) {
+char* hkCpuJobThreadPool::ctor(char* object /* src: GUESS (low) */) {
     SKD_FN(1410e4c90);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
     *(void**)this = DAT_141a96f98;
@@ -141,7 +141,7 @@ char* hkCpuJobThreadPool::sub_1410e4c90(char* object /* src: GUESS (low) */) {
 
 // sub_1410e5130  name: hkCpuJobThreadPool::addThread  // src: HAVOK_SDK (declared in hkCpuJobThreadPool.h; fills the next worker thread record and starts the thread)
 // sub_1410e5130: init per-thread slot at a1+idx*0x40, GetSystemInfo modulo, spawn via sub_140ab3680, bump counter.
-__int64 hkCpuJobThreadPool::sub_1410e5130() {
+__int64 hkCpuJobThreadPool::addThread() {
     SKD_FN(1410e5130);
     Struct_1410e5130_v2* v2 = (Struct_1410e5130_v2*)&((Struct_1410e5130_this_el*)this)[(__int64)this->sharedThreadData.numThreads];
     v2->unk10 = &this->sharedThreadData;
@@ -160,7 +160,7 @@ __int64 hkCpuJobThreadPool::sub_1410e5130() {
 
 // sub_1410e51d0  name: hkCpuJobThreadPool::removeThread  // src: HAVOK_SDK (declared in hkCpuJobThreadPool.h; tells the last worker thread to end and waits until it has)
 // sub_1410e51d0: decrement slot counter at +0x320, set record flag, call two helpers, tail-return sub_140ab3720 result.
-int hkCpuJobThreadPool::sub_1410e51d0() {
+int hkCpuJobThreadPool::removeThread() {
     SKD_FN(1410e51d0);
     int n = --this->sharedThreadData.numThreads;
     long long v2 = (long long)this->sharedThreadData.numThreads << 6;

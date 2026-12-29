@@ -637,7 +637,7 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-extern "C" void* sub_141490600(void* variant);
+extern "C" void* BSScript_Variable_AsStringReference(void* variant);  // 141490600
 extern "C" long long BSScript_Variable_FromString(unsigned int* state, void* const* src);  // 1414906d0
 namespace {
 
@@ -890,7 +890,7 @@ extern "C" char DAT_1433d3ad0[];
 extern "C" char DAT_1433d3ad8[];
 extern "C" char BSScript_Internal_CodeTasklet_GetArrayElement(BSScript__Internal__CodeTasklet*, void*, int, void*);  // 1414d5b60
 extern "C" void ReleaseRefCountedObject_cc9e0(void*);  // 1414cc9e0
-extern "C" void** sub_141490780(void*);
+extern "C" void** BSScript_Variable_AsObjectReference(void*);  // 141490780
 extern "C" void BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 extern "C" void* InputEvent_QUserEvent_7eed0();  // 14017eed0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
@@ -1376,8 +1376,8 @@ void BSScript__Internal__CodeTasklet::OpcodeStrCat(long long* opArgs /* src: GUE
         (unsigned char)this->SerializeArg(&opSrc2.type, (unsigned long long)&val2)) {
         const char* errMsg;  // src: GUESS (medium)
         if (HasType(val1, 2) && HasType(val2, 2)) {
-            char* const* str1 = (char* const*)sub_141490600(&val1);  // src: GUESS (medium)
-            char* const* str2 = (char* const*)sub_141490600(&val2);  // src: GUESS (medium)
+            char* const* str1 = (char* const*)BSScript_Variable_AsStringReference(&val1);  // src: GUESS (medium)
+            char* const* str2 = (char* const*)BSScript_Variable_AsStringReference(&val2);  // src: GUESS (medium)
             unsigned long long len1 = (unsigned int)BSFixedString_length(str1);  // src: GUESS (medium)
             unsigned long long len2 = (unsigned int)BSFixedString_length(str2);  // src: GUESS (medium)
 
@@ -1586,7 +1586,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
         return false;
     }
     if (isState) {
-        Struct_1414d45c0_st* st = (Struct_1414d45c0_st*)sub_141490780(((char*)this->topFrame) + 0x28);  // src: GUESS (medium)
+        Struct_1414d45c0_st* st = (Struct_1414d45c0_st*)BSScript_Variable_AsObjectReference(((char*)this->topFrame) + 0x28);  // src: GUESS (medium)
         if (st->unk00) {
             if (RawType(*src) != 2) {
                 char buf[0x400];  // src: GUESS (low)
@@ -1594,7 +1594,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
                 BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)this->errorLogger, buf, 2);
                 return false;
             }
-            BSFixedString_assign_b11e0((char*)&st->unk00->unk10, sub_141490600(src));
+            BSFixedString_assign_b11e0((char*)&st->unk00->unk10, BSScript_Variable_AsStringReference(src));
         }
     }
     if (!ok || !dst) return ok;
@@ -1617,7 +1617,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
                 } else {
                     Opaque_1414d45c0_obj* obj = (Opaque_1414d45c0_obj*)(((char*)this->topFrame) + 0x28);  // src: GUESS (low)
                     if (BSScript_Variant_IsObjectRef(obj, this->vm) && !BSScript_Variant_IsNoneOrNullObject((unsigned long long*)obj))
-                        BSScript_ObjectTypeInfo_GetNameForVariable(((BSScript__Object*)(*sub_141490780(obj)))->type, &name, idx - 2);
+                        BSScript_ObjectTypeInfo_GetNameForVariable(((BSScript__Object*)(*BSScript_Variable_AsObjectReference(obj)))->type, &name, idx - 2);
                 }
             }
         }
@@ -1693,7 +1693,7 @@ char BSScript__Internal__CodeTasklet::AssignSelfVariable(int* key /* src: GUESS 
         return 0;
     }
     if (bisState) {
-        slot = (s64*)((unsigned* (*)(unsigned* p))sub_141490780)((unsigned*)((long long)this->topFrame + 0x28));
+        slot = (s64*)((unsigned* (*)(unsigned* p))BSScript_Variable_AsObjectReference)((unsigned*)((long long)this->topFrame + 0x28));
         if (*slot) {
             scratch = 2;
             this->CastVariant((unsigned long long*)tmp, (unsigned long long*)&scratch, (unsigned long long*)ctx);
@@ -1707,7 +1707,7 @@ char BSScript__Internal__CodeTasklet::AssignSelfVariable(int* key /* src: GUESS 
                     kindTag = (unsigned)kindOut;
                 }
                 if (kindTag == 2) {
-                    castV = (Opaque_1414d4cc0_castV*)sub_141490600((Variant_1414d4cc0*)tmp);
+                    castV = (Opaque_1414d4cc0_castV*)BSScript_Variable_AsStringReference((Variant_1414d4cc0*)tmp);
                     ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)(*slot + 0x10), (char**)castV);
                 }
             }
@@ -1785,7 +1785,7 @@ struct ObjectReference {  // BSTSmartPointer<BSScript::Object>
 // Nothing if the object isn't of the type.
 __forceinline void CastObject(BSScript__Internal__VirtualMachine* machine, u64* result, const u64* type, void* source) {
     TypeReference wanted(*type);
-    void* const object = ((void* (*)(void*))sub_141490780)(source);
+    void* const object = ((void* (*)(void*))BSScript_Variable_AsObjectReference)(source);
     if (!*(void**)object) return Set(result, *type, 0);
     ObjectReference cast;
     if (machine->CastObject(object, &wanted.type, &cast.object) && cast.object)
@@ -1849,7 +1849,7 @@ unsigned long long* BSScript__Internal__CodeTasklet::CastVariant(
     case kInt:
         switch (sourceKind()) {
         case kString:
-            text = (const char* const*)sub_141490600(source);
+            text = (const char* const*)BSScript_Variable_AsStringReference(source);
             Set(result, kInt, (unsigned)strtol(*text, &end, 10));
             return result;
         case kFloat: Set(result, kInt, (unsigned)(int)BSScript_Internal_VMValue_GetFloat(source, this->vm)); return result;
@@ -1859,7 +1859,7 @@ unsigned long long* BSScript__Internal__CodeTasklet::CastVariant(
     case kFloat:
         switch (sourceKind()) {
         case kString:
-            text = (const char* const*)sub_141490600(source);
+            text = (const char* const*)BSScript_Variable_AsStringReference(source);
             Set(result, kFloat, BitsOf((float)strtod(*text, &end)));
             return result;
         case kInt: Set(result, kFloat, BitsOf((float)BSScript_Variant_GetInt(source, this->vm))); return result;
@@ -1953,7 +1953,7 @@ unsigned long long BSScript__Internal__CodeTasklet::SerializeArg(unsigned* arg /
         } else {
             if ((int)local_res10 == 1) {
                 // static functions have no object state to serialize
-                s64* st = (s64*)((long long* (*)(long long))sub_141490780)(*(long long*)&this->topFrame + 0x28);
+                s64* st = (s64*)((long long* (*)(long long))BSScript_Variable_AsObjectReference)(*(long long*)&this->topFrame + 0x28);
                 if (*st == 0) {
                     ((void (*)(unsigned long long, void*, int, void*, unsigned long long))BSScript_FormatError_9ab10)(*(unsigned long long*)&this->stack,
                                                                                                                       (void*)"Static functions cannot retrieve object state", 2, serrorText, 0x400);
@@ -1970,7 +1970,7 @@ unsigned long long BSScript__Internal__CodeTasklet::SerializeArg(unsigned* arg /
                 return 0;
             if (BSScript_Variant_IsNoneOrNullObject((unsigned long long*)self) != '\0')
                 return 0;
-            s64* mp = (s64*)((long long* (*)(long long))sub_141490780)(self);
+            s64* mp = (s64*)((long long* (*)(long long))BSScript_Variable_AsObjectReference)(self);
             payload = ((unsigned long long)((int)local_res10 - 2) + 3) * 0x10 + *mp;
         }
     L_append:
@@ -2013,7 +2013,7 @@ char BSScript__Internal__CodeTasklet::ResolveVariableTarget(int* operand /* src:
                 return 1;
             }
             if (index == 1) {
-                if (*(long long*)((void* (*)(void* p))sub_141490780)((void*)((Struct_1414d58f0_topFrame*)this->topFrame)->unk28)) {
+                if (*(long long*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)((void*)((Struct_1414d58f0_topFrame*)this->topFrame)->unk28)) {
                     *resolved = 0;
                     *isStateSlot = 1;
                     return 1;
@@ -2027,7 +2027,7 @@ char BSScript__Internal__CodeTasklet::ResolveVariableTarget(int* operand /* src:
                     if (*(unsigned char*)&frameBase->unk28 & 1) slotKind = 0xB;
                 }
                 if (slotKind == 1 && !BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&frameBase->unk28)) {
-                    s64* memberArray = (s64*)((void* (*)(void* p))sub_141490780)((char*)&frameBase->unk28);  // src: GUESS (medium)
+                    s64* memberArray = (s64*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)((char*)&frameBase->unk28);  // src: GUESS (medium)
                     *resolved = *memberArray + 0x10 * ((index - 2) + 3LL);
                     return 1;
                 }
@@ -2116,10 +2116,10 @@ bool BSScript__Internal__CodeTasklet::VariantToBool(unsigned* variant /* src: GU
         }
         unsigned dispatch1 = typeTag - 1;  // src: GUESS (low) (dispatch step)
         if (!dispatch1)
-            return *(unsigned long long*)((unsigned* (*)(unsigned* p))sub_141490780)(variant) != 0;
+            return *(unsigned long long*)((unsigned* (*)(unsigned* p))BSScript_Variable_AsObjectReference)(variant) != 0;
         unsigned dispatch2 = dispatch1 - 1;  // src: GUESS (low) (dispatch step)
         if (!dispatch2) {
-            u64* payload = (u64*)sub_141490600((Variant_1414d5d40*)variant);  // src: GUESS (medium)
+            u64* payload = (u64*)BSScript_Variable_AsStringReference((Variant_1414d5d40*)variant);  // src: GUESS (medium)
             return *payload != *(unsigned long long*)InputEvent_QUserEvent_7eed0();
         }
         unsigned dispatch3 = dispatch2 - 1;  // src: GUESS (low) (dispatch step)

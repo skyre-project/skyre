@@ -42,7 +42,7 @@ struct Struct_14104db50_query {
 static_assert(sizeof(Struct_14104db50_query) == 0x20, "Struct_14104db50_query layout");
 }
 extern "C" HavokCollidableRecord* bhkWorldObject_GetCollidable(bhkRefObject* self);  // 141047b20
-extern "C" void sub_141047ba0(void* self);
+extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
 
 extern "C" int sub_14104db50(Struct_14104db50_owner* owner /* src: GUESS (low) */, Struct_14104db50_query* query /* src: GUESS (low) */) {
     bhkRefObject* refObj = (bhkRefObject*)owner->unk20;  // src: GUESS (medium)
@@ -58,7 +58,7 @@ extern "C" int sub_14104db50(Struct_14104db50_owner* owner /* src: GUESS (low) *
         HavokCollidableRecord* obj = bhkWorldObject_GetCollidable(refObj);  // src: GUESS (medium)
         if (obj)
             obj->collisionFilterInfo = flags ^ (((flags ^ want) & 0x7f) ^ flags);
-        sub_141047ba0(refObj);
+        bhkWorldObject_UpdateCFilter(refObj);
         return masked;
     }
     return masked;

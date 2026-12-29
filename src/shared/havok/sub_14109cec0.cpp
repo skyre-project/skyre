@@ -185,12 +185,12 @@ extern "C" __m128 DAT_1417ed6c0;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1417ed698;
 
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkpRigidBody_setMass(char* a, float b);  // 140b4cdd0
-extern "C" char* sub_140b4d460(char* a);
+extern "C" char* hkpRigidBody_getStoredDynamicMotion(char* a);  // 140b4d460
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
@@ -299,7 +299,7 @@ done_rtti:
     if (!capsule) return;
 
     float scaleFactor = params->unk48;  // src: GUESS (medium)
-    char* scaledCapsule = sub_140b4d460(capsule);  // src: GUESS (low)
+    char* scaledCapsule = hkpRigidBody_getStoredDynamicMotion(capsule);  // src: GUESS (low)
     Opaque_14109cec0_capsuleAlt* capsuleAlt = (Opaque_14109cec0_capsuleAlt*)shape->field10;  // src: GUESS (low)
     if (scaledCapsule) {
         (*(void (**)(char*, float))(*(char**)scaledCapsule + 0x18))(scaledCapsule, scaleFactor);
@@ -557,7 +557,7 @@ done_rtti:
             }
 
             BSTArrayBase_ClearAndDeallocate(tmp.sub2);
-            sub_14020ade0(tmp.sub1);
+            NiCloningProcess_TableType_NiObject_NiObject_dtor(tmp.sub1);
             elemIdx = 0;
         }
         loopIdx = prevIdx + 1;

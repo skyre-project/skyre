@@ -28,7 +28,7 @@ extern "C" char* hkDataObject_ctor_5b100(char* a, char* b);  // 140c5b100
 extern "C" void hkDataArray_getSize(char* a);  // 140c5b160
 extern "C" void sub_140c5b180(char* a);
 extern "C" void hkDataClass_dtor();  // 140c5b3e0
-extern "C" char* sub_140c5b120(char* a);
+extern "C" char* hkDataArray_dtor(char* a);  // 140c5b120
 extern "C" void hkDataWorldCloner_copyArray(void* a, char* b, char* c, int d);  // 140cbdcf0
 extern "C" long long CopyValue_bed30(void* a1, char* a2, char* a3);  // 140cbed30
 
@@ -48,8 +48,8 @@ extern "C" long long sub_140cbe2c0(Opaque_140cbe2c0_a1* a1, char* object /* src:
         ((void (*)(char*))hkDataClass_dtor)((char*)&v21);
         ((void (*)(char*, int))sub_140c5b180)((char*)&arrayHandle, memberInfo->unk20);
         hkDataWorldCloner_copyArray(a1, (char*)&arrayHandle, (char*)&v20, memberInfo->unk20);
-        sub_140c5b120((char*)&arrayHandle);
-        return (long long)sub_140c5b120((char*)&v20);
+        hkDataArray_dtor((char*)&arrayHandle);
+        return (long long)hkDataArray_dtor((char*)&v20);
     } else if (flags & 0x10) {
         char* r9 = (char*)hkDataObject_at_5ad80((void**)sourceObject, (long long)&v21, memberInfo->unk00);
         hkDataObject_Value_asArray(r9, (char*)&arrayHandle);
@@ -62,8 +62,8 @@ extern "C" long long sub_140cbe2c0(Opaque_140cbe2c0_a1* a1, char* object /* src:
         ((void (*)(char*, int))sub_140c5b180)((char*)&v20, t1);
         int t2 = ((int (*)(char*))hkDataArray_getSize)((char*)&arrayHandle);
         hkDataWorldCloner_copyArray(a1, (char*)&v20, (char*)&arrayHandle, t2);
-        sub_140c5b120((char*)&v20);
-        return (long long)sub_140c5b120((char*)&arrayHandle);
+        hkDataArray_dtor((char*)&v20);
+        return (long long)hkDataArray_dtor((char*)&arrayHandle);
     } else {
         hkDataObject_at_5ad50((void**)object, (long long)&v21, memberInfo->unk00);
         v20 = v21;

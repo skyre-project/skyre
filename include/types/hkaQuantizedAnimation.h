@@ -56,8 +56,8 @@ struct hkaQuantizedAnimation : public hkaAnimation {
     hkaSkeleton* skeleton;                    // 50  // src: HAVOK_SDK (type)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_140bfe6a0(char* binding /* name src: FO4_PDB */, char* skeleton /* name src: FO4_PDB */, void* a4__p); // sub_140bfe6a0
-    SKD_METHOD char* sub_140bfeaf0(char* binding /* name src: FO4_PDB */, long long skeleton /* name src: FO4_PDB */, char* transformParamsPerTrack /* name src: FO4_PDB */, char* floatParamsPerTrack /* name src: FO4_PDB */); // sub_140bfeaf0
+    SKD_METHOD char* ctor(char* binding /* name src: FO4_PDB */, char* skeleton /* name src: FO4_PDB */, void* a4__p); // sub_140bfe6a0
+    SKD_METHOD char* ctor_feaf0(char* binding /* name src: FO4_PDB */, long long skeleton /* name src: FO4_PDB */, char* transformParamsPerTrack /* name src: FO4_PDB */, char* floatParamsPerTrack /* name src: FO4_PDB */); // sub_140bfeaf0
     static SKD_METHOD void swizzleEndian16(unsigned char* buf, int count); // sub_140bfee70
     static SKD_METHOD void swizzleEndian32(unsigned char* p, int count); // sub_140bfeeb0
     static SKD_METHOD void sampleFullPose(void* a1__p, void* a2__p, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, float a8, char a9, float a10); // sub_140c4bb00

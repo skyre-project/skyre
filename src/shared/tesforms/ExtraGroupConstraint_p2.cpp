@@ -67,7 +67,7 @@ extern "C" void bhkUtilFunctions_ScaleDynamicMass(void*, float);  // 141053300
 extern "C" long long Actor_GetCollisionFilter(void*, void*);  // 140690be0
 extern "C" long long* Actor_GetCharController(long long* actor);  // 140675310
 extern "C" long long bhkWorldObject_GetCollidable(long long);  // 141047b20
-extern "C" void sub_141047ba0(long long);
+extern "C" void bhkWorldObject_UpdateCFilter(long long);  // 141047ba0
 extern "C" void bhkUtilFunctions_SetLayerAndGroup(void*, int, unsigned);  // 1410532a0
 extern "C" char DAT_143337678[];
 // Temp key object: built by sub_140eb1040, torn down by sub_140eb1100 on scope exit
@@ -189,7 +189,7 @@ void ExtraGroupConstraint::ConfigureConstraint(TESObjectREFR* rec /* src: GUESS 
                 HavokCollidableRecord* hkObj = (HavokCollidableRecord*)bhkWorldObject_GetCollidable((long long)node);  // src: GUESS (low)
                 if (hkObj != 0)
                     hkObj->collisionFilterInfo = groupId << 0x10 | (ownGroup & 0xffff);
-                sub_141047ba0((long long)node);
+                bhkWorldObject_UpdateCFilter((long long)node);
             }
         }
 

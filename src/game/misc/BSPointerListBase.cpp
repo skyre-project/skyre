@@ -41,7 +41,7 @@ BSPointerListBase* BSPointerListBase::DeletingDtor_TriggerEvent(unsigned int fla
 
 // sub_140408fc0  name: AllocateMemoryManagerBlock0x18  // src: GUESS (confidence: medium) (lazy-inits MemoryManager once-guard, then allocates a fixed 0x18-byte block via sub_140cde250)
 // sub_140408fc0: lazy-init MemoryManager singleton guard, then allocate 0x18 bytes (tail call).
-void* BSPointerListBase::sub_140408fc0() {
+void* BSPointerListBase::AllocateMemoryManagerBlock0x18() {
     SKD_FN(140408fc0);
     if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);

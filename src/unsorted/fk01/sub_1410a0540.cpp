@@ -7,7 +7,7 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" void sub_140b63bc0(void* a1, void* a2);
+extern "C" void hkpConstraintInstance_removeConstraintListener(void* a1, void* a2);  // 140b63bc0
 extern "C" long long hkpEaseConstraintsAction_dtor_41450(char* a1);  // 140c41450
 extern "C" void crt_global_delete(__int64 aw1);  // 141177a80
 
@@ -79,7 +79,7 @@ struct SafeEaseConstraintsAction : BaseAction, ConstraintListener {
                 idx = -1;
             }
             if (idx != -1) {
-                sub_140b63bc0(entities[i], listener);
+                hkpConstraintInstance_removeConstraintListener(entities[i], listener);
             }
         }
     }

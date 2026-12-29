@@ -5,7 +5,7 @@
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" int sub_140555f30(void* visitor, void* entry);
+extern "C" int RagdollSystemUtils_HasRagdollFunctor_call(void* visitor, void* entry);  // 140555f30
 
 // sub_1405dac30  name: BSAnimationGraphManager::ForEachGraph  // src: GUESS (confidence: medium) (self typed BSAnimationGraphManager; takes updateLock, walks graphs array calling visitor per entry)
 // sub_1405dac30 -- under the recursive lock at this+0xa0 (alloc tag 0x3a), visit the pointer array at this+0x40
@@ -22,7 +22,7 @@ void BSAnimationGraphManager::ForEachGraph(void* visitor) {
     unsigned r = 1;
     for (unsigned i = 0; i < this->graphs.size && r == 1; ++i) {
         void** data = ((int)this->graphs.capacity < 0) ? (void**)(&this->graphs.data) : (void**)this->graphs.data;
-        r = sub_140555f30(visitor, &data[i]);
+        r = RagdollSystemUtils_HasRagdollFunctor_call(visitor, &data[i]);
     }
     _mm_lfence();
     if (lock[0] == GetCurrentThreadId()) {

@@ -12,7 +12,7 @@ extern "C" bool sub_141295990(const char* text);  // it begins with "V2"
 extern "C" bool BSPlatform_BSBNETFile_IsComplete(const char* text);  // 141295800: it has all its parts
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_ctor(MarketplaceDownload* self);  // 141293b10: constructor
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_dtor(MarketplaceDownload* self);  // 141293e60: destructor
-extern "C" void sub_141295180(MarketplaceDownload* self, const char* text);  // reads the description
+extern "C" void ParseDelimitedRecord_95180(MarketplaceDownload* self, const char* text);  // 141295180: reads the description
 extern "C" unsigned long long BSBNETFile_DownloadFile(MarketplaceDownload* self, Target* target, msvc::Function* onResult);  // 141295360: starts it
 
 extern "C" BNetResult sub_1412928a0(const char* text, Target* target) {
@@ -20,7 +20,7 @@ extern "C" BNetResult sub_1412928a0(const char* text, Target* target) {
     if (sub_141295990(text) && BSPlatform_BSBNETFile_IsComplete(text)) {
         MarketplaceDownload download;
         BSPlatform_BSBNETFile_marketplaceDownload_ctor(&download);
-        sub_141295180(&download, text);
+        ParseDelimitedRecord_95180(&download, text);
         StoreResultFunction storeResult(DAT_141ad3f08, &result);
         BSPlatform_BSAsyncRequestMap_Wait(BSBNETFile_DownloadFile(&download, target, &storeResult));
         BSPlatform_BSBNETFile_marketplaceDownload_dtor(&download);

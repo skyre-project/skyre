@@ -4,18 +4,18 @@
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" char* sub_140f062f0(char* input /* src: GUESS (low) */);
-extern "C" void NiStaticDataManager_SetRootLibrary(void* a, void* b);
-extern "C" void NiMainSDM_Init();
-extern "C" void NiMainSDM_Shutdown();
+extern "C" char* NiMainSDM_ctor(char* input /* src: GUESS (low) */);  // 140f062f0
+extern "C" void NiStaticDataManager_SetRootLibrary(void* a, void* b);  // 140eaec20
+extern "C" void NiMainSDM_Init();  // 140f06330
+extern "C" void NiMainSDM_Shutdown();  // 140f06770
 extern "C" unsigned int DAT_14331d9a0;
-extern "C" long long NiTPointerMap_RemoveAt(const void* className);
-extern "C" void ShutdownDefaultAlphaProperty(void);
-extern "C" void NiFogProperty_SDMShutdown(void);
+extern "C" long long NiTPointerMap_RemoveAt(const void* className);  // 140ee5690
+extern "C" void ShutdownDefaultAlphaProperty(void);  // 140ef2ba0
+extern "C" void NiFogProperty_SDMShutdown(void);  // 140f11e50
 extern "C" void sub_140f12c90(void);
-extern "C" void NiShadeProperty_SDMShutdown(void);
-extern "C" void NiStream_SDMShutdown(void);
-extern "C" void NiPoint3_SDMShutdown(void);
+extern "C" void NiShadeProperty_SDMShutdown(void);  // 140f0efc0
+extern "C" void NiStream_SDMShutdown(void);  // 140ee5930
+extern "C" void NiPoint3_SDMShutdown(void);  // 140f059b0
 extern "C" long long sub_140f1a900(void);
 extern "C" char DAT_14331d990;
 extern "C" void* DAT_14331dc28;

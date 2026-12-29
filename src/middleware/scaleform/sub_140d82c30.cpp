@@ -57,9 +57,9 @@ struct VisitedNames {  // which file names there were already
 extern "C" int GString_CompareNoCase(const char* first, const char* second);  // 140cfe2f0: compares without regard to upper and lower case
 extern "C" PlaceInTable* BSTCaseInsensitiveStringMap_FindIndex(gfx::HashTable** table, PlaceInTable* result, const gfx::String* key);  // 140d7f4b0: Find
 extern "C" void GHashSetBase_GHashNode_GString_bool_add(gfx::HashTable** table, void* heapOwner, const gfx::StringAndValue<bool>* item, size_t hash);  // 140d7a800: Add
-extern "C" void sub_140d7bd60(gfx::HashTable** table);  // Clear
+extern "C" void GHashSetBase_dtor_7bd60(gfx::HashTable** table);  // 140d7bd60: Clear
 
-__forceinline VisitedNames::~VisitedNames() { sub_140d7bd60(&table); }
+__forceinline VisitedNames::~VisitedNames() { GHashSetBase_dtor_7bd60(&table); }
 
 static __forceinline PlaceInTable FindName(gfx::HashTable** table, const gfx::String* name) {
     if (!*table)

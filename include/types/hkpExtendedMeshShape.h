@@ -69,7 +69,7 @@ struct hkpExtendedMeshShape : public hkpShapeCollection {
     unsigned char _pad_144[0xC];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_140c56dc0(float radius, int numBitsForSubpartIndex); // sub_140c56dc0
+    SKD_METHOD char* ctor(float radius, int numBitsForSubpartIndex); // sub_140c56dc0
     SKD_METHOD void setWeldingInfo(int key, short weldingInfo); // sub_140c57830
     SKD_METHOD void initWeldingInfo(int a2);            // sub_140c57980
     SKD_METHOD int calcSizeForSpu_140c58580(void* a2);  // sub_140c58580

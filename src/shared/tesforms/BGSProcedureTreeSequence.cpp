@@ -75,7 +75,7 @@ extern "C" char* ConditionCheckParams_ctor(char* a);  // 1404a6630
 extern "C" void ConditionCheckParams_InitFromForm(char* self, char* form);  // 1404a6710
 extern "C" bool TESCondition_IsTrue_a6e70(void* a1, void* a2);  // 1404a6e70
 extern "C" void AIProcess_SetSandboxLocation(char* a, char* b);  // 1406f2230
-extern "C" char* sub_1407220d0(void* a);
+extern "C" char* AIProcess_GetActorPackage(void* a);  // 1407220d0
 namespace {
 struct StepArgs {
     void* unk00;
@@ -107,7 +107,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
     Struct_14048b360_state* state = (Struct_14048b360_state*)arContext[1];  // src: GUESS (medium)
     BGSProcedureTreeProcedure* node = nullptr;  // src: GUESS (medium)
     u64 actor = **arContext;  // src: GUESS (medium)
-    PackageProcedureNodeState* pkgInfo = (PackageProcedureNodeState*)sub_1407220d0(((Struct_14048b360_actor*)actor)->unkF8);  // src: GUESS (low)
+    PackageProcedureNodeState* pkgInfo = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048b360_actor*)actor)->unkF8);  // src: GUESS (low)
     u64 pkgSub = pkgInfo ? (u64)pkgInfo->package : 0;  // src: GUESS (low)
 
     if ((u64)state->execState != 0 && ((Struct_14048b360_arContext*)(*arContext))->unk21 == 0) {
@@ -176,7 +176,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
     stepArgs.unk12 = c40;
     ((void (*)(char*, StepArgs*))(*(const IProcedureTreeItem_vtbl**)node)->Process)((char*)node, &stepArgs);
 
-    PackageProcedureNodeState* pkgInfoAfter = (PackageProcedureNodeState*)sub_1407220d0(((Struct_14048b360_arContext_b*)(**arContext))->unkF8);  // src: GUESS (low)
+    PackageProcedureNodeState* pkgInfoAfter = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048b360_arContext_b*)(**arContext))->unkF8);  // src: GUESS (low)
     u64 pkgSubAfter = pkgInfoAfter ? (u64)pkgInfoAfter->package : 0;  // src: GUESS (low)
 
     if (pkgInfoAfter == pkgInfo && pkgSubAfter == pkgSub && (uint8_t)stepArgs.unk10 != 0) {

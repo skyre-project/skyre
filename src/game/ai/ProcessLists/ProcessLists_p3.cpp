@@ -55,7 +55,7 @@ struct Struct_14077a790_keyArray {
 };
 static_assert(sizeof(Struct_14077a790_keyArray) == 0x18, "Struct_14077a790_keyArray layout");
 }
-extern "C" bool sub_14018ff80(void*, void*);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" void BSTArray_uint_Push(void*, void*);  // 14078bb20
 extern "C" char DAT_143245560[];
 namespace {
@@ -97,7 +97,7 @@ void ProcessLists::AddReferenceUnique(unsigned* key /* src: GUESS (medium) */, i
     u64 i = 0;  // src: GUESS (medium)
     RefGuard g(0);  // src: GUESS (medium)
     // resolve the key handle to a smart pointer before scanning the slot
-    sub_14018ff80(key, &g.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(key, &g.p);
     if (g.p) {
         Struct_14077a790_keyArray* keyArray = (Struct_14077a790_keyArray*)((char**)(&this->allProcesses[0]))[(long long)idx];  // src: GUESS (medium)
         int foundIdx = -1;  // src: GUESS (medium)

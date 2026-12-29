@@ -31,7 +31,7 @@ __forceinline void SetLowByte(float* slot, unsigned char value) {
 }  // namespace
 
 extern "C" bool hkbContext_IsNodeActive(void* context, void* key);  // 140acaf10
-extern "C" void sub_140b29ef0(void* effect, float* outLow, float* outHigh);
+extern "C" void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(void* effect, float* outLow, float* outHigh);  // 140b29ef0
 
 extern "C" unsigned long long sub_140b1c8a0(hkbGeneratorTransitionEffect* effect /* src: GUESS (high) */,
                                             Struct_140b1c8a0_context* context /* src: GUESS (high) */) {
@@ -53,7 +53,7 @@ extern "C" unsigned long long sub_140b1c8a0(hkbGeneratorTransitionEffect* effect
 
     float low;
     float high;
-    sub_140b29ef0(effect, &low, &high);
+    hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(effect, &low, &high);
 
     unsigned char candidate = 0;
     if (effect->timeInTransition >= low) {

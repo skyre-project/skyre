@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 struct BSScript__Stack;
 extern "C" void* DAT_1433d3750;
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 
 extern "C" TESFaction* sub_140a0dde0(BSScript__StackFrame* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned slot /* src: GUESS (low) */) {
@@ -25,14 +25,14 @@ extern "C" TESFaction* sub_140a0dde0(BSScript__StackFrame* self /* src: GUESS (m
             typeTag = 0xB;
     }
     if (typeTag == 1) {
-        BSScript__Object* objPtr = (BSScript__Object*)(*(void**)sub_141490780(var));  // src: GUESS (medium)
+        BSScript__Object* objPtr = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(var));  // src: GUESS (medium)
         if (objPtr) {
             SkyrimScript__HandlePolicy* global = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
             char* globalVtbl = *(char**)global;  // src: GUESS (medium)
             void* handle = objPtr->GetHandle();  // src: GUESS (medium)
             // vtable slot +8 on the global object: test handle against tag 0xB
             if (((bool (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)globalVtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0xB, handle)) {
-                BSScript__Object* objPtr2 = (BSScript__Object*)(*(void**)sub_141490780(var));  // src: GUESS (medium)
+                BSScript__Object* objPtr2 = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(var));  // src: GUESS (medium)
                 if (objPtr2) {
                     void* handle2 = objPtr2->GetHandle();  // src: GUESS (medium)
                     SkyrimScript__HandlePolicy* global2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)

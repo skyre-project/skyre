@@ -292,11 +292,11 @@ struct TESForm : public BaseFormComponent {
     SKD_METHOD char IsExitingInstant_Condition(Opaque_14033dcf0_context* context /* src: GUESS (low) */, Opaque_14033dcf0_extra* extra /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */); // sub_14033dcf0
     SKD_METHOD int ClearReferenceLists();               // sub_140382a60
     SKD_METHOD char* GetImageSpace(unsigned idx /* src: GUESS (high) time-of-day slot index */); // sub_140419c30
-    SKD_METHOD long long sub_14043d430(long long arg2 /* src: GUESS (low) */); // sub_14043d430
-    SKD_METHOD bool sub_140447270(Actor* other);        // sub_140447270
-    SKD_METHOD bool sub_140559d00(Struct_140559d00* outPtr /* src: GUESS (medium) */); // sub_140559d00
+    SKD_METHOD long long UpdateBodyTintOnActor(long long arg2 /* src: GUESS (low) */); // sub_14043d430
+    SKD_METHOD bool CheckSuspicionsVsForm(Actor* other);        // sub_140447270
+    SKD_METHOD bool FormToSoundDescriptor(Struct_140559d00* outPtr /* src: GUESS (medium) */); // sub_140559d00
     SKD_METHOD void UpdateMuzzleFlash(Projectile* projectile /* src: GUESS (medium) */); // sub_1407f6360
-    SKD_METHOD void* sub_140973930(int slot /* src: GUESS (medium) */, int byteValue /* src: GUESS (medium) */, int wantedIndex /* src: GUESS (medium) */); // sub_140973930
+    SKD_METHOD void* RaceSexMenu_FindNthEntryByByte(int slot /* src: GUESS (medium) */, int byteValue /* src: GUESS (medium) */, int wantedIndex /* src: GUESS (medium) */); // sub_140973930
     SKD_METHOD void AddItem(TESObjectMISC* form /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, unsigned char applyFlag /* src: GUESS (low) */, unsigned logArg /* src: GUESS (low) */, void* logObj /* src: GUESS (low) */); // sub_140a56220
     SKD_METHOD void RemoveItem(TESObjectMISC* miscItem /* src: GUESS (medium) */, unsigned int itemCount /* src: GUESS (medium) */, bool silent /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */, void* vm__p); // sub_140a5db60
     SKD_METHOD void RemoveFromDataStructures(bool force /* src: GUESS (medium) */); // sub_1401e5d60

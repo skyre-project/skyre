@@ -9,7 +9,7 @@ using bc7::EncodeParams;
 extern "C" float OptimizeRGBA(const ColorF* colors, ColorF* a, ColorF* b, size_t steps, size_t pixelCount, const size_t* pixels);  // 141046050: OptimizeRGBA
 extern "C" float OptimizeRGB_44bf0(const ColorF* colors, ColorF* a, ColorF* b, size_t steps, size_t pixelCount, const size_t* pixels);  // 141044bf0: OptimizeRGB
 extern "C" void BC7_InterpolateRGB(const Color8* a, const Color8* b, size_t index, size_t indexBits, Color8* mixed);  // 141044ae0: LDRColorA::InterpolateRGB
-extern "C" float sub_141044190(const Color8* pixel, const Color8* palette, uint8_t indexBits, uint8_t secondIndexBits, size_t* index, size_t* secondIndex);  // the error
+extern "C" float DirectX_ComputeError(const Color8* pixel, const Color8* palette, uint8_t indexBits, uint8_t secondIndexBits, size_t* index, size_t* secondIndex);  // 141044190: the error
 
 namespace {
 __forceinline Color8 ToBytes(const ColorF& color) {
@@ -75,6 +75,6 @@ extern "C" float sub_1410431e0(EncodeParams* params, size_t shape, size_t indexM
         }
     }
     float error = 0.0f;
-    for (size_t i = 0; i < 16; ++i) error += sub_141044190(&params->pixels[i], palettes[regions[i]], colorBits, alphaBits, nullptr, nullptr);
+    for (size_t i = 0; i < 16; ++i) error += DirectX_ComputeError(&params->pixels[i], palettes[regions[i]], colorBits, alphaBits, nullptr, nullptr);
     return error;
 }

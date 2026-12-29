@@ -17,7 +17,7 @@ struct Actor;
 // Opaque_1405e8b80_dummy: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405e8b80_dummy;
 
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" void sub_1405ea380(void* a1, void* a2, unsigned a3);
 extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
 extern "C" void BSSoundHandle_SetSoundCategory(void* p, void* q, unsigned short s);  // 140cc9790
@@ -126,7 +126,7 @@ extern "C" void sub_1405e8b80() {
             do {
                 int prevCount = activeCount;  // src: GUESS (high) (count before this ref)
                 RefGuard ref;  // src: GUESS (high) (scoped ref holder)
-                sub_14018ff80(entry, &ref.p);
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80(entry, &ref.p);
                 TESObjectREFR* refr = (TESObjectREFR*)(ref.p);  // src: GUESS (medium) (resolved reference object)
                 if (refr && !Actor_IsInDialoguewithPlayer((Actor*)refr)) {
                     float dz = listenerPos[2] - refr->data.location.z;

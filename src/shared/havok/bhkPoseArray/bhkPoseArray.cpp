@@ -71,7 +71,7 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 struct BSStringPool__Entry;
-extern "C" bool sub_140ce0d50(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void BSFixedString_Release(BSStringPool__Entry* str);  // 140eb1100
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" long long sub_141094f30(NiStream* a1, __m128* a2);
@@ -178,14 +178,14 @@ struct TagScope_1410c3310 {
 namespace {
 struct MemoryManager_1410c33d0;
 }
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager_1410c33d0* self, void* p, bool aligned);
-extern "C" void MemoryManager_OneTimeInit(MemoryManager_1410c33d0* self, void* once);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* p);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" void BSTArrayHeapAllocator_dtor(void* p);
-extern "C" void operator_delete_sized(void* p, unsigned long long size);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void operator_delete_array_sized(void* p, unsigned long long size);
+extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager_1410c33d0* self, void* p, bool aligned);  // 140cde6a0
+extern "C" void MemoryManager_OneTimeInit(MemoryManager_1410c33d0* self, void* once);  // 140cde810
+extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_array_sized(void* p, unsigned long long size);  // 1415a7f50
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_141a91df8[];
 extern "C" volatile long DAT_14331c620;
@@ -303,7 +303,7 @@ void bhkPoseArray::Load(NiStream* a2) {
         unsigned want = tmp1;  // src: GUESS (medium)
         unsigned curSize;  // src: GUESS (low)
         unsigned curCap;  // src: GUESS (low)
-        if (!want || (curSize = v22->unk10, want == curSize) || (curCap = v22->unk08, want <= curCap) || (curCap ? sub_140ce0d50((void**)v22, want, curSize, 0, 0, 0x30) : BSTArrayHeapAllocator_Allocate((void**)v22, want, 0x30))) {
+        if (!want || (curSize = v22->unk10, want == curSize) || (curCap = v22->unk08, want <= curCap) || (curCap ? BSTArrayHeapAllocator_Reallocate((void**)v22, want, curSize, 0, 0, 0x30) : BSTArrayHeapAllocator_Allocate((void**)v22, want, 0x30))) {
             v22->unk10 = want;
         }
 

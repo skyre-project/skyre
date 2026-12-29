@@ -17,7 +17,7 @@ struct Variant {
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag);
-extern "C" void* sub_141490600(void* v);
+extern "C" void* BSScript_Variable_AsStringReference(void* v);  // 141490600
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* frame);  // 14149e7f0
@@ -69,7 +69,7 @@ bool NativeFunction10::MarshallAndDispatch(unsigned int, void* vm /* src: GUESS 
     void* arg1;  // src: GUESS (medium)
     if (frame->size > 1u) {
         Variant* stackVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, frameOffset);  // src: GUESS (medium)
-        arg1 = sub_141490600(stackVal);
+        arg1 = BSScript_Variable_AsStringReference(stackVal);
     } else {
         arg1 = InputEvent_QUserEvent_7eed0();
     }
@@ -79,7 +79,7 @@ bool NativeFunction10::MarshallAndDispatch(unsigned int, void* vm /* src: GUESS 
     void* arg3;  // src: GUESS (medium)
     if (frame->size > 3u) {
         Variant* stackVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)3, frameOffset);  // src: GUESS (medium)
-        arg3 = sub_141490600(stackVal);
+        arg3 = BSScript_Variable_AsStringReference(stackVal);
     } else {
         arg3 = InputEvent_QUserEvent_7eed0();
     }

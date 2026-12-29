@@ -367,7 +367,7 @@ unsigned* TESObjectREFR_GetHandle_f60c0(char* ref, unsigned* out);
 bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);
 char* BGSDefaultObjectManager_func();
 void* ActionInput_ctor(char* self, int a2, char* actor, char* action, char* target);
-char* sub_14023fea0(char* self);
+char* ActionOutput_ctor(char* self);
 unsigned char TESActionData_Process(char* action);
 unsigned char BSPhysicsHitHandler_Remove(char* a1, char* a2);
 bool AIProcess_GetRagdollPenetrationUtil(char* ai, char** out);
@@ -442,7 +442,7 @@ float* AIProcess_GetDeathForceDirection(char* ai);
 // libm sincosf: x in xmm0 -> {sin, cos}; the audit sees xmm2 read (scratch), passed as 0.
 __m128 sincosf_a8050(float x, float x1, float x2);
 void NiPoint3_Unitize(float* p);
-long long sub_140404e40(char* obj, float* v, bool flag);
+long long TESHavokUtilities_AddVelocity(char* obj, float* v, bool flag);
 void ExtraDataList_RemovePlayerCrimeListExtra(char* list, char* self, long long p3, long long p4);
 void AIProcess_FinishCurrentShout(char* ai, char flag, char b);
 void AIProcess_SetHigh_BreathTimer(char* ai, float f);
@@ -502,7 +502,7 @@ struct alignas(16) ActionData {
 
 inline void actionCtor(ActionData& a, char* actor, char* action, char* target) {
     ActionInput_ctor(a.b, 2, actor, action, target);
-    sub_14023fea0(a.b + 0x28);
+    ActionOutput_ctor(a.b + 0x28);
 }
 
 inline void actionDtor(ActionData& a) {
@@ -1156,7 +1156,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         imp[0] = x * s;
         imp[1] = y * s;
         imp[2] = z * s;
-        sub_140404e40((char*)root3D, imp, false);
+        TESHavokUtilities_AddVelocity((char*)root3D, imp, false);
         ((VoidIntFn)((const Actor_vtbl*)(vt((char*)self)))->AddChange)((char*)self, 4);
     }
     }

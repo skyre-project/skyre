@@ -39,7 +39,7 @@ struct hkaMirroredSkeleton : public hkReferencedObject {
     unsigned char annotationNameMap[0x18];             // 38
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long sub_140bfc170(void* a2, float a3); // sub_140bfc170
+    SKD_METHOD long long setAllBoneInvariantsFromReferencePose(void* a2, float a3); // sub_140bfc170
     SKD_METHOD void* mirrorExtractedMotion(void* a2__p); // sub_140bfbf60
     SKD_METHOD void* getBoneInvariant(int a2);          // sub_140bfc670
     SKD_METHOD uint16_t getBonePair(int16_t a2);        // sub_140bfc700

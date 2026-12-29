@@ -716,7 +716,7 @@ extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" unsigned sub_1403a3000(BGSRefAlias* a1);
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" void TESCondition_Load(char* a1, TESFile* a2);  // 1404a6870
-extern "C" char* sub_1401e0610(char* a1, unsigned long long* a2);
+extern "C" char* TESContainer_AddObject(char* a1, unsigned long long* a2);  // 1401e0610
 extern "C" void* memset(void* p, int c, unsigned long long n);
 namespace {
 struct AllocFn {
@@ -1081,7 +1081,7 @@ bool BGSRefAlias::Load(TESFile* mod) {
                     ((unsigned*)&v82)[0] = _byteswap_ulong(((unsigned*)&v82)[0]);
                     ((unsigned*)&v82)[1] = _byteswap_ulong(((unsigned*)&v82)[1]);
                 }
-                BGSRefAlias_Load_plastloaded = sub_1401e0610(refList, &v82);
+                BGSRefAlias_Load_plastloaded = TESContainer_AddObject(refList, &v82);
             } else if (t2 == 0x54434F43u) {
                 unsigned cnt = ReadU32((char*)mod);
                 if (cnt) {

@@ -27,7 +27,7 @@ CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry* CraftingSubMenus__Ench
 
 // sub_1409237e0  name: CraftingSubMenus::EnchantConstructMenu::EnchantmentEntry::InitDisplayDataImpl  // src: LE_MAP (?InitDisplayDataImpl@EnchantmentEntry@EnchantConstructMenu@CraftingSubMenus@@UAEXAAVGFxValue@@@Z, matched by vtable slot 0x4 of CraftingSubMenus::EnchantConstructMenu::EnchantmentEntry)
 // sub_1409237e0: vtable query on a1, sub_140cf8350 lookup of "text" into a local slot; if bit 6 of the slot flags is set, release via sub_140cf6890.
-__int64 CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry::sub_1409237e0(Struct_1409237e0* ctx /* src: GUESS (low) */) {
+__int64 CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry::InitDisplayDataImpl_237e0(Struct_1409237e0* ctx /* src: GUESS (low) */) {
     SKD_FN(1409237e0);
     struct Slot {
         void* data;  // src: GUESS (low)

@@ -241,14 +241,14 @@ struct Struct_140877980_base {
 static_assert(sizeof(Struct_140877980_base) == 0x8, "Struct_140877980_base layout");
 }
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" void sub_140875cb0(void* self, BGSLoadGameBuffer* stream);
 struct BGSSaveGameBuffer;
 struct CombatTargetSaveRecord;
 struct VObj;
-extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
-extern "C" void CombatBehaviorContextAcquireWeapon_SaveGame(CombatTargetSaveRecord* self, BGSSaveGameBuffer* stream);
+extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
+extern "C" void CombatBehaviorContextAcquireWeapon_SaveGame(CombatTargetSaveRecord* self, BGSSaveGameBuffer* stream);  // 140875bf0
 
 // sub_140877130  name: CombatBehaviorAcquireItem::Enter  // src: LE_MAP (?Enter@CombatBehaviorAcquireItem@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Reconstruct sub_140877130: resolves actor and target handle refs, starts combat package or updates state.
@@ -515,7 +515,7 @@ void CombatBehaviorAcquireItem::Update() {
 void CombatBehaviorAcquireItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140877980);
     char* base /* src: GUESS (medium) byte view of self for offset access */ = (char*)this;
-    CombatProjectileAimController* newObj = sub_140855090(apLoadGameBuffer);  // src: GUESS (medium) new object returned by stream lookup
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(apLoadGameBuffer);  // src: GUESS (medium) new object returned by stream lookup
     NiRefObject* oldObj = (NiRefObject*)*(volatile long**)base;  // src: GUESS (medium) previously held refcounted object
     if (*(void**)base != (void*)newObj) {
         if (newObj)

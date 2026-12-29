@@ -8,7 +8,7 @@
 struct EventSource;
 extern "C" char DAT_1417f3e88[];
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void) throw(...);  // 141598ef0
-extern "C" void sub_1401b5440(void* self, void* sink);
+extern "C" void BSTEventSource_AddEventSink(void* self, void* sink);  // 1401b5440
 extern "C" char DAT_1417f3e70[];
 extern "C" void BSTEventSource_RemoveEventSink_b5f10(void* self, void* sink) throw(...);  // 1401b5f10
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -24,7 +24,7 @@ TES__SystemEventAdapter* TES__SystemEventAdapter::SystemEventAdapter_1401abb50()
         this->unk08 = 0;
         BSWin32SystemUtility* sys = BSWin32SystemUtility_func();  // src: GUESS (high) (return type from prototype)
         // register with the event source embedded at sys->sinks
-        sub_1401b5440(&sys->sinks, this);
+        BSTEventSource_AddEventSink(&sys->sinks, this);
     } catch (...) {
         throw;
     }

@@ -99,7 +99,7 @@ extern "C" char Actor_SetPathfindingGoalAndAngle_a5960(Actor*, float*, TESObject
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" int sub_140779d70(int);
 extern "C" char Actor_IsPathing(Actor*);  // 1406a6980
-extern "C" void* sub_1407220d0(AIProcess*);
+extern "C" void* AIProcess_GetActorPackage(AIProcess*);  // 1407220d0
 extern "C" void ActorState_DoSetMoveMode(ActorState*, unsigned);  // 1406e1490
 extern "C" char Actor_IsTargetable(Actor*);  // 1403ccaa0
 extern "C" void Actor_ResetAIProcessFlags(Actor*);  // 140692580
@@ -666,7 +666,7 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
     }
     moved:
         if (!Actor_IsPathingComplete(actor)) {
-            PackageProcedureNodeState* cp = (PackageProcedureNodeState*)sub_1407220d0(this);
+            PackageProcedureNodeState* cp = (PackageProcedureNodeState*)AIProcess_GetActorPackage(this);
             if (BIT(actor->actorState2.weaponState, 1) || BIT((*(unsigned*)&cp->stateId), 13) || VC<0x718, char>(actor) ||
                 (pkg->packData.packType) == 0x15)
                 ActorState_DoSetMoveMode(&static_cast<ActorState&>(*actor), 0x80);

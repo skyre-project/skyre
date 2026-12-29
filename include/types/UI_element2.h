@@ -50,7 +50,7 @@ struct UI_element2 : public UI_element {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char PointQuery(float* point /* src: GUESS (high) */, Struct_14160a850* hitRecord /* src: GUESS (medium) */); // sub_14160a850
-    SKD_METHOD long long sub_14160aa90(float deltaTime /* src: GUESS (low) */); // sub_14160aa90
+    SKD_METHOD long long UpdateChildren(float deltaTime /* src: GUESS (low) */); // sub_14160aa90
     SKD_METHOD long long RemoveAndNotify(char* obj /* src: GUESS (high) */); // sub_14160abc0
     SKD_METHOD void ClearElements();                    // sub_14160a9a0
     SKD_METHOD UI_element2* UIComponent();              // sub_14160aa20

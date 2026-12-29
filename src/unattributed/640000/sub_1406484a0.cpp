@@ -49,7 +49,7 @@ extern "C" void BSFixedString_Release(void* a);  // 140eb1100
 extern "C" void* BSSystemFileStorage_ctor(BSSystemFileStorage* self, const void* a2, unsigned int mode, unsigned int a4);  // 140ec3260
 extern "C" void BSSystemFileStorage_dtor_c32f0(BSSystemFileStorage* self);  // 140ec32f0
 extern "C" unsigned char BSSystemFileStorage_IsGood(BSSystemFileStorage* a);  // 140ec3320
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 
 extern "C" char* DAT_14219ded8;
 extern "C" MemoryManager DAT_14369a810;
@@ -139,7 +139,7 @@ extern "C" unsigned int sub_1406484a0(Struct_1406484a0_archiveList* archiveList 
                 PathBuf path;
                 path.ptr = nullptr;
                 path.len = 0;
-                BSGameDataSystemUtility* tls = sub_1415999d0();
+                BSGameDataSystemUtility* tls = BSGameDataSystemUtility_QInstance();
                 BSString_Format_c9390(path.buf, "%sdata/", (char*)&tls->modsStagingDirectory);
 
                 const char* dir = path.ptr ? path.ptr : str_Empty_19;

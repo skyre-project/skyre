@@ -75,10 +75,10 @@ struct Record {
 struct MemoryManager;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" long long BSProceduralGeometry_Lightning_CreateBranches(char* a1, int a2, unsigned short a3, unsigned short a4, unsigned short a5, short a6);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" long long BSProceduralGeometry_Lightning_CreateBranches(void* self /* src: GUESS (medium) */, int parentIndex /* src: GUESS (medium) */, unsigned short rangeHi /* src: GUESS (low) */, unsigned short rangeLo /* src: GUESS (low) */, unsigned short attr /* src: GUESS (low) */, short depth /* src: GUESS (medium) */);  // 1410068e0
 // 1410068e0
 namespace {
 
@@ -143,12 +143,12 @@ struct Struct_141006000_pe {
 };
 static_assert(sizeof(Struct_141006000_pe) == 0x8, "Struct_141006000_pe layout");
 }
-extern "C" void* GetSharedRandomGenerator();
-extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);
-extern "C" float crt_powf(float x, float y);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-extern "C" void BSProceduralGeometry_Lightning_OffsetHelper(float* a1, unsigned short a2, unsigned short a3, float amp);
-extern "C" void NiBound_Merge(void* dst, void* src);
+extern "C" void* GetSharedRandomGenerator();  // 1401ea850
+extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
+extern "C" float crt_powf(float x, float y);  // 1415a98ca
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" long long BSProceduralGeometry_Lightning_OffsetHelper(void* buf, unsigned short a2, unsigned short a3, float amp);  // 141006a40
+extern "C" void NiBound_Merge(void* dst, void* src);  // 140efeca0
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -192,9 +192,8 @@ struct Struct_1410068e0_self {
 static_assert(sizeof(Struct_1410068e0_self) == 0x18, "Struct_1410068e0_self layout");
 }
 struct IAllocatorFunctor;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */);
-extern "C" unsigned short BSProceduralGeometry_Lightning_GetBranchSubdivisions(unsigned short a);
-extern "C" long long sub_1410068e0(Struct_1410068e0_self* self /* src: GUESS (medium) */, int parentIndex /* src: GUESS (medium) */, unsigned short rangeHi /* src: GUESS (low) */, unsigned short rangeLo /* src: GUESS (low) */, unsigned short attr /* src: GUESS (low) */, short depth /* src: GUESS (medium) */);
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */);  // 140ce0a20
+extern "C" unsigned short BSProceduralGeometry_Lightning_GetBranchSubdivisions(unsigned short a);  // 1410068c0
 extern "C" char DAT_1417e16e8[];
 namespace {
 struct AllocFunctor {
@@ -205,10 +204,9 @@ struct AllocFunctor {
 }
 // Opaque_141006a40_rngState: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141006a40_rngState;
-extern "C" __m128 sincosf_a8050(float x);
+extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float DAT_1417ed6c0;
 extern "C" float DAT_1417fde58;
-extern "C" long long sub_141006a40(char* buf, unsigned short lo, unsigned short hi, float scale);
 // sub_141006bd0: look up index via rng, average two consecutive vec3 records of a2 into a3 (out float[3]).
 // Opaque_141006bd0_rngState: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141006bd0_rngState;
@@ -633,7 +631,7 @@ long long BSProceduralGeometry__Lightning::CreateBranches(void* self__p, int par
         u64 remaining = childCount;  // src: GUESS (medium)
         do {
             // Each child covers half of the parent's range, one level deeper.
-            lastChildResult = sub_1410068e0(self, nodeIndex, childRangeHi, childRangeLo, childAttr, depth + 1);  // src: GUESS (low)
+            lastChildResult = BSProceduralGeometry_Lightning_CreateBranches(self, nodeIndex, childRangeHi, childRangeLo, childAttr, depth + 1);  // src: GUESS (low)
             --remaining;
         } while (remaining);
     }
@@ -678,7 +676,7 @@ long long BSProceduralGeometry__Lightning::OffsetHelper(char* buf /* src: GUESS 
         if (rightEnd >= hiLimit)
             break;
         scale = scale * decay;
-        sub_141006a40(buf, lo, mid, scale);
+        BSProceduralGeometry_Lightning_OffsetHelper(buf, lo, mid, scale);
         lo = mid;
     }
     return rightEnd;

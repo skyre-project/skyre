@@ -45,7 +45,7 @@ struct Struct_14038c530_base {
 static_assert(sizeof(Struct_14038c530_base) == 0x18, "Struct_14038c530_base layout");
 }
 extern "C" char DAT_1417f7c78[];
-extern "C" void sub_1401d6f00(void** self);  // 1401d6f00
+extern "C" void NiTMapBase_RemoveAll_d6f00(void** self);  // 1401d6f00
 extern "C" void crt_NiFree(char* str) throw(...);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_1417f8be8[];
@@ -72,7 +72,7 @@ NiTMapBase* NiTMapBase::DeletingDtor_TESObjectREFR(unsigned int deleteFlag /* sr
         // install this class's vtable before running the base teardown
         self->unk00 = NiTMapBase_20_6_int_vftable;
         // base teardown (known name: NiTMap::RemoveAll)
-        sub_1401d6f00((void**)self);
+        NiTMapBase_RemoveAll_d6f00((void**)self);
         crt_NiFree(self->unk10);
         // bit 0 of the flag requests freeing the 0x20-byte object
         if ((deleteFlag & 1) != 0)

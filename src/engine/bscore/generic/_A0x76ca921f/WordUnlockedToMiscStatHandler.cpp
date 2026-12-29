@@ -12,7 +12,7 @@ struct Struct_14066d6e0_notifyFlag {
 };
 static_assert(sizeof(Struct_14066d6e0_notifyFlag) == 0x8, "Struct_14066d6e0_notifyFlag layout");
 }
-extern "C" int sub_14024a2a0(void* key, char notify);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 extern "C" char DAT_1431a51e8[];
 extern "C" char DAT_1431a51f8[];
 
@@ -23,8 +23,8 @@ BSEventNotifyControl WordUnlockedToMiscStatHandler::ProcessEvent(void* notifyFla
     SKD_FN(14066d6e0);
     _A0x76ca921f__ordUnlockedToMiscStatHandler* self /* src: GUESS (low) */ = (_A0x76ca921f__ordUnlockedToMiscStatHandler*)this;
     Struct_14066d6e0_notifyFlag* notifyFlag /* src: GUESS (medium) */ = (Struct_14066d6e0_notifyFlag*)notifyFlag__p;
-    sub_14024a2a0(TESTrackedEvents_strWordsOfPowerUnlocked, 0);
+    MiscStatManager_Increment(TESTrackedEvents_strWordsOfPowerUnlocked, 0);
     if (notifyFlag->unk00)
-        sub_14024a2a0(TESTrackedEvents_strShoutsUnlocked, 0);
+        MiscStatManager_Increment(TESTrackedEvents_strShoutsUnlocked, 0);
     return BSEventNotifyControl::kContinue;
 }

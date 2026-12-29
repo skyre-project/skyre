@@ -35,7 +35,7 @@ struct Struct_1403a5580_entry {
 };
 static_assert(sizeof(Struct_1403a5580_entry) == 0x18, "Struct_1403a5580_entry layout");
 }
-extern "C" int sub_1403afeb0(TESNPC* p);
+extern "C" int TESActorBase_GetSex(TESNPC* p);  // 1403afeb0
 extern "C" unsigned long long sub_140389790(void* p, int which, int v);
 extern "C" void EmptyFunction_c8190(void*, void*);  // 1401c8190
 extern "C" MemoryManager DAT_14369a810;
@@ -49,7 +49,7 @@ unsigned long long BGSRelationship::GetParentAssociationLabel() {
     TESNPC* npc = this->npc1;  // src: GUESS (low)
     // assocType is re-read after the call below, so it is not cached in a local.
     if (npc != 0 && this->assocType != 0) {
-        int assocKey = sub_1403afeb0(npc);  // src: GUESS (low)
+        int assocKey = TESActorBase_GetSex(npc);  // src: GUESS (low)
         return sub_140389790(this->assocType, 0, assocKey);
     }
     return 0;

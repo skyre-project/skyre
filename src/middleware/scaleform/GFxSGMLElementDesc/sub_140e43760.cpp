@@ -9,8 +9,8 @@ struct Struct_140e43760_pair {
 };
 static_assert(sizeof(Struct_140e43760_pair) == 0x10, "Struct_140e43760_pair layout");
 }
-extern "C" int sub_140e37a40(void* a, void* b, long long c);
+extern "C" int GFxSGMLCharIter_wchar_t_StrCompare(void* a, void* b, long long c);  // 140e37a40
 
 extern "C" bool sub_140e43760(char** srcSlot /* src: GUESS (low) */, Struct_140e43760_pair* pair /* src: GUESS (low) */) {
-    return sub_140e37a40(pair->unk00, *srcSlot, (long long)pair->unk08) > 0;
+    return GFxSGMLCharIter_wchar_t_StrCompare(pair->unk00, *srcSlot, (long long)pair->unk08) > 0;
 }

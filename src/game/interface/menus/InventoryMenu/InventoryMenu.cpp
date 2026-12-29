@@ -546,7 +546,7 @@ struct Struct_140944910_state {
 };
 static_assert(sizeof(Struct_140944910_state) == 0x18, "Struct_140944910_state layout");
 }
-extern "C" bool sub_140cf97b0(void* self);
+extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
 extern "C" long long ControlMap_PopInputContext(void* self, int id);  // 140cef980
 extern "C" long long ControlMap_PushInputContext(void* self, int id);  // 140cef8a0
 extern "C" void* DAT_143204b30;
@@ -1510,13 +1510,13 @@ long long InventoryMenu::QuantitySliderOpen(FxDelegateArgs* self /* src: GUESS (
         ControlMap_pInstance->PopInputContext(4);
         callResult = ControlMap_PopInputContext(ControlMap_pInstance, 3);  // src: GUESS (low)
         if (owner[0x80]) {
-            callResult = sub_140cf97b0(g_Main_ctor_ptr);  // src: GUESS (low)
+            callResult = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);  // src: GUESS (low)
             if (!(char)callResult)
                 return ControlMap_PushInputContext(ControlMap_pInstance, 9);
         }
     } else {
         // Inactive branch: pop 9 when gamepad is not active, then push 3 and 4.
-        if (owner[0x80] && !sub_140cf97b0(g_Main_ctor_ptr))
+        if (owner[0x80] && !BSInputManager_QUsingGamepad(g_Main_ctor_ptr))
             ControlMap_pInstance->PopInputContext(9);
         ControlMap_pInstance->PushInputContext(3);
         return ControlMap_PushInputContext(ControlMap_pInstance, 4);

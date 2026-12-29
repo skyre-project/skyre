@@ -68,7 +68,7 @@ extern "C" void GFxMatrix2D_SetIdentity(void* matrix);  // 140d03aa0
 extern "C" void GMatrix2D_TransformByInverse(const float* m, float* out, const float* in);  // 140d03ee0
 extern "C" void GFxCharacter_GetWorldMatrix_35960(void* node, void* matrix);  // 140d35960
 extern "C" void GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
-extern "C" bool sub_140d35f00(void* node, char flag);
+extern "C" bool GFxASCharacter_IsUsedAsMask(void* node, char flag);  // 140d35f00
 extern "C" long long GFxCharacter_GetPerspective3D(void* node, char flag);  // 140d33fa0
 extern "C" long long GFxCharacter_GetView3D(void* node, char flag);  // 140d35730
 extern "C" void NiMatrix4_SetIdentity(void* matrix);  // 140d02350
@@ -116,7 +116,7 @@ extern "C" void* sub_140d321a0(GFxASCharacter* a1) {
     }
     float out[2];
     GMatrix2D_TransformByInverse(m, out, mouse);
-    if ((a1->pMatrix3D_1) || (a1->pParent && sub_140d35f00(a1->pParent, 1))) {
+    if ((a1->pMatrix3D_1) || (a1->pParent && GFxASCharacter_IsUsedAsMask(a1->pParent, 1))) {
         long long z = (long long)(a1->pPerspectiveMatrix3D);
         long long y = 0;
         if (!z) {

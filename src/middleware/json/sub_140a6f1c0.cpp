@@ -75,7 +75,7 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" void* sub_1415999d0(void);
+extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" char* BSString_Append_bacf0(char* p1, const char* p2);  // 1403bacf0
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
@@ -252,7 +252,7 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* a1, char* a2, char* a3) {
         char fobj[0x120];
         ((Struct_140a6f1c0_fobj*)fobj)->unk108 = 0;
         ((Struct_140a6f1c0_fobj*)fobj)->unk110 = 0;
-        BSString_Format_c9390(fobj, "%s%s", (const char*)((char*)sub_1415999d0() + 0x454), "data/");
+        BSString_Format_c9390(fobj, "%s%s", (const char*)((char*)BSGameDataSystemUtility_QInstance() + 0x454), "data/");
         BSString_Append_bacf0(fobj, first);
         const char* path = Default;
         if (((Struct_140a6f1c0_fobj*)fobj)->unk108) path = ((Struct_140a6f1c0_fobj*)fobj)->unk108;

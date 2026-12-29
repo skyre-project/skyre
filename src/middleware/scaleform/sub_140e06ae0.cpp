@@ -29,7 +29,7 @@ extern "C" char* sub_140e247a0(char* a);
 extern "C" void sub_140e27050(void* p);
 extern "C" void GFxPathPacker_Pack(void* a, void* b, void* c);  // 140e29220
 extern "C" void GFxShapeBase_ResetCache(void* p);  // 140e2b4d0
-extern "C" void sub_140e2b620(void* p, unsigned a, unsigned b, int c);
+extern "C" void GFxPathPacker_SetMoveTo(void* p, unsigned a, unsigned b, int c);  // 140e2b620
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" char sub_140e06ae0(GFxDrawingContext* self, char newShapeFlag) {
@@ -65,7 +65,7 @@ extern "C" char sub_140e06ae0(GFxDrawingContext* self, char newShapeFlag) {
     *(unsigned long long*)&self->PathPacker_CurvesNum = 0;
     self->PathPacker_EdgesIndex = 0;
     ((char*)self)[0x5d] = 0;
-    sub_140e2b620(&self->PathPacker_Fill0, self->PathPacker_Ex, self->PathPacker_Ey, 0);
+    GFxPathPacker_SetMoveTo(&self->PathPacker_Fill0, self->PathPacker_Ex, self->PathPacker_Ey, 0);
     ((char*)self)[0xb8] = newShapeFlag;
     return 1;
 }

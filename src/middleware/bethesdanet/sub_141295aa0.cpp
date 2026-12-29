@@ -35,7 +35,7 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" void* BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* a1);  // 141293b10
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_dtor(char* self);  // 141293e60
 extern "C" void** sub_141294680(void** a1, char a2);
-extern "C" void sub_141295180(char* a1, char* a2);
+extern "C" void ParseDelimitedRecord_95180(char* a1, char* a2);  // 141295180
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" bool BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
 extern "C" long long BSPlatform_Mods_Telemetry_SendBinaryDownloadEndEvent(unsigned long long* a1, long long a2);  // 1412ba180
@@ -154,7 +154,7 @@ extern "C" void sub_141295aa0(unsigned long long a1, int a2, void** a3) {
 
     if (!a2) {
         LocalObj obj;
-        sub_141295180((char*)&obj, str2.c_str());
+        ParseDelimitedRecord_95180((char*)&obj, str2.c_str());
         OutStruct out = {0, 0, 0};
         (*(void (**)(void*, OutStruct*))(obj.vftable)->unk30)(&obj, &out);
         FuncBuf fb;

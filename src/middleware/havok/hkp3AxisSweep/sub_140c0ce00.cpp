@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 // Sets the bit of each node whose box overlaps the node's box in x.
-extern "C" void sub_140c11660(const hkp3AxisSweep* self, int numNodes, int minX, const havok::AxisSweepNode* node, uint16_t nodeIndex, unsigned int* bits);
+extern "C" void hkp3AxisSweep_setBitsBasedOnXInterval(const hkp3AxisSweep* self, int numNodes, int minX, const havok::AxisSweepNode* node, uint16_t nodeIndex, unsigned int* bits);  // 140c11660
 
 extern "C" void sub_140c0ce00(const hkp3AxisSweep* self, hkpBroadPhaseHandle* object, clib::hkArrayOf<hkpBroadPhaseHandlePair>* pairs) {
     constexpr int kBitsPerWord = 32;
@@ -26,7 +26,7 @@ extern "C" void sub_140c0ce00(const hkp3AxisSweep* self, hkpBroadPhaseHandle* ob
 
     const havok::AxisSweepNode& node = self->nodes.items[object->id];
     const int minX = self->axis[0].endPoints.items[node.min_x].value;
-    sub_140c11660(self, numNodes, minX, &node, (uint16_t)object->id, overlapsX.items);
+    hkp3AxisSweep_setBitsBasedOnXInterval(self, numNodes, minX, &node, (uint16_t)object->id, overlapsX.items);
 
     const int lastWord = self->nodes.size >> 5;
     for (int word = 0; word <= lastWord; ++word) {

@@ -89,7 +89,7 @@ struct ConditionEvalContext;
 struct Struct_1403ba390;
 struct TESPackage;
 extern "C" char DAT_1418e7528[];
-extern "C" Struct_1403ba390* sub_1404a6660(Struct_1403ba390* self, Actor* first, Actor* second, TESPackage* package);
+extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(Struct_1403ba390* self, Actor* first, Actor* second, TESPackage* package);  // 1404a6660
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
@@ -336,7 +336,7 @@ __forceinline VisitControl VisitInOrder(BGSStoryManagerQuestFinder* finder, BGSS
 
 __forceinline VisitControl VisitChildren(BGSStoryManagerQuestFinder* finder, BGSStoryManagerQuestNode* node, bool canReset, unsigned int& started) {
     Struct_1403ba390 context;
-    sub_1404a6660(&context, g_pPlayer, g_pPlayer, nullptr);
+    ConditionCheckParams_ctor_a6660(&context, g_pPlayer, g_pPlayer, nullptr);
     context.unk18 = finder->event;  // the event
     if (node->maxQuests && node->GetQuestsStarted() >= node->maxQuests) {
         Log(finder, kLogMaxQuestsRunning, node, node->parent);
@@ -438,7 +438,7 @@ unsigned int BGSStoryManagerQuestFinder::VisitBranchNode(BGSStoryManagerEventNod
         // Build the condition eval params and test the node's conditions
         CondEvalParams params;
         PlayerCharacter* ref = g_pPlayer;
-        sub_1404a6660((Struct_1403ba390*)params.base, ref, ref, 0);
+        ConditionCheckParams_ctor_a6660((Struct_1403ba390*)params.base, ref, ref, 0);
         params.extra = (long long)this->event;
         TESCondition* cond = (TESCondition*)(aNode->QConditions());
         bool ok = cond->IsTrue((ConditionEvalContext*)&params);
@@ -553,7 +553,7 @@ unsigned BGSStoryManagerQuestFinder::VisitQuest(TESQuest* a2) {
     unsigned result = 2;  // src: GUESS (medium)
     EvalContext ctx;  // src: GUESS (medium)
     PlayerCharacter* globalHolder = g_pPlayer;  // src: GUESS (low)
-    sub_1404a6660((Struct_1403ba390*)ctx.pad, globalHolder, globalHolder, nullptr);
+    ConditionCheckParams_ctor_a6660((Struct_1403ba390*)ctx.pad, globalHolder, globalHolder, nullptr);
     ctx.unk18 = self->event;
 
     if (self->currentCursorDepth < 0 && !((TESCondition*)&a2->storyManagerConditions)->IsTrue((ConditionEvalContext*)&ctx)) {

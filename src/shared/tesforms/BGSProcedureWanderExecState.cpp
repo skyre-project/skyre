@@ -107,12 +107,12 @@ struct Struct_140495060_nameObj {
 };
 static_assert(sizeof(Struct_140495060_nameObj) == 0x8, "Struct_140495060_nameObj layout");
 }
-extern "C" long long sub_140495370(char* a1, char*** a2, long long a3);
+extern "C" long long BGSProcedureWanderExecState_ProcessHigh(char* a1, char*** a2, long long a3);  // 140495370
 extern "C" long long BGSProcedureWanderExecState_ProcessLow(char* a1, char*** a2, long long a3);  // 140495d10
 extern "C" char DAT_1418d2d78[];
 extern "C" char DAT_1418c6910[];
-extern "C" void* sub_140449860(void);
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a);  // 1407ac2b0
 namespace {
@@ -244,10 +244,10 @@ struct AllocObj100 {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct PathingStreamLoadGame;
 struct BGSLoadGameBuffer;
-extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* a, void* b);
-extern "C" void PathingStreamLoadGame_dtor(void* a);
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" void BSFixedString_Release(void* str);
+extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* a, void* b);  // 1407abae0
+extern "C" void PathingStreamLoadGame_dtor(void* a);  // 1407abb00
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 // 140eb1100
 namespace {
 
@@ -316,7 +316,7 @@ long long BGSProcedureWanderExecState::Process(char*** recPtr /* src: GUESS (med
     Struct_14046f1f0* actor = (Struct_14046f1f0*)rec->unk00;  // src: GUESS (high) actor is record +0
     if (actor->unkF8) {  // process present: dispatch on mode
         unsigned mode = rec->unk34;  // src: GUESS (high) mode dword at record +0x34
-        if (mode == 0) return ::sub_140495370((char*)this, recPtr, arg3);
+        if (mode == 0) return ::BGSProcedureWanderExecState_ProcessHigh((char*)this, recPtr, arg3);
         if (mode - 1 <= 2) return BGSProcedureWanderExecState_ProcessLow((char*)this, recPtr, arg3);
         return mode - 1;
     }
@@ -331,8 +331,8 @@ void** BGSProcedureWanderExecState::Destruct() {
     IAIWorldLocation* subState = (IAIWorldLocation*)((void**)this)[1];  // src: GUESS (medium) (held object at +8, released below)
     if (subState) {
         unsigned long long key = ((unsigned long long (*)(void*))(*(IAIWorldLocation_vtbl**)subState)->QType)(subState);  // src: GUESS (low) (key from vslot 0x98); class: GUESS (confidence: medium) (read, not recorded)
-        Opaque_140494ef0_manager* manager = (Opaque_140494ef0_manager*)sub_140449860();  // src: GUESS (low) (singleton lookup result)
-        unsigned long long handler = sub_140461a70((char*)manager, (unsigned long long*)key);  // src: GUESS (low) (lookup by key)
+        Opaque_140494ef0_manager* manager = (Opaque_140494ef0_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) (singleton lookup result)
+        unsigned long long handler = BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (low) (lookup by key)
         if (handler)
             (*(void (**)(void*, void*))(*(char**)handler + 0x10))((void*)handler, subState);
     }
@@ -356,8 +356,8 @@ unsigned long long BGSProcedureWanderExecState::RecycleChildren() {
     IAIWorldLocation* radius = this->location;  // src: GUESS (medium)
     if (radius) {
         Opaque_140494fc0_hashKey* hashKey = (Opaque_140494fc0_hashKey*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)(radius))->QType)(radius);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-        Opaque_140494fc0_procMgr* procMgr = (Opaque_140494fc0_procMgr*)sub_140449860();  // src: GUESS (medium)
-        unsigned long long found = sub_140461a70((char*)procMgr, (unsigned long long*)hashKey);  // src: GUESS (medium)
+        Opaque_140494fc0_procMgr* procMgr = (Opaque_140494fc0_procMgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
+        unsigned long long found = BSTFactoryManager_GetFactory((char*)procMgr, (unsigned long long*)hashKey);  // src: GUESS (medium)
         if (found) {
             char* handler = (char*)found;  // src: GUESS (low)
             (*(void (**)(void*, void*))(*(char**)handler + 0x10))(handler, radius);
@@ -707,8 +707,8 @@ BGSProcedureWanderExecState* BGSProcedureWanderExecState::DeletingDtor(unsigned 
     IAIWorldLocation* handler = this->location;  // src: GUESS (medium)
     if (handler) {
         Opaque_1404961b0_key* key = (Opaque_1404961b0_key*)((void* (*)(char*))(*(const IAIWorldLocation_vtbl**)(handler))->QType)((char*)handler);  // src: GUESS (medium)
-        Opaque_1404961b0_manager* manager = (Opaque_1404961b0_manager*)sub_140449860();  // src: GUESS (medium)
-        BSTDerivedCreator* entry = (BSTDerivedCreator*)sub_140461a70((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
+        Opaque_1404961b0_manager* manager = (Opaque_1404961b0_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
+        BSTDerivedCreator* entry = (BSTDerivedCreator*)BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
         if (entry)
             entry->Destroy(handler);
     }
@@ -739,7 +739,7 @@ void BGSProcedureWanderExecState::LoadGame(BGSLoadGameBuffer* buf) {
         buf->LoadStringA_140637c30(&key.str);
 
         void* created = nullptr;
-        char* mgr = (char*)sub_140449860();
+        char* mgr = (char*)BSTSingletonImplicit_QInstance();
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key.str);
 

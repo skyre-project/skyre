@@ -6,7 +6,7 @@
 #include "types/NiTriBasedGeomData.h"
 #include "types/NiPoint3.h"
 #include "global_names.h"  // global names
-extern "C" void sub_140efb7e0(NiGeometryData*, short, NiPoint3*, NiPoint3*, void*, void*, short, unsigned int);
+extern "C" void NiGeometryData_ctor(NiGeometryData*, short, NiPoint3*, NiPoint3*, void*, void*, short, unsigned int);  // 140efb7e0
 extern "C" char DAT_141a50480[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -48,7 +48,7 @@ bool NiTriBasedGeomData::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
 // sub_140f1efc0: NiTriBasedGeomData-style ctor wrapper; calls base init, sets vtable and word at +0x68.
 NiTriBasedGeomData* NiTriBasedGeomData::Construct_140f1efc0(short baseArg2 /* src: GUESS (low) */, NiPoint3* baseArg3 /* src: GUESS (low) */, NiPoint3* baseArg4 /* src: GUESS (low) */, void* baseArg5 /* src: GUESS (low) */, void* baseArg6 /* src: GUESS (low) */, short baseArg7 /* src: GUESS (low) */, unsigned int baseArg8 /* src: GUESS (low) */, short word68 /* src: GUESS (medium) */) {
     SKD_FN(140f1efc0);
-    ::sub_140efb7e0(this, baseArg2, baseArg3, baseArg4, baseArg5, baseArg6, baseArg7, baseArg8);  // src: GUESS (low)
+    ::NiGeometryData_ctor(this, baseArg2, baseArg3, baseArg4, baseArg5, baseArg6, baseArg7, baseArg8);  // src: GUESS (low)
     // vtable is installed after the base init has run
     (*(void**)this) = NiTriBasedGeomData_vftable;
     this->triangles = word68;  // same 16-bit store as before

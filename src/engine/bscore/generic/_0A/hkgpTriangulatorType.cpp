@@ -30,11 +30,11 @@ extern "C" char vtbl_141820b98[];
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
-extern "C" void sub_1411582e0(hkgpTriangulatorType* a, char b);
+extern "C" void hkgpTriangulatorType_reset(hkgpTriangulatorType* a, char b);  // 1411582e0
 extern "C" void hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor(void* p);  // 141150c70
-extern "C" long long sub_141157fb0(void* p);
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset_57fb0(void* p);  // 141157fb0
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50ab0(void* p);  // 141150ab0
-extern "C" long long sub_1411580d0(void* p);
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset_580d0(void* p);  // 1411580d0
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50b90(void* p);  // 141150b90
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
@@ -45,7 +45,7 @@ hkgpTriangulatorType* hkgpTriangulatorType::DeletingDtor(unsigned int flags /* s
     hkgpTriangulatorType* self /* src: GUESS (high) */ = this;
     hkgpTriangulatorType* base = self;  // raw view of the object for field offsets (src: GUESS (low))
     *(void**)base = vtbl_141a99190;
-    sub_1411582e0(self, 1);
+    hkgpTriangulatorType_reset(self, 1);
     hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor(((Struct_141151380_base*)base)->unk460);  // src: GUESS (low)
     int allocFlags = base->unk5C;  // src: GUESS (medium) (bit 31 = unowned, low bits = count)
     base->unk58 = 0;
@@ -56,9 +56,9 @@ hkgpTriangulatorType* hkgpTriangulatorType::DeletingDtor(unsigned int flags /* s
     base->unk50 = 0;
     base->unk5C = (int)0x80000000;
     *(void**)&base->unk10 = vtbl_141a99168;
-    sub_141157fb0(&base->unk38);  // src: GUESS (low)
+    hkgpAbstractMeshDefinitions_List_reset_57fb0(&base->unk38);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_50ab0(&base->unk38);  // src: GUESS (low)
-    sub_1411580d0(&base->unk20);  // src: GUESS (low)
+    hkgpAbstractMeshDefinitions_List_reset_580d0(&base->unk20);  // src: GUESS (low)
     hkGeometryProcessing_PoolAllocator_dtor_50b90(&base->unk20);  // src: GUESS (low)
     *(void**)&base->unk10 = vtbl_141820b98;
     *(void**)base = vtbl_141820b98;

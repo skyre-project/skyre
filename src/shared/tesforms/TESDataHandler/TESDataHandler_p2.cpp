@@ -752,7 +752,7 @@ extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, voi
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoGetSize(void* self, void* out);  // 140ec0710
 extern "C" bool SplitPathExtension(const char* path, void* out1, void* out2);  // 140ec10e0
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" void* DAT_142077c90;
 extern "C" void* DAT_142077c98;
 namespace {
@@ -2836,7 +2836,7 @@ long long TESDataHandler::GetModFileSize(const char* path /* src: GUESS (high) *
     v18 = 0;
     v19 = 0;
     offset = 0;
-    const char* dataRoot = (char*)&((BSGameDataSystemUtility*)(sub_1415999d0()))->modsStagingDirectory;  // src: GUESS (medium)
+    const char* dataRoot = (char*)&((BSGameDataSystemUtility*)(BSGameDataSystemUtility_QInstance()))->modsStagingDirectory;  // src: GUESS (medium)
     const char* name1 = str_Empty_19;  // src: GUESS (low)
     if (v21)
         name1 = v21;

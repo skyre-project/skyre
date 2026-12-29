@@ -123,7 +123,7 @@ void hkpConvexVerticesShape::sortPlanes() {
     verts.capacityAndFlags = numVerts | 0x80000000u;
     verts.localMemory = lifoMem;
 
-    this->sub_140c3abd0((char*)&verts);
+    this->getOriginalVertices((char*)&verts);
 
     hkpConvexVerticesConnectivity* conn = this->connectivity;
     if (conn->numVerticesPerFace.size > 0) {

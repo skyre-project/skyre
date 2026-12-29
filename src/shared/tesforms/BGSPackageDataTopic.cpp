@@ -52,7 +52,7 @@ extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" Struct_1404524f0* sub_140450ac0(void);
+extern "C" Struct_1404524f0* BSTSingletonImplicit_QInstance_50ac0(void);  // 140450ac0
 extern "C" void BSTScatterTable_Insert_502c0(void* a, void* b, void* c, void* d);  // 1404502c0
 extern "C" void dtor_14178b110(void);
 extern "C" char DAT_1431e91e0[];
@@ -60,7 +60,7 @@ extern "C" int DAT_1431e91e8;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1420b0f60;
 extern "C" char DAT_1418c6198[];
-extern "C" void* sub_1403ae570(void*, void*, void*, void*);
+extern "C" void* BGSTopicSubtypeUnion_GetTopicInfo(void*, void*, void*, void*);  // 1403ae570
 
 // sub_140454400  name: BGSPackageDataTopic::Copy  // src: LE_MAP (?Copy@BGSPackageDataTopic@@UAEXPBVIPackageData@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BGSPackageDataTopic::Assign)
 // sub_140454400: if a2 is a BGSPackageDataTopic (via IPackageData), tail-call sub_1403ae7d0(this+0x10, cast+0x10); else return null.
@@ -177,7 +177,7 @@ void BGSPackageDataTopic::InitSDM() {
             crt_Init_thread_header(&BGSPackageDataTopic_InitSDM_guard);
             if (BGSPackageDataTopic_InitSDM_guard == -1) {
                 Opaque_1404546e0_creatorPtr* creatorPtr = (Opaque_1404546e0_creatorPtr*)&g_AutoRegisterFactory_BSFixedString_IPackageData_256;  // src: GUESS (low) (address passed to registration)
-                Opaque_1404546e0_allocBase* allocBase = (Opaque_1404546e0_allocBase*)(((char*)sub_140450ac0()) + 8);  // src: GUESS (low) (allocation past header)
+                Opaque_1404546e0_allocBase* allocBase = (Opaque_1404546e0_allocBase*)(((char*)BSTSingletonImplicit_QInstance_50ac0()) + 8);  // src: GUESS (low) (allocation past header)
                 BSTScatterTable_Insert_502c0(allocBase, BGSPackageDataTopic_Type, &creatorPtr, &topicName);
                 g_AutoRegisterFactory_BSFixedString_IPackageData_256 = AutoRegisterCreator_BSFixedString_IPackageData_256_vftable;
                 crt_atexit(dtor_14178b110);  // register atexit dtor
@@ -195,5 +195,5 @@ void BGSPackageDataTopic::InitSDM() {
 void* BGSPackageDataTopic::GetTopicInfo(void* b, void* c, void* d) {
     SKD_FN(140454530);
     char* a = (char*)this;
-    return sub_1403ae570(a + 0x10, b, c, d);
+    return BGSTopicSubtypeUnion_GetTopicInfo(a + 0x10, b, c, d);
 }

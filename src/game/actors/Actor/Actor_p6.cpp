@@ -332,7 +332,7 @@ extern "C" void* TESForm_GetMaterialObject(char* self);  // 1401d2390
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" void* TESHavokUtilities_FindCollidableObject(NiAVObject* p);  // 1402236d0
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
 extern "C" void TESObjectCELL_AddDecal(void* self, void* data, int a3);  // 1402c3980
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
@@ -347,7 +347,7 @@ extern "C" void BSTEventSource_Event_SendEvent_d1330(Source* src, void* evt);  /
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 extern "C" void* sub_1406f66f0(char* self, bool b);
-extern "C" void* sub_140700c60(char* self);
+extern "C" void* AIProcess_GetAttackData(char* self);  // 140700c60
 extern "C" void PlayerCharacter_AddPlayerAction(char* self, int idx, char* obj);  // 140756d20
 extern "C" void HitData_ctor_ef7d0(char* self);  // 1407ef7d0
 extern "C" void HitData_ctor_ef9e0(char* self);  // 1407ef9e0
@@ -518,7 +518,7 @@ char* Actor::ObjectHit() {
     void** objectSlot;  // src: GUESS (confidence: low)
     AIProcess* r8_proc;
     if (proc) {
-        objectSlot = (void**)sub_140700c60((char*)proc);
+        objectSlot = (void**)AIProcess_GetAttackData((char*)proc);
         r8_proc = this->currentProcess;
     } else {
         objectSlot = &g_Actor_pNiRefObject;
@@ -571,7 +571,7 @@ char* Actor::ObjectHit() {
         ((void (*)(char*, float*, float*, unsigned long long))(*(const Actor_vtbl**)this)->GetEyeVector)((char*)this, startPos, rayDir, 0);
 
         uint32_t colFilter = 0;
-        if (sub_140285a30(this) && ((char*)this) == (char*)TESObjectREFR_pPlayerRefr) {
+        if (Actor_IsOnHorse(this) && ((char*)this) == (char*)TESObjectREFR_pPlayerRefr) {
             FixedStrings* strHolder = FixedStrings_GetSingleton();
             NiAVObject* rootNode = this->Get3D2();
             NiAVObject* foundNode = (NiAVObject*)BSUtilities_GetObjectByName((Obj*)rootNode, &strHolder->npcCOM, true);

@@ -40,8 +40,8 @@ extern "C" const char* GetGlobal_34220();  // 140b34220
 extern "C" int hkString_strCmp(const unsigned char* a, const char* b);  // 140aa58f0
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, const char* s, int unused);  // 140aa77f0
-extern "C" void* sub_140c59da0(void* a1, void* a2, unsigned int a3);
-extern "C" void* sub_140c59eb0(char* self);
+extern "C" void* hkIstream_ctor(void* a1, void* a2, unsigned int a3);  // 140c59da0
+extern "C" void* hkIstream_dtor(char* self);  // 140c59eb0
 extern "C" char* hkSerializeUtil_AreClassesUpToDate(char* a1, char* a2);  // 140c2c180
 extern "C" void* hkBinaryPackfileReader_LoadOnHeap(char* a1, int a2, void* a3);  // 140c3c770
 extern "C" char DAT_1420c2888[];
@@ -101,10 +101,10 @@ extern "C" hkResource* /* src: FO4_PDB */ sub_140c2c5e0(void** streamIn /* name 
         L38:
             if (arr.size) {
                 char strm[0x20];
-                sub_140c59da0(strm, arr.data, arr.size);
+                hkIstream_ctor(strm, arr.data, arr.size);
                 v49 = (*(void* (**)(void*, void*, int*, int*))(*(char**)hkSingleton_hkSerializeDeprecated_s_instance + 0x28))(
                     hkSingleton_hkSerializeDeprecated_s_instance, ((Struct_140c2c5e0_strm*)strm)->unk10, (int*)details, errorOut);
-                sub_140c59eb0(strm);
+                hkIstream_dtor(strm);
                 goto L45;
             }
             goto L43;

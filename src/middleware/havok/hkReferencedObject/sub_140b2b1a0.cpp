@@ -34,11 +34,11 @@ extern "C" unsigned long long hkMapBase_findKey(const void* map, long long key);
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const void* map, long long key, unsigned long long valueIfMissing);  // 140aa6960: getWithDefault
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_remove(void* map, unsigned long long iterator);  // 140aa6bf0: remove
 extern "C" void hkReferencedObject_RemoveReference(void* object);  // 140aa2770: removeReference
-extern "C" SymbolIdMap* sub_140c01090(SymbolLinker* linker, const char** names, int numNames);  // makes a map, and new symbols if necessary
+extern "C" SymbolIdMap* hkbSymbolLinker_link(SymbolLinker* linker, const char** names, int numNames);  // 140c01090: makes a map, and new symbols if necessary
 
 extern "C" void sub_140b2b1a0(Sequence* sequence, SymbolLinker* variableLinker) {
     const int oldNumSymbols = variableLinker->numSymbols;
-    SymbolIdMap* idMap = sub_140c01090(variableLinker, sequence->stringData->variableNames, sequence->stringData->numVariableNames);
+    SymbolIdMap* idMap = hkbSymbolLinker_link(variableLinker, sequence->stringData->variableNames, sequence->stringData->numVariableNames);
 
     // Names that the behavior did not know before must not count as connected. Retail always takes the first new number here, whatever `i` is.
     for (int i = oldNumSymbols; i < variableLinker->numSymbols; ++i) {

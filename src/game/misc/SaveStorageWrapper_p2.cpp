@@ -5,7 +5,7 @@ extern "C" void BGSNumericIDIndex_SetNumericID(void* d, unsigned int v);  // 140
 
 // sub_1409cf9b0  name: GameScript::WriteFormIDToSave  // src: FO4_PDB (GameScript::WriteFormIDToSave, Diaphora partial match (Same low complexity and names, ratio 0.767), agrees with candidate rank 1)
 // sub_1409cf9b0: fill a 3-byte stack buffer via sub_140632d10, then return (vfunc[0x28](self,3,&buf)==0)
-bool SaveStorageWrapper::sub_1409cf9b0(unsigned v /* src: GUESS (medium) */) {
+bool SaveStorageWrapper::WriteFormIDToSave(unsigned v /* src: GUESS (medium) */) {
     SKD_FN(1409cf9b0);
     // splitlocal_fix: retail stack record rsp+0x30..0x33 {buf +0x0, tail +0x2} as ONE object (were separate locals)
     alignas(16) unsigned char record[0x0 + 0x10];  // src: GUESS (low) 3-byte stack record backing buf and tail

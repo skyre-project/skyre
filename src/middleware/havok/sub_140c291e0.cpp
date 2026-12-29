@@ -77,7 +77,7 @@ extern "C" hkpStorageExtendedMeshShape* sub_140c291e0(hkpStorageExtendedMeshShap
     long long unk120;
     int v11;
 
-    self->sub_140c56dc0(object->unk13C, object->unkF8);
+    self->ctor(object->unk13C, object->unkF8);
     *(void**)self = DAT_141a10478;
     ((Struct_140c291e0_a1*)self)->unk20 = DAT_141a104f8;
     self->meshstorage.data = 0;

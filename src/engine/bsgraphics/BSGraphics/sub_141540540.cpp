@@ -15,10 +15,10 @@ extern "C" float DAT_1433364b8;
 extern "C" float DAT_141b5be28;
 
 extern "C" long long sub_1415409a0(void* ctx /* src: GUESS (low) */, int cellIndex /* src: GUESS (low) */, int groupId /* src: GUESS (low) */, char useAltScale /* src: GUESS (low) */);
-extern "C" void sub_14100f7e0(void* self, unsigned int a, int b);
+extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(void* self, unsigned int a, int b);  // 14100f7e0
 extern "C" void BSGraphics_UpdateCachedShaderConstant(void* self, unsigned int a, int b);  // 14100f8b0
-extern "C" void sub_14100f850(void* self, unsigned int a, int b, int c);
-extern "C" void sub_14100f930(void* self, unsigned int a, int b);
+extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* self, unsigned int a, int b, int c);  // 14100f850
+extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void* self, unsigned int a, int b);  // 14100f930
 extern "C" void BSGraphics_State_SetShaderResourceSlot(BSGraphics__State* self, unsigned int a, void* b);  // 14100f720
 extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
 extern "C" unsigned int BSGraphics_State_FlushDeferredState(char flag);  // 141010de0
@@ -35,12 +35,12 @@ extern "C" char sub_141540540(Struct_141540300* ctx /* src: GUESS (low) */, int 
         return 0;
     gridSizeX = atoi(macros[1]);
     sub_1415409a0(ctx, gridIndex, groupId, useAltScale);
-    sub_14100f7e0(BSGraphics_gRenderer, 0, gridIndex);
+    BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, gridIndex);
     int cellCount = sub_141015790();  // src: GUESS (low)
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 1, cellCount);
-    sub_14100f850(BSGraphics_gRenderer, 0, 0, 0);
-    sub_14100f850(BSGraphics_gRenderer, 1, 0, 0);
-    sub_14100f930(BSGraphics_gRenderer, 0, groupId);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 0);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 1, 0, 0);
+    BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, groupId);
     float scaleX;  // src: GUESS (medium)
     float scaleY;  // src: GUESS (medium)
     if (!useAltScale || g_DynamicResolution_Execute_int)
@@ -62,7 +62,7 @@ extern "C" char sub_141540540(Struct_141540300* ctx /* src: GUESS (low) */, int 
         shader, ((unsigned int)groupCountX + gridSizeX - 1) / gridSizeX, flooredY, 1);
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 0, 0);
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 1, 0);
-    sub_14100f930(BSGraphics_gRenderer, 0, -1);
+    BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, -1);
     if (!keepState)
         BSGraphics_Renderer_ApplyState(BSGraphics_gRenderer, 0);
     BSGraphics_State_FlushDeferredState(1);

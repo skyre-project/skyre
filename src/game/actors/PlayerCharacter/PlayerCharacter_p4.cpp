@@ -929,9 +929,9 @@ extern "C" void* DAT_143244ca8;
 extern "C" int DAT_143244cb8;
 extern "C" void ExtraRoomRefDataBlock_BSSimpleList_ClearNodes(char* self);  // 14017b8e0
 extern "C" void* sub_140383770(void** a1);
-extern "C" void sub_1403cd9e0(char* a1, void* a2);
+extern "C" void BSTEventSource_UnregisterSink(char* a1, void* a2);  // 1403cd9e0
 extern "C" void Holder_dtor(Holder* a1);  // 140409f20
-extern "C" void sub_1404e6b80(char* self);
+extern "C" void TeleportPath_dtor(char* self);  // 1404e6b80
 extern "C" void sub_1405ebbd0(char* a1, void* a2);
 extern "C" void AIProcess_dtor(long long* param_1);  // 1406f00a0
 extern "C" void ActorHandleHolder_dtor(long long a1);  // 14073b040
@@ -2556,7 +2556,7 @@ void** PlayerCharacter::Destruct_140740690() {
 
     Struct_140740690_v22* v22 = (Struct_140740690_v22*)*(char**)&this->playerMarkerPath;
     if (v22) {
-        sub_1404e6b80((char*)v22);
+        TeleportPath_dtor((char*)v22);
         ((void (*)(__int64 aw1))operator_delete_sized)((__int64)v22);
     }
     this->playerMarkerPath = nullptr;
@@ -2577,7 +2577,7 @@ void** PlayerCharacter::Destruct_140740690() {
         (*(void***)&PlayerCamera_pInstance) = nullptr;
     }
     if (UI_pInstance) {
-        sub_1403cd9e0(UI_pInstance + 8, &((Struct_140740690_a1*)this)->unk2B8);
+        BSTEventSource_UnregisterSink(UI_pInstance + 8, &((Struct_140740690_a1*)this)->unk2B8);
         sub_1405ebbd0(UI_pInstance + 0x60, &((Struct_140740690_a1*)this)->unk2C0);
     }
     if ((*(ControlMap**)&ControlMap_pInstance)) {

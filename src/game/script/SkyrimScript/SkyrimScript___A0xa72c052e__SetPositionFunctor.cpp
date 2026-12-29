@@ -69,7 +69,7 @@ struct RefRelease {
     }
 };
 }
-extern "C" bool sub_1409d1ad0(void* a, void* b);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* a, void* b);  // 1409d1ad0
 extern "C" int BinaryWriter_WriteFloat(void* ctx, float f);  // 140a29800
 extern "C" unsigned char SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;
@@ -106,13 +106,13 @@ unsigned long long* SkyrimScript___A0xa72c052e__SetPositionFunctor::MoveTo_Delay
 
 // sub_140a43060  name: SkyrimScript::`anonymous namespace'::SetPositionFunctor::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 7 of 13 other sourced functions in this slot have the name)
 // sub_140a43060: short-circuit validation of object fields at +0x10/+0x14/+0x18/+0x1c against a2
-bool SkyrimScript___A0xa72c052e__SetPositionFunctor::sub_140a43060(void* target /* src: GUESS (low) */) {
+bool SkyrimScript___A0xa72c052e__SetPositionFunctor::Save(void* target /* src: GUESS (low) */) {
     SKD_FN(140a43060);
     // sub_1409b2680 = SkyrimScript__DelayFunctor::Save (comment only)
     if (!((SkyrimScript__DelayFunctor*)this)->Save(target))
         return false;
     // sub_1409d1ad0 = SkyrimScript_IsHandleNumericIDAbsent (comment only)
-    if (!sub_1409d1ad0(target, &this->targetHandle[0]))
+    if (!SkyrimScript_SaveObjectReferenceHandle(target, &this->targetHandle[0]))
         return false;
     // sub_140a29800 = BinaryWriter::WriteFloat (comment only)
     if (BinaryWriter_WriteFloat(target, this->position.x))

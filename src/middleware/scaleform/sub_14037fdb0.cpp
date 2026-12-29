@@ -38,7 +38,7 @@ extern "C" long long ModManager_SaveLoadOrder(char a1);  // 1405b4af0
 extern "C" Storage* BSSystemFileStorage_ctor(Storage* self, void* a2, unsigned mode, unsigned a4);  // 140ec3260
 extern "C" void BSSystemFileStorage_dtor_c32f0(void** self);  // 140ec32f0
 extern "C" unsigned char BSSystemFileStorage_IsGood(char* a);  // 140ec3320
-extern "C" void* sub_1415999d0(void);
+extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 
 namespace {
 struct ScopedStorage {
@@ -60,7 +60,7 @@ extern "C" bool sub_14037fdb0(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData*
 
     FormattedPath manifestPath;
     char* dir = g_pszMods;
-    BSWin32GameDataSystemUtility* base = (BSWin32GameDataSystemUtility*)sub_1415999d0();
+    BSWin32GameDataSystemUtility* base = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
     BSString_Format_c9390((char*)&manifestPath, DAT_141843298, (char*)&base->modsStagingDirectory, dir, nameBuf);
 
     char* defStr = &str_Empty_19;

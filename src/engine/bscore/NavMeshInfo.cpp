@@ -14,22 +14,22 @@
 #include <string.h>
 #include "ref_release.h"
 #include "global_names.h"  // global names
-extern "C" Struct_1404c3b90* NavMeshInfo_ctor_ea020(Struct_1404c3b90* self);
+extern "C" Struct_1404c3b90* NavMeshInfo_ctor_ea020(Struct_1404c3b90* self);  // 1411ea020
 struct MemoryManager;
 struct Opaque_1404c28c0_floatArr;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
-extern "C" void* BSTSmartPointer_ctor(void* p);
-extern "C" void BSTSmartPointer_Release_c3850(void* p);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void* BSCompressedNavmeshBounds_ctor(void* a1);
-extern "C" void BSCompressedNavmeshBounds_dtor(void* a1);
-extern "C" void BSCompressedNavmeshBounds_CopyTo(void* p1, void* p2);
-extern "C" void operator_delete_sized(void* p, unsigned long long size);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void operator_delete_array_sized(void* p, unsigned long long size);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
+extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
+extern "C" void* BSTSmartPointer_ctor(void* p);  // 1404c3770
+extern "C" void BSTSmartPointer_Release_c3850(void* p);  // 1404c3850
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void* BSCompressedNavmeshBounds_ctor(void* a1);  // 1411ecb00
+extern "C" void BSCompressedNavmeshBounds_dtor(void* a1);  // 1411ecb70
+extern "C" void BSCompressedNavmeshBounds_CopyTo(void* p1, void* p2);  // 1411ed090
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_array_sized(void* p, unsigned long long size);  // 1415a7f50
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 // 1415a7fc4
 namespace {
 
@@ -134,7 +134,7 @@ static_assert(sizeof(Struct_1404c3380_cur) == 0x10, "Struct_1404c3380_cur layout
 }
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
-extern "C" int sub_1411eacf0(int* a1, char* a2, unsigned int a3);
+extern "C" int BSNavmeshInfo_PrintDebugText(int* a1, char* a2, unsigned int a3);  // 1411eacf0
 namespace {
 struct RefObj_1404c3380 {
     void** vt;
@@ -357,7 +357,7 @@ bool NavMeshInfo::RemoveDuplicateConnections() {
 
     if (!removedId && !removedObj) return false;
     char buf[0x104];  // src: GUESS (medium)
-    sub_1411eacf0((int*)self, buf, 0x104);
+    BSNavmeshInfo_PrintDebugText((int*)self, buf, 0x104);
     return true;
 }
 

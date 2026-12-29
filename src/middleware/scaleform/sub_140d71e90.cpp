@@ -89,7 +89,7 @@ struct MsgFormat {  // GMsgFormat
 };
 }
 
-extern "C" void* sub_140d6fa40(size_t size, void* pool);
+extern "C" void* GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(size_t size, void* pool);  // 140d6fa40
 extern "C" void GMsgFormat_AddFormatterRecord(void* records, const Record* record);  // 140d73df0: adds one
 extern "C" void GMsgFormat_MakeString(MsgFormat* self);  // 140d72bc0: MakeString
 extern "C" const char vtbl_141a2cf60[];  // GFormatter
@@ -226,7 +226,7 @@ __forceinline void Parse(Formatter* formatter, const char* text, size_t size) {
 }
 
 __forceinline Formatter* MakeLongFormatter(MsgFormat* self, const Mark& mark, const char* text, size_t size) {
-    auto* const formatter = (LongFormatter*)sub_140d6fa40(sizeof(LongFormatter), self->formatters);
+    auto* const formatter = (LongFormatter*)GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(sizeof(LongFormatter), self->formatters);
     if (formatter) {
         InitNumeric(formatter, vtbl_141a2d0e0, vtbl_141a2d160, 1, (char*)formatter + kLongBufferEnd);
         formatter->base = 10;
@@ -241,7 +241,7 @@ __forceinline Formatter* MakeLongFormatter(MsgFormat* self, const Mark& mark, co
     return formatter;
 }
 __forceinline Formatter* MakeDoubleFormatter(MsgFormat* self, const Mark& mark, const char* text, size_t size) {
-    auto* const formatter = (DoubleFormatter*)sub_140d6fa40(sizeof(DoubleFormatter), self->formatters);
+    auto* const formatter = (DoubleFormatter*)GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(sizeof(DoubleFormatter), self->formatters);
     if (formatter) {
         InitNumeric(formatter, vtbl_141a2d170, vtbl_141a2d1f0, 6, (char*)formatter + kDoubleBufferEnd);
         formatter->value = mark.real;
@@ -254,7 +254,7 @@ __forceinline Formatter* MakeDoubleFormatter(MsgFormat* self, const Mark& mark, 
     return formatter;
 }
 __forceinline Formatter* MakeStringFormatter(MsgFormat* self, const Mark& mark) {
-    auto* const formatter = (StringFormatter*)sub_140d6fa40(sizeof(StringFormatter), self->formatters);
+    auto* const formatter = (StringFormatter*)GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(sizeof(StringFormatter), self->formatters);
     if (formatter) {
         InitFormatter(formatter, vtbl_141a2cfe0);
         formatter->value.text = mark.text;

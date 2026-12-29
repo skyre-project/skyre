@@ -39,8 +39,8 @@ static_assert(sizeof(Struct_140f3e700_self) == 0x78, "Struct_140f3e700_self layo
 // Opaque_140f3e700_root: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f3e700_root;
 struct MemoryManager;
-extern "C" long long crt_NiMalloc(long long id);
-extern "C" void crt_NiFree(const char* a);
+extern "C" long long crt_NiMalloc(long long id);  // 140eac790
+extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" void NiOBBNode_CreateRecursive(
     void* self,
     void* root,
@@ -94,12 +94,12 @@ struct ObbNode {  // NiOBBNode  src: SHAPE
 };
 static_assert(sizeof(ObbNode) == 0xA0, "NiOBBNode size");
 constexpr size_t kLeafSize = 0xB8;
-extern "C" ObbNode* NiOBBNode_ctor_408f0(ObbNode* self);
+extern "C" ObbNode* NiOBBNode_ctor_408f0(ObbNode* self);  // 140f408f0
 extern "C" ObbNode* NiOBBLeaf_ctor(void* self, void* root, const unsigned short* triangles, const void* vertices, const void* worldVertices,
                                    unsigned short triangle);
 extern "C" void NiOBBNode_ComputeOBB(ObbNode* self, void* root, const unsigned short* triangles, const void* vertices, float* areas, void* centroids, int first, int last,
                                      const int* order);
-extern "C" void NiOBBNode_DivideTriangles(void* self, void* centroids, int first, int last, const void* order, void* leftLast, void* rightFirst, void* newOrder);
+extern "C" void NiOBBNode_DivideTriangles(void* self, void* centroids, int first, int last, const void* order, void* leftLast, void* rightFirst, void* newOrder);  // 140f40160
 // 140f40160: NiOBBNode::DivideTriangles
 namespace {
 __forceinline ObbNode* MakeNode() {
@@ -107,7 +107,6 @@ __forceinline ObbNode* MakeNode() {
     return memory ? NiOBBNode_ctor_408f0((ObbNode*)memory) : nullptr;
 }
 }
-extern "C" void sub_140f3f3d0(ObbNode* self, void* root, const unsigned short* triangles, const void* vertices, const void* worldVertices, float* areas, void* centroids, int first, int last, int* order, int* newOrder, int fewest);
 // Dispatches two object-slot callbacks on a2 (vfn +0x50), swaps the a2 slots and 0x30..0x44 floats, and folds the results into 0/1/2.
 namespace {
 // Struct_140f40580_ownerA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -178,8 +177,8 @@ static_assert(sizeof(Struct_140f40580_a2) == 0x48, "Struct_140f40580_a2 layout")
 }
 using namespace ni_math;
 using namespace ni_collision;
-extern "C" int NiOBBox_FindIntersection(const void* box0, const void* box1, void* time, void* point);
-extern "C" void NiOBBox_ComputeNormal(const void* box, const void* point, void* normal);
+extern "C" int NiOBBox_FindIntersection(const void* box0, const void* box1, void* time, void* point);  // 140f4bc20
+extern "C" void NiOBBox_ComputeNormal(const void* box, const void* point, void* normal);  // 140f4e330
 // 140f4e330
 namespace {
 // the callback of the scene graph root, else the one of the object itself
@@ -629,7 +628,7 @@ void NiOBBNode::CreateRecursive(void* root, const unsigned short* triangles, con
         // The children take the triangles in the new order; the array of the old one serves for the next.
         if (first < leftLast) {
             self->left = MakeNode();
-            sub_140f3f3d0(self->left, root, triangles, vertices, worldVertices, areas, centroids, first, leftLast, newOrder, order, fewest);
+            NiOBBNode_CreateRecursive(self->left, root, triangles, vertices, worldVertices, areas, centroids, first, leftLast, newOrder, order, fewest);
         } else if (first == leftLast) {
             self->left = makeLeaf(newOrder[first]);
         }

@@ -42,7 +42,7 @@ extern "C" void hkVector4_setRotatedDir(__m128* result, const __m128* transform,
 extern "C" int hkpTransformCollapseUtil_getNumReferences(const ShapeMap* map, const Shape* shape);  // 141103110: getNumReferences
 extern "C" int crt_SharedShapeData_setReplacement(ShapeMap* map, const Shape* oldShape, const Shape* newShape);  // 141103230: notes a pair
 extern "C" float hkpCylinderShape_GetCylRadius(const Shape* cylinder);  // 140b42a40: getCylinderRadius
-extern "C" void sub_140c3abd0(const Shape* convexVertices, PointArray* vertices);  // getOriginalVertices
+extern "C" void hkpConvexVerticesShape_getOriginalVertices(const Shape* convexVertices, PointArray* vertices);  // 140c3abd0: getOriginalVertices
 extern "C" const PointArray* hkpConvexVerticesShape_GetPlaneEquationsAddress(const Shape* convexVertices);  // 140c3ac90: getPlaneEquations
 // the constructors
 extern "C" const Shape* hkpCylinderShape_ctor_42980(void* memory, const __m128* a, const __m128* b, float cylinderRadius, float radius);  // 140b42980
@@ -112,7 +112,7 @@ __forceinline const Shape* MoveBox(const Shape* shape, const __m128* transform, 
 __forceinline const Shape* MoveConvexVertices(const Shape* shape, const __m128* transform, const Shape* oldShape, ShapeMap* map, Results* results) {
     PointArray vertices;
     havok::InitArray(vertices);
-    sub_140c3abd0(shape, &vertices);
+    hkpConvexVerticesShape_getOriginalVertices(shape, &vertices);
     for (int i = vertices.size - 1; i >= 0; --i) {
         const __m128 v = vertices.items[i];
         const __m128 xy = _mm_add_ps(_mm_mul_ps(Splat<1>(v), transform[1]), _mm_mul_ps(Splat<0>(v), transform[0]));

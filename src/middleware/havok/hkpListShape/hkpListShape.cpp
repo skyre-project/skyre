@@ -15,7 +15,7 @@ struct Box2 {
 
 // sub_140b401e0  name: hkpListShape::recalcAabbExtents_140b401e0  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.706))
 // Merges child bounding boxes (min/max) into a2, then stores center (+0x60) and half-extent (+0x50) on this.
-long long hkpListShape::sub_140b401e0(void* a2__p, void* a3) {
+long long hkpListShape::recalcAabbExtents(void* a2__p, void* a3) {
     SKD_FN(140b401e0);
     __m128* a2 = (__m128*)a2__p;
     // hkpShape::getAabb(const hkTransform&, hkReal tolerance, hkAabb&): retail passes tolerance 0.0f in xmm2 (was a3 in r8, xmm2 left garbage; 2026-11-12)

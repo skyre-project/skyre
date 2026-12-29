@@ -111,7 +111,7 @@ extern "C" float DAT_14331c65c;
 extern "C" void* DAT_143204b30;
 extern "C" char* DAT_14219e5c0;
 extern "C" char DAT_1420b83e8;
-extern "C" void sub_1403ccde0(void* self, void* a2);
+extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* a2);  // 1403ccde0
 extern "C" void sub_1405eb480(char* a1, long long a2);
 extern "C" void BSTEventSource_RegisterSink_44f40(void* a1, void* a2);  // 140644f40
 extern "C" void sub_1407b49d0(void* a1, unsigned long long a2);
@@ -191,7 +191,7 @@ extern "C" void PlayerControls_NotifyHandlers(PlayerControls* a1, InputEvent* a2
 extern "C" void NiPoint2_Unitize(void* a1);  // 1407b5480
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 struct BSStringPool__Entry;
-extern "C" bool sub_140cf9840(char* a1);
+extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" bool UI_GetMenuOpen_69530(char* self, Struct_141169d20* lookupKey);  // 141169530
@@ -226,7 +226,7 @@ extern "C" long long PlayerControls_DoAction(PlayerControls* self, int param_2, 
 extern "C" void ControlMap_SetUserEventEnabled(ControlMap* self, unsigned mask, bool set, bool mirror);  // 140cefaa0
 extern "C" void sub_140cefb30(char* a);
 extern "C" void ControlMap_LoadStoredControls(char* a);  // 140cefb50
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 namespace {
 struct FixedStr {
     char* data;
@@ -510,7 +510,7 @@ struct Struct_1407b0790_scaleOwner {
 static_assert(sizeof(Struct_1407b0790_scaleOwner) == 0x30, "Struct_1407b0790_scaleOwner layout");
 }
 extern "C" void sub_1407234b0(void* a, float b);
-extern "C" bool PlayerCamera_QFreeRotationMode(PlayerCamera* self);
+extern "C" bool PlayerCamera_QFreeRotationMode(PlayerCamera* self);  // 1408f8ff0
 extern "C" float DAT_141b5be64;
 
 // sub_1407ad450  name: PlayerControls::Ctor  // src: COMMONLIB (CommonLibSSE-po3)
@@ -572,7 +572,7 @@ PlayerControls* PlayerControls::Ctor() {
     this->gamepadLookMaxedTime = 0;
 
     BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, this);
-    sub_1403ccde0(UI_pInstance + 8, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
+    BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
     sub_1405eb480(UI_pInstance + 0x60, (long long)&static_cast<BSTEventSinkT<MenuModeChangeEvent>&>(*this));
     sub_1407b49d0((char*)ScriptEventSourceHolder::GetSingleton() + 0x528, (unsigned long long)&static_cast<BSTEventSinkT<TESFurnitureEvent>&>(*this));
     this->RegisterHandlers();
@@ -651,7 +651,7 @@ __forceinline void ProcessEvents(PlayerControls* self, InputEvent* events) {
         AddAndRemoveHandlers(self);
         const unsigned kMouse = 1;
         if (!*(void**)event->QUserEvent()) continue;  // nothing the player means
-        if (!sub_140cf9840((char*)g_Main_ctor_ptr) || event->device > kMouse) self->data.hasUserInput = true;
+        if (!BSInputManager_IsGamepadConnected((char*)g_Main_ctor_ptr) || event->device > kMouse) self->data.hasUserInput = true;
     }
 }
 
@@ -750,7 +750,7 @@ BSEventNotifyControl PlayerControls::ProcessEvent(MenuOpenCloseEvent* event /* s
     if (event->opening) {
         // Press path: refresh gamepad/flag state before dispatching.
         sub_140cefb30(ControlMap_pInstance);
-        (*(char*)&self->togglePOVHandler) = !sub_140cf97b0(((char*)g_Main_ctor_ptr));
+        (*(char*)&self->togglePOVHandler) = !BSInputManager_QUsingGamepad(((char*)g_Main_ctor_ptr));
         if (Actor_GetWantSprinting((char*)g_pPlayer))
             PlayerControls_DoAction(PlayerControls_pInstance, 0x42, 2);
         ControlMap_SetUserEventEnabled((ControlMap*)ControlMap_pInstance, 0x800, false, false);
@@ -965,7 +965,7 @@ char PlayerControls::ResetCastingState() {
         handler->SetHeldStateActive_8(0u);
     initOk = ((bool (*)(char* self, void* p2))UI_GetMenuOpen_69530)(UI_pInstance, &g_pInterfaceStrings->dialogueMenu);  // src: GUESS (low)
     if (initOk) {
-        initOk = sub_140cf97b0(((char*)g_Main_ctor_ptr)) == 0;  // src: GUESS (low)
+        initOk = BSInputManager_QUsingGamepad(((char*)g_Main_ctor_ptr)) == 0;  // src: GUESS (low)
         this->notifyingHandlers = initOk;
     }
     return initOk;  // src: GUESS (low)
@@ -1162,7 +1162,7 @@ void PlayerControls::UpdateAimOffset() {
 // sub_1407ae080: returns 1 if sub_140cf9840(DAT_143204b30) is nonzero or byte at this+0x49 is nonzero, else 0.
 char PlayerControls::QIsRunning() {
     SKD_FN(1407ae080);
-    char callResult = ((bool (*)(void*))sub_140cf9840)(g_Main_ctor_ptr);  // src: GUESS (low) (holds the callee's return value)
+    char callResult = ((bool (*)(void*))BSInputManager_IsGamepadConnected)(g_Main_ctor_ptr);  // src: GUESS (low) (holds the callee's return value)
     if (callResult || this->data.running)
         return 1;
     return callResult;  // src: GUESS (low)

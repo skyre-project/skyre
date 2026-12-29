@@ -66,12 +66,12 @@ struct Opaque_140494230_table2;
 struct Opaque_140494230_table3;
 extern "C" char DAT_1418d2590[];
 extern "C" char DAT_1418c6910[];
-extern "C" void* sub_140449860(void);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 extern "C" void* sub_14045adc0(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" void Actor_SetLooking(long long param_1, float param_2, unsigned long long param_3, unsigned long long param_4);  // 140692eb0
 extern "C" void Actor_ClearLookAtTarget(Actor* self);  // 1406a6c90
 extern "C" void AIProcess_SetHigh_DetectAlert(char* a, char* b);  // 1406f22b0
@@ -151,8 +151,8 @@ void** BGSProcedureUseWeaponExecState::Destruct() {
     char* heldObj08 = (char*)this->location;  // src: GUESS (medium)
     if (heldObj08) {
         unsigned long long key08 = (*(unsigned long long (**)(void*))(*(char**)heldObj08 + 0x98))(heldObj08);  // src: GUESS (low)
-        Opaque_1404937b0_mgr08* mgr08 = (Opaque_1404937b0_mgr08*)sub_140449860();  // src: GUESS (low)
-        unsigned long long handler08 = sub_140461a70((char*)mgr08, (unsigned long long*)key08);  // src: GUESS (low)
+        Opaque_1404937b0_mgr08* mgr08 = (Opaque_1404937b0_mgr08*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        unsigned long long handler08 = BSTFactoryManager_GetFactory((char*)mgr08, (unsigned long long*)key08);  // src: GUESS (low)
         if (handler08)
             (*(void (**)(void*, void*))(*(char**)handler08 + 0x10))((void*)handler08, heldObj08);
     }
@@ -162,8 +162,8 @@ void** BGSProcedureUseWeaponExecState::Destruct() {
     char* heldObj10 = (char*)this->targetLocation;  // src: GUESS (medium)
     if (heldObj10) {
         unsigned long long key10 = (*(unsigned long long (**)(void*))(*(char**)heldObj10 + 0x98))(heldObj10);  // src: GUESS (low)
-        Opaque_1404937b0_mgr10* mgr10 = (Opaque_1404937b0_mgr10*)sub_140449860();  // src: GUESS (low)
-        unsigned long long handler10 = sub_140461a70((char*)mgr10, (unsigned long long*)key10);  // src: GUESS (low)
+        Opaque_1404937b0_mgr10* mgr10 = (Opaque_1404937b0_mgr10*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        unsigned long long handler10 = BSTFactoryManager_GetFactory((char*)mgr10, (unsigned long long*)key10);  // src: GUESS (low)
         if (handler10)
             (*(void (**)(void*, void*))(*(char**)handler10 + 0x10))((void*)handler10, heldObj10);
     }
@@ -213,7 +213,7 @@ void BGSProcedureUseWeaponExecState::RecycleChildren() {
     void* obj1 = this->location;  // src: GUESS (medium)
     if (obj1) {
         Opaque_140493980_key1* key1 = (Opaque_140493980_key1*)(*(void* (**)(void*))(*(char**)obj1 + 0x98))(obj1);  // src: GUESS (medium)
-        unsigned long long res1 = sub_140461a70((char*)sub_140449860(), (unsigned long long*)key1);  // src: GUESS (low)
+        unsigned long long res1 = BSTFactoryManager_GetFactory((char*)BSTSingletonImplicit_QInstance(), (unsigned long long*)key1);  // src: GUESS (low)
         if (res1)
             (*(void (**)(void*, void*))(*(char**)res1 + 0x10))((void*)res1, obj1);
     }
@@ -222,7 +222,7 @@ void BGSProcedureUseWeaponExecState::RecycleChildren() {
     this->location = 0;
     if (obj2) {
         Opaque_140493980_key2* key2 = (Opaque_140493980_key2*)(*(void* (**)(void*))(*(char**)obj2 + 0x98))(obj2);  // src: GUESS (medium)
-        unsigned long long res2 = sub_140461a70((char*)sub_140449860(), (unsigned long long*)key2);  // src: GUESS (low)
+        unsigned long long res2 = BSTFactoryManager_GetFactory((char*)BSTSingletonImplicit_QInstance(), (unsigned long long*)key2);  // src: GUESS (low)
         if (res2)
             (*(void (**)(void*, void*))(*(char**)res2 + 0x10))((void*)res2, obj2);
     }
@@ -298,7 +298,7 @@ void BGSProcedureUseWeaponExecState::LoadGame(BGSLoadGameBuffer* stream /* src: 
         FixedStr key;  // src: GUESS (medium)
         stream->LoadStringA_140637c30(&key);
         void* obj = nullptr;  // src: GUESS (medium)
-        Struct_140493c80_mgr* mgr = (Struct_140493c80_mgr*)sub_140449860();  // src: GUESS (medium)
+        Struct_140493c80_mgr* mgr = (Struct_140493c80_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, key.data);
         TableEntry* entries = (TableEntry*)mgr->unk1A0;  // src: GUESS (medium)
@@ -325,7 +325,7 @@ void BGSProcedureUseWeaponExecState::LoadGame(BGSLoadGameBuffer* stream /* src: 
         FixedStr key;  // src: GUESS (medium)
         stream->LoadStringA_140637c30(&key);
         void* obj = nullptr;  // src: GUESS (medium)
-        Struct_140493c80_mgr* mgr = (Struct_140493c80_mgr*)sub_140449860();  // src: GUESS (medium)
+        Struct_140493c80_mgr* mgr = (Struct_140493c80_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, key.data);
         TableEntry* entries = (TableEntry*)mgr->unk1A0;  // src: GUESS (medium)
@@ -395,8 +395,8 @@ BGSProcedureUseWeaponExecState* BGSProcedureUseWeaponExecState::DeletingDtor(uns
     char* ownedSub1 = (char*)this->location;  // src: GUESS (medium)
     if (ownedSub1) {
         char* key1 = (char*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)ownedSub1)->QType)(ownedSub1);  // src: GUESS (medium)
-        Opaque_140494230_table1* table1 = (Opaque_140494230_table1*)sub_140449860();  // src: GUESS (low)
-        IBSTCreator* entry1 = (IBSTCreator*)sub_140461a70((char*)table1, (unsigned long long*)key1);  // src: GUESS (low)
+        Opaque_140494230_table1* table1 = (Opaque_140494230_table1*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        IBSTCreator* entry1 = (IBSTCreator*)BSTFactoryManager_GetFactory((char*)table1, (unsigned long long*)key1);  // src: GUESS (low)
         if (entry1)
             entry1->Destroy(ownedSub1);
     }
@@ -404,8 +404,8 @@ BGSProcedureUseWeaponExecState* BGSProcedureUseWeaponExecState::DeletingDtor(uns
     char* ownedSub2 = (char*)this->targetLocation;  // src: GUESS (medium)
     if (ownedSub2) {
         char* key2 = (char*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)ownedSub2)->QType)(ownedSub2);  // src: GUESS (medium)
-        Opaque_140494230_table2* table2 = (Opaque_140494230_table2*)sub_140449860();  // src: GUESS (low)
-        char* entry2 = (char*)sub_140461a70((char*)table2, (unsigned long long*)key2);  // src: GUESS (low)
+        Opaque_140494230_table2* table2 = (Opaque_140494230_table2*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        char* entry2 = (char*)BSTFactoryManager_GetFactory((char*)table2, (unsigned long long*)key2);  // src: GUESS (low)
         if (entry2)
             ((void (*)(void*, void*))(*(const AutoRegisterCreator_vtbl**)entry2)->Destroy)(entry2, ownedSub2);
     }

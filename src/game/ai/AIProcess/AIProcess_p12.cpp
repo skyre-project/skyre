@@ -495,7 +495,7 @@ static_assert(sizeof(Struct_1406f31a0_idList) == 0x418, "Struct_1406f31a0_idList
 }
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" void TESActionData_Process(TESActionData* rec /* src: GUESS (low) */);  // 14078db80
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -636,7 +636,7 @@ extern "C" float DAT_14331c460;
 extern "C" void BSSimpleList_Clear_7f6b0(long long* list, Callback cb, void* arg);  // 14017f6b0
 extern "C" void BSResource_EntryRelease(Struct_1404231a0* entry);  // 140246fe0
 extern "C" void ActiveEffect_RevertActiveEffectList(void* a1, char** a2);  // 1405bc790
-extern "C" void sub_1405ec640(char* self);
+extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
 extern "C" Actor* BGSLoadFormData_GetActor(char* s);  // 140637520
 extern "C" void ActorPackage_NullOut_Thunk(__int64 aw1);  // 1406e0da0
 extern "C" void sub_1406f3ad0(AIProcess* self);
@@ -798,7 +798,7 @@ __forceinline float wrap_angle(float a) {
     return a;
 }
 }
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 namespace {
 // Struct_140701680_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140701680_obj {
@@ -2166,7 +2166,7 @@ void AIProcess::RunQueuedAnimationActionAndAdjustments(Actor* actor /* src: GUES
             if (action) {
                 ActRec actData; // src: GUESS (medium)
                 ActionInput_ctor((ActionInput*)&actData, 2, actor, action, 0);
-                sub_14023fea0(actData.s0);
+                ActionOutput_ctor(actData.s0);
                 actData.tail = 0;
                 actData.vt = vtbl_1418058f8;
                 TESActionData_Process((TESActionData*)&actData);
@@ -2475,7 +2475,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
         if (greetTopic) {
             reloadedHigh->greetTopic = nullptr;
             if (_InterlockedExchangeAdd(greetTopic, -1) == 1) {
-                sub_1405ec640((char*)greetTopic);
+                DialogueItem_dtor((char*)greetTopic);
                 ((void (*)(__int64 aw1))operator_delete_sized)((__int64)greetTopic);
             }
         }
@@ -2900,7 +2900,7 @@ TESObjectREFR* AIProcess::GetReanimateCaster() {
         return nullptr;
     TESObjectREFR* smartObj = 0;  // src: GUESS (medium)
     try {
-        sub_14018ff80(&owner->reanimateCaster, &smartObj);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&owner->reanimateCaster, &smartObj);
     } catch (...) {
         throw;
     }

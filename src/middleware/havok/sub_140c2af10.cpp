@@ -30,9 +30,9 @@ extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" void hkString_memCmp(char* a, char* b, char* c);  // 140aa5fe0
 extern "C" void* GetGlobal_34220();  // 140b34220
 extern "C" int hkString_strCmp(void* a, void* b);  // 140aa58f0
-extern "C" void* sub_140c59da0(void* p, __int64 a, unsigned b);
+extern "C" void* hkIstream_ctor(void* p, __int64 a, unsigned b);  // 140c59da0
 extern "C" __int64 hkSerializeUtil_load_2ab70(void* p, void* a3, __int64 a4, unsigned a5);  // 140c2ab70
-extern "C" void sub_140c59eb0(void* p);
+extern "C" void hkIstream_dtor(void* p);  // 140c59eb0
 extern "C" char* hkSerializeUtil_AreClassesUpToDate(void* buf, __int64 a);  // 140c2c180
 extern "C" __int64 hkBinaryPackfileReader_LoadOnHeap(__int64 a, unsigned b, void* c);  // 140c3c770
 extern "C" char DAT_1420c2888[];
@@ -54,8 +54,8 @@ extern "C" __int64 sub_140c2af10(Struct_140c2af10_a1* self /* src: GUESS (medium
                 return hkBinaryPackfileReader_LoadOnHeap((__int64)self, a2, nullptr);
         }
     }
-    hkIstream* istream = (hkIstream*)sub_140c59da0(v14, (__int64)self, a2);
+    hkIstream* istream = (hkIstream*)hkIstream_ctor(v14, (__int64)self, a2);
     __int64 result = hkSerializeUtil_load_2ab70(istream->streamReader, errorDetails, a4, a5);
-    sub_140c59eb0(v14);
+    hkIstream_dtor(v14);
     return result;
 }

@@ -16,7 +16,7 @@ extern "C" char DAT_141a2bab8[];
 extern "C" char DAT_141a2b938[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GFxTimelineDef_Frame_DestroyTags(void*);  // 140e03140
-extern "C" void sub_140d5aa30(void*);
+extern "C" void GHashSetBase_dtor_5aa30(void*);  // 140d5aa30
 
 extern "C" void* sub_140d5ae80(GFxSpriteDef* p) {
     unsigned int i = 0;
@@ -32,7 +32,7 @@ extern "C" void* sub_140d5ae80(GFxSpriteDef* p) {
     g->vtbl->Free(g, p->pScale9Grid);
     g = GMemory_pGlobalHeap;
     g->vtbl->Free(g, p->Playlist);
-    sub_140d5aa30(&p->NamedFrames);
+    GHashSetBase_dtor_5aa30(&p->NamedFrames);
     void* vt = DAT_141a2b938;
     *(void**)p = vt;
     return vt;

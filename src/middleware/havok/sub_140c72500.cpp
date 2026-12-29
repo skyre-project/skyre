@@ -31,7 +31,7 @@ extern "C" int sub_140c5ae50(char* a, int idx);
 extern "C" int sub_140c5ae60(char* a, int idx);
 extern "C" long long hkDataObject_getMemberValue(void** a1, long long a2, int idx);  // 140c5ae70
 extern "C" const char* sub_140c5aea0(char* a, int idx);
-extern "C" void sub_140c5b120(char* a);
+extern "C" void hkDataArray_dtor(char* a);  // 140c5b120
 extern "C" int hkDataArray_getSize(char* a);  // 140c5b160
 extern "C" int hkXmlTagfileWriter_IsMemberWritten(long long* a1);  // 140c6fe10
 extern "C" void Context_writeValue(ArrData* a1, long long* a2, void* a3);  // 140c70340
@@ -57,7 +57,7 @@ extern "C" void sub_140c72500(ArrData* a1, char* a2, Opaque_140c72500_a3* a3) {
                     hkOstream_printf(a3, str_141a190e0, indentStr, kind, name, count);
                     Context_writeValue(a1, v10, a3);
                     hkOstream_printf(a3, str_141a190d8, kind);
-                    sub_140c5b120((char*)&v11);
+                    hkDataArray_dtor((char*)&v11);
                 } else {
                     const char* kind = DAT_1420c8b60[(int)hkDataObject_Value_getType(v10)];
                     if (hkDataObject_Value_getType(v10) == 0xA && !hkDataObject_Value_asString((char*)v10)) {

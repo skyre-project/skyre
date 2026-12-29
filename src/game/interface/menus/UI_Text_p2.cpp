@@ -19,7 +19,7 @@ extern "C" void* DAT_14369ade0;
 
 // sub_1415f50e0  name: UIText_MeasureSelectedString  // src: GUESS (confidence: medium) (picks an inline or heap string by flag, calls a measuring routine with width delta, returns first fl)
 // sub_1415f50e0: select a1+0x78 or a1+0x58 (deref if long/heap form), call sub_141182970 (BSScaleformMovieLoadTask::MeasureTextExtent), return float out.
-float UI_Text::sub_1415f50e0() {
+float UI_Text::UIText_MeasureSelectedString() {
     SKD_FN(1415f50e0);
     Struct_1415f50e0_selected* selected;  // src: GUESS (medium)
     float out_pair[2];  // sub_141182970 writes two floats (src: GUESS (low))

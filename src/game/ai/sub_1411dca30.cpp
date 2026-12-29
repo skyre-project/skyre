@@ -11,7 +11,7 @@ struct Struct_1411dca30_unk08_el {
 };
 static_assert(sizeof(Struct_1411dca30_unk08_el) == 0x48, "Struct_1411dca30_unk08_el layout");
 }
-extern "C" void* sub_141203c50(void* p);
+extern "C" void* BSPathingNode_ctor(void* p);  // 141203c50
 
 extern "C" void sub_1411dca30(Struct_1411dca30* self /* src: GUESS (medium) */, unsigned firstIndex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     if (count) {
@@ -19,7 +19,7 @@ extern "C" void sub_1411dca30(Struct_1411dca30* self /* src: GUESS (medium) */, 
         char* record = (char*)((Struct_1411dca30_unk08_el*)self->unk08)[firstIndex].unk00;  // src: GUESS (medium)
         do {
             // each record is 0x48 bytes; the callee processes one record
-            sub_141203c50(record);
+            BSPathingNode_ctor(record);
             record += 0x48;
             --remaining;
         } while (remaining);

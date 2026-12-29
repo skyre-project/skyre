@@ -7,7 +7,7 @@
 #include "types/_A0x76ca921f__ItemCraftedToMiscStatHandler.h"
 #include "skd.h"
 #include "global_names.h"  // global names
-extern "C" int sub_14024a2a0(void* key, char notify);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 extern "C" char DAT_1431a5228[];
 extern "C" char DAT_1431a5230[];
 extern "C" char DAT_1431a5238[];
@@ -25,26 +25,26 @@ BSEventNotifyControl ItemCraftedToMiscStatHandler::ProcessEvent(ItemCrafted__Eve
     TESForm* form = state->item;
     if (form) {
         if (state->unk09) {
-            sub_14024a2a0(TESTrackedEvents_strMagicItemsMade, 1);
+            MiscStatManager_Increment(TESTrackedEvents_strMagicItemsMade, 1);
         } else {
             switch ((unsigned char)form->formType) {
             case 0x1A:
                 if (state->unk08) {
-                    sub_14024a2a0(TESTrackedEvents_strArmorMade, 1);
+                    MiscStatManager_Increment(TESTrackedEvents_strArmorMade, 1);
                 } else {
-                    sub_14024a2a0(TESTrackedEvents_strArmorImproved, 0);
+                    MiscStatManager_Increment(TESTrackedEvents_strArmorImproved, 0);
                 }
                 break;
             case 0x29:
-                sub_14024a2a0(!state->unk08 ? TESTrackedEvents_strWeaponsImproved : TESTrackedEvents_strWeaponsMade, state->unk08 != 0);
+                MiscStatManager_Increment(!state->unk08 ? TESTrackedEvents_strWeaponsImproved : TESTrackedEvents_strWeaponsMade, state->unk08 != 0);
                 break;
             case 0x2E:
-                sub_14024a2a0(((MagicItem*)form)->IsPoison() ? TESTrackedEvents_strPoisonsMixed : TESTrackedEvents_strPotionsMixed, 1);
+                MiscStatManager_Increment(((MagicItem*)form)->IsPoison() ? TESTrackedEvents_strPoisonsMixed : TESTrackedEvents_strPotionsMixed, 1);
                 break;
             }
         }
         if (state->unk0A)
-            sub_14024a2a0(g_strStalhrimItemsCrafted, 1);
+            MiscStatManager_Increment(g_strStalhrimItemsCrafted, 1);
     }
     return BSEventNotifyControl::kContinue;
 }

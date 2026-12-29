@@ -33,7 +33,7 @@ struct ActionInput;
 struct Obj;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" unsigned long long ActorMediator_DoAction(ActorMediator* param_1, void* param_2, unsigned long long param_3, BGSActionData* param_4);  // 1406dfbc0
 struct BSStringPool__Entry;
@@ -71,7 +71,7 @@ extern "C" void sub_1406d85d0(Actor* self /* src: GUESS (medium) */) {
         v11_ff_t& frame = v11_ff.frame;  // src: GUESS (low)
         Struct_1406d85d0_outRef* outRef;  // src: GUESS (low)
         ActionInput_ctor((ActionInput*)&req, 2, self, form, nullptr);
-        sub_14023fea0(name);
+        ActionOutput_ctor(name);
         flag = 0;
         base[0] = (long long)TESActionData_vftable;
         if (!(unsigned char)((unsigned long long (*)(unsigned long long, long long*))ActorMediator_DoAction)(ActorMediator_pInstance, (long long*)&req)) {

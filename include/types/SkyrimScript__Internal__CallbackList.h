@@ -37,7 +37,7 @@ struct SkyrimScript__Internal__CallbackList : public BSIntrusiveRefCounted {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned Flush();                        // sub_1409adbb0
-    SKD_METHOD bool sub_1409adfc0(char* predicate /* src: GUESS (low) */, char* ctx /* src: GUESS (low) */); // sub_1409adfc0
+    SKD_METHOD bool Load(char* predicate /* src: GUESS (low) */, char* ctx /* src: GUESS (low) */); // sub_1409adfc0
     SKD_METHOD unsigned char LoadStreamedEntryTables(void* reader /* src: GUESS (medium) */, char* stream /* src: GUESS (medium) */); // sub_1409ae1c0
     SKD_METHOD SkyrimScript__Internal__CallbackList* Destruct_1409b1150(unsigned flags /* src: GUESS (high) */); // sub_1409b1150
     SKD_METHOD long long FindAndAcquire(long long key /* src: GUESS (medium) */); // sub_1409b1300

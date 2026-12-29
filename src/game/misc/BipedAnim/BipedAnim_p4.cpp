@@ -321,7 +321,7 @@ unsigned char PlayerCharacter_Is1stPersonBiped(char* player, char** biped);
 void* BIPOBJECT_assign(char* dst, char* src);
 void BipedAnim_HideShowBufferedSkin(char* self, char* part, unsigned idx, unsigned char flag);
 void BIPOBJECT_Clear(char* slotCopy);
-void sub_14021d9c0(char* self, char* part, unsigned idx);
+void BipedAnim_AdjustSkinComplexion(char* self, char* part, unsigned idx);
 void BipedAnim_RemovePart_18000(char* self, char* slotCopy, char a3, int a4);
 char** BSTSmartPointer_BipedPartRequest_assign(char* dst, char* src);
 bool TaskQueueInterface_ShouldUseTaskQueue();
@@ -338,7 +338,7 @@ long long BSFixedString_length(char* p);
 bool sub_14021cb60(char* self, int idx);
 int BSModelDB_Demand_c8fe0(char* path, char** handle, void* args);
 char** BlockPool_AllocateSlot(char* p);
-int sub_1403afeb0(char* npc);
+int TESActorBase_GetSex(char* npc);
 int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 bool BSModelDB_GetCached(const char* name, char* slot);
 unsigned char sub_140fde7a0(char* p);
@@ -350,7 +350,7 @@ void BSShaderProperty_SetFadeNodeRecurse(char* node, char* p2);
 void TESModelTextureSwap_SwapTextures(char* src, char* dst);
 void BSFadeNode_SetLODMultType(char* a, int b);
 void BSModelDB_AddModel(const char* path, char** node, char* slot, bool flag);
-char* sub_14021ce30(char* self, char* node, int idx, bool isPlayer, char a5, char* a6);
+char* BipedAnim_ApplySkinnedObjects(char* self, char* node, int idx, bool isPlayer, char a5, char* a6);
 void sub_14021bab0(char* self, int idx, char** out);
 void sub_14021f3b0(char* root, char* node, char* a3, char** biped, int idx);
 unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* node);
@@ -363,7 +363,7 @@ void* BGSDefaultObjectManager_GetDefaultObject(int index);
 unsigned char BipedAnim_CreateAnimationGraphManagerHolder(char* self, int idx, char* ref);
 void NiAVObject_Update(char* obj, char** arg);
 void BSTArrayBase_ClearAndDeallocate(char* p);
-void sub_14020ade0(char* p);
+void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* p);
 FixedStrings* FixedStrings_GetSingleton(void);
 bool IAnimationGraphManagerHolder_SetGraphVariable(char* p1, char* p2, float p3);
 void Actor_HideShield(char* actor, unsigned char flag);
@@ -648,7 +648,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                 BipedAnim_HideShowBufferedSkin((char*)this, *(char**)&((Struct_140218e50_slot*)slot)->unk30, idx, isPlayer);
                 BIPOBJECT_Clear((char*)&((Struct_140218e50_slot*)slot)->unk13C0);
                 if (*(unsigned char*)bBipedAnimUpdateSkins && *(char**)&((Struct_140218e50_slot*)slot)->unk30)
-                    ::sub_14021d9c0((char*)this, *(char**)&((Struct_140218e50_slot*)slot)->unk30, idx);
+                    ::BipedAnim_AdjustSkinComplexion((char*)this, *(char**)&((Struct_140218e50_slot*)slot)->unk30, idx);
                 char* addon = *(char**)&((Struct_140218e50_slot*)slot)->unk18;
                 if (addon && addon != *(char**)&((Struct_140218e50_slot*)slot)->unk10)
                     wsum += *(float*)&((Struct_140218e50_addon*)addon)->unk48;
@@ -788,7 +788,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                 unsigned addonId = ad->unk14;
                 double pct = w * 100.0f;
                 char* itemName = (char*)((TESForm*)it)->GetFormEditorID();
-                int sex = sub_1403afeb0((char*)b);
+                int sex = TESActorBase_GetSex((char*)b);
                 char* addonName = (char*)((TESForm*)ad)->GetFormEditorID();
                 char buf[0x104];  // rbp+0x1e0
                 crt_sprintf_s_18990(buf, 0x104, "%s (%08X)[%d]/%s (%08X) [%2.0f%%]", addonName, addonId, sex, itemName,
@@ -800,7 +800,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                 } else if (sub_140fde7a0(modelNode)) {
                     clone = 0;
                 } else if (*(char*)bUseBodyMorphs_General && *(char**)&((Struct_140218e50_slot*)slot)->unk18 &&
-                           ((Struct_140218e50_unk18*)((char*)(*(char**)&((Struct_140218e50_slot*)slot)->unk18) + (long long)sub_1403afeb0((char*)base)))->unk42 > 1) {
+                           ((Struct_140218e50_unk18*)((char*)(*(char**)&((Struct_140218e50_slot*)slot)->unk18) + (long long)TESActorBase_GetSex((char*)base)))->unk42 > 1) {
                     // weight-blended model: load the _0 / _1 partner
                     char* mp = ((FnGet)(*(const TESModel_vtbl**)(*(char**)&((Struct_140218e50_slot*)slot)->unk20))->GetModel)(*(char**)&((Struct_140218e50_slot*)slot)->unk20);
                     u64 len = 0;
@@ -912,7 +912,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                         BSModelDB_AddModel(buf, (char**)&c2, (char*)&((Struct_140218e50_slot*)slot)->unk80, true);
                         niRelease((char*)c2);
                     }
-                    char* r = ::sub_14021ce30((char*)this, (char*)node, idx, isPlayer != 0, 0, 0);
+                    char* r = ::BipedAnim_ApplySkinnedObjects((char*)this, (char*)node, idx, isPlayer != 0, 0, 0);
                     if (r) {
                         niAddRef(r);
                         attached = (NiNode*)r;
@@ -975,7 +975,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                 niRelease((char*)node);
                 niRelease((char*)cloneOut);
                 BSTArrayBase_ClearAndDeallocate(cp.raw + 0x38);
-                sub_14020ade0(cp.raw + 8);
+                NiCloningProcess_TableType_NiObject_NiObject_dtor(cp.raw + 8);
             }
             sub_14020c650(handle);
             niRelease(modelNode);

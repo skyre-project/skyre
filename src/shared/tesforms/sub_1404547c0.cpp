@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_1404547c0_entry) == 0x18, "Struct_1404547c0_entry la
 extern "C" char* BGSPackageDataList_ctor(void* a);  // 14044b560
 extern "C" void BGSPackageDataList_DeleteData(void* self);  // 14044c300: ClearPointerArray
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0: CRC32Calculator::SizeOf64
-extern "C" Struct_1404524f0* sub_140450ac0();  // GetCreatorRegistry
+extern "C" Struct_1404524f0* BSTSingletonImplicit_QInstance_50ac0();  // 140450ac0: GetCreatorRegistry
 extern "C" unsigned int BGSPackageDataList_Add(void* self, void* v, unsigned char b);  // 14044bf20: TagTable::AddEntry
-extern "C" long long sub_14044b580(char* a);  // TESCustomPackageData::ReleaseMembers
+extern "C" long long BGSPackageDataList_dtor(char* a);  // 14044b580: TESCustomPackageData::ReleaseMembers
 extern "C" unsigned long long DAT_1431e91e0;
 
 extern "C" long long sub_1404547c0() {
@@ -25,7 +25,7 @@ extern "C" long long sub_1404547c0() {
     unsigned hash;  // src: GUESS (low) (CRC32 output of the key)
     unsigned long long result = 0;  // src: GUESS (medium) (value returned to the guard release)
     BGSPackageDataList_ctor(guardBuf);
-    Struct_1404524f0* registry = sub_140450ac0();  // src: GUESS (medium) (singleton fetched before the lookup)
+    Struct_1404524f0* registry = BSTSingletonImplicit_QInstance_50ac0();  // src: GUESS (medium) (singleton fetched before the lookup)
     BSCRC32_CRC_8Bytes(&hash, BGSPackageDataTopic_Type);
     char* buckets = (char*)registry->unk1820;  // src: GUESS (low) (bucket array pointer)
     if (buckets) {
@@ -47,5 +47,5 @@ extern "C" long long sub_1404547c0() {
 LABEL_8:
     BGSPackageDataList_Add(guardBuf, (void*)result, 0xFF);
     BGSPackageDataList_DeleteData(guardBuf);
-    return sub_14044b580(guardBuf);
+    return BGSPackageDataList_dtor(guardBuf);
 }

@@ -210,7 +210,7 @@ void hkbSequence::calcContentStatistics_140b19fc0(char* a2) {
 
 // sub_140b1a240  name: hkbSequence::handleEvent  // src: LE_MAP (?handleEvent@hkbSequence@@UAEXABVhkbContext@@VhkbEvent@@@Z, matched by vtable slot 0x6 of hkbSequence)
 // sub_140b1a240: conditional sub_140aa6960 lookup on a3 index, then update flag state at +0xf4 / +0xf0.
-long long hkbSequence::sub_140b1a240(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, unsigned int* e /* name src: FO4_PDB */) {
+long long hkbSequence::handleEvent_1a240(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, unsigned int* e /* name src: FO4_PDB */) {
     SKD_FN(140b1a240);
     long long result = *e;
     Struct_140b1a240_v5* v5 = (Struct_140b1a240_v5*)this->eventIdMap;
@@ -229,7 +229,7 @@ long long hkbSequence::sub_140b1a240(hkbContext* context /* src: FO4_PDB */ /* n
 // sub_140b1a2c0  name: hkbSequence::Update  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of hkbNode; the name our header has for it from CommonLib; LE: update)
 // sub_140b1a2c0: per-node update; accumulates a1+0xF0, swaps a2 slot, dispatches 4 child arrays, then calls sub_140ad0d70
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* hkbSequence::sub_140b1a2c0(void** a2, float value /* src: GUESS (low) */) {
+void* hkbSequence::Update_1a2c0(void** a2, float value /* src: GUESS (low) */) {
     SKD_FN(140b1a2c0);
     void* result = 0;
     if ((unsigned char)this->isEnabled) {

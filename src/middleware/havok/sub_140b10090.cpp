@@ -145,7 +145,7 @@ __int64 hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int size);
 __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);
 unsigned long long hkbRagdollDriver_getRagdoll(char* a);
 void hkbRagdollDriver_scalePose(unsigned char param_1, int param_2, void* param_3, void* param_4, float param_5);
-__m128* sub_140acaea0(void* a1);
+__m128* hkbContext_getWorldUpWS(void* a1);
 void sub_140ad8670(void* a1, void* a2, void* a3);
 void hkbUtils_alignLocalAxis(__m128* a1, __m128* a2, __m128* a3, void* a4, __m128* a5, float a6, float a7);
 void hkaSkeletonMapper_mapPose_ecaa0(void* a1, void* a2, void* a3, void* a4, int a5);
@@ -312,7 +312,7 @@ extern "C" __int64 sub_140b10090(__m128* a1, hkbContext* context /* src: FO4_PDB
     if ((_mm_movemask_ps(_mm_cmple_ps(diff, kVec4_0p001)) & 0xF) == 0xF ||
         (v43 = ((Struct_140b10090_a1*)a1)->unk64, v43 < ((Struct_140b10090_a1*)a1)->unk70)) {
         v43 = ((Struct_140b10090_a1*)a1)->unk60;
-        v48 = *sub_140acaea0(v6);
+        v48 = *hkbContext_getWorldUpWS(v6);
     } else {
         v48 = v50_vec;
     }

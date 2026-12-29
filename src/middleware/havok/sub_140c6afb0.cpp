@@ -89,7 +89,7 @@ extern "C" DataArray* hkDataArray_swizzleObjectMember(const DataArray* array, Da
 extern "C" int hkDataClass_getNumMembers(const DataClass* dataClass);  // 140c5b530: hkDataClass::getNumMembers
 extern "C" void hkDataClass_getAllMemberInfo(const DataClass* dataClass, clib::hkArrayOf<MemberInfo>* infos);  // 140c5b560: hkDataClass::getAllMemberInfo
 extern "C" void hkDataClass_dtor(DataClass* dataClass);  // 140c5b3e0: ~hkDataClass (does nothing)
-extern "C" void sub_140c5b120(DataArray* array);  // ~hkDataArray
+extern "C" void hkDataArray_dtor(DataArray* array);  // 140c5b120: ~hkDataArray
 extern "C" void hkRefPtr_Release(DataObject* object);  // 140c5aa10: ~hkDataObject
 extern "C" void hkOArchive_write8u(Writer* writer, unsigned char value);  // 140ab7940: hkOArchive::write8u
 extern "C" void hkOArchive_writeFloat32(Writer* writer, float value);  // 140ab7a90: hkOArchive::writeFloat32
@@ -110,7 +110,7 @@ extern "C" void sub_140c6afb0(Writer* writer /* src: GUESS (high) */, const Data
             DataArray tuple;
             hkDataArray_Value_asArray(hkDataArray_at_const(array, &element, i), &tuple);
             sub_140c6afb0(writer, &tuple, hkDataArray_getSize(&tuple));
-            sub_140c5b120(&tuple);
+            hkDataArray_dtor(&tuple);
         }
         return;
     }
@@ -207,7 +207,7 @@ extern "C" void sub_140c6afb0(Writer* writer /* src: GUESS (high) */, const Data
                     break;
                 }
             }
-            sub_140c5b120(&values);
+            hkDataArray_dtor(&values);
         }
 
         clib::hkArrayOf<unsigned char> packed;
@@ -227,7 +227,7 @@ extern "C" void sub_140c6afb0(Writer* writer /* src: GUESS (high) */, const Data
             DataArray values;
             hkDataArray_swizzleObjectMember(array, &values, members.items[i].name);
             sub_140c6afb0(writer, &values, count);
-            sub_140c5b120(&values);
+            hkDataArray_dtor(&values);
         }
         FreeTemp<1>(used);
         FreeTemp<(int)sizeof(MemberInfo)>(members);

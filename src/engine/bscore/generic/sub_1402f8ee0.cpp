@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 struct NiAVObject;
 
-extern "C" void sub_141047f70(bhkRefObject* self, NiAVObject* target, int id);
+extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418290b8[];
 extern "C" char DAT_1417e5f20[];
@@ -17,7 +17,7 @@ extern "C" _A0x7816fe07__HavokLink* sub_1402f8ee0(_A0x7816fe07__HavokLink* self,
     *(char**)link = HavokLink_vftable;
     bhkRefObject* held = (bhkRefObject*)self->unk10;  // src: GUESS (medium) refcounted member at +0x10
     if (held) {
-        sub_141047f70(held, 0, 0);
+        bhkWorldObject_SetAVObject(held, 0, 0);
         NiRefObject* released = (NiRefObject*)self->unk10;  // src: GUESS (medium) reload of +0x10 before clearing
         if (released) {
             self->unk10 = nullptr;

@@ -449,7 +449,7 @@ struct TagScope_14030f470 {
     ~TagScope_14030f470() { *slot = old; }
 };
 }
-extern "C" void sub_1402bfe20();
+extern "C" void TESObjectCELL_RemoveReference_bfe20();  // 1402bfe20
 
 // sub_14030b7a0  name: TESWorldSpace::CreateDuplicateForm  // src: COMMONLIB (vtable slot 0x9: TESForm* CreateDuplicateForm(bool a_createEditorID, NiTPointerMap<TESForm*, TESForm*>* a_copyMap) override)
 // sub_14030b7a0: TESWorldSpace::CreateDuplicateForm
@@ -1117,7 +1117,7 @@ void TESWorldSpace::RemovePersistentRef(char* b) {
     }
     char* t1 = *(char**)(a + 0x88);
     if ((unsigned long long)(unsigned long long)(t1) != 0) {
-        ((void (*)(char*))sub_1402bfe20)(t1);
+        ((void (*)(char*))TESObjectCELL_RemoveReference_bfe20)(t1);
         return;
     }
     return;

@@ -52,7 +52,7 @@ struct ReleaseRef {
     }
 };
 }
-extern "C" long long sub_140f62de0(void*, void*, void*);
+extern "C" long long NiSingleInterpController_CopyMembers(void*, void*, void*);  // 140f62de0
 
 // sub_140f97c20  name: NiPoint3InterpController::CreatePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x37 of NiPoint3InterpController, by order between named slots)
 // Vtable+0x1e8 fills a float[3]; allocates 0x38 bytes from MM singleton and calls sub_140f84ca0 with a copy of the vector.
@@ -178,5 +178,5 @@ NiPoint3InterpController* NiPoint3InterpController::DeletingDtor(unsigned int fl
 long long NiPoint3InterpController::CopyMembers_140f97bc0(void* b, void* c) {
     SKD_FN(140f97bc0);
     void* a = (void*)this;
-    return sub_140f62de0(a, b, c);
+    return NiSingleInterpController_CopyMembers(a, b, c);
 }

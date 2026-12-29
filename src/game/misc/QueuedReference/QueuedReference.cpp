@@ -358,7 +358,7 @@ extern "C" long long GetModelForBoundObject(TESBoundObject*, long long);  // 140
 extern "C" unsigned TES_GetLODMult(void*);  // 1401aa120
 extern "C" void sub_1401d1790(TESModelDB__TESQueuedHandles*, long long, void*);
 extern "C" void BGSDestructibleObjectForm_QueueFiles(long long, TESBoundObject*, long long, long long);  // 1401d5820
-extern "C" void sub_1402ebb20(long long*, long long);
+extern "C" void TESObjectREFR_Set3DVerySimple(long long*, long long);  // 1402ebb20
 extern "C" void TESObjectCELL_DecQueuedRefCount(void* cell);  // 1402c9760
 extern "C" char TESObjectREFR_Is3DCritical(long long*);  // 1402e6600
 extern "C" void TESObjectCELL_DecCriticalQueuedRefCount(long long);  // 1402c9800
@@ -749,7 +749,7 @@ void QueuedReference::DoOnCanceled(Opaque_140193b90_ctx2* ctx2 /* src: GUESS (lo
 
     if (resolved != 0) {
         if (this->cloned3D != nullptr) {
-            sub_1402ebb20((long long*)resolved, (long long)this->cloned3D);
+            TESObjectREFR_Set3DVerySimple((long long*)resolved, (long long)this->cloned3D);
             BSFadeNode* oldHandle = this->cloned3D;  // src: GUESS (medium)
             TESObjectREFR* lockOwner = resolved;  // src: GUESS (low)
             if (oldHandle != 0) {

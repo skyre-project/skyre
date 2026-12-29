@@ -35,7 +35,7 @@ struct ExtraSavedHavokData : public BSExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017da70
     SKD_METHOD void** Destruct();                       // sub_140185080
-    SKD_METHOD void sub_140185100();                    // sub_140185100
+    SKD_METHOD void DeleteBuffer();                    // sub_140185100
 };
 
 static_assert(sizeof(ExtraSavedHavokData) == 0x18, "ExtraSavedHavokData layout");

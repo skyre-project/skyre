@@ -27,8 +27,8 @@ struct Struct_1407f5750_p28 {
 };
 static_assert(sizeof(Struct_1407f5750_p28) == 0xC8, "Struct_1407f5750_p28 layout");
 }
-extern "C" void sub_140404ff0(void*);
-extern "C" void sub_1407f5dd0(void* self, TESObjectREFR* key);
+extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(void*);  // 140404ff0
+extern "C" void MuzzleFlash_Position3D(void* self, TESObjectREFR* key);  // 1407f5dd0
 extern "C" NiAVObject* TESObjectWEAP_GetFireNode(TESObjectWEAP* a, void* b);  // 14028c2c0
 extern "C" void NiTimeController_StartAnimations(void*);  // 140ef84e0
 extern "C" void NiAVObject_Update(NiAVObject*, NiUpdateData*);  // 140ee0930
@@ -105,8 +105,8 @@ extern "C" Rec* sub_1407f5750(Rec* self, Projectile* source /* src: GUESS (mediu
     }
     self->p10.set(source ? (char*)source->clonePoolKey : 0);
     if (self->p10.p) {
-        sub_140404ff0(self->p10.p);
-        sub_1407f5dd0(self, key);
+        TESHavokUtilities_RemoveHavokFromSceneGraph(self->p10.p);
+        MuzzleFlash_Position3D(self, key);
         if (appTimer_2 < fHitEffectThresholdMod_Combat) {
             char* target = self->p10.p;  // src: GUESS (medium) object the handle is created for
             if (target) {

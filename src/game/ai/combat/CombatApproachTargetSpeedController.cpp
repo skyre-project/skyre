@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1408edf60_unkWrapper) == 0x8, "Struct_1408edf60_unkW
 
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* a, void* b);  // 14086a730
@@ -149,7 +149,7 @@ void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (lo
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, &actorRef.p);
 
     RefPtr targetRef;  // src: GUESS (medium)
-    sub_14018ff80(&this->refHandle, &targetRef.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->refHandle, &targetRef.p);
 
     Actor* target = (Actor*)targetRef.p;  // src: GUESS (medium)
     TESObjectREFR* actor = (TESObjectREFR*)(actorRef.p);  // src: GUESS (medium)
@@ -283,7 +283,7 @@ void CombatApproachTargetSpeedController::SaveGame(BGSSaveGameBuffer* stream /* 
     CombatObject_SaveGame();
     handle = this->refHandle;
     object = 0;
-    sub_14018ff80(&handle, (char**)&object);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&object);
     {
         RefRel g;  // src: GUESS (medium) (scoped guard releasing the fetched object)
         g.p = (char*)object;

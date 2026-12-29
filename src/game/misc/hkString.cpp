@@ -3,8 +3,8 @@
 #include "types/hkString.h"
 #include "skd_ints.h"
 #include "types/hkMemoryAllocator.h"
-extern "C" char hkString_toLower(int);
-extern "C" void sub_1415a9804();
+extern "C" char hkString_toLower(int);  // 140aa5790
+extern "C" void crt_memcmp();  // 1415a9804
 
 // sub_140aa5930  name: hkString::strCasecmp  // src: FO4_PDB (hkString::strCasecmp, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.887), agrees with candidate rank 1)
 // strcmp-style compare of two byte strings through sub_140aa5790 char-mapping; returns -1/0/1.
@@ -60,6 +60,6 @@ bool* hkString::beginsWith(const char* str, const char* prefix) {
 void hkString::memCmp(char* b, char* c) {
     SKD_FN(140aa5fe0);
     char* a = (char*)this;
-    ((void (*)(char*, char*, unsigned long long))sub_1415a9804)(a, b, (unsigned long long)((unsigned int)(unsigned long long)(c)));
+    ((void (*)(char*, char*, unsigned long long))crt_memcmp)(a, b, (unsigned long long)((unsigned int)(unsigned long long)(c)));
     return;
 }

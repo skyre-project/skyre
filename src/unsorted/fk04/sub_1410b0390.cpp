@@ -33,7 +33,7 @@ struct Struct_1410b0390_a2 {
 static_assert(sizeof(Struct_1410b0390_a2) == 0x34, "Struct_1410b0390_a2 layout");
 }
 extern "C" float hkpCylinderShape_GetCylRadius(void* a);  // 140b42a40
-extern "C" hkReferencedObject* sub_141083d00(bhkRefObject* a1, void* a2);
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* a1, void* a2);  // 141083d00
 
 namespace {
 struct Float4 {
@@ -44,7 +44,7 @@ struct Float4 {
 extern "C" Float4 DAT_1419ba670;
 
 extern "C" void sub_1410b0390(bhkRefObject* self, Struct_1410b0390_a2* a2) {
-    sub_141083d00(self, a2);
+    bhkConvexShape_GetCinfo(self, a2);
 
     Struct_1410b0390_p1* p1 = (Struct_1410b0390_p1*)self->referencedObject;
     const Float4* s1 = p1 ? (const Float4*)&p1->unk30 : &kVec4_Zero_copy2;

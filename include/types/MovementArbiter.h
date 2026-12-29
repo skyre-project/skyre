@@ -62,7 +62,7 @@ struct MovementArbiter {
     IMovementState* movementState;            // 10  (run time: IMovementState)  // src: FO4_PDB +0x10 (old: unk10)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bool sub_141216030(unsigned long long* expected /* src: GUESS (medium) */); // sub_141216030
+    SKD_METHOD bool FindArbiterByNameFunctor(unsigned long long* expected /* src: GUESS (medium) */); // sub_141216030
     SKD_METHOD MovementArbiter* Construct();            // sub_1412207f0
     SKD_METHOD MovementArbiter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141220cc0
     SKD_METHOD unsigned* Construct_14079caa0();         // sub_14079caa0

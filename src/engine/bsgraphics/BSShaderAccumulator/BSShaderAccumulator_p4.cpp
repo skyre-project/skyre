@@ -25,7 +25,7 @@ struct Struct_14151edd0_renderPasses {
 };
 static_assert(sizeof(Struct_14151edd0_renderPasses) == 0x8, "Struct_14151edd0_renderPasses layout");
 }
-extern "C" void sub_141561610(BSBatchRenderer* batchRenderer /* src: GUESS (medium) */, void* passNode /* src: GUESS (low) */, int flags /* src: GUESS (low) */, bool d /* src: GUESS (low) */);
+extern "C" void BSBatchRenderer_RegisterPassGeometryGroup(BSBatchRenderer* batchRenderer /* src: GUESS (medium) */, void* passNode /* src: GUESS (low) */, int flags /* src: GUESS (low) */, bool d /* src: GUESS (low) */);  // 141561610
 
 // sub_14151edd0  name: BSShaderAccumulator::RenderOcclusionPasses  // src: GUESS (confidence: medium) (Gets pass list via property vtable occlusion slot, walks it, calls batch renderer per node)
 // sub_14151edd0: vtable lookup on a3 (+0x168), then walk list at result and call sub_141561610 per node; returns 1
@@ -37,7 +37,7 @@ char BSShaderAccumulator::RenderOcclusionPasses(BSGeometry* geometry /* src: GUE
         return 1;
     Struct_14151edd0_node* node = renderPasses->unk00;  // src: GUESS (medium) list head
     while (node) {
-        sub_141561610(this->batchRenderer, node, 0xE, 0);
+        BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, node, 0xE, 0);
         node = node->unk28;  // next link of the pass list
     }
     return 1;

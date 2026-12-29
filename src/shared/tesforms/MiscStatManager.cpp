@@ -11,15 +11,15 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
 #include "types/ScriptEventSourceHolder.h"
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char DAT_141914aa8[];
-extern "C" void sub_14024a510(void** self);
-extern "C" unsigned int GetGlobal_4a670();
+extern "C" void MiscStatManager_VisitStats(void** self);  // 14024a510
+extern "C" unsigned int GetGlobal_4a670();  // 14024a670
 // Opaque_14024a0f0_entries: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024a0f0_entries;
 struct BSStringPool__Entry;
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" void BSFixedString_Release(void* str);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431a4f98;
 extern "C" unsigned int DAT_1431a4fa8;
@@ -66,7 +66,7 @@ struct Opaque_14024a4b0_b;
 struct Opaque_14024a4b0_c;
 // Opaque_14024a4b0_d: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024a4b0_d;
-extern "C" void AddStatPriv(void* a, void* b, void* c, void* d, bool e, bool f);
+extern "C" void AddStatPriv(void* a, void* b, void* c, void* d, bool e, bool f);  // 14024a7a0
 // sub_14024a4e0 -- forwarder: sub_14024a7a0(a,b,c,d, e, true) with e as 5th (stack) arg.
 // Opaque_14024a4b0_c_14024a4e0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024a4b0_c_14024a4e0;
@@ -91,8 +91,8 @@ static_assert(sizeof(Struct_14024a600_record) == 0x18, "Struct_14024a600_record 
 struct Opaque_140665460_visitor;
 extern "C" char DAT_141914ab8[];
 struct Opaque_1406654f0_p;
-extern "C" bool MiscStatManager_QueryStat(const void* a, void* b);
-extern "C" unsigned int MiscStatManager_SetVal(void* a, unsigned int v);
+extern "C" bool MiscStatManager_QueryStat(const void* a, void* b);  // 14024a450
+extern "C" unsigned int MiscStatManager_SetVal(void* a, unsigned int v);  // 14024a1b0
 namespace {
 // Struct_14024a2a0_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14024a2a0_entry {
@@ -115,8 +115,8 @@ struct Struct_14024a2a0_manager {
 };
 static_assert(sizeof(Struct_14024a2a0_manager) == 0xF28, "Struct_14024a2a0_manager layout");
 }
-extern "C" void* BSFixedString_ctor_b1040(void*, void*);
-extern "C" void BSTEventSource_Event_SendEvent_4aa30(void*, void*);
+extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
+extern "C" void BSTEventSource_Event_SendEvent_4aa30(void*, void*);  // 14024aa30
 // 14024aa30
 namespace {
 struct FixedStr {
@@ -142,7 +142,7 @@ void MiscStatManager::SaveGame(BGSSaveGameBuffer* self) {
     void* visitor[3];  // src: GUESS (medium)
     visitor[1] = self;
     visitor[0] = MiscStatManager_SaveStatVisitor_vftable;
-    sub_14024a510(visitor);
+    MiscStatManager_VisitStats(visitor);
 }
 
 // sub_14024a0f0  name: MiscStatManager::KillSDM  // src: FO4_PDB (?KillSDM@MiscStatManager@@YAXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 7.4)
@@ -271,7 +271,7 @@ bool MiscStatManager::GetValue(u64* astrID /* name src: FO4_PDB */, unsigned int
 void MiscStatManager::Revert() {
     SKD_FN(140665460);
     Opaque_140665460_visitor* visitor = (Opaque_140665460_visitor*)MiscStatManager_RevertStatVisitor_vftable;  // src: GUESS (medium) stack object whose first slot is the vtable
-    ((void (*)(void* self))sub_14024a510)(&visitor);
+    ((void (*)(void* self))MiscStatManager_VisitStats)(&visitor);
 }
 
 // sub_1406654f0  name: MiscStatManager::LoadGame  // src: LE_MAP (?LoadGame@MiscStatManager@@YAXAAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -184,7 +184,7 @@ static_assert(sizeof(Struct_140b4d460_a1) == 0x280, "Struct_140b4d460_a1 layout"
 // and deactivation settings; max linear velocity, quality type, hkHalf-packed friction /
 // restitution / rolling-friction etc., inertia/mass properties (sub_140b4d4a0/df70) and the
 // remaining cinfo fields.
-char* hkpRigidBody::sub_140b4c880(char* info) {
+char* hkpRigidBody::ctor(char* info) {
     SKD_FN(140b4c880);
     hkpEntity_ctor_4b7c0((char*)this, ((Struct_140b4c880_a1*)info)->unk08);
     F_(void*, (char*)this, 0) = vtbl_1419ebbe8;
@@ -254,7 +254,7 @@ done:
 
 // sub_140b4cff0  name: hkpRigidBody::setLinearVelocityAsCriticalOperation  // src: HAVOK_SDK (declared in hkpRigidBody.h; does it at once or queues operation 0x1A when the world is locked)
 // sub_140b4cff0: if a1->+0x10 is set with flag +0xf8, send a 0x1a message to it; else call sub_140b4aff0 and vcall +0x80 on a1+0x150.
-long long hkpRigidBody::sub_140b4cff0(float* a2) {
+long long hkpRigidBody::setLinearVelocityAsCriticalOperation(float* a2) {
     SKD_FN(140b4cff0);
     hkpWorld* v4 = this->world;
     if (v4 && v4->criticalOperationsLockCount) {
@@ -272,7 +272,7 @@ long long hkpRigidBody::sub_140b4cff0(float* a2) {
 
 // sub_140b4d080  name: hkpRigidBody::setAngularVelocityAsCriticalOperation  // src: HAVOK_SDK (declared in hkpRigidBody.h; does it at once or queues operation 0x1B when the world is locked)
 // sub_140b4d080: if this->+0x10 is non-null and its +0xF8 dword is set, post a 0x1b event {self, xyz} to it via sub_140b5c280; else call sub_140b4aff0 and tail-dispatch vslot 0x88 on this+0x150.
-void hkpRigidBody::sub_140b4d080(float* a2) {
+void hkpRigidBody::setAngularVelocityAsCriticalOperation(float* a2) {
     SKD_FN(140b4d080);
     hkpWorld* v4 = this->world;
     if (v4 && (unsigned int)v4->criticalOperationsLockCount) {
@@ -291,7 +291,7 @@ void hkpRigidBody::sub_140b4d080(float* a2) {
 
 // sub_140b4d110  name: hkpRigidBody::applyLinearImpulseAsCriticalOperation  // src: HAVOK_SDK (declared in hkpRigidBody.h; does it at once or queues operation 0x1C when the world is locked)
 // sub_140b4d110: if this->+0x10 has nonzero +0xF8, post a 0x1C event (pos from a2) to it; else call sub_140b4aff0 and dispatch via this->+0x150 vtable slot 0x98.
-void* hkpRigidBody::sub_140b4d110(float* a2) {
+void* hkpRigidBody::applyLinearImpulseAsCriticalOperation(float* a2) {
     SKD_FN(140b4d110);
     hkpWorld* v4 = this->world;
     if (v4 && v4->criticalOperationsLockCount) {
@@ -314,7 +314,7 @@ void* hkpRigidBody::sub_140b4d110(float* a2) {
 
 // sub_140b4d1a0  name: hkpRigidBody::applyPointImpulseAsCriticalOperation  // src: HAVOK_SDK (declared in hkpRigidBody.h; does it at once or queues operation 0x1D when the world is locked)
 // sub_140b4d1a0: if this->+0x10 has a nonzero +0xF8 flag, build a tagged 32-byte record and forward to sub_140b5c280; else call sub_140b4aff0 and tail-dispatch via vtable slot 0xA0 of this+0x150.
-long long hkpRigidBody::sub_140b4d1a0(void* a2, void* a3) {
+long long hkpRigidBody::applyPointImpulseAsCriticalOperation(void* a2, void* a3) {
     SKD_FN(140b4d1a0);
     hkpWorld* v3 = this->world;
     if (v3 && (unsigned int)v3->criticalOperationsLockCount) {
@@ -339,7 +339,7 @@ long long hkpRigidBody::sub_140b4d1a0(void* a2, void* a3) {
 
 // sub_140b4d260  name: hkpRigidBody::applyAngularImpulseAsCriticalOperation  // src: HAVOK_SDK (declared in hkpRigidBody.h; does it at once or queues operation 0x1E when the world is locked)
 // sub_140b4d260: if this->+0x10 has +0xF8 != 0, send a 0x1E-tagged message {owner,xyz} to it; else notify and forward to the +0x150 sub-object vtable slot 0xA8.
-__int64 hkpRigidBody::sub_140b4d260(float* v) {
+__int64 hkpRigidBody::applyAngularImpulseAsCriticalOperation(float* v) {
     SKD_FN(140b4d260);
     hkpWorld* obj = this->world;
     if (obj && obj->criticalOperationsLockCount) {
@@ -369,7 +369,7 @@ char* hkpRigidBody::clone() {
 
     hkpRigidBody* mem = (hkpRigidBody*)hkHeapAlloc(0x2d0);
     mem->memSizeAndFlags = 0x2d0;
-    hkpRigidBody* body = (hkpRigidBody*)mem->sub_140b4c880(info);
+    hkpRigidBody* body = (hkpRigidBody*)mem->ctor(info);
 
     copy0x140((char*)&body->motion, (char*)&this->motion);
 

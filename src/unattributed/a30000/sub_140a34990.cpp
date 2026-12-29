@@ -8,11 +8,11 @@
 // Opaque_140a34990_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct TESObjectREFR;
 struct Opaque_140a34990_unused2;
-extern "C" int sub_14068be50(TESObjectREFR* self);
+extern "C" int TESObjectREFR_GetGoldAmount(TESObjectREFR* self);  // 14068be50
 extern "C" PlayerCharacter* DAT_143230778;
 
 extern "C" bool sub_140a34990(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_140a34990_unused2* unused2 /* src: GUESS (low) */, TESFaction* query /* src: GUESS (medium) */) {
     PlayerCharacter* singleton = g_pPlayer;  // src: GUESS (medium)
     unsigned int queryResult = singleton->GetCrimeGoldValue(query);  // src: GUESS (medium)
-    return sub_14068be50(singleton) >= queryResult;
+    return TESObjectREFR_GetGoldAmount(singleton) >= queryResult;
 }

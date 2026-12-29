@@ -57,7 +57,7 @@ struct Struct_140837980_heldRef {
 };
 static_assert(sizeof(Struct_140837980_heldRef) == 0x30, "Struct_140837980_heldRef layout");
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool CombatMagicCaster_CheckStartCast_339f0(char* a, char* b);  // 1408339f0
 extern "C" bool CombatMagicCaster_CheckAlreadyCast_338f0(char* a, MagicItem* b);  // 1408338f0
@@ -85,7 +85,7 @@ struct RelGuard {
 }
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" CombatProjectileAimController* sub_140855090(void* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
 extern "C" void* RTDynamicCast_a97da(void* obj, long, void* from, void* to, int);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df628[];
@@ -164,7 +164,7 @@ struct ScopeGuard {
 };
 }
 extern "C" bool BSScatterTable_Insert_0d6f0(void* m, void* pkey, void* pval, void*);  // 14080d6f0
-extern "C" void* sub_14080dc90(void);
+extern "C" void* BSTSingletonImplicit_QInstance_0dc90(void);  // 14080dc90
 extern "C" unsigned int CombatMagicCasterReanimate_GetObjectType_50bf0(void* self);  // 140850bf0
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4dfc0(void);  // 14084dfc0
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4f910(void);  // 14084f910
@@ -230,14 +230,14 @@ unsigned int CombatMagicCasterReanimate::CheckStartCast_140837980(CombatControll
     refOut[1] = target;
     if (CombatMagicCaster_CheckStartCast_339f0((char*)this, (char*)combatController) && !CombatMagicCaster_CheckAlreadyCast_338f0(target, this->magicItem)) {
         refTmp = 0;
-        sub_14018ff80(&this->reanimateTarget, (char**)&refTmp);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->reanimateTarget, (char**)&refTmp);
         foundRef = (Struct_140837980_foundRef*)refTmp;
         if (!refTmp || (refTmp->actorState1.lifeState & 0x1e00000) != 0x400000 || (refTmp->formFlags & 0x820) != 0 || !CombatMagicCaster_CheckTargetValid_33780((char*)combatController, (char*)refTmp, (char*)this->inventoryItem)) {
             int* idOut = (int*)CombatMagicCasterReanimate_FindTarget((unsigned int*)outBuf, combatController, this->inventoryItem);  // src: GUESS (low)
             id = *idOut;
             this->reanimateTarget = id;
             this->aimController->targetHandle = id;
-            sub_14018ff80(&this->reanimateTarget, (char**)&refTmp);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->reanimateTarget, (char**)&refTmp);
             foundRef = (Struct_140837980_foundRef*)refTmp;
         }
         found = 0;
@@ -298,7 +298,7 @@ void CombatMagicCasterReanimate::SaveGame(BGSSaveGameBuffer* buf) {
     CombatObject_Save(buf, (VObj*)this->aimController);
     uint32_t handle = this->reanimateTarget;  // src: GUESS (high) (passed by address as the handle to the lookup)
     TESObjectREFR* smartPtr = 0;  // src: GUESS (medium) (out-parameter of the smart pointer lookup)
-    sub_14018ff80(&handle, (char**)&smartPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&smartPtr);
     relGuard.p = (char*)smartPtr;
     buf->WriteTag3((unsigned long long)smartPtr);
 }
@@ -308,7 +308,7 @@ void CombatMagicCasterReanimate::SaveGame(BGSSaveGameBuffer* buf) {
 void CombatMagicCasterReanimate::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(140837c90);
     this->CombatMagicCaster::LoadGame(buf);
-    CombatProjectileAimController* newAimController = sub_140855090(buf);  // src: GUESS (medium)
+    CombatProjectileAimController* newAimController = ReadTaggedObject_55090(buf);  // src: GUESS (medium)
     CombatProjectileAimController* oldAimController = this->aimController;  // src: GUESS (medium)
     if (((volatile long*)oldAimController) != (volatile long*)newAimController) {
         if (newAimController)
@@ -467,32 +467,32 @@ void** CombatMagicCasterReanimate::Construct_14084b8c0() {
     typeKey = CombatMagicCasterReanimate_GetObjectType_50bf0(slots);  // src: GUESS (low)
     slots->unk00 = AutoRegisterFactory_int_CombatObject_256_vftable_4;
     valuePtr = slots;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &typeKey, &valuePtr, &unusedOut);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
     slots->unk00 = AutoRegisterCombatObject_CombatMagicCasterReanimate_vftable;
     typeKey = CombatInventoryItemMagicT_GetObjectType_4dfc0();
     slots->unk08 = AutoRegisterFactory_int_CombatObject_256_vftable_5;
     valuePtr = &slots->unk08;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &typeKey, &valuePtr, &unusedOut);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
     slots->unk08 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable;
     typeKey = CombatInventoryItemMagicT_GetObjectType_4f910();
     slots->unk10 = AutoRegisterFactory_int_CombatObject_256_vftable_6;
     valuePtr = &slots->unk10;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &typeKey, &valuePtr, &unusedOut);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
     slots->unk10 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_2;
     typeKey = CombatInventoryItemMagicT_GetObjectType_50180();
     slots->unk18 = AutoRegisterFactory_int_CombatObject_256_vftable_7;
     valuePtr = &slots->unk18;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &typeKey, &valuePtr, &unusedOut);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
     slots->unk18 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_2;
     typeKey = CombatInventoryItemMagicT_GetObjectType_4e830();
     slots->unk20 = AutoRegisterFactory_int_CombatObject_256_vftable_8;
     valuePtr = &slots->unk20;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &typeKey, &valuePtr, &unusedOut);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
     slots->unk20 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_2;
     typeKey = CombatInventoryItemMagicT_GetObjectType_4f0a0();
     slots->unk28 = AutoRegisterFactory_int_CombatObject_256_vftable_9;
     valuePtr = &slots->unk28;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &typeKey, &valuePtr, &unusedOut);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
     // Final pass: overwrite the slot array with the secondary data table entries.
     slots->unk00 = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable;
     slots->unk08 = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject;

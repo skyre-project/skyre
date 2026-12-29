@@ -152,7 +152,6 @@ static_assert(sizeof(Struct_1403b5750_nextNode) == 0x10, "Struct_1403b5750_nextN
 }
 extern "C" void TESTexture_dtor_f2a20(void** self);  // 1401f2a20
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* sub_1403b66a0(void* a1, void* (*a2)(void*, long long), long long a3);
 extern "C" void sub_1403b6330(SimpleListNode* node, void** pp, void*, unsigned long long);
 namespace {
@@ -167,8 +166,8 @@ static_assert(sizeof(Struct_1403b5b70_entry) == 0x10, "Struct_1403b5b70_entry la
 extern "C" int TESReactionForm_GetFactionCombatRelation(char* p, TESFaction* q);  // 1401f0370
 extern "C" void TESReactionForm_SetFightReaction(char* p, TESFaction* q, int n);  // 1401f03b0
 extern "C" TESTexture* TESTexture_ctor(char* self);  // 1401f2950
-extern "C" void* sub_14020d030(void* self);
-extern "C" void* sub_1403b5710(TESForm* self, int what, bool flag);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
+extern "C" void* TESFaction_SetFlag(TESForm* self, int what, bool flag);  // 1403b5710
 // Opaque_1401e37d0_atk: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e37d0_atk;
 namespace {
@@ -276,8 +275,8 @@ static_assert(sizeof(Struct_1403b5830_after) == 0x10, "Struct_1403b5830_after la
 extern "C" const float DAT_1417f4248;
 // Opaque_1403b48f0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403b48f0_ctx;
-extern "C" char* SkipIDTagPrefix(void* p);
-extern "C" unsigned int BGSLocalizedString_QLength(void* p);
+extern "C" char* SkipIDTagPrefix(void* p);  // 14020d100
+extern "C" unsigned int BGSLocalizedString_QLength(void* p);  // 14020d280
 extern "C" char DAT_14185c0c8[];
 namespace {
 // Struct_1403b4970_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -303,7 +302,7 @@ struct Struct_1403b4970_node {
 };
 static_assert(sizeof(Struct_1403b4970_node) == 0x10, "Struct_1403b4970_node layout");
 }
-extern "C" long long BSFixedString_length(void* self);
+extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 namespace {
 // Struct_1403b49f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b49f0_self {
@@ -312,7 +311,7 @@ struct Struct_1403b49f0_self {
 };
 static_assert(sizeof(Struct_1403b49f0_self) == 0xE8, "Struct_1403b49f0_self layout");
 }
-extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);
+extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct TagScope {
@@ -636,8 +635,8 @@ int TESFaction::ProcessReactions() {
 TESFaction* TESFaction::Destruct_1403b5fc0() {
     SKD_FN(1403b5fc0);
     try {
-        sub_14020d030(this);
-        sub_14020d030(&this->sourceFiles);
+        BGSLocalizedString_ctor(this);
+        BGSLocalizedString_ctor(&this->sourceFiles);
         TESTexture_ctor((char*)&this->formFlags);
     } catch (...) {
         throw;
@@ -650,7 +649,7 @@ TESFaction* TESFaction::Destruct_1403b5fc0() {
 // in the Ghidra database (an un-analysed tail-call thunk); an unwritten trap stub until 2026-11-11 (melee fight).
 void* TESFaction::SetFlag0x10_WithNotify() {
     SKD_FN(1401de060);
-    return sub_1403b5710(this, 0x10, true);
+    return TESFaction_SetFlag(this, 0x10, true);
 }
 
 // sub_1403b4780  name: TESFaction::TryResetVendorContainer  // src: LE_MAP (?TryResetVendorContainer@TESFaction@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

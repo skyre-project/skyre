@@ -170,7 +170,7 @@ struct Struct_1408f89b0_foundObj {
 static_assert(sizeof(Struct_1408f89b0_foundObj) == 0x1F8, "Struct_1408f89b0_foundObj layout");
 }
 extern "C" void BSAutoLock_BSSpinLock_ctor(DWORD**, long long);  // 140199fa0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" float Actor_GetEyeLevel(Actor*);  // 140687450
 extern "C" float DAT_1420ced68;
 extern "C" float DAT_1420ced6c;
@@ -270,7 +270,7 @@ struct RefGuard_1408fb0c0 {
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" unsigned DAT_14219e55c;
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
-extern "C" bool sub_1406be200(Actor* self);
+extern "C" bool Actor_IsBeingRidden(Actor* self);  // 1406be200
 extern "C" unsigned char sub_1407ae0e0(char* a);
 extern "C" float sub_1407ae110(PlayerControls* a);
 extern "C" float VATS_GetPlayerUpdateMult(char* self);  // 1408082d0
@@ -330,7 +330,7 @@ unsigned long long PlayerCamera::GetCameraPosition(float* focusPos /* src: GUESS
     }
 
     {
-        char gotRef = sub_14018ff80((unsigned*)&this->cameraTarget, (char**)(&foundObj));  // src: GUESS (medium)
+        char gotRef = BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)&this->cameraTarget, (char**)(&foundObj));  // src: GUESS (medium)
         focusRef = foundObj;
         if (gotRef == '\0') goto release;
 
@@ -425,7 +425,7 @@ void PlayerCamera::UpdateCameraHeading() {
     SKD_FN(1408f8ca0);
     bool hasSecondaryState = false;  // src: GUESS (medium) (set only when state has enough fields)
     char* outRef = 0;  // src: GUESS (high) (out-param of GetSmartPointer)
-    bool found = sub_14018ff80(&this->cameraTarget, &outRef);  // src: GUESS (high) (branch on lookup result)
+    bool found = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, &outRef);  // src: GUESS (high) (branch on lookup result)
     RefGuard_1408f8ca0 g;  // src: GUESS (low) (guard releases outRef on exit)
     g.p = outRef;
     if (found) {
@@ -646,7 +646,7 @@ __forceinline void AssignBody(bhkRigidBody*& pointer, bhkRigidBody* body) {
 struct TargetPointer {
     TESObjectREFR* reference;
     bool isFound;
-    __forceinline TargetPointer(unsigned int* handle) : reference(nullptr) { isFound = sub_14018ff80(handle, (char**)&reference); }
+    __forceinline TargetPointer(unsigned int* handle) : reference(nullptr) { isFound = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, (char**)&reference); }
     __forceinline ~TargetPointer() {
         if (reference)
             releaseRef((char*)reference);
@@ -710,7 +710,7 @@ int PlayerCamera::UpdateCameraRigidBodyPos() {
     SKD_FN(1408fb0c0);
     RefGuard_1408fb0c0 objGuard;  // src: GUESS (medium) releases the queried object on every return path
     TESObjectREFR* outObj = 0;  // src: GUESS (medium) out-param of sub_14018ff80
-    char found = sub_14018ff80(&this->cameraTarget, (char**)&outObj);  // src: GUESS (low)
+    char found = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, (char**)&outObj);  // src: GUESS (low)
     TESObjectREFR* refObj = outObj;  // src: GUESS (medium) SmartPointer result
     objGuard.p = (RefObj*)refObj;
     if (found) {
@@ -752,7 +752,7 @@ void PlayerCamera::SetCameraTarget(TESObjectREFR* ref /* src: GUESS (medium) */)
 void PlayerCamera::UpdateTargetLooking() {
     SKD_FN(1408fb2e0);
     TESObjectREFR* smartPtr = nullptr;  // src: GUESS (medium)
-    bool ok = sub_14018ff80(&this->cameraTarget, (char**)&smartPtr);
+    bool ok = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, (char**)&smartPtr);
     PlayerCharacter* actorPtr = (PlayerCharacter*)smartPtr;  // src: GUESS (medium)
     HandleGuard guard{((char*)actorPtr)};
     if (!ok) {
@@ -797,8 +797,8 @@ void PlayerCamera::UpdateTargetLooking() {
         bool stateOk = curState && curState->id >= 9u;  // src: GUESS (low)
         if ((!stateOk || !((ThirdPersonState*)curState)->GetFreeRotationMode()) &&  // class: GUESS (confidence: medium) (read, not recorded)
                 !this->IsInFurnitureMode() ||
-            sub_1406be200(actorPtr) || isOnMount) {
-            if (sub_1406be200(actorPtr) || isOnMount) {
+            Actor_IsBeingRidden(actorPtr) || isOnMount) {
+            if (Actor_IsBeingRidden(actorPtr) || isOnMount) {
                 PlayerCharacter* mgr = g_pPlayer;  // src: GUESS (medium)
                 if (((uint8_t)mgr->playerFlags.dragonRideTargetLocked & 4) == 0) {
                     PlayerControls* inp = PlayerControls_pInstance;
@@ -836,7 +836,7 @@ void PlayerCamera::SetZeroOutPitch(char flag /* src: GUESS (medium) */) {
     out = 0;
     if (flag) {
         // Resolve the target handle to its object; cache the float only on success.
-        bool ok = sub_14018ff80(&this->cameraTarget, (char**)&out);  // src: GUESS (medium)
+        bool ok = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, (char**)&out);  // src: GUESS (medium)
         obj = out;
         if (ok) {
             *(float*)&this->originalPitch = ((float (*)(char* object /* src: GUESS (low) */))Actor_GetAngleX)((char*)out);
@@ -856,7 +856,7 @@ void PlayerCamera::SetZeroOutPitch(char flag /* src: GUESS (medium) */) {
 void PlayerCamera::RestoreCollidedActorFade() {
     SKD_FN(1408fb750);
     RefGuard guard(0);  // src: GUESS (medium) (scoped holder for the resolved pointer)
-    char resolved = sub_14018ff80(&this->objectFadeHandle, &guard.p);  // src: GUESS (medium) (success flag)
+    char resolved = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->objectFadeHandle, &guard.p);  // src: GUESS (medium) (success flag)
     TESObjectREFR* target = (TESObjectREFR*)guard.p;  // src: GUESS (low) (resolved object pointer)
     if (resolved) {
         Actor_FadeIn(target);

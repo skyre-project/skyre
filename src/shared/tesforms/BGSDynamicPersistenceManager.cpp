@@ -133,7 +133,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int
 extern "C" char DAT_1417e16e8[];
 extern "C" unsigned int DAT_1421a3e38;
 extern "C" long long DAT_14219e5d0;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 namespace {
 // Struct_140205510_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205510_entry {
@@ -173,7 +173,7 @@ struct BSScript__ObjectBindPolicy;
 extern "C" BSExtraData* BaseExtraList_GetComponentByTypeId(char* self, int id);  // 1401571c0
 extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(void* a, unsigned* out);  // 140164c80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" bool sub_140188c70(ExtraPromotedRef* self, TESForm* item);
+extern "C" bool BSTArray_Contains_88c70(ExtraPromotedRef* self, TESForm* item);  // 140188c70
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool TESForm_IsCreated(char* a);  // 1401e6010
 struct BGSDynamicPersistenceManager;
@@ -582,7 +582,7 @@ void BGSDynamicPersistenceManager::DemoteQueuedActors() {
             TESObjectREFR* entryObj = 0;  // src: GUESS (medium)
             u64 entryOffset = (unsigned long long)entryIndex << 4;  // src: GUESS (high) [retyped entryOffset -> u64: GUESS (confidence: low), read off the code]
             // BSPointerHandleManagerInterface::GetSmartPointer
-            sub_14018ff80((unsigned*)((char*)(*(void**)&g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator) + entryOffset), (char**)&entryObj);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)((char*)(*(void**)&g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator) + entryOffset), (char**)&entryObj);
             TESObjectREFR* refObj = entryObj;  // src: GUESS (medium)
             if (entryObj) {
                 // BGSDynamicPersistenceManager::DemoteReference
@@ -715,7 +715,7 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
                         if ((ref->formFlags & 0x820) != 0x820 ||
                             base->formType != 0x1B ||
                             cnt != 1 ||
-                            !sub_140188c70(extra, item)) {
+                            !BSTArray_Contains_88c70(extra, item)) {
                             continue;
                         }
                         arr2.push((char*)ref);

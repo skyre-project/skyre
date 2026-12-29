@@ -151,23 +151,23 @@ struct LockG {
 }
 extern "C" char DAT_1420cc2f0[];
 extern "C" char DAT_14219e55c[];
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool BSSoundHandle_IsValid(int* self);  // 140cc9730
 extern "C" int BSSoundHandle_GetDuration(int* p);  // 140cc9990
 extern "C" bool Actor_IsTalking(Actor* self);  // 1406754b0
 extern "C" unsigned char AIProcess_GetLipFileFailed(AIProcess* self);  // 1406f6030
-extern "C" Struct_14068ddc0* sub_1405ec790(char* a1);
+extern "C" Struct_14068ddc0* DialogueItem_GetCurrentResponse(char* a1);  // 1405ec790
 extern "C" void AIProcess_PlayQueuedGreeting(AIProcess* self, char* a2);  // 1406f49f0
-extern "C" void sub_1405ec640(char* self);
+extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" bool sub_1405ec750(char* a1);
+extern "C" bool DialogueItem_FirstResponse(char* a1);  // 1405ec750
 extern "C" void sub_14016edb0(char* self);
 extern "C" void Actor_DialogueConversationCallBack(unsigned int formID, unsigned char param_2);  // 1406a1e50
 namespace {
 // drop one reference of an action object (count at +0, size 0x48)
 inline void action_release(char* p) {
     if (_InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
-        sub_1405ec640(p);
+        DialogueItem_dtor(p);
         operator_delete_sized(p, 0x48);
     }
 }
@@ -184,7 +184,7 @@ extern "C" char sub_1406a03b0(Actor* self);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool Actor_IsKnockedDown(char* a);  // 140687a20
 extern "C" bool Actor_RequestRotate_a5bf0(Actor* self, float* v, float t);  // 1406a5bf0
-extern "C" PackageProcedureNodeState* sub_1407220d0(AIProcess* a1);
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* a1);  // 1407220d0
 extern "C" void HighProcessData_ClearHeadtrackTarget(char* self, int idx, char flag);  // 14071dcf0
 extern "C" void HighProcessData_SetHeadtrackTarget(char* s, int idx, TESObjectREFR* p3);  // 14071fa50
 extern "C" char* TESPackage_GetGuardPackageData(const TESPackage* a);  // 14049b3a0
@@ -352,7 +352,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorTargetHandle, (char**)&targetRef);
     if (clearState) this->high->processGreetSayTo = 1;
     Opaque_14070a780_actionRef* currentAction = 0;  // src: GUESS (medium)
-    if (!targetRef) sub_14018ff80(&this->high->refHandle, (char**)&targetRef);
+    if (!targetRef) BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->high->refHandle, (char**)&targetRef);
     if ((char*)targetRef == (char*)(g_pPlayer)) (*(unsigned char*)&(g_pPlayer)->playerFlags.greetingPlayer) |= 0x40;
 
     HighProcessData* highData = this->high;  // src: GUESS (high)
@@ -392,11 +392,11 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
             }
             if (!skipToMain) {
                 char* action = (char*)this->high->greetTopic;  // src: GUESS (medium)
-                if (action && sub_1405ec790(action)) {
+                if (action && DialogueItem_GetCurrentResponse(action)) {
                     skipToMain = true;
                 } else {
                     action = (char*)this->high->greetTopic;
-                    if (action && sub_1405ec790(action)) {
+                    if (action && DialogueItem_GetCurrentResponse(action)) {
                         this->ProcessGreet(actor, 0, 0, 0, 0, 0, 0);
                     } else {
                         if (this->high->queueofGreetings.size) AIProcess_PlayQueuedGreeting(this, (char*)actor);
@@ -420,7 +420,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
                     _InterlockedIncrement((volatile long*)action);
                     currentAction = (Opaque_14070a780_actionRef*)action;
                     action_release(action);
-                    sub_1405ec750(action);
+                    DialogueItem_FirstResponse(action);
                     haveAction = true;
                 }
             } else {
@@ -533,7 +533,7 @@ __forceinline void TurnTo(AIProcess* process, Actor* guard, Actor* intruder) {
 
 // The intruder has gone.
 __forceinline void CalmDown(AIProcess* process, Actor* guard, WarnPackage* warning) {
-    const PackageProcedureNodeState* const procedure = sub_1407220d0(process);
+    const PackageProcedureNodeState* const procedure = AIProcess_GetActorPackage(process);
     const unsigned kKeepsWeapon = 1 << 23;  // src: GUESS (low)
     if (!procedure || !(procedure->stateId & kKeepsWeapon)) guard->DrawWeaponMagicHands(false);
     if (process->high) {

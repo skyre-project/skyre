@@ -58,7 +58,7 @@ struct BSTEventSource {
     SKD_METHOD void MoveFromPendingToPrimary(long long item /* src: GUESS (low) */); // sub_1406c1670
     SKD_METHOD void UpdateActorListMembership(MiscStatIncrementer* item /* src: GUESS (medium) */); // sub_1406c1970
     SKD_METHOD void MoveToActiveList(long long item /* src: GUESS (medium) */); // sub_1406c1af0
-    SKD_METHOD void sub_1405b9980(int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_1405b9980
+    SKD_METHOD void BSTArrayBase_RemoveRange(int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_1405b9980
     SKD_METHOD void sub_141068e50();                    // sub_141068e50
     SKD_METHOD unsigned int Dispatch(void* evt__p);     // sub_14076b6d0
     SKD_METHOD void ProcessCellChangeListeners(char* other /* src: GUESS (low) */); // sub_14076d890

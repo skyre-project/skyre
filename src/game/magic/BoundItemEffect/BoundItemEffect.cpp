@@ -129,9 +129,9 @@ struct BoundItemEffect_1405c33c0 : BaseEffect {
 extern "C" long long MagicTarget_DispelFromBoundObject_ctor(void* rcx, void* rdx, int* r8, void* r9, long long s5, int s6);  // 1405d0e30
 extern "C" long long DisplacedItems_SaveGame(void* a, void* b);  // 1406dda60
 // 140639f00 as called from SaveGame: buffer, field, count 1, size 1, flag 0 (fifth argument on the stack)
-extern "C" void sub_140639f00(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned a, unsigned b);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned a, unsigned b);  // 140639f00
 extern "C" long long LoadBoundItemEntryArray(void* a, BGSLoadGameBuffer* b);  // 1406ddb90
-extern "C" void sub_140637e70(BGSLoadGameBuffer* buf, void* flag, unsigned int size, unsigned int count);  // 140637e70
+extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buf, void* flag, unsigned int size, unsigned int count);  // 140637e70
 struct Obj;
 extern "C" void ActiveEffect_Revert(char* a);  // 1405bc0b0
 extern "C" Actor* MagicTarget_GetTargetAsActor(void* magicTarget);  // 1405d26e0
@@ -260,8 +260,8 @@ L6:
 void BoundItemEffect::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1405c3640);
     this->ActiveEffect::SaveGame(buf);
-    sub_140639f00(buf, &this->hasBoundItem, 1, 1, 0);
-    sub_140639f00(buf, &this->needsWeaponCheck, 1, 1, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->hasBoundItem, 1, 1, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->needsWeaponCheck, 1, 1, 0);
     DisplacedItems_SaveGame(&this->spells, buf);
 }
 
@@ -272,8 +272,8 @@ void BoundItemEffect::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */)
     SKD_FN(1405c36c0);
     // Base ActiveEffect load runs first, then the two flags and the spell array.
     this->ActiveEffect::LoadGame(buf);
-    sub_140637e70(buf, &this->hasBoundItem, 1, 1);
-    sub_140637e70(buf, &this->needsWeaponCheck, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(buf, &this->hasBoundItem, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(buf, &this->needsWeaponCheck, 1, 1);
     LoadBoundItemEntryArray(&this->spells, buf);
 }
 

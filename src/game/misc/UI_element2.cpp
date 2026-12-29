@@ -50,7 +50,7 @@ char UI_element2::PointQuery(float* point /* src: GUESS (high) */, Struct_14160a
 }
 
 // sub_14160aa90  name: UpdateChildren  // src: GUESS (confidence: medium) (loops over a child-pointer array at self+0x38, calling virtual slot 0x18 with deltaTime on each)
-long long UI_element2::sub_14160aa90(float deltaTime /* src: GUESS (low) */) {
+long long UI_element2::UpdateChildren(float deltaTime /* src: GUESS (low) */) {
     SKD_FN(14160aa90);
     s64 index = 0;  // src: GUESS (high)
     long long count = ((long long)this->childrenEnd - (long long)this->childrenBegin) >> 3;  // src: GUESS (medium)

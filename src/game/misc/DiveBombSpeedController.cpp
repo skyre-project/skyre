@@ -31,7 +31,7 @@ struct Struct_1408ae830_refObj {
 };
 static_assert(sizeof(Struct_1408ae830_refObj) == 0x30, "Struct_1408ae830_refObj layout");
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void CombatObject_SaveGame();  // 140854f80
 namespace {
 struct Slots {
@@ -71,7 +71,7 @@ __int64 DiveBombSpeedController::GetTargetRefName(BGSSaveGameBuffer* dest /* src
     slots.referent = 0;
     CombatObject_SaveGame();
     slots.handle = this->refHandle;
-    sub_14018ff80(&slots.handle, &slots.referent);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&slots.handle, &slots.referent);
     Struct_1408ae830_refObj* refObj = (Struct_1408ae830_refObj*)slots.referent;  // src: GUESS (medium)
     dest->WriteTag3((unsigned long long)refObj);
     if (refObj) {
@@ -118,7 +118,7 @@ void DiveBombSpeedController::Update(CombatPath* handleOwner__p /* src: GUESS (m
     Actor* ref = 0;  // src: GUESS (medium) (out of sub_1402676c0, used as distance2 operand)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refHandle, (char**)&ref);
     TESObjectREFR* other = 0;  // src: GUESS (medium) (out of sub_14018ff80 on this+0x10)
-    sub_14018ff80(&this->refHandle, (char**)&other);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->refHandle, (char**)&other);
     if (ref && other) {
         unsigned state = 3;  // src: GUESS (medium) (0 when within range, else 3)
         float r = fCombatDiveBombSlowDownDistance_value;  // src: GUESS (medium) (range constant, squared below)

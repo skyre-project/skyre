@@ -38,8 +38,8 @@ struct Struct_14098bf90_self {
 };
 static_assert(sizeof(Struct_14098bf90_self) == 0x38, "Struct_14098bf90_self layout");
 }
-extern "C" long long sub_14098bf90(Struct_14098bf90_self* self);
-extern "C" void ShadowSceneNode_RemoveLight_0d120(ShadowSceneNode* self, void* ref);
+extern "C" long long MenuLight_ClearLights(Struct_14098bf90_self* self);
+extern "C" void ShadowSceneNode_RemoveLight_0d120(ShadowSceneNode* self, void* ref);  // 14150d120
 extern "C" UI3DSceneManager* DAT_143230a00;
 namespace {
 // Struct_14098c240_SlotGuard_parent: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -51,8 +51,8 @@ static_assert(sizeof(Struct_14098c240_SlotGuard_parent) == 0x38, "Struct_14098c2
 }
 namespace {
 }
-extern "C" void operator_delete_sized(void*, unsigned long long);
-extern "C" __int64 sub_14098c240(MenuLight* self /* src: GUESS (medium) */);
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" __int64 MenuLight_DeleteChildren(MenuLight* self /* src: GUESS (medium) */);  // 14098c240
 namespace {
 struct SlotGuard {
     __int64 parent;  // src: GUESS (medium)
@@ -69,7 +69,7 @@ long long MenuLight::ClearLights() {
     long long result = 0;
     Struct_14098bf90_child* child = (Struct_14098bf90_child*)self->next;  // src: GUESS (medium) first child pointer at +0x30
     if (child)
-        result = sub_14098bf90((Struct_14098bf90_self*)child);
+        result = MenuLight_ClearLights((Struct_14098bf90_self*)child);
     if (self->unk28) {
         ShadowSceneNode_RemoveLight_0d120(UI3DSceneManager_pInstance->shadowSceneNode, &self->unk28);
         result = ((long long (*)(char*, char*))(*(const NiNode_vtbl**)(*(char**)&UI3DSceneManager_pInstance->shadowSceneNode))->DetachChild2)(((char*)UI3DSceneManager_pInstance->shadowSceneNode), self->unk28->unk48);
@@ -94,7 +94,7 @@ __int64 MenuLight::DeleteChildren() {
     s64 status = 0;  // src: GUESS (low)
     MenuLight* child = (MenuLight*)self->next;  // src: GUESS (medium)
     if (child) {
-        status = sub_14098c240(child);  // src: GUESS (low)
+        status = MenuLight_DeleteChildren(child);  // src: GUESS (low)
         // Re-read: the recursive call may have changed the slot.
         child = (MenuLight*)self->next;
         if (child) {

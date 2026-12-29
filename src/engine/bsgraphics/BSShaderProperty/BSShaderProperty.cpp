@@ -105,9 +105,9 @@ extern "C" void* BSShaderMaterialCache_GetOrCreateMaterial(void* self, void* m, 
 extern "C" unsigned long BSShaderProperty_ReleaseMaterial(long long param_1, void** param_2, void* param_3, void* param_4);  // 141563fc0
 extern "C" Cache* DAT_1432309d8;
 extern "C" void NiShadeProperty_LoadBinary(void* self, void* stream);  // 140f0edf0
-extern "C" __int64 sub_140eecd50(void*, NiStream*);
+extern "C" __int64 NiPoint2_LoadBinary(void*, NiStream*);  // 140eecd50
 extern "C" void NiShadeProperty_SaveBinary();  // 140f0ee20
-extern "C" long long sub_140eecde0(void*, NiStream*);
+extern "C" long long NiPoint2_SaveBinary(void*, NiStream*);  // 140eecde0
 #define EHC(x) try { x; } catch (...) { throw; }
 extern "C" char vtbl_141b2f2d8[];
 extern "C" void* DAT_143698be8;
@@ -211,7 +211,7 @@ struct Struct_1414e81f0_c {
 static_assert(sizeof(Struct_1414e81f0_c) == 0x128, "Struct_1414e81f0_c layout");
 }
 extern "C" char DAT_1433d49d8[];
-extern "C" unsigned char sub_1414e81f0(NiAVObject* self, unsigned idx, unsigned char set, unsigned char strict);
+extern "C" unsigned char BSShaderProperty_SetFlagRecurse(NiAVObject* self, unsigned idx, unsigned char set, unsigned char strict);  // 1414e81f0
 extern "C" float DAT_141b5be28;
 extern "C" void sub_1414e80d0(NiObject* obj /* src: GUESS (high) */);
 namespace {
@@ -232,8 +232,8 @@ struct Struct_1414e8390_entry {
 };
 static_assert(sizeof(Struct_1414e8390_entry) == 0x10, "Struct_1414e8390_entry layout");
 }
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* hashOut, unsigned key);
-extern "C" bool BSTScatterTable_int_int_InsertOrAssign(void* map, unsigned* key, unsigned* value, unsigned* hash);
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* hashOut, unsigned key);  // 140ce2570
+extern "C" bool BSTScatterTable_int_int_InsertOrAssign(void* map, unsigned* key, unsigned* value, unsigned* hash);  // 140293160
 extern "C" unsigned char DAT_1420d6ce8;
 
 // sub_1414e72d0  name: BSShaderProperty::CopyMembers  // src: FO4_PDB (BSShaderProperty::CopyMembers, name bridge: our GUESS name, sim 0.71, call graph consistent)
@@ -270,8 +270,8 @@ __int64 BSShaderProperty::LoadBinary_1414e7390(NiStream* stream /* src: GUESS (h
     NiBinaryStream* iStr = stream->iStr;
     int bytesToRead = 8;  // src: GUESS (low)
     *(int*)&iStr->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))iStr->_readFn))(iStr, &this->flags, 8, &bytesToRead, 1);
-    sub_140eecd50(&material->unk0C, stream);
-    __int64 readResult = sub_140eecd50(&material->unk1C, stream);  // src: GUESS (low)
+    NiPoint2_LoadBinary(&material->unk0C, stream);
+    __int64 readResult = NiPoint2_LoadBinary(&material->unk1C, stream);  // src: GUESS (low)
     double value = *(double*)material->unk1C;  // src: GUESS (low)
     *(double*)material->unk14 = *(double*)material->unk0C;
     *(double*)material->unk24 = value;
@@ -286,8 +286,8 @@ void BSShaderProperty::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     NiBinaryStream* oStream = kStream->oStr;  // src: GUESS (medium) (stream->oStr, output binary stream)
     int size = 8;  // src: GUESS (medium) (8-byte flags written through ((char*)oStream) vtable slot 3)
     *(int*)&oStream->_absoluteCurrentPos += ((int (*)(char*, char*, unsigned long long, int*, int))(oStream->_writeFn))((char*)oStream, (char*)&this->flags, 8, &size, 1);
-    sub_140eecde0(&this->material->texCoordOffset[0], kStream);
-    return (void)(sub_140eecde0(&this->material->texCoordScale[0], kStream));
+    NiPoint2_SaveBinary(&this->material->texCoordOffset[0], kStream);
+    return (void)(NiPoint2_SaveBinary(&this->material->texCoordScale[0], kStream));
 }
 
 // sub_1414e7590  name: BSShaderProperty::BSShaderProperty  // src: FO4_PDB (BSShaderProperty::BSShaderProperty, name bridge: our GUESS name, sim 0.72, call graph consistent)
@@ -517,8 +517,8 @@ long long BSShaderProperty::LoadBinary_1414e74e0(NiStream* stream /* src: GUESS 
     int size = 8;  // src: GUESS (medium) byte count passed by pointer
     int written = ((int (*)(void*, void*, unsigned, int*, int))binStream->_readFn)(binStream, &this->flags, 8, &size, 1);  // src: GUESS (medium) bytes written
     *(int*)&binStream->_absoluteCurrentPos += written;
-    ((long long (*)(void*, NiStream*))sub_140eecd50)(out->texCoordOffset, stream);
-    long long res = ((long long (*)(void*, NiStream*))sub_140eecd50)(out->texCoordScale, stream);  // src: GUESS (high) return value of second sub-call
+    ((long long (*)(void*, NiStream*))NiPoint2_LoadBinary)(out->texCoordOffset, stream);
+    long long res = ((long long (*)(void*, NiStream*))NiPoint2_LoadBinary)(out->texCoordScale, stream);  // src: GUESS (high) return value of second sub-call
     *(long long*)&out->texCoordOffset[1].x = *(long long*)&out->texCoordOffset[0].x;
     *(long long*)&out->texCoordScale[1].x = *(long long*)&out->texCoordScale[0].x;
     return res;
@@ -606,7 +606,7 @@ unsigned char BSShaderProperty::SetFlagRecurse(NiAVObject* self, unsigned idx, u
           do {
             NiAVObject* child = (NiAVObject*)*(void***)(off + (char*)c->unk118);
             if (child != nullptr) {
-              r |= sub_1414e81f0(child, idx, set, strict);
+              r |= BSShaderProperty_SetFlagRecurse(child, idx, set, strict);
             }
             off += 8;
             cnt -= 1;

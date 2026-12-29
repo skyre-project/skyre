@@ -34,7 +34,7 @@ extern "C" void ExtraCannotWear_ctor(void* list, bool set);  // 1401604f0
 extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" unsigned int InventoryEntryData_GetCountDelta(void* a);  // 140228e80
-extern "C" char sub_1402410c0(void* self, unsigned int a);
+extern "C" char ExtraDataList_HasExtra(void* self, unsigned int a);  // 1402410c0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" long long BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" long long BGSEquipSlot_GetRightHandSlot();  // 14038fa40
@@ -120,8 +120,8 @@ extern "C" bool sub_14035c2d0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
                             break;
                         }
                         if (((ExtraDataList*)exList)->IsWorn(1, 0)) {
-                            if ((slot != 0 || !sub_1402410c0(exList, 0x17)) &&
-                                (slot != 1 || !sub_1402410c0(exList, 0x16))) {
+                            if ((slot != 0 || !ExtraDataList_HasExtra(exList, 0x17)) &&
+                                (slot != 1 || !ExtraDataList_HasExtra(exList, 0x16))) {
                                 ExtraCannotWear_ctor(exList, bFlag1);
                                 doEquip = false;
                                 break;

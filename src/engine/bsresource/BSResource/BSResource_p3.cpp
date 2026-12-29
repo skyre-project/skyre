@@ -56,7 +56,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" unsigned long _tls_index;
 extern "C" char DAT_14331b50c;
 extern "C" void sub_14042d8f0(void*, void*);
-extern "C" void BSQueuedResourceCollection_ProcessDeferredJobs(void*, int);
+extern "C" void BSQueuedResourceCollection_ProcessDeferredJobs(void*, int);  // 140ecd910
 namespace {
 // Struct_1404306a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404306a0_self {
@@ -88,7 +88,7 @@ struct Struct_14050e440_head {
 };
 static_assert(sizeof(Struct_14050e440_head) == 0x20, "Struct_14050e440_head layout");
 }
-extern "C" void BSResourceCache_RemoveEntry(void* self /* src: GUESS (high) */, void* node /* src: GUESS (high) */, int idx /* src: GUESS (high) */);
+extern "C" void BSResourceCache_RemoveEntry(void* self /* src: GUESS (high) */, void* node /* src: GUESS (high) */, int idx /* src: GUESS (high) */);  // 14050f770
 struct BSResourceCacheSlot;
 struct NiRefObject;
 namespace {
@@ -135,11 +135,11 @@ struct Struct_140514a30_node {
 };
 static_assert(sizeof(Struct_140514a30_node) == 0x28, "Struct_140514a30_node layout");
 }
-extern "C" void ReleasePooledNodeRef(NiRefObject* node);
-extern "C" void sub_140514ca0(void* base, void* val, unsigned int count);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" unsigned int BSResource_AcquireAndProcessHeldObject(void* a1, void* a2, void* a3, BSResourceCacheSlot* a4, int a5);
-extern "C" long long BSResource_ClaimTableSlot(void* pool, BSResourceCacheSlot* node);
+extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
+extern "C" void BSResource_EntryQueue_Push_14ca0(void* base, void* val, unsigned int count);  // 140514ca0
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" unsigned int BSResource_AcquireAndProcessHeldObject(void* a1, void* a2, void* a3, BSResourceCacheSlot* a4, int a5);  // 1405148a0
+extern "C" long long BSResource_ClaimTableSlot(void* pool, BSResourceCacheSlot* node);  // 140513730
 namespace {
 // Struct_14051f400_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051f400_h {
@@ -148,14 +148,14 @@ struct Struct_14051f400_h {
 };
 static_assert(sizeof(Struct_14051f400_h) == 0x20, "Struct_14051f400_h layout");
 }
-extern "C" void BSTScatterTable_RemoveConcurrent(void* self, void* node, int idx);
+extern "C" void BSTScatterTable_RemoveConcurrent(void* self, void* node, int idx);  // 14051ffe0
 struct BSResource__CacheDrive__Op;
 // Opaque_140ec63e0_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ec63e0_slot;
 extern "C" char vtbl_141a43e38[];
-extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);
-extern "C" BSResource__CacheDrive__Op* BSResource_CacheDrive_Op_ctor(BSResource__CacheDrive__Op*, void*, void*);
-extern "C" void BSResource_ReleaseArchiveReaderRef(void*);
+extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
+extern "C" BSResource__CacheDrive__Op* BSResource_CacheDrive_Op_ctor(BSResource__CacheDrive__Op*, void*, void*);  // 140ed83e0
+extern "C" void BSResource_ReleaseArchiveReaderRef(void*);  // 140660810
 // 140660810
 namespace {
 struct FStr {
@@ -208,10 +208,10 @@ struct Struct_140ec7f70_Index_firstSlot {
 static_assert(sizeof(Struct_140ec7f70_Index_firstSlot) == 0x400, "Struct_140ec7f70_Index_firstSlot layout");
 }
 extern "C" char DAT_14331b4d0[];
-extern "C" unsigned int* BSReadWriteLock_ctor(void*);
-extern "C" char* ReturnArgument_d75f0(void*, int);
-extern "C" void EmptyFunction_d7600(void*);
-extern "C" bool BSResource_AllocIndexNode(void*, void*, void*, void*);
+extern "C" unsigned int* BSReadWriteLock_ctor(void*);  // 140ce3230
+extern "C" char* ReturnArgument_d75f0(void*, int);  // 140ed75f0
+extern "C" void EmptyFunction_d7600(void*);  // 140ed7600
+extern "C" bool BSResource_AllocIndexNode(void*, void*, void*, void*);  // 140ed7610
 // 140ed7610
 namespace {
 struct Table {
@@ -260,8 +260,8 @@ struct Struct_140ec89c0_node {
 };
 static_assert(sizeof(Struct_140ec89c0_node) == 0x400, "Struct_140ec89c0_node layout");
 }
-extern "C" unsigned char BSResource_BPlusTree_FindWithCursor(void*, BPlusTreeCursorState*, void*);
-extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState*, void*, void*, void*);
+extern "C" unsigned char BSResource_BPlusTree_FindWithCursor(void*, BPlusTreeCursorState*, void*);  // 140ecb020
+extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState*, void*, void*, void*);  // 140ec87d0
 namespace {
 // Struct_140fcb160_self_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fcb160_self_el {
@@ -291,8 +291,8 @@ struct Struct_140fcb160_slot {
 };
 static_assert(sizeof(Struct_140fcb160_slot) == 0x78, "Struct_140fcb160_slot layout");
 }
-extern "C" void MergeSortLinkedListByKey_ca080(void*, void*, void*);
-extern "C" unsigned long long BSResource_EntryDB_ReleaseEntry_0c050(void*, void*);
+extern "C" void MergeSortLinkedListByKey_ca080(void*, void*, void*);  // 140fca080
+extern "C" unsigned long long BSResource_EntryDB_ReleaseEntry_0c050(void*, void*);  // 14020c050
 // 14020c050
 namespace {
 static __forceinline void Lock(volatile long* spinFlag /* src: GUESS (medium) slot spin flag */) {
@@ -409,7 +409,7 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
                 state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newState, state);
                 if (state == oldState) {
                     if (!refCount)
-                        sub_140514ca0(((Struct_140514a30_queue_2*)queue)->unk128, entry, queue->unk158 + 1);
+                        BSResource_EntryQueue_Push_14ca0(((Struct_140514a30_queue_2*)queue)->unk128, entry, queue->unk158 + 1);
                     return (unsigned)state;
                 }
                 continue;
@@ -478,7 +478,7 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
                 break;
             newBits = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x40000000, newBits);
             if (newBits == expected) {
-                sub_140514ca0(((Struct_140514a30_queue_2*)queue)->unk128, entry, queue->unk158 + 1);
+                BSResource_EntryQueue_Push_14ca0(((Struct_140514a30_queue_2*)queue)->unk128, entry, queue->unk158 + 1);
                 return result;
             }
         }

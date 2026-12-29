@@ -186,7 +186,7 @@ struct Strm : Base {
 };
 }
 typedef long long (*VF)(void* self);
-extern "C" long long sub_140edb9b0(unsigned long long);
+extern "C" long long BSResource_ReadBuffer_Allocate(unsigned long long);  // 140edb9b0
 extern "C" long long MemoryManager_Allocate_21170(unsigned long long);  // 140121170
 extern "C" long _tls_index;
 extern "C" void BSResource_StreamBuffer_LockAtRead(long long rec, BSResourceStreamInfo* out, void* out2, long long pos);  // 140f01c20
@@ -200,11 +200,11 @@ struct Struct_140f01980_unk00 {
 };
 static_assert(sizeof(Struct_140f01980_unk00) == 0x40, "Struct_140f01980_unk00 layout");
 }
-extern "C" unsigned int BSBufferedStream_Write(void* obj, void* a2, unsigned long long a3, unsigned long long, void* out);
+extern "C" unsigned int BSBufferedStream_Write(void* obj, void* a2, unsigned long long a3, unsigned long long, void* out);  // 140f02100
 
 // sub_140541e60  name: `anonymous namespace'::ReadClipGeneratorData  // src: LE_MAP (?ReadClipGeneratorData@?A0xdf7d7778@@YA_NAAVBSResourceNiBinaryStream@@AAV?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@AAV?$BSTHashMap@VBSFixedString@@V?$BSTSmartPointer@VClipGeneratorData@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTDefaultScatterTable@@@@AA_NH@Z, matched within its source file (tools: small pool), confidence: medium: score 14.6, gap 4.0)
 // sub_140541e60: parses animation/bone weight table records from a stream into a BSTArray and BSTScatterTable
-bool BSResourceNiBinaryStream::sub_140541e60(clib::BSTArray<void>* records /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */, int maxLines /* src: GUESS (low) */) {
+bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* records /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */, int maxLines /* src: GUESS (low) */) {
     SKD_FN(140541e60);
     bool* flagPtr = outFlag;  // src: GUESS (medium)
     BSResourceNiBinaryStream* v7 = this;
@@ -495,7 +495,7 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
         }
         // allocate buffer header (0x38 bytes) plus payload; try pool allocator first
         if (writeMode == '\0' ||
-            (plVar6 = (Struct_140f012f0_plVar6*)sub_140edb9b0(((unsigned long long)uVar7 + 0x38) & 0xffffffff),
+            (plVar6 = (Struct_140f012f0_plVar6*)BSResource_ReadBuffer_Allocate(((unsigned long long)uVar7 + 0x38) & 0xffffffff),
              plVar6 == 0)) {
             plVar6 = (Struct_140f012f0_plVar6*)MemoryManager_Allocate_21170((unsigned long long)uVar7 + 0x38);
         }

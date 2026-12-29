@@ -89,7 +89,7 @@ extern "C" void Actor_RequestStopHover(char* actor /* src: GUESS (medium) */);  
 extern "C" void CombatBehaviorThread_Ascend(char* a /* src: GUESS (low) */);  // 140872fa0: CombatBehaviorThread::Ascend
 extern "C" void CombatBehaviorThread_SetStatus(char* a /* src: GUESS (low) */, char* b /* src: GUESS (low) */);  // 1408732d0
 extern "C" void CombatPath_Update(char* s /* src: GUESS (low) */);  // 1408d8da0: CombatBehaviorTreeNodeObjectBase::Update
-extern "C" float sub_1408f2370(char* a /* src: GUESS (low) */);  // ActorCombat_GetScaledStat
+extern "C" float CombatAIFormulas_CalcHoverTime(char* a /* src: GUESS (low) */);  // 1408f2370: ActorCombat_GetScaledStat
 extern "C" bool Actor_IsMidAction(char* a /* src: GUESS (low) */);  // 1406cba30: Actor::CanUseFurniture
 
 namespace {
@@ -151,7 +151,7 @@ extern "C" void sub_1408aa1f0(Struct_1408aa1f0_holder* holder /* src: GUESS (med
             CombatBehaviorThread_SetStatus((char*)behavior, (char*)1);
             CombatBehaviorThread_Ascend((char*)behavior);
         } else if ((unsigned)(stateKind - 1) > 2) {
-            float timeLeft = sub_1408f2370((char*)target);  // src: GUESS (low) reset timer value
+            float timeLeft = CombatAIFormulas_CalcHoverTime((char*)target);  // src: GUESS (low) reset timer value
             holder->unk10 = AITimer_fTimer;
             holder->unk14 = timeLeft;
             releaseSlot((char*)&holder->unk08);

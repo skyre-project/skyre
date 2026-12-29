@@ -86,7 +86,7 @@ __int64 BSTask::DecRefHandle() {
 
 // sub_140204250  name: QueuedPromoteReferencesTask::QueueMe  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; QueuedPromoteReferencesTask::QueueMe: adds the task to the list of the dynamic persistence manager under its lock; called when all references were added)
 // Registers a pointer in a lock-guarded table, bumps its refcount, releases the recursive lock, then dispatches via vtable+0x88 when the slot is clear.
-__int64 BSTask::sub_140204250() {
+__int64 BSTask::QueueMe_04250() {
     SKD_FN(140204250);
     QueuedPromoteReferencesTask* self /* src: GUESS (medium) */ = (QueuedPromoteReferencesTask*)this;
     BGSDynamicPersistenceManager* table = BGSDynamicPersistenceManager_pInstance;  // src: GUESS (medium) (global table, offsets used below)

@@ -175,7 +175,7 @@ struct TriShape : TriShapeStart {
 }
 extern "C" char DAT_141a6d408[];
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
 extern "C" int DAT_14331c600;
@@ -184,7 +184,7 @@ extern "C" char* DAT_14331d7c0;
 namespace {
 struct DtorA {
     char d[4];
-    ~DtorA() { sub_14020ade0(d); }
+    ~DtorA() { NiCloningProcess_TableType_NiObject_NiObject_dtor(d); }
 };
 struct DtorB {
     char d[4];
@@ -254,8 +254,8 @@ struct Struct_140fe2710_item {
 static_assert(sizeof(Struct_140fe2710_item) == 0x58, "Struct_140fe2710_item layout");
 }
 struct IAllocatorFunctor;
-extern "C" void* BSMultiBoundShape_ctor(char* self);
-extern "C" float Float16ToFloat32(unsigned short h);
+extern "C" void* BSMultiBoundShape_ctor(char* self);  // 140fe4fb0
+extern "C" float Float16ToFloat32(unsigned short h);  // 140fde8b0
 extern "C" char vtbl_1418000e0[];
 extern "C" char vtbl_1417e16e8[];
 struct IAllocatorFunctor {
@@ -383,8 +383,8 @@ struct IAllocatorFunctor_140fe3b80 {
 extern "C" unsigned DAT_14332e208;
 extern "C" char* DAT_14332e1f8;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
-extern "C" void BSTArrayBase_dtor_e0ca0();
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
+extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void* vtbl_1417fffb8[];
 namespace {
 

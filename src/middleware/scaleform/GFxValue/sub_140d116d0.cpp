@@ -6,9 +6,9 @@
 #include "types/GASObject.h"
 #include "global_names.h"  // global names
 extern "C" char vtbl_141a27f20[], vtbl_141a27f68[], vtbl_141a27c18[];
-extern "C" void sub_140d115b0(void*);
+extern "C" void GHashSetBase_dtor(void*);  // 140d115b0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void*);  // 140cf6c80
-extern "C" void sub_140d11640(void*);
+extern "C" void GHashSetBase_dtor_11640(void*);  // 140d11640
 extern "C" void GASObjectInterface_dtor(void*);  // 140d117b0
 namespace {
 struct VObj {
@@ -22,7 +22,7 @@ extern "C" void sub_140d116d0(GASObject* self) {
     self->__vftable = vtbl_141a27f20;
     self->objectInterfaceVtable = vtbl_141a27f68;
     if (h) {
-        sub_140d115b0(h);
+        GHashSetBase_dtor(h);
         ((void (*)(void*, void*))GMemory_pGlobalHeap->vt[0x60 / 8])(GMemory_pGlobalHeap, h);
     }
     unsigned flags = self->ResolveHandler_Flags;
@@ -49,7 +49,7 @@ extern "C" void sub_140d116d0(GASObject* self) {
         }
     }
     self->ResolveHandler_LocalFrame = 0;
-    sub_140d11640(&self->Members);
+    GHashSetBase_dtor_11640(&self->Members);
     GASObjectInterface_dtor(&self->objectInterfaceVtable);
     self->__vftable = vtbl_141a27c18;
 }

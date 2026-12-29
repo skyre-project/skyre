@@ -193,15 +193,15 @@ struct FindDataA {
 extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* name, FindDataA* fd);
 extern "C" __declspec(dllimport) int __stdcall FindClose(void* h);
 extern "C" __declspec(dllimport) int __cdecl strcat_s(char* dst, unsigned long long cap, const char* src);
-extern "C" void GFxValue_ctor_75550(void*);
-extern "C" void GFxValue_Release(void*);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
+extern "C" void GFxValue_ctor_75550(void*);  // 140575550
+extern "C" void GFxValue_Release(void*);  // 140575960
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" bool sub_140611be0(MainMenu* a1);
-extern "C" bool ReturnFalse_99440(BSWin32SystemUtility* self);
+extern "C" bool ReturnFalse_99440(BSWin32SystemUtility* self);  // 141599440
 extern "C" int sub_1406003c0();
 extern "C" bool sub_140a68ac0(void* a1);
-extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* name, Provider* args, void* unused);
+extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* name, Provider* args, void* unused);  // 14117a9d0
 // 14117a9d0
 namespace {
 
@@ -301,12 +301,12 @@ extern "C" char* DAT_143258250;
 extern "C" char* DAT_1420b01f0;
 struct EventSource;
 extern "C" char* sub_14116f410(void* a);
-extern "C" long long MessageOfTheDay_Register(unsigned int);
-extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);
-extern "C" long long StartMenu_BindLoginCodeObject(IMenu* self);
+extern "C" long long MessageOfTheDay_Register(unsigned int);  // 140600210
+extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);  // 14019ebc0
+extern "C" long long StartMenu_BindLoginCodeObject(IMenu* self);  // 14095c820
 extern "C" void sub_14062f900(void* a, void* b);
-extern "C" void sub_1401b5440(void* self, void* sink);
-extern "C" void* BSWin32GamerProfile_GetSingleton(void);
+extern "C" void BSTEventSource_AddEventSink(void* self, void* sink);  // 1401b5440
+extern "C" void* BSWin32GamerProfile_GetSingleton(void);  // 140cfac80
 // 140cfac80
 namespace {
 struct TagScope {
@@ -321,13 +321,13 @@ struct TagScope {
     ~TagScope() { ((ModuleTls*)blk)->allocTag = old; }
 };
 }
-extern "C" unsigned int GetGlobal_7b9b0(long long);
+extern "C" unsigned int GetGlobal_7b9b0(long long);  // 14057b9b0
 struct MemoryManager;
-extern "C" unsigned char MessageBoxMenu_QueueMessage(void* param_1);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);
-extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);
-extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
+extern "C" unsigned char MessageBoxMenu_QueueMessage(void* param_1);  // 140962a90
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
+extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
+extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418f03d0[];
@@ -571,7 +571,7 @@ MainMenu* MainMenu::Create() {
         BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
         sub_14062f900(&saveUtil->sinks, &static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*menu));  // src: GUESS (low)
         BSWin32SystemUtility* systemUtil = ((BSWin32SystemUtility * (*)()) BSWin32SystemUtility_func)();  // src: GUESS (medium)
-        sub_1401b5440(&systemUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*menu));  // src: GUESS (low)
+        BSTEventSource_AddEventSink(&systemUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*menu));  // src: GUESS (low)
         ((long long (*)(BSScaleformExternalTexture* a, NiTexture*))BSScaleformExternalTexture_SetTexture)((BSScaleformExternalTexture*)&menu->gamerIconTexture, 0);  // src: GUESS (low)
         // Release the movie loaded above, then the previous global menu, before replacing it.
         GRefCountImplCore* movie = (GRefCountImplCore*)(menu->uiMovie);  // src: GUESS (medium)

@@ -5,12 +5,12 @@
 #include "global_names.h"  // global names
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140d854c0(char* self);
+extern "C" void GHashSetBase_dtor_854c0(char* self);  // 140d854c0
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" char* sub_140d85640(GASMovieClipLoader* self, unsigned char flags) {
-    sub_140d854c0((char*)&self->ProgressInfo);
+    GHashSetBase_dtor_854c0((char*)&self->ProgressInfo);
     GASObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

@@ -23,7 +23,7 @@ struct Struct_1411e3200_cand {
 static_assert(sizeof(Struct_1411e3200_cand) == 0x18, "Struct_1411e3200_cand layout");
 }
 extern "C" void BSNavmeshGrid_GetTriangleData(void*, void*, void*);  // 1411dd270
-extern "C" char sub_1411e38d0(BSNavmesh*, unsigned, void*, void*, float*);
+extern "C" char BSNavmesh_IsPointInsideTriangle_e38d0(BSNavmesh*, unsigned, void*, void*, float*);  // 1411e38d0
 static __forceinline float centroidDist2(char* verts /* src: GUESS (medium) */, unsigned short* t /* src: GUESS (medium) */, const float* pos /* src: GUESS (medium) */) {
     unsigned a = t[0];  // src: GUESS (medium)
     unsigned b = t[1];  // src: GUESS (medium)
@@ -76,7 +76,7 @@ bool BSNavmesh::FindClosestTriangleForLocation(float* pos /* src: GUESS (medium)
         unsigned short idx = list[k];  // src: GUESS (medium)
         if (((F_(unsigned, tris, 0xc + (unsigned long long)idx * 0x10) >> 5) & 1) != 0) continue;
         float dh;  // src: GUESS (medium)
-        if (::sub_1411e38d0(this, idx, pos, p3, &dh) != 0) {
+        if (::BSNavmesh_IsPointInsideTriangle_e38d0(this, idx, pos, p3, &dh) != 0) {
             anyHit = 1;
             unsigned bits = *(unsigned*)&dh & 0x7fffffffu;  // src: GUESS (high)
             dh = *(float*)&bits;

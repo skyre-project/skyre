@@ -12,7 +12,7 @@ struct Struct_14066d2f0_pair {
 };
 static_assert(sizeof(Struct_14066d2f0_pair) == 0x10, "Struct_14066d2f0_pair layout");
 }
-extern "C" int sub_14024a2a0(void* key, char notify);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 extern "C" long long DAT_1431df300;
 extern "C" char DAT_1431a52a8[];
 
@@ -24,6 +24,6 @@ BSEventNotifyControl PickpocketToMiscStatHandler::ProcessEvent(void* pair__p) {
     Struct_14066d2f0_pair* pair /* src: GUESS (medium) */ = (Struct_14066d2f0_pair*)pair__p;
     // pair[0] is a key compared against the global; pair[1] acts as a presence flag
     if (pair->unk08 && pair->unk00 && pair->unk00 == TESObjectREFR_pPlayerRefr)
-        sub_14024a2a0(TESTrackedEvents_strPocketsPicked, 1);
+        MiscStatManager_Increment(TESTrackedEvents_strPocketsPicked, 1);
     return BSEventNotifyControl::kContinue;
 }

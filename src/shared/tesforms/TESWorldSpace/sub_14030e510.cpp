@@ -84,7 +84,7 @@ extern "C" float DAT_1431df508;
 extern "C" void* DAT_1431df510;
 
 extern "C" TESObjectCELL* TESDataHandler_GetCellFromWorldCoord(TESDataHandler* mgr, float x, float y, TESWorldSpace* zone, char flag);  // 1401bb480
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void UpdateTaggedString(const char** a1, const char* str);  // 14020d150
 extern "C" long long BGSLocalizedString_QLength(char* const* a1);  // 14020d280
 extern "C" TESRegionData* TESRegionDataList_Find(void* a1, int a2);  // 140251400
@@ -110,7 +110,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
         crt_Init_thread_header(&TESWorldSpace_GetMapNameForLocation_guard);
         if (TESWorldSpace_GetMapNameForLocation_guard == -1) {
             try {
-                sub_14020d030(&TESWorldSpace_GetMapNameForLocation_lastMapName);
+                BGSLocalizedString_ctor(&TESWorldSpace_GetMapNameForLocation_lastMapName);
                 crt_atexit(dtor_1417498f0);
             } catch (...) {
                 throw;

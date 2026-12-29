@@ -11,9 +11,9 @@
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" float DAT_1417f423c;
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" char* sub_140752630(PlayerCharacter* a1, char* a2, unsigned int a3, float a4, bool a5);
+extern "C" char* PlayerCharacter_CreateMouseSpring(PlayerCharacter* a1, char* a2, unsigned int a3, float a4, bool a5);  // 140752630
 namespace {
 
 struct TagScope {
@@ -54,7 +54,7 @@ unsigned char GrabActorEffect::TryStartGrab() {
     unsigned char succeeded = 0;  // src: GUESS (low)
 
     RefGuard grabbedRef;  // src: GUESS (medium) (resolved from grabbedActor handle +0xA0)
-    sub_14018ff80(&this->grabbedActor, &grabbedRef.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->grabbedActor, &grabbedRef.p);
 
     bool handlesValid;  // src: GUESS (medium)
     {
@@ -68,7 +68,7 @@ unsigned char GrabActorEffect::TryStartGrab() {
     if (handlesValid) {
         g_pPlayer->DestroyMouseSprings();
         float vx = 0.0f;  // src: GUESS (low)
-        bhkRefObject* grabResult = (bhkRefObject*)sub_140752630(g_pPlayer, grabbedObj, 2, 0.0f, true);  // src: GUESS (medium)
+        bhkRefObject* grabResult = (bhkRefObject*)PlayerCharacter_CreateMouseSpring(g_pPlayer, grabbedObj, 2, 0.0f, true);  // src: GUESS (medium)
         if (grabResult) {
             (*(void (**)(char*, unsigned int))(*(void***)grabbedObj + (0x50 / 8)))(grabbedObj, 4);
 

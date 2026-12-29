@@ -17,7 +17,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/PlayerCharacter.h"
 struct TESQuest;
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void UpdateTaggedString(const void* self, const char* def);  // 14020d150
 extern "C" char DAT_141b58020[];
 namespace {
@@ -45,11 +45,11 @@ struct Struct_14039b240_self {
 };
 static_assert(sizeof(Struct_14039b240_self) == 0x20, "Struct_14039b240_self layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void sub_1403e2a50(void* self);
-extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept;
+extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept;  // 1415a743c
 // 1415a743c
 namespace {
 struct Elem {
@@ -89,20 +89,20 @@ struct Struct_14039b500_unk08 {
 static_assert(sizeof(Struct_14039b500_unk08) == 0x54, "Struct_14039b500_unk08 layout");
 }
 struct PlayerCharacter;
-extern "C" HUDData* HUDNotifications_ShowNotification(int code, const char* str, TESQuest* owner, BGSQuestObjective* extra);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* arrA);
-extern "C" char* BSTArrayBase_ctor(void* arrB);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* arrB);
-extern "C" void BSTArrayHeapAllocator_dtor(void* arrA);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* arrA);
-extern "C" void BSTEventSource_Event_SendEvent_9c100(void* mgr, void* rec);
-extern "C" void* ObjectiveState_GetEventSource();
+extern "C" HUDData* HUDNotifications_ShowNotification(int code, const char* str, TESQuest* owner, BGSQuestObjective* extra);  // 1409364b0
+extern "C" char* BSTArrayHeapAllocator_ctor(void* arrA);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(void* arrB);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* arrB);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void* arrA);  // 140ce0f30
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* arrA);  // 140ce0ed0
+extern "C" void BSTEventSource_Event_SendEvent_9c100(void* mgr, void* rec);  // 14039c100
+extern "C" void* ObjectiveState_GetEventSource();  // 14039c340
 extern "C" void sub_1403d0740(void* owner, bool v);
-extern "C" void TESQuest_GetVisibleObjectives(void* owner, void* arr, void* skip);
-extern "C" void QuestStatus_NotifyOfQuestStatus(TESQuest* owner, int v);
-extern "C" char* SkipIDTagPrefix(void* a1);
+extern "C" void TESQuest_GetVisibleObjectives(void* owner, void* arr, void* skip);  // 1403d0070
+extern "C" void QuestStatus_NotifyOfQuestStatus(TESQuest* owner, int v);  // 1403cdf10
+extern "C" char* SkipIDTagPrefix(void* a1);  // 14020d100
 extern "C" unsigned char sub_14074ac80(void* mgr);
-extern "C" void PlayerCharacter_UpdateInstancedQuestObjective(void* mgr, void* node, int v);
+extern "C" void PlayerCharacter_UpdateInstancedQuestObjective(void* mgr, void* node, int v);  // 14074a8a0
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned char DAT_143258d90;
 namespace {
@@ -148,8 +148,8 @@ static_assert(sizeof(Struct_14039afb0_self) == 0x28, "Struct_14039afb0_self layo
 }
 struct ConditionEvalContext;
 struct TESForm;
-extern "C" char* ConditionCheckParams_ctor(void* a);
-extern "C" void ConditionCheckParams_InitFromForm(ConditionEvalContext* self, const TESForm* form);
+extern "C" char* ConditionCheckParams_ctor(void* a);  // 1404a6630
+extern "C" void ConditionCheckParams_InitFromForm(ConditionEvalContext* self, const TESForm* form);  // 1404a6710
 extern "C" void sub_14039bc60(BGSQuestObjective* self, void* args);
 namespace {
 struct CallArgs {
@@ -194,12 +194,12 @@ struct IAllocatorFunctor {
 }
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);
-extern "C" bool TestBit0(void* a);
-extern "C" bool TESCondition_IsTrue_a6e70(TESCondition* a1, ConditionEvalContext* a2);
-extern "C" void PlayerCharacter_BuildPathToTarget(TESObjectREFR* a, Actor* obj, void* list, unsigned char flag);
-extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
+extern "C" bool TestBit0(void* a);  // 1403e2ba0
+extern "C" bool TESCondition_IsTrue_a6e70(TESCondition* a1, ConditionEvalContext* a2);  // 1404a6e70
+extern "C" void PlayerCharacter_BuildPathToTarget(TESObjectREFR* a, Actor* obj, void* list, unsigned char flag);  // 14074b720
+extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 // 140ce0a20
 namespace {
 __forceinline IAllocatorFunctor::~IAllocatorFunctor() {
@@ -290,7 +290,7 @@ struct RelGuard {
 BGSQuestObjective* BGSQuestObjective::Construct() {
     SKD_FN(14039ae80);
     try {
-        sub_14020d030(this);
+        BGSLocalizedString_ctor(this);
         this->index = 0;
         UpdateTaggedString(this, str_Empty_19);
         *(unsigned short*)&this->initialized = 0;

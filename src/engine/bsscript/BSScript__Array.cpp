@@ -15,7 +15,7 @@
 #include "array_element.h"
 #include "global_names.h"  // global names
 struct Variant;
-extern "C" void BSScript_Variable_Cleanup(void* v /* src: GUESS (low) */);
+extern "C" void BSScript_Variable_Cleanup(void* v /* src: GUESS (low) */);  // 141491a00
 namespace {
 // Struct_14149bd30_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149bd30_a1_3 {
@@ -37,9 +37,9 @@ struct Struct_14149bd30_a1 {
 };
 static_assert(sizeof(Struct_14149bd30_a1) == 0x18, "Struct_14149bd30_a1 layout");
 }
-extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);
-extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);
-extern "C" void BSScript_Variable_CastToString(void* a1, void* a2, unsigned int a3, char a4, unsigned char a5);
+extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
+extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
+extern "C" void BSScript_Variable_CastToString(void* a1, void* a2, unsigned int a3, char a4, unsigned char a5);  // 1414915c0
 extern "C" char asc_14185FC10[];
 extern "C" char asc_141B24000[];
 extern "C" char asc_141B24004[];
@@ -116,13 +116,13 @@ struct ScrapPtr {
 struct BSScript__IVMSaveLoadInterface;
 namespace {
 }
-extern "C" void BSScript_Variable_PreSave(void* p, BSScript__IVMSaveLoadInterface* a2);
-extern "C" void sub_1414ab2b0(void* p, void* q);
+extern "C" void BSScript_Variable_PreSave(void* p, BSScript__IVMSaveLoadInterface* a2);  // 141490ac0
+extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void* p, void* q);  // 1414ab2b0
 struct BSStorage;
 namespace {
 }
-extern "C" bool BSScript_Variable_WriteVariable(void* elem, BSStorage* a2, const BSScript__IVMSaveLoadInterface* a3);
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
+extern "C" bool BSScript_Variable_WriteVariable(void* elem, BSStorage* a2, const BSScript__IVMSaveLoadInterface* a3);  // 141490c60
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 struct BSScript__IVirtualMachine;
 namespace {
 // Struct_14149c130_array_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -142,8 +142,8 @@ static_assert(sizeof(Struct_14149c130_array) == 0x14, "Struct_14149c130_array la
 }
 // sub_14149c130: loop reading array elements from save; on failure format a message and report via vtable.
 struct Variant_14149c130;
-extern "C" void BSScript_Variable_Assign(void* dst, void* src);
-extern "C" bool BSScript_Variable_ReadVariable(void* out, const BSStorage* a2, const BSScript__IVMSaveLoadInterface* a3, BSScript__IVirtualMachine* a4, void* a5);
+extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
+extern "C" bool BSScript_Variable_ReadVariable(void* out, const BSStorage* a2, const BSScript__IVMSaveLoadInterface* a3, BSScript__IVirtualMachine* a4, void* a5);  // 141491000
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -254,7 +254,7 @@ void BSScript__Array::PreSave(BSScript__IVMSaveLoadInterface* context /* src: GU
         if (!(ptrBits & 1)) {
             if (ptrBits) {
                 Struct_1414aafe0* owner = (Struct_1414aafe0*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)context)->GetWritableStringTable2)(context);  // src: GUESS (low) (result of vcall on context)
-                sub_1414ab2b0(owner, (void*)(ptrBits + 8));
+                BSScript_Internal_WritableStringTable_AddToStringTableCI(owner, (void*)(ptrBits + 8));
             }
         }
     }

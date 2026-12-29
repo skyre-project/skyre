@@ -59,7 +59,7 @@ extern "C" hkStreamReader* /* src: LE_MAP */ sub_140aa6210(hkNativeFileSystem* a
         hkMemoryAllocator* mm2 = tls2->heap;
         hkBufferedStreamReader* v8 = (hkBufferedStreamReader*)mm2->blockAlloc(0x38);
         v8->memSizeAndFlags = 0x38;
-        v9 = v8->sub_140aac330((BShkbHkxDB__StreamAdaptor*)v6, 0x1000);
+        v9 = v8->ctor((BShkbHkxDB__StreamAdaptor*)v6, 0x1000);
         hkReferencedObject_RemoveReference((RefObj*)v6);
     }
 

@@ -65,7 +65,7 @@ struct hkMemoryResourceContainer : public hkResourceContainer {
     clib::hkArrayOf<hkMemoryResourceContainer*> children; // 30
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* sub_140b331c0(long long parent /* src: GUESS (medium) */, long long string /* src: GUESS (medium) */, long long name); // sub_140b331c0
+    SKD_METHOD void* ctor(long long parent /* src: GUESS (medium) */, long long string /* src: GUESS (medium) */, long long name); // sub_140b331c0
 };
 
 static_assert(sizeof(hkMemoryResourceContainer) == 0x40, "hkMemoryResourceContainer layout");

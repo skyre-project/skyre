@@ -23,10 +23,10 @@ struct Struct_1408a0d20_newRef {
 static_assert(sizeof(Struct_1408a0d20_newRef) == 0xC, "Struct_1408a0d20_newRef layout");
 }
 // sub_1408a0d20: swap refcounted pointer in slot *slot to sub_140855090(stream), then tail-call sub_140637e70(stream, slot+1, 4)
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 extern "C" void sub_1408a0d20(volatile long** slot /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
-    volatile CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium)
+    volatile CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldRef = (NiRefObject*)*slot;  // src: GUESS (medium)
     if ((volatile long*)oldRef != &(*(volatile long*)newRef)) {
         // Take a reference on the new object before releasing the old one.

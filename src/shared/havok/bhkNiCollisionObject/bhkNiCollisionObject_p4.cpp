@@ -40,7 +40,7 @@ struct Struct_1402e2230_ctx {
 static_assert(sizeof(Struct_1402e2230_ctx) == 0x30, "Struct_1402e2230_ctx layout");
 }
 extern "C" void NiQuaternion_FromRotation(void* q, const void* m);  // 140ef9250
-extern "C" const uint8_t* sub_140b4b240(void* obj, void* scratch);
+extern "C" const uint8_t* hkpEntity_isActive(void* obj, void* scratch);  // 140b4b240
 extern "C" float DAT_1417f423c;
 extern "C" float DAT_1419ba670[4];
 extern "C" char DAT_143337678[];
@@ -120,7 +120,7 @@ void bhkNiCollisionObject::SaveGame(Struct_1402e2230* saveCtx /* src: GUESS (low
     uint8_t stateFlags = 0;  // src: GUESS (medium) (serialized state byte)
     bool hasVelocity = false;  // src: GUESS (medium) (entity reports motion)
     if (hkpEntity) {
-        const uint8_t* res = sub_140b4b240(hkpEntity, &scratch);  // src: GUESS (low) (motion query result)
+        const uint8_t* res = hkpEntity_isActive(hkpEntity, &scratch);  // src: GUESS (low) (motion query result)
         stateFlags = *(volatile uint8_t*)&stateFlags;
         hasVelocity = (*res != 0);
     }

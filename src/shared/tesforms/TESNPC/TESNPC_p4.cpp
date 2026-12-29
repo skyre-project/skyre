@@ -57,7 +57,7 @@ extern "C" void* TESObjectREFR_GetInventoryChanges(void*);  // 14022b2c0
 extern "C" void sub_140237410(void*, void*, int);
 extern "C" void TESNPC_InitDefaultWorn(TESNPC*, void*, bool, bool, bool, bool);  // 1403c4440
 extern "C" void BipedAnim_InitNaked(void*, void*, TESObjectARMO*, unsigned);  // 140218730
-extern "C" TESRace* sub_1401ef880(void*);
+extern "C" TESRace* TESRaceForm_GetFormRace(void*);  // 1401ef880
 extern "C" void BipedAnim_dtor(void*);  // 140217d30
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
@@ -145,7 +145,7 @@ void TESNPC::InitParts(TESObjectREFR* ref /* src: GUESS (high) */, Opaque_1403c2
     }
     if (b) {
         InventoryChanges* inv = (InventoryChanges*)TESObjectREFR_GetInventoryChanges(ref);  // src: GUESS (medium) inventory changes
-        void* x = ::sub_1401ef880(ref->data.objectReference);  // src: GUESS (low) extra data
+        void* x = ::TESRaceForm_GetFormRace(ref->data.objectReference);  // src: GUESS (low) extra data
         if (inv) {
             InitWornVisitor v((char*)this, (char*)ref, *biped, x);  // src: GUESS (medium) InitWornVisitor
             inv->VisitWornItems(&v);
@@ -153,7 +153,7 @@ void TESNPC::InitParts(TESObjectREFR* ref /* src: GUESS (high) */, Opaque_1403c2
     }
     if ((void**)ref == g_pPlayer && !bDisableGearedUp_General && *biped) {
         InventoryChanges* inv = (InventoryChanges*)TESObjectREFR_GetInventoryChanges(ref);  // src: GUESS (medium) inventory changes [retyped inv -> InventoryChanges: GUESS (confidence: medium), read off the code]
-        void* x = ::sub_1401ef880(ref->data.objectReference);  // src: GUESS (low) extra data
+        void* x = ::TESRaceForm_GetFormRace(ref->data.objectReference);  // src: GUESS (low) extra data
         if (inv) {
             InitWornVisitor v((char*)this, (char*)ref, *biped, x);  // src: GUESS (medium) InitWornVisitor
             sub_140237410(inv, &v, 0x29);

@@ -214,7 +214,7 @@ extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
 extern "C" void sub_14093e4f0(char* a1, void* a2, float a3);
 extern "C" void* sub_140947110(char* a1, void** a2);
-extern "C" void sub_140951050(void* a1, long long a2);
+extern "C" void SortedFormSet_AddSpellOrScroll_51050(void* a1, long long a2);  // 140951050
 extern "C" void MagicFavorites_RemoveFavorite(void* a1, long long a2);  // 140951150
 extern "C" bool sub_140951230(void* a1, long long a2);
 extern "C" void MagicMenu_RestoreIndices(IMenu* a1);  // 1409547b0
@@ -747,7 +747,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
                     if (sub_140951230(g_pMagicFavorites, next))
                         MagicFavorites_RemoveFavorite(g_pMagicFavorites, next);
                     else
-                        sub_140951050(g_pMagicFavorites, next);
+                        SortedFormSet_AddSpellOrScroll_51050(g_pMagicFavorites, next);
                     UIUtils_PlayMenuSound_920a0("UIFavorite");
                     this->itemList->Update_Impl((TESObjectREFR*)g_pPlayer);
                 }

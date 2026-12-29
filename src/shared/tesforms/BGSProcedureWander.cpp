@@ -105,7 +105,7 @@ struct Struct_140494c00_state {
 static_assert(sizeof(Struct_140494c00_state) == 0x28, "Struct_140494c00_state layout");
 }
 extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
-extern "C" __int64 sub_140495370(void* a, void* b, bool c);
+extern "C" __int64 BGSProcedureWanderExecState_ProcessHigh(void* a, void* b, bool c);  // 140495370
 extern "C" __int64 BGSProcedureWanderExecState_ProcessLow(void* a, void* b, bool c);  // 140495d10
 extern "C" long long BGSVisitProceduresInitActorLocation_SetInitialLocation(long long, long long);  // 1404964b0
 extern "C" float DAT_14209fb48;
@@ -162,7 +162,7 @@ __int64 BGSProcedureWander::Process(Struct_140494aa0* arContext /* name src: FO4
                 if ((unsigned int)ret <= 2)
                     return BGSProcedureWanderExecState_ProcessLow(inner, arContext, flag);
             } else {
-                return sub_140495370(inner, arContext, flag);
+                return BGSProcedureWanderExecState_ProcessHigh(inner, arContext, flag);
             }
         }
     }

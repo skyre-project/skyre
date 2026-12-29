@@ -342,7 +342,7 @@ struct IterLocal {
     unsigned char flag;
 };
 }
-extern "C" int sub_1403afeb0(void*);
+extern "C" int TESActorBase_GetSex(void*);  // 1403afeb0
 extern "C" void BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 extern "C" int BSFixedString_length(void*);  // 140eb1380
 extern "C" void ExtraDataList_GetExtraAliasInstanceArray(char* key /* src: GUESS (low) */);  // 1401728d0
@@ -424,7 +424,7 @@ extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* self);  // 1402ebce0
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" NiNode* BSUtilities_GetObjectByName(NiAVObject* self, void* key, bool fallback);  // 140fddac0
 extern "C" void* TESObjectREFR_GetInventoryChanges(void*);  // 14022b2c0
-extern "C" void sub_140ef6820(void*, void*);
+extern "C" void BSDismemberSkinInstance_EnableAllParts(void*, void*);  // 140ef6820
 extern "C" char* sub_1403e6620(TESForm*, unsigned, int);
 extern "C" void sub_1403cc770(NiAVObject*, TESRace*, bool);
 extern "C" void sub_1403ca230(void*, void*);
@@ -570,7 +570,7 @@ struct Struct_1403c5b80_srcBytes {
 };
 static_assert(sizeof(Struct_1403c5b80_srcBytes) == 0x20, "Struct_1403c5b80_srcBytes layout");
 }
-extern "C" void sub_1403c5960(TESNPC* param_1, long long param_2, unsigned long long param_3, long long* param_4, unsigned* param_5);
+extern "C" void TESNPC_CopyHeadPartsFrom(TESNPC* param_1, long long param_2, unsigned long long param_3, long long* param_4, unsigned* param_5);  // 1403c5960
 namespace {
 // Struct_1403c66f0_nodeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c66f0_nodeA {
@@ -584,7 +584,7 @@ static_assert(sizeof(Struct_1403c66f0_nodeA) == 0x18, "Struct_1403c66f0_nodeA la
 extern "C" char* NPCAutoCalc_GetAVWeightPairPool();  // 1403c9480
 extern "C" unsigned short TESActorBaseData_func(char* a);  // 1401dd3b0
 extern "C" int InsertNodeByPriority(void* head, char* node, unsigned id, TESForm* cls);  // 1403cc8f0
-extern "C" void sub_1403cc200(TESNPC* a1, int level, void* head, unsigned count, int total, int extra);
+extern "C" void NPCAutoCalc_DistributePoints(TESNPC* a1, int level, void* head, unsigned count, int total, int extra);  // 1403cc200
 extern "C" int DAT_14209ca2c;
 extern "C" int DAT_14209ca70;
 extern "C" int DAT_14209ca60;
@@ -632,7 +632,7 @@ __forceinline void InsertSorted(char*& head, char* nodeArg) {
     }
 }
 }
-extern "C" float sub_1403cc660(char* t);
+extern "C" float RaceTintingTemplateEntry_GetDefaultTintingValue(char* t);  // 1403cc660
 extern "C" float DAT_141b5bdd0;
 extern "C" char DAT_1420b06b8;
 namespace {
@@ -961,7 +961,7 @@ bool TESNPC::GetRootBehaviorGraphName(clib::BSFixedString* x /* src: GUESS (medi
     // race table is indexed by bytes (8-byte entries), so keep it as char*
     TESRace* race = this->race;  // src: GUESS (medium)
     if (race) {
-        int slotIndex = ::sub_1403afeb0(this);  // src: GUESS (medium)
+        int slotIndex = ::TESActorBase_GetSex(this);  // src: GUESS (medium)
         BSFixedString_assign_b11e0(x, &race->rootBehaviorGraphNames[slotIndex]);
         return BSFixedString_length(x) != 0;
     }
@@ -1443,7 +1443,7 @@ void TESNPC::FixDisplayedHeadParts(TESObjectREFR* obj, char* own) {
             if (lim0 < 0x20) b0 = 1u << (lim0 & 0x1f);
             if ((mask & b0) == 0) {
                 ent->flags &= 0xfffffffeu;  // clear bit0 (limb not worn)
-                sub_140ef6820(own, str_DismemberedLimb);  // tag owner "DismemberedLimb"
+                BSDismemberSkinInstance_EnableAllParts(own, str_DismemberedLimb);  // tag owner "DismemberedLimb"
                 unsigned i = 0;  // src: GUESS (high) loop index over head parts
                 BGSHeadPart* slot = 0;  // src: GUESS (medium) type-3 slot
                 do {
@@ -1453,7 +1453,7 @@ void TESNPC::FixDisplayedHeadParts(TESObjectREFR* obj, char* own) {
                     ++i;
                 } while (slot == 0);
                 if (slot == 0) {
-                    unsigned t = ((unsigned (*)(void*))::sub_1403afeb0)(this);  // src: GUESS (low) new slot index
+                    unsigned t = ((unsigned (*)(void*))::TESActorBase_GetSex)(this);  // src: GUESS (low) new slot index
                     slot = (BGSHeadPart*)sub_1403e6620(limb, t, 3);
                     if (slot == 0) return;
                 }
@@ -1551,7 +1551,7 @@ void TESNPC::GatherActiveRaceParts(Opaque_1403c39c0_scrapArray__p* scrapArray__p
     }
     char* race = (char*)this->race;  // src: GUESS (medium)
     if (!race) return;
-    int idx_slot = ::sub_1403afeb0(this);  // src: GUESS (low)
+    int idx_slot = ::TESActorBase_GetSex(this);  // src: GUESS (low)
     Struct_1403c39c0_subTable* subTable = (Struct_1403c39c0_subTable*)((char**)((Struct_1403c39c0_race_h*)race)->unk4A8)[idx_slot];  // src: GUESS (low)
     if (!subTable) return;
     Struct_1403c39c0_nodeArray* nodeArray = subTable->unkC0;  // src: GUESS (low)
@@ -1933,7 +1933,7 @@ void TESNPC::CopyHeadPartsFrom(Struct_1403c5b80* src__p) {
         long long data = srcBytes->unk08;  // src: GUESS (low) element pointer at +0x8
         // numHeadParts is written back below; the flag is passed by address so the callee can update it
         unsigned flag = (unsigned char)this->numHeadParts;  // src: GUESS (medium)
-        ::sub_1403c5960(this, data, count, (long long*)&this->headParts, &flag);
+        ::TESNPC_CopyHeadPartsFrom(this, data, count, (long long*)&this->headParts, &flag);
         this->numHeadParts = *(unsigned char*)&flag;
     }
 }
@@ -1972,7 +1972,7 @@ void TESNPC::AutoCalcSkillsAttributes() {
     int statTotal = 0;  // src: GUESS (medium) sum of the 18 skill values
     for (unsigned i = 0; i < 0x12; ++i)
         statTotal += InsertNodeByPriority(&head, (char*)ARRAY_ELEMENT(Struct_1403c66f0_a1_el, statBuf, i), i + 6, npcClassData);
-    ::sub_1403cc200(this, level, &head, 0x12, statTotal, iAVDSkillsLevelUp);
+    ::NPCAutoCalc_DistributePoints(this, level, &head, 0x12, statTotal, iAVDSkillsLevelUp);
 
     float scale = (this->formID == 7) ? fPCHealthLevelBonus : fNPCHealthLevelBonus;  // src: GUESS (low) per-level scale
     int levelBonus = (float)level * scale;  // src: GUESS (low) level-scaled bonus
@@ -2013,7 +2013,7 @@ void TESNPC::AutoCalcSkillsAttributes() {
         nodeC->unk10 = nullptr;
     }
     totalValue += nodeC->unk04;
-    ::sub_1403cc200(this, level, &head, 3, totalValue, iAVDhmsLevelUp);
+    ::NPCAutoCalc_DistributePoints(this, level, &head, 3, totalValue, iAVDhmsLevelUp);
 }
 
 // sub_1403c8700  name: TESNPC::GetTintLayerValue  // src: GUESS (confidence: medium) (searches tintLayers, then race lookup)
@@ -2074,7 +2074,7 @@ float TESNPC::GetFaceMorphValue(unsigned short id /* src: GUESS (medium) */) {
         // race lookup returns a record pointer; NULL means no morph value here
         Struct_1403c87b0_raceRecord* raceRecord = (Struct_1403c87b0_raceRecord*)race->GetTintingTemplateEntryByID(id);  // src: GUESS (medium)
         if (raceRecord)
-            return sub_1403cc660((char*)raceRecord);
+            return RaceTintingTemplateEntry_GetDefaultTintingValue((char*)raceRecord);
     }
     return result;
 }
@@ -2270,7 +2270,7 @@ const char* TESNPC::GetRaceNameForSex() {
     TESRace* race = this->race;
     if (!race)
         return str_Empty_19;
-    unsigned key = ((unsigned (*)(void* self))::sub_1403afeb0)(this);  // src: GUESS (medium) key returned by ::sub_1403afeb0
+    unsigned key = ((unsigned (*)(void* self))::TESActorBase_GetSex)(this);  // src: GUESS (medium) key returned by ::TESActorBase_GetSex
     return TESRace_GetModel(race, key);
 }
 
@@ -2280,7 +2280,7 @@ void TESNPC::GetRaceEditorID(char* out /* src: GUESS (medium) */) {
     SKD_FN(1403be2e0);
     char* table = (char*)this->race;  // src: GUESS (medium) race slot at +0x158 used as an entry table
     if (table) {
-        int index = ::sub_1403afeb0(this);  // src: GUESS (medium)
+        int index = ::TESActorBase_GetSex(this);  // src: GUESS (medium)
         int64_t slot = (int64_t)index + 4 * (int64_t)index + 0x3d;  // src: GUESS (low)
         char* entry = table + 8 * slot;  // src: GUESS (low)
         char* str = (*(char* (**)(char*))(*(char**)entry + 0x20))(entry);  // src: GUESS (low)
@@ -2348,7 +2348,7 @@ unsigned long long TESNPC::GetWorstRelationship() {
 // sub_1403bf5b0: returns float selected by sub_1403afeb0(a1) (nonzero -> DAT_141b5be44, else DAT_14185f4d4).
 float TESNPC::GetSexFaceOffset() {
     SKD_FN(1403bf5b0);
-    if (::sub_1403afeb0(this))
+    if (::TESActorBase_GetSex(this))
         return kFloat_2_copy2;
     return kFloat_Neg2;
 }
@@ -2374,7 +2374,7 @@ void* TESNPC::FindEntryByKey(unsigned int key /* src: GUESS (medium) */) {
     if (this->originalRace != nullptr) {
         if ((void*)this != (void*)g_pPlayer->data.objectReference) {
             TESRace* manager = this->race;  // src: GUESS (low)
-            unsigned int handle = ((unsigned int (*)(void* self))::sub_1403afeb0)(this);  // src: GUESS (low)
+            unsigned int handle = ((unsigned int (*)(void* self))::TESActorBase_GetSex)(this);  // src: GUESS (low)
             return ((void* (*)(TESForm* mgr, unsigned int handle, unsigned int key))sub_1403e6620)(manager, handle, key);
         }
     }
@@ -2393,7 +2393,7 @@ unsigned int TESNPC::GetHeadDataFormID() {
     // No cached head data: fall back to the race's head entry for this NPC.
     char* race = (char*)this->race;  // src: GUESS (medium)
     if (race) {
-        long long idx = ::sub_1403afeb0(this);  // src: GUESS (low)
+        long long idx = ::TESActorBase_GetSex(this);  // src: GUESS (low)
         Struct_1403bf670_raceEntry* raceEntry = (Struct_1403bf670_raceEntry*)*(char**)(race + idx * 8 + 0x4a8);  // src: GUESS (low)
         if (raceEntry) {
             Struct_1403bf670_charInfo_1403bf670* charInfo = raceEntry->unkB8;  // src: GUESS (low)
@@ -2412,7 +2412,7 @@ bool TESNPC::CanUseHeadPart(BGSHeadPart* target /* src: GUESS (low) */) {
         return false;
     if (!BGSHeadPart_GetIsValidForRace(target, this->race))
         return false;
-    int mode = ::sub_1403afeb0(this);  // src: GUESS (low)
+    int mode = ::TESActorBase_GetSex(this);  // src: GUESS (low)
     // flag byte is read as signed char and widened; keep the sign extension
     unsigned int flags = (unsigned int)(int)(signed char)target->flags;  // src: GUESS (low)
     unsigned int bit1 = flags >> 1;  // src: GUESS (low)
@@ -2553,7 +2553,7 @@ void TESNPC::CollectInheritedEntries(Struct_14027eb80* a2, bool a3, bool a4) {
     char* v16;
     TESRace* r = (TESRace*)(*(void**)&self_->race);
     if (r) {
-        unsigned id = ((unsigned (*)(void* self))::sub_1403afeb0)(this);
+        unsigned id = ((unsigned (*)(void* self))::TESActorBase_GetSex)(this);
         v16 = (char*)((void* (*)(TESRace* obj, unsigned id))TESRace_GetModel)(r, id);
         if (!v16)
             return;
@@ -2582,7 +2582,7 @@ unsigned char TESNPC::CopyHeadPartsFrom(long long arg2 /* src: GUESS (low) */, u
     SKD_FN(1403c5b30);
     // +0x240 is numHeadParts (int8_t) in the header, but it is used here as an unsigned byte flag
     unsigned flags = *((unsigned char*)&this->numHeadParts);  // src: GUESS (medium)
-    ((void (*)(TESNPC* list /* src: GUESS (low) */, long long index /* src: GUESS (low) */, unsigned long long count /* src: GUESS (low) */, long long* items /* src: GUESS (low) */, unsigned* flag /* src: GUESS (low) */))::sub_1403c5960)(this, arg2, arg3, (long long*)&this->headParts, &flags);
+    ((void (*)(TESNPC* list /* src: GUESS (low) */, long long index /* src: GUESS (low) */, unsigned long long count /* src: GUESS (low) */, long long* items /* src: GUESS (low) */, unsigned* flag /* src: GUESS (low) */))::TESNPC_CopyHeadPartsFrom)(this, arg2, arg3, (long long*)&this->headParts, &flags);
     unsigned char ret = flags;  // src: GUESS (medium)
     this->numHeadParts = (unsigned char)flags;
     return ret;  // src: GUESS (low)
@@ -2655,7 +2655,7 @@ void TESNPC::RebuildNodeListExcludingMatch(int nodeId /* src: GUESS (high) */) {
 
     if (arr2.size) {
         unsigned int outCount = newCount;  // src: GUESS (low) in/out count for rebuild
-        ::sub_1403c5960(this, (long long)arr2.data, arr2.size, arrPtr, &outCount);
+        ::TESNPC_CopyHeadPartsFrom(this, (long long)arr2.data, arr2.size, arrPtr, &outCount);
         this->numHeadParts = (unsigned char)outCount;
     }
 }

@@ -32,7 +32,7 @@ extern "C" unsigned sub_140e2fcb0(unsigned a, unsigned b, int c);
 extern "C" void sub_140e32fc0(void* pool, void* buf);
 extern "C" void* sub_140e2f760(void* pool, unsigned size, int flag);
 extern "C" u64 sub_140e53a20(char* p, u64 v);
-extern "C" u64 sub_140e331c0(void* p);
+extern "C" u64 GFxTextLineBuffer_Line_GetFormatData(void* p);  // 140e331c0
 extern "C" GMemoryHeap* DAT_143275ae0;  // allocator object; vslot 0x60 = free
 
 namespace init_paragraph {
@@ -142,7 +142,7 @@ struct GlyphInserter {
     unsigned int formatDataIndex;
     unsigned int pad1C;
     __forceinline void Begin(Line* line) {
-        void* const formatData = (void*)sub_140e331c0(line);  // GetFormatData
+        void* const formatData = (void*)GFxTextLineBuffer_Line_GetFormatData(line);  // GetFormatData
         glyphs = line->Glyphs();
         count = line->NumGlyphs();
         nextFormatData = formatData;

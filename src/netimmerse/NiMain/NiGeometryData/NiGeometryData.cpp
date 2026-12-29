@@ -123,7 +123,7 @@ static_assert(sizeof(Struct_140efaae0_obj) == 0x38, "Struct_140efaae0_obj layout
 // Opaque_14041b290_glareColors: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14041b290_glareColors;
 extern "C" int NiGeometryData_VertexCompare(const void* self, uint16_t first, uint16_t second, const void* positions, const void* normals, const void* colors, const void* textures);  // 140efb320
-extern "C" void sub_140efb9c0(const void* self, uint16_t* indices, int first, int last, const void* positions, const void* normals, const void* colors, const void* textures);
+extern "C" void NiGeometryData_IndexQSort(const void* self, uint16_t* indices, int first, int last, const void* positions, const void* normals, const void* colors, const void* textures);  // 140efb9c0
 namespace {
 // Struct_140eface0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eface0_self {
@@ -148,9 +148,7 @@ struct Struct_140efb210_node {
 };
 static_assert(sizeof(Struct_140efb210_node) == 0x48, "Struct_140efb210_node layout");
 }
-extern "C" long long crt_NiMalloc(long long id);
-extern "C" long long NiGeometryData_IndexQSort(long long a1, long long p2, unsigned int r8, unsigned int r9,
-                                               long long s5, long long s6, long long s7, long long s8);
+extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 
 // sub_140ef9cc0  name: NiGeometryData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // sub_140ef9cc0: NiGeometryData::LoadBinary - deserializes geometry buffers from a NiStream
@@ -817,8 +815,8 @@ void NiGeometryData::IndexQSort(uint16_t* indices, int first, int last, const vo
             indices[right] = moved;
         }
         if (right == last)
-            sub_140efb9c0(self, indices, first, right - 1, positions, normals, colors, textures);
-        sub_140efb9c0(self, indices, first, right, positions, normals, colors, textures);
+            NiGeometryData_IndexQSort(self, indices, first, right - 1, positions, normals, colors, textures);
+        NiGeometryData_IndexQSort(self, indices, first, right, positions, normals, colors, textures);
         first = right + 1;
     }
 }
@@ -896,7 +894,7 @@ __int64 NiGeometryData::IndexSort(s64* identityIdx /* src: GUESS (medium) */, s6
     if ((flags & 2) != 0) fieldB = node->unk30;
     if ((flags & 4) != 0) fieldC = node->unk38;
     if ((flags & 8) != 0) fieldD = node->unk40;
-    __int64 sortResult = NiGeometryData_IndexQSort((__int64)node, *identityIdx, 0, (unsigned int)count - 1, fieldA, fieldB, fieldC, fieldD);  // src: GUESS (medium)
+    __int64 sortResult = ((long long (*)(long long, long long, unsigned int, unsigned int, long long, long long, long long, long long))NiGeometryData_IndexQSort)((__int64)node, *identityIdx, 0, (unsigned int)count - 1, fieldA, fieldB, fieldC, fieldD);  // src: GUESS (medium)
     if (count) {
         __int64 byteOff2 = 0;  // src: GUESS (medium)
         do {

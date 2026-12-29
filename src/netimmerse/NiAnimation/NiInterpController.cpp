@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_140f5f870_parent) == 0x128, "Struct_140f5f870_parent
 }
 extern "C" char DAT_14331ddd8[];
 extern "C" __int64 NiInterpController_GuaranteeTimeRange(Struct_140f5f870_self* self /* src: GUESS (medium) */, float timeStep /* src: GUESS (low) */, float scale /* src: GUESS (low) */);
-extern "C" long long sub_140ef7cf0(void*, void*, void*);
+extern "C" long long NiTimeController_CopyMembers(void*, void*, void*);  // 140ef7cf0
 
 // sub_140f5fa00  name: NiInterpController::NiInterpController  // src: LE_MAP (??0NiInterpController@@IAE@XZ, matched by the vtables it references: NiInterpController)
 NiInterpController* NiInterpController::Construct() {
@@ -175,5 +175,5 @@ __int64 NiInterpController::GuaranteeTimeRange_140f5f870(void* self__p, float ti
 long long NiInterpController::CopyMembers_140f5f7e0(void* b, void* c) {
     SKD_FN(140f5f7e0);
     void* a = (void*)this;
-    return sub_140ef7cf0(a, b, c);
+    return NiTimeController_CopyMembers(a, b, c);
 }

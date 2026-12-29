@@ -50,7 +50,7 @@ struct BSPortalGraph : public NiRefObject {
     SKD_METHOD void** Destruct();                       // sub_140fd9c70
     SKD_METHOD void AddOccluder(BSOcclusionShape* data /* src: GUESS (medium) item to append if not already listed */); // sub_140fd9eb0
     SKD_METHOD void sub_140fd9fa0(unsigned long long key /* src: GUESS (high) */); // sub_140fd9fa0
-    SKD_METHOD void sub_140fda220(void* item /* src: GUESS (high) */); // sub_140fda220
+    SKD_METHOD void ListAppendItem(void* item /* src: GUESS (high) */); // sub_140fda220
     SKD_METHOD unsigned long long AddAlwaysRenderChild(NiNode* obj /* src: GUESS (medium) */); // sub_140fda750
     SKD_METHOD void DetachQAlwaysRenderChild(NiAVObject* obj); // sub_140fda870
     SKD_METHOD unsigned long ProcessQueue();            // sub_140fda930

@@ -83,7 +83,7 @@ extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-extern "C" NiPSysModifierFloatCtlr* sub_140fc0d30(NiPSysModifierFloatCtlr* self);
+extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 namespace {
 struct TagScope_140faed10 {
     int* slot;
@@ -182,7 +182,7 @@ NiPSysEmitterPlanarAngleCtlr* NiPSysEmitterPlanarAngleCtlr::CreateObject() {
     void** alloc = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (high) (raw 0x60-byte allocation)
     result = alloc;
     if (alloc) {
-        sub_140fc0d30((NiPSysModifierFloatCtlr*)alloc);
+        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)alloc);
         *result = NiPSysEmitterPlanarAngleCtlr_vftable;
     } else {
         result = nullptr;

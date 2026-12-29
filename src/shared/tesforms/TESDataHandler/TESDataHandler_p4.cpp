@@ -159,7 +159,7 @@ extern "C" void* BGSExplosion_ctor(void* block);  // 140260870
 extern "C" void* TESObjectACTI_ctor(void* block);  // 140279580
 extern "C" void* TESObjectCONT_ctor(void* block);  // 140281350
 extern "C" void* TESObjectDOOR_ctor(void* block);  // 140282800
-extern "C" void* sub_1402866c0(void* block);
+extern "C" void* TESObjectMISC_ctor(void* block);  // 1402866c0
 extern "C" void* TESObjectSTAT_ctor(void* block);  // 140287460
 extern "C" void* TESObjectWEAP_ctor_88f40(void* block);  // 140288f40
 extern "C" void* TESClimate_ctor(void* block);  // 1402a5900
@@ -198,7 +198,7 @@ __forceinline void* Construct(BGSExplosion*, void* block) { return BGSExplosion_
 __forceinline void* Construct(TESObjectACTI*, void* block) { return TESObjectACTI_ctor(block); }
 __forceinline void* Construct(TESObjectCONT*, void* block) { return TESObjectCONT_ctor(block); }
 __forceinline void* Construct(TESObjectDOOR*, void* block) { return TESObjectDOOR_ctor(block); }
-__forceinline void* Construct(TESObjectMISC*, void* block) { return sub_1402866c0(block); }
+__forceinline void* Construct(TESObjectMISC*, void* block) { return TESObjectMISC_ctor(block); }
 __forceinline void* Construct(TESObjectSTAT*, void* block) { return TESObjectSTAT_ctor(block); }
 __forceinline void* Construct(TESObjectWEAP*, void* block) { return TESObjectWEAP_ctor_88f40(block); }
 __forceinline void* Construct(TESClimate*, void* block) { return TESClimate_ctor(block); }

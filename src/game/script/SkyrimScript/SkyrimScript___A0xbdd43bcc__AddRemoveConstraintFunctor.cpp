@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140a23420_stream) == 0x20, "Struct_140a23420_stream 
 }
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
-extern "C" char sub_1409d1ad0(char* s, char* p);
+extern "C" char SkyrimScript_SaveObjectReferenceHandle(char* s, char* p);  // 1409d1ad0
 extern "C" int Stream_WriteStringWithLength(char* s, void* p, int z);  // 1402fedf0
 extern "C" long long BinaryWriter_WriteFloat(void* a1, float a2);  // 140a29800
 extern "C" unsigned char SkyrimScript_LoadObjectReferenceHandle(char* a1, void* a2);  // 1409d1b80
@@ -50,7 +50,7 @@ char SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::WriteFlagIfMatching
     SKD_FN(140a23420);
     bool flag;  // src: GUESS (medium) (cached entry+0x48 flag written to the output)
     // Every check must pass before the flag is considered for output.
-    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && sub_1409d1ad0(stream, (char*)&this->refAHandle[0]) && sub_1409d1ad0(stream, (char*)&this->refBHandle[0]) && !Stream_WriteStringWithLength(stream, *(void**)&this->refANode, 0) && !Stream_WriteStringWithLength(stream, *(void**)&this->refBNode, 0) && !BinaryWriter_WriteFloat(stream, this->refALocalOffset.x) && !BinaryWriter_WriteFloat(stream, this->refALocalOffset.y) && !BinaryWriter_WriteFloat(stream, this->refALocalOffset.z) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffset.x) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffset.y) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffset.z)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && SkyrimScript_SaveObjectReferenceHandle(stream, (char*)&this->refAHandle[0]) && SkyrimScript_SaveObjectReferenceHandle(stream, (char*)&this->refBHandle[0]) && !Stream_WriteStringWithLength(stream, *(void**)&this->refANode, 0) && !Stream_WriteStringWithLength(stream, *(void**)&this->refBNode, 0) && !BinaryWriter_WriteFloat(stream, this->refALocalOffset.x) && !BinaryWriter_WriteFloat(stream, this->refALocalOffset.y) && !BinaryWriter_WriteFloat(stream, this->refALocalOffset.z) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffset.x) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffset.y) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffset.z)) {
         flag = this->isAdding != 0;
         // Buffered path when the stream has a write buffer; otherwise delegate via vtable.
         if (((Struct_140a23420_stream*)stream)->unk18 && ((Struct_140a23420_stream*)stream)->unk10) {
@@ -70,7 +70,7 @@ char SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::WriteFlagIfMatching
 
 // sub_140a23590  name: SkyrimScript::`anonymous namespace'::AddRemoveConstraintFunctor::Load  // src: LE_MAP (?Load@AddRemoveConstraintFunctor@?A0xb57ff8e7@SkyrimScript@@MAE_NABVBSStorage@@I@Z, grow rv6 G3)
 // Deserialize transform/flag record from reader a2 into a1; swaps refcounted ref at a1+0x40. Returns success.
-unsigned int SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::sub_140a23590(char* reader /* src: GUESS (medium) */) {
+unsigned int SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::Load(char* reader /* src: GUESS (medium) */) {
     SKD_FN(140a23590);
     unsigned char succeeded;  // src: GUESS (medium) return value in al
     unsigned char flagByte;  // src: GUESS (medium) byte read into this+0x48

@@ -80,7 +80,7 @@ AppResourceCaching___A0xae50f340__Manager* AppResourceCaching___A0xae50f340__Man
 
 // sub_14063d780  name: AppResourceCaching::`anonymous namespace'::Manager::ProcessEvent  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSTEventSink<BSResource::NameFoundEvent>; LE's vtable, and Fallout 4's class declares it; against the other functions here: BSWin32Audio_FixSoundPath)
 // Reconstructed path normalizer and hash-table lookup (sub_14063d780)
-BSEventNotifyControl AppResourceCaching___A0xae50f340__Manager::sub_14063d780(Struct_14063d780* pathInfo /* src: GUESS (low) */) {
+BSEventNotifyControl AppResourceCaching___A0xae50f340__Manager::ProcessEvent(Struct_14063d780* pathInfo /* src: GUESS (low) */) {
     SKD_FN(14063d780);
     uint32_t hash = *((uint32_t*)pathInfo->unk08 + 2);  // src: GUESS (medium)
     uint8_t foundEntry;  // src: GUESS (medium)

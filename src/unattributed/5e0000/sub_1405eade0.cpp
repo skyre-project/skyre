@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1405eade0_p) == 0x8, "Struct_1405eade0_p layout");
 }
 // sub_1405eade0 -- resolve target via 14018ff80; if present and usable, compare squared distance (this->pos vs target+0x54) with this+8,
 // count the "near" hits at this+0xc, and post the matching callback record on p+4. Always returns true.
-extern "C" bool sub_14018ff80(void*, void*);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor*);  // 140672e00
 extern "C" unsigned int BSAudioUtil_ClampFadeTimeSeconds(float);  // 140cd4860
 extern "C" void BSSoundHandle_SetSoundCategory(void*, void*, unsigned short);  // 140cc9790
@@ -33,7 +33,7 @@ extern "C" char desc_1420b4c10[];
 extern "C" int sub_1405eade0(clib::BSTArray<void>* self, Struct_1405eade0_p* p /* src: GUESS (low) handle manager passed to GetSmartPointer */) {
     RefP28 handle;  // src: GUESS (medium) out-handle holding the resolved pointer
     handle.p = 0;
-    sub_14018ff80(p, &handle.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(p, &handle.p);
     TESObjectREFR* target = (TESObjectREFR*)(handle.p);  // src: GUESS (high) resolved by GetSmartPointer
     if (target != 0) {
         if (Actor_IsInDialoguewithPlayer((Actor*)target) == 0) {

@@ -268,7 +268,7 @@ extern "C" void TESQuest_LoadAllChildDataForAllQuests();  // 1403d9f50
 extern "C" void BGSStoryEvent_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140532c50
 extern "C" bool BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_SetSize(Arr* a, unsigned n);  // 140533c30
 extern "C" int BSScatterTable_Insert_3cbd0(char* a1, unsigned* a2, unsigned long long* a3);  // 14053cbd0
-extern "C" void sub_14053d3b0(BGSLoadGameBuffer* a1, char* a2);
+extern "C" void LoadQuestArrayHelper_3d3b0(BGSLoadGameBuffer* a1, char* a2);  // 14053d3b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
@@ -1073,9 +1073,9 @@ void BGSStoryTeller::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */) {
             BGSStoryEvent_LoadGame((char*)((Struct_14053b7b0_data_el*)this->runningQuests.data)[j].unk00, buf);
     }
 
-    sub_14053d3b0(buf, (char*)&this->queuedStopQuests);
-    sub_14053d3b0(buf, (char*)&this->infoClearQuests);
-    sub_14053d3b0(buf, (char*)&this->helloTopicQuests);
+    LoadQuestArrayHelper_3d3b0(buf, (char*)&this->queuedStopQuests);
+    LoadQuestArrayHelper_3d3b0(buf, (char*)&this->infoClearQuests);
+    LoadQuestArrayHelper_3d3b0(buf, (char*)&this->helloTopicQuests);
 
     unsigned mapCount = buf->ReadVarCount();  // src: GUESS (medium) number of map entries
     if (mapCount) {

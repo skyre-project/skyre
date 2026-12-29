@@ -234,8 +234,8 @@ struct Struct_14045f920_ex {
 };
 static_assert(sizeof(Struct_14045f920_ex) == 0x28, "Struct_14045f920_ex layout");
 }
-extern "C" void* sub_140449860(void);
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" char DAT_1418c9918[];
 extern "C" char DAT_1418c6910[];
 extern "C" char BGSPackageDataList_GetUIDForData(char* a, char* b);  // 14044c140
@@ -308,7 +308,7 @@ extern "C" char DAT_1420a0e68[];
 extern "C" char DAT_1420a0e98[];
 struct BaseExtraList;
 struct InventoryChanges;
-extern "C" char* sub_1407220d0(char* proc);
+extern "C" char* AIProcess_GetActorPackage(char* proc);  // 1407220d0
 extern "C" void BGSProcessContext_SetNodeSucceeded(char* self);  // 1404965e0
 extern "C" void BGSProcessContext_SetNodeFailed(char** ctx);  // 140496600
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
@@ -329,7 +329,7 @@ extern "C" float AIProcess_GetFurnitureEntryAngle(char* proc);  // 140725380
 extern "C" char* TESObjectREFR_GetWorldSpace(char* ref);  // 1402f3e00
 extern "C" float* sub_140725330(char* proc);
 extern "C" char* BGSAIWorldLocationPointRadius_Create_48ee0(float* a1, char* a2, char* a3, float a4, float a5);  // 140448ee0
-extern "C" char* sub_140448940(char** ref, float a2);
+extern "C" char* BGSAIWorldLocationRefRadius_Allocate(char** ref, float a2);  // 140448940
 extern "C" unsigned char Actor_DoesFly(char* actor);  // 140673b40
 extern "C" void Actor_InitiateMovementBlockedPackage(char* actor);  // 140680db0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
@@ -492,8 +492,8 @@ void** BGSProcedureActivateExecState::Destruct() {
     BGSAIWorldLocationRefRadius* heldObj = (BGSAIWorldLocationRefRadius*)((void**)this)[3];  // src: GUESS (low) (object from slot 3, vtable-dispatched)
     if (heldObj) {
         unsigned long long key = ((unsigned long long (*)(char*))(*(BGSAIWorldLocationRefRadius_vtbl**)heldObj)->QType)((char*)heldObj);  // src: GUESS (low) (returned lookup key); class: GUESS (confidence: medium) (read, not recorded)
-        Opaque_14045f2e0_manager* manager = (Opaque_14045f2e0_manager*)sub_140449860();  // src: GUESS (low) (global singleton fetch)
-        char* found = (char*)sub_140461a70((char*)manager, (unsigned long long*)key);  // src: GUESS (low) (lookup result)
+        Opaque_14045f2e0_manager* manager = (Opaque_14045f2e0_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) (global singleton fetch)
+        char* found = (char*)BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (low) (lookup result)
         if (found)
             (*(void (**)(char*, char*))(*(char**)found + 0x10))(found, (char*)heldObj);
     }
@@ -516,9 +516,9 @@ void BGSProcedureActivateExecState::RecycleChildren() {
         // vf13 returns a key for the radius (BSTHashMap lookup key)
         unsigned long long key = ((unsigned long long (*)(BGSAIWorldLocationRefRadius*))(*(BGSAIWorldLocationRefRadius_vtbl**)(refRadius))->QType)(refRadius);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
         // BGSProcedureManager::GetSingleton
-        Opaque_14045f3a0_manager* manager = (Opaque_14045f3a0_manager*)sub_140449860();  // src: GUESS (low)
+        Opaque_14045f3a0_manager* manager = (Opaque_14045f3a0_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
         // BSTHashMap::Find
-        unsigned long long entry = sub_140461a70((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
+        unsigned long long entry = BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
         if (entry)
             (*(void (**)(void*, void*))(*(char**)entry + 0x10))((void*)entry, refRadius);
         this->location = nullptr;
@@ -588,7 +588,7 @@ void BGSProcedureActivateExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
         FixedStrGuard keyStr;  // src: GUESS (medium) string read from stream
         stream->LoadStringA_140637c30(&keyStr.data);  // BGSLoadGameBuffer::LoadStringA
         void* factoryObj = nullptr;  // src: GUESS (medium) created via factory lookup
-        Struct_14045f6c0_factoryMgr* factoryMgr = (Struct_14045f6c0_factoryMgr*)sub_140449860();  // src: GUESS (medium) factory manager singleton
+        Struct_14045f6c0_factoryMgr* factoryMgr = (Struct_14045f6c0_factoryMgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium) factory manager singleton
         unsigned hash;  // src: GUESS (low) hash of key string
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)keyStr.data);  // CRC32Calculator::SizeOf64
         FactoryEntry* table = (FactoryEntry*)factoryMgr->unk1A0;
@@ -651,7 +651,7 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
     unsigned char fl74 = 0;  // [rsp+0x74]
     unsigned char fl70 = 0;  // [rsp+0x70]
     TESPackage* pa = proc->GetPackageThatIsRunning();
-    PackageProcedureNodeState* pb = (PackageProcedureNodeState*)sub_1407220d0((char*)proc);
+    PackageProcedureNodeState* pb = (PackageProcedureNodeState*)AIProcess_GetActorPackage((char*)proc);
     if (pa) {
         fl74 = (pa->packData.packFlags >> 2) & 1;
         fl70 = (pb->stateId >> 0xd) & 1;
@@ -778,7 +778,7 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
                 IAIWorldLocation_Destroy(*(char**)&this->location);
                 unsigned m = actor->actorState1.lifeState & 0x1c0000;
                 float rad = (m == 0 || m == 0x140000) ? gf(fAIMarkerDestinationRadius) : gf(fAIMarkerDestinationRadius) * k10;
-                *(char**)&this->location = sub_140448940(&f.target, rad);
+                *(char**)&this->location = BGSAIWorldLocationRefRadius_Allocate(&f.target, rad);
                 if (busy || cleared) {
                     Actor_InitiateMovementBlockedPackage((char*)actor);
                     core1_tlsAllocTag = saved;
@@ -1375,8 +1375,8 @@ BGSProcedureActivateExecState* BGSProcedureActivateExecState::DeletingDtor(unsig
     BGSAIWorldLocationRefRadius* heldObj = this->location;  // src: GUESS (low)
     if (heldObj) {
         unsigned long long key = ((unsigned long long (*)(char*))(*(BGSAIWorldLocationRefRadius_vtbl**)(heldObj))->QType)((char*)heldObj);  // src: GUESS (low)
-        Opaque_1404618f0_procMgr* procMgr = (Opaque_1404618f0_procMgr*)sub_140449860();  // src: GUESS (low)
-        BSTDerivedCreator* found = (BSTDerivedCreator*)sub_140461a70((char*)procMgr, (unsigned long long*)key);  // src: GUESS (low)
+        Opaque_1404618f0_procMgr* procMgr = (Opaque_1404618f0_procMgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        BSTDerivedCreator* found = (BSTDerivedCreator*)BSTFactoryManager_GetFactory((char*)procMgr, (unsigned long long*)key);  // src: GUESS (low)
         if (found)
             found->Destroy(heldObj);
     }
@@ -1462,8 +1462,8 @@ void BGSProcedureActivateExecState::SetLocationFromTarget(Struct_14045c070* keyR
         BGSAIWorldLocationRefRadius* oldVisual = this->location;  // src: GUESS (medium)
         if (oldVisual) {
             long long timingKey = ((long long (*)(void*))(*(BGSAIWorldLocationRefRadius_vtbl**)oldVisual)->QType)(oldVisual);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
-            Opaque_1404612e0_mgr* mgr = (Opaque_1404612e0_mgr*)sub_140449860();  // src: GUESS (medium)
-            char* found = (char*)((void* (*)(void* mgr, long long key))sub_140461a70)(mgr, timingKey);  // src: GUESS (medium)
+            Opaque_1404612e0_mgr* mgr = (Opaque_1404612e0_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
+            char* found = (char*)((void* (*)(void* mgr, long long key))BSTFactoryManager_GetFactory)(mgr, timingKey);  // src: GUESS (medium)
             if (found)
                 ((void (*)(void*, void*))(*(const AutoRegisterCreator_vtbl**)found)->Destroy)(found, oldVisual);  // class: GUESS (confidence: medium) (read, not recorded)
         }

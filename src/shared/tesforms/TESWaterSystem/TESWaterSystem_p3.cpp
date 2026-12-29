@@ -64,10 +64,10 @@ struct Struct_14052d5b0_ref {
 };
 static_assert(sizeof(Struct_14052d5b0_ref) == 0x60, "Struct_14052d5b0_ref layout");
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
-extern "C" bool NiTMapBase_NiTPointerAllocator_BSPointerHandle_WadingWaterData_GetAt(void** self, unsigned* key, long long* out);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void operator_delete_sized(void* p, unsigned long long size);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
+extern "C" bool NiTMapBase_NiTPointerAllocator_BSPointerHandle_WadingWaterData_GetAt(void** self, unsigned* key, long long* out);  // 14052f7b0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14369ac98[];
@@ -144,16 +144,16 @@ struct Struct_1405297d0_cur {
 static_assert(sizeof(Struct_1405297d0_cur) == 0x18, "Struct_1405297d0_cur layout");
 }
 extern "C" long long sub_14052e970(void* a1);
-extern "C" void* BSTSmartPointerArray_dtor_2ea10(void* a1);
+extern "C" void* BSTSmartPointerArray_dtor_2ea10(void* a1);  // 14052ea10
 extern "C" long long sub_14052eab0(void* a1);
 extern "C" void sub_14052eb50(void* a1);
-extern "C" void BSTArrayRefs_ReleaseAll(void* a1, char a2);
-extern "C" void BSTArray_ReleaseRefCountedElements_2f550(void* a1, char a2);
-extern "C" void BSTArray_ReleaseRefCountedElements_2f5e0(void* a1, char a2);
-extern "C" long long NiTPointerMap_RemoveAll_2f8d0(void* a1);
-extern "C" void BSAudioManager_ShutdownGlobalEntries(void* p);
-extern "C" void crt_NiFree(const char* a);
-extern "C" void BSFixedString_Release(void* a1);
+extern "C" void BSTArrayRefs_ReleaseAll(void* a1, char a2);  // 14052f4c0
+extern "C" void BSTArray_ReleaseRefCountedElements_2f550(void* a1, char a2);  // 14052f550
+extern "C" void BSTArray_ReleaseRefCountedElements_2f5e0(void* a1, char a2);  // 14052f5e0
+extern "C" long long NiTPointerMap_RemoveAll_2f8d0(void* a1);  // 14052f8d0
+extern "C" void BSAudioManager_ShutdownGlobalEntries(void* p);  // 1405232d0
+extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void BSFixedString_Release(void* a1);  // 140eb1100
 extern "C" char DAT_1418e5ee0[];
 extern "C" char DAT_1418e5ea0[];
 extern "C" unsigned char DAT_1420d6d78;
@@ -172,7 +172,7 @@ void TESWaterSystem::UpdateActorInWater(unsigned* handle, bool track) {
     SKD_FN(14052d5b0);
     RefHolder holder;  // src: GUESS (high) (NiPointer release on exit)
     holder.ref = nullptr;
-    sub_14018ff80(handle, &holder.ref);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &holder.ref);
     Struct_14052d5b0_ref* ref = (Struct_14052d5b0_ref*)holder.ref;  // src: GUESS (medium) (resolved ref from handle)
     char* map = (char*)&this->wadingWaterData;  // src: GUESS (medium) (NiTMap embedded at this+0xd8)
 

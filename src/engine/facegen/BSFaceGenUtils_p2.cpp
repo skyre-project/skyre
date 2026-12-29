@@ -11,7 +11,7 @@
 struct NiExtraData;
 struct NiObjectNET;
 extern "C" char DAT_1431e7650[];
-extern "C" NiExtraData* NiObjectNET_GetExtraData(NiObjectNET*, void*);
+extern "C" NiExtraData* NiObjectNET_GetExtraData(NiObjectNET*, void*);  // 140eeae90
 extern "C" void sub_1404351a0(long long, void*);
 namespace {
 struct SPr {
@@ -25,7 +25,7 @@ struct BSFaceGenMorphDataHead;
 // Opaque_14043b2e0_typeToken: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14043b2e0_typeToken;
 extern "C" void* DAT_1431e7688;
-extern "C" BSFaceGenMorphDataHead* sub_14043b260(void*);
+extern "C" BSFaceGenMorphDataHead* BSFaceGenUtils_GetFaceGenMorphData(void*);  // 14043b260
 
 // sub_14043b260  name: BSFaceGenUtils::GetFaceGenMorphData  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BSFaceGenUtils::GetFaceGenMorphData: gives the morph data out of the extra data of a face's shape, null without it; the morphing asks each shape for it)
 // sub_14043b260 -- cast obj via sub_140eeae90, fetch the ref-counted object at (cast)+0x18 through sub_1404351a0, return it (ref dropped on scope exit)
@@ -46,7 +46,7 @@ BSFaceGenMorphDataHead* BSFaceGenUtils::GetFaceGenMorphData(BSDynamicTriShape* s
 // static
 BSFaceGenMorphDataHead* BSFaceGenUtils::GetFaceGenMorphDataHead(BSDynamicTriShape* self /* src: GUESS (medium) */) {
     SKD_FN(14043b2e0);
-    BSFaceGenMorphDataHead* current = sub_14043b260(self);  // src: GUESS (medium) (object fetched via sub_14043b260)
+    BSFaceGenMorphDataHead* current = BSFaceGenUtils_GetFaceGenMorphData(self);  // src: GUESS (medium) (object fetched via sub_14043b260)
     if (current == 0) return nullptr;
     Opaque_14043b2e0_typeToken* typeToken = (Opaque_14043b2e0_typeToken*)((void* (*)(void*))(*(BSFaceGenMorphDataHead_vtbl**)current)->vf2)(current);  // src: GUESS (medium) (value returned by vtbl +0x10)
     BSFaceGenMorphDataHead* result = 0;  // src: GUESS (high) (null unless the type check passes)

@@ -30,7 +30,7 @@ struct Opaque_1408e1ff0_startRef;
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void MovementUtils_ComputeTimeAndDistanceToStop(float a1, float a2, float* a3, float* a4);  // 14120ff20
-extern "C" float sub_1411d6c80(void* a1, float a2);
+extern "C" float IMovementState_DenormalizeAcceleration(void* a1, float a2);  // 1411d6c80
 extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
 extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
 extern "C" void* BSPathingLocation_assign(void* self, void* src);  // 1411b6ae0
@@ -108,7 +108,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
         void* held = v20;
         if (v20 && ((BSPathingCell*)v20)->QAttached()) {
             float v22 = ((IMovementState*)(*(void**)&this->movementState))->DoGetMovementSpeed();
-            float spd = sub_1411d6c80((void*)this->movementState, this->normalizedDeceleration);
+            float spd = IMovementState_DenormalizeAcceleration((void*)this->movementState, this->normalizedDeceleration);
             float v36 = 0.0f;
             float v58 = 0.0f;
             if (spd > 5.0f)

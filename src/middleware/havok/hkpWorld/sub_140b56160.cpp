@@ -103,7 +103,7 @@ extern "C" void sub_140b56160(hkpWorld* self, char* arr, unsigned n) {
                 ((long long**)self->phantoms.data)[(long long)self->phantoms.size] = (long long*)o;
                 self->phantoms.size += 1;
                 hkpWorldCallbackUtil_firePhantomAdded(self, o);
-                o->sub_140b6f880();
+                o->firePhantomAdded();
                 off2 = off2 + 0x20;
                 off = off + 8;
                 cnt = cnt - 1;

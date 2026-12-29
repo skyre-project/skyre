@@ -25,9 +25,9 @@ struct Struct_1410f9c70_base {
 static_assert(sizeof(Struct_1410f9c70_base) == 0x80, "Struct_1410f9c70_base layout");
 }
 extern "C" void* hkgpConvexHullImpl_reset(void*, char);  // 141100be0
-extern "C" long long sub_141100aa0(void*);
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset_00aa0(void*);  // 141100aa0
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_f9b40(void*);  // 1410f9b40
-extern "C" long long sub_141100b30(void*);
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset_00b30(void*);  // 141100b30
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_f9bb0(void*);  // 1410f9bb0
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141a97678[];
@@ -125,9 +125,9 @@ void** hkgpConvexHullImpl::Destruct_1410f9c70() {
     base->unk50 = 0;
     base->unk5C = 0x80000000;
     base->unk10 = hkgpAbstractMesh_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_vftable;  // vptr set to base-class table before member dtors
-    sub_141100aa0(&base->unk38[0]);
+    hkgpAbstractMeshDefinitions_List_reset_00aa0(&base->unk38[0]);
     hkGeometryProcessing_PoolAllocator_dtor_f9b40(&base->unk38[0]);
-    sub_141100b30(&base->unk20[0]);
+    hkgpAbstractMeshDefinitions_List_reset_00b30(&base->unk20[0]);
     hkGeometryProcessing_PoolAllocator_dtor_f9bb0(&base->unk20[0]);
     base->unk10 = hkBaseObject_vftable;  // final vptr for this class
     return (void**)hkBaseObject_vftable;

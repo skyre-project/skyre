@@ -255,7 +255,7 @@ extern "C" void BSTArrayBase_MoveItems(void*, long long, unsigned, unsigned, uns
 extern "C" float DAT_1417f4248;
 extern "C" void* DAT_143250828;
 extern "C" void Actor_PushNotifyRefLocked(void*, void*);  // 1407c5ee0
-extern "C" void sub_14018ff80(void*, void*);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" void sub_1407265a0(void*);
 BSA33_DEFINE_REFG20()
 extern "C" void ActorKnowledge_ReleaseEntries(void*);  // 1407c48b0
@@ -478,7 +478,7 @@ void ActorKnowledge::AddDetectionListener(char* listener /* src: GUESS (high) */
 // sub_1407c3dc0  name: ActorKnowledge::RemoveDetectionListener  // src: LE_MAP (?RemoveDetectionListener@ActorKnowledge@@QAEXPAVDetectionListener@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407c3dc0 -- BSTArray<NiPointer<T>>::Remove(obj): find obj, notify it (vfn 0x20 with the owner), release
 // the stored reference and compact the array, then decrement the element count.
-void ActorKnowledge::sub_1407c3dc0(long long* obj /* src: GUESS (medium) */) {
+void ActorKnowledge::RemoveDetectionListener(long long* obj /* src: GUESS (medium) */) {
     SKD_FN(1407c3dc0);
     unsigned idx = 0xffffffff;  // src: GUESS (medium) -- index of obj, 0xffffffff while not found
     unsigned long long i = 0;  // src: GUESS (medium) -- scan index over the array
@@ -517,7 +517,7 @@ void ActorKnowledge::SetFloatAtF44IfUnsetAndNotifyProcess(unsigned newValue /* s
         Actor_PushNotifyRefLocked(pDetectionManager, this);
         RefG20 ownerRef;  // src: GUESS (medium) owner reference fetched from +0x14
         ownerRef.p = 0;
-        sub_14018ff80(&this->target, &ownerRef.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->target, &ownerRef.p);
         if (ownerRef.p != 0 && ((Struct_1407c4580_ownerRef_p*)ownerRef.p)->unkF8 != 0)
             sub_1407265a0((void*)((Struct_1407c4580_ownerRef_p*)ownerRef.p)->unkF8);
     }

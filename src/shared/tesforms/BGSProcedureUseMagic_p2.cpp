@@ -120,7 +120,7 @@ extern "C" bool Actor_DualCastSpell(Actor* self, char* obj);  // 1406d6930
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
 extern "C" void MagicCaster_InterruptCast(char* self, bool depleteEnergy);  // 1405caae0
 extern "C" void* ActionInput_ctor(void* self, int a2, Actor* a3, void* a4, char* a5);  // 1401f3a20
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" unsigned char TESActionData_Process(char* a);  // 14078db80
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
@@ -624,7 +624,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                                 action = (BGSKeyword*)*(void**)(g_BGSDefaultObjectManager + 0x20 + (unsigned long long)(unsigned)actionIdx * 8);
                             ActionDataBuf ad;
                             ActionInput_ctor(&ad, 2, actor, action, nullptr);
-                            sub_14023fea0(&ad.str28);
+                            ActionOutput_ctor(&ad.str28);
                             ad.f58 = 0;
                             ad.vftable = vtbl_1418058f8;
                             if (TESActionData_Process((char*)&ad))

@@ -47,7 +47,7 @@ extern "C" char DAT_1418dce98[];
 extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
-extern "C" unsigned char sub_1404dae30(void* a, TESObjectREFR* obj, void* c);
+extern "C" unsigned char Pathing_GetPathingCell(void* a, TESObjectREFR* obj, void* c);  // 1404dae30
 extern "C" void* BSPathingLocation_SetLocationAndCell(PathingCoverLocation* self, int* pos, void** refSlot);  // 1411b6cf0
 extern "C" Pathing* DAT_1431df208;
 extern "C" void Pathing_GetPathingCell_daf00(void*, TESObjectCELL*, void*);  // 1404daf00
@@ -92,8 +92,8 @@ struct Struct_1404f4940_srcBytes {
 static_assert(sizeof(Struct_1404f4940_srcBytes) == 0x68, "Struct_1404f4940_srcBytes layout");
 }
 struct Rec;
-extern "C" void* BSPathingLocation_assign(void* self, const void* src);
-extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(void* self, void* unused, void* out);
+extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
+extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(void* self, void* unused, void* out);  // 1411b6f20
 // 1411b6f20
 namespace {
 struct RefGuard {
@@ -121,7 +121,7 @@ struct Struct_1404f4b20_self {
 };
 static_assert(sizeof(Struct_1404f4b20_self) == 0x32, "Struct_1404f4b20_self layout");
 }
-extern "C" bool BSPathingLocation_GetNavMesh(void* self, void* pp);
+extern "C" bool BSPathingLocation_GetNavMesh(void* self, void* pp);  // 1411b6e50
 extern "C" bool sub_1411e6810(void* cache /* src: GUESS (low) */, unsigned short key /* src: GUESS (low) */, void* outRef /* src: GUESS (low) */);
 namespace {
 struct Ref0 {
@@ -225,7 +225,7 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f4460(__int64 a2) {
     *(unsigned long long*)&self->edgeDirection.x = 0;
     this->edgeDirection.z = 0;
     // Pathing_VisitObjectRecordPair: fills tempRef from the global record source
-    sub_1404dae30(Pathing_pInstance, obj, &tempRef);
+    Pathing_GetPathingCell(Pathing_pInstance, obj, &tempRef);
     // PathingCoverLocation::Init on the base at +8, reading the sub-record at obj+0x54
     BSPathingLocation_SetLocationAndCell((PathingCoverLocation*)((Struct_1404f4460_self*)self)->unk08, (int*)&obj->data.location, (void**)&tempRef);
     // release the temp ref taken above (refcount at +8)

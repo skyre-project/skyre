@@ -55,7 +55,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" bool CombatController_IsFleeing(char* controller);  // 140561300
 extern "C" float Actor_CalculateViewDelta(char* actor, char* pos);  // 1406a32c0
 extern "C" float MapRangeClamped(float x, float lo, float hi, float outLo, float outHi);  // 1408f1b90
-extern "C" float sub_1408669a0(char* actor, char* other);
+extern "C" float CombatUtilities_GetAttackerTargetExtents(char* actor, char* other);  // 1408669a0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(char* actor, char* other);  // 14086a730
 extern "C" void BSReadWriteLock_LockForRead(char* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(char* lock);  // 140ce3510
@@ -154,7 +154,7 @@ void CombatAreaStandard::UpdateWatchedPosition() {
                 take = false;
             } else {
                 float falloff = MapRangeClamped(angle, 0.0f, limit, fCombatAreaStandardCheckViewConeDistanceMax, fCombatAreaStandardCheckViewConeDistanceMin);  // src: GUESS (medium)
-                float reach = sub_1408669a0((char*)target, (char*)self) + falloff;  // src: GUESS (medium)
+                float reach = CombatUtilities_GetAttackerTargetExtents((char*)target, (char*)self) + falloff;  // src: GUESS (medium)
                 if (CombatUtilities_CalculateDistanceSquared_6a730((char*)target, (char*)self) >= reach * reach)
                     take = false;
             }

@@ -47,11 +47,11 @@ struct Struct_140645c80_unk20 {
 };
 static_assert(sizeof(Struct_140645c80_unk20) == 0x38, "Struct_140645c80_unk20 layout");
 }
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" float DAT_14186a100;
 extern "C" void* DAT_1421a05d0;
 struct BSTEventSource;
-extern "C" unsigned int sub_140223420(int);
+extern "C" unsigned int Date_GetDaysInMonth(int);  // 140223420
 extern "C" void* sub_1406470c0(void);
 extern "C" int sub_140646e80(BSTEventSource*, void*);
 extern "C" float DAT_14185c194;
@@ -99,8 +99,8 @@ struct Opaque_140646470_built;
 struct Opaque_140646470_self;
 extern "C" void* sub_140222cf0(void*, int, unsigned, unsigned);
 extern "C" void sub_140223280(void*, void*);
-extern "C" void EmptyFunction_22d50(void*);
-extern "C" void AddWithCarry16(void*, int);
+extern "C" void EmptyFunction_22d50(void*);  // 140222d50
+extern "C" void AddWithCarry16(void*, int);  // 1402232a0
 // 1402232a0
 namespace {
 struct Rec {
@@ -109,7 +109,7 @@ struct Rec {
     ~Rec() { EmptyFunction_22d50(b); }
 };
 }
-extern "C" float crt_fmodf(float, float);
+extern "C" float crt_fmodf(float, float);  // 1415a988e
 // sub_140646a40: range/step accumulator over three float fields, calling sub_140223420 per step
 namespace {
 // Struct_140646a40_fields_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140646a40_fields::unk18; class not known)
@@ -268,7 +268,7 @@ TESGlobal* Calendar::Update(float timeDelta /* src: GUESS (medium) time delta */
         float counterA = ((TESGlobal*)self_->gameDay)->value;  // src: GUESS (low) counter A
         float countB = ((TESGlobal*)self_->gameMonth)->value;  // src: GUESS (low) counter B
         float countC = ((TESGlobal*)self_->gameYear)->value;  // src: GUESS (low) counter C
-        unsigned short step = sub_140223420((char)(int)countB);  // src: GUESS (low) per-tick step
+        unsigned short step = Date_GetDaysInMonth((char)(int)countB);  // src: GUESS (low) per-tick step
         float stepAdd = kFloat_Neg24;  // src: GUESS (low) accumulator step
         float one = kFloat_1_copy10;  // src: GUESS (medium) unit increment
         do {
@@ -405,7 +405,7 @@ int Calendar::ComputeDaysbetween(int fromDay /* src: GUESS (low) */, int fromMon
     float dayEnd = fields->unk18->unk34;  // src: GUESS (low)
     float monthEnd = fields->unk10->unk34;  // src: GUESS (low)
     float yearEnd = fields->unk08->unk34;  // src: GUESS (low)
-    unsigned short daysInFromMonth = ((unsigned short (*)(int c))sub_140223420)((char)fromMonth);  // src: GUESS (medium)
+    unsigned short daysInFromMonth = ((unsigned short (*)(int c))Date_GetDaysInMonth)((char)fromMonth);  // src: GUESS (medium)
     int yearEndInt = (int)yearEnd;  // src: GUESS (medium)
     if (!year)
         year = yearEndInt;
@@ -425,7 +425,7 @@ int Calendar::ComputeDaysbetween(int fromDay /* src: GUESS (low) */, int fromMon
                 // months wrap from 12 back to 1
                 if (monthCursor > 0xC)
                     monthCursor = 1;
-                unsigned short monthDays = ((unsigned short (*)(int c))sub_140223420)((char)monthCursor);  // src: GUESS (medium)
+                unsigned short monthDays = ((unsigned short (*)(int c))Date_GetDaysInMonth)((char)monthCursor);  // src: GUESS (medium)
                 monthCursor++;
                 dayCount += monthDays;
             }
@@ -446,7 +446,7 @@ int Calendar::ComputeDaysbetween(int fromDay /* src: GUESS (low) */, int fromMon
                     nextYear = year;
                 year = nextYear;
                 monthLoop++;
-                total += (unsigned short)((unsigned short (*)(int c))sub_140223420)(monthChar);
+                total += (unsigned short)((unsigned short (*)(int c))Date_GetDaysInMonth)(monthChar);
             }
             total += dayEndInt;
             ++year;

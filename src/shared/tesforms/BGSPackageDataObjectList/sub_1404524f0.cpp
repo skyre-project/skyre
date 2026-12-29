@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_1404524f0_buckets_el) == 0x18, "Struct_1404524f0_buc
 }
 extern "C" char* BGSPackageDataList_ctor(void* a);  // 14044b560
 extern "C" void BGSPackageDataList_DeleteData(void* self);  // 14044c300
-extern "C" long long sub_14044b580(char* self);
-extern "C" Struct_1404524f0* sub_140450ac0();
+extern "C" long long BGSPackageDataList_dtor(char* self);  // 14044b580
+extern "C" Struct_1404524f0* BSTSingletonImplicit_QInstance_50ac0();  // 140450ac0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" unsigned long long DAT_1431e91d0;
 
@@ -38,7 +38,7 @@ extern "C" long long sub_1404524f0(s64 handle /* src: GUESS (low) */) {
     args[0] = handle;
     args[1] = 0;
     // table holds the handler hash map; its bucket count is at +0xc and bucket array at +0x1820
-    Struct_1404524f0* handlerTable = sub_140450ac0();  // src: GUESS (medium)
+    Struct_1404524f0* handlerTable = BSTSingletonImplicit_QInstance_50ac0();  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, g_strObjectList);
     Struct_1404524f0_buckets_el* buckets = (Struct_1404524f0_buckets_el*)handlerTable->unk1820;  // src: GUESS (medium)
     if (buckets) {
@@ -62,5 +62,5 @@ LABEL_8:
     (*(void (**)(char*, char*, unsigned long long*))(*(char**)handlerObj + 0x20))(handlerObj, &flag, args);
     (*(void (**)(char*, unsigned long long*))(*(char**)handlerObj + 0x28))(handlerObj, args);
     BGSPackageDataList_DeleteData(guard);
-    return sub_14044b580(guard);
+    return BGSPackageDataList_dtor(guard);
 }

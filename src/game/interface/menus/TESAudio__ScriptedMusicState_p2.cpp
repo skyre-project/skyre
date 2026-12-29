@@ -27,7 +27,7 @@ struct Notice {
 // sub_1405ea010  name: TESAudio::ScriptedMusicState::Remove  // src: FO4_PDB (?Remove@ScriptedMusicState@TESAudio@@QEAAXPEAVBGSMusicType@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 3.7 above the next one)
 // sub_1405ea010: remove entry a2 from the pointer array at a1+0x10 (count at a1+0x28) if present, then notify the
 // global manager (vtable slot 1) with a one-element record {a2 ? a2+0x20 : 0, 1}.
-long long TESAudio__ScriptedMusicState::sub_1405ea010(BGSMusicType* entry /* src: GUESS (medium) */) {
+long long TESAudio__ScriptedMusicState::Remove(BGSMusicType* entry /* src: GUESS (medium) */) {
     SKD_FN(1405ea010);
     unsigned count = this->currentTypesSize;  // src: GUESS (medium)
     Struct_1405ea010_arr* arr = (Struct_1405ea010_arr*)&this->musicTypeCapacity;  // src: GUESS (medium)

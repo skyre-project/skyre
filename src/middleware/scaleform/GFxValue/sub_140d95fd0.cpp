@@ -45,7 +45,7 @@ extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int a2);  //
 extern "C" unsigned long long* GArray_GASValue_assign(unsigned long long* a1, unsigned long long* a2);  // 140d5afc0
 extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(long long* a1, long long a2, unsigned long long a3);  // 140d65850
 extern "C" bool sub_140d94d30(GFxEditTextCharacter* a1);
-extern "C" bool sub_140d94d60(void* a1);
+extern "C" bool GFxEditTextCharacter_IsSelectable(void* a1);  // 140d94d60
 extern "C" short GFxEditTextCharacter_KeyProcessing(void* a1);  // 140d95000
 
 namespace {
@@ -99,7 +99,7 @@ extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* a2, uint32_t* a3)
         return 0;
 
     Struct_140d8f0a0* p118 = (Struct_140d8f0a0*)self->unk118;
-    if (p118->unk180 != nullptr && (!sub_140d94d30(self) || sub_140d94d60(self))) {
+    if (p118->unk180 != nullptr && (!sub_140d94d30(self) || GFxEditTextCharacter_IsSelectable(self))) {
         int32_t keyData = ((int32_t)((uint8_t*)a2)[0xD] << 16) | (int32_t)((int16_t*)a2)[4];
         Array24 arr;
         arr.data = nullptr;

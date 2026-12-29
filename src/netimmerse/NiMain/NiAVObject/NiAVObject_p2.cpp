@@ -121,7 +121,7 @@ struct Ev {
 }
 extern "C" long long bhkCollisionObject_func(long long node);  // 1402fa190
 extern "C" long long bhkWorldObject_GetCollidable(bhkRefObject* rec);  // 141047b20
-extern "C" void sub_141047ba0(long long rec);
+extern "C" void bhkWorldObject_UpdateCFilter(long long rec);  // 141047ba0
 extern "C" unsigned long long NiAVObject_SetCollisionFilterInfoRecursive(long long* node, unsigned int* tagBits);  // 1410547e0
 typedef long long (*VF)(void*);
 extern "C" unsigned char ShadowSceneNode_UpdateQueuedObjectLighting_0ee90(void*, ShadowSceneNode*, unsigned char, BSMultiBoundRoom*, void*);  // 14150ee90
@@ -132,7 +132,7 @@ extern "C" unsigned char ShadowSceneNode_UpdateQueuedObjectLightingList(long lon
 // Opaque_1407e08a0_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407e08a0_arg2;
 extern "C" int sub_1407e0c90(void* a1, void* a2);
-extern "C" int sub_1407e08a0(NiObject* self, Opaque_1407e08a0_arg2* arg2);
+extern "C" int NiAVObject_VisitGeometry(NiObject* self, Opaque_1407e08a0_arg2* arg2);
 // Opaque_141517730_rtti: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141517730_rtti;
 extern "C" char DAT_1433d49d8[];
@@ -142,10 +142,10 @@ struct FilterParams {
     bool clearCulled;
 };
 }
-extern "C" uint32_t sub_141517730(NiObject* obj, const FilterParams* params);
+extern "C" uint32_t NiAVObject_UpdateGeometryCulling(NiObject* obj, const FilterParams* params);  // 141517730
 struct BSMultiIndexTriShape;
 struct Opaque_141534830_a2;
-extern "C" long long BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_call(void* a1, BSMultiIndexTriShape* a2);
+extern "C" long long BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_call(void* a1, BSMultiIndexTriShape* a2);  // 141534b80
 // 141534b80
 namespace {
 struct NiNodeChildren {
@@ -158,7 +158,7 @@ struct NiNodeChildren {
 };
 static_assert(__builtin_offsetof(NiNodeChildren, freeIdx) == 0x122, "NiNodeChildren layout");
 }
-extern "C" int sub_141534830(BSFadeNode* self, Opaque_141534830_a2* a2);
+extern "C" int NiAVObject_TraverseGeometry(BSFadeNode* self, Opaque_141534830_a2* a2);
 namespace {
 // Struct_1404058f0_rigidBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404058f0_rigidBody {
@@ -179,9 +179,9 @@ struct Struct_1404058f0_node {
 static_assert(sizeof(Struct_1404058f0_node) == 0x128, "Struct_1404058f0_node layout");
 }
 struct Node1402fa190;
-extern "C" bhkNiCollisionObject* bhkCollisionObject_GetbhkCollisionObject(void* self);
-extern "C" float bhkRigidBody_GetInverseMass(void* p);
-extern "C" float sub_1404058f0(NiObject* a1);
+extern "C" bhkNiCollisionObject* bhkCollisionObject_GetbhkCollisionObject(void* self);  // 1401900a0
+extern "C" float bhkRigidBody_GetInverseMass(void* p);  // 140b4f4b0
+extern "C" float NiAVObject_GetHierarchyMass(NiObject* a1);  // 1404058f0
 namespace {
 // Struct_140ee0fb0_previousWorld: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140ee0fb0_previousWorld {
@@ -226,8 +226,8 @@ struct Struct_14105c290_value {
 };
 static_assert(sizeof(Struct_14105c290_value) == 0x8, "Struct_14105c290_value layout");
 }
-extern "C" void NiAVObject_UpdateWorldLoc(void*);
-extern "C" void bhkWorldObject_UpdateConstraints(void* obj, char v);
+extern "C" void NiAVObject_UpdateWorldLoc(void*);  // 140eec1a0
+extern "C" void bhkWorldObject_UpdateConstraints(void* obj, char v);  // 14105a190
 extern "C" unsigned long long sub_14105c290(bhkNiCollisionObject* self /* src: GUESS (high) */, Struct_14105c290_value* value /* src: GUESS (medium) */);
 
 // sub_140405d70  name: NiAVObject::FindCollisionObjectRecursive  // src: GUESS (confidence: medium) (Recursive scene-graph walk searching a list at node+0x40 for a sentinel; caller is NiAVObject::GetCo)
@@ -317,7 +317,7 @@ unsigned long long NiAVObject::SetCollisionFilterInfoRecursive(unsigned int* tag
                 HavokCollidableRecord* obj = (HavokCollidableRecord*)bhkWorldObject_GetCollidable(rec);  // src: GUESS (low)
                 if (obj != nullptr)
                     obj->collisionFilterInfo = tag;
-                sub_141047ba0((long long)rec);
+                bhkWorldObject_UpdateCFilter((long long)rec);
             }
         }
     }
@@ -461,7 +461,7 @@ int NiAVObject::VisitGeometry(void* arg2__p) {
                     break;
                 }
                 void** children = (void**)node->children.data;
-                res = sub_1407e08a0((NiObject*)(children[i]), arg2);
+                res = NiAVObject_VisitGeometry((NiObject*)(children[i]), arg2);
             }
         }
     }
@@ -511,7 +511,7 @@ uint32_t NiAVObject::UpdateGeometryCulling(void* params__p) {
                 if (res == 1)
                     break;
                 NiObject** children = (NiObject**)node->children.data;  // src: GUESS (confidence: low) (read off the code: children -> NiObject)
-                res = sub_141517730(children[i], params);
+                res = NiAVObject_UpdateGeometryCulling(children[i], params);
                 ++i;
             } while (i < count);
         }
@@ -541,7 +541,7 @@ int NiAVObject::TraverseGeometry(void* a2__p) {
             do {
                 if (res == 1)
                     break;
-                res = sub_141534830((BSFadeNode*)(((void**)node->children.data)[i]), a2);
+                res = NiAVObject_TraverseGeometry((BSFadeNode*)(((void**)node->children.data)[i]), a2);
                 ++i;
             } while (i < count);
         }

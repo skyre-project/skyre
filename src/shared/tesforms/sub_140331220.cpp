@@ -13,7 +13,7 @@ struct Opaque_140331220_rhsType;
 // Opaque_140331220_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140331220_context;
 
-extern "C" int sub_1403afeb0(TESNPC* a);
+extern "C" int TESActorBase_GetSex(TESNPC* a);  // 1403afeb0
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0: ConsoleLog::PrintLine
 extern "C" unsigned int _tls_index;  // this thread's TLS slot index, read directly
 extern "C" void* DAT_1431dfb70;
@@ -36,9 +36,9 @@ extern "C" char sub_140331220(TESObjectREFR* self /* src: GUESS (medium) */, Act
     }
     if (lhsType) {
         if (rhsType) {
-            lhsKey = sub_1403afeb0((TESNPC*)rhsType);
+            lhsKey = TESActorBase_GetSex((TESNPC*)rhsType);
             // both keys must match before the result is set to 1.0
-            if (sub_1403afeb0((TESNPC*)lhsType) == lhsKey)
+            if (TESActorBase_GetSex((TESNPC*)lhsType) == lhsKey)
                 *((unsigned long long*)result) = 0x3ff0000000000000ULL;
         }
     }

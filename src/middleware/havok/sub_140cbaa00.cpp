@@ -55,7 +55,7 @@ extern "C" int hkDataArray_getSize(char* h);  // 140c5b160
 extern "C" char* hkDataArray_at(char* h, char* out, int idx);  // 140c5b1a0
 extern "C" char* hkDataArray_Value_asObject(char* e, char* out);  // 140c5b010
 extern "C" void hkRefPtr_Release(char* h);  // 140c5aa10
-extern "C" void sub_140c5b120(char* h);
+extern "C" void hkDataArray_dtor(char* h);  // 140c5b120
 extern "C" long long hkDataObjectToNative_getMemberClassAndCheck(char* a1, char* a2, char* a3);  // 140cbd1f0
 extern "C" unsigned int hkDataObjectToNative_copyIntoNativeArray(char* a1, char* a2, Struct_140cbaa00* a3, char* a4, char* a5);  // 140cbb230
 extern "C" int hkDataObjectToNative_setNativeEnum(char* a1, char* a2, Struct_140cbaa00* a3, char* a4, char* a5);  // 140cbd190
@@ -167,7 +167,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                                     off += quot;
                                 } while (i < hkDataArray_getSize(hh));
                             }
-                            sub_140c5b120(hh);
+                            hkDataArray_dtor(hh);
                         }
                         break;
                     case 0x14: {
@@ -188,7 +188,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                                         off += quot;
                                     } while (i < hkDataArray_getSize(hh));
                                 }
-                                sub_140c5b120(hh);
+                                hkDataArray_dtor(hh);
                             }
                         } else if (sub == 0x19) {
                             if (div == 1) {
@@ -214,7 +214,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                                         ++i;
                                     } while (i < hkDataArray_getSize(hh));
                                 }
-                                sub_140c5b120(hh);
+                                hkDataArray_dtor(hh);
                             }
                         }
                         break;
@@ -226,7 +226,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                             break;
                         }
                         v5 = hkDataObjectToNative_copyIntoNativeArray((char*)a1, (char*)v9, v8, hkDataObject_Value_asArray(v60, hh), a4);
-                        sub_140c5b120(hh);
+                        hkDataArray_dtor(hh);
                         break;
                     case 0x18:
                     case 0x1f:
@@ -266,7 +266,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                                 off += esize;
                             } while (i < v9->unk10);
                         }
-                        sub_140c5b120(hh);
+                        hkDataArray_dtor(hh);
                         break;
                     }
                     case 0x22:
@@ -275,7 +275,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                             break;
                         }
                         v5 = hkDataObjectToNative_FillRelArray((char*)a1, (char*)v9, v8, hkDataObject_Value_asArray(v60, hh), a4, (char*)&v68, a2);
-                        sub_140c5b120(hh);
+                        hkDataArray_dtor(hh);
                         break;
                     default:
                         ret1 = true;

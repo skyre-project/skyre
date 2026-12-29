@@ -31,7 +31,7 @@ extern "C" char vtbl_141b41668[];
 extern "C" void ImageSpaceShaderParam_AllocateConstantGroups(ImageSpaceShaderParam* p, int a, int b);  // 14150b630
 extern "C" void NiTArray_SetSize(void* p, unsigned int n);  // 14150b8f0
 extern "C" ImageSpaceShaderParam* ImageSpaceShaderParam_ctor(ImageSpaceShaderParam* p);  // 14152ae10
-extern "C" void sub_141554f40(void* p, int n);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* p, int n);  // 141554f40
 extern "C" void sub_141555120(void* p, unsigned int n);
 extern "C" void sub_141555130(void* p, unsigned int n);
 namespace {
@@ -153,10 +153,10 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::Construct() {
         PUSH_NAME((char*)&this->psConstantNames, "GlobalIntensity");
         PUSH_NAME((char*)&this->samplerNames, "LensFlareSampler");
         PUSH_NAME((char*)&this->samplerNames, "VisSampler");
-        sub_141554f40(&this->renderTarget, 1);
+        ImageSpaceTexture_SetTextureRenderTarget(&this->renderTarget, 1);
         sub_141555120(&this->lensFlareSampler, 2);
         sub_141555130(&this->lensFlareSampler, 0);
-        sub_141554f40(&this->depthSampler, 0x28);
+        ImageSpaceTexture_SetTextureRenderTarget(&this->depthSampler, 0x28);
         this->version = 1;
         this->BSImagespaceShader::LoadShaders();
     } catch (...) { throw; }

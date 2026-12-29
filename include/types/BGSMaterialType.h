@@ -104,7 +104,7 @@ struct BGSMaterialType : public TESForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Construct();                   // sub_1403220d0
     SKD_METHOD unsigned long long InitializeData_140322250(); // sub_140322250
-    SKD_METHOD void sub_140322a60() noexcept;           // sub_140322a60
+    SKD_METHOD void dtor() noexcept;           // sub_140322a60
     SKD_METHOD BGSMaterialType* DeletingDtor(unsigned int freeMemory);       // sub_140322b60
     static SKD_METHOD BGSMaterialType* GetMaterialType(int key /* src: GUESS (high) */); // sub_1403226f0
     SKD_METHOD void Destruct();                         // sub_140322130

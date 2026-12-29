@@ -19,7 +19,7 @@ extern "C" int sub_140c5ae60(const DataObjectRef* self, int member);  // getNext
 extern "C" void hkDataObject_getMemberValue(const DataObjectRef* self, DataValue* value, int member);  // 140c5ae70: getMemberValue
 extern "C" DataArray* hkDataObject_Value_asArray(const DataValue* self, DataArray* result);  // 140c5ac30: asArray
 extern "C" DataObjectRef* hkDataArray_Value_asObject(const DataArrayElement* self, DataObjectRef* result);  // 140c5b010: asObject
-extern "C" void sub_140c5b120(DataArray* self);  // ~hkDataArray
+extern "C" void hkDataArray_dtor(DataArray* self);  // 140c5b120: ~hkDataArray
 extern "C" void SeenObjects_scanObject(SeenObjects* self, const DataObjectRef* object);  // 140c718b0: scanObject
 
 namespace {
@@ -40,7 +40,7 @@ __forceinline void ScanArray(SeenObjects* self, const DataValue& value, ScanFunc
         scan(self, hkDataArray_Value_asObject(hkDataArray_at(&array, &element, i), &object));
         hkRefPtr_Release(&object);
     }
-    sub_140c5b120(&array);
+    hkDataArray_dtor(&array);
 }
 }  // namespace
 

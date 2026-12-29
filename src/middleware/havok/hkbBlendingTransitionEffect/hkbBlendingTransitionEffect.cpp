@@ -150,7 +150,7 @@ static __forceinline void AssignPose(TransformArray& pose, const TransformArray&
 
 // sub_140b1b5d0  name: hkbBlendingTransitionEffect::hkbBlendingTransitionEffect  // src: EXE (RTTI hkbBlendingTransitionEffect; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140b1b5d0: hkbBlendingTransitionEffect constructor (base ctor, vptr, zero-init fields, return this)
-void* hkbBlendingTransitionEffect::sub_140b1b5d0() {
+void* hkbBlendingTransitionEffect::ctor() {
     SKD_FN(140b1b5d0);
     hkbTransitionEffect_ctor_00150(this);
     ((Struct_140b1b5d0_this*)this)->unk00 = DAT_1419e2d88;
@@ -167,7 +167,7 @@ void* hkbBlendingTransitionEffect::sub_140b1b5d0() {
 }
 
 // sub_140b1b630  name: hkbBlendingTransitionEffect::hkbBlendingTransitionEffect  // src: EXE (RTTI hkbBlendingTransitionEffect; stores its vtable into this last (constructor), in no vtable slot)
-char* hkbBlendingTransitionEffect::sub_140b1b630(hkbBlendingTransitionEffect* bte /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+char* hkbBlendingTransitionEffect::ctor_1b630(hkbBlendingTransitionEffect* bte /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(140b1b630);
     hkbTransitionEffect_ctor_001c0((char*)this, (char*)bte);
     *(void**)this = DAT_1419e2d88;
@@ -187,7 +187,7 @@ char* hkbBlendingTransitionEffect::sub_140b1b630(hkbBlendingTransitionEffect* bt
 }
 
 // sub_140b1b6b0  name: hkbBlendingTransitionEffect::hkbBlendingTransitionEffect  // src: EXE (RTTI hkbBlendingTransitionEffect; stores its vtable into this last (constructor), in no vtable slot)
-char* hkbBlendingTransitionEffect::sub_140b1b6b0(float value /* src: GUESS (low) */, short a3, char a4) {
+char* hkbBlendingTransitionEffect::ctor_1b6b0(float value /* src: GUESS (low) */, short a3, char a4) {
     SKD_FN(140b1b6b0);
     hkbTransitionEffect_ctor_00150(this);
     this->duration = value;
@@ -208,7 +208,7 @@ char* hkbBlendingTransitionEffect::sub_140b1b6b0(float value /* src: GUESS (low)
 
 // sub_140b1b750  name: hkbBlendingTransitionEffect::Activate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of hkbNode; the name our header has for it from CommonLib; LE: activate)
 // sub_140b1b750: refresh cached float at +0x80 when below epsilon, then copy byte from *(*a2+0x60)+0x28 into +0x4a
-__int64 hkbBlendingTransitionEffect::sub_140b1b750(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+__int64 hkbBlendingTransitionEffect::Activate_1b750(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(140b1b750);
     if (kFloat_1p192093em7 > this->timeRemaining) {
         unsigned long long v4 = *(unsigned long long*)&this->toGenerator;
@@ -225,7 +225,7 @@ __int64 hkbBlendingTransitionEffect::sub_140b1b750(hkbContext* context /* src: F
 
 // sub_140b1b7f0  name: hkbBlendingTransitionEffect::getChildren  // src: LE_MAP (?getChildren@hkbBlendingTransitionEffect@@UAEXHAAUChildrenInfo@hkbNode@@@Z, matched by vtable slot 0x9 of hkbBlendingTransitionEffect)
 // sub_140b1b7f0: conditional update of a 0x10-element array record and per-object state flags (a2 bit 0 gated).
-void hkbBlendingTransitionEffect::sub_140b1b7f0(char a2, char* a3) {
+void hkbBlendingTransitionEffect::getChildren_1b7f0(char a2, char* a3) {
     SKD_FN(140b1b7f0);
     if (a2 & 1) {
         if ((char)this->applySelfTransition && (char)this->selfTransitionMode == 2) {
@@ -281,14 +281,14 @@ void hkbBlendingTransitionEffect::sub_140b1b7f0(char a2, char* a3) {
 
 // sub_140b1ba10  name: hkbBlendingTransitionEffect::canRecycleOutput  // src: LE_MAP (?canRecycleOutput@hkbBlendingTransitionEffect@@UBE_NXZ, matched by vtable slot 0x18 of hkbBlendingTransitionEffect)
 // Checks equality of the two 64-bit pointers/fields at offsets +0x60 and +0x68.
-bool hkbBlendingTransitionEffect::sub_140b1ba10() {
+bool hkbBlendingTransitionEffect::canRecycleOutput_1ba10() {
     SKD_FN(140b1ba10);
     return (uint64_t)this->fromGenerator == (uint64_t)this->toGenerator;
 }
 
 // sub_140b1ba40  name: hkbBlendingTransitionEffect::isDone  // src: LE_MAP (?isDone@hkbBlendingTransitionEffect@@UAE_NXZ, matched by vtable slot 0x1c of hkbBlendingTransitionEffect)
 // Checks if float at +0x84 > 0 and either pointers at +0x60/+0x68 match or float at +0x80 <= 0.
-bool hkbBlendingTransitionEffect::sub_140b1ba40() {
+bool hkbBlendingTransitionEffect::isDone_1ba40() {
     SKD_FN(140b1ba40);
     if (this->timeInTransition > 0.0f) {
         if ((const uint64_t)this->fromGenerator == (const uint64_t)this->toGenerator ||
@@ -302,7 +302,7 @@ bool hkbBlendingTransitionEffect::sub_140b1ba40() {
 // sub_140b1bff0  name: hkbBlendingTransitionEffect::update  // src: FO4_PDB (order: between 140b1baa0 and 140b1c200; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 343, here 352)
 // Moves the timers of the transition and the local time of a generator on. Saves the character's pose if the transition
 // blends from that and has none yet.
-long long hkbBlendingTransitionEffect::sub_140b1bff0(char** contextPointer, float timestep, char* generator) {
+long long hkbBlendingTransitionEffect::update(char** contextPointer, float timestep, char* generator) {
     SKD_FN(140b1bff0);
     const hkbContext* context = (const hkbContext*)contextPointer;
 
@@ -330,7 +330,7 @@ long long hkbBlendingTransitionEffect::sub_140b1bff0(char** contextPointer, floa
 
 // sub_140b1c200  name: hkbBlendingTransitionEffect::isSyncable  // src: LE_MAP (?isSyncable@hkbBlendingTransitionEffect@@MAE_NAAVhkbBehaviorGraph@@@Z, matched by vtable slot 0x21 of hkbBlendingTransitionEffect)
 // Whether both generators have a length, so that one can follow the timing of the other.
-unsigned int hkbBlendingTransitionEffect::sub_140b1c200(hkbBehaviorGraph* behaviorGraph /* name src: FO4_PDB */) {
+unsigned int hkbBlendingTransitionEffect::isSyncable_1c200(hkbBehaviorGraph* behaviorGraph /* name src: FO4_PDB */) {
     SKD_FN(140b1c200);
     if (FindNodeInfo(*behaviorGraph, (hkbNode*)this->fromGenerator).syncInfo.baseFrequency == 0.0f) return false;
     return FindNodeInfo(*behaviorGraph, (hkbNode*)this->toGenerator).syncInfo.baseFrequency != 0.0f;
@@ -338,7 +338,7 @@ unsigned int hkbBlendingTransitionEffect::sub_140b1c200(hkbBehaviorGraph* behavi
 
 // sub_140b1c330  name: hkbBlendingTransitionEffect::getFromGeneratorSyncInfo  // src: LE_MAP (?getFromGeneratorSyncInfo@hkbBlendingTransitionEffect@@MAEAAVhkbGeneratorSyncInfo@@AAVhkbBehaviorGraph@@@Z, matched by vtable slot 0x24 of hkbBlendingTransitionEffect)
 // Resolves a record pointer: optional remap of a1->+0x60, index lookup, then 0x90-stride table access with +0x68 redirect when flag +0x89 is set.
-char* hkbBlendingTransitionEffect::sub_140b1c330(hkbBehaviorGraph* behaviorGraph /* name src: FO4_PDB */) {
+char* hkbBlendingTransitionEffect::getFromGeneratorSyncInfo_1c330(hkbBehaviorGraph* behaviorGraph /* name src: FO4_PDB */) {
     SKD_FN(140b1c330);
     Struct_140b1c330_v2* v2 = (Struct_140b1c330_v2*)this->fromGenerator;
     if (v2->unk42 == 2)
@@ -353,7 +353,7 @@ char* hkbBlendingTransitionEffect::sub_140b1c330(hkbBehaviorGraph* behaviorGraph
 
 // sub_140b1c4e0  name: hkbBlendingTransitionEffect::getInternalState  // src: LE_MAP (?getInternalState@hkbBlendingTransitionEffect@@UBEXAAVhkReferencedObject@@@Z, matched by vtable slot 0xe of hkbBlendingTransitionEffect)
 // Saves how far the transition is and the pose it started from.
-long long hkbBlendingTransitionEffect::sub_140b1c4e0(char* internalStateOut /* name src: FO4_PDB */) {
+long long hkbBlendingTransitionEffect::getInternalState_1c4e0(char* internalStateOut /* name src: FO4_PDB */) {
     SKD_FN(140b1c4e0);
     auto* state = (hkbBlendingTransitionEffectInternalState*)internalStateOut;
     AssignPose(state->characterPoseAtBeginningOfTransition, (const TransformArray&)this->characterPoseAtBeginningOfTransition);
@@ -366,7 +366,7 @@ long long hkbBlendingTransitionEffect::sub_140b1c4e0(char* internalStateOut /* n
 
 // sub_140b1c5e0  name: hkbBlendingTransitionEffect::setInternalState  // src: LE_MAP (?setInternalState@hkbBlendingTransitionEffect@@UAEXABVhkReferencedObject@@@Z, matched by vtable slot 0x10 of hkbBlendingTransitionEffect)
 // Restores how far the transition is and the pose it started from.
-__int64 hkbBlendingTransitionEffect::sub_140b1c5e0(char* internalStateIn /* name src: FO4_PDB */) {
+__int64 hkbBlendingTransitionEffect::setInternalState_1c5e0(char* internalStateIn /* name src: FO4_PDB */) {
     SKD_FN(140b1c5e0);
     const auto* state = (const hkbBlendingTransitionEffectInternalState*)internalStateIn;
     AssignPose((TransformArray&)this->characterPoseAtBeginningOfTransition, state->characterPoseAtBeginningOfTransition);

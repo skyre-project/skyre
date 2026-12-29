@@ -39,7 +39,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418eb518[];
 extern "C" char DAT_1418eb5c8[];
-extern "C" char sub_140549600(NiNode* a, void* unused, void* c);
+extern "C" char AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NiNode* a, void* unused, void* c);  // 140549600
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(void);  // 140eb1100
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
@@ -74,7 +74,7 @@ bool SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager(void* unus
     Guard g;
     bool success = false;  // src: GUESS (medium) (returned flag, set only when task is non-empty)
     g.p[0] = nullptr;
-    if (sub_140549600(node, unused, g.p)) {
+    if (AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(node, unused, g.p)) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_140556360_newTask* newTask = (Struct_140556360_newTask*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2D8, 0, 0);  // src: GUESS (medium) (new loading task object)

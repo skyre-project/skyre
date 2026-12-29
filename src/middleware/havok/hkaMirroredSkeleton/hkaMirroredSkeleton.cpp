@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140bfc670_boneInvariants_el) == 0x10, "Struct_140bfc
 
 // sub_140bfc170  name: hkaMirroredSkeleton::setAllBoneInvariantsFromReferencePose  // src: LE_MAP (?setAllBoneInvariantsFromReferencePose@hkaMirroredSkeleton@@QAEXABVhkQuaternion@@M@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (name key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 // Grows four counted arrays in a local frame, zero-fills the tail of the last one, then forwards to sub_140bfc410.
-long long hkaMirroredSkeleton::sub_140bfc170(void* a2, float a3) {
+long long hkaMirroredSkeleton::setAllBoneInvariantsFromReferencePose(void* a2, float a3) {
     SKD_FN(140bfc170);
     Frame t;
     t.obj = this->skeleton;

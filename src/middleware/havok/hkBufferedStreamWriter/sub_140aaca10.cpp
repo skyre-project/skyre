@@ -19,7 +19,7 @@ extern "C" int sub_140aaca10(hkBufferedStreamWriter* self, const char* buffer, i
         bufSize = self->bufSize;
         count -= v4;
         buffer += v4;
-        if (self->sub_140aaccf0() != bufSize) {
+        if (self->flushBuffer() != bufSize) {
             result -= count;
             return (int)result;
         }

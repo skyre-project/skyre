@@ -181,8 +181,8 @@ static_assert(sizeof(Struct_141047980_v6) == 0x28, "Struct_141047980_v6 layout")
 }
 struct NiStream;
 extern "C" void* DAT_1420bce08[];
-extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);
-extern "C" unsigned long long ByteSwapDWordArray(void* a1, int a2, void* a3);
+extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" unsigned long long ByteSwapDWordArray(void* a1, int a2, void* a3);  // 141095180
 // 141095180
 namespace {
 struct TagScope_141047980 {
@@ -256,7 +256,7 @@ struct Struct_141047be0_state {
 };
 static_assert(sizeof(Struct_141047be0_state) == 0x28, "Struct_141047be0_state layout");
 }
-extern "C" long long bhkSerializable_CopyMembers(bhkSerializable*, bhkSerializable*, void*);
+extern "C" long long bhkSerializable_CopyMembers(bhkSerializable*, bhkSerializable*, void*);  // 141082860
 // 141082860
 namespace {
 extern "C" __declspec(thread) unsigned g_tlsTag;  // src: GUESS (low)
@@ -283,7 +283,7 @@ struct Struct_141048300_inner {
 };
 static_assert(sizeof(Struct_141048300_inner) == 0x50, "Struct_141048300_inner layout");
 }
-extern "C" long long sub_14066cea0(bhkRefObject* target /* src: GUESS (low) */, int collisionGroup /* src: GUESS (medium) */);
+extern "C" long long bhkWorldObject_SetCollisionFilter(bhkRefObject* target /* src: GUESS (low) */, int collisionGroup /* src: GUESS (medium) */);  // 14066cea0
 namespace {
 // Struct_141048380_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141048380_self {
@@ -636,7 +636,7 @@ long long bhkWorldObject::ForwardPackedFieldWord(int highBits /* src: GUESS (low
     unsigned fieldWord = 0;  // src: GUESS (medium)
     if (inner && ((char*)((Struct_141048300_inner_2*)inner)->unk20) != 0)
         fieldWord = inner->unk4C;
-    return sub_14066cea0(self, (unsigned short)fieldWord | ((unsigned)highBits << 16));
+    return bhkWorldObject_SetCollisionFilter(self, (unsigned short)fieldWord | ((unsigned)highBits << 16));
 }
 
 // sub_141048380  name: bhkWorldObject::AdjustCounter  // src: GUESS (confidence: low) (increments or decrements u16 at self+0x22, decrement guarded against zero; no class context)

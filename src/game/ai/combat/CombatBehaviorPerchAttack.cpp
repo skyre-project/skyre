@@ -142,7 +142,7 @@ extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
 // Struct_1408ac450_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ac450_unk158 {
@@ -203,7 +203,7 @@ struct Rel {
     }
 };
 }
-extern "C" float NiPoint3_GetZAngleFromVector(float* v);
+extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" float DAT_1420a2968;
 extern "C" float DAT_1418121c8;
 extern "C" float DAT_1417ed6a0;
@@ -347,7 +347,7 @@ void CombatBehaviorPerchAttack::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS
 void CombatBehaviorPerchAttack::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408ac580);
     CombatBehaviorPerchAttack* self /* src: GUESS (medium) */ = this;
-    CombatProjectileAimController* newRef0 = sub_140855090(stream);  // src: GUESS (medium) new object for slot +0
+    CombatProjectileAimController* newRef0 = ReadTaggedObject_55090(stream);  // src: GUESS (medium) new object for slot +0
     NiRefObject* oldRef0 = (NiRefObject*)self->path;  // src: GUESS (medium) previous object in slot +0
     if (self->path != (void*)newRef0) {
         if (newRef0)
@@ -357,7 +357,7 @@ void CombatBehaviorPerchAttack::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
         if (oldRef0 && _InterlockedExchangeAdd((volatile long*)&oldRef0->_refCount, -1) == 1)
             oldRef0->DeleteThis();
     }
-    CombatProjectileAimController* newRef1 = sub_140855090(stream);  // src: GUESS (medium) new object for slot +8
+    CombatProjectileAimController* newRef1 = ReadTaggedObject_55090(stream);  // src: GUESS (medium) new object for slot +8
     NiRefObject* oldRef1 = (NiRefObject*)self->disableActionController;  // src: GUESS (medium) previous object in slot +8
     if ((void*)oldRef1 != (void*)newRef1) {
         if (newRef1)

@@ -61,7 +61,7 @@ struct ActionInput_14071dec0;
 extern "C" void ActionInput_dtor_f3900(ActionInput_14071dec0* self);  // 1401f3900
 extern "C" void ActionInput_ctor(ActionInput_14071dec0* self, unsigned int a2, void* a3, void* a4, void* a5);  // 1401f3a20
 struct Obj_14071dec0;
-extern "C" Obj_14071dec0* sub_14023fea0(Obj_14071dec0* self);
+extern "C" Obj_14071dec0* ActionOutput_ctor(Obj_14071dec0* self);  // 14023fea0
 extern "C" void ReturnObjectArrayToPool(char* self, char flag);  // 1406bd610
 extern "C" char* AIProcess_GetTarget(char* a, char* b);  // 1406e9700
 extern "C" void AIProcess_AddToProcedureIndexRunning(char* self, Actor* arg, int n);  // 1406e9b70
@@ -94,7 +94,7 @@ struct BGSActionDataLocal : ActionInput_14071dec0 {
     Obj_14071dec0 obj;
     __forceinline BGSActionDataLocal(unsigned int a2, void* a3, void* a4, void* a5) {
         ActionInput_ctor(this, a2, a3, a4, a5);
-        sub_14023fea0(&obj);
+        ActionOutput_ctor(&obj);
         obj.unk30 = 0;
         vftable = vtbl_1418058f8;
     }

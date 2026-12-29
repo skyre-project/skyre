@@ -518,7 +518,7 @@ struct VObj;
 struct Struct_14089b3c0;
 extern "C" void CombatObject_Save(void* stream, VObj* obj);  // 140854fa0
 extern "C" void CombatPathingSearchPolicyStandard_SaveGame(Struct_14089b3c0* src, BGSSaveGameBuffer* buf);  // 1408e44b0
-extern "C" CombatProjectileAimController* sub_140855090(void* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
 extern "C" long long CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGameBuffer* a2);  // 1408e45b0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" int DAT_143254fd0;
@@ -627,7 +627,7 @@ void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFindTargetLoca
 long long CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindTargetLocation(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14085eef0);
     this->CombatPathingRequest::LoadGame(stream);
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldObj = (NiRefObject*)*(volatile long**)&((Struct_14085eeb0_this*)this)->unk138;  // src: GUESS (medium)
     if ((void*)oldObj != (void*)newObj) {
         if (newObj)
@@ -964,7 +964,7 @@ void* CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFlank(BGSLoad
     SKD_FN(1408952f0);
     this->CombatPathingRequest::LoadGame(stream);
     CombatPathingGoalPolicyFindTargetLocation_LoadGame(((Struct_1408952f0_this*)this)->goalData, stream);
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldObj = (NiRefObject*)*(volatile long**)&((Struct_1408952f0_this*)this)->unk148;  // src: GUESS (medium)
     // Swap in the new refcounted object; take a reference on it before publishing.
     if ((volatile long*)oldObj != (volatile long*)newObj) {
@@ -1133,7 +1133,7 @@ void CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindHideCover(
     SKD_FN(1408a52a0);
     // Base load is CombatPathingRequest::LoadGame (sub_1408e51e0).
     this->CombatPathingRequest::LoadGame(stream);
-    CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldRef = (NiRefObject*)*(volatile long**)&((Struct_1408a5120_this*)this)->unk118;  // src: GUESS (medium)
     if ((volatile long*)oldRef != (volatile long*)newRef) {
         // Take a reference on the new object before dropping the old one.
@@ -1546,7 +1546,7 @@ long long CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindCover
     SKD_FN(1408d5d10);
     // Base-class read (CombatPathingRequest::LoadGame) fills the shared prefix first.
     this->CombatPathingRequest::LoadGame(stream);
-    CombatProjectileAimController* newPtr = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newPtr = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldPtr = (NiRefObject*)*(volatile long**)&((Struct_1408a5120_this*)this)->unk118;  // src: GUESS (medium)
     if ((volatile long*)oldPtr != (volatile long*)newPtr) {
         // Take a reference on the new object before publishing it.

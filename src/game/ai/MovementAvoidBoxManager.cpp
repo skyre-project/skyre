@@ -34,8 +34,8 @@ struct AvoidBoxList {
     int unk0C;                          // 0C
     clib::BSTArray<AvoidBox> boxes;     // 10
 };
-extern "C" void BSRecursiveLock_Lock(clib::BSSpinLock* lock, unsigned int pauses);
-extern "C" void BSTArray_RemoveRange_115a0(clib::BSTArray<AvoidBox>* self, unsigned int index, unsigned int count);
+extern "C" void BSRecursiveLock_Lock(clib::BSSpinLock* lock, unsigned int pauses);  // 1401b4d80
+extern "C" void BSTArray_RemoveRange_115a0(clib::BSTArray<AvoidBox>* self, unsigned int index, unsigned int count);  // 1412115a0
 // 1412115a0: BSTArray::RemoveRange
 static __forceinline int FindBox(const clib::BSTArray<AvoidBox>& boxes, int id) {
     for (uint32_t i = 0; i < boxes.size; ++i) {
@@ -72,8 +72,8 @@ struct Struct_141210df0_entry {
 };
 static_assert(sizeof(Struct_141210df0_entry) == 0x18, "Struct_141210df0_entry layout");
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder /* src: GUESS (low) */);
-extern "C" void BSPathingLocation_dtor_b6ab0(void* p /* src: GUESS (low) */);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder /* src: GUESS (low) */);  // 140ce0ed0
+extern "C" void BSPathingLocation_dtor_b6ab0(void* p /* src: GUESS (low) */);  // 1411b6ab0
 // 1411b6ab0
 namespace {
 struct LockGuard {
@@ -137,7 +137,7 @@ static_assert(sizeof(Struct_141210f20_slot) == 0x18, "Struct_141210f20_slot layo
 }
 extern "C" unsigned DAT_1420d4300;
 extern "C" unsigned DAT_14369a278;
-extern "C" unsigned char MovementAvoidBoxManager_CheckAvoidBox(Struct_141210f20* self, void* src, unsigned* out);
+extern "C" unsigned char MovementAvoidBoxManager_CheckAvoidBox(Struct_141210f20* self, void* src, unsigned* out);  // 1412110c0
 // 1412115a0
 namespace {
 struct TagScope {
@@ -233,17 +233,17 @@ extern "C" float DAT_1417fde5c;
 extern "C" void* vtbl_141867f78;
 extern "C" void* DAT_1420bce00;
 extern "C" void* DAT_1431ec8d8;
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);
-extern "C" void hkpBoxShape_setHalfExtents(void* a1, void* a2);
-extern "C" void hkpWorld_getPenetrations(hkpWorld* a1, void* a2, hkpCollisionInput* a3, void* a4);
-extern "C" void NiMatrix3_FromEulerAnglesZXY(M3* out, float ax2, float ax3, float ax4);
-extern "C" void sub_141047ba0(bhkWorldObject* self);
-extern "C" void bhkWorld_LockForRead(char* a);
-extern "C" void bhkWorld_UnlockForRead(char* a);
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" void hkpBoxShape_setHalfExtents(void* a1, void* a2);  // 140b37030
+extern "C" void hkpWorld_getPenetrations(hkpWorld* a1, void* a2, hkpCollisionInput* a3, void* a4);  // 140b5a960
+extern "C" void NiMatrix3_FromEulerAnglesZXY(M3* out, float ax2, float ax3, float ax4);  // 140edf900
+extern "C" void bhkWorldObject_UpdateCFilter(bhkWorldObject* self);  // 141047ba0
+extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
+extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" bool sub_1410542b0(unsigned int a1);
-extern "C" unsigned int bhkShape_func(void*** self, int idx);
-extern "C" __int64 bhkRefObject_SetTransform(char* a1, void* a2);
-extern "C" char* BSPathingLocation_GetCell(char* a);
+extern "C" unsigned int bhkShape_func(void*** self, int idx);  // 141082f40
+extern "C" __int64 bhkRefObject_SetTransform(char* a1, void* a2);  // 1410873f0
+extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
 // 1411b7070
 namespace {
 struct TempCollector {
@@ -485,7 +485,7 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
         if (prop) {
             prop->collisionFilterInfo = 0x30022;
         }
-        sub_141047ba0(phantom);
+        bhkWorldObject_UpdateCFilter(phantom);
 
         TempCollector collector;  // src: GUESS (medium)
         hkpWorld* hkWorld = ((bhkSerializable*)worldWrapper)->GetWorld1();  // src: GUESS (medium)

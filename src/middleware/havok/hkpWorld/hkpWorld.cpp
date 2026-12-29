@@ -110,7 +110,7 @@ extern "C" void hkpCollidable_BoundingVolumeData_deallocate(void*);  // 140b3b54
 extern "C" void hkArrayUtil_reserveMore(void* alloc, void* arr, int elem);  // 140aa3780
 extern "C" void hkpWorldOperationUtil_addPhantomBP(hkpWorld* self, void* ent);  // 140b5e430
 extern "C" void hkpWorldCallbackUtil_firePhantomAdded(hkpWorld* self, void* ent);  // 140b6a580
-extern "C" void sub_140b6f880(void* ent);
+extern "C" void hkpPhantom_firePhantomAdded(void* ent);  // 140b6f880
 extern "C" char DAT_1420bce08[];
 extern "C" void hkpWorldCallbackUtil_firePhantomRemoved(void* self, char*);  // 140b6a6e0
 extern "C" void hkpPhantom_firePhantomRemoved(void* ent);  // 140b6f8e0
@@ -178,7 +178,7 @@ struct RayCaster {
 // sub_140b54b70 -- attach animation node param_2 to controller param_1: assign sequence id,
 //   set the two 2-bit-tagged flag words (+0x162/+0x164), run the attach pipeline; recursion
 //   guard at +0xf8 runs deferred cleanup when it returns to zero.
-long long* hkpWorld::sub_140b54b70(long long* param_2, unsigned int param_3) {
+long long* hkpWorld::addEntity(long long* param_2, unsigned int param_3) {
     SKD_FN(140b54b70);
     if (this->criticalOperationsLockCount != 0) {
         struct {
@@ -292,7 +292,7 @@ char* hkpWorld::AddPhantom(hkpWorldObject* ent) {
     arr->unk08 = arr->unk08 + 1;
     hkpWorldOperationUtil_addPhantomBP(this, ent);
     hkpWorldCallbackUtil_firePhantomAdded(this, ent);
-    sub_140b6f880(ent);
+    hkpPhantom_firePhantomAdded(ent);
     CloseBatch((char*)this);
     return ((char*)ent);
 }
@@ -345,7 +345,7 @@ found:
 // run the broadphase collector (self->+0x88 vfn[9]) into a second stack array, forward the result to sub_140c042b0(self->+0xa0, ...), return both stack arrays to the
 // per-thread stack allocator, then swap-remove each entity from the entity array (self+0x198, count +0x1a0), detach it (+0x10 = 0), destroy (vfn[0x0e]) when
 // unreferenced and release it; finally close the batch.
-void hkpWorld::sub_140b56780(long long* ents, unsigned n) {
+void hkpWorld::removePhantomBatch(long long* ents, unsigned n) {
     SKD_FN(140b56780);
     if (0 < (int)n) {
         unsigned long long cnt = n;

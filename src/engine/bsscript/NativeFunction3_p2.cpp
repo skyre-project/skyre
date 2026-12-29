@@ -32,7 +32,7 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* table, const void* addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void* DAT_1433d3750;
 extern "C" long long BSScript_TypeTraits_Actor_GetFromStackFrame(char** frame, unsigned idx, unsigned first, char* vm);  // 140a56da0
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* var, char* vm);  // 140a56b20
@@ -87,12 +87,12 @@ unsigned int NativeFunction3::MarshallAndDispatch(unsigned* base /* src: GUESS (
         Variant* v = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, nullptr, first);  // src: GUESS (medium)
         arg0 = 0;
         if (VarKind(v) == 1) {
-            BSScript__Object* obj = (BSScript__Object*)*(char**)sub_141490780(v);  // src: GUESS (medium) [retyped obj -> BSScript__Object: GUESS (confidence: medium), read off the code]
+            BSScript__Object* obj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(v);  // src: GUESS (medium) [retyped obj -> BSScript__Object: GUESS (confidence: medium), read off the code]
             if (obj) {
                 char* vt = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
                 void* handle = obj->GetHandle();  // src: GUESS (medium)
                 if (((bool (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vt)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x4b, handle)) {
-                    obj = (BSScript__Object*)*(char**)sub_141490780(v);
+                    obj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(v);
                     if (obj) {
                         void* h = obj->GetHandle();  // src: GUESS (low)
                         if (((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)h))

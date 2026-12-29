@@ -11,9 +11,9 @@
 #include "skd_ints.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* buf, unsigned long long size, unsigned long long align);
-extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* buf);
-extern "C" char* BSFixedString_MoveAssign(void* dst, void* src);
+extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* buf, unsigned long long size, unsigned long long align);  // 140cddf40
+extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* buf);  // 140cddfd0
+extern "C" char* BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
 // 140eb1250
 namespace {
 struct Buf {
@@ -75,16 +75,16 @@ extern "C" MemoryManager DAT_14369a810;
 struct BSScript__ObjectTypeInfo;
 struct MemoryManager;
 extern "C" char DAT_1417e16e8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 struct BSStringPool__Entry;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);
-extern "C" void BSTArray_dtor_c6d50(void* p);
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
+extern "C" void BSTArray_dtor_c6d50(void* p);  // 1414c6d50
 extern "C" bool sub_1414ca1a0(void* self, void* key, void* out);
 extern "C" void* sub_1414c6710(void* self, void* p);
-extern "C" char BSTScatterTable_InsertOrUpdate_c5a40(void* a, void* b, void* out, char scratch);
-extern "C" long long sub_1414c91e0(Struct_1414c91e0_owner* owner /* src: GUESS (medium) */,
+extern "C" char BSTScatterTable_InsertOrUpdate_c5a40(void* a, void* b, void* out, char scratch);  // 1414c5a40
+extern "C" long long BSScript_LookupOrInsertRefCounted(Struct_1414c91e0_owner* owner /* src: GUESS (medium) */,
                                    s64* value /* src: GUESS (medium) */,
                                    s64* holder /* src: GUESS (medium) */);
 static inline void release_obj(volatile long* p) {
@@ -191,7 +191,7 @@ long long BSScript::LookupOrInsertRefCounted(void* owner__p, s64* value /* src: 
             }
             release_obj((volatile long*)inserted);
             BSTScatterTable_InsertOrUpdate_c5a40((char*)owner->unk00 + 8, (char*)&held_ref->unk08, &found, 0);  // src: GUESS (low)
-            sub_1414c91e0(owner, (s64*)(&found), (s64*)(&held_ref));  // src: GUESS (low)
+            BSScript_LookupOrInsertRefCounted(owner, (s64*)(&found), (s64*)(&held_ref));  // src: GUESS (low)
         }
         volatile Struct_1414c91e0_table* table = (Struct_1414c91e0_table*)found;  // src: GUESS (medium) (table entry after lookup or insert)
         // the heap BSTArray is at table+0x10 (data +0, capacity +8, size +0x10): retail lea rbx, [rax+0x10] is the

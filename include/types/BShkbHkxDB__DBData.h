@@ -59,7 +59,7 @@ struct BShkbHkxDB__DBData {
     int64_t resource;                         // 20  std::int64_t  // src: GUESS (confidence: medium) (result of the Havok loader on the stream in PlatformLoad)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long sub_140bc4590(long long* srcHandle /* src: GUESS (medium) */); // sub_140bc4590
+    SKD_METHOD long long PlatformLoad_c4590(long long* srcHandle /* src: GUESS (medium) */); // sub_140bc4590
     SKD_METHOD BShkbHkxDB__DBData* Destruct_140bc6cd0(unsigned int flags /* src: GUESS (medium) */); // sub_140bc6cd0
 };
 

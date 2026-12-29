@@ -74,7 +74,7 @@ struct UI_Button3 : public UI_element {
     SKD_METHOD float GetLayoutHeight();                 // sub_1415f15c0
     SKD_METHOD float sub_1415f16a0();                   // sub_1415f16a0
     SKD_METHOD void sub_1415f16e0(char enable /* src: GUESS (medium) */); // sub_1415f16e0
-    SKD_METHOD void sub_1415f1880(float centerX /* src: GUESS (medium) */, float centerY /* src: GUESS (medium) */); // sub_1415f1880
+    SKD_METHOD void SetRectCenter(float centerX /* src: GUESS (medium) */, float centerY /* src: GUESS (medium) */); // sub_1415f1880
     SKD_METHOD void SetComponentMode(char flag /* src: GUESS (medium) */); // sub_1415f2070
     SKD_METHOD void SetText(const char* text /* src: GUESS (high) */); // sub_1415f2210
     SKD_METHOD void Destruct_1415f1a00();               // sub_1415f1a00

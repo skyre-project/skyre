@@ -135,7 +135,7 @@ extern "C" long long sub_1406bfb70(void* a, void* out);
 extern "C" char* Actor_GetCrimeTrackingFaction(TESObjectREFR* ref);  // 14067ea40
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
@@ -449,7 +449,7 @@ extern "C" char Actor_FightsInWater(void* a);  // 140673b60
 extern "C" char Actor_IsFalling(void* a);  // 140674890
 extern "C" TESObjectWEAP* Actor_GetCurrentWeapon(void* a, int b);  // 1406ca140
 extern "C" char ActorState_DoGetMoveModeBits(void* a, unsigned int b);  // 1406e1530
-extern "C" char sub_140285a30(void* a);
+extern "C" char Actor_IsOnHorse(void* a);  // 140285a30
 extern "C" void HUDMenu_FlashMeter(int a);  // 14098dbe0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
 namespace {
@@ -482,7 +482,7 @@ extern "C" char sub_1406f12b0(void*);
 struct Opaque_140755c20_root;
 extern "C" unsigned long long Actor_GetCharController(char* a);  // 140675310
 extern "C" void* sub_141066240(bhkCharacterController* a);
-extern "C" NiAVObject* sub_141048140(void* a, unsigned int b);
+extern "C" NiAVObject* bhkWorldObject_GetAVObject(void* a, unsigned int b);  // 141048140
 extern "C" void* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 namespace {
 struct RefGuard {
@@ -583,7 +583,7 @@ char Actor::MurderAlarm(TESForm* killer) {
             for (unsigned i = 0; i < witnesses.size; ++i) {  // src: GUESS (high)
                 unsigned hw = witnesses.data[i];  // src: GUESS (medium)
                 Actor* w = nullptr;  // src: GUESS (medium)
-                sub_14018ff80(&hw, (char**)&w);
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&hw, (char**)&w);
                 if (!w) continue;
                 TESFaction* wf = (TESFaction*)Actor_GetCrimeTrackingFaction(w);  // src: GUESS (medium)
                 if (!chosen) {
@@ -1332,7 +1332,7 @@ TESForm* Actor::FindActorFor3D() {
         Actor* owner = (Actor*)sub_141066240(handle);  // src: GUESS (low)
         if (owner) {
             Opaque_140755c20_root* root = (Opaque_140755c20_root*)((void* (*)(void*))(*(const NiObject_vtbl**)owner)->AsParticlesGeom)(owner);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-            NiAVObject* node = sub_141048140(root, 0);  // src: GUESS (medium)
+            NiAVObject* node = bhkWorldObject_GetAVObject(root, 0);  // src: GUESS (medium)
             TESForm* form = (TESForm*)TESObjectREFR_FindReferenceFor3D(node);  // src: GUESS (medium)
             if (form) {
                 // Hold a reference while the form is checked and returned.

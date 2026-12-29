@@ -128,7 +128,7 @@ struct TESTopicInfo : public TESForm {
     SKD_METHOD char** GetResponseList(char** apList /* name src: FO4_PDB */); // sub_1403f3300
     SKD_METHOD void GetInfoDisplayText(Opaque_1403f2630_outStr__p* outStr__p, bool abFirstOnly /* name src: FO4_PDB */); // sub_1403f2630
     SKD_METHOD long long GetFavorSkillBonus();          // sub_1403f28a0
-    SKD_METHOD BGSSoundOutput* sub_1403f2930();         // sub_1403f2930
+    SKD_METHOD BGSSoundOutput* BSTHashMap_Find();         // sub_1403f2930
     SKD_METHOD void SetFlag0x2000Bit(BGSSoundOutput* set /* src: GUESS (medium) */); // sub_1403f29c0
     SKD_METHOD char CheckConditions(Actor* arg2 /* src: GUESS (low) */, Actor* arg3 /* src: GUESS (low) */); // sub_1403f2a70
     SKD_METHOD bool EvaluateConditions(char* pout /* src: GUESS (low) */, Actor* a /* src: GUESS (low) */, Actor* b /* src: GUESS (low) */); // sub_1403f2b00

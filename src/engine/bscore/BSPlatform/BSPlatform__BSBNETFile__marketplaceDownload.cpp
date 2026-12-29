@@ -302,7 +302,7 @@ BSPlatform__BSBNETFile__marketplaceDownload* BSPlatform__BSBNETFile__marketplace
 
 // sub_141295180  name: ParseDelimitedRecord  // src: GUESS (confidence: medium) (splits record on "|" via SplitStringIntoArray, fills out+0x8..0xA0 string fields, strtoul on field 1)
 // Splits a "|"-delimited record into string fields and fills the object at out (+0x8..+0xA0).
-void BSPlatform__BSBNETFile__marketplaceDownload::sub_141295180(char* record /* src: GUESS (medium) */) {
+void BSPlatform__BSBNETFile__marketplaceDownload::ParseDelimitedRecord(char* record /* src: GUESS (medium) */) {
     SKD_FN(141295180);
     // one BSTArray (retail rsp+0x28): {data, cap} with the size at +0x10
     struct {

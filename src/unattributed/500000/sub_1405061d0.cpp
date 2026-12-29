@@ -92,7 +92,7 @@ static_assert(sizeof(Struct_1405061d0_target) == 0x178, "Struct_1405061d0_target
 
 extern "C" char DAT_1420b3328[];
 extern "C" char* DAT_1431eeb80;
-extern "C" void sub_140509820(char* base, char* val, unsigned int param3);  // BSResource::PushToReleaseList
+extern "C" void BSResource_EntryQueue_Push(char* base, char* val, unsigned int param3);  // 140509820: BSResource::PushToReleaseList
 
 namespace {
 struct LockGuard {
@@ -163,7 +163,7 @@ extern "C" long long sub_1405061d0(Struct_1405061d0_self* self /* src: GUESS (me
             res = _InterlockedCompareExchange(
                 (volatile long*)&entry->unk0C, 0x40000000L, 0x30000001L);
         } while (res != 0x30000001u);
-        sub_140509820((char*)&mm->unk1F8, (char*)entry, mm->unk228 + 1);
+        BSResource_EntryQueue_Push((char*)&mm->unk1F8, (char*)entry, mm->unk228 + 1);
     next:;
     }
     return result;

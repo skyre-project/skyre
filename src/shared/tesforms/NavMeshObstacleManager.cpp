@@ -203,7 +203,7 @@ struct Struct_1404cb000_bucket {
 static_assert(sizeof(Struct_1404cb000_bucket) == 0x18, "Struct_1404cb000_bucket layout");
 }
 extern "C" void sub_1404d20b0(void* self, void* elem);
-extern "C" void sub_1404ceea0(NavMeshObstacleManager* self, unsigned key);
+extern "C" void NavMeshObstacleManager_ReallyRemoveObstaclesForReference(NavMeshObstacleManager* self, unsigned key);  // 1404ceea0
 struct Struct_1404cdfb0;
 namespace {
 struct RelGuard {
@@ -277,7 +277,7 @@ static_assert(sizeof(Struct_1404ceea0_item) == 0xB8, "Struct_1404ceea0_item layo
 namespace {
 struct HMap;
 }
-extern "C" ObstacleTaskData* sub_1404ce6f0(NavMeshObstacleManager* a1, unsigned* a2);
+extern "C" ObstacleTaskData* NavMeshObstacleManager_GetTaskForNavMesh(NavMeshObstacleManager* a1, unsigned* a2);  // 1404ce6f0
 extern "C" bool BSTHashMap_Erase_d5080(HMap* a1, unsigned* a2);  // 1404d5080
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -374,19 +374,19 @@ extern "C" Struct_140650a90* sub_1404d45c0(void);
 extern "C" bool sub_1411f3b10(char* a);
 extern "C" unsigned int sub_1404d4510(char* a1);
 extern "C" unsigned int sub_1404d3f50(char* a1);
-extern "C" long long sub_1404cd090(char* a1);
+extern "C" long long NavMeshObstacleManager_ProcessClosedDoors(char* a1);  // 1404cd090
 extern "C" unsigned char NavMeshObstacleManager_SwapNavmeshes(char* a1);  // 1404cbc60
 extern "C" char NavMeshObstacleManager_DeleteCurrentTasks(void* a1);  // 1404cd150
 extern "C" void NavMeshObstacleManager_QueueTasks(char* a1);  // 1404cb8f0
 extern "C" bool sub_1411f3b30(char** a1);
-extern "C" void sub_1404cb000(char* a1);
-extern "C" void sub_1404cade0(char* a1);
+extern "C" void NavMeshObstacleManager_ProcessRemovedReferences(char* a1);  // 1404cb000
+extern "C" void NavMeshObstacleManager_ProcessNewReferences(char* a1);  // 1404cade0
 extern "C" void sub_1404cd200(char* a1);
 extern "C" void sub_1404cda60(char* a1);
-extern "C" void sub_1404cb4e0(char* a1);
+extern "C" void NavMeshObstacleManager_ProcessAllObstacles(char* a1);  // 1404cb4e0
 extern "C" unsigned long NavMeshObstacleManager_ProcessDeactivatedObstacles(char* a1);  // 1404cb340
 extern "C" void NavMeshObstacleManager_ProcessActivatedObstacles(char* a1);  // 1404cb130
-extern "C" void sub_1404cb660(NavMeshObstacleManager* a1);
+extern "C" void NavMeshObstacleManager_ProcessMovingReferences(NavMeshObstacleManager* a1);  // 1404cb660
 extern "C" void BSPathManager_RequestPause(__int64* a1);  // 1411f39b0
 namespace {
 struct TagScope_1404c9e50 {
@@ -1419,7 +1419,7 @@ long long NavMeshObstacleManager::ProcessRemovedReferences() {
                 bucket = (Struct_1404cb000_bucket*)bucket->unk10;
             }
         }
-        ::sub_1404ceea0(this, key);
+        ::NavMeshObstacleManager_ReallyRemoveObstaclesForReference(this, key);
         ++keyCursor;
     }
     if (this->queuedRefsToRemoves.data)
@@ -1429,7 +1429,7 @@ long long NavMeshObstacleManager::ProcessRemovedReferences() {
 
 // sub_1404cb4e0  name: NavMeshObstacleManager::ProcessAllObstacles  // src: FO4_PDB (?ProcessAllObstacles@NavMeshObstacleManager@@AEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 23.6, gap 6.3)
 // sub_1404cb4e0: walks a1[0x38] entries (stride 0x18), swaps held refcounted object, calls sub_1404cdfb0 per element, releases.
-void NavMeshObstacleManager::sub_1404cb4e0() {
+void NavMeshObstacleManager::ProcessAllObstacles() {
     SKD_FN(1404cb4e0);
     HeldRef held;  // src: GUESS (medium) (holds the currently retained ref)
     held.p = 0;
@@ -1485,7 +1485,7 @@ void NavMeshObstacleManager::sub_1404cb4e0() {
 
 // sub_1404cb660  name: NavMeshObstacleManager::ProcessMovingReferences  // src: FO4_PDB (?ProcessMovingReferences@NavMeshObstacleManager@@AEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 3.1)
 // Checks array entries at +0x70 for position/orientation drift and elapsed time, calling sub_1404cdfb0 when exceeded.
-void NavMeshObstacleManager::sub_1404cb660() {
+void NavMeshObstacleManager::ProcessMovingReferences() {
     SKD_FN(1404cb660);
     unsigned count = this->obstaclesUpdates.size;  // src: GUESS (medium)
     unsigned thresholdTime = (unsigned)(fObstacleUpdateDeltaWhenMoving_Pathfinding * kFloat_1000);  // src: GUESS (low)
@@ -1731,7 +1731,7 @@ void NavMeshObstacleManager::ReallyRemoveObstaclesForReference(unsigned key /* s
         if (subCount) {
             for (unsigned subIdx = 0; subIdx < subCount; ++subIdx) {  // src: GUESS (medium)
                 unsigned* arg = ((unsigned**)item->unkA0)[subIdx];  // src: GUESS (medium)
-                ObstacleTaskData* res = ::sub_1404ce6f0(this, arg);  // src: GUESS (medium)
+                ObstacleTaskData* res = ::NavMeshObstacleManager_GetTaskForNavMesh(this, arg);  // src: GUESS (medium)
                 res->AddOperation((Struct_1404cdfb0*)itemSlot, 0x20);
                 item = (Struct_1404ceea0_item*)(*itemSlot);
             }
@@ -1796,19 +1796,19 @@ void NavMeshObstacleManager::Update() {
     *(float*)&this->timeToNextSwap -= appTimer_2;
     unsigned int state = this->state;  // src: GUESS (medium) (state machine state, 0 or 1)
     if (state == 0) {
-        ::sub_1404cb000((char*)this);
-        ::sub_1404cade0((char*)this);
+        ::NavMeshObstacleManager_ProcessRemovedReferences((char*)this);
+        ::NavMeshObstacleManager_ProcessNewReferences((char*)this);
         sub_1404cd200((char*)this);
         this->ProcessPendingNavmeshObstacles();
         sub_1404cda60((char*)this);
         if ((char)this->updateAllObstacles != 0) {
-            ::sub_1404cb4e0((char*)this);
+            ::NavMeshObstacleManager_ProcessAllObstacles((char*)this);
             this->updateAllObstacles = 0;
         } else {
             NavMeshObstacleManager_ProcessDeactivatedObstacles((char*)this);
             NavMeshObstacleManager_ProcessActivatedObstacles((char*)this);
         }
-        ::sub_1404cb660(this);
+        ::NavMeshObstacleManager_ProcessMovingReferences(this);
         unsigned int idA = ::sub_1404d4510((char*)this);  // src: GUESS (low)
         unsigned int idB = sub_1404d3f50((char*)this);  // src: GUESS (low)
         if (this->currentNavMeshTaskMap.capacity == this->currentNavMeshTaskMap.free) {
@@ -1827,7 +1827,7 @@ void NavMeshObstacleManager::Update() {
             ::sub_1404d4510((char*)this);
             if (sub_1404d3f50((char*)this)) {
                 this->LinkOpenEdges();
-                ::sub_1404cd090((char*)this);
+                ::NavMeshObstacleManager_ProcessClosedDoors((char*)this);
                 NavMeshObstacleManager_SwapNavmeshes((char*)this);
                 NavMeshObstacleManager_DeleteCurrentTasks(this);
             }
@@ -1850,7 +1850,7 @@ void NavMeshObstacleManager::ForceUpdateAllObstacles() {
 
     sub_1411f3a00(sub_1404d45c0());
     this->LinkOpenEdges();
-    ((long long (*)(NavMeshObstacleManager* a1))::sub_1404cd090)(this);
+    ((long long (*)(NavMeshObstacleManager* a1))::NavMeshObstacleManager_ProcessClosedDoors)(this);
     ((unsigned char (*)(NavMeshObstacleManager* a1))NavMeshObstacleManager_SwapNavmeshes)(this);
     NavMeshObstacleManager_DeleteCurrentTasks(this);
     NavMeshObstacleManager_QueueTasks((char*)this);
@@ -1858,13 +1858,13 @@ void NavMeshObstacleManager::ForceUpdateAllObstacles() {
     WaitIdle((char*)this);
 
     this->LinkOpenEdges();
-    ((long long (*)(NavMeshObstacleManager* a1))::sub_1404cd090)(this);
+    ((long long (*)(NavMeshObstacleManager* a1))::NavMeshObstacleManager_ProcessClosedDoors)(this);
     ((unsigned char (*)(NavMeshObstacleManager* a1))NavMeshObstacleManager_SwapNavmeshes)(this);
     NavMeshObstacleManager_DeleteCurrentTasks(this);
-    ((void (*)(NavMeshObstacleManager* a1))::sub_1404cb000)(this);
-    ((void (*)(NavMeshObstacleManager* a1))::sub_1404cade0)(this);
-    ((void (*)(NavMeshObstacleManager* a1))::sub_1404cb4e0)(this);
-    ::sub_1404cb660(this);
+    ((void (*)(NavMeshObstacleManager* a1))::NavMeshObstacleManager_ProcessRemovedReferences)(this);
+    ((void (*)(NavMeshObstacleManager* a1))::NavMeshObstacleManager_ProcessNewReferences)(this);
+    ((void (*)(NavMeshObstacleManager* a1))::NavMeshObstacleManager_ProcessAllObstacles)(this);
+    ::NavMeshObstacleManager_ProcessMovingReferences(this);
     ((void (*)(NavMeshObstacleManager* a1))sub_1404cd200)(this);
     this->ProcessPendingNavmeshObstacles();
     ((void (*)(NavMeshObstacleManager* a1))sub_1404cda60)(this);
@@ -1873,7 +1873,7 @@ void NavMeshObstacleManager::ForceUpdateAllObstacles() {
     WaitIdle((char*)this);
 
     this->LinkOpenEdges();
-    ((long long (*)(NavMeshObstacleManager* a1))::sub_1404cd090)(this);
+    ((long long (*)(NavMeshObstacleManager* a1))::NavMeshObstacleManager_ProcessClosedDoors)(this);
     ((unsigned char (*)(NavMeshObstacleManager* a1))NavMeshObstacleManager_SwapNavmeshes)(this);
     NavMeshObstacleManager_DeleteCurrentTasks(this);
 
@@ -2093,7 +2093,7 @@ void NavMeshObstacleManager::ProcessPendingKeys() {
                                 unsigned long long off = 8ull * i;  // src: GUESS (medium)
                                 while (j < ((Struct_1404cd200_arr*)(*(char**)(off + arr)))->unkB0) {
                                     Struct_1404cd200_slot* slot = (Struct_1404cd200_slot*)(arr + off);  // src: GUESS (medium)
-                                    ObstacleTaskData* r = ((ObstacleTaskData * (*)(NavMeshObstacleManager * a1, void* key))::sub_1404ce6f0)(this, ((void**)slot->unk00->unkA0)[j]);
+                                    ObstacleTaskData* r = ((ObstacleTaskData * (*)(NavMeshObstacleManager * a1, void* key))::NavMeshObstacleManager_GetTaskForNavMesh)(this, ((void**)slot->unk00->unkA0)[j]);
                                     r->AddOperation((Struct_1404cdfb0*)slot, 0x40);
                                     ++j;
                                     arr = held->unk18;
@@ -2276,7 +2276,7 @@ __forceinline void BlockNavMeshes(NavMeshObstacleManager* manager, BSNavmeshRefe
         GetNavMeshListForObstacle((char*)obstacle(), &navMeshes);
         for (unsigned int k = 0, count = navMeshes.size; k < count; ++k) {
             char* const info = navMeshes.data[k]->info;
-            ObstacleTaskData* const task = sub_1404ce6f0(manager, (unsigned*)BSNavmesh_QNavmeshInfo(info));
+            ObstacleTaskData* const task = NavMeshObstacleManager_GetTaskForNavMesh(manager, (unsigned*)BSNavmesh_QNavmeshInfo(info));
             task->AddOperation((Struct_1404cdfb0*)obstacle(), kAdd);
             const unsigned long long blocked = BSNavmesh_QNavmeshInfo(info);
             InfoArray& all = *(InfoArray*)&((Struct_BlockNavMeshes_obstacle*)(*obstacle()))->unkA0[0];
@@ -2341,7 +2341,7 @@ long long NavMeshObstacleManager::UpdateObstacle(Struct_1404cdfb0* recSlot /* sr
         unsigned idx = 0;  // src: GUESS (medium)
         if (rec->unkB0) {
             do {
-                ObstacleTaskData* subObj = ((ObstacleTaskData * (*)(NavMeshObstacleManager * a1, unsigned long long key))::sub_1404ce6f0)(this, (((unsigned long long*)rec->unkA0))[idx]);  // src: GUESS (medium)
+                ObstacleTaskData* subObj = ((ObstacleTaskData * (*)(NavMeshObstacleManager * a1, unsigned long long key))::NavMeshObstacleManager_GetTaskForNavMesh)(this, (((unsigned long long*)rec->unkA0))[idx]);  // src: GUESS (medium)
                 subObj->AddOperation(recSlot, 0x21);  // src: GUESS (low)
                 ++idx;
                 rec = (Struct_1404cdfb0_rec*)recSlot->unk00;
@@ -2378,7 +2378,7 @@ long long NavMeshObstacleManager::UpdateObstacle(Struct_1404cdfb0* recSlot /* sr
             if (cur != end) {
                 do {
                     u64 key = ((unsigned long long (*)(unsigned char* a))BSNavmesh_QNavmeshInfo)((*cur)->unk28);  // src: GUESS (low)
-                    ObstacleTaskData* subObj = ((ObstacleTaskData * (*)(NavMeshObstacleManager * a1, unsigned long long key))::sub_1404ce6f0)(this, key);  // src: GUESS (low)
+                    ObstacleTaskData* subObj = ((ObstacleTaskData * (*)(NavMeshObstacleManager * a1, unsigned long long key))::NavMeshObstacleManager_GetTaskForNavMesh)(this, key);  // src: GUESS (low)
                     subObj->AddOperation(recSlot, 0x11);  // src: GUESS (low)
                     u64 key2 = ((unsigned long long (*)(unsigned char* a))BSNavmesh_QNavmeshInfo)((*cur)->unk28);  // src: GUESS (low)
                     Struct_1404cdfb0_list* list = (Struct_1404cdfb0_list*)&((Struct_1404cdfb0_rec*)recSlot->unk00)->unkA0;  // src: GUESS (medium)
@@ -2450,7 +2450,7 @@ void NavMeshObstacleManager::UpdateObstaclesForReference(unsigned int key /* src
                 if (elem->unkB0 != 0) {
                     do {
                         unsigned* subKey = *(unsigned**)(elem->unkA0 + 8ULL * j);
-                        ObstacleTaskData* res = ::sub_1404ce6f0(this, subKey);
+                        ObstacleTaskData* res = ::NavMeshObstacleManager_GetTaskForNavMesh(this, subKey);
                         res->AddOperation((Struct_1404cdfb0*)elemSlot, 0x21);  // src: GUESS (low)
                         ++j;
                         elem = (Struct_1404ce230_elem*)*elemSlot;
@@ -2553,7 +2553,7 @@ void NavMeshObstacleManager::UpdateObstaclesForReference(unsigned int key /* src
                 if (cur != end) {
                     do {
                         unsigned long long id1 = BSNavmesh_QNavmeshInfo(*cur + 0x28);
-                        ObstacleTaskData* target = ::sub_1404ce6f0(this, (unsigned*)id1);
+                        ObstacleTaskData* target = ::NavMeshObstacleManager_GetTaskForNavMesh(this, (unsigned*)id1);
                         target->AddOperation((Struct_1404cdfb0*)elemSlot, 0x11);  // src: GUESS (low)
 
                         unsigned long long id2 = BSNavmesh_QNavmeshInfo(*cur + 0x28);

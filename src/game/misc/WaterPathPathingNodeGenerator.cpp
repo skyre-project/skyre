@@ -86,7 +86,7 @@ extern "C" void* sub_1411b6760(void* buf, Struct_1412418c0* a2);
 extern "C" void BSTArray_Add_42160(void* self, void* a, void* b);  // 141242160
 extern "C" unsigned char WaterNodeAndTangentModifyFunctor_call(void* pair, void* p);  // 141243a40
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
-extern "C" float sub_141244080(void* a);
+extern "C" float AngleSinCosArc_GetAngleLength(void* a);  // 141244080
 extern "C" bool FindArcMidPoint(void* a, void* b, Struct_141243470* c, void* d, void* e);  // 141243d70
 extern "C" void NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(void* a, void* b, unsigned c, void* d, void* e);  // 1412438f0
 extern "C" bool sub_141243470(void* a, void* b, void* c, void* d, void* e, float f);
@@ -215,7 +215,7 @@ unsigned int WaterPathPathingNodeGenerator::GenerateNodesForArc(char* candidate 
     rangeRefs[1] = ((Struct_141241da0_this*)this)->unk2C;
     args[0] = this->outNodes;
     args[1] = rangeRefs;
-    float rangeValue = sub_141244080(candidate);  // src: GUESS (medium) value compared against range bounds
+    float rangeValue = AngleSinCosArc_GetAngleLength(candidate);  // src: GUESS (medium) value compared against range bounds
     if ((rangeValue > rangeData->unk00 && rangeData->unk04 < ((Struct_141241e70_other*)other)->unk10) || rangeValue > rangeData->unk08)
         return (unsigned int)(bool)(sub_141243470(args, other, candidate, a4, a5, rangeData->unk0C));
     v15 = 0;

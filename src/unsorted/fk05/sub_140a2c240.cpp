@@ -23,7 +23,7 @@ struct Opaque_140a2c240_a3;
 struct BSScript__Object;
 struct Variant;
 
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* addr);  // 14149e7f0
@@ -68,13 +68,13 @@ extern "C" bool sub_140a2c240(NativeFunction1* a1, void* a2, Opaque_140a2c240_a3
             t = isArr ? 0xB : 1;
         }
         if (t == 1) {
-            BSScript__Object* obj = *(BSScript__Object**)sub_141490780(var);
+            BSScript__Object* obj = *(BSScript__Object**)BSScript_Variable_AsObjectReference(var);
             if (obj) {
                 SkyrimScript__HandlePolicy* handlePolicy = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
                 Struct_140a2c240_vtbl* vtbl = (Struct_140a2c240_vtbl*)*(void***)handlePolicy;
                 void* h = obj->GetHandle();
                 if (((bool (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x3E, h)) {
-                    BSScript__Object* obj2 = *(BSScript__Object**)sub_141490780(var);
+                    BSScript__Object* obj2 = *(BSScript__Object**)BSScript_Variable_AsObjectReference(var);
                     if (obj2) {
                         void* h2 = obj2->GetHandle();
                         SkyrimScript__HandlePolicy* hp2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;

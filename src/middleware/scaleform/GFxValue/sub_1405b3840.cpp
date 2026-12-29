@@ -86,7 +86,7 @@ extern "C" float BSFixedString_Release(void* a);  // 140eb1100
 extern "C" Storage* BSSystemFileStorage_ctor(Storage* self, void* a2, unsigned mode, unsigned a4);  // 140ec3260
 extern "C" void BSSystemFileStorage_dtor_c32f0(void** self);  // 140ec32f0
 extern "C" unsigned char BSSystemFileStorage_IsGood(char* a);  // 140ec3320
-extern "C" void* sub_1415999d0(void);
+extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
@@ -209,7 +209,7 @@ extern "C" unsigned char sub_1405b3840(void* a1) {
             Struct_1405b3840_file* file = (Struct_1405b3840_file*)TESDataHandler_GetListFile(g_pTESDataHandler, *it);
             if (!file) {
                 PathStr path;
-                BSWin32GameDataSystemUtility* root = (BSWin32GameDataSystemUtility*)sub_1415999d0();
+                BSWin32GameDataSystemUtility* root = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
                 BSString_Format_c9390(path.buf, "%sdata/", (char*)&root->modsStagingDirectory);
                 const char* dir = path.ptr ? path.ptr : &str_Empty_19;
                 file = (Struct_1405b3840_file*)new ArchiveStream(dir, *it);

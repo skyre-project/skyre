@@ -93,7 +93,7 @@ extern "C" void bhkRefObject_ctor(void* self);  // 141082510: bhkRefObject::bhkR
 extern "C" void bhkConstraint_Init(HingeConstraint* self, void* data);  // 141092200: makes the Havok constraint of the info
 extern "C" void bhkRigidBody_AddLinkedObject(RigidBody* self, void* constraint);  // 141059220: bhkRigidBody::AddLinkedObject
 extern "C" Collidable* bhkWorldObject_GetCollidable(RigidBody* self);  // 141047b20: bhkWorldObject::GetCollidable
-extern "C" void sub_141047ba0(RigidBody* self);                       // bhkWorldObject::RemoveFromWorld
+extern "C" void bhkWorldObject_UpdateCFilter(RigidBody* self);  // 141047ba0: bhkWorldObject::RemoveFromWorld
 extern "C" void* NiDynamicCast(const void* type, void* object);  // 1402163f0: NiDynamicCast
 extern "C" void sub_141059330(RigidBody* self, void* world);
 extern "C" void hkConstraintCinfo_SetData(ConstraintInfo* info, void* data);  // 141091250: sets the data and lets the old one go
@@ -177,7 +177,7 @@ extern "C" void sub_1410800b0(bool isAttached, int collisionGroup, SceneNode* no
     const unsigned filterInfo = (collisionGroup & kGroupMask) | (part & 0xFF80) | (FilterOf(aboveBody) & kLayerMask);
     if (Collidable* collidable = bhkWorldObject_GetCollidable(body))
         collidable->filterInfo = filterInfo;
-    sub_141047ba0(body);
+    bhkWorldObject_UpdateCFilter(body);
     const World* aboveWorld = aboveBody->GetWorld();
     void* world = aboveWorld ? aboveWorld->unk430 : nullptr;
     if (!world) {

@@ -193,7 +193,7 @@ extern "C" char* PathIdleData_ctor(char* a1);  // 1411d26a0
 extern "C" volatile long** sub_1411d28e0(volatile long** a1, volatile long* a2);
 extern "C" char* sub_1411d2950(char* a1, char* a2);
 extern "C" float IMovementState_DenormalizeSpeed(void** obj, float scale);  // 1411d6ac0
-extern "C" float sub_1411d6c80(IMovementState* a1, float a2);
+extern "C" float IMovementState_DenormalizeAcceleration(IMovementState* a1, float a2);  // 1411d6c80
 extern "C" float BSPathingSolution_FindMinimumTurnRadius(void* a1, float a, float b);  // 1411da1b0
 extern "C" char* ZeroInit_0x78(char* a);  // 141218830
 extern "C" void EmptyDtor(void* self);  // 141218890
@@ -543,7 +543,7 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() {
 
     IMovementState* moveState = (IMovementState*)(*(void**)&this->movementState);  // src: GUESS (confidence: medium)
     float s2 = follower->GetDeceleration();
-    float v15 = sub_1411d6c80(moveState, s2);  // src: GUESS (low)
+    float v15 = IMovementState_DenormalizeAcceleration(moveState, s2);  // src: GUESS (low)
 
     bool found = MovementSelectIdleUtils_SelectClosestIdleToPath(  // src: GUESS (medium) closest-idle solver result
         nodeB, nodeA,

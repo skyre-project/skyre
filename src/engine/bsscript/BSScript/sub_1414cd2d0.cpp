@@ -10,7 +10,7 @@ struct Struct_1414cd2d0_outIter {
 static_assert(sizeof(Struct_1414cd2d0_outIter) == 0x8, "Struct_1414cd2d0_outIter layout");
 }
 
-extern "C" void sub_1414c7a60(void* p);
+extern "C" void BSScript_Internal_SuspendedStack_dtor(void* p);  // 1414c7a60
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void** sub_1414cd2d0(clib::BSTArray<void>* self /* src: GUESS (medium) */, Struct_1414cd2d0_outIter* outIter /* src: GUESS (medium) */, Struct_1414cd2d0_outIter* pos /* src: GUESS (medium) */) {
@@ -19,7 +19,7 @@ extern "C" void** sub_1414cd2d0(clib::BSTArray<void>* self /* src: GUESS (medium
     int remaining = (int)self->size - (int)index - 1;  // src: GUESS (low) elements after the erased one
     int moveCount = ((unsigned)remaining < 1u) ? remaining : 1;  // src: GUESS (low) clamped tail length
     unsigned long long byteOff = (unsigned long long)(unsigned)index << 4;  // src: GUESS (medium) byte offset of erased element
-    sub_1414c7a60((char*)self->data + byteOff);
+    BSScript_Internal_SuspendedStack_dtor((char*)self->data + byteOff);
     BSTArrayBase_MoveItems(&self->size, self->data, index, (int)self->size - moveCount, moveCount, 16);
     // Count is decremented; a non-empty container yields the iterator at the same slot.
     if (--*(int*)&self->size != 0) {

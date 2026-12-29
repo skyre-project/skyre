@@ -39,7 +39,7 @@ struct MagicFavorites : public BSTSingletonSDM {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MagicFavorites* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140661d60
-    SKD_METHOD void sub_140951050(char* form /* src: GUESS (medium) */); // sub_140951050
+    SKD_METHOD void SortedFormSet_AddSpellOrScroll(char* form /* src: GUESS (medium) */); // sub_140951050
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_140951590
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (low) */); // sub_140951650
     SKD_METHOD void ValidateFavorites();                // sub_1409513d0

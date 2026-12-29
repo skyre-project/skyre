@@ -45,7 +45,7 @@ extern "C" void GFxTextDocView_SetTextFormat(char* self, char* obj, unsigned lon
 extern "C" unsigned int* GFxTextFormat_Merge(long long param_1, unsigned int* param_2, long long param_3);  // 140dffb60
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(char* self, void* src);  // 140e45180
 extern "C" void sub_140d4fb80(int* self);
-extern "C" void sub_140e005f0(void*, void*, long long);
+extern "C" void GFxTextFormat_SetFontName(void*, void*, long long);  // 140e005f0
 namespace {
 struct Frame {  // src: GUESS (low)
     int flags;  // src: GUESS (low)
@@ -86,7 +86,7 @@ extern "C" long long sub_141183cf0(GFxDrawTextImpl* self, char* srcArg /* src: G
     f.unkA = 0;
     f.unkB = 0;
     f.unkC = 0;
-    sub_140e005f0(&f.flags, srcArg, -1);
+    GFxTextFormat_SetFontName(&f.flags, srcArg, -1);
     ((void (*)(char*, void*, long long, long long))GFxTextDocView_SetTextFormat)(((char*)self->unk18), &f.flags, ctxA, ctxB);
     BSScaleformTextFieldData* resolveRoot = ((BSScaleformTextFieldData*)self->unk18);  // second-level object reached via unk18 -> +0x10 (src: GUESS (low))
     unsigned int* resolved = GFxTextFormat_Merge(resolveRoot->owner->unk38, f.buf, (long long)&f.flags);  // src: GUESS (low)

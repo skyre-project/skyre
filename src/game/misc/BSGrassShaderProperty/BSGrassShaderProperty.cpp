@@ -289,7 +289,7 @@ BSGrassShaderProperty* BSGrassShaderProperty::DeletingDtor(unsigned int freeFlag
     return this;
 }
 
-extern "C" void* sub_14151d790(void* self) throw(...);  // BSGrassShaderProperty::BSGrassShaderProperty
+extern "C" void* SKD_MAY_THROW(14151d790)(void* self) throw(...);  // BSGrassShaderProperty::BSGrassShaderProperty
 namespace {
 // The new-expression: memory from the MemoryManager singleton, then the constructor if there is memory; the block is
 // given back if the constructor throws.
@@ -304,7 +304,7 @@ __forceinline BSGrassShaderProperty* NewGrassShaderProperty() {
                 ((void (*)(void*, unsigned long long))operator_delete_sized)(block, 0x1d0);
         }
     } guard = { memory };
-    BSGrassShaderProperty* object = memory ? (BSGrassShaderProperty*)sub_14151d790(memory) : nullptr;
+    BSGrassShaderProperty* object = memory ? (BSGrassShaderProperty*)SKD_MAY_THROW(14151d790)(memory) : nullptr;
     guard.block = nullptr;
     return object;
 }

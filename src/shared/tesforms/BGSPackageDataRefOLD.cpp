@@ -83,7 +83,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 struct BSStringPool__Entry;
 extern "C" float DAT_1420a0280;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" void* sub_140448940(char** locationRef /* src: GUESS (low) */, float radius /* src: GUESS (low) */);
+extern "C" void* BGSAIWorldLocationRefRadius_Allocate(char** locationRef /* src: GUESS (low) */, float radius /* src: GUESS (low) */);  // 140448940
 namespace {
 struct TagScope {
     unsigned old;
@@ -169,7 +169,7 @@ BGSAIWorldLocationRefRadius* BGSPackageDataRefOLD::AllocateLocation() {
     HandleGuard ref;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
     if (ref.p) {
-        result = (BGSAIWorldLocationRefRadius*)sub_140448940(&ref.p, fAIDistanceRadiusMinLocation);
+        result = (BGSAIWorldLocationRefRadius*)BGSAIWorldLocationRefRadius_Allocate(&ref.p, fAIDistanceRadiusMinLocation);
     }
     return result;
 }

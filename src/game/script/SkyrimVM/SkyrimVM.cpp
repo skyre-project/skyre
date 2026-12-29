@@ -1327,7 +1327,7 @@ extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4
 #pragma check_stack(off)
 extern "C" char vtbl_141991d38[];
 extern "C" unsigned BSScript_Object_IncRef(char* p);  // 14148eeb0
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 extern "C" bool REFREventCallbacks_IEventCallback_LoadAndCreate(BSMemStorage* a1, void** a2);  // 1402fe8a0
 extern "C" unsigned char BSScript_Variable_ReadVariable(void* out, void* a2, void* r8, void* r9, void* a5);  // 141491000
@@ -2195,7 +2195,7 @@ struct EventObj {
 extern "C" void SkyrimVM_ProcessQueuesWithinBudget(SkyrimVM* p, float f);  // 1409d8600
 extern "C" unsigned long SkyrimVM_Freeze(SkyrimVM* self, unsigned char flag);  // 1409daee0
 extern "C" void SkyrimVM_Update(char* self, float f);  // 1409d7450
-extern "C" unsigned char sub_1409dafe0(SkyrimVM* self);
+extern "C" unsigned char SkyrimVM_IsCompletelyFrozen(SkyrimVM* self);  // 1409dafe0
 extern "C" char DAT_141992210[];
 extern "C" char DAT_141992440[];
 extern "C" float DAT_141824814;
@@ -3188,7 +3188,7 @@ char SkyrimVM::LoadStackCallback(BSMemStorage* source /* src: GUESS (low) */, vo
         if (stateCopy == 2 || (result = 1, stateCopy == 3)) {
             VarGuard g;
             result = BSScript_Variable_ReadVariable(g.d, source, debugIface, saveLoad, extra);
-            unsigned* resultRef = sub_141490780((unsigned*)g.d);  // src: GUESS (low)
+            unsigned* resultRef = BSScript_Variable_AsObjectReference((unsigned*)g.d);  // src: GUESS (low)
             BSScript__Object* newRef = (BSScript__Object*)*(void**)resultRef;  // src: GUESS (low)
             BSScript__Object* oldRef = (BSScript__Object*)adapter->objectToUnbind;  // src: GUESS (low)
             if (newRef != oldRef) {
@@ -4807,7 +4807,7 @@ long long SkyrimVM::ProcessEvent(BSScript__StatsEvent* ctx /* src: GUESS (low) *
             long long startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (medium)
             bool timedOut = false;  // src: GUESS (medium)
             long long timeoutTicks = BSPrecisionTimer_fFrequencyMS * kFloat_30000;  // src: GUESS (medium)
-            if (sub_1409dafe0(self)) {
+            if (SkyrimVM_IsCompletelyFrozen(self)) {
             LABEL_20:
                 ((NiRefObject*)self->debugInterface)->DeleteThis();
             } else {
@@ -4819,7 +4819,7 @@ long long SkyrimVM::ProcessEvent(BSScript__StatsEvent* ctx /* src: GUESS (low) *
                         BSScript_ErrorLogger_PostError_99d90((char*)&self->logger, str_ErrorVMTimedOutWhileWaitingToFreezeStacks, 2);
                         timedOut = true;
                     }
-                    if (sub_1409dafe0(self)) {
+                    if (SkyrimVM_IsCompletelyFrozen(self)) {
                         if (timedOut) break;
                         goto LABEL_20;
                     }
@@ -4901,7 +4901,7 @@ void SkyrimVM::DumpRunningStacksToLog() {
         long long startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (medium) timestamp before the wait loop
         char timedOut = 0;  // src: GUESS (high) set once the timeout has fired
         long long timeoutTicks = BSPrecisionTimer_fFrequencyMS * kFloat_30000;  // src: GUESS (medium) timeout length
-        if (sub_1409dafe0(this)) {
+        if (SkyrimVM_IsCompletelyFrozen(this)) {
         LABEL_8:
             (*(void (**)(void*))(*(char**)this->debugInterface + 8))(this->debugInterface);
         } else {
@@ -4912,7 +4912,7 @@ void SkyrimVM::DumpRunningStacksToLog() {
                     BSScript_ErrorLogger_PostError_99d90((char*)&this->logger, str_ErrorVMTimedOutWhileWaitingToFreezeStacks, 2);
                     timedOut = 1;
                 }
-                if (sub_1409dafe0(this)) {
+                if (SkyrimVM_IsCompletelyFrozen(this)) {
                     if (timedOut)
                         break;
                     goto LABEL_8;

@@ -101,27 +101,27 @@ struct Struct_1408c98c0_data {
 };
 static_assert(sizeof(Struct_1408c98c0_data) == 0x78, "Struct_1408c98c0_data layout");
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void operator_delete_sized(void* block, unsigned int size);
-extern "C" void BSTSmartPointer_CombatSearchVolume_assign(char* a, char* b);
-extern "C" void* BSPathingLOSMap_ctor(void* self, float* v, float r);
-extern "C" void BSPathingLOSMap_dtor(void* self);
-extern "C" long long BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(char* a, char* b);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSTSmartPointer_CombatSearchVolume_assign(char* a, char* b);  // 1408ce8f0
+extern "C" void* BSPathingLOSMap_ctor(void* self, float* v, float r);  // 141202bd0
+extern "C" void BSPathingLOSMap_dtor(void* self);  // 141202c70
+extern "C" long long BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(char* a, char* b);  // 141200650
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct BGSSaveGameBuffer;
 namespace {
 }
-extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);
+extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 // 140639f00
 typedef void* (*Emit5Fn)(char*, const void*, unsigned, int, int);
 struct BGSLoadGameBuffer;
 namespace {
 }
-extern "C" bool BSTArray12_Resize(void* p, unsigned int n);
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned int, int);
+extern "C" bool BSTArray12_Resize(void* p, unsigned int n);  // 1404f88d0
+extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned int, int);  // 140637e70
 namespace {
 // Struct_1408c9bc0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c9bc0_newRef {
@@ -157,7 +157,7 @@ struct Struct_1408c9bc0_src {
 };
 static_assert(sizeof(Struct_1408c9bc0_src) == 0x40, "Struct_1408c9bc0_src layout");
 }
-extern "C" char BSTArray_CopyTo_f8520(void*, void*);
+extern "C" char BSTArray_CopyTo_f8520(void*, void*);  // 1404f8520
 namespace {
 // Struct_1408ce7d0_sharedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ce7d0_sharedObj {
@@ -166,16 +166,16 @@ struct Struct_1408ce7d0_sharedObj {
 };
 static_assert(sizeof(Struct_1408ce7d0_sharedObj) == 0x74, "Struct_1408ce7d0_sharedObj layout");
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" int DAT_1432556d8;
 extern "C" int DAT_1432556d4;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1419646d0[];
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_1408c98c0  name: CombatPathingGoalPolicySearch::Setup  // src: FO4_PDB (order: between 1408c8990 and 1408c9b10; position, no other candidate close, 1 direct neighbour paired; FO4 size 332, here 387)
 long long CombatPathingGoalPolicySearch::Setup(CombatNavmeshSearchT* ctx /* src: GUESS (low) */) {
@@ -190,7 +190,7 @@ long long CombatPathingGoalPolicySearch::Setup(CombatNavmeshSearchT* ctx /* src:
     if (self->LOSGridMap) goto L10;
     {
         Struct_1408c98c0_resolved* resolved = 0;  // src: GUESS (medium) out-param of sub_14018ff80
-        sub_14018ff80((unsigned*)self, (char**)&resolved);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)self, (char**)&resolved);
         cached = (Struct_1408c98c0_cached*)resolved;
         if (resolved) {
             owned = resolved->unk160;

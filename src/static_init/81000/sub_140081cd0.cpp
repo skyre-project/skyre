@@ -7,7 +7,7 @@
 extern "C" {
 void* BSFixedString_ctor_b0f90(void* out, const char* s);                    // string-key ctor (returns key data ptr)
 void  BSFixedString_Release(void* str);                                   // string-key dtor
-char* sub_140450ac0();                                            // BSTCreateFactoryManager<> singleton accessor
+char* BSTSingletonImplicit_QInstance_50ac0();                                            // BSTCreateFactoryManager<> singleton accessor
 void  BSTScatterTable_Insert_502c0(void* table, const void* key, void** creator, char* out);   // register (key,&creator)
 int   crt_atexit(void (*)());                                  // atexit
 void  dtor_14178b010();
@@ -27,7 +27,7 @@ extern "C" void sub_140081cd0()
         {
             char out;
             void* creator = &DAT_1431e91c8;
-            try { BSTScatterTable_Insert_502c0(sub_140450ac0() + 8, id, &creator, &out); } catch (...) { throw; }
+            try { BSTScatterTable_Insert_502c0(BSTSingletonImplicit_QInstance_50ac0() + 8, id, &creator, &out); } catch (...) { throw; }
         }
         DAT_1431e91c8 = (void*)vtbl_1418c5098;
         BSFixedString_Release(key);

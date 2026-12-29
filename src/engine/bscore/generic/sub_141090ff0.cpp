@@ -3,12 +3,12 @@
 #include "types/hkpConstraintInstance.h"
 #include "types/_A0x9334b8d7__bhkConstraintDisabler.h"
 extern "C" __int64 hkpConstraintInstance_setEnabled(hkpConstraintInstance* a1, int a2);  // 140b64290
-extern "C" __int64 sub_140b63bc0(hkpConstraintInstance* a1, __int64 a2);
+extern "C" __int64 hkpConstraintInstance_removeConstraintListener(hkpConstraintInstance* a1, __int64 a2);  // 140b63bc0
 
 // body: MUDCRAB (unmapped/support/Obj1090ff0.cpp)
 extern "C" void sub_141090ff0(_A0x9334b8d7__bhkConstraintDisabler* self /* src: GUESS (low) */, hkpConstraintInstance* obj /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: obj -> hkpConstraintInstance)
     if (obj) {
         hkpConstraintInstance_setEnabled(obj, 0);
-        sub_140b63bc0(obj, (__int64)self);
+        hkpConstraintInstance_removeConstraintListener(obj, (__int64)self);
     }
 }

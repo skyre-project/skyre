@@ -115,7 +115,7 @@ static_assert(offsetof(NiCloningProcess_tu, scaleX) == 0x68, "NiCloningProcess l
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" bool TESModelDB_ExistsIn(const void* name);  // 1401d1610
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" void sub_14020c650(char* node);
 extern "C" bool TESNPC_GetFaceGenGeomFileName(long long p, char* buf);  // 1403c2e00
@@ -141,7 +141,7 @@ extern "C" unsigned int DAT_14331c600;
 
 namespace {
 NiCloneMap1::~NiCloneMap1() {
-    sub_14020ade0((char*)this);
+    NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)this);
 }
 NiCloneMap2::~NiCloneMap2() {
     BSTArrayBase_ClearAndDeallocate((char*)this);

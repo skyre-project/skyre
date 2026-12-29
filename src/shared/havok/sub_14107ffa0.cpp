@@ -7,10 +7,10 @@
 #include "types/hkpWorldObject.h"
 #include "global_names.h"  // global names
 struct Node1402fa190;
-extern "C" bhkRigidBody* bhkCollisionObject_func(void* self);
+extern "C" bhkRigidBody* bhkCollisionObject_func(void* self);  // 1402fa190
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(void* out, hkpWorldObject* self, int key);  // 141047d80
 extern "C" long long NiNode_FindCollisionObject(void* self);  // 141052030
-extern "C" void sub_141053330(void* a1, void* a2);
+extern "C" void CollectHavokRefObjectsRecursive_53330(void* a1, void* a2);  // 141053330
 extern "C" char DAT_1420bce08[];
 
 namespace {
@@ -40,7 +40,7 @@ extern "C" void sub_14107ffa0(hkpWorldObject* self /* src: GUESS (medium) */) {
         buf.ptr = 0;
         buf.count = 0;
         buf.cap = 0x80000000;
-        sub_141053330(world, &buf);  // src: GUESS (low)
+        CollectHavokRefObjectsRecursive_53330(world, &buf);  // src: GUESS (low)
         int i = 0;  // src: GUESS (low)
         int count = buf.count;  // src: GUESS (medium)
         if (buf.count > 0) {

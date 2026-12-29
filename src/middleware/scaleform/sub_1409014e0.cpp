@@ -92,7 +92,7 @@ struct Owner {
 typedef long long longlong;
 typedef unsigned long long undefined8;
 
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void TESDataHandler_RemoveItemBarterContainer(longlong param_1, undefined8* param_2, int param_3, undefined8 param_4);  // 1401c2590
 extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* InventoryEntryData_ctor(char* self, void* a, unsigned b);  // 140227ef0
@@ -169,7 +169,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
     unsigned int count = count64;
 
     HandleGuard guard;
-    sub_14018ff80(&BarterMenu_hVendorRef, &guard.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&BarterMenu_hVendorRef, &guard.p);
     Struct_1409014e0_merchant* merchant = (Struct_1409014e0_merchant*)guard.p;
 
     Struct_1409014e0_sub168* sub168 = (Struct_1409014e0_sub168*)merchant->unk168;

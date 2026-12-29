@@ -228,7 +228,7 @@ extern "C" long long TESIdleManager_GetIdleForSequence(void* a, BGSActionData* b
 extern "C" NiFormArray* TESIdleManager_GetIdleAnimRoot_b8e80(void* a, TESForm* b);  // 1403b8e80
 extern "C" TESIdleForm* TESIdleForm_GetIdleToPlay(TESIdleForm* a, void* b, void* c);  // 1403b78d0
 extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char*);  // 140eb1280
-extern "C" void* sub_1404a6660(void* self, Actor* a, Actor* b, void* p);
+extern "C" void* ConditionCheckParams_ctor_a6660(void* self, Actor* a, Actor* b, void* p);  // 1404a6660
 namespace {
 // Struct_1403b91d0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b91d0_record {
@@ -241,7 +241,7 @@ extern "C" long long TESIdleForm_VisitIdleTree_ba220(char* self, long long* args
 struct NiAVObject;
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
 extern "C" char* BSFixedString_MoveAssign(void*, void*);  // 140eb1250
-extern "C" char sub_140549600(const NiAVObject*, void*, void*);
+extern "C" char AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(const NiAVObject*, void*, void*);  // 140549600
 extern "C" unsigned short SplitPathAtLastSeparator(void*, void*, void*);  // 140ec0f70
 extern "C" bool SplitPathExtension(const char*, void*, void*);  // 140ec10e0
 extern "C" void* BSString_Append_bacf0(void*, const char*);  // 1403bacf0
@@ -658,7 +658,7 @@ long long TESIdleManager::GetIdleToPlay(BGSActionData* actionData /* src: GUESS 
                 if (hit != 0) {
                     hit = (long long)NiFormArray_GetFormAt((NiFormArray*)hit, handle->unk28);  // src: GUESS (low)
                     if (hit != 0) {
-                        sub_1404a6660(keyBuf, (Actor*)sourceRef, target, 0);
+                        ConditionCheckParams_ctor_a6660(keyBuf, (Actor*)sourceRef, target, 0);
                         result = TESIdleForm_GetIdleToPlay((TESIdleForm*)hit, keyBuf, sourceRef->loadedData);  // src: GUESS (low)
                         if (result != 0 && (result->data.flags & 2) == 0 && result->CheckIdleEvent() == 0)
                             result = 0;
@@ -711,7 +711,7 @@ TESIdleForm* TESIdleManager::GetIdleToPlay_1403b91d0(TESObjectREFR* ref /* src: 
     entry = refLookup->GetFormAt(record->unk28);
     if (!entry)
         return nullptr;
-    sub_1404a6660(keyBuf, (Actor*)ref, extra, 0);
+    ConditionCheckParams_ctor_a6660(keyBuf, (Actor*)ref, extra, 0);
     matchEntry = (TESIdleForm*)entry->GetIdleToPlay(keyBuf, (int*)ref->loadedData);  // src: GUESS (low)
     returnEntry = matchEntry;
     if (matchEntry && !(matchEntry->data.flags & 2)) {
@@ -770,7 +770,7 @@ void TESIdleManager::GetBehaviorGraphNameFromModelAnd3D(const char* path /* src:
             // Relative path: first resolve it against the base directory.
             FS scratch;  // src: GUESS (medium)
             scratch.p = 0;
-            sub_140549600((const NiAVObject*)baseDir, (void*)path, &scratch);
+            AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D((const NiAVObject*)baseDir, (void*)path, &scratch);
             SplitPathAtLastSeparator((void*)scratch.p, &normalizedPath, &resolvedPath);
         } else {
             SplitPathAtLastSeparator((void*)path, &normalizedPath, &resolvedPath);
@@ -812,7 +812,7 @@ long long TESIdleManager::GetIdleForSequence(BGSActionData* self, Actor* b /* sr
         cursor = TESIdleForm_GetChildByIndex(cursor, index);  // src: GUESS (low)
         if (cursor != 0) {
             unsigned char key[64];  // src: GUESS (low)
-            sub_1404a6660(key, b, c, 0);
+            ConditionCheckParams_ctor_a6660(key, b, c, 0);
             long long resolved = TESIdleForm_GetChildIdleToPlay(cursor, key, 0);  // src: GUESS (low)
             if (resolved != 0) cursor = resolved;
         }

@@ -26,7 +26,7 @@ extern "C" long long hkDataObject_at_5ad50(void** a1, long long a2, ...);  // 14
 extern "C" char* hkDataObject_ctor_5b100(char* a, char* b);  // 140c5b100
 extern "C" void sub_140c5b180(char* a, ...);
 extern "C" int Reader_ReadObjectReference_6dad0(Struct_140c6d970* a1, char* a2);  // 140c6dad0
-extern "C" unsigned int sub_140c6e5c0(Struct_140c6d970* a1, char* a2, char* a3);
+extern "C" unsigned int Reader_parseAndCreateObject(Struct_140c6d970* a1, char* a2, char* a3);  // 140c6e5c0
 extern "C" int Reader_readIntBlock(Struct_140c6d970* a1, char* a2, char* a3);  // 140c6ebf0
 extern "C" int hkXmlTagfileReader_ReadRealElement(Struct_140c6d970* a1, char* a2, char* a3);  // 140c6f1d0
 extern "C" long long Reader_parseRealVector(char* a1, char* a2, int a3);  // 140c6f370
@@ -42,7 +42,7 @@ extern "C" void sub_140c5aa80(void* a1, int a2);
 extern "C" void hkDataObject_Value_assign_hkReal(void* a1, float a2);  // 140c5aac0
 extern "C" void sub_140c5ab30(void* a1, __int64 a2);
 extern "C" void hkDataObject_Value_assign_const_hkDataObject(void* a1, void* a2);  // 140c5ab70
-extern "C" void sub_140c5b120(void* a1);
+extern "C" void hkDataArray_dtor(void* a1);  // 140c5b120
 extern "C" unsigned int Reader_parseArrayItems(void* a1, unsigned int a2, void* a3);  // 140c6e6b0
 extern "C" unsigned int Reader_parseString(void* a1, void* a2);  // 140c6f410
 extern "C" void* hkXmlStreamParser_getBlockName(void* a1, void* a2);  // 140cc0d30
@@ -78,7 +78,7 @@ extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) *
             } else {
                 result = 1;
             }
-            sub_140c5b120(&v16);
+            hkDataArray_dtor(&v16);
             hkRefPtr_Release(&objectReference);
             return result;
         }
@@ -99,7 +99,7 @@ extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) *
             result = 1;
         else
             result = Reader_popBlock(self);
-        sub_140c5b120(&v21);
+        hkDataArray_dtor(&v21);
         hkRefPtr_Release(&objectReference);
         return result;
     } else {
@@ -137,7 +137,7 @@ extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) *
             return (unsigned int)Reader_ReadObjectReference_6dad0(self, (char*)a3);
         case 9: {
             sub_140c5a8d0((char*)&v20);
-            unsigned int result = sub_140c6e5c0(self, (char*)object->unk18, (char*)&v20);
+            unsigned int result = Reader_parseAndCreateObject(self, (char*)object->unk18, (char*)&v20);
             if (result) {
                 hkRefPtr_Release(&v20);
                 return result;

@@ -23,7 +23,7 @@ struct SkyrimScript___A0xa72c052e__SetMotionTypeFunctor {
     unsigned char _pad_21[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char sub_140a48fd0(void* stream /* src: GUESS (low) */); // sub_140a48fd0
+    SKD_METHOD char Save(void* stream /* src: GUESS (low) */); // sub_140a48fd0
     SKD_METHOD long long RefreshDebugInterface(void** target /* src: GUESS (low) */); // sub_140a490e0
     SKD_METHOD unsigned long long* SetMotionType(unsigned long long* outResult /* src: GUESS (medium) */); // sub_140a517d0
     SKD_METHOD SkyrimScript___A0xa72c052e__SetMotionTypeFunctor* Destruct_140a51950(unsigned int freeSelf /* src: GUESS (medium) */); // sub_140a51950

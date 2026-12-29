@@ -147,7 +147,7 @@ extern "C" long long CachedValues_SaveGame(char* a1, char* buf);  // 140738910
 extern "C" long long ActorPackage_SaveGame(char* a1, char* buf);  // 1406e0680
 extern "C" void AITimer_SaveGame(char* self, char* buf);  // 140736e90
 extern "C" void AITimeStamp_SaveGame(char* self, char* buf);  // 140736f90
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" unsigned InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" void ActiveEffect_SaveActiveEffectList(char* buf, char* a2);  // 1405bc2d0
@@ -218,7 +218,7 @@ inline void F(char* buf, char* form) { BGSSaveGameBuffer_SaveFormID_39b00(buf, f
 inline void writeRefr(char* buf, unsigned h) {
     unsigned handle = h;
     RefPtr r;
-    sub_14018ff80(&handle, &r.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &r.p);
     F(buf, r.p);
 }
 

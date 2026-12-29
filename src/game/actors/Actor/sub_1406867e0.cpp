@@ -92,7 +92,7 @@ extern "C" bool AIProcess_VisitProcedureTree(AIProcess* actor, Actor* arg, char*
 extern "C" bool AIProcess_CheckforNewPackage(long long* self, Actor* a, unsigned char force);  // 1406e8240
 extern "C" unsigned int AIProcess_ComputeLastTimeProcessed(char* a);  // 1406e8370
 extern "C" void AIProcess_SetCurrentPackage(char* self, TESPackage* a, Actor* b);  // 1406e9970
-extern "C" char* sub_1407220d0(AIProcess* self);
+extern "C" char* AIProcess_GetActorPackage(AIProcess* self);  // 1407220d0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* a);  // 1411b6ab0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
@@ -241,7 +241,7 @@ extern "C" void sub_1406867e0(Actor* a1, bool restoreFromSaved /* src: GUESS (lo
     }
 
     if (v8) {
-        PackageProcedureNodeState* v9 = (PackageProcedureNodeState*)sub_1407220d0(a1->currentProcess);
+        PackageProcedureNodeState* v9 = (PackageProcedureNodeState*)AIProcess_GetActorPackage(a1->currentProcess);
         char v10 = v8->packData.packType;
         if (v9 && v10 == 0x12) {
             VisitProceduresInitActorLocation visitor;

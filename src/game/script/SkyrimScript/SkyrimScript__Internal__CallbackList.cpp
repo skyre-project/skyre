@@ -414,7 +414,7 @@ unsigned SkyrimScript__Internal__CallbackList::Flush() {
 }
 
 // sub_1409adfc0  name: SkyrimScript::Internal::CallbackList::Load  // src: LE_MAP (?Load@CallbackList@Internal@SkyrimScript@@QAE_NABUIHandleReaderWriter@BSScript@@ABVBSStorage@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 3.6)
-bool SkyrimScript__Internal__CallbackList::sub_1409adfc0(char* predicate /* src: GUESS (low) */, char* ctx /* src: GUESS (low) */) {
+bool SkyrimScript__Internal__CallbackList::Load(char* predicate /* src: GUESS (low) */, char* ctx /* src: GUESS (low) */) {
     SKD_FN(1409adfc0);
     SkyrimScript__SaveFileHandleReaderWriter* pred = (SkyrimScript__SaveFileHandleReaderWriter*)predicate;  // src: GUESS (medium) [retyped pred -> SkyrimScript__SaveFileHandleReaderWriter: GUESS (confidence: medium), read off the code]
     // sub_1402fedf0 is Stream::WriteStringWithLength; any failure aborts validation.

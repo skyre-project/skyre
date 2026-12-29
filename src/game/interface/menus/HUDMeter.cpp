@@ -20,13 +20,13 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct GFxValue;
 extern "C" float sub_140cf6160_unused_placeholder_never_used(void);
-extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
-extern "C" long long sub_140909030(GFxValue* p, double v);
-extern "C" void GFxValue_ctor_75550(void* p);
-extern "C" void GFxValue_Release(void* p);
+extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" long long GFxValue_SetNumber(GFxValue* p, double v);  // 140909030
+extern "C" void GFxValue_ctor_75550(void* p);  // 140575550
+extern "C" void GFxValue_Release(void* p);  // 140575960
 // 140575960
 namespace {
 struct Arr2 {
@@ -86,7 +86,7 @@ void HUDMeter::SetPercent(char forceRefresh /* src: GUESS (medium) */) {
         this->fillPct = pct;
         if (this->setPctName.data) {
             Guard guard;  // src: GUESS (medium)
-            sub_140909030((GFxValue*)guard.a.v5, this->fillPct);
+            GFxValue_SetNumber((GFxValue*)guard.a.v5, this->fillPct);
             if ((guard.a.v7 & 0x40) != 0) {
                 GFxValue_ObjectInterface_ObjectRelease(guard.a.v6, &guard.a.v6, (int*)guard.a.v8);
                 guard.a.v6 = 0;

@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1408d3c40_base) == 0x1C, "Struct_1408d3c40_base layo
 struct Opaque_1408d3c40_base;
 
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 namespace {
 struct RcObj {
@@ -52,8 +52,8 @@ __forceinline void swapRef(void* slotp, void* nv) {
 
 extern "C" void sub_1408d3c40(Struct_1408d3c40_base* base /* src: GUESS (medium) object base, slots at +0/+8/+0x10 */, BGSLoadGameBuffer* stream /* src: GUESS (medium) input stream for tagged objects */) {
     // Each slot takes a new ref from the stream; the old ref is released by swapRef.
-    swapRef(((Struct_1408d3c40_base_2*)base)->unk00, sub_140855090(stream));
-    swapRef(&base->unk08, sub_140855090(stream));
-    swapRef(&base->unk10, sub_140855090(stream));
+    swapRef(((Struct_1408d3c40_base_2*)base)->unk00, ReadTaggedObject_55090(stream));
+    swapRef(&base->unk08, ReadTaggedObject_55090(stream));
+    swapRef(&base->unk10, ReadTaggedObject_55090(stream));
     AITimer_LoadGame(&base->unk18, stream);
 }

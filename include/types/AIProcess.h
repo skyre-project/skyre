@@ -182,7 +182,7 @@ struct AIProcess {
     SKD_METHOD ActorPackageData* GetRunOncePackageData(); // sub_1407220b0
     SKD_METHOD void SetCharController(volatile long** newRef /* src: GUESS (medium) */);           // sub_140722130
     SKD_METHOD void SetRagdollPenetrationUtil(long long* newRef /* src: GUESS (medium) */); // sub_1407221c0
-    SKD_METHOD NiAVObject* sub_140727440();             // sub_140727440
+    SKD_METHOD NiAVObject* GetHeadNode();             // sub_140727440
     SKD_METHOD void UpdateMiddleLow(Actor* actor);      // sub_1406ec020
     SKD_METHOD void StartNewPackage(Actor* a2 /* src: GUESS (medium) */, TESPackage* package /* src: GUESS (high) */);  // sub_1406fd3e0
     SKD_METHOD unsigned* GetHeadtrackTarget(unsigned* out /* src: GUESS (medium) */); // sub_1406ff050

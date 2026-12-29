@@ -374,7 +374,7 @@ struct Struct_1402e2150_statsRec {
 };
 static_assert(sizeof(Struct_1402e2150_statsRec) == 0x28, "Struct_1402e2150_statsRec layout");
 }
-extern "C" void* sub_140b4b240(hkpEntity* a, void* out);
+extern "C" void* hkpEntity_isActive(hkpEntity* a, void* out);  // 140b4b240
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141828388[];
@@ -400,7 +400,7 @@ bhkCollisionObject* bhkCollisionObject::DeletingDtor(unsigned int a2) {
 
 // sub_1403f9650  name: `anonymous namespace'::ConstrainCartToHorse  // src: LE_MAP (?ConstrainCartToHorse@?A0x4eb6e9a9@@YAXPAVbhkCollisionObject@@0@Z, matched by call graph: the one unmatched caller of a matched callee)
 // Reconstruct sub_1403f9650: create and attach a bhkPrismaticConstraint between two rigid bodies
-void bhkCollisionObject::sub_1403f9650(bhkCollisionObject* ownerB /* src: GUESS (medium) */) {
+void bhkCollisionObject::ConstrainCartToHorse(bhkCollisionObject* ownerB /* src: GUESS (medium) */) {
     SKD_FN(1403f9650);
     if (!this || !ownerB)
         return;
@@ -859,7 +859,7 @@ void bhkCollisionObject::UpdateReferenceStatistics(void* counters__p) {
             if (((char*)this) == (char*)statsRec->unk20)
                 statsRec->unk00 |= 2u;
             hkpEntity* baseForm = (hkpEntity*)match->referencedObject;  // src: GUESS (low)
-            if (baseForm && *(unsigned char*)sub_140b4b240(baseForm, &probe))
+            if (baseForm && *(unsigned char*)hkpEntity_isActive(baseForm, &probe))
                 ++statsRec->unk04;
             else
                 ++statsRec->unk08;

@@ -476,7 +476,7 @@ struct ExtraLitWaterRefs : MMObj {
 };
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" void* Destructible_QDestructibleObjects(void);  // 1401d6d50
-extern "C" bool sub_1401d6fb0(long long* self, int* key);  // 1401d6fb0
+extern "C" bool NiTMapBase_RemoveAt(long long* self, int* key);  // 1401d6fb0
 extern "C" int DAT_14219e55c;
 namespace {
 // Struct_1401d6010_fileArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -839,7 +839,7 @@ struct TagScope_1402e64f0 {
 };
 }
 extern "C" char TESDataHandler_IsFormIDCreated(void* g, unsigned v);  // 1401c3680
-extern "C" char sub_1402410c0(void* p, int a);
+extern "C" char ExtraDataList_HasExtra(void* p, int a);  // 1402410c0
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" char DAT_14331c458[];
 // Opaque_1401d45b0_userData: an object the code only passes on; src: SHAPE (class not known)
@@ -954,7 +954,7 @@ struct Opaque_1402fc9e0_ownerParam;
 struct BSStringPool__Entry;
 extern "C" bool BSString_Assign_9ebc0(char* dest /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */, unsigned int want /* src: GUESS (low) */);  // 14019ebc0
 extern "C" void TESObjectREFR_GetModel(TESObjectREFR* self);  // 1402eeb70
-extern "C" char sub_140549600(NiNode* key /* src: GUESS (low) */, void* altCtx /* src: GUESS (low) */, void* outCtx /* src: GUESS (low) */);
+extern "C" char AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NiNode* key /* src: GUESS (low) */, void* altCtx /* src: GUESS (low) */, void* outCtx /* src: GUESS (low) */);  // 140549600
 namespace {
 struct Guard {
     char* ctx;  // src: GUESS (low)
@@ -2070,7 +2070,7 @@ void TESObjectREFR::EnsureStartingPosition() {
         }
     }
     // extraList sits at 0x70; BaseExtraList::HasExtraData checks it for flag 0xE
-    if (sub_1402410c0(&this->extraList, 0xE) != 0) return;
+    if (ExtraDataList_HasExtra(&this->extraList, 0xE) != 0) return;
     this->SetStartingPosition(NiPoint3_ZERO);
 }
 
@@ -2408,7 +2408,7 @@ unsigned char TESObjectREFR::GetAnimationGraphPath(NiNode* lookupKey /* src: GUE
     unsigned char found = 0;  // src: GUESS (medium)
     if (useAltLookup)
         altCtx = (Opaque_1402fc9e0_ownerParam*)((void* (*)(TESObjectREFR*))TESObjectREFR_GetModel)(this);
-    if (sub_140549600(lookupKey, altCtx, &g.ctx)) {
+    if (AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(lookupKey, altCtx, &g.ctx)) {
         found = 1;
         BSString_Assign_9ebc0(out, g.ctx, 0);
     }

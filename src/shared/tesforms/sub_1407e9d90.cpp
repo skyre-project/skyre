@@ -21,7 +21,7 @@ extern "C" unsigned DAT_1421a4280[];
 extern "C" char DAT_1421a4278[];
 extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
-extern "C" void* sub_14017bdc0(void*, void*);
+extern "C" void* NiPointer_BSHandleRefObject_assign(void*, void*);  // 14017bdc0
 
 namespace {
 struct TableLock {
@@ -59,7 +59,7 @@ extern "C" unsigned* sub_1407e9d90(unsigned* outHandle /* src: GUESS (high) */, 
                     unsigned newWord = (oldWord & 0xFC0FFFFFu) | ((oldWord + 0x100000u) & 0x3F00000u) | 0x4000000u;  // src: GUESS (low)
                     BSPointerHandleManager_5_HandleEntries[freeSlot * 4] = newWord;
                     *outHandle = (newWord & 0x3F00000u) | (unsigned)g_BSPointerHandleManager_GetHandle_int;
-                    ::sub_14017bdc0(&BSPointerHandleManager_5_HandleEntries[freeSlot * 4 + 2], &(((Struct_1407e9d90_a1*)obj)->unk20));
+                    ::NiPointer_BSHandleRefObject_assign(&BSPointerHandleManager_5_HandleEntries[freeSlot * 4 + 2], &(((Struct_1407e9d90_a1*)obj)->unk20));
                     obj->_refCount &= 0x3FFu;
                     obj->_refCount |= ((unsigned)g_BSPointerHandleManager_GetHandle_int << 11) | 0x400u;
                     unsigned nextFree = BSPointerHandleManager_5_HandleEntries[4 * (unsigned)g_BSPointerHandleManager_GetHandle_int] & 0xFFFFFu;  // src: GUESS (medium)

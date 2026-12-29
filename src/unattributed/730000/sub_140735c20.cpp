@@ -59,7 +59,7 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" void ActionInput_ctor(void* self, unsigned int a2, Actor* a3, void* a4, void* a5);  // 1401f3a20
-extern "C" Obj* sub_14023fea0(Obj* self);
+extern "C" Obj* ActionOutput_ctor(Obj* self);  // 14023fea0
 extern "C" char* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" void hkpAllCdPointCollector_dtor_0b390(char* self);  // 14040b390
 extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* p1, void* p2, unsigned int p3);  // 140553580
@@ -157,7 +157,7 @@ struct TESActionData {
 
     __forceinline TESActionData(char* actor, void* target) {
         ActionInput_ctor(&base, 2, (Actor*)actor, target, nullptr);
-        sub_14023fea0(&field28);
+        ActionOutput_ctor(&field28);
         field58 = 0;
         base.vtbl = vtbl_1418058f8;
     }

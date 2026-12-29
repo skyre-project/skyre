@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 extern "C" void* GASStringHash_GetCaseCheck_127d0(void*, void*, bool);  // 140d127d0
 extern "C" void GASStringHash_GASObject_Watchpoint_RemoveCaseCheck(void*, void*, bool);  // 140d13860
-extern "C" void sub_140d115b0(void*);
+extern "C" void GHashSetBase_dtor(void*);  // 140d115b0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" char sub_140d14870(GASObject* self, GASStringContext* stringContext, GASString* prop) {
@@ -21,7 +21,7 @@ extern "C" char sub_140d14870(GASObject* self, GASStringContext* stringContext, 
     void* f = *reloadedMembers;
     if (!f || !*(void**)f) {
         if (reloadedMembers) {
-            sub_140d115b0(reloadedMembers);
+            GHashSetBase_dtor(reloadedMembers);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, reloadedMembers);
         }
         self->Members = 0;

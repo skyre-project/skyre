@@ -40,7 +40,7 @@ struct UIMessageQueue;
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* self, void* src, int type, IUIMessageData* data);  // 1401b47f0
-extern "C" void* sub_1409acff0(unsigned char c);
+extern "C" void* JournalMenu_ToggleOpenJournal(unsigned char c);  // 1409acff0
 
 namespace {
 struct Ev {
@@ -88,7 +88,7 @@ extern "C" Struct_140352f10* sub_14095f9d0(Struct_14095f9d0_self* self /* src: G
         if (g_pUIMessageQueue)
             return (Struct_140352f10*)(((long long (*)(char*, void*, int, void*))UIMessageQueue_AddMessage)(g_pUIMessageQueue, &g_pInterfaceStrings->journalMenu, 2, nullptr));
     } else {
-        return (Struct_140352f10*)sub_1409acff0(1);
+        return (Struct_140352f10*)JournalMenu_ToggleOpenJournal(1);
     }
     return (Struct_140352f10*)((long long)ok);
 }

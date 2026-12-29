@@ -23,7 +23,7 @@ struct Val {
 };
 }
 
-extern "C" double sub_140d0b210();
+extern "C" double GASNumberUtil_NaN();  // 140d0b210
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" char* GASFnCall_Arg(void* a1, unsigned int idx);  // 140d0c7f0
@@ -69,8 +69,8 @@ extern "C" void sub_140da7200(GASFnCall* a1) {
     GASVal rect[4];
     if (!ptObj) {
         GASRectangleObject_GetProperties_a8f10(obj, (char*)(Struct_140db5180**)&env->StringContext_pContext, (char*)rect);
-        rect[0].SetNumber(sub_140d0b210());
-        rect[1].SetNumber(sub_140d0b210());
+        rect[0].SetNumber(GASNumberUtil_NaN());
+        rect[1].SetNumber(GASNumberUtil_NaN());
         GASRectangleObject_SetProperties_a9970(obj, (void**)&a1->Env->StringContext_pContext, (char*)rect);
         return;
     }
@@ -82,8 +82,8 @@ extern "C" void sub_140da7200(GASFnCall* a1) {
     if (objType != 0x10 &&
         (pt[0].v.type == 0 || pt[0].v.type == 0xA || pt[1].v.type == 0 || pt[1].v.type == 0xA)) {
         GASRectangleObject_GetProperties_a8f10(obj, (char*)&a1->Env->StringContext_pContext, (char*)rect);
-        rect[0].SetNumber(sub_140d0b210());
-        rect[1].SetNumber(sub_140d0b210());
+        rect[0].SetNumber(GASNumberUtil_NaN());
+        rect[1].SetNumber(GASNumberUtil_NaN());
         GASRectangleObject_SetProperties_a9970(obj, (void**)&a1->Env->StringContext_pContext, (char*)rect);
         return;
     }

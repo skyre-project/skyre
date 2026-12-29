@@ -55,7 +55,7 @@ extern "C" char DAT_143258b58[];
 extern "C" UISaveLoadManager* DAT_1431e0140;  // class: UISaveLoadManager (te: heap scan)
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" void PostUIMessage(void* p, int edx, int r8);  // 14116ec00
-extern "C" void sub_1406309a0(void* self, void* a2) throw(...);
+extern "C" void BSTEventSource_UnregisterSink_309a0(void* self, void* a2) throw(...);  // 1406309a0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p) throw(...);  // 140cf6890
 extern "C" void BSFixedString_Release(char** str) throw(...);  // 140eb1100
 extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void** a1) throw(...);  // 14116f430
@@ -111,7 +111,7 @@ struct SinkObj : BaseSinks {
         vtbl0 = UISaveLoadManager_vftable;
         vtbl8 = UISaveLoadManager_vftable_BSTEventSink;
         char* mgr = (char*)BSWin32SaveDataSystemUtility::GetSingleton();
-        sub_1406309a0((char*)&((BSWin32SaveDataSystemUtility*)mgr)->sinks.data, this);
+        BSTEventSource_UnregisterSink_309a0((char*)&((BSWin32SaveDataSystemUtility*)mgr)->sinks.data, this);
     }
 };
 }

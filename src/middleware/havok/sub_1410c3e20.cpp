@@ -88,7 +88,7 @@ extern "C" hkpConvexVerticesShape* sub_1410c3e20(
     arr1.size = 0;
     arr1.capacityAndFlags = 0x80000000;
 
-    a1->sub_140c3abd0((char*)&arr1);
+    a1->getOriginalVertices((char*)&arr1);
     if (arr1.size < 4) {
         hkErrStream_ctor(stream.data, msgBuf, 0x200);
         hkOstream_write_char_const(stream.data, "Shape shrinker does not support convex hull dimemsion less than 3");
@@ -199,19 +199,19 @@ extern "C" hkpConvexVerticesShape* sub_1410c3e20(
     HkArray* origPlanes = (HkArray*)hkpConvexVerticesShape_GetPlaneEquationsAddress((char*)a1);
     hkpConvexVerticesConnectivity* geom = shrunkShape->connectivity;
     if (origPlanes->size >= geom->numVerticesPerFace.size) {
-        shrunkShape->sub_140c3aca0((char*)origPlanes);
+        shrunkShape->setPlaneEquations((char*)origPlanes);
     } else {
         HkArray* arr2 = (HkArray*)&stream;
         arr2->data = nullptr;
         arr2->size = 0;
         arr2->capacityAndFlags = 0x80000000;
-        shrunkShape->sub_140c3abd0((char*)arr2);
+        shrunkShape->getOriginalVertices((char*)arr2);
 
         arr1.data = nullptr;
         arr1.size = 0;
         arr1.capacityAndFlags = 0x80000000;
         sub_1410c4340(shrunkShape->connectivity, arr2, shrunkShape->radius, &arr1);
-        shrunkShape->sub_140c3aca0((char*)&arr1);
+        shrunkShape->setPlaneEquations((char*)&arr1);
 
         freeHkArray(arr1, &hkContainerHeapAllocator_s_alloc);
         arr1.data = nullptr;

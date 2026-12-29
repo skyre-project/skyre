@@ -13,7 +13,7 @@ struct Struct_140d85910_self {
 static_assert(sizeof(Struct_140d85910_self) == 0xB0, "Struct_140d85910_self layout");
 }
 extern "C" void* GASObject_Finalize_GC(void*);  // 140d125c0
-extern "C" void sub_140d854c0(void*);
+extern "C" void GHashSetBase_dtor_854c0(void*);  // 140d854c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* sub_140d85910(Struct_140d85910_self* self) {
     void** unkA8 = (void**)self->unkA8;
@@ -21,6 +21,6 @@ extern "C" void* sub_140d85910(Struct_140d85910_self* self) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *unkA8);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unkA8);
     }
-    sub_140d854c0(&self->unk68);
+    GHashSetBase_dtor_854c0(&self->unk68);
     return GASObject_Finalize_GC(self);
 }

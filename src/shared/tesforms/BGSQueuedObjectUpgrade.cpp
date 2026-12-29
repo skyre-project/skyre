@@ -148,7 +148,7 @@ struct BGSQueuedObjectUpgrade_14051ae70 : Base {
 }
 extern "C" char* DAT_1431eeb80;
 extern "C" void BGSDistantObjectBlock_Attach(char* a1);  // 140505710
-extern "C" void sub_140509820(char* base, char* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push(char* base, char* val, unsigned int param3);  // 140509820
 extern "C" void BGSTerrainNode_UnloadData(char* a1, unsigned int a2);  // 1405186a0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
@@ -234,7 +234,7 @@ char* BGSQueuedObjectUpgrade::Apply() {
                         if (observed == 0x30000001u) {
                             observed = _InterlockedCompareExchange((volatile long*)&oldRef->unk0C, 0x40000000, 0x30000001);
                             if (observed == 0x30000001u) {
-                                sub_140509820((char*)&manager->unk1F8, (char*)oldRef, manager->unk228 + 1);
+                                BSResource_EntryQueue_Push((char*)&manager->unk1F8, (char*)oldRef, manager->unk228 + 1);
                                 break;
                             }
                         } else {
@@ -280,7 +280,7 @@ void BGSQueuedObjectUpgrade::ReleaseReferences() {
                 }
                 refCount = _InterlockedCompareExchange((long volatile*)&refObj->unk0C, 0x40000000, 0x30000001);
             } while (refCount != 0x30000001);
-            sub_140509820((char*)&manager->unk1F8, (char*)refObj, manager->unk228 + 1);
+            BSResource_EntryQueue_Push((char*)&manager->unk1F8, (char*)refObj, manager->unk228 + 1);
         }
     label7:
         ++slot;

@@ -22,8 +22,8 @@
 #include "global_names.h"  // global names
 // Opaque_140559c60_h: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140559c60_h;
-extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();
-extern "C" float* BSAudioManager_GetListenerPosition(void*);
+extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
+extern "C" float* BSAudioManager_GetListenerPosition(void*);  // 140cccf30
 namespace {
 // Struct_1405596c0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405596c0_entry_2 {
@@ -40,16 +40,16 @@ struct Struct_1405596c0_entry {
 };
 static_assert(sizeof(Struct_1405596c0_entry) == 0x18, "Struct_1405596c0_entry layout");
 }
-extern "C" void BSTScatterTableKernel_NoOpFunctor_c8150(void*, void*);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_c8150(void*, void*);  // 1401c8150
 extern "C" void* DAT_143204888;
 extern "C" void* DAT_1420b3c80;
 extern "C" unsigned DAT_1420b3c64;
 extern "C" unsigned DAT_1420b3c68;
 extern "C" unsigned DAT_1420b3c6c;
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);
-extern "C" long long sub_140559d00(TESForm* p, long long a2);
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
+extern "C" long long FormToSoundDescriptor_BGSSoundDescriptorForm(TESForm* p, long long a2);  // 140559d00
 struct Opaque_140559790_extra;
-extern "C" TESForm* BGSAudio_FindSoundForm(Struct_1401bb0c0* p);
+extern "C" TESForm* BGSAudio_FindSoundForm(Struct_1401bb0c0* p);  // 140559b30
 struct BSAudioManager;
 struct BSISoundDescriptor;
 struct NiAVObject;
@@ -58,15 +58,15 @@ struct Rec {
     char flag;
     int n;
 };
-extern "C" bool BSAudioManager_GetSoundHandle(BSAudioManager* q, void* out, const BSISoundDescriptor* obj, unsigned int flags);
-extern "C" bool BSSoundHandle_SetPosition_c99c0(void* p, float x, float y, float z);
-extern "C" void BSSoundHandle_SetObjectToFollow(void* p, NiAVObject* q);
-extern "C" bool BSSoundHandle_Play(void* p);
+extern "C" bool BSAudioManager_GetSoundHandle(BSAudioManager* q, void* out, const BSISoundDescriptor* obj, unsigned int flags);  // 140ccb320
+extern "C" bool BSSoundHandle_SetPosition_c99c0(void* p, float x, float y, float z);  // 140cc99c0
+extern "C" void BSSoundHandle_SetObjectToFollow(void* p, NiAVObject* q);  // 140cc9bb0
+extern "C" bool BSSoundHandle_Play(void* p);  // 140cc95d0
 // Opaque_140559970_audioManager: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140559970_audioManager;
-extern "C" void BSAudioManager_GetSoundHandleByFile(BSAudioManager*, void*, void*, int, int, void*);
-extern "C" char* BSResource_PrepareName(void* dst, unsigned long long size, const char* a, const void* b);
-extern "C" void* BSResource_ID_ctor(void* self, const void* arg);
+extern "C" void BSAudioManager_GetSoundHandleByFile(BSAudioManager*, void*, void*, int, int, void*);  // 140ccb170
+extern "C" char* BSResource_PrepareName(void* dst, unsigned long long size, const char* a, const void* b);  // 140ecdeb0
+extern "C" void* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
 struct TESForm;
 namespace {
 // Struct_140559a10_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -77,8 +77,8 @@ struct Struct_140559a10_ref {
 static_assert(sizeof(Struct_140559a10_ref) == 0x38, "Struct_140559a10_ref layout");
 }
 extern "C" char DAT_1420b3c60[];
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* name, int a);
-extern "C" bool BSTHashMap_Insert_e73b0(void* map, void* key, void* val, void* out);
+extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* name, int a);  // 140ce2240
+extern "C" bool BSTHashMap_Insert_e73b0(void* map, void* key, void* val, void* out);  // 1401e73b0
 namespace {
 // Struct_140559b30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140559b30_node {
@@ -89,7 +89,7 @@ struct Struct_140559b30_node {
 };
 static_assert(sizeof(Struct_140559b30_node) == 0x18, "Struct_140559b30_node layout");
 }
-extern "C" void BSCRC32_CRC_4Bytes(unsigned*, int);
+extern "C" void BSCRC32_CRC_4Bytes(unsigned*, int);  // 140ce2570
 extern "C" char* DAT_1420b3c70;
 
 // sub_140559c60  name: BGSAudio::SoundDistanceTest  // src: LE_MAP (?SoundDistanceTest@BGSAudio@@YA_NQBVBGSSoundDescriptorForm@@ABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 6.7)
@@ -145,7 +145,7 @@ void BGSAudio::KillSDM() {
 long long BGSAudio::ResolveSoundID(unsigned int formID /* src: GUESS (medium) */, void** context /* src: GUESS (low) */) {
     SKD_FN(140559760);
     TESForm* form = TESForm_GetFormByNumericID(formID);  // src: GUESS (medium)
-    return sub_140559d00(form, (long long)context);
+    return FormToSoundDescriptor_BGSSoundDescriptorForm(form, (long long)context);
 }
 
 // sub_140559790  name: BGSAudio::ResolveSoundName  // src: FO4_PDB (order: between 140559570 and 1405598c0; same size, bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 30, here 30)
@@ -155,7 +155,7 @@ void* BGSAudio::ResolveSoundName(Struct_1401bb0c0* source /* src: GUESS (low) */
     SKD_FN(140559790);
     Opaque_140559790_extra* extra /* src: GUESS (low) */ = (Opaque_140559790_extra*)extra__p;
     TESForm* converted = BGSAudio_FindSoundForm(source);  // src: GUESS (low)
-    return ((void* (*)(TESForm* a, void* b))sub_140559d00)(converted, extra);
+    return ((void* (*)(TESForm* a, void* b))FormToSoundDescriptor_BGSSoundDescriptorForm)(converted, extra);
 }
 
 // sub_1405598c0  name: BGSAudio::PlayOneShot  // src: LE_MAP (?PlayOneShot@BGSAudio@@YAXPBVBGSSoundDescriptorForm@@IPBVNiPoint3@@PAVNiAVObject@@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

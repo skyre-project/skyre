@@ -113,15 +113,15 @@ struct BSStr {
 };
 struct MemoryManager;
 struct VObj;
-extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);
-extern "C" void ItemCard_SetForm(void* a1, void* a2);
-extern "C" void ItemCard_ExpandSurvivalTags(void* a1);
-extern "C" long long MagicItemList_GetSelectedItem(void* a1);
-extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);
-extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);
-extern "C" void GFxMovieView_CreateString(GFxMovieView* a1, void* a2, const char* a3);
-extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* a1, void* a2);
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" void ItemCard_SetForm(void* a1, void* a2);  // 140948740
+extern "C" void ItemCard_ExpandSurvivalTags(void* a1);  // 140949980
+extern "C" long long MagicItemList_GetSelectedItem(void* a1);  // 140956c10
+extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
+extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350
+extern "C" void GFxMovieView_CreateString(GFxMovieView* a1, void* a2, const char* a3);  // 14116f100
+extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* a1, void* a2);  // 14117a8a0
 extern "C" void* vtbl_14196f5d8[];
 extern "C" char str_141b58020[];
 extern "C" MemoryManager DAT_14369a810;
@@ -228,8 +228,8 @@ struct Struct_140953660_typeData {
 };
 static_assert(sizeof(Struct_140953660_typeData) == 0x1B, "Struct_140953660_typeData layout");
 }
-extern "C" char* MagicSystem_GetCannotCastString(int v);
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);
+extern "C" char* MagicSystem_GetCannotCastString(int v);  // 1401537e0
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" char DAT_141b58f80[];
 extern "C" char* DAT_1420bb238;
 struct TESObjectREFR;
@@ -264,12 +264,12 @@ static_assert(sizeof(Struct_140953800_effect) == 0x18, "Struct_140953800_effect 
 namespace {
 }
 extern "C" float DAT_1417e2820;
-extern "C" int TESShout_GetHighestVariation(TESShout* self);
-extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);
+extern "C" int TESShout_GetHighestVariation(TESShout* self);  // 140387e20
+extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" long long sub_14073e720();
-extern "C" void TESForm_SetUnlockedFlag(void* obj, bool b);
+extern "C" void TESForm_SetUnlockedFlag(void* obj, bool b);  // 1401e6190
 extern "C" long long sub_14073e690(char a1);
-extern "C" long long MagicItemList_Update_Impl(void* a, TESObjectREFR* b);
+extern "C" long long MagicItemList_Update_Impl(void* a, TESObjectREFR* b);  // 140956ef0
 // 1415a7fc4
 namespace {
 // FxResponseArgs<0> as retail lays it out on the stack (rsp+38h): vtable +0, GFxValue[1] +8, count +0x20.
@@ -294,11 +294,11 @@ struct SpellItem;
 struct PlayerCharacter;
 namespace {
 }
-extern "C" unsigned int MagicFavoriteEntry_GetFilterFlag(MagicFavoriteEntry* arg);
+extern "C" unsigned int MagicFavoriteEntry_GetFilterFlag(MagicFavoriteEntry* arg);  // 140956d10
 extern "C" bool sub_140951230(MagicFavorites* a, SpellItem* b);
-extern "C" void MagicFavorites_RemoveFavorite(void* a, unsigned long long b);
-extern "C" void sub_140951050(void* a, void* b);
-extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);
+extern "C" void MagicFavorites_RemoveFavorite(void* a, unsigned long long b);  // 140951150
+extern "C" void SortedFormSet_AddSpellOrScroll_51050(void* a, void* b);  // 140951050
+extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
 extern "C" char DAT_141971bc8[];
 extern "C" void* DAT_143223e50;
 namespace {
@@ -343,7 +343,7 @@ struct Struct_1409536f0_ownerRecord {
 static_assert(sizeof(Struct_1409536f0_ownerRecord) == 0x1B, "Struct_1409536f0_ownerRecord layout");
 }
 extern "C" unsigned int sub_1406d9250(void* a);
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
 extern "C" char* DAT_1420af008;
 extern "C" char* DAT_1420af020;
 extern "C" char* DAT_1420abc78;
@@ -598,7 +598,7 @@ void MagicMenu::ToggleFavorite() {
                 if (sub_140951230((MagicFavorites*)g_pMagicFavorites, form))
                     MagicFavorites_RemoveFavorite(g_pMagicFavorites, (unsigned long long)form);
                 else
-                    sub_140951050(g_pMagicFavorites, form);
+                    SortedFormSet_AddSpellOrScroll_51050(g_pMagicFavorites, form);
                 UIUtils_PlayMenuSound_920a0(str_UIFavorite);
                 MagicItemList_Update_Impl(self->itemList, (TESObjectREFR*)g_pPlayer);
             }

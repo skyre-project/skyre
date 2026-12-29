@@ -25,7 +25,7 @@ extern "C" DWORD DAT_14325a844;
 extern "C" float DAT_141b5bde4;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" hkaMirroredSkeleton* hkaMirroredSkeleton_ctor(void* a1, void* a2);  // 140bfbdd0
-extern "C" long long sub_140bfc170(void* a1, void* a2, float a3);
+extern "C" long long hkaMirroredSkeleton_setAllBoneInvariantsFromReferencePose(void* a1, void* a2, float a3);  // 140bfc170
 extern "C" void hkaMirroredSkeleton_setBonePairMap(char* a, char* b, char* c);  // 140bfc6e0
 extern "C" void* sub_140affeb0(hkbCharacterSetup* self) {
     if (self->mirroredSkeleton) return self->mirroredSkeleton;
@@ -44,6 +44,6 @@ extern "C" void* sub_140affeb0(hkbCharacterSetup* self) {
     hkaMirroredSkeleton_setBonePairMap(v6, (char*)v3->bonePairMap.data, (char*)(uintptr_t)*(unsigned int*)&v3->bonePairMap.size);
     hkaSkeleton* v9 = (hkaSkeleton*)self->mirroredSkeleton;
     __m128i v11 = (*(const __m128i*)&v3->mirrorAxis.x);
-    sub_140bfc170(v9, &v11, kFloat_0p1);
+    hkaMirroredSkeleton_setAllBoneInvariantsFromReferencePose(v9, &v11, kFloat_0p1);
     return self->mirroredSkeleton;
 }

@@ -10,7 +10,7 @@
 namespace {
 }
 struct PlayerCharacter;
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" PlayerCharacter* DAT_143230778;
 namespace {
 struct RefRelease {
@@ -34,7 +34,7 @@ char DisguiseEffect__InitiatePlayerDetectionFunctor::sub_1405c62e0(unsigned* han
     RefRelease release;  // src: GUESS (medium) (scope guard for the ref)
     release.refBlock = 0;
     TESObjectREFR* handleRef = 0;  // src: GUESS (medium) (out-param of sub_14018ff80)
-    sub_14018ff80(handle, &handleRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &handleRef);
     Actor* ref = (Actor*)handleRef;  // src: GUESS (medium) (smart pointer result)
     release.refBlock = (char*)ref;
     // If the vfunc at +0x4c8 reports failure, run the fallback with the owner's field.

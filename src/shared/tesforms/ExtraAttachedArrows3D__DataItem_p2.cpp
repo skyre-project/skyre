@@ -49,8 +49,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 extern "C" void BSModelDB_Demand_c92c0(long long, void*, void*);  // 140fc92c0
 extern "C" char TESObjectREFR_HasAddonFlags(long long);  // 1402e63b0
 extern "C" void TESObjectREFR_DetachAddonNodes(long long);  // 1402e6190
-extern "C" void sub_14104ca70(long long, int, int);
-extern "C" void sub_140404ff0(long long);
+extern "C" void bhkWorld_RemoveObjects(long long, int, int);  // 14104ca70
+extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(long long);  // 140404ff0
 extern "C" long long GetCollisionObjectByIndexInSceneGraph(NiNode*, unsigned, int, int, int);  // 140223d90
 extern "C" void ExtraAttachedArrows3D_DataItem_Release(Struct_14018adb0*);  // 14018ff30
 extern "C" void NiAVObject_Update(long long, void*);  // 140ee0930
@@ -127,8 +127,8 @@ void ExtraAttachedArrows3D__DataItem::FinishLoadGame(NiNode* manager /* src: GUE
             node = (NiNode*)(*(long long (**)(long long))(*(long long*)self->arrow3D + 0x18))((long long)self->arrow3D);
             TESObjectREFR_DetachAddonNodes((long long)node);
         }
-        sub_14104ca70((long long)self->arrow3D, 1, 0);
-        sub_140404ff0((long long)self->arrow3D);
+        bhkWorld_RemoveObjects((long long)self->arrow3D, 1, 0);
+        TESHavokUtilities_RemoveHavokFromSceneGraph((long long)self->arrow3D);
         Struct_14018adb0_lookupRes* lookupRes = (Struct_14018adb0_lookupRes*)GetCollisionObjectByIndexInSceneGraph(manager, packedKey & 0xffff, 1, 1, 1);  // src: GUESS (low) (lookup in manager)
         long long* target;  // src: GUESS (low) (object to re-home projectile into)
         if (lookupRes == 0 || lookupRes->unk10 == nullptr ||

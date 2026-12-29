@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140d95950_r) == 0x10, "Struct_140d95950_r layout");
 }
 
 extern "C" void* sub_140d92710(void* arr, void* out, long long idx);
-extern "C" int sub_140cfc470(unsigned short id);
+extern "C" int G_towupper(unsigned short id);  // 140cfc470
 extern "C" int G_towlower(unsigned short id);  // 140cfc3e0
 extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(void* out, void* src, size_t n);  // 140d65850
 extern "C" void GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
@@ -98,7 +98,7 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* a1, int a2, int a3) {
             Struct_140d95950_r* r = (Struct_140d95950_r*)sub_140d92710(arr, &v20, rsi);
             long long idx = r->unk08;
             if (idx < 0 || (unsigned long long)idx >= r->unk00->unk08) {
-                int e = sub_140cfc470(rsi);
+                int e = G_towupper(rsi);
                 int f = G_towlower(rsi);
                 if ((int)rsi != e) f = e;
                 rsi = f;

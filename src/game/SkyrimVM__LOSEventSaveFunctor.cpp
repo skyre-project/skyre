@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1409e71b0_entry) == 0x8, "Struct_1409e71b0_entry lay
 }
 namespace {
 }
-extern "C" bool sub_1409cf9b0(BSStorage* a, unsigned int b);
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* a, unsigned int b);  // 1409cf9b0
 extern "C" int BSStorage_Write_unsigned_char(void* a, unsigned char b);  // 1409ebe00
 
 // sub_1409e71b0  name: SkyrimVM::LOSEventSaveFunctor::operator()  // src: LE_MAP (??RLOSEventSaveFunctor@SkyrimVM@@QAE?AW4ForEachResult@BSContainer@@ABV?$BSTSmartPointer@VLOSEventData@SkyrimVM@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 4.0)
@@ -43,10 +43,10 @@ bool SkyrimVM__LOSEventSaveFunctor::sub_1409e71b0(void* entry__p) {
         bool valid = (*(bool (**)(void*, void*, void*))(*(char**)owner + 0x10))(  // src: GUESS (low)
             owner, state->saveStream, entry->unk00->unk08);
         state->succeeded = valid;
-        if (valid && sub_1409cf9b0((SaveStorageWrapper*)(state->saveStream), entry->unk00->unk10)) {
+        if (valid && GameScript_WriteFormIDToSave((SaveStorageWrapper*)(state->saveStream), entry->unk00->unk10)) {
             SaveStorageWrapper* target = (SaveStorageWrapper*)state->saveStream;  // src: GUESS (medium)
             state->succeeded = true;
-            if (sub_1409cf9b0(target, entry->unk00->unk14)) {
+            if (GameScript_WriteFormIDToSave(target, entry->unk00->unk14)) {
                 Opaque_1409e71b0_target2* target2 = (Opaque_1409e71b0_target2*)state->saveStream;  // src: GUESS (medium)
                 state->succeeded = true;
                 if (!BSStorage_Write_unsigned_char(target2, entry->unk00->unk18)) {

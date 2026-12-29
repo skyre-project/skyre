@@ -185,10 +185,10 @@ extern "C" void sub_140d5f4b0(char* a);
 extern "C" void GArrayDataBase_GFxMovieRoot_LevelInfo_Resize(char* self, unsigned long long n);  // 140d50df0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
-extern "C" long long sub_140d45370(long long* a1);
+extern "C" long long GHashSetBase_Clear_45370(long long* a1);  // 140d45370
 extern "C" long long GArrayDataCC_dtor(void** a1);  // 140d1c780
 extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
-extern "C" long long sub_140d3f290(long long* a1);
+extern "C" long long GHashSetBase_dtor_3f290(long long* a1);  // 140d3f290
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long GASGlobalContext_PreClean(char* a1, char a2);  // 140d2c950
 extern "C" void GFxMovieRoot_ActionQueueType_AddToFreeList(char* a1, char* a2);  // 140d42df0
@@ -355,7 +355,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
             } while (idx <= m);
         }
     }
-    sub_140d45370((long long*)&a1->StickyVariables);
+    GHashSetBase_Clear_45370((long long*)&a1->StickyVariables);
 
     Struct_140d3e830* o = (Struct_140d3e830*)a1->pRetValHolder;
     if (o) {
@@ -410,7 +410,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
     *(long long*)&((GVClass_141a28d10*)(*pRoot))->unk518 = 0;
     char* t24d0 = (char*)a1->pInvokeAliases;
     if (t24d0) {
-        sub_140d3f290((long long*)t24d0);
+        GHashSetBase_dtor_3f290((long long*)t24d0);
         HFree(t24d0);
     }
 

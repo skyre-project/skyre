@@ -29,7 +29,7 @@ extern "C" long long hkpGravityGun_moveGrabbedBodies(char* a1, float a2, char* a
 struct Opaque_140ba7830_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140ba7830(hkpGravityGun* self, float timeStep, Opaque_140ba7830_a3* world, Struct_140ba7830_a4* body, Struct_140ba7830_a5* viewTransform, char fire, char fireRmb) {
     if (fire) {
-        self->sub_140ba7e70(viewTransform, body, world);
+        self->gravityGunPush(viewTransform, body, world);
         __m128 bodyPosition = *(__m128*)&body->unk1A0;
         int i = 0;
         if (self->listeners.size > 0) {
@@ -56,7 +56,7 @@ extern "C" long long sub_140ba7830(hkpGravityGun* self, float timeStep, Opaque_1
                 } while (i < self->listeners.size);
             }
         } else {
-            self->sub_140ba7db0(viewTransform, body, world);
+            self->gravityGunPull(viewTransform, body, world);
             int i = 0;
             __m128 bodyPosition = *(__m128*)&body->unk1A0;
             __m128 secondVector = *(__m128*)&viewTransform->unk30;

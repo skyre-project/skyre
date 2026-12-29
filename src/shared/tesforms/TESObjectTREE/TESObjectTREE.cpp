@@ -56,7 +56,7 @@ struct ScrapBuf {
 };
 }
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
-extern "C" void sub_1401ee500(char* a, TESObjectTREE* b);
+extern "C" void TESProduceForm_InitComponent(char* a, TESObjectTREE* b);  // 1401ee500
 extern "C" char TESProduceForm_HandleActivate(void* a, void* b, void* c);  // 1401ee5b0
 extern "C" void* DAT_1420aecf0;
 extern "C" void* DAT_1420ad268;
@@ -194,7 +194,7 @@ unsigned int TESObjectTREE::InitItemImpl_140288260() {
     unsigned int flags = this->formFlags;  // src: GUESS (medium)
     if (!(flags & 8)) {
         // Bit 3 clear: run the produce-form init, then the common init path.
-        ::sub_1401ee500((char*)&(*(void**)&static_cast<TESProduceForm&>(*this)), this);
+        ::TESProduceForm_InitComponent((char*)&(*(void**)&static_cast<TESProduceForm&>(*this)), this);
         return TESForm_SetInitialized((char*)this, (char*)1);
     }
     return flags >> 3;

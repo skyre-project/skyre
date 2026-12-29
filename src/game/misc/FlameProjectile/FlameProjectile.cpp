@@ -147,7 +147,7 @@ static_assert(sizeof(Struct_1407ea750_pick) == 0xC8, "Struct_1407ea750_pick layo
 }
 extern "C" char vtbl_14193f360[], vtbl_14193f978[], vtbl_14193f990[], vtbl_14193f9a8[];
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);  // 1401d6580
-extern "C" float FlameProjectile_FindFlameConeAngle(void* self);  // 1407eaff0
+extern "C" float FlameProjectile_FindFlameConeAngle(void* self /* src: GUESS (high) */);  // 1407eaff0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
 extern "C" unsigned BGSProjectile_GetCollisionLayer(void* a1);  // 1402660b0
@@ -312,7 +312,6 @@ static_assert(sizeof(Struct_1407eaff0_entry) == 0x48, "Struct_1407eaff0_entry la
 }
 extern "C" char DAT_14331f190[];
 extern "C" char DAT_14331f1a0[];
-extern "C" float sub_1407eaff0(Struct_1407eaff0_self* self /* src: GUESS (high) */);
 struct Projectile;
 struct TESObjectREFR;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
@@ -672,7 +671,7 @@ L19:
     childIdx = 0;
     // Recurse into each child and keep the running maximum.
     do {
-        float childValue = sub_1407eaff0((Struct_1407eaff0_self*)(*(char**)((char*)childOwner->unk118 + 8 * childIdx)));  // src: GUESS (medium)
+        float childValue = FlameProjectile_FindFlameConeAngle((Struct_1407eaff0_self*)(*(char**)((char*)childOwner->unk118 + 8 * childIdx)));  // src: GUESS (medium)
         result = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(childValue), _mm_set_ss(maxValue)));
         childIdx++;
         maxValue = result;

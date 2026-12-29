@@ -134,7 +134,7 @@ struct RefPtr {  // NiPointer<TESObjectREFR>: BSHandleRefObject at +0x20, count 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float DAT_1420a0280;
 extern "C" float TESObjectREFR_GetRadius(char* self);  // 1402ffd70
-extern "C" void* sub_140448940(char** slot /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */);
+extern "C" void* BGSAIWorldLocationRefRadius_Allocate(char** slot /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */);  // 140448940
 namespace {
 struct TagScope {
     unsigned old;
@@ -380,7 +380,7 @@ void* BGSPackageDataObjectList::AllocateLocation(void** handleSlot /* src: GUESS
             }
         }
         Opaque_140451ba0_dest* dest = (Opaque_140451ba0_dest*)(cur ? &found.p : &keepAlive.p);  // src: GUESS (low)
-        result = (BGSAIWorldLocationRefRadius*)sub_140448940((char**)dest, scale);
+        result = (BGSAIWorldLocationRefRadius*)BGSAIWorldLocationRefRadius_Allocate((char**)dest, scale);
     }
     return result;
 }

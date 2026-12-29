@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1402f81a0_this) == 0x18, "Struct_1402f81a0_this layo
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
-extern "C" void sub_141047f70(bhkRefObject* self, NiAVObject* target, int id);
+extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
 extern "C" char DAT_1418290b8[];
 
 // sub_140156400  name: BSExtraData::~BSExtraData  // src: COMMONLIB (vtable slot 0x0: virtual ~BSExtraData() = default)
@@ -37,7 +37,7 @@ void** BSExtraData::Destruct_1402f81a0() {
     (*(void**)this) = HavokLink_vftable;
     bhkRefObject* ref = (bhkRefObject*)*(char**)&((Struct_1402f81a0_this*)this)->unk10;  // src: GUESS (low)
     if (ref) {
-        sub_141047f70(ref, 0, 0);
+        bhkWorldObject_SetAVObject(ref, 0, 0);
         NiRefObject* refCount = (NiRefObject*)*(volatile long**)&((Struct_1402f81a0_this*)this)->unk10;  // src: GUESS (medium)
         if (refCount) {
             ((Struct_1402f81a0_this*)this)->unk10 = 0;

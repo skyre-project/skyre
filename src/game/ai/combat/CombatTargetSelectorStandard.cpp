@@ -32,7 +32,7 @@ extern "C" char vtbl_141955910[];
 extern "C" char vtbl_141955950[];
 extern "C" volatile long DAT_14331c620;
 extern "C" void CombatController_AddTargetSelector(void* owner, CombatTargetSelector* self);  // 140561900
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool CombatGroup_CheckTargetValid(void* a, void* b);  // 14081cce0
 extern "C" void CombatTargetSelectorStandard_FindBestTarget(char* self, unsigned* out);  // 1408622e0
 extern "C" float DAT_14324430c;
@@ -79,7 +79,7 @@ extern "C" void sub_140561970(void*, void*) throw(...);
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*) throw(...);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_141955910[];
-extern "C" unsigned char CombatUtilities_CheckEncounterZoneBoundary(void* a, long long b);
+extern "C" unsigned char CombatUtilities_CheckEncounterZoneBoundary(void* a, long long b);  // 14086ac60
 extern "C" char DAT_1420b9d80;
 // Opaque_140863330_tlsBlock: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140863330_tlsBlock;
@@ -95,9 +95,9 @@ static_assert(sizeof(Struct_140863330_threadBase) == 0x2A10, "Struct_140863330_t
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254b8c;
 extern "C" unsigned DAT_143254b88;
-extern "C" unsigned int BSCRC32_Hash(const char* s);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140861fc0  name: CombatTargetSelectorStandard::CombatTargetSelectorStandard  // src: FO4_PDB (CombatTargetSelectorStandard::CombatTargetSelectorStandard, vtref sim 0.70)
 // sub_140861fc0 -- CombatTargetSelectorStandard constructor (inlined base ctors): NiRefObject part bumps
@@ -125,7 +125,7 @@ unsigned* CombatTargetSelectorStandard::GetTarget(uint32_t* out /* src: GUESS (m
     SKD_FN(140862040);
     RefGuard refHold;  // src: GUESS (medium)
     TESObjectREFR* refObj = nullptr;  // src: GUESS (medium)
-    sub_14018ff80(&this->target, (char**)&refObj);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->target, (char**)&refObj);
     refHold.refObj = (char*)refObj;
     if (!CombatGroup_CheckTargetValid(*(void**)this->combatController, refObj) || (AITimer_fTimer - this->updateTimer.startTime) > this->updateTimer.targetTime) {
         uint32_t newValue;  // src: GUESS (medium)
@@ -156,7 +156,7 @@ void CombatTargetSelectorStandard::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer 
     smartPtr = 0;
     {
         RefRelease g;
-        sub_14018ff80(&handleId, (char**)&smartPtr);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handleId, (char**)&smartPtr);
         g.p = (char*)smartPtr;
         apSaveGameBuffer->WriteTag3((unsigned long long)g.p);
     }

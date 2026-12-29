@@ -37,7 +37,7 @@ extern "C" char DAT_1433d3b00[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void BSScript_FormatError_9ab10(void* a1, const char* a2, int a3, void* a4, unsigned int BufferCount);  // 14149ab10
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
@@ -113,7 +113,7 @@ unsigned BSScript__Internal__AutoPropSetFunction::Call(long long* stack /* src: 
     Var* var = (Var*)&varBase->unk28;  // src: GUESS (medium) variable slot inside the frame
 
     if (var->IsObject() && var->IsNotNull()) {
-        unsigned* obj = sub_141490780(var);  // src: GUESS (medium) resolved object pointer
+        unsigned* obj = BSScript_Variable_AsObjectReference(var);  // src: GUESS (medium) resolved object pointer
         long long val = BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)varBase->unk00, varBase, nullptr, 0);  // src: GUESS (medium) source variant
         uint64_t idx = (uint64_t)(this->varIndex) + 3;  // src: GUESS (low) slot index with +3 header offset
         uint64_t base = *(uint64_t*)obj;  // src: GUESS (low) object's variable array base

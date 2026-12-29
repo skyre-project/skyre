@@ -44,10 +44,10 @@ struct Opaque_140469fe0_treeMgr;
 extern "C" char DAT_1418cb778[];
 extern "C" char DAT_1418c6910[];
 extern "C" unsigned int DAT_14219e55c;
-extern "C" void* sub_140449860(void);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 extern "C" void* sub_14045adc0(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(char* self, unsigned long long* keyPtr);  // 14045d070
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -125,12 +125,12 @@ struct Struct_14046b030_ctx {
 };
 static_assert(sizeof(Struct_14046b030_ctx) == 0x70, "Struct_14046b030_ctx layout");
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);
-extern "C" bool TESObjectREFR_GetRefPersists(char* a);
-extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* s);
-extern "C" char BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor(char* a1, char* a2);
-extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* a1, void* a2, float* a3, float a4, float* a5, float a6, char (*a7)(char*, char*), char* a8);
-extern "C" void NiPoint3_Unitize(float* vec);
+extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
+extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* s);  // 1403010a0
+extern "C" char BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor(char* a1, char* a2);  // 14046c110
+extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* a1, void* a2, float* a3, float a4, float* a5, float a6, char (*a7)(char*, char*), char* a8);  // 1401ba6c0
+extern "C" void NiPoint3_Unitize(float* vec);  // 1402b6540
 extern "C" float DAT_141835a28;
 extern "C" float DAT_141b5bf54;
 extern "C" float DAT_1420a5e28;
@@ -170,8 +170,8 @@ void** BGSProcedureFleeExecState::Teardown() {
     char* procRef = (char*)this->location;  // src: GUESS (medium)
     if (procRef) {
         unsigned long long procKey = (*(unsigned long long (**)(void*))(*(char**)procRef + 0x98))(procRef);  // src: GUESS (low)
-        Opaque_140469fe0_procMgr* procMgr = (Opaque_140469fe0_procMgr*)sub_140449860();  // BGSProcedureManager::GetSingleton  // src: GUESS (low)
-        char* procEntry = (char*)sub_140461a70((char*)procMgr, (unsigned long long*)procKey);  // BSTHashMap::Find  // src: GUESS (low)
+        Opaque_140469fe0_procMgr* procMgr = (Opaque_140469fe0_procMgr*)BSTSingletonImplicit_QInstance();  // BGSProcedureManager::GetSingleton  // src: GUESS (low)
+        char* procEntry = (char*)BSTFactoryManager_GetFactory((char*)procMgr, (unsigned long long*)procKey);  // BSTHashMap::Find  // src: GUESS (low)
         if (procEntry)
             (*(void (**)(void*, void*))(*(char**)procEntry + 0x10))(procEntry, procRef);
     }

@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_14148f100_cur) == 0x6C, "Struct_14148f100_cur layout
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 extern "C" unsigned int BSScript_ObjectTypeInfo_GetVariableCount(void* v);  // 141492b90
 extern "C" long long* BSScript_Variable_AsArrayReference(void* p);  // 1414909a0
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" char sub_141490200(void* ctx, void* key);
 extern "C" unsigned char sub_141490080(void* ctx, void* key);
 extern "C" unsigned int BSScript_Array_CountReferencesToTarget(const void* node, const void* target, void* ctx, int depth);  // 14149c4c0
@@ -150,7 +150,7 @@ extern "C" unsigned sub_14148f100(unsigned long long* set /* src: GUESS (medium)
                     typeBits = baseType;
                 }
                 if ((unsigned)typeBits == 1) {
-                    variantPayloadPointer = (BSScriptPoolEntry*)sub_141490780(cursor);
+                    variantPayloadPointer = (BSScriptPoolEntry*)BSScript_Variable_AsObjectReference(cursor);
                     scriptPoolEntry = variantPayloadPointer;
                     if (variantPayloadPointer->unk00 != (unsigned long long)target) {
                         if (!depth)

@@ -36,7 +36,7 @@ struct ArrData {
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void hkpEntity_addEntityListener(char* self, void* p);  // 140b4abb0
-extern "C" long long sub_140b6f5c0(void* a, void* b);
+extern "C" long long hkpPhantom_addPhantomListener(void* a, void* b);  // 140b6f5c0
 
 extern "C" long long sub_140ba1640(Struct_140ba1640_a1* self, hkpCollidable* collidable, ArrData* bodies, ArrData* phantoms) {
     long long result = (unsigned char)(char)collidable->broadPhaseHandle.type;
@@ -87,7 +87,7 @@ extern "C" long long sub_140ba1640(Struct_140ba1640_a1* self, hkpCollidable* col
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, phantoms, 8);
         phantoms->data[phantoms->count++] = v10;
         if (self) unk18 = (char*)&self->unk18;
-        return sub_140b6f5c0(v10, unk18);
+        return hkpPhantom_addPhantomListener(v10, unk18);
     }
     return result;
 }

@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_140514e60_self) == 0x130, "Struct_140514e60_self lay
 
 extern "C" char DAT_1420b3360[];
 extern "C" bool BGSBtrDB_DBTraits_IsReleasable(void* a, void* b);  // 140510650
-extern "C" void sub_140514ca0(void* q, void* node, unsigned int n);
+extern "C" void BSResource_EntryQueue_Push_14ca0(void* q, void* node, unsigned int n);  // 140514ca0
 extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a743c
 
 extern "C" void sub_140514e60(Struct_140514e60_self* self, Struct_140514060* node /* src: GUESS (medium) (hash-set entry being retired) */, int depth /* src: GUESS (low) (passed on as a3+1 to the deferred path) */) {
@@ -80,7 +80,7 @@ extern "C" void sub_140514e60(Struct_140514e60_self* self, Struct_140514060* nod
     if (state &&
         (state != 3 || _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) != 0x40000000)) {
     fallback:
-        sub_140514ca0(&self->unk128, node, depth + 1);
+        BSResource_EntryQueue_Push_14ca0(&self->unk128, node, depth + 1);
     } else {
         BGSTerrainChunk* payload = (BGSTerrainChunk*)node->unk28;  // src: GUESS (medium) (0x28-byte owned object)
         if (payload) {

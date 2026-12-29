@@ -43,7 +43,7 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
 extern "C" unsigned int GASString_GetCharAt(char*** self, int idx);  // 140d0a410
 extern "C" void GASValue_SetNumber(char* p, double d);  // 140d2e430
-extern "C" double sub_140d0b210();
+extern "C" double GASNumberUtil_NaN();  // 140d0b210
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
 extern "C" void sub_140db19e0(Struct_140db19e0_a1* object /* src: GUESS (low) */) {
@@ -62,7 +62,7 @@ extern "C" void sub_140db19e0(Struct_140db19e0_a1* object /* src: GUESS (low) */
             return;
         }
     }
-    double quietNaN = sub_140d0b210();
+    double quietNaN = GASNumberUtil_NaN();
     Struct_140db19e0_v8* unk08 = (Struct_140db19e0_v8*)object->unk08;
     if (unk08->unk00 >= 5u)
         GASValue_DropRefs((unsigned char*)unk08);

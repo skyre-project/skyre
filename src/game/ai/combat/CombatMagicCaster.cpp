@@ -52,7 +52,7 @@ struct VObj;
 extern "C" void CombatObject_SaveGame();  // 140854f80
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140854fa0
 extern "C" void CombatObject_LoadGame();  // 140854f90
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" bool EffectSetting_IsTrue_Conditions(char* owner, long long a2, long long src);  // 14014b890
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char sub_1405d3e30(void* a1, void* a2);
@@ -182,7 +182,7 @@ extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4ffd0(void);  //
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4e680(void);  // 14084e680
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4eef0(void);  // 14084eef0
 extern "C" bool BSScatterTable_Insert_0d6f0(void* m, void* pkey, void* pval, void* extra);  // 14080d6f0
-extern "C" void* sub_14080dc90(void);
+extern "C" void* BSTSingletonImplicit_QInstance_0dc90(void);  // 14080dc90
 extern "C" char DAT_14194d458[];
 extern "C" char DAT_14194d558[];
 extern "C" char DAT_14194d658[];
@@ -296,7 +296,7 @@ void CombatMagicCaster::LoadGame(BGSLoadGameBuffer* buf) {
     Opaque_1408335f0_cachedResult* cachedResult;  // src: GUESS (medium)
 
     CombatObject_LoadGame();
-    newObj = sub_140855090(buf);
+    newObj = ReadTaggedObject_55090(buf);
     prevObj = this->inventoryItem;
     if ((volatile long*)prevObj != (volatile long*)newObj) {
         if (newObj)
@@ -508,37 +508,37 @@ void** CombatMagicCaster::Construct_14084b2c0() {
     key = CombatMagicCasterLight_GetObjectType_50a70(self);
     self->unk00 = AutoRegisterFactory_int_CombatObject_256_vftable_64;
     slotPtr = (void**)self;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &key, &slotPtr, &extra);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotPtr, &extra);
     self->unk00 = AutoRegisterCombatObject_CombatMagicCasterLight_vftable;
 
     key = CombatInventoryItemMagicT_GetObjectType_4de10();
     self->unk08 = AutoRegisterFactory_int_CombatObject_256_vftable_65;
     slotPtr = &self->unk08;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &key, &slotPtr, &extra);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotPtr, &extra);
     self->unk08 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_11;
 
     key = CombatInventoryItemMagicT_GetObjectType_4f760();
     self->unk10 = AutoRegisterFactory_int_CombatObject_256_vftable_66;
     slotPtr = &self->unk10;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &key, &slotPtr, &extra);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotPtr, &extra);
     self->unk10 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_12;
 
     key = CombatInventoryItemMagicT_GetObjectType_4ffd0();
     self->unk18 = AutoRegisterFactory_int_CombatObject_256_vftable_67;
     slotPtr = &self->unk18;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &key, &slotPtr, &extra);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotPtr, &extra);
     self->unk18 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_12;
 
     key = CombatInventoryItemMagicT_GetObjectType_4e680();
     self->unk20 = AutoRegisterFactory_int_CombatObject_256_vftable_68;
     slotPtr = &self->unk20;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &key, &slotPtr, &extra);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotPtr, &extra);
     self->unk20 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_12;
 
     key = CombatInventoryItemMagicT_GetObjectType_4eef0();
     self->unk28 = AutoRegisterFactory_int_CombatObject_256_vftable_69;
     slotPtr = &self->unk28;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &key, &slotPtr, &extra);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotPtr, &extra);
 
     self->unk00 = AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable;
     self->unk08 = AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_AutoRegisterCombatObject;
@@ -562,37 +562,37 @@ void** CombatMagicCaster::Construct_14084bec0() {
     key = CombatMagicCasterStagger_GetObjectType_50d70(self);  // src: GUESS (low)
     self->unk00 = AutoRegisterFactory_int_CombatObject_256_vftable_46;
     slotAddr = (uint64_t)self;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &key, &slotAddr, &out);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotAddr, &out);
     self->unk00 = AutoRegisterCombatObject_CombatMagicCasterStagger_vftable;
 
     key = CombatInventoryItemMagicT_GetObjectType_4e170();
     self->unk08 = AutoRegisterFactory_int_CombatObject_256_vftable_47;
     slotAddr = (uint64_t)&self->unk08;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &key, &slotAddr, &out);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotAddr, &out);
     self->unk08 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_8;
 
     key = CombatInventoryItemMagicT_GetObjectType_4fac0();
     self->unk10 = AutoRegisterFactory_int_CombatObject_256_vftable_48;
     slotAddr = (uint64_t)&self->unk10;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &key, &slotAddr, &out);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotAddr, &out);
     self->unk10 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_9;
 
     key = CombatInventoryItemMagicT_GetObjectType_50330();
     self->unk18 = AutoRegisterFactory_int_CombatObject_256_vftable_49;
     slotAddr = (uint64_t)&self->unk18;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &key, &slotAddr, &out);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotAddr, &out);
     self->unk18 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_9;
 
     key = CombatInventoryItemMagicT_GetObjectType_4e9e0();
     self->unk20 = AutoRegisterFactory_int_CombatObject_256_vftable_50;
     slotAddr = (uint64_t)&self->unk20;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &key, &slotAddr, &out);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotAddr, &out);
     self->unk20 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_9;
 
     key = CombatInventoryItemMagicT_GetObjectType_4f250();
     self->unk28 = AutoRegisterFactory_int_CombatObject_256_vftable_51;
     slotAddr = (uint64_t)&self->unk28;
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &key, &slotAddr, &out);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotAddr, &out);
 
     // Final pass installs the second vtable of each pair into the same slots.
     self->unk00 = AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable;

@@ -9,12 +9,12 @@ struct NiCamera;
 extern "C" unsigned long long BSGraphics_VolumetricLightingUpdateConstants(void* a1, NiCamera* a2);  // 141531b30
 extern "C" void sub_14100f6e0(void* self, unsigned int idx, void* p);
 extern "C" void BSGraphics_UpdateCachedShaderConstant(void* self, unsigned int idx, int v);  // 14100f8b0
-extern "C" void sub_14100f850(void* self, unsigned int a, int b, int c);
+extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* self, unsigned int a, int b, int c);  // 14100f850
 extern "C" void sub_14100f760(void* self, unsigned int idx, BSGraphicsMappedResource* v);
 extern "C" void BSGraphics_Renderer_CSSetBufferSRV(void* self, unsigned int idx, void* v);  // 14100f7a0
 extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* self, const void* data, unsigned int size);  // 141010570
 extern "C" void BSGraphics_State_SetShaderResourceSlot(BSGraphics__State* self, unsigned int idx, void* v);  // 14100f720
-extern "C" int sub_14100f660(void* self, int idx, int v);
+extern "C" int BSGraphics_Renderer_CSSetStructuredBufferUAV(void* self, int idx, int v);  // 14100f660
 extern "C" char DAT_143331f40[];
 extern "C" char DAT_1433346b8[];
 extern "C" char DAT_1433346d8[];
@@ -31,12 +31,12 @@ extern "C" int sub_141531820(Struct_1415312d0* owner /* src: GUESS (low) */, NiC
     sub_14100f6e0(BSGraphics_gRenderer, 1, g_BSGraphics_VolumetricLightingNoiseBlur_data_2);
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 0, 2);
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 1, 3);
-    sub_14100f850(BSGraphics_gRenderer, 0, 0, 0);
-    sub_14100f850(BSGraphics_gRenderer, 1, 0, 1);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 0);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 1, 0, 1);
     sub_14100f760(BSGraphics_gRenderer, 2, (BSGraphicsMappedResource*)self_->unk80);
-    sub_14100f850(BSGraphics_gRenderer, 2, 0, 1);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 2, 0, 1);
     BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 3, (void*)self_->unk60);
-    sub_14100f850(BSGraphics_gRenderer, 3, 5, 1);
+    BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 3, 5, 1);
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, g_BSGraphics_pConstants, 0x180u);
     {
         // Calls vfunc slot 2 on the object at +0x50, passing dimensions scaled down by 32.
@@ -51,5 +51,5 @@ extern "C" int sub_141531820(Struct_1415312d0* owner /* src: GUESS (low) */, NiC
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 1, 0);
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 2, 0);
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 3, 0);
-    return sub_14100f660(BSGraphics_gRenderer, 1, 0);
+    return BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 1, 0);
 }

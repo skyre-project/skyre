@@ -31,7 +31,7 @@ extern "C" char* TESProduceForm_ctor(char* a);  // 1401ee440
 extern "C" unsigned int TESObjectACTI_InitializeData(char* a);  // 140279750
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESObjectACTI_LoadActivatorData(TESObjectACTI* a, TESFile* b);  // 140279900
-extern "C" void sub_1401ee500(char* a, char* b);
+extern "C" void TESProduceForm_InitComponent(char* a, char* b);  // 1401ee500
 extern "C" char TESObjectACTI_GetActivateText(TESObjectACTI* a, TESObjectREFR* b, void* c, void* d);  // 14027a320
 extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
 extern "C" char str_14180ed34[];
@@ -116,7 +116,7 @@ unsigned int TESFlora::InitItemImpl_14026da40() {
     if ((flags & 8) == 0) {
         this->InitActivatorData();
         // subobject at +0xC8 (TESProduceForm base)
-        ::sub_1401ee500((char*)&(*(void**)&static_cast<TESProduceForm&>(*this)), (char*)this);
+        ::TESProduceForm_InitComponent((char*)&(*(void**)&static_cast<TESProduceForm&>(*this)), (char*)this);
         return TESForm_SetInitialized((char*)this, (char*)1);
     }
     return flags >> 3;

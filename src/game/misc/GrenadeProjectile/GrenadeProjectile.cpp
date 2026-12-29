@@ -165,8 +165,8 @@ extern "C" void BGSDecalGroup_FlushPendingDecals(void* p);  // 140201a10
 extern "C" unsigned int GrenadeProjectile_Track(void* p);  // 1407ec8e0
 struct NiObject;
 struct Projectile;
-extern "C" long long sub_140404e40(NiObject* a /* src: GUESS (low) */, void* p /* src: GUESS (medium) */, bool /* src: GUESS (low) */);
-extern "C" char Projectile_AddInitialVelocity(Projectile* a /* src: GUESS (low) */);
+extern "C" long long TESHavokUtilities_AddVelocity(NiObject* a /* src: GUESS (low) */, void* p /* src: GUESS (medium) */, bool /* src: GUESS (low) */);  // 140404e40
+extern "C" char Projectile_AddInitialVelocity(Projectile* a /* src: GUESS (low) */);  // 140801510
 
 // sub_1407eb550  name: GrenadeProjectile::GrenadeProjectile  // src: LE_MAP (??0GrenadeProjectile@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Constructs GrenadeProjectile: base ctor, vtable slots, flags, and a 0x38-byte pooled sub-object pair.
@@ -539,7 +539,7 @@ void GrenadeProjectile::HitBackToShooter() {
         // vfunc at +0x380 is called twice; the first result is only tested for non-null
         if (self->Get3D2()) {
             BSFadeNode* target = (BSFadeNode*)self->Get3D2();  // src: GUESS (low)
-            sub_140404e40(target, ((char*)NiPoint3_ZERO), 1);
+            TESHavokUtilities_AddVelocity(target, ((char*)NiPoint3_ZERO), 1);
             Projectile_AddInitialVelocity(self);
         }
     }

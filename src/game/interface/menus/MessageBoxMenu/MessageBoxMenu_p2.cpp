@@ -60,19 +60,19 @@ extern "C" unsigned char DAT_1432583d8[];
 extern "C" void** DAT_143258408;
 extern "C" unsigned int DAT_143258418;
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void* GFxValue_ctor_75550(char* self);
-extern "C" unsigned GFxValue_Release(char* a1);
-extern "C" long long ReleaseGFxValueArray(char* a1, long long a2);
-extern "C" unsigned long long GFxValueArray_PushBack(char* a1, char* a2);
-extern "C" void MessageBoxMenu_RemoveMessageFromQueue(void* a1, void* a2);
+extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
+extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" long long ReleaseGFxValueArray(char* a1, long long a2);  // 140905220
+extern "C" unsigned long long GFxValueArray_PushBack(char* a1, char* a2);  // 140905790
+extern "C" void MessageBoxMenu_RemoveMessageFromQueue(void* a1, void* a2);  // 140963410
 // 140963410
 struct GFxValue;
-extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, GFxValue* t, int* p);
-extern "C" bool sub_140cf97b0(char* self);
-extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
+extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, GFxValue* t, int* p);  // 140cf6890
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
+extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 namespace {
 struct TagScope_140963530 {
     unsigned* slot;
@@ -239,16 +239,16 @@ static_assert(sizeof(Struct_1409625f0_local_80) == 0x18, "Struct_1409625f0_local
 }
 typedef long long (*VF)(...);
 extern "C" long _tls_index;
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void MessageBoxMenu_QueueMessage(long long);
-extern "C" void FreeBlockAndNull(long long);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);
-extern "C" void BSString_Set_0d710(void*, long long, int);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
-extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);
-extern "C" void BSTArrayBase_ctor(void*);
-extern "C" void BSTArrayHeapAllocator_ctor(void*);
-extern "C" long long MessageBoxData_ctor_63f40(MessageBoxData*, long long*, long long*, void*, unsigned char, unsigned, unsigned);
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void MessageBoxMenu_QueueMessage(long long);  // 140962a90
+extern "C" void FreeBlockAndNull(long long);  // 14010d6a0
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
+extern "C" void BSString_Set_0d710(void*, long long, int);  // 14010d710
+extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
+extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);  // 140ce0a20
+extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
+extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
+extern "C" long long MessageBoxData_ctor_63f40(MessageBoxData*, long long*, long long*, void*, unsigned char, unsigned, unsigned);  // 140963f40
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_14197c7d8[];
@@ -290,7 +290,7 @@ void MessageBoxMenu::ShowMessage() {
                 argsCancel.Add(TempGFxVal((double)msg->unk3C));
                 FxValue_AssignAndInvokeCall(self->uiMovie, "setIsCancellable", (Provider*)&argsCancel, 0);
 
-                bool flag = sub_140cf97b0(g_Main_ctor_ptr);  // src: GUESS (medium) cancellable flag
+                bool flag = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);  // src: GUESS (medium) cancellable flag
                 argsBtns.Add(TempGFxVal(flag));
 
                 unsigned int count = msg->unk30;  // src: GUESS (medium) button count

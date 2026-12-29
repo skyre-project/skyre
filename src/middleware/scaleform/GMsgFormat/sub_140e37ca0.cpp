@@ -12,13 +12,13 @@ struct Struct_140e37ca0_pool {
 };
 static_assert(sizeof(Struct_140e37ca0_pool) == 0x218, "Struct_140e37ca0_pool layout");
 }
-extern "C" char sub_140d72dd0(char* self);
+extern "C" char GMsgFormat_NextFormatter(char* self);  // 140d72dd0
 extern "C" void* GLongFormatter_ctor(char* obj, Struct_140e37ca0* self, unsigned int v);  // 140d6fdf0
 extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
 extern "C" void* DAT_143275ae0;
 
 extern "C" int sub_140e37ca0(Struct_140e37ca0* self, unsigned int* valuePtr /* src: GUESS (low) */) {
-    char pending = sub_140d72dd0((char*)self);  // src: GUESS (medium) (loop-continue flag returned by sub_140d72dd0)
+    char pending = GMsgFormat_NextFormatter((char*)self);  // src: GUESS (medium) (loop-continue flag returned by sub_140d72dd0)
     if (pending) {
         Struct_140e37ca0_pool* pool = (Struct_140e37ca0_pool*)&self->unk1E0;  // src: GUESS (medium) (sub-allocator state at self+0x1e0)
         do {
@@ -44,7 +44,7 @@ extern "C" int sub_140e37ca0(Struct_140e37ca0* self, unsigned int* valuePtr /* s
             else
                 entry = 0;
             GMsgFormat_AddFormatter((char*)self, entry, 1);
-            pending = sub_140d72dd0((char*)self);  // src: GUESS (low)
+            pending = GMsgFormat_NextFormatter((char*)self);  // src: GUESS (low)
         } while (pending);
     }
     ++self->unk09;

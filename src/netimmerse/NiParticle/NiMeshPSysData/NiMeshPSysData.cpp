@@ -97,7 +97,7 @@ struct E {
 };
 }
 extern "C" long long NiSmartPointerRelease(volatile long** a1);  // 140152030
-extern "C" E* sub_140ee3470(unsigned n);
+extern "C" E* NiTNewInterface_NiPointer_NiAVObject_Allocate(unsigned n);  // 140ee3470
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void NiMeshPSysData_SetNumGenerations(NiMeshPSysData* a1, unsigned int a2);  // 140fa3800
 extern "C" long long sub_140fa4080(char* a1, unsigned int a2);
@@ -169,7 +169,7 @@ struct NiObjArray {
         NiRefObj** saveBase = base;
         maxSize = newMaxSize;
         if (newMaxSize != 0) {
-            base = (NiRefObj**)sub_140ee3470((uint16_t)newMaxSize);
+            base = (NiRefObj**)NiTNewInterface_NiPointer_NiAVObject_Allocate((uint16_t)newMaxSize);
             for (uint16_t i = 0; i < size; ++i) {
                 NiRefObj* dst = base[i];
                 NiRefObj* src = saveBase[i];
@@ -252,10 +252,10 @@ struct Struct_140fa2320_entry {
 };
 static_assert(sizeof(Struct_140fa2320_entry) == 0x18, "Struct_140fa2320_entry layout");
 }
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void ReleaseGlobalRefObject_b1d80(void);
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" void ReleaseGlobalRefObject_b1d80(void);  // 1417b1d80
 extern "C" int DAT_14331c4e0;
 extern "C" void* DAT_14331c4d8;
 extern "C" unsigned int DAT_14369a278;
@@ -278,7 +278,7 @@ struct Struct_140fa3690_entry {
 };
 static_assert(sizeof(Struct_140fa3690_entry) == 0xF8, "Struct_140fa3690_entry layout");
 }
-extern "C" int NiPSysData_ResolveAddedParticles(void* a1);
+extern "C" int NiPSysData_ResolveAddedParticles(void* a1);  // 140fab490
 struct MemoryManager;
 namespace {
 struct E_140fa3800;
@@ -361,7 +361,7 @@ struct ObjArray {
         E_140fa3800* oldBase = m_pBase;
         m_usMaxSize = newMaxSize;
         if (newMaxSize) {
-            m_pBase = (E_140fa3800*)((void* (*)(unsigned int n))sub_140ee3470)((uint16_t)newMaxSize);
+            m_pBase = (E_140fa3800*)((void* (*)(unsigned int n))NiTNewInterface_NiPointer_NiAVObject_Allocate)((uint16_t)newMaxSize);
             for (uint16_t i = 0; i < m_usSize; ++i) {
                 RefObj* dst = m_pBase[i].p;
                 RefObj* src = oldBase[i].p;

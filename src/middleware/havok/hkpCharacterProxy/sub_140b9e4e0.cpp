@@ -524,7 +524,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
             sub_140c2cf30(&sIn, &sOut);
 
             Profile("StApplySurf");
-            a1->sub_140b9ffa0((char*)a2, a3, (char*)a4, (char*)&a1->manifold);
+            a1->resolveContacts((char*)a2, a3, (char*)a4, (char*)&a1->manifold);
             Profile("StCastMove");
 
             __m128 diff = _mm_sub_ps((*(__m128*)&a1->oldDisplacement.x), sOut.position);
@@ -634,7 +634,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
         *(__m128*)((Struct_140b9e4e0_a4*)a4)->unk30 = transform[3];
     } else {
         hkpShapePhantom_SetPosition(a1->shapePhantom, &transform[3], castIn.maxExtraPenetration);
-        a1->sub_140ba0ff0((uintptr_t*)trig.data, 0x10);
+        a1->processTriggerVolumes((uintptr_t*)trig.data, 0x10);
     }
 
     trig.size = 0;

@@ -47,7 +47,7 @@ extern "C" char BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
 extern "C" char* ConditionCheckParams_ctor(char* a);  // 1404a6630
 extern "C" void ConditionCheckParams_InitFromForm(char* self, char* form);  // 1404a6710
 extern "C" bool TESCondition_IsTrue_a6e70(void* a1, void* a2);  // 1404a6e70
-extern "C" void* sub_1407220d0(long long a1);
+extern "C" void* AIProcess_GetActorPackage(long long a1);  // 1407220d0
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
@@ -245,7 +245,7 @@ struct CurrentPackage {
     void* node;
     void* package;
     __forceinline explicit CurrentPackage(const ProcedureContext* context) {
-        auto* state = (PackageProcedureNodeState*)sub_1407220d0((long long)((Actor*)context->actor)->currentProcess);
+        auto* state = (PackageProcedureNodeState*)AIProcess_GetActorPackage((long long)((Actor*)context->actor)->currentProcess);
         node = state;
         package = state ? state->package : nullptr;
     }

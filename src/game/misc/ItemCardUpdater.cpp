@@ -106,7 +106,7 @@ extern "C" int InventoryEntryData_GetValue(void** p);  // 1402289c0
 extern "C" unsigned int ItemChange_GetSoulLevel(void** a1);  // 140228b40
 extern "C" long long sub_140228cb0(char* self);
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
-extern "C" void* sub_140228e10(char* s, char flag);
+extern "C" void* InventoryEntryData_GetWornExtra(char* s, char flag);  // 140228e10
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
 extern "C" bool sub_1402297b0(char* a1, char* a2, bool a3);
@@ -235,7 +235,7 @@ float ItemCardUpdater::GetItemCharge(InventoryEntryData* self /* src: GUESS (med
             return defaultPct;  // src: GUESS (low)
         pct = ((ItemChange*)self)->GetItemCurrentCharge();
     } else {
-        chargeFlag = ((BaseExtraList * (*)(void* s, char flag)) sub_140228e10)(self, 1) == 0;
+        chargeFlag = ((BaseExtraList * (*)(void* s, char flag)) InventoryEntryData_GetWornExtra)(self, 1) == 0;
         unsigned index = ((int (*)(const MagicItem* o, int flag))MagicUtilities_GetAssociatedResource)((const MagicItem*)resource, chargeFlag);  // src: GUESS (medium)
         if (index == 0xFFFFFFFFu) {
             pct = 0.0f;

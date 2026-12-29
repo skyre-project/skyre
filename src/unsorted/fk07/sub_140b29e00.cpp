@@ -24,7 +24,7 @@ struct Struct_140b29e00_a1 {
 static_assert(sizeof(Struct_140b29e00_a1) == 0x90, "Struct_140b29e00_a1 layout");
 }
 
-extern "C" void sub_140b29ef0(void* a1, void* out1, void* out2);
+extern "C" void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(void* a1, void* out1, void* out2);  // 140b29ef0
 extern "C" void CopyRecordDataPlanes_Thunk(void* aw1, void* aw2);  // 140aeca70
 extern "C" void hkbGeneratorOutput_Blend(void* p1, void* p2, float t, void* p4);  // 140aed200
 
@@ -40,7 +40,7 @@ __forceinline float sse_min(float a, float b) {
 extern "C" void sub_140b29e00(Struct_140b29e00_a1* object /* src: GUESS (low) */, Struct_140b29e00_a2* sequence /* src: GUESS (medium) */, long long* a3) {
     float v8;
     float v9;
-    sub_140b29ef0(object, &v9, &v8);
+    hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(object, &v9, &v8);
 
     float t = -1.0f;
     switch ((int)(signed char)object->unk8D) {

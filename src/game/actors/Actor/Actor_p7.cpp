@@ -1204,10 +1204,10 @@ extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableBool(IAnim
 extern "C" float DAT_1420aa160;
 extern "C" int AIProcess_GetAnimAction(AIProcess* self);  // 1406f6470
 extern "C" char GetGlobal_4a4d0(void);  // 14074a4d0
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, void* obj, ...);  // 14038cff0
 extern "C" char AIProcess_GetCommandState(long long process);  // 1406f5120
-extern "C" PackageProcedureNodeState* sub_1407220d0(AIProcess* self);
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* self);  // 1407220d0
 extern "C" void* BGSScene_ExecuteActionsForRef(BGSScene* a1, Actor* a2, void* a3);  // 1403a8aa0
 extern "C" float TESObjectREFR_GetDistanceSqFromPoint(Actor* self /* src: GUESS (low) */, char* target /* src: GUESS (low) */);  // 1402f40e0
 extern "C" float DAT_14209ff50;
@@ -1307,7 +1307,7 @@ extern "C" void Actor_ClearCachedFactionFightReaction_9cf00(Actor* param_1, char
 extern "C" unsigned char Actor_ShouldReset(Actor* self, unsigned a, char flag);  // 1406a0e40
 extern "C" void Actor_InitiateClearMountPosition(Actor* self);  // 1406ac730
 extern "C" char Actor_ShouldRotateToTrack(Actor* self);  // 1406b4a30
-extern "C" bool sub_1406be200(Actor* self);
+extern "C" bool Actor_IsBeingRidden(Actor* self);  // 1406be200
 extern "C" void Actor_UpdateMagic(Actor* param_1, float param_2);  // 1406d7850
 extern "C" void AIProcess_Update_e67c0(void* t, Actor* obj);  // 1406e67c0
 extern "C" void AIProcess_Update_e7560(void* t, Actor* obj, float x);  // 1406e7560
@@ -1690,7 +1690,7 @@ typedef long long (*VF)(...);
 extern "C" long long AIProcess_QKnowledgeArray(long long);  // 140704c50
 extern "C" void AIProcess_ForceDetectionUpdate(long long);  // 1406f6f80
 extern "C" long long sub_140704c30(long long);
-extern "C" void sub_14018ff80(void*, long long*, long long, long long);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, long long*, long long, long long);  // 14018ff80
 extern "C" long long AIProcess_GetActorKnowledge(long long, long long);  // 1406ff530
 namespace {
 // Struct_14069dc40_extraEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1909,18 +1909,18 @@ struct RefHolder {
 }
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" float sub_14041cd30(Actor* a1, Actor* a2, bool a3);
-extern "C" int sub_14041cd90(Actor* a1, Actor* a2, float a3, float a4, int a5, int a6, int a7, float a8, int a9, int a10, char a11, float a12, unsigned char a13, unsigned char a14, float a15, unsigned char a16, unsigned char a17, int a18, int a19, char a20, unsigned char a21, int a22, float* a23, float* a24, float* a25);
+extern "C" int AiFormulas_GetActorDetectedTarget(Actor* a1, Actor* a2, float a3, float a4, int a5, int a6, int a7, float a8, int a9, int a10, char a11, float a12, unsigned char a13, unsigned char a14, float a15, unsigned char a16, unsigned char a17, int a18, int a19, char a20, unsigned char a21, int a22, float* a23, float* a24, float* a25);  // 14041cd90
 extern "C" int sub_14041d230(Actor* a1, Actor* a2, float a3, int a4, float a5, int a6, int a7, char a8, int a9, int a10, int a11, int a12, char a13);
 extern "C" float ActorValueOwner_GetClampedActorValue(char* self, int idx);  // 140447180
 extern "C" float Actor_GetSneakHeight(Actor* self, bool flag);  // 140685b30
 extern "C" float Actor_GetEyeLevel(Actor* self);  // 140687450
 extern "C" void CollectNearbyRefs_b79c0(char* self, void* query);  // 1406b79c0
 extern "C" void* sub_1406ba5a0(char* a1);
-extern "C" float sub_1406bdda0(Actor* a1);
+extern "C" float Actor_GetEquippedWeight(Actor* a1);  // 1406bdda0
 extern "C" bool AIProcess_TestByte136Flag8(char* a);  // 1406ea000
 extern "C" char* sub_1406f2540(char* a);
 extern "C" float AIProcess_GetLightLevel(char* a);  // 1406ff470
-extern "C" char* sub_140727440(char* a);
+extern "C" char* AIProcess_GetHeadNode(char* a);  // 140727440
 extern "C" float DAT_1417ed6a0;
 extern "C" float DAT_141b5be64;
 extern "C" float DAT_141b5bf14;
@@ -2042,7 +2042,7 @@ static_assert(sizeof(Struct_1406a46b0_player) == 0xC18, "Struct_1406a46b0_player
 extern "C" void Actor_SetFlyState(void* a1, unsigned v);  // 1406ae9c0
 extern "C" void ActionInput_ctor(void* self, int a, void* b, void* c, void* d);  // 1401f3a20
 extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
-extern "C" void sub_14023fea0(void* self);
+extern "C" void ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" bool ActorMover_GetCurrentRequest(ActorMover* self, void** outHandle);  // 140792040
@@ -2063,7 +2063,7 @@ struct Base {
 struct Mem {
     char a[8];
     char b[0x28];
-    Mem() { sub_14023fea0(a); }
+    Mem() { ActionOutput_ctor(a); }
     ~Mem() {
         BSFixedString_Release((clib::BSFixedString*)b);
         BSFixedString_Release((clib::BSFixedString*)a);
@@ -2093,7 +2093,7 @@ typedef int (*VFi)(void*);
 }
 extern "C" unsigned PathingRequestFlyAction_GetClassType();  // 1404f5b00
 extern "C" char* bhkCollisionObject_func(void* o);  // 1402fa190
-extern "C" void sub_14066cea0(bhkRefObject* self, int v);
+extern "C" void bhkWorldObject_SetCollisionFilter(bhkRefObject* self, int v);  // 14066cea0
 namespace {
 struct Ref8 {
     char* p;
@@ -2136,7 +2136,7 @@ struct Base_1406a4e30 {
 // Act adds the vtable, a string at +0x28 and a flag at +0x58 on top of Base_1406a4e30.
 struct Act : Base_1406a4e30 {
     __forceinline Act(void* actor /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) : Base_1406a4e30(actor, key) {
-        sub_14023fea0(d + 0x28);
+        ActionOutput_ctor(d + 0x28);
         *(unsigned*)(d + 0x58) = 0;
         *(void**)d = vtbl_1418058f8;
     }
@@ -2317,7 +2317,7 @@ struct RefPtr_1406a8620 {
     }
 };
 }
-extern "C" bool sub_1402be800(char* self, TESObjectREFR* other);
+extern "C" bool TESObjectCELL_GetActorInLockList(char* self, TESObjectREFR* other);  // 1402be800
 extern "C" unsigned char TESObjectCELL_IsLastLockListActorLeaving(TESObjectCELL* a1, Actor* a2);  // 1402be8b0
 extern "C" void TESObjectCELL_SetWarnToLeave(TESObjectCELL* a1, bool a2);  // 1402bf630
 extern "C" long long LockUtils_FindActorToWarn_call(char* a1, long long a2, char** a3);  // 140477590
@@ -2546,7 +2546,7 @@ struct ScrapArray;
 }
 extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
 extern "C" void sub_1401d1790(void* self, TESModel* obj, void* x);
-extern "C" unsigned int sub_1403afeb0(void* a1);
+extern "C" unsigned int TESActorBase_GetSex(void* a1);  // 1403afeb0
 extern "C" bool sub_140543db0(char* a1, char* a2, char* a3, char* a4, char* a5);
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void AnimationSystemUtils_QueueAnimationsForProject_466d0(void* a1, void* a2, void* a3);  // 1405466d0
@@ -2774,7 +2774,7 @@ extern "C" unsigned char ExtraDataList_GetCanNotWear(char* s);  // 1401647c0
 extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(BaseExtraList* self, unsigned* out);  // 140164c80
 extern "C" void ExtraDataList_GetUniqueID(BaseExtraList* self, unsigned short* out16, unsigned* out32);  // 140171e90
 extern "C" bool ExtraDataList_HasQuestObjectAlias(void* self);  // 140172d30
-extern "C" BaseExtraList* sub_140228e10(InventoryEntryData* s, char flag);
+extern "C" BaseExtraList* InventoryEntryData_GetWornExtra(InventoryEntryData* s, char flag);  // 140228e10
 extern "C" void BSTEventSource_SendEvent_413e0(char* self, void* arg);  // 1402413e0
 extern "C" void* BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void* Actor_PlaySoundByEditorName(TESObjectREFR* t, unsigned* out, void* a, void* unused, unsigned flags);  // 1406a1cb0
@@ -2934,7 +2934,7 @@ extern "C" float DAT_1420a96b0;
 extern "C" float DAT_1420a96c8;
 extern "C" float DAT_1420a96e0;
 extern "C" float DAT_1420a96f8;
-extern "C" void sub_1407001c0(AIProcess* w, int k, float v);
+extern "C" void AIProcess_SetRegenDelay(AIProcess* w, int k, float v);  // 1407001c0
 extern "C" void AIProcess_ClearCachedActorValues(AIProcess*);  // 1406eaf40
 extern "C" void ActorValueStorage_ClearBaseValues(void*);  // 1406e3430
 namespace {
@@ -3304,7 +3304,7 @@ int Actor::CanRun() {
     SKD_FN(140674390);
     if (this->currentProcess != nullptr && AIProcess_GetAnimAction(this->currentProcess) == 7) return 0;
     if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr)) {
-        if (GetGlobal_4a4d0() == 0 && sub_140285a30(this) == 0) {
+        if (GetGlobal_4a4d0() == 0 && Actor_IsOnHorse(this) == 0) {
             PlayerCharacter* player = (PlayerCharacter*)g_pPlayer;  // src: GUESS (high) player singleton
             // attribute 0x20 is read, then passed to the handler sub_14038cff0 by address
             float attr20Value = static_cast<ActorValueOwner&>(*player).GetActorValue(0x20);  // src: GUESS (medium) (read of attribute 0x20)
@@ -3328,7 +3328,7 @@ unsigned char Actor::ShouldSkipFallOutBehavior(unsigned int axis /* src: GUESS (
     if (process != nullptr) {
         Struct_140674970_flagBlock* flagBlock = (Struct_140674970_flagBlock*)&process->currentPackage.packageLock.owningThread;  // src: GUESS (low)
         if (process->currentPackage.package == nullptr) flagBlock = 0;
-        if ((((Struct_140674970_this*)this)->unk206 & 1) != 0) flagBlock = (Struct_140674970_flagBlock*)sub_1407220d0(process);
+        if ((((Struct_140674970_this*)this)->unk206 & 1) != 0) flagBlock = (Struct_140674970_flagBlock*)AIProcess_GetActorPackage(process);
         if (flagBlock != 0) {
             switch (axis) {
             case 0: return ~flagBlock->unk28 & 1;
@@ -3761,7 +3761,7 @@ timersDone:
                     if ((MenuTopicManager_pInstance)->lastSpeaker != h) this->EndInterruptPackage(0);
                 }
             } else {
-                if (sub_1406be200(this)) {
+                if (Actor_IsBeingRidden(this)) {
                     BGSKeyword* arg = 0;
                     Struct_140679d50_gs* gs = (Struct_140679d50_gs*)BGSDefaultObjectManager_func();
                     if (gs->unkC5B) arg = (BGSKeyword*)gs->unk4F8;
@@ -4462,7 +4462,7 @@ Struct_140710480* Actor::ResolvePackageTargetForm() {
                 switch (PackageTarget_GetTargType(target)) {
                 case 0:
                 case 3: {
-                    unsigned handle = *(unsigned*)((char*)sub_1407220d0(this->currentProcess) + 0x18);  // src: GUESS (medium) (ref handle)
+                    unsigned handle = *(unsigned*)((char*)AIProcess_GetActorPackage(this->currentProcess) + 0x18);  // src: GUESS (medium) (ref handle)
                     Struct_14068a980_refr* refr;  // src: GUESS (medium) (looked-up reference)
                     {
                         RefPtr tmp;  // src: GUESS (medium) (smart pointer holding looked-up ref)
@@ -5021,7 +5021,7 @@ void Actor::ClearCachedFactionFightReaction(char updateActors /* src: GUESS (med
                 unsigned handleBuf[4];  // src: GUESS (low)
                 Struct_14069cf00_actorRef* smartPtr = 0;  // src: GUESS (medium)
                 handleBuf[0] = ((unsigned*)(*(long long*)&procAddr->currentPackage.target))[index];
-                sub_14018ff80(handleBuf, (long long*)&smartPtr, ctx3, ctx4);
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handleBuf, (long long*)&smartPtr, ctx3, ctx4);
                 Struct_14069cf00_actorRef* actorRef = smartPtr;  // src: GUESS (medium)
                 Struct_14069cf00_node* pathCache;  // src: GUESS (medium)
                 if (smartPtr != 0 && smartPtr->unkF8 != 0 &&
@@ -5862,7 +5862,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
             }
         }
 
-        float moveWeight = sub_1406bdda0(target);
+        float moveWeight = Actor_GetEquippedWeight(target);
         int field11C = target->actionValue;
         unsigned char bAefa0 = target->IsMoving();
         unsigned char b742a0 = target->IsRunning();
@@ -5928,7 +5928,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
         int av54 = static_cast<ActorValueOwner&>(*this).GetActorValue(0x54);
 
-        resultVal = ::sub_14041cd90(this, target, sneakSkill, a2Skill, soundLevel, bHasLOS, bInFront, dist, finalLight, av54, isBlind, moveWeight, bAefa0, b3ccaa0, av5C, b742a0, isState1C000, vfunc718, field11C, isInterior, diffTarget, idx, outScratch0, outScratch1, outScratch2);
+        resultVal = ::AiFormulas_GetActorDetectedTarget(this, target, sneakSkill, a2Skill, soundLevel, bHasLOS, bInFront, dist, finalLight, av54, isBlind, moveWeight, bAefa0, b3ccaa0, av5C, b742a0, isState1C000, vfunc718, field11C, isInterior, diffTarget, idx, outScratch0, outScratch1, outScratch2);
 
         if (resultVal != 0) {
             if (resultVal >= 0)
@@ -6008,7 +6008,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
         float sz = this->data.location.z;
 
         AIProcess* p1 = this->currentProcess;
-        NiAVObject* node = (NiAVObject*)(p1 ? sub_140727440((char*)p1) : nullptr);
+        NiAVObject* node = (NiAVObject*)(p1 ? AIProcess_GetHeadNode((char*)p1) : nullptr);
         if (node) {
             sx = node->world.translate.x;
             sy = node->world.translate.y;
@@ -6249,7 +6249,7 @@ void Actor::ConfigureFlightActionCollision(bool refreshCache /* src: GUESS (medi
                                     Struct_1406a4a10_inner* inner = (Struct_1406a4a10_inner*)*(char**)&subRecord->referencedObject;  // src: GUESS (low)
                                     Struct_1406a4a10_innerSlot* innerSlot = (Struct_1406a4a10_innerSlot*)(inner ? (char*)&inner->unk20 : nullptr);  // src: GUESS (low)
                                     if (inner && innerSlot) lowIndex = innerSlot->unk2C;
-                                    sub_14066cea0(subRecord, (highIndex << 16) | (lowIndex & 0xFFFF));
+                                    bhkWorldObject_SetCollisionFilter(subRecord, (highIndex << 16) | (lowIndex & 0xFFFF));
                                 }
                             }
                         }
@@ -6460,7 +6460,7 @@ void Actor::ActivatedReference(TESObjectREFR* other /* src: GUESS (medium) */, i
         target = (Actor*)other;
     if (target && (target->boolFlags & 2) && !(this->boolFlags & 2)) {
         long long handle = 0;  // src: GUESS (medium)
-        if (sub_140285a30(this) && TESObjectREFR_GetInteraction(this, (void**)&handle) && RefrInteraction_IsInteractionTarget_8c670((char*)handle, target)) {
+        if (Actor_IsOnHorse(this) && TESObjectREFR_GetInteraction(this, (void**)&handle) && RefrInteraction_IsInteractionTarget_8c670((char*)handle, target)) {
             // Actor::IsOnFlyingMount gates the mounted-player branch
             if ((char*)this == ((char*)TESObjectREFR_pPlayerRefr) && ((bool (*)(void*))Actor_IsOnFlyingMount)(this) &&
                 (target->actorState1.lifeState & 0x1C0000)) {
@@ -6470,7 +6470,7 @@ void Actor::ActivatedReference(TESObjectREFR* other /* src: GUESS (medium) */, i
             } else {
                 Actor_InitiateClearMountPosition(target);
             }
-        } else if (!sub_1406be200(target)) {
+        } else if (!Actor_IsBeingRidden(target)) {
             Actor_InitiateMountPackage(this, target);
         }
         RefrInteraction* handleObj = (RefrInteraction*)handle;  // src: GUESS (medium)
@@ -6527,7 +6527,7 @@ __int64 Actor::OnPlayIdle(MovementMessagePlayIdle* msg /* src: GUESS (medium) */
     char(&reqData)[0x28] = req.s30;  // src: GUESS (low) request sub-object at +0x30
     int& reqFlags = req.f58;  // src: GUESS (low) request field at +0x58
     ActionInput_ctor(&req, 2, this, keyword, 0);
-    sub_14023fea0(reqName);
+    ActionOutput_ctor(reqName);
     reqFlags = 0;
     reqBase[0] = TESActionData_vftable;
     BSFixedString_assign_b11e0((char**)reqName, (char**)&msg->animEventName);
@@ -6569,7 +6569,7 @@ int Actor::OnActorCollision(char* msg /* src: GUESS (medium) */) {
     TagScope_1406a8620 tag(0x68);
     unsigned handle = ((Struct_1406a8620_msg*)msg)->unk10;  // src: GUESS (medium)
     RefPtr_1406a8620 target;
-    ((bool (*)(unsigned* handle, char** out))sub_14018ff80)(&handle, &target.p);
+    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&handle, &target.p);
 
     if (target.p && handle != actor->cartHandle) {
         if ((*(const Actor_vtbl**)(actor))->ShouldRespondToActorCollision(actor, (MovementMessageActorCollision*)msg, &target.p)) {
@@ -6591,7 +6591,7 @@ int Actor::OnActorCollision(char* msg /* src: GUESS (medium) */) {
                 AIProcess_SetHigh_PlayerActionReaction((char*)actor->currentProcess, (char*)0xE);
 
                 RefPtr_1406a8620 mount;
-                if (sub_1406be200((Actor*)target.p)) {
+                if (Actor_IsBeingRidden((Actor*)target.p)) {
                     ((PlayerCharacter*)(*(char**)&g_pPlayer))->GetMount(&mount.p);
                 }
 
@@ -6637,7 +6637,7 @@ struct PathingCellPointer {
 };
 
 // src: GUESS (high) (what the three functions do: the owner is an NPC or a faction; every reference of the cell is asked; bit 9 of the flags)
-__forceinline bool IsOwner(TESObjectCELL* cell, Actor* actor) { return sub_1402be800((char*)cell, actor); }
+__forceinline bool IsOwner(TESObjectCELL* cell, Actor* actor) { return TESObjectCELL_GetActorInLockList((char*)cell, actor); }
 __forceinline bool IsLastOwnerInside(TESObjectCELL* cell, Actor* actor) { return TESObjectCELL_IsLastLockListActorLeaving(cell, actor) != 0; }
 __forceinline void SetWarnToLeave(TESObjectCELL* cell, bool isOn) { TESObjectCELL_SetWarnToLeave(cell, isOn); }
 
@@ -6832,7 +6832,7 @@ char Actor::IsMountedBy(Actor* expectedRef /* src: GUESS (medium) */) {
 bool Actor::InitiateDismountPackage() {
     SKD_FN(1406ac260);
     bool dismounted = false;  // src: GUESS (high) (returned as "dismount package issued")
-    if (!sub_140285a30(this)) return dismounted;  // src: GUESS (low)
+    if (!Actor_IsOnHorse(this)) return dismounted;  // src: GUESS (low)
     if (bit_1406ac260(this->boolFlags, 3)) return dismounted;
     AIProcess* process = this->currentProcess;  // src: GUESS (medium) (actor's AI process)
     if (process && process->processLevel > 1) {
@@ -6881,12 +6881,12 @@ bool Actor::InitiateDismountPackage() {
                         } else {
                             restore = 0;
                         }
-                        sub_14066cea0(coll, fi);
+                        bhkWorldObject_SetCollisionFilter(coll, fi);
                     }
                     bool ok = bhkCharacterController_CheckGoodPos(controller, AIProcess_GetActorMountEntryPosition(this->currentProcess), &fl, true);  // src: GUESS (medium) (sweep succeeded)
                     if (coll && restore) {
                         unsigned fi = collFilter((char*)coll);  // src: GUESS (low) (collision filter)
-                        sub_14066cea0(coll, (fi & 0x7f) == 0x1e ? fi | 0x8000 : fi);
+                        bhkWorldObject_SetCollisionFilter(coll, (fi & 0x7f) == 0x1e ? fi | 0x8000 : fi);
                     }
                     if (!ok) {
                         if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr)) UIUtils_PlayMenuSound_92170(TESAudio_GetNoActivationSound());
@@ -6998,7 +6998,7 @@ void Actor::PreloadRaceData(char* refr /* src: GUESS (medium) */) {
         BaseExtraList_RemoveExtra((char*)extraList, 0xB1);  // src: GUESS (low)
     }
 
-    unsigned int fileIdx = sub_1403afeb0(this->data.objectReference);  // src: GUESS (medium)
+    unsigned int fileIdx = TESActorBase_GetSex(this->data.objectReference);  // src: GUESS (medium)
 
     ExtraRaceDataObj* raceData = new ExtraRaceDataObj();  // src: GUESS (high)
 
@@ -7273,7 +7273,7 @@ check_count:
             if (proc) {
                 InventoryEntryData* entry = proc->GetCurrentWeapon((unsigned char)isLeftHand);  // src: GUESS (medium)
                 if (entry) {
-                    extra = sub_140228e10(entry, isLeftHand);
+                    extra = InventoryEntryData_GetWornExtra(entry, isLeftHand);
                 }
             }
         }
@@ -8005,7 +8005,7 @@ void Actor::OnActorValueModified(int kind /* src: GUESS (medium) */, float value
         break;
     }
     if (this->currentProcess != nullptr && delta < 0.0f) {
-        if (this->currentProcess->GetRegenDelay(kind) < threshold) sub_1407001c0(this->currentProcess, kind, threshold);
+        if (this->currentProcess->GetRegenDelay(kind) < threshold) AIProcess_SetRegenDelay(this->currentProcess, kind, threshold);
     }
     if (handler != nullptr) handler(this, kind, value, delta, extra);
 }
@@ -8558,8 +8558,8 @@ __forceinline void StandUp(Actor* self) {
     const unsigned int kLifeStateMask = 0xF << 21, kUnconscious = 3 << 21, kRestrained = 6 << 21;
     const unsigned int state = self->actorState1.lifeState;
     const unsigned int lifeState = state & kLifeStateMask;
-    if ((state & kSitSleepMask) && lifeState != kRestrained && lifeState != kUnconscious && !sub_1406be200(self) &&
-        (self != TESObjectREFR_pPlayerRefr || !sub_140285a30(self)))
+    if ((state & kSitSleepMask) && lifeState != kRestrained && lifeState != kUnconscious && !Actor_IsBeingRidden(self) &&
+        (self != TESObjectREFR_pPlayerRefr || !Actor_IsOnHorse(self)))
         self->StopInteractingQuick(0);
 }
 }
@@ -8660,7 +8660,7 @@ unsigned* Actor::GetInteractionHandle(unsigned* out /* src: GUESS (medium) */, O
             *out = ownId;
             return out;
         }
-        if (sub_140285a30(this) != 0) {
+        if (Actor_IsOnHorse(this) != 0) {
             RefGuard_1406d39c0 guard /* src: GUESS (medium) */;
             if (TESObjectREFR_GetInteraction(this, &guard.p) != 0) *out = ((Struct_1406a8620_msg*)guard.p)->unk10;
         }

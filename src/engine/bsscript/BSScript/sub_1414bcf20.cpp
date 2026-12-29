@@ -18,14 +18,14 @@ struct Opaque_1414bcf20_ctx;
 
 // Opaque_1414bcf20_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414bcf20_resolved;
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Object_UnlockForRunning(void* a, void* b);  // 14148f380
 extern "C" char BSScript_Stack_PopFrame(void* a);  // 14149e420
 
 extern "C" void sub_1414bcf20(Opaque_1414bcf20_ctx* ctx /* src: GUESS (low) */, Struct_14149c7d0* apStack /* name src: FO4_PDB */) {
     Struct_1414bcf20_node* node = (Struct_1414bcf20_node*)*(char**)&apStack->unk60;  // src: GUESS (medium)
     while (node) {
-        Opaque_1414bcf20_resolved* resolved = (Opaque_1414bcf20_resolved*)*(void**)sub_141490780(&node->unk28);  // src: GUESS (medium)
+        Opaque_1414bcf20_resolved* resolved = (Opaque_1414bcf20_resolved*)*(void**)BSScript_Variable_AsObjectReference(&node->unk28);  // src: GUESS (medium)
         if (resolved)
             BSScript_Object_UnlockForRunning(resolved, apStack);
         node = (Struct_1414bcf20_node*)node->unk08;

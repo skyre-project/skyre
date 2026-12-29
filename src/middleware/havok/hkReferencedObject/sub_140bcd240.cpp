@@ -317,7 +317,7 @@ extern "C" char* hkbCharacterSetup_ctor_ffcf0(void* mem);  // 140affcf0
 extern "C" void* hkbCharacterSetup_GetCharacterPropertyIdMap(char* rig);  // 140b00070
 extern "C" void hkbCharacterSetup_setCharacterPropertyIdMap(char* obj, void* p);  // 140b00080
 extern "C" void hkpPointToPathConstraintData_setPath(char* obj, void* p);  // 140affe70
-extern "C" char* sub_140beca00(void* mem, char* src);
+extern "C" char* hkaSkeletonMapper_ctor(void* mem, char* src);  // 140beca00
 extern "C" bool BShkbUtils_GetRootIndex(void* p, short* out);  // 140bdfe80
 extern "C" void* hkaSkeletonUtils_getBoneChain(void* out, char* skel, unsigned short root, unsigned short bone, LocalArr16* arr);  // 140bf2560
 extern "C" void hkReferencedObject_AddReference(void* p);  // 140aa26b0
@@ -695,7 +695,7 @@ __forceinline void BuildRig(char* a1, LoadInfo& info) {
     if (((Struct_BuildRig_a0*)rig)->unk28) {
         char* m = HeapAlloc(0x90);
         *(unsigned short*)&((hkaSkeletonMapper*)m)->memSizeAndFlags = 0x90;
-        char* mp = sub_140beca00(m, ((Struct_BuildRig_a0*)rig)->unk28 + 0x10);
+        char* mp = hkaSkeletonMapper_ctor(m, ((Struct_BuildRig_a0*)rig)->unk28 + 0x10);
         hkReferencedObject_AddReference(sk1);
         if (*(void**)&((hkaSkeletonMapper*)mp)->mapping.skeletonA) hkReferencedObject_RemoveReference(*(void**)&((hkaSkeletonMapper*)mp)->mapping.skeletonA);
         *(char**)&((hkaSkeletonMapper*)mp)->mapping.skeletonA = sk1;
@@ -707,7 +707,7 @@ __forceinline void BuildRig(char* a1, LoadInfo& info) {
     if (((Struct_BuildRig_a0*)rig)->unk30) {
         char* m = HeapAlloc(0x90);
         *(unsigned short*)&((hkaSkeletonMapper*)m)->memSizeAndFlags = 0x90;
-        char* mp = sub_140beca00(m, ((Struct_BuildRig_a0*)rig)->unk30 + 0x10);
+        char* mp = hkaSkeletonMapper_ctor(m, ((Struct_BuildRig_a0*)rig)->unk30 + 0x10);
         hkReferencedObject_AddReference(sk2);
         if (*(void**)&((hkaSkeletonMapper*)mp)->mapping.skeletonA) hkReferencedObject_RemoveReference(*(void**)&((hkaSkeletonMapper*)mp)->mapping.skeletonA);
         *(char**)(mp + 0x10) = sk2;

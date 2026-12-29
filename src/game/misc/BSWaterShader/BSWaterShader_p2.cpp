@@ -269,7 +269,7 @@ void* D3DXMatrixMultiplyTranspose(void* out, const void* m1, const void* m2);  /
 void* D3DXMatrixTranspose_a9c78(void* out, const void* m);  // D3DXMatrixTranspose
 void* D3DXMatrixMultiply(void* out, const void* m1, const void* m2);  // D3DXMatrixMultiply
 char* BSShaderManager_GetCurrentAccumulator();
-char** sub_14154d070(char* pass);
+char** BSRenderPass_QLights(char* pass);
 
 extern char DAT_1420cff48[];  // VS constant buffer holder (pointer)
 extern char DAT_1420cff50[];  // PS constant buffer holder (pointer)
@@ -325,7 +325,7 @@ inline char* texOf(NiSourceTexture* tex)  // NiSourceTexture -> renderer texture
 }
 
 }
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" __declspec(dllimport) int strcat_s(char* dst, unsigned long long cap, const char* src);
 
 // sub_14154ddd0  name: BSWaterShader::SetupGeometry  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of BSShader; 2 of 2 other sourced functions in this slot have the name)
@@ -444,7 +444,7 @@ void BSWaterShader::SetupGeometry(char* passArg) {
         unsigned n = nLights;
         do {
             unsigned j = i + 1;
-            Struct_14154ddd0_entry* entry = (Struct_14154ddd0_entry*)sub_14154d070((char*)pass)[j];
+            Struct_14154ddd0_entry* entry = (Struct_14154ddd0_entry*)BSRenderPass_QLights((char*)pass)[j];
             Struct_14154ddd0_light* light = (Struct_14154ddd0_light*)(entry->unk48);
             unsigned long long o = (unsigned long long)i * 16;
             if (entry->unk62 && light) {
@@ -456,7 +456,7 @@ void BSWaterShader::SetupGeometry(char* passArg) {
                 ((Struct_14154ddd0_posOut*)((char*)posOut + o))->unk04 = y;
                 ((Struct_14154ddd0_posOut*)((char*)posOut + o))->unk08 = z;
                 ((Struct_14154ddd0_posOut*)((char*)posOut + o))->unk0C = w;
-                float k = light->unk134 * ((Struct_14154ddd0_j*)(sub_14154d070((char*)pass)[j]))->unk14;
+                float k = light->unk134 * ((Struct_14154ddd0_j*)(BSRenderPass_QLights((char*)pass)[j]))->unk14;
                 float r = light->unk11C;
                 float g = light->unk120;
                 float b = light->unk124;

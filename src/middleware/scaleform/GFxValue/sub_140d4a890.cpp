@@ -73,7 +73,7 @@ static_assert(sizeof(Struct_140d4a890_self) == 0x28, "Struct_140d4a890_self layo
 extern "C" void GFxMatrix2D_SetIdentity(void* out);  // 140d03aa0
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
 extern "C" void GMatrix2D_TransformByInverse(float* in, float* out, float* ref);  // 140d03ee0
-extern "C" char sub_140d35f00(void* self, bool b);
+extern "C" char GFxASCharacter_IsUsedAsMask(void* self, bool b);  // 140d35f00
 extern "C" GMatrix3D* GFxCharacter_GetPerspective3D(void* self, bool b);  // 140d33fa0
 extern "C" GMatrix3D* GFxCharacter_GetView3D(void* self, bool b);  // 140d35730
 extern "C" void NiMatrix4_SetIdentity(void* buf);  // 140d02350
@@ -109,7 +109,7 @@ extern "C" void sub_140d4a890(Struct_140d4a890_self* self, bool flag) {
         v13[0] = x;
         v13[1] = y;
         GMatrix2D_TransformByInverse(v17, v12, v13);
-        if (sub_140d35f00(obj, true)) {
+        if (GFxASCharacter_IsUsedAsMask(obj, true)) {
             GMatrix3D* r14 = GFxCharacter_GetPerspective3D(obj, true);
             GMatrix3D* rbx = GFxCharacter_GetView3D(obj, true);
             if (r14) {

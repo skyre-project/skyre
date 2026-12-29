@@ -266,7 +266,7 @@ static_assert(sizeof(Struct_14157f080_planes1) == 0x68, "Struct_14157f080_planes
 }
 
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
-extern "C" void sub_141581730(BSShadowDirectionalLight* self, float* dir, int oldMoving);
+extern "C" void BSShadowDirectionalLight_BlendSunDirection_81730(BSShadowDirectionalLight* self, float* dir, int oldMoving);  // 141581730
 extern "C" float* NiFrustum_ctor_f89f0(float* self, float left, float right, float top, float bottom, float nearD, float farD, bool ortho);  // 140ef89f0
 extern "C" void NiCamera_SetViewFrustum(char* cam, const float* frustum);  // 140eefae0
 extern "C" void NiAVObject_Update(NiAVObject* obj, void* updateData);  // 140ee0930
@@ -456,7 +456,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
                 dir.z = stored[2];
             }
         } else {
-            ::sub_141581730(this, &dir.x, oldMoving);
+            ::BSShadowDirectionalLight_BlendSunDirection_81730(this, &dir.x, oldMoving);
         }
     }
 

@@ -30,7 +30,7 @@ struct ProcessLists;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" void ProcessLists_AddTempEffect(ProcessLists* a, BSTempEffect* b);  // 140784ad0
 extern "C" void BSShaderUtil_EnableBloodDecalGeometry(NiAVObject* a, unsigned char b);  // 141515380
-extern "C" void sub_1415153e0(NiAVObject* a, float x);
+extern "C" void BSShaderUtil_SetWeaponBloodAmount(NiAVObject* a, float x);  // 1415153e0
 extern "C" char* DAT_1420b2f88;
 extern "C" unsigned DAT_1420b2f6c;
 extern "C" char* PTR_DAT_1420b2f78;
@@ -78,8 +78,8 @@ struct Struct_1404b5de0_table {
 };
 static_assert(sizeof(Struct_1404b5de0_table) == 0x18, "Struct_1404b5de0_table layout");
 }
-extern "C" long long RemoveEffectAt(void*, void*);
-extern "C" void EmptyFunction_b6570(void*, void*, unsigned int);
+extern "C" long long RemoveEffectAt(void*, void*);  // 1404b6180
+extern "C" void EmptyFunction_b6570(void*, void*, unsigned int);  // 1404b6570
 extern "C" int DAT_1420b2f70;
 extern "C" int DAT_1420b2f74;
 extern "C" float DAT_1420b2f98;
@@ -99,7 +99,7 @@ BSTempEffectWeaponBlood* BSTempEffectWeaponBlood::Construct(float lifetime /* sr
         *(int*)&this->alphaThreshold = 0;
         // set up the weapon node's flag record and fade alpha test
         BSShaderUtil_EnableBloodDecalGeometry(this->weapon3D, 1);
-        ::sub_1415153e0(this->weapon3D, 0.0f);
+        ::BSShaderUtil_SetWeaponBloodAmount(this->weapon3D, 0.0f);
         // register this with the global effect manager
         ProcessLists_AddTempEffect(ProcessLists_pInstance, this);
     } catch (...) {
@@ -178,7 +178,7 @@ bool BSTempEffectWeaponBlood::Update(float dt /* src: GUESS (medium) */) {
             const float newAlpha = Clamp01_1404b60a0((fWeaponBloodFadeDuration - overdue) / fWeaponBloodFadeDuration);  // src: GUESS (medium)
             if (newAlpha < this->alphaThreshold) {
                 this->alphaThreshold = newAlpha;
-                ::sub_1415153e0(this->weapon3D, newAlpha);
+                ::BSShaderUtil_SetWeaponBloodAmount(this->weapon3D, newAlpha);
             }
             BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold, fWeaponBloodAlphaToRGBScale);
             return true;
@@ -281,7 +281,7 @@ void BSTempEffectWeaponBlood::SetBlood(float alpha /* src: GUESS (medium) */, ch
     float clamped = _mm_cvtss_f32(clampedVec);  // src: GUESS (high)
     if (forceStore || clamped < this->alphaThreshold) {
         this->alphaThreshold = clamped;
-        sub_1415153e0(this->weapon3D, clamped);
+        BSShaderUtil_SetWeaponBloodAmount(this->weapon3D, clamped);
     }
     BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold, fWeaponBloodAlphaToRGBScale);
     // lifetime is refreshed from age only on the forced path
@@ -297,7 +297,7 @@ void BSTempEffectWeaponBlood::AddBlood(float dt) {
     if (dt <= 0.0f) dt = 0.0f;
     if (kFloat_1_copy10 <= dt) dt = kFloat_1_copy10;
     this->alphaThreshold = dt;
-    sub_1415153e0(this->weapon3D, dt);
+    BSShaderUtil_SetWeaponBloodAmount(this->weapon3D, dt);
     BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold, fWeaponBloodAlphaToRGBScale);
     this->lifetime = fWeaponBloodLifetime + this->age;
 }

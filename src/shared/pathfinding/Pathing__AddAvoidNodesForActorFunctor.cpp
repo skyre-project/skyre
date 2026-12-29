@@ -61,7 +61,7 @@ struct RetailHeapFn {
     ~RetailHeapFn() { vt = BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 }
-extern "C" bool sub_14018ff80(void* in /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* in /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);  // 14018ff80
 namespace {
 struct NodeRef {
     char* p;
@@ -83,7 +83,7 @@ struct NodeRef {
 char Pathing__AddAvoidNodesForActorFunctor::sub_1404db970(void* handle /* src: GUESS (medium) */) {
     SKD_FN(1404db970);
     NodeRef ref;  // src: GUESS (medium)
-    sub_14018ff80(handle, &ref.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &ref.p);
     TESObjectREFR* node = (TESObjectREFR*)ref.p;  // src: GUESS (medium)
     if (node && (char*)node != (char*)this->thisActor) {
         float dz = this->thisActorLocation.z - node->data.location.z;  // src: GUESS (medium)

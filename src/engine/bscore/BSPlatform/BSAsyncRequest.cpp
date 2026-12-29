@@ -592,7 +592,7 @@ long long BSAsyncRequest::sub_1412ae460() {
 
 // sub_1412ae4a0  name: BSPlatform::BSAsyncRequest<std::function<void(BNetResult,unsigned long long,int)>>::ReleaseCallback  // src: GUESS (confidence: medium) (RTTI: vtable slot 2 of BSAsyncRequest; ends the request part at +8 and destroys the std::function at +0x48)
 // sub_1412ae4a0: calls sub_1412ed610(this+8), then if this+0x80 is non-null invokes its vfunc+0x20(obj, obj!=this+0x48) and clears the slot.
-long long BSAsyncRequest::sub_1412ae4a0() {
+long long BSAsyncRequest::ReleaseCallback() {
     SKD_FN(1412ae4a0);
     long long ret = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium)
     Struct_1412ae4a0_slot* slot = (Struct_1412ae4a0_slot*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low)

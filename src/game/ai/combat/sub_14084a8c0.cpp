@@ -26,7 +26,7 @@ extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4fd00(void);  //
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4e3b0(void);  // 14084e3b0: hash of "CombatInventoryItemMagicT", cached once
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4ec20(void);  // 14084ec20: GetFactoryTypeHash
 extern "C" bool BSScatterTable_Insert_0d6f0(void* m, void* pkey, void* pval, void* extra);  // 14080d6f0: BSScatterTable::Insert
-extern "C" void* sub_14080dc90(void);  // CombatMagicCaster_GetSingleton
+extern "C" void* BSTSingletonImplicit_QInstance_0dc90(void);  // 14080dc90: CombatMagicCaster_GetSingleton
 
 extern "C" char DAT_14194f9d8[];
 extern "C" char DAT_14194fa18[];
@@ -48,7 +48,7 @@ extern "C" char DAT_14194fd78[];
 
 namespace {
 __forceinline void RegSlot(unsigned int* k, unsigned long long* v, unsigned long long* x) {
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, k, v, x);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, k, v, x);
 }
 }
 

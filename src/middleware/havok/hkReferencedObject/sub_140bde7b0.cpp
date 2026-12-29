@@ -84,7 +84,7 @@ extern "C" void* BShkbHkxDB_NameContext_ctor(char* self, void* name);  // 140bc4
 extern "C" int BShkbHkxDB_Request_c5230(long long* id, long long* out, unsigned char flag, unsigned arg4, long long arg5);  // 140bc5230
 extern "C" void sub_140bc8620(char* base, long long p2, unsigned int p3);
 extern "C" bool sub_140be5130(long long* p1, void* a1, Struct_140bde7b0* a2, hkbCharacter* a4, void* a5, void* a6, long long* p7);
-extern "C" void* sub_140c01090(void* a, unsigned long long* src, int n);
+extern "C" void* hkbSymbolLinker_link(void* a, unsigned long long* src, int n);  // 140c01090
 extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, char* p3);  // 140ec0e50
 extern "C" bool BSResource_NormalizePath(const char* src, char* dst, char flag);  // 140ec1280
 extern "C" void* BSResource_ID_ctor(long long* self, const void* arg);  // 140ed3e80
@@ -259,13 +259,13 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* a1, Struct_140bde7b0* a2, const
                 continue;
 
             v39 = nullptr;
-            RefObj* r1 = (RefObj*)sub_140c01090(a6, (unsigned long long*)sub2->unk30, sub2->unk38);
+            RefObj* r1 = (RefObj*)hkbSymbolLinker_link(a6, (unsigned long long*)sub2->unk30, sub2->unk38);
             v39 = r1;
-            RefObj* r2 = (RefObj*)sub_140c01090(a5, (unsigned long long*)sub2->unk10, sub2->unk18);
+            RefObj* r2 = (RefObj*)hkbSymbolLinker_link(a5, (unsigned long long*)sub2->unk10, sub2->unk18);
             if (r1 && r1 != r2)
                 hkReferencedObject_RemoveReference(r1);
             v39 = r2;
-            RefObj* r3 = (RefObj*)sub_140c01090(&v46.f0, (unsigned long long*)sub2->unk40, sub2->unk48);
+            RefObj* r3 = (RefObj*)hkbSymbolLinker_link(&v46.f0, (unsigned long long*)sub2->unk40, sub2->unk48);
             if (r2 && r2 != r3)
                 hkReferencedObject_RemoveReference(r2);
             if (r3)
@@ -282,7 +282,7 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* a1, Struct_140bde7b0* a2, const
         if (p40) {
             hkbCharacterStringData* p98 = p40->stringData;
             if (p98) {
-                result = sub_140c01090(&v46.f0, (unsigned long long*)p98->characterPropertyNames.data, p98->characterPropertyNames.size);
+                result = hkbSymbolLinker_link(&v46.f0, (unsigned long long*)p98->characterPropertyNames.data, p98->characterPropertyNames.size);
             }
         }
     }

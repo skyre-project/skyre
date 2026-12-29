@@ -149,7 +149,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
 extern "C" unsigned int hkStringPtr_getLength(char* a);  // 140aa7850
 extern "C" char str_141a04448[];
-extern "C" void sub_140bb7eb0(void*, unsigned int, void*, void*);
+extern "C" void BSEventOnFalseToTrueModifier_dtor(void*, unsigned int, void*, void*);  // 140bb7eb0
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 // Opaque_140bb7d70_oldRef60: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb7d70_oldRef60;
@@ -192,9 +192,9 @@ static_assert(sizeof(Struct_140bb7d70_self) == 0xA0, "Struct_140bb7d70_self layo
 }
 struct RefObj;
 extern "C" char DAT_1419de6c8[];
-extern "C" void hkReferencedObject_AddReference(hkReferencedObject* obj);
-extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);
-extern "C" hkbNode* hkbNode_ctor(hkbNode* self, const hkbNode* src);
+extern "C" void hkReferencedObject_AddReference(hkReferencedObject* obj);  // 140aa26b0
+extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
+extern "C" hkbNode* hkbNode_ctor(hkbNode* self, const hkbNode* src);  // 140adbd30
 
 // sub_140bb78f0  name: BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier  // src: LE_MAP (??0BSEventOnFalseToTrueModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 BSEventOnFalseToTrueModifier* BSEventOnFalseToTrueModifier::Construct() {
@@ -263,7 +263,7 @@ BSEventOnFalseToTrueModifier* BSEventOnFalseToTrueModifier::DeletingDtor(unsigne
     SKD_FN(140bb7f20);
     unsigned char lowFlags = flags;  // src: GUESS (medium) low byte of flags
     unsigned int index;  // src: GUESS (low) index passed to the TLS dispatch
-    ::sub_140bb7eb0(this, flags, extraArg3, extraArg4);
+    ::BSEventOnFalseToTrueModifier_dtor(this, flags, extraArg3, extraArg4);
     if ((lowFlags & 1) == 0)
         return this;
     if ((lowFlags & 4) != 0) {

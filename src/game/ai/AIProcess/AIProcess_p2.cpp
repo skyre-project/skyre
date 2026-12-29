@@ -39,7 +39,7 @@ extern float DAT_143275608;
 extern char vtbl_14191f648[];
 extern char vtbl_141836cc8[];
 void* AIProcess_GetRunOncePackage(void*);
-void* sub_1407220d0(void*);
+void* AIProcess_GetActorPackage(void*);
 bool AIProcess_CanProcessPackage(void*, void*, void*);
 void BSAutoLock_BSSpinLock_ctor(void**, void*);
 bool Actor_DoesFly(void*);
@@ -425,7 +425,7 @@ void AIProcess::InitActorAnimPose(Actor* actor) {
         TagScope tag(0x73);  // src: GUESS (high) alloc-tag scope from the 0x73 argument
         TESPackage* proc = (TESPackage*)AIProcess_GetRunOncePackage(this);  // src: GUESS (medium) procedure object
         if (!proc) proc = this->currentPackage.package;
-        PackageProcedureNodeState* extra = (PackageProcedureNodeState*)sub_1407220d0(this);  // src: GUESS (medium) lock target for the visitor
+        PackageProcedureNodeState* extra = (PackageProcedureNodeState*)AIProcess_GetActorPackage(this);  // src: GUESS (medium) lock target for the visitor
         if (proc && extra && AIProcess_CanProcessPackage(this, actor, proc)) {
             LockRef lock;  // src: GUESS (medium) reentrant handle guarding extra
             BSAutoLock_BSSpinLock_ctor((void**)&lock.r, extra);

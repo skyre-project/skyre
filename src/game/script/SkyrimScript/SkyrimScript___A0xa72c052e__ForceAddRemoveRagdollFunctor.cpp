@@ -65,7 +65,7 @@ struct Opaque_140a43770_src;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" unsigned long long sub_140555f80(char* flag, long long** pobj);
+extern "C" unsigned long long RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call(char* flag, long long** pobj);  // 140555f80
 extern "C" long long sub_140555fd0(char* flag, long long** pp);
 extern "C" unsigned long long RagdollSystemUtils_SetPhysicsWorldFunctor_call(long long* ctx, long long** pobj);  // 140556020
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
@@ -153,7 +153,7 @@ __forceinline void VisitGraphs(char* mgr, Fn fn, Ctx* ctx) {
 
 }
 struct Stream;
-extern "C" bool sub_1409d1ad0(void* a, int* b);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* a, int* b);  // 1409d1ad0
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
 extern "C" char SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" char DAT_1421a36e0[];
@@ -193,7 +193,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::su
             GraphMgrPtr mgr;
             void* holder = ref.p + 0x38;  // src: GUESS (medium) (graph manager holder)
             if ((*(bool (**)(void*, char**))(*(char**)holder + 0x10))(holder, &mgr.p)) {
-                VisitGraphs(mgr.p, sub_140555f80, &removeFlag);
+                VisitGraphs(mgr.p, RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call, &removeFlag);
             }
         }
     } else {
@@ -217,7 +217,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::su
 // sub_140a43b40: gated byte-append to a stream buffer, with vtable fallback when the stream is not direct
 char SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::SaveBoolValue(char* stream /* src: GUESS (medium) */) {
     SKD_FN(140a43b40);
-    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && sub_1409d1ad0(stream, (int*)&this->refHandle[0])) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && SkyrimScript_SaveObjectReferenceHandle(stream, (int*)&this->refHandle[0])) {
         bool flag = this->add != 0;  // src: GUESS (medium) byte flag at this+0x20 becomes the appended value
         if (*(stream + 0x18) && ((Struct_140a43b40_stream*)stream)->unk10) {
             if (!BSStorage_PrepareStreamBuffer((Stream*)stream, 1)) {
@@ -235,7 +235,7 @@ char SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::SaveBoolValue(cha
 }
 
 // sub_140a43bf0  name: SkyrimScript::`anonymous namespace'::ForceAddRemoveRagdollFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtables of the classes with this slot have it there)
-__int64 SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::sub_140a43bf0(__int64* target /* src: GUESS (low) */) {
+__int64 SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::Load(__int64* target /* src: GUESS (low) */) {
     SKD_FN(140a43bf0);
     char flag;  // src: GUESS (medium)
     unsigned char ok;  // src: GUESS (medium)

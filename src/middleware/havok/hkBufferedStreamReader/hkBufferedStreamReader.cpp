@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140aac5c0_a1) == 0x38, "Struct_140aac5c0_a1 layout")
 
 // sub_140aac330  name: hkBufferedStreamReader::hkBufferedStreamReader  // src: EXE (RTTI hkBufferedStreamReader; stores its vtable into this last (constructor), in no vtable slot)
 // hkBufferedStreamReader ctor (sub_140aac330): stores source, vtable, flags, inits sub-buffer, returns this.
-char* hkBufferedStreamReader::sub_140aac330(BShkbHkxDB__StreamAdaptor* s /* name src: FO4_PDB */, unsigned int bufSize /* name src: FO4_PDB */) {
+char* hkBufferedStreamReader::ctor(BShkbHkxDB__StreamAdaptor* s /* name src: FO4_PDB */, unsigned int bufSize /* name src: FO4_PDB */) {
     SKD_FN(140aac330);
     this->stream = s;
     *(void**)this = DAT_1419bee80;

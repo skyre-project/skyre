@@ -79,7 +79,7 @@ extern "C" char* ConditionCheckParams_ctor(char* a);  // 1404a6630
 extern "C" void ConditionCheckParams_InitFromForm(char* self, char* form);  // 1404a6710
 extern "C" bool TESCondition_IsTrue_a6e70(char* a1, char* a2);  // 1404a6e70
 extern "C" void AIProcess_SetSandboxLocation(char* a, char* b);  // 1406f2230
-extern "C" char* sub_1407220d0(char* a1);
+extern "C" char* AIProcess_GetActorPackage(char* a1);  // 1407220d0
 namespace {
 struct StepCallArg {
     void* unk00;
@@ -121,7 +121,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
     bool advanced = false;  // src: GUESS (medium) set once the index has moved past a candidate
     u64 ownerBits = **arContext;  // src: GUESS (low)
     u64 stepKey = (u64)stepList->childState;  // src: GUESS (low) cached key from the sequence
-    PackageProcedureNodeState* curNode = (PackageProcedureNodeState*)sub_1407220d0(((Struct_14048c4d0_ownerBits*)ownerBits)->unkF8);  // src: GUESS (medium) node for the owner
+    PackageProcedureNodeState* curNode = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048c4d0_ownerBits*)ownerBits)->unkF8);  // src: GUESS (medium) node for the owner
     u64 resNodeKey = 0;  // src: GUESS (medium) key of the node after execution
     PackageProcedureNodeState* startNode = curNode;  // src: GUESS (medium) node captured before execution
     PackageProcedureNodeState* prevNode = curNode;  // src: GUESS (medium) node to compare against after execution
@@ -184,7 +184,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
         callArg.unk10 = 0;
         ((void (*)(char*, StepCallArg*))(*(const IProcedureTreeItem_vtbl**)chosen)->Process)((char*)chosen, &callArg);
 
-        PackageProcedureNodeState* resNode = (PackageProcedureNodeState*)sub_1407220d0(((Struct_14048c4d0_arContext_b*)(**arContext))->unkF8);  // src: GUESS (medium) node after execution
+        PackageProcedureNodeState* resNode = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048c4d0_arContext_b*)(**arContext))->unkF8);  // src: GUESS (medium) node after execution
         if (resNode)
             resNodeKey = (u64)resNode->package;
         if (resNode != prevNode || resNodeKey != startKey)

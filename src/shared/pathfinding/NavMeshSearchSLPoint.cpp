@@ -141,7 +141,6 @@ __forceinline bool CallCheck(QueryObj& a, QueryObj& b) {
 }
 
 }
-extern "C" void sub_1411ff770();
 extern "C" char vtbl_1418dea88[];
 
 // sub_1404f1170  name: NavMeshSearchSLPoint::NavMeshSearchSLPoint  // src: EXE (RTTI NavMeshSearchSLPoint; constructor stores vtbl_1418dea88)
@@ -502,5 +501,5 @@ void NavMeshSearchSLPoint::Destruct_1404f1230() {
     SKD_FN(1404f1230);
     void** a = (void**)this;
     *a = vtbl_1418dea88;
-    ((void (*)(void**))sub_1411ff770)(a);
+    ((void (*)(void**))BSNavmeshSearch_dtor)(a);
 }

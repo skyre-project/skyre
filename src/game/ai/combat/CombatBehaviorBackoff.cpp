@@ -164,7 +164,7 @@ struct Struct_140885810_self {
 static_assert(sizeof(Struct_140885810_self) == 0x10, "Struct_140885810_self layout");
 }
 extern "C" __declspec(thread) void* tls_6a0;
-extern "C" bool sub_14086a950(float* a1, float* a2);
+extern "C" bool CombatUtilities_IsActorMovingToward(float* a1, float* a2);  // 14086a950
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" void CombatPath_Stop(long long* self);  // 1408d91d0
@@ -207,7 +207,7 @@ struct BGSLoadGameBuffer;
 namespace {
 }
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408854b0  name: CombatBehaviorBackoff::Enter  // src: FO4_PDB (order: between 140884a10 and 140885e80; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 974, here 844)
 // sub_1408854b0: evaluates and creates a combat retreat/back-away path for a pair of actors from TLS combat context
@@ -397,7 +397,7 @@ void CombatBehaviorBackoff::Update() {
         }
 
         // Distance check between the two cached actors; on success, notify and ascend.
-        if (sub_14086a950((float*)actor1, &actor2->unk54)) {
+        if (CombatUtilities_IsActorMovingToward((float*)actor1, &actor2->unk54)) {
             CombatPath_Stop((long long*)self->unk00);
             CombatBehaviorThread_Ascend((char*)tls_6a0);
         }
@@ -425,7 +425,7 @@ void CombatBehaviorBackoff::LoadGame(BGSLoadGameBuffer* stream) {
     SKD_FN(140885a90);
     CombatBehaviorBackoff* self = this;
     AITimer_LoadGame(&self->checkPathTimer.startTime, stream);
-    CombatProjectileAimController* newPtr = sub_140855090(stream);  // src: GUESS (medium) (value returned by sub_140855090)
+    CombatProjectileAimController* newPtr = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (value returned by sub_140855090)
     NiRefObject* oldPtr = (NiRefObject*)self->path;  // src: GUESS (medium) (previous pointer held at [self])
     if (((char*)oldPtr) != (char*)newPtr) {
         if (newPtr)

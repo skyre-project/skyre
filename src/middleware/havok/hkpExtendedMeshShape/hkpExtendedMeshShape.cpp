@@ -81,7 +81,7 @@ extern "C" __m128 DAT_1417f3db0;
 extern "C" __m128 DAT_141864da0;
 
 // sub_140c56dc0  name: hkpExtendedMeshShape::hkpExtendedMeshShape  // src: EXE (RTTI hkpExtendedMeshShape; stores its vtable into this last (constructor), in no vtable slot)
-char* hkpExtendedMeshShape::sub_140c56dc0(float value /* src: GUESS (low) */, int a3) {
+char* hkpExtendedMeshShape::ctor(float value /* src: GUESS (low) */, int a3) {
     SKD_FN(140c56dc0);
     hkpShapeCollection_ctor((char*)this, (char*)0xE, (char*)1);
     ((Struct_140c56dc0_this*)this)->unk00 = (void*)DAT_141a16e90;

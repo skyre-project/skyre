@@ -60,7 +60,7 @@ struct Struct_140e4e8c0_srcBuf {
 static_assert(sizeof(Struct_140e4e8c0_srcBuf) == 0x40, "Struct_140e4e8c0_srcBuf layout");
 }
 extern "C" unsigned long long GetWideStringLength_40870(void*);  // 140e40870
-extern "C" char* sub_140e3e8f0(void*);
+extern "C" char* GFxStyledText_GetAllocator(void*);  // 140e3e8f0
 extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97ec
 extern "C" void sub_140e4e8c0(GFxParagraphFormatter* self) {
     Struct_140e4e8c0_info* info = ((Struct_140e4e8c0_unk00*)self->unk00)->unk20;  // src: GUESS (low)
@@ -83,7 +83,7 @@ extern "C" void sub_140e4e8c0(GFxParagraphFormatter* self) {
             dst = (char*)&self->unk4AE;
         } else {
             // Long spans go to an allocator block; short ones use inline storage.
-            StyledTextContextRecord* owner = (StyledTextContextRecord*)sub_140e3e8f0(((Struct_140e4e8c0_unk00*)self->unk00)->unk10);  // src: GUESS (low)
+            StyledTextContextRecord* owner = (StyledTextContextRecord*)GFxStyledText_GetAllocator(((Struct_140e4e8c0_unk00*)self->unk00)->unk10);  // src: GUESS (low)
             void* allocator = owner->textBuffer;  // src: GUESS (low)
             dst = (*(char* (**)(void*, unsigned long long, int))(*(char**)allocator + 0x50))(allocator, spanLen * 2 + 2, 0);
         }

@@ -194,7 +194,7 @@ struct UpdateParams {
 extern "C" char DAT_141829988[];
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
-extern "C" unsigned char sub_140553030(char* self, void* p, unsigned char f);
+extern "C" unsigned char IAnimationGraphManagerHolder_SaveAnimationGraphManager(char* self, void* p, unsigned char f);  // 140553030
 extern "C" void TESObjectREFR_SaveControllerManager(NiControllerManager* self, BGSSaveGameBuffer* a, float f);  // 1402e31a0
 extern "C" void AnimationStreamSaveGame_dtor(void** a);  // 1407d95c0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -534,7 +534,7 @@ void ModelReferenceEffect::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) 
         int posBefore = buf->bufferPosition;  // src: GUESS (medium)
         unsigned char useFlag = (pSaveLoadGame->globalFlags >> 2) & 1;  // src: GUESS (low)
         // hit-effect animation holder sits at +0x48 (vtable-holder slot in the layout)
-        if (!::sub_140553030((char*)&(*(void**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this)), saveCtx, useFlag))
+        if (!::IAnimationGraphManagerHolder_SaveAnimationGraphManager((char*)&(*(void**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this)), saveCtx, useFlag))
             TESObjectREFR_SaveControllerManager(ctrlResult, buf, -1.0f);
         buf->WriteVariableSizedInt(buf->bufferPosition - posBefore, startPos);
         AnimationStreamSaveGame_dtor(saveCtx);

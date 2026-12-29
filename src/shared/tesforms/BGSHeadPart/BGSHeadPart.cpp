@@ -54,7 +54,7 @@ struct Struct_1403ca230_args {
 static_assert(sizeof(Struct_1403ca230_args) == 0x18, "Struct_1403ca230_args layout");
 }
 extern "C" long long* TESForm_ctor(long long* self);  // 1401e3020
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void* BGSModelMaterialSwap_ctor(void* self);  // 1401ecce0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -80,7 +80,7 @@ struct FullName {
     char* str;
     __forceinline FullName() {
         vt = vtbl_1417e1430;
-        sub_14020d030(&str);
+        BGSLocalizedString_ctor(&str);
     }
     __forceinline ~FullName() { BSFixedString_Release(&str); }
 };
@@ -305,7 +305,7 @@ inline void pushMorph(long long* h) {  // src: GUESS (medium)
     }
 }
 }
-extern "C" void sub_14096a860(BGSHeadPart* headPart /* src: GUESS (medium) */);
+extern "C" void RaceSexMenu_PrecacheHeadPartData(BGSHeadPart* headPart /* src: GUESS (medium) */);  // 14096a860
 extern "C" void sub_140972500(BGSHeadPart*, long long* ctx /* src: GUESS (low) */);
 #pragma optimize("t", on)
 
@@ -626,7 +626,7 @@ void BGSHeadPart::BroadcastToChildren(Struct_1403ca230* ctx /* src: GUESS (mediu
 // ("meshes\\" loader) onto the array DAT_1432584d0 (size DAT_1432584e0, cap DAT_1432584d8). A morph handle left
 // over at the end is released (BSResource entry refcount at +0xc, 0x30000001 -> 0x40000000 hands it to the
 // entry DB at DAT_1431e1180+0x1f8), then the model handle is released with sub_14019adc0.
-void BGSHeadPart::sub_14096a860() {
+void BGSHeadPart::PrecacheHeadPartData() {
     SKD_FN(14096a860);
     if (!this)
         return;
@@ -680,7 +680,7 @@ void BGSHeadPart::sub_140972500(long long* ctx /* src: GUESS (low) */) {
         if (child != childEnd) {
             do {
                 BGSHeadPart* childNode = (BGSHeadPart*)(*child);  // src: GUESS (medium)
-                ::sub_14096a860(childNode);
+                ::RaceSexMenu_PrecacheHeadPartData(childNode);
                 // each child gets a fresh copy of the context value
                 long long childCtx = *ctx;  // src: GUESS (low)
                 ::sub_140972500(childNode, &childCtx);

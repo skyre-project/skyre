@@ -19,7 +19,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkpPhantom_CleanupPhantomListeners(void*);  // 140b6ff00
 
 // sub_140b6f5c0  name: hkpPhantom::addPhantomListener  // src: HAVOK_SDK (matching code (stage callgraph, score 0.929))
-long long hkpPhantom::sub_140b6f5c0(long long a2) {
+long long hkpPhantom::addPhantomListener(long long a2) {
     SKD_FN(140b6f5c0);
     Struct_140b6f5c0_v2* phantomListeners = (Struct_140b6f5c0_v2*)&this->phantomListeners;
     if ((unsigned)this->phantomListeners.size == ((unsigned)this->phantomListeners.capacityAndFlags & 0x3FFFFFFF))
@@ -33,7 +33,7 @@ long long hkpPhantom::sub_140b6f5c0(long long a2) {
 // sub_140b6f880  name: hkpPhantom::firePhantomAdded  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.717))
 // sub_140b6f880 -- walk the listener array (+0xe0, count +0xe8) from the back, invoking vtable slot 0x8 on every non-null entry with
 // , then tail into the base routine sub_140b6ff00.
-void hkpPhantom::sub_140b6f880() {
+void hkpPhantom::firePhantomAdded() {
     SKD_FN(140b6f880);
     long long i = (long long)(this->phantomListeners.size - 1);
     if (i >= 0) {

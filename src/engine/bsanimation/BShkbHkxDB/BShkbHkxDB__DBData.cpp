@@ -30,7 +30,7 @@ struct Struct_140bc4590_releaseNode {
 static_assert(sizeof(Struct_140bc4590_releaseNode) == 0x18, "Struct_140bc4590_releaseNode layout");
 }
 extern "C" char DAT_141a06228[];
-extern "C" char* sub_140aac330(char* self, char* a2, unsigned int a3);
+extern "C" char* hkBufferedStreamReader_ctor(char* self, char* a2, unsigned int a3);  // 140aac330
 extern "C" void** hkBufferedStreamReader_dtor_ac380(void** a1);  // 140aac380
 namespace {
 struct Adaptor {
@@ -42,7 +42,7 @@ struct Adaptor {
 };
 struct Stream {
     char d[0x38];
-    Stream(Adaptor* a) { sub_140aac330((char*)this, (char*)a, 0x200); }
+    Stream(Adaptor* a) { hkBufferedStreamReader_ctor((char*)this, (char*)a, 0x200); }
     ~Stream() { hkBufferedStreamReader_dtor_ac380((void**)this); }
 };
 }
@@ -73,7 +73,7 @@ struct DBData {
 
 // sub_140bc4590  name: BShkbHkxDB::DBData::PlatformLoad  // src: LE_MAP (by vtable slot, confidence: high: slot 0xd of BShkbHkxDB::DBData; the LE vtables of the classes with this slot have it there)
 // sub_140bc4590: lock-free ref-pinned StreamAdaptor build + vfunc dispatch + release
-long long BShkbHkxDB__DBData::sub_140bc4590(long long* srcHandle /* src: GUESS (medium) */) {
+long long BShkbHkxDB__DBData::PlatformLoad_c4590(long long* srcHandle /* src: GUESS (medium) */) {
     SKD_FN(140bc4590);
     Adaptor adaptor;  // src: GUESS (medium)
     adaptor.flags = 0x1FFFF;

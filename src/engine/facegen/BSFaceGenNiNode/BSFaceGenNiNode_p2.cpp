@@ -80,7 +80,7 @@ struct V16 {
 };
 }
 struct IAllocatorFunctor;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
 extern "C" unsigned BSFaceGenAnimationData_Update_24ae0(BSFaceGenAnimationData* self, float dt, unsigned char a3);  // 140424ae0
@@ -103,7 +103,7 @@ struct BSFaceGenMorphDataHead;
 struct NiObjectNET;
 struct BSDynamicTriShape;
 extern "C" BSFaceGenMorphDataHead* sub_14043b2e0(void* self);
-extern "C" void* BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(void* a, NiObjectNET* b);
+extern "C" void* BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(void* a, NiObjectNET* b);  // 140438ce0
 extern "C" char DAT_1431e76a8[];
 
 // sub_140439500  name: BSFaceGenNiNode::BSFaceGenNiNode  // src: LE_MAP (??0BSFaceGenNiNode@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -157,7 +157,7 @@ void BSFaceGenNiNode::UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (h
     }
 
     Actor* actor = 0;  // src: GUESS (high) (resolved from actor handle) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
-    sub_14018ff80(&this->refHandle, (char**)&actor);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->refHandle, (char**)&actor);
     bool isPlayer = actor ? ((char*)actor == *(char**)TESObjectREFR_pPlayerRefr) : false;  // src: GUESS (medium) (compares to player ref)
     bool hasHeadtrackTarget = false;  // src: GUESS (medium) (headtrack target resolved)
     if (((Struct_14043a4e0_animationData*)this->animationData)->unk215 && !bDisableHeadTracking_HeadTracking[0]) {

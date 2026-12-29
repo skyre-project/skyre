@@ -1,6 +1,6 @@
 // name: ClearElementArray  // src: GUESS (confidence: medium) (loops over 24-byte elements calling a per-element teardown, then frees the holder buffer and zeroes )
 #include "types/_nested.h"
-extern "C" long long sub_1414c7950(void* a1) throw(...);
+extern "C" long long BSScript_Internal_FunctionMessage_dtor(void* a1) throw(...);  // 1414c7950
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -8,7 +8,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 namespace {
 // a 24-byte element; its destructor is sub_1414c7950
 struct Element_1414c6910 {
-    ~Element_1414c6910() { sub_1414c7950(this); }
+    ~Element_1414c6910() { BSScript_Internal_FunctionMessage_dtor(this); }
     unsigned char unk00[0x18];
 };
 // the BSTArray: heap allocator at +0x00, size at +0x10, destroyed size first

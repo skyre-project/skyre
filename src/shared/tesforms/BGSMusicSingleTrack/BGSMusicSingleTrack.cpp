@@ -93,7 +93,7 @@ extern "C" bool BGSMusicTrack_IsConditionChunk(char* a, char* b);  // 140326de0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
-extern "C" bool sub_140ce0d50(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" char* BSResource_PrepareName(char* dst, unsigned long long size, char* a, char* b);  // 140ecdeb0
 extern "C" void* BSResource_ID_ctor(long long* self, const void* arg);  // 140ed3e80
 namespace {
@@ -255,7 +255,7 @@ bool BGSMusicSingleTrack::Load_140326090(TESFile* mod) {
                 unsigned int count = byteSize >> 2;
                 unsigned int curSize;
                 unsigned int curCap;
-                if (!count || (curSize = self_->cuePoints.size, count == curSize) || (curCap = self_->cuePoints.capacity, count <= curCap) || (curCap ? sub_140ce0d50((void**)&this->cuePoints, count, curSize, 0, 0, 4) : BSTArrayHeapAllocator_Allocate((void**)&this->cuePoints, count, 4))) {
+                if (!count || (curSize = self_->cuePoints.size, count == curSize) || (curCap = self_->cuePoints.capacity, count <= curCap) || (curCap ? BSTArrayHeapAllocator_Reallocate((void**)&this->cuePoints, count, curSize, 0, 0, 4) : BSTArrayHeapAllocator_Allocate((void**)&this->cuePoints, count, 4))) {
                     self_->cuePoints.size = count;
                 }
 

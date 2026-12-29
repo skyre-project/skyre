@@ -17,14 +17,14 @@ struct RefObj;
 
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void* sub_140c01090(void* a, unsigned long long* src, int n);
+extern "C" void* hkbSymbolLinker_link(void* a, unsigned long long* src, int n);  // 140c01090
 
 struct Opaque_140b2b290_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140b2b290(Struct_140b2ace0* a1, Opaque_140b2b290_a2* a2) {
     Struct_140b2b290_sub* sub = (Struct_140b2b290_sub*)a1->unk98;
     int n = sub->unk18;
     unsigned long long* src = (unsigned long long*)sub->unk10;
-    void* v = sub_140c01090(a2, src, n);
+    void* v = hkbSymbolLinker_link(a2, src, n);
     if (v) {
         hkReferencedObject_AddReference((char*)v);
     }

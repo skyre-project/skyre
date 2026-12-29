@@ -15,7 +15,7 @@ struct Struct_1409d8520_lockPtr {
 static_assert(sizeof(Struct_1409d8520_lockPtr) == 0x8, "Struct_1409d8520_lockPtr layout");
 }
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" long long sub_1409daf60(SkyrimVM* self);
+extern "C" long long SkyrimVM_IsFrozen(SkyrimVM* self);  // 1409daf60
 extern "C" long long SkyrimVM_DispatchFunctors(SkyrimVM* self, long long a, long long b, long long lock, float t);  // 1409e7df0
 extern "C" char DAT_1420bca58[];
 
@@ -42,7 +42,7 @@ long long SkyrimVM::DispatchPostRenderCalls(float t /* src: GUESS (low) */) {
             }
         }
     }
-    long long checkResult = sub_1409daf60(this);  // src: GUESS (medium)
+    long long checkResult = SkyrimVM_IsFrozen(this);  // src: GUESS (medium)
     if (!(unsigned char)checkResult) {
         if (!(t > 0.0f))
             blendT = *(float*)fUpdateBudgetMS_Papyrus * 0.05f;  // fallback step when t is not positive

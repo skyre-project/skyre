@@ -98,10 +98,10 @@ struct hkbGeneratorTransitionEffect : public hkbTransitionEffect {
     unsigned char _pad_8E[0x2];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void sub_140b1cae0(int a2, void* a3__p); // sub_140b1cae0
-    SKD_METHOD char sub_140b1cd20(void* a);             // sub_140b1cd20
-    SKD_METHOD void* sub_140b1cdd0(char* contextPtr /* src: GUESS (medium) */, char* context); // sub_140b1cdd0
-    SKD_METHOD long long sub_140b1d080(long long a2);   // sub_140b1d080
+    SKD_METHOD void getChildren_1cae0(int a2, void* a3__p); // sub_140b1cae0
+    SKD_METHOD char isValid_1cd20(void* a);             // sub_140b1cd20
+    SKD_METHOD void* updateSync(char* contextPtr /* src: GUESS (medium) */, char* context); // sub_140b1cdd0
+    SKD_METHOD long long updateInternal(long long a2);   // sub_140b1d080
     SKD_METHOD bool isDone_140b1cff0();                 // sub_140b1cff0
 };
 

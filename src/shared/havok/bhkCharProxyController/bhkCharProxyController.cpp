@@ -355,7 +355,7 @@ extern "C" unsigned long long hkpCharacterProxy_getShapePhantom(char* a);  // 14
 extern "C" unsigned long long hkpWorldObject_GetProperty_668a0(int key, hkpWorldObject* obj);  // 1410668a0
 extern "C" unsigned long long bhkCharacterController_HandleBumpedCharacter(void* self, unsigned long long obj, void* p);  // 141066f50
 extern "C" void* DAT_14324f0a0;
-extern "C" void sub_141067390(char* a1, const char* a2);
+extern "C" void bhkCharacterController_Init(char* a1, const char* a2);  // 141067390
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
@@ -401,7 +401,7 @@ extern "C" __int64 hkpShapePhantom_SetTransform(char* a, void* b);  // 140b65e30
 extern "C" char* hkpCharacterProxy_GetVelocityAddress(char* a);  // 140b9ddd0
 extern "C" void* bhkWorldObject_GetCollidable(char* self);  // 141047b20
 extern "C" void sub_141098c10_dummy_unused_placeholder_never_called(void);
-extern "C" void sub_141047ba0(void* self);
+extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
 extern "C" void bhkCharacterPointCollector_dtor_dd460(void* p /* src: GUESS (low) */);  // 1410dd460
 extern "C" void bhkCharacterController_ProcessContactEvents(void* p /* src: GUESS (low) */);  // 1410dd8a0
 extern "C" void hkpCharacterProxy_integrateWithCollectors(void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */, void* c /* src: GUESS (low) */, void* d /* src: GUESS (low) */, void* e /* src: GUESS (low) */);  // 140b9d280
@@ -598,7 +598,7 @@ unsigned long long bhkCharProxyController::characterInteractionCallback(hkpChara
 // construction info a2, store it at a1+0x5a0 (ref-counted), and hook it into the proxy / world.
 void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GUESS (high) */) {
     SKD_FN(1410983e0);
-    sub_141067390((char*)((Struct_1410980a0_this*)this)->unk10, ctorInfo);
+    bhkCharacterController_Init((char*)((Struct_1410980a0_this*)this)->unk10, ctorInfo);
 
     Struct_1410983e0_bodyRef* bodyRef = 0;
     int idx = this->shapeIndex;
@@ -906,7 +906,7 @@ void bhkCharProxyController::SetCollisionFilterImpl(unsigned int value /* src: G
                 HavokCollidableRecord* targetData = (HavokCollidableRecord*)bhkWorldObject_GetCollidable((char*)target);  // src: GUESS (medium)
                 if (targetData)
                     targetData->collisionFilterInfo = value;
-                sub_141047ba0(target);
+                bhkWorldObject_UpdateCFilter(target);
             }
         }
     }

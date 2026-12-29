@@ -144,13 +144,13 @@ extern "C" bool TESFile_ReadData(char* rec, void* dst, unsigned n);  // 1401cdd1
 extern "C" void TESFile_GetChunkData(char* rec, void* dst);  // 1401cdf30
 extern "C" void sub_1403e6d20(TESRace* self, int sex, unsigned long long id);
 extern "C" void sub_1403e6fc0(TESRace* self, int sex, unsigned long long id);
-extern "C" bool sub_1403e67e0(TESRace* self, int sex, unsigned long long id);
+extern "C" bool TESRace_AddDefaultHeadPartSimple(TESRace* self, int sex, unsigned long long id);  // 1403e67e0
 extern "C" void sub_1403e6e70(TESRace* self, int sex, unsigned long long id);
 extern "C" void sub_1403e7080(TESRace* self, int sex, unsigned long long id);
-extern "C" void sub_1403e8850(TESRace* self, int sex, unsigned long long id);
+extern "C" void TESRace_CreateFacialBoneRegion(TESRace* self, int sex, unsigned long long id);  // 1403e8850
 extern "C" long long TESFile_ReadUInt32_46260(TESFile* rec, unsigned* out);  // 140146260
 extern "C" void BGSKeywordForm_Load(char* keywords, TESFile* rec);  // 1401d87b0
-extern "C" void sub_1401e12f0(char* desc, TESFile* rec);
+extern "C" void TESDescription_LoadDescriptionData(char* desc, TESFile* rec);  // 1401e12f0
 extern "C" void TESFullName_LoadFullNameChunk(char* full, TESFile* rec);  // 1401e83d0
 extern "C" char TESSpellList_AddSpell_f1ab0(char* spells, unsigned long long id);  // 1401f1ab0
 extern "C" long long BGSAttackDataForm_Load(char* attacks, TESForm* self, TESFile* rec);  // 1401d1b50
@@ -325,7 +325,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 *(unsigned long long*)&this->morphRace = readU32((char*)apFile);
                 break;
             case 0x43534544:  // 'DESC'
-                ::sub_1401e12f0(this ? (char*)((Struct_1403e3da0_this*)this)->unk30 : 0, apFile);
+                ::TESDescription_LoadDescriptionData(this ? (char*)((Struct_1403e3da0_this*)this)->unk30 : 0, apFile);
                 break;
             case 0x44414D56:  // 'VMAD'
                 this->LoadVMData(apFile);
@@ -333,7 +333,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
             case 0x44414548:  // 'HEAD'
                 if (headData) {
                     unsigned v = readU32((char*)apFile);  // src: GUESS (medium)
-                    ::sub_1403e67e0(this, sex, v);
+                    ::TESRace_AddDefaultHeadPartSimple(this, sex, v);
                 }
                 break;
             case 0x44494445: {  // 'EDID'
@@ -387,7 +387,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 sub_1403e7080(this, 1, readU32((char*)apFile));
                 break;
             case 0x46535446:  // 'FTSF'
-                ::sub_1403e8850(this, 1, readU32((char*)apFile));
+                ::TESRace_CreateFacialBoneRegion(this, 1, readU32((char*)apFile));
                 break;
             case 0x494E4954: {  // 'TINI'
                 unsigned short idx = 0;  // src: GUESS (medium)
@@ -480,16 +480,16 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
             {
                 unsigned v[2];  // src: GUESS (medium)
                 readPair((char*)apFile, v);
-                ::sub_1403e67e0(this, 0, v[0]);
-                ::sub_1403e67e0(this, 1, v[1]);
+                ::TESRace_AddDefaultHeadPartSimple(this, 0, v[0]);
+                ::TESRace_AddDefaultHeadPartSimple(this, 1, v[1]);
                 break;
             }
             case 0x4D414E4A:  // 'JNAM'
             {
                 unsigned v[2];  // src: GUESS (medium)
                 readPair((char*)apFile, v);
-                ::sub_1403e67e0(this, 0, v[0]);
-                ::sub_1403e67e0(this, 1, v[1]);
+                ::TESRace_AddDefaultHeadPartSimple(this, 0, v[0]);
+                ::TESRace_AddDefaultHeadPartSimple(this, 1, v[1]);
                 break;
             }
             case 0x4D414E4C:  // 'LNAM'
@@ -544,7 +544,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                     x.b = _byteswap_ulong(x.b);
                     x.c = _byteswap_ulong(x.c);
                 }
-                ::sub_1403e8850(this, x.c, x.b);
+                ::TESRace_CreateFacialBoneRegion(this, x.c, x.b);
                 break;
             }
             case 0x4D434841:  // 'AHCM'
@@ -554,7 +554,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 ::sub_1403e6e70(this, 0, readU32((char*)apFile));
                 break;
             case 0x4D535446:  // 'FTSM'
-                ::sub_1403e8850(this, 0, readU32((char*)apFile));
+                ::TESRace_CreateFacialBoneRegion(this, 0, readU32((char*)apFile));
                 break;
             case 0x4D544644:  // 'DFTM'
                 sub_1403e7080(this, 0, readU32((char*)apFile));

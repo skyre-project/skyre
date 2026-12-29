@@ -32,17 +32,17 @@ struct Opaque_140484930_mgrA;
 
 // Opaque_140484930_mgrB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140484930_mgrB;
-extern "C" void* sub_140449860(void);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 extern "C" void* sub_14045adc0(void);
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(void* self, void* keyPtr);  // 14045d070
-extern "C" unsigned long long sub_140461a70(void* self, void* pkey);
-extern "C" void sub_140485830(void* a, void* b);
+extern "C" unsigned long long BSTFactoryManager_GetFactory(void* self, void* pkey);  // 140461a70
+extern "C" void BSTEventSource_RemoveListener(void* a, void* b);  // 140485830
 extern "C" char DAT_1418d0298[];
 extern "C" char DAT_1418d02e8[];
 extern "C" char DAT_1418d0280[];
 extern "C" char DAT_1418c6910[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 namespace {
 struct RefGuard {
     char* p;
@@ -66,8 +66,8 @@ void** BGSProcedureShoutExecState::Destruct() {
     char* heldA = (char*)this->shoutLocation;  // src: GUESS (medium) (held object released first)
     if (heldA) {
         unsigned long long keyA = (*(unsigned long long (**)(char*))(*(char**)heldA + 0x98))(heldA);  // src: GUESS (medium) (key from held object vcall)
-        Opaque_140484930_mgrA* mgrA = (Opaque_140484930_mgrA*)sub_140449860();  // src: GUESS (low) (manager that owns the held object)
-        unsigned long long handleA = sub_140461a70(mgrA, (unsigned long long*)keyA);  // src: GUESS (medium) (handle looked up by key)
+        Opaque_140484930_mgrA* mgrA = (Opaque_140484930_mgrA*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) (manager that owns the held object)
+        unsigned long long handleA = BSTFactoryManager_GetFactory(mgrA, (unsigned long long*)keyA);  // src: GUESS (medium) (handle looked up by key)
         if (handleA)
             (*(void (**)(unsigned long long, char*))(*(char**)handleA + 0x10))(handleA, heldA);
     }
@@ -83,7 +83,7 @@ void** BGSProcedureShoutExecState::Destruct() {
     this->travelState = 0;
     Struct_140484930_scriptHolder* scriptHolder = (Struct_140484930_scriptHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high) (ScriptEventSourceHolder::GetSingleton per known names)
     // Unregister the BSTEventSink sub-object from the holder's listener list (offset 0xE18).
-    ::sub_140485830(&scriptHolder->unkE18, &(*(void**)((char*)(this) + 0x8)));
+    ::BSTEventSource_RemoveListener(&scriptHolder->unkE18, &(*(void**)((char*)(this) + 0x8)));
     (*(void**)((char*)(this) + 0x8)) = BSTEventSink_TESSpellCastEvent_vftable;
     (*(void**)this) = IProcedureTreeExecState_vftable;
     return (void**)IProcedureTreeExecState_vftable;
@@ -125,7 +125,7 @@ void BGSProcedureShoutExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPac
     {
         unsigned h = this->shouterHandle;
         RefGuard ref;
-        sub_14018ff80(&h, &ref.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&h, &ref.p);
         buf->WriteTag3((unsigned long long)ref.p);
     }
 }

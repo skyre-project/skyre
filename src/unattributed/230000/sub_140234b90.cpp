@@ -25,7 +25,7 @@ struct Struct_140234b90_obj {
 };
 static_assert(sizeof(Struct_140234b90_obj) == 0x18, "Struct_140234b90_obj layout");
 }
-extern "C" bool sub_1402286c0(InventoryEntryData* obj, unsigned char kind);
+extern "C" bool InventoryEntryData_HasExtra(InventoryEntryData* obj, unsigned char kind);  // 1402286c0
 
 extern "C" char sub_140234b90(InventoryChanges* listHead /* src: GUESS (low) */) {
     char result = 0;  // src: GUESS (medium)
@@ -42,7 +42,7 @@ extern "C" char sub_140234b90(InventoryChanges* listHead /* src: GUESS (low) */)
             return result;
         }
         InventoryEntryData* obj = (InventoryEntryData*)node->unk00;  // src: GUESS (medium)
-        if (obj != nullptr && obj->object != nullptr && sub_1402286c0(obj, 0x88) != 0 &&
+        if (obj != nullptr && obj->object != nullptr && InventoryEntryData_HasExtra(obj, 0x88) != 0 &&
             obj->countDelta > 0) {
             result = 1;
         }

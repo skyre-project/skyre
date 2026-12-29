@@ -216,7 +216,7 @@ extern "C" float DAT_1420ba1b8;
 extern "C" float DAT_1420ba1d0;
 extern "C" float DAT_14327560c;
 extern "C" unsigned char sub_1407ae0e0(char* a);
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" char* PlayerInputHandler_dtor_f46b0(char* a);  // 1408f46b0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
@@ -754,7 +754,7 @@ void FirstPersonState::InterpolateSmoothedValue() {
         return;
     }
 
-    if (sub_140cf97b0(g_Main_ctor_ptr)) {
+    if (BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
         state->currentPitchOffset = state->targetPitchOffset;
         state->pitchOffsetVelocity = 0.0f;
         return;

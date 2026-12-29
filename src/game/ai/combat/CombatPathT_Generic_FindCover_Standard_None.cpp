@@ -126,7 +126,7 @@ struct ObjRel {
 };
 }
 extern "C" char DAT_141954488[];
-extern "C" CombatProjectileAimController* sub_140855090(void* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
 namespace {
 struct Q_1408d55b0 {
     void* v[4];
@@ -192,7 +192,7 @@ __int64 CombatPathT_Generic_FindCover_Standard_None::LoadGame_1408d55b0(BGSLoadG
         if (got && _InterlockedExchangeAdd((volatile long*)(got + 8), -1) == 1)
             ((PolymorphicObject*)got)->DeletingDtor(1);
     }
-    CombatProjectileAimController* newRef = sub_140855090(loadBuf);  // src: GUESS (low)
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(loadBuf);  // src: GUESS (low)
     NiRefObject* oldRef = (NiRefObject*)*(char**)&this->unk40;  // src: GUESS (low)
     if ((char*)oldRef != (char*)newRef) {
         if (newRef)

@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_141565090_lockHolder) == 0x8, "Struct_141565090_lock
 }
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext();  // 141555990
-extern "C" void sub_141560340(BSRenderPass* p, unsigned a, unsigned b, unsigned c);
+extern "C" void BSBatchRenderer_RenderPassImmediately(BSRenderPass* p, unsigned a, unsigned b, unsigned c);  // 141560340
 extern "C" long long BSBatchRenderer_EndPass(bool b);  // 1415608d0
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 extern "C" ImageSpaceManager* DAT_1433d40a0;
@@ -35,7 +35,7 @@ long long BSImagespaceShader::Render(BSTriShape* fallbackTarget /* src: GUESS (l
     if (!fallbackTarget)
         fallbackTarget = ImageSpaceManager_pInstance->screenTriShape;
     BSRenderPass* renderPass = (BSRenderPass*)this->MakeRenderPass(0, fallbackTarget, 0x5C006076, false, nullptr);  // src: GUESS (medium) (BSShader::MakeRenderPass)
-    sub_141560340(renderPass, 0x5C006076u, 0u, 0u);  // BSRenderPass::Draw
+    BSBatchRenderer_RenderPassImmediately(renderPass, 0x5C006076u, 0u, 0u);  // BSRenderPass::Draw
     renderPass->ClearRenderPass();  // BSRenderPass::ClearRenderPass
     Struct_141565090_lockHolder* lockHolder = lockGuard;  // src: GUESS (medium) (owner/count pair, lock released below)
     if (lockHolder) {

@@ -44,11 +44,11 @@ extern "C" unsigned int sub_1414ed030(NiObject* self, void* valuePtr /* src: GUE
 // Opaque_14101d750_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14101d750_self;
 extern "C" extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* buf, unsigned long long, unsigned long long);  // 140cddf40
-extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* buf);
-extern "C" void* BSFixedString_ctor_b0f90(void* str, const char* text);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void* NiSourceTexture_Create_f3b40(void* name);
-extern "C" void* BSGraphics_Renderer_CreateTextureFromBuffer(void* dev, unsigned w, unsigned h, void* pixels, int a5, int fmt, bool a7);
+extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* buf);  // 140cddfd0
+extern "C" void* BSFixedString_ctor_b0f90(void* str, const char* text);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void* NiSourceTexture_Create_f3b40(void* name);  // 140ef3b40
+extern "C" void* BSGraphics_Renderer_CreateTextureFromBuffer(void* dev, unsigned w, unsigned h, void* pixels, int a5, int fmt, bool a7);  // 14100de60
 extern "C" extern char DAT_143331f40[];
 namespace {
 struct Tex {
@@ -122,16 +122,16 @@ struct Struct_1414e9f80_vtbl {
 static_assert(sizeof(Struct_1414e9f80_vtbl) == 0x10, "Struct_1414e9f80_vtbl layout");
 }
 struct NiCamera;
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" long long sub_140202350(void* a1);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void sub_1414ed480(void* a1);
-extern "C" int* BSGraphics_GetVolumetricLightingDefaults();
+extern "C" int* BSGraphics_GetVolumetricLightingDefaults();  // 141530c50
 extern "C" void* sub_141531200(void* self);
-extern "C" void BSLight_KillSDM();
-extern "C" void operator_delete_sized(void* ptr, unsigned long long size) noexcept;
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void operator_delete_array_sized(void* ptr, unsigned long long size) noexcept;
+extern "C" void BSLight_KillSDM();  // 141576a90
+extern "C" void operator_delete_sized(void* ptr, unsigned long long size) noexcept;  // 1415a743c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_array_sized(void* ptr, unsigned long long size) noexcept;  // 1415a7f50
 // 1415a7f50
 namespace {
 
@@ -201,25 +201,25 @@ extern "C" void* DAT_1432309e0;
 extern "C" RefObj* DAT_1433d3e68;
 extern "C" SmartPtr* DAT_1433d3dc0;
 extern "C" unsigned int DAT_1433d3db4;
-extern "C" int NiStream_RegisterLoader(const char* name, void* createFn);
-extern "C" void* BSFadeNode_Create();
-extern "C" void* BSLeafAnimNode_Create_e8a90();
-extern "C" void* BSTreeNode_Create();
-extern "C" BSLightingShaderProperty* BSLightingShaderProperty_CreateObject();
-extern "C" void* BSShaderTextureSet_Create();
-extern "C" void* BSOrderedNode_Create();
-extern "C" void BSWaterShaderProperty_Create();
-extern "C" void BSEffectShaderProperty_CreateObject();
-extern "C" void BSSkyShaderProperty_Create();
-extern "C" void BSGrassShaderProperty_CreateObject();
-extern "C" void BSLightingShaderPropertyFloatController_Create();
-extern "C" void BSLightingShaderPropertyUShortController_Create();
-extern "C" void BSLightingShaderPropertyColorController_Create();
-extern "C" void BSEffectShaderPropertyFloatController_Create();
-extern "C" void BSEffectShaderPropertyColorController_Create();
-extern "C" void BSNiAlphaPropertyTestRefController_Create();
-extern "C" void BSPSysSimpleColorModifier_Create();
-extern "C" void BSPSysLODModifier_Create();
+extern "C" int NiStream_RegisterLoader(const char* name, void* createFn);  // 140ee5570
+extern "C" void* BSFadeNode_Create();  // 1414e5990
+extern "C" void* BSLeafAnimNode_Create_e8a90();  // 1414e8a90
+extern "C" void* BSTreeNode_Create();  // 1414e98d0
+extern "C" BSLightingShaderProperty* BSLightingShaderProperty_CreateObject();  // 1415187c0
+extern "C" void* BSShaderTextureSet_Create();  // 14153b520
+extern "C" void* BSOrderedNode_Create();  // 141570910
+extern "C" void BSWaterShaderProperty_Create();  // 14152d3c0
+extern "C" void BSEffectShaderProperty_CreateObject();  // 141529900
+extern "C" void BSSkyShaderProperty_Create();  // 1415537b0
+extern "C" void BSGrassShaderProperty_CreateObject();  // 14151d6e0
+extern "C" void BSLightingShaderPropertyFloatController_Create();  // 14157af50
+extern "C" void BSLightingShaderPropertyUShortController_Create();  // 14157b470
+extern "C" void BSLightingShaderPropertyColorController_Create();  // 14157ba60
+extern "C" void BSEffectShaderPropertyFloatController_Create();  // 14157c120
+extern "C" void BSEffectShaderPropertyColorController_Create();  // 14157c730
+extern "C" void BSNiAlphaPropertyTestRefController_Create();  // 14157cbe0
+extern "C" void BSPSysSimpleColorModifier_Create();  // 14157db30
+extern "C" void BSPSysLODModifier_Create();  // 14157e380
 struct Opaque_1414ebfa0_self;
 extern "C" void sub_1414ecf30(void* self, unsigned long long* valuePtr /* src: GUESS (low) */);
 namespace {
@@ -232,8 +232,8 @@ static_assert(sizeof(Struct_1414ec0a0_outHandle) == 0x8, "Struct_1414ec0a0_outHa
 // Opaque_1414ec0a0_oldOut: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414ec0a0_oldOut;
 extern "C" __declspec(dllimport) int strncmp(const char*, const char*, unsigned long long);
-extern "C" int BSTextureDB_Demand(char* param_1, long long* param_2, unsigned char param_3, char param_4, unsigned int param_5, unsigned char param_6, char param_7);
-extern "C" bool BSTextureDB_GetTexture_d6400(void* src, void* out);
+extern "C" int BSTextureDB_Demand(char* param_1, long long* param_2, unsigned char param_3, char param_4, unsigned int param_5, unsigned char param_6, char param_7);  // 140fd39a0
+extern "C" bool BSTextureDB_GetTexture_d6400(void* src, void* out);  // 140fd6400
 extern "C" char DAT_141b2fdc8[];
 extern "C" char DAT_141b2fdd0[];
 extern "C" char DAT_141b30940[];
@@ -310,7 +310,7 @@ extern "C" float DAT_1420d69b4;
 extern "C" float DAT_1420d69b8;
 extern "C" char DAT_1420d69cc;
 struct ImageSpaceManager;
-extern "C" long long ImageSpaceManager_ReloadShaders(void* p);
+extern "C" long long ImageSpaceManager_ReloadShaders(void* p);  // 1414edb70
 extern "C" float DAT_1420d68e4;
 extern "C" float DAT_1420d68e8;
 extern "C" float DAT_1420d68ec;
@@ -368,7 +368,7 @@ static_assert(sizeof(Struct_1414ecbb0_self) == 0x128, "Struct_1414ecbb0_self lay
 }
 extern "C" char DAT_1433d49d8[];
 extern "C" char DAT_1433d4a10[];
-extern "C" long long sub_1414ecbb0(NiAVObject* apObj, float afForcedDarkness);
+extern "C" long long BSShaderManager_RecursiveSetForcedDarkness(NiAVObject* apObj, float afForcedDarkness);  // 1414ecbb0
 struct Opaque_1414ec290_pass1Entry;
 struct Opaque_1414ec290_pass2Entry;
 extern "C" unsigned int DAT_1433d3db0;
@@ -383,7 +383,7 @@ struct Struct_1414eb370_slot {
 };
 static_assert(sizeof(Struct_1414eb370_slot) == 0x8, "Struct_1414eb370_slot layout");
 }
-extern "C" unsigned long long BSShaderManager_GetTexture(const char* Source, char a2, void* a3, char a4);
+extern "C" unsigned long long BSShaderManager_GetTexture(const char* Source, char a2, void* a3, char a4);  // 1414ec0a0
 // 1414ec0a0
 namespace {
 struct RefObj_1414eb370 {
@@ -901,7 +901,7 @@ long long BSShaderManager::RecursiveSetForcedDarkness(NiAVObject* apObj /* src: 
             do {
                 Opaque_1414ecbb0_childObj* childObj = (Opaque_1414ecbb0_childObj*)*(void**)((char*)self->unk118 + i * 8);  // src: GUESS (medium)
                 if (childObj)
-                    sub_1414ecbb0((NiAVObject*)childObj, afForcedDarkness);
+                    BSShaderManager_RecursiveSetForcedDarkness((NiAVObject*)childObj, afForcedDarkness);
                 childCount = self->unk122;
                 i = (unsigned int)(i + 1);
             } while (i < (unsigned int)childCount);

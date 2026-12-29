@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_140decb10_srcEntry) == 0x10, "Struct_140decb10_srcEn
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void* str, unsigned long long len, unsigned long long hash);  // 140cfe240
 extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out, void* src);  // 140cfe4b0
-extern "C" long long sub_140de74f0(void* a1);
+extern "C" long long GHashSetBase_dtor_e74f0(void* a1);  // 140de74f0
 extern "C" void GHashSetBase_CheckExpand_e8320(void* a1, void* a2);  // 140de8320
-extern "C" long long sub_140de83d0(void* a1);
+extern "C" long long GHashSetBase_Clear_e83d0(void* a1);  // 140de83d0
 extern "C" float crt_logf(float a0);  // 1415a993c
 
 extern "C" void* DAT_143275ae0;
@@ -33,7 +33,7 @@ extern "C" __int64 sub_140decb10(Struct_140de83d0* a1, __int64 a2, unsigned __in
     __int64 heap = a2;
     Struct_140de83d0* self = a1;
     if (!a3)
-        return sub_140de83d0(a1);
+        return GHashSetBase_Clear_e83d0(a1);
 
     unsigned __int64 cap;
     if (a3 >= 8) {
@@ -146,5 +146,5 @@ extern "C" __int64 sub_140decb10(Struct_140de83d0* a1, __int64 a2, unsigned __in
 
     self->unk00 = (__int64)newTable;
     newTable = nullptr;
-    return sub_140de74f0(&newTable);
+    return GHashSetBase_dtor_e74f0(&newTable);
 }

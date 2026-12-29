@@ -17,7 +17,7 @@ struct ActionInput;
 struct Obj;
 
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void BGSSynchronizedAnimationManager_InspectAction(void* a1, TESActionData* a2);  // 14054f980
 extern "C" void TESActionData_Process(TESActionData* a);  // 14078db80
@@ -57,7 +57,7 @@ extern "C" char sub_140371fe0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
         return 0;
 
     ActionInput_ctor((ActionInput*)&req, 0, (void*)(z ? z : g_pPlayer), 0, refHandle);
-    sub_14023fea0(actionName);
+    ActionOutput_ctor(actionName);
     actionFlags = 0;
     actionBase[0] = (long long)TESActionData_vftable;
     BSFixedString_ctor_b0f90(nameStr, paramBuf);

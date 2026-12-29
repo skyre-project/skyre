@@ -142,7 +142,7 @@ extern "C" float sub_140824f60(CombatInventory* inventory, int index);
 extern "C" float CombatInventory_CalculateItemScore(CombatInventory* inventory, TESObjectWEAP* weapon, TESAmmo* ammo);  // 140824f90
 extern "C" void sub_140825150(CombatInventory* inventory);
 extern "C" float BGSWorldLocation_GetDistanceSquared_Thunk(const Location* a, const Location* b);  // 14086a7a0
-extern "C" bool sub_14086b1b0(TESObjectWEAP* staff);
+extern "C" bool CombatUtilities_IsOffensiveItem(TESObjectWEAP* staff);  // 14086b1b0
 extern "C" void CombatBehaviorThread_Ascend(BehaviorThread* thread);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(BehaviorThread* thread, unsigned char hasFailed);  // 1408732d0
 extern "C" void QuickSortByFloatKey(WeaponSearch* search, void* compare, unsigned first, unsigned last);  // 140878640
@@ -269,7 +269,7 @@ __forceinline bool IsMelee(const TESObjectWEAP* weapon) {
 
 // Staffs must have enough charge left.
 __forceinline bool IsCharged(const Objects& weapons, TESObjectWEAP* staff, TESObjectREFR* actor) {
-    if (!sub_14086b1b0(staff))
+    if (!CombatUtilities_IsOffensiveItem(staff))
         return false;
     const float charge = weapons.entry ? ItemChange_GetItemCurrentCharge(weapons.entry) : TESObjectREFR_GetCurrentCharge(weapons.reference);
     auto* enchantment = (MagicItem*)TESEnchantableForm_GetFormEnchanting(staff, weapons.Extra());

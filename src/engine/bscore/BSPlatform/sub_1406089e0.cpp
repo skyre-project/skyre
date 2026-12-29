@@ -57,7 +57,7 @@ extern "C" void BSFixedString_Release(void* a);  // 140eb1100
 extern "C" unsigned int BSResource_DeleteFile(const void* path);  // 140ec0250
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);  // 14125b1d0
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 
 namespace {
 
@@ -93,7 +93,7 @@ extern "C" unsigned sub_1406089e0(InstalledContent* owner /* src: GUESS (low) */
                                   Rec* outRec /* src: GUESS (medium) */,
                                   const char** strOverride /* src: GUESS (medium) */,
                                   char flag /* src: GUESS (low) */) {
-    long long ctx = reinterpret_cast<long long>(sub_1415999d0()) + 0x454;
+    long long ctx = reinterpret_cast<long long>(BSGameDataSystemUtility_QInstance()) + 0x454;
 
     Rec tmp58;
     Rec tmp70;

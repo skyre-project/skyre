@@ -759,7 +759,7 @@ struct Struct_1411e2ed0_idList {
 static_assert(sizeof(Struct_1411e2ed0_idList) == 0x18, "Struct_1411e2ed0_idList layout");
 }
 extern "C" void BSNavmeshGrid_GetTriangleData(void*, void*, void*);  // 1411dd270
-extern "C" char sub_1411e38d0(BSNavmesh*, unsigned, void*, void*, float*);
+extern "C" char BSNavmesh_IsPointInsideTriangle_e38d0(BSNavmesh*, unsigned, void*, void*, float*);  // 1411e38d0
 // sub_1411e3cc0: walk index triples from a lookup record, triangle-test via sub_1411fa5f0, invoke virtual accept callback, write out-float.
 namespace {
 // Struct_1411e3cc0_lookup: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1892,7 +1892,7 @@ unsigned short BSNavmesh::FindClosestValidTriangle(BSPathingLocation* ctxA /* sr
         // skip candidates whose record has flag bit 5 set
         if (((((Struct_1411e2ed0_triangles_data_el*)this->triangles.data)[id].unk0C >> 5) & 1) == 0) {
             float d;  // src: GUESS (medium) signed distance from the hit test
-            if (sub_1411e38d0(this, id, ctxA, ctxB, &d)) {
+            if (BSNavmesh_IsPointInsideTriangle_e38d0(this, id, ctxA, ctxB, &d)) {
                 d = fabsf(d);
                 if (!(d >= best)) {
                     done = !(d >= 40.0f);

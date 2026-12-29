@@ -46,7 +46,7 @@ struct BSResourceNiBinaryStream : public NiBinaryStream {
     uint32_t lastError;                       // 34  BSResource::ErrorCode
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bool sub_140541e60(clib::BSTArray<void>* records /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */, int maxLines /* src: GUESS (low) */); // sub_140541e60
+    SKD_METHOD bool ReadClipGeneratorData(clib::BSTArray<void>* records /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */, int maxLines /* src: GUESS (low) */); // sub_140541e60
     SKD_METHOD void* ctor(void* path /* src: GUESS (high) */, bool writeable /* src: GUESS (low) */, void* location /* src: GUESS (low) */); // sub_140f011e0
     SKD_METHOD long long * Construct_140f012f0(Struct_1404271e0* stream /* src: GUESS (high) */, char writeMode /* src: GUESS (medium) */, char buffered /* src: GUESS (medium) */); // sub_140f012f0
     SKD_METHOD BSResourceNiBinaryStream* DeletingDtor(unsigned flags);       // sub_140f01be0

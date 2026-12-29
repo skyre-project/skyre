@@ -42,7 +42,7 @@ struct Struct_1403b2fc0_tlsSlot {
 static_assert(sizeof(Struct_1403b2fc0_tlsSlot) == 0x8, "Struct_1403b2fc0_tlsSlot layout");
 }
 extern "C" TESTexture* TESTexture_ctor(char* self);  // 1401f2950
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_14185b858[];
 extern "C" char vtbl_14185ba38[];
@@ -87,7 +87,7 @@ TESEyes* TESEyes::Construct() {
         this->TESForm::Construct();
         TESFullName* fullName = &static_cast<TESFullName&>(*this);  // src: GUESS (medium) TESFullName sub-object at +0x20
         *(void**)fullName = vtbl_1417e1430;
-        sub_14020d030(&fullName->fullName);
+        BGSLocalizedString_ctor(&fullName->fullName);
         TESTexture_ctor((char*)&static_cast<TESTexture&>(*this));  // TESTexture sub-object at +0x30
         *(void**)this = vtbl_14185b858;
         *(void**)fullName = vtbl_14185ba38;

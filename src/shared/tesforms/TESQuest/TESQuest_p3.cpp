@@ -949,7 +949,7 @@ extern "C" char* BGSStoryEvent_QLocation(char* a, unsigned b);  // 140532a20
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void TESForm_SetTemporary(char* self);  // 1401e6260
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" Struct_1403ba390* sub_1404a6660(char* self, void* a, void* b, char* p);
+extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, char* p);  // 1404a6660
 extern "C" unsigned char TESCondition_IsTrue_a6e70(void* a, void* b);  // 1404a6e70
 extern "C" void HandleTable_ReleaseHandle(unsigned* h);  // 1401c7bb0
 extern "C" BGSLocation* TESObjectREFR_GetCurrentLocation(void* self);  // 1402f3b70
@@ -3194,7 +3194,7 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
                 tmp->unk5C = (*(unsigned int*)&ref->data.location.z);
             }
             char buf68[0x68];
-            sub_1404a6660(buf68, tmp, 0, (char*)this);
+            ConditionCheckParams_ctor_a6660(buf68, tmp, 0, (char*)this);
             if (!TESCondition_IsTrue_a6e70(alias->conditions, buf68))
                 result = 0;
             unsigned v62;

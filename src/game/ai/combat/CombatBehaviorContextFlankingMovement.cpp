@@ -95,7 +95,7 @@ struct Struct_1408970d0_oldTarget {
 };
 static_assert(sizeof(Struct_1408970d0_oldTarget) == 0xC, "Struct_1408970d0_oldTarget layout");
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_140896e80  name: CombatBehaviorContextFlankingMovement::CheckShouldStop  // src: LE_MAP (?CheckShouldStop@CombatBehaviorContextFlankingMovement@@QAE_NM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140896e80: flanking / stalk helper: target (controller +0x2C / +0xD8) not dead-or-down (sub_1406aefa0) and closer than a2:
@@ -162,7 +162,7 @@ unsigned int CombatBehaviorContextFlankingMovement::CheckShouldStop(float range 
 void* CombatBehaviorContextFlankingMovement::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408970d0);
     Struct_1408970d0_slot* slot /* src: GUESS (medium) */ = (Struct_1408970d0_slot*)this;
-    CombatProjectileAimController* target = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* target = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_1408970d0_oldTarget* oldTarget = (Struct_1408970d0_oldTarget*)slot->unk00;  // src: GUESS (medium)
     if ((void*)oldTarget != target) {
         // take a reference on the new target before dropping the old one

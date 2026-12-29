@@ -41,7 +41,7 @@ struct ExtraScriptedAnimDependence : public BSExtraData {
     SKD_METHOD bool RemoveScriptedDependentManager(const uint32_t* key /* src: GUESS (high) */); // sub_14018d170
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (medium) */); // sub_14018cd60
     SKD_METHOD void Revert(TESObjectREFR* owner /* src: GUESS (low) */);                  // sub_14018ce80
-    SKD_METHOD long long sub_14018cbd0(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14018cbd0
+    SKD_METHOD long long LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14018cbd0
     SKD_METHOD char FinishLoadGame(void* owner__p);     // sub_14018cf90
 };
 

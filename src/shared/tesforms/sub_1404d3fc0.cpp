@@ -41,7 +41,7 @@ extern "C" TESWorldSpace* TESObjectCELL_GetWorldSpace(TESObjectCELL* a1);  // 14
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
-extern "C" bool sub_1411bc2c0(void* a1, void* mn, void* mx, void* a4, void* a5);
+extern "C" bool BSPathing_DoAABBsOverlap(void* a1, void* mn, void* mx, void* a4, void* a5);  // 1411bc2c0
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" unsigned DAT_1431df4d0[];
@@ -120,7 +120,7 @@ extern "C" long long sub_1404d3fc0(Struct_1404cdfb0* posRef /* src: GUESS (high)
                 mx[1] = mn[1] + 4096.0f;
                 *(unsigned*)&mx[2] = 0x7F7FFFFFu;
                 Struct_1404d3fc0* w = (Struct_1404d3fc0*)posRef->unk00;  // src: GUESS (low) (actor box holder)
-                if (sub_1411bc2c0(Pathing_pInstance, mn, mx, &w->unk7C, &w->unk88)) {
+                if (BSPathing_DoAABBsOverlap(Pathing_pInstance, mn, mx, &w->unk7C, &w->unk88)) {
                     AllocFunctor f;
                     f.vtbl = vtbl_1417efb40;
                     f.arr = scrapArray;

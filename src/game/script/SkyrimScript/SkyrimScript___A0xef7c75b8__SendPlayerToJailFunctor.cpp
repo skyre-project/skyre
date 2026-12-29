@@ -34,7 +34,7 @@ extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" PlayerCharacter* DAT_143230778;
 struct Stream;
-extern "C" bool sub_1409cf9b0(BSStorage* a, unsigned int b);
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* a, unsigned int b);  // 1409cf9b0
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" bool SkyrimScript_ReadFormIDFromSave(const BSStorage* a, void* b);  // 1409cfa00
 extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void* a);  // 1409b2650
@@ -70,10 +70,10 @@ unsigned long long* SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::Faction
 }
 
 // sub_140a34870  name: SkyrimScript::`anonymous namespace'::SendPlayerToJailFunctor::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of SkyrimScript::DelayFunctor; the LE vtables of the classes with this slot have it there)
-char SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::sub_140a34870(BSMemStorage* sink /* src: GUESS (low) */) {
+char SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::Save(BSMemStorage* sink /* src: GUESS (low) */) {
     SKD_FN(140a34870);
     char flag;  // src: GUESS (low)
-    if (((SkyrimScript__DelayFunctor*)this)->Save(sink) && sub_1409cf9b0(sink, this->factionFormID)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(sink) && GameScript_WriteFormIDToSave(sink, this->factionFormID)) {
         flag = this->jailFlags;
         if (*((char*)sink + 0x18) == 0 || !sink->streamBuffer) {
             // vtable slot 0x28 writes the flag through the sink's own write path
@@ -91,7 +91,7 @@ char SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::sub_140a34870(BSMemSto
 
 // sub_140a34920  name: SkyrimScript::`anonymous namespace'::SendPlayerToJailFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtables of the classes with this slot have it there)
 // sub_140a34920: validates a1/a2 via two helper calls, virtual query at vtbl+0x20 yields a byte stored to a1+0x14.
-char SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::sub_140a34920(BSMemStorage* other /* src: GUESS (low) */) {
+char SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::Load(BSMemStorage* other /* src: GUESS (low) */) {
     SKD_FN(140a34920);
     char flag;  // src: GUESS (low) - out-param of the virtual query
     // Any failed check, or a nonzero result from the virtual query, rejects.

@@ -52,7 +52,7 @@ extern "C" void* BSTask_dtor_c26b0(BSTask*);  // 140fc26b0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void** NiPointer_NiAVObject_assign(void** self, NiAVObject* p);  // 14019b940
 extern "C" int TES_GetUnusedCachedParticleObject(char* self, BSFadeNode* key, long long** pp);  // 1401a9080
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" NiAVObject* NiObject_Clone_dc920(NiAVObject* self, void* x);  // 140edc920
 extern "C" TES* DAT_1432303b8;
@@ -133,7 +133,7 @@ char BGSParticleObjectCloneTask::UpdateClonedObject() {
                     NiAVObject* scratchObj = NiObject_Clone_dc920(obj, scratch);  // src: GUESS (low)
                     NiPointer_NiAVObject_assign((void**)&this->clone, scratchObj);
                     BSTArrayBase_ClearAndDeallocate((char*)&((Struct_1404b0500_scratch*)scratch)->unk38[0]);
-                    sub_14020ade0((char*)&((Struct_1404b0500_scratch*)scratch)->unk08[0]);
+                    NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&((Struct_1404b0500_scratch*)scratch)->unk08[0]);
                 }
             } else {
                 BSFadeNode* oldObj = this->clone;  // src: GUESS (medium)

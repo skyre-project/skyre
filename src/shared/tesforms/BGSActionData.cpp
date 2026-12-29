@@ -51,8 +51,8 @@ extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1418058c0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* ActionInput_ctor(ActionInput* self, int value, Actor* refA, BGSKeyword* extra, char* refB);  // 1401f3a20
-extern "C" Obj* sub_14023fea0(Obj* self);
-extern "C" void sub_1401f3980(void* self, uint64_t a2);
+extern "C" Obj* ActionOutput_ctor(Obj* self);  // 14023fea0
+extern "C" void ActionInput_SetRef(void* self, uint64_t a2);  // 1401f3980
 extern "C" void ActionInput_Set(void* self, uint64_t a2);  // 1401f39d0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 namespace {
@@ -79,7 +79,7 @@ struct BGSActionDataObj : ActionInputBase {
     static void operator delete(void*, size_t) noexcept {}
 
     __forceinline BGSActionDataObj() {
-        sub_14023fea0((Obj*)member28);
+        ActionOutput_ctor((Obj*)member28);
         *(void**)this = vtbl_1418058c0;
         field58 = 0;
     }
@@ -171,7 +171,7 @@ void* BGSActionData::Clone() {
     SKD_FN(140240e50);
     BGSActionDataObj* clone = new BGSActionDataObj();  // src: GUESS (medium)
     BGSActionData* dst = (BGSActionData*)clone;  // src: GUESS (medium)
-    sub_1401f3980(dst, (uint64_t)this->source);  // src: GUESS (low)
+    ActionInput_SetRef(dst, (uint64_t)this->source);  // src: GUESS (low)
     ActionInput_Set(dst, (uint64_t)this->target);  // src: GUESS (low)
     dst->action = this->action;
     dst->priority = this->priority;

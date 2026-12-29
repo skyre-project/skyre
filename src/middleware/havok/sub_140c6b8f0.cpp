@@ -29,7 +29,7 @@ extern "C" char* hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize
 extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
 extern "C" char* hkDataObject_ctor_5a910(char* a, char* b);  // 140c5a910
 extern "C" char hkDataObject_differs(char* a, char* b);  // 140c5a9f0
-extern "C" int sub_140c5ae30(char* a);
+extern "C" int hkDataObject_isNull(char* a);  // 140c5ae30
 extern "C" void hkDataObject_getHandle(char* a, char* b);  // 140c5adb0
 extern "C" int hkMapBase_getWithDefault_6bf10(char* self, char* key, unsigned int n);  // 140c6bf10
 extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
@@ -40,7 +40,7 @@ extern "C" char* sub_140c6b8f0(Struct_140c6b8f0_a1* writer /* src: GUESS (medium
     __m128i handleStorage;
     __m128i v15;
     char* uniqueObject;
-    if (!writer->unk00 || sub_140c5ae30(a3)) goto L12;
+    if (!writer->unk00 || hkDataObject_isNull(a3)) goto L12;
     hkDataObject_getHandle(a3, (char*)&handleStorage);
     v15 = handleStorage;
     {

@@ -22,8 +22,8 @@ struct Struct_140992200_objectReference {
 struct UIMessageQueue;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
-extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* self, void* src, int type, IUIMessageData* data);
-extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(TESObjectREFR* a);
+extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* self, void* src, int type, IUIMessageData* data);  // 1401b47f0
+extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(TESObjectREFR* a);  // 1402ffa40
 struct BGSSoundDescriptorForm;
 struct BSAudioManager;
 struct BSISoundDescriptor;
@@ -45,13 +45,13 @@ struct Struct_1409920a0_f {
 };
 static_assert(sizeof(Struct_1409920a0_f) == 0x28, "Struct_1409920a0_f layout");
 }
-extern "C" BGSSoundDescriptorForm* BGSAudio_GetSoundDescriptor_59a70(const void*);
-extern "C" void* BSAudioManager_GetSingleton_ca610();
-extern "C" bool BSAudioManager_GetSoundHandle(BSAudioManager* mgr, void* rec, const BSISoundDescriptor* obj, unsigned int n);
-extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int id);
-extern "C" void BSSoundHandle_SetOutputModel(void* rec, const BSISoundOutputModel* obj);
-extern "C" bool BSSoundHandle_Play(void* rec);
-extern "C" TESForm* TESForm_GetFormByEditorID(const char* x);
+extern "C" BGSSoundDescriptorForm* BGSAudio_GetSoundDescriptor_59a70(const void*);  // 140559a70
+extern "C" void* BSAudioManager_GetSingleton_ca610();  // 140cca610
+extern "C" bool BSAudioManager_GetSoundHandle(BSAudioManager* mgr, void* rec, const BSISoundDescriptor* obj, unsigned int n);  // 140ccb320
+extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int id);  // 140154440
+extern "C" void BSSoundHandle_SetOutputModel(void* rec, const BSISoundOutputModel* obj);  // 140cc97e0
+extern "C" bool BSSoundHandle_Play(void* rec);  // 140cc95d0
+extern "C" TESForm* TESForm_GetFormByEditorID(const char* x);  // 1401e5a30
 // 1401e5a30
 struct Sink1409920a0 {
     virtual void v0();
@@ -83,9 +83,9 @@ struct LocalRec {
 };
 // Opaque_140992020_ref: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140992020_ref;
-extern "C" bool sub_140cf97b0(void* self);
-extern "C" bool ControlMap_GetButtonNameFromUserEvent(char* self, char* a, int mode, char* const* b);
-extern "C" long long BSFixedString_length(void* self);
+extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
+extern "C" bool ControlMap_GetButtonNameFromUserEvent(char* self, char* a, int mode, char* const* b);  // 140cefd90
+extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 extern "C" char* DAT_143204B30;
 extern "C" char* DAT_1431A5690;
 
@@ -171,7 +171,7 @@ void UIUtils::PlayMenuSound_140992170(BGSSoundDescriptorForm* self /* src: GUESS
 bool UIUtils::GetButtonFromUserEvent(void* ref__p, char* const* args /* src: GUESS (low) */) {
     SKD_FN(140992020);
     Opaque_140992020_ref* ref /* src: GUESS (low) */ = (Opaque_140992020_ref*)ref__p;
-    if (sub_140cf97b0(DAT_143204B30)) {
+    if (BSInputManager_QUsingGamepad(DAT_143204B30)) {
         // gamepad active: mode 2 only
         ControlMap_GetButtonNameFromUserEvent(DAT_1431A5690, (char*)ref, 2, args);
         return (unsigned)BSFixedString_length((void*)args) != 0;

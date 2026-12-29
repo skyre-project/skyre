@@ -134,7 +134,7 @@ extern "C" bool TESFile_GenIndexTable(char* self, long long* loaded, void* a3); 
 extern "C" unsigned int TESFile_SetChecked(char* a, char b);  // 1401ce4e0
 extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
-extern "C" void* sub_1415999d0(void);
+extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" char DAT_141a42cf8;
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1421a36d8;
@@ -233,15 +233,15 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" BGSGrassManager* DAT_1421a05f8;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" void ProcessLists_RemoveTempEffectsForCell(ProcessLists* self, TESObjectCELL* cell);
-extern "C" void ProcessLists_CleanUpHandleListsAndMaps(ProcessLists* self);
+extern "C" void ProcessLists_RemoveTempEffectsForCell(ProcessLists* self, TESObjectCELL* cell);  // 140784b70
+extern "C" void ProcessLists_CleanUpHandleListsAndMaps(ProcessLists* self);  // 140786920
 extern "C" void sub_1402be380(TESObjectCELL* cell);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* array);
-extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* object);
-extern "C" void TESObjectCELL_SetLowestProcessToMiddleLow(TESObjectCELL* cell, bool addsOne);
-extern "C" bool PlayerCharacter_IsSleepingorResting(PlayerCharacter* self);
-extern "C" void TESObjectCELL_ChangeProcessLevel(TESObjectCELL* cell, unsigned char unk2, unsigned char unk3);
-extern "C" void TESWorldSpace_UnLoadCell(TESWorldSpace* self, TESObjectCELL* cell);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* array);  // 140ce0ed0
+extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* object);  // 140aa2770
+extern "C" void TESObjectCELL_SetLowestProcessToMiddleLow(TESObjectCELL* cell, bool addsOne);  // 1402bb2d0
+extern "C" bool PlayerCharacter_IsSleepingorResting(PlayerCharacter* self);  // 140741350
+extern "C" void TESObjectCELL_ChangeProcessLevel(TESObjectCELL* cell, unsigned char unk2, unsigned char unk3);  // 1402c09a0
+extern "C" void TESWorldSpace_UnLoadCell(TESWorldSpace* self, TESObjectCELL* cell);  // 14030d360
 // 14030d360: takes the cell out of the world space's list
 namespace {
 constexpr unsigned kCellTag = 0x6A;  // allocation tag
@@ -536,7 +536,7 @@ char TESDataHandler::BuildFileList(const char* pdirectory /* name src: FO4_PDB *
     DataPathBuf dataPath;
     dataPath.str = nullptr;
     dataPath.len = 0;
-    BSGameDataSystemUtility* base = (BSGameDataSystemUtility*)sub_1415999d0();
+    BSGameDataSystemUtility* base = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
     BSString_Format_c9390(dataPath.buf, "%sdata/", (char*)&base->modsStagingDirectory);
     const char* dataDir = dataPath.str ? dataPath.str : str_Empty_19;
     this->FindAndInsertFiles(dataDir);

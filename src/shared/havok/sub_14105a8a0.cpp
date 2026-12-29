@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_14105a8a0_dest) == 0xF8, "Struct_14105a8a0_dest layo
 
 extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* a, HavokCachedTransform* b);  // 1410484b0
 extern "C" int hkpRigidBody_getCinfo(void* a, void* b);  // 140b4cbd0
-extern "C" hkpMotion* sub_140b4d460(const void* a);
+extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(const void* a);  // 140b4d460
 extern "C" float bhkRigidBody_GetInverseMass(hkpMotion* a);  // 140b4f4b0
 extern "C" float sub_14105ca70(bhkRefObject* a);
 extern "C" float sub_14105ca20(bhkRefObject* a);
@@ -67,7 +67,7 @@ extern "C" void sub_14105a8a0(bhkRefObject* self, HavokCachedTransform* dest /* 
         hkpRigidBody_getCinfo(refObj, ((Struct_14105a8a0_dest_2*)dest)->unk30);
         hkReferencedObject* refObjCopy = self->referencedObject;  // src: GUESS (medium) (reloaded referencedObject)
         if (refObjCopy) {
-            Struct_14105a8a0_target* target = (Struct_14105a8a0_target*)sub_140b4d460(refObjCopy);  // src: GUESS (low) (child object, fields read by offset)
+            Struct_14105a8a0_target* target = (Struct_14105a8a0_target*)hkpRigidBody_getStoredDynamicMotion(refObjCopy);  // src: GUESS (low) (child object, fields read by offset)
             if (target) {
                 dest->pos.x = bhkRigidBody_GetInverseMass((hkpMotion*)target);
                 _mm_storeu_ps(&((Struct_14105a8a0_dest_2*)dest)->unkC0, _mm_loadu_ps((float*)&target->unkA0));

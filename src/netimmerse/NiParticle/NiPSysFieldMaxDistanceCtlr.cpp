@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_140fb0220_candidate) == 0x18, "Struct_140fb0220_cand
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** sub_140fc0d30(void** self /* src: GUESS (low) */);
+extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self /* src: GUESS (low) */);  // 140fc0d30
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
@@ -113,7 +113,7 @@ void** NiPSysFieldMaxDistanceCtlr::CreateClone(NiCloningProcess* initData /* src
     void** alloc = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
     allocated = alloc;
     if (alloc) {
-        ::sub_140fc0d30(alloc);
+        ::NiPSysModifierFloatCtlr_ctor(alloc);
         *allocated = NiPSysFieldMaxDistanceCtlr_vftable;
     } else {
         allocated = nullptr;
@@ -191,7 +191,7 @@ NiPSysFieldMaxDistanceCtlr* NiPSysFieldMaxDistanceCtlr::CreateObject() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) (allocated 0x60-byte NiPSysFieldMaxDistanceCtlr)
     if (ctlr) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) sub_140fc0d30)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
+        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
         *ctlr = NiPSysFieldMaxDistanceCtlr_vftable;  // vtable pointer
         return (NiPSysFieldMaxDistanceCtlr*)ctlr;  // src: GUESS (low)
     }

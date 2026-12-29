@@ -13,7 +13,7 @@ struct Struct_1405ebe80_list {
 static_assert(sizeof(Struct_1405ebe80_list) == 0x18, "Struct_1405ebe80_list layout");
 }
 extern "C" unsigned char sub_1403f0ab0(void* a);
-extern "C" void sub_1405ec640(DialogueItem* self);
+extern "C" void DialogueItem_dtor(DialogueItem* self);  // 1405ec640
 extern "C" void* sub_1403f0740(Struct_1403f0740* p);
 extern "C" void sized_free_1415a743c(void* p, unsigned int n);
 #pragma comment(linker, "/alternatename:sized_free_1415a743c=sub_1415a743c")
@@ -26,7 +26,7 @@ extern "C" void* sub_1405ebe80(Struct_1403f0740* list /* src: GUESS (medium) */)
             node = list->unk00;
             if (list->unk00) {
                 // Per the known-name table, sub_1405ec640 is Actor::ClearSpeechQueue.
-                sub_1405ec640((DialogueItem*)list->unk00);
+                DialogueItem_dtor((DialogueItem*)list->unk00);
                 sized_free_1415a743c((void*)node, 0x48);
             }
             // Unlink the head of the secondary chain into list[0]/list[1].

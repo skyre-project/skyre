@@ -8,7 +8,7 @@
 
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" void* BSString_Append_bacf0(void* p1, const char* p2);  // 1403bacf0
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" char DAT_141b58020[];
 extern "C" __declspec(dllimport) int _access(const char* path, int mode);
 extern "C" __declspec(dllimport) int _stat64i32(const char* path, void* st);
@@ -34,7 +34,7 @@ extern "C" __int64 sub_140a6e0b0(const char* relPath /* src: GUESS (medium) */) 
     volatile int v11 = 0;
     StatBuf Stat;
     PathBuf pb;
-    BSGameDataSystemUtility* base = sub_1415999d0();  // src: GUESS (low)
+    BSGameDataSystemUtility* base = BSGameDataSystemUtility_QInstance();  // src: GUESS (low)
     // base + 0x454 holds the game root; "data/" is prefixed to the relative path
     BSString_Format_c9390(pb.s, "%s%s", (char*)&base->modsStagingDirectory, "data/");
     BSString_Append_bacf0(pb.s, relPath);

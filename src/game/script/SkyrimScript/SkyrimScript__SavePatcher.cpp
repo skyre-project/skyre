@@ -79,7 +79,7 @@ extern "C" void BSScript_Object_Dtor(Rec* r);  // 14148e1a0
 extern "C" void* BSScript_Object_GetHandle(char* self);  // 14148e250
 extern "C" unsigned BSScript_Object_IncRef(char* p);  // 14148eeb0
 extern "C" int BSScript_Object_DecRef(char* self);  // 14148ef60
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
 extern "C" unsigned int FindNameIndexCaseInsensitive(void* self, void* name);  // 141493090
@@ -216,7 +216,7 @@ __forceinline bool IsBuggyScript(BSScript__IFunction* function) {
 __forceinline Variable* VariableOf(uint64_t* frame, unsigned int index) {
     return (Variable*)BSScript_Stack_GetStackFrameVariable((char*)frame[0], frame, index, 0);
 }
-__forceinline char* ObjectIn(Variable* variable) { return *(char**)sub_141490780((unsigned*)variable); }
+__forceinline char* ObjectIn(Variable* variable) { return *(char**)BSScript_Variable_AsObjectReference((unsigned*)variable); }
 
 __forceinline bool IsSameBook(const ObjPtr& placed, const ObjPtr& book) {
     SkyrimScript__HandlePolicy* const policy = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
@@ -255,7 +255,7 @@ __forceinline bool IsMissing(BSScript__IVirtualMachine* vm, ObjPtr& shelf, const
 // Repairs a saved game: a script of the bookshelves had a bug, and a call of it may still be running. If the book that is taken away does not stand on the
 // shelf (in none of the 18 places), the number of books that the call works with becomes 0. Only the known version of the script is touched.
 // locals: src: GUESS (confidence: high) (named from their use)
-void SkyrimScript__SavePatcher::sub_1409ccc50(uint64_t* frame /* src: GUESS (medium) */, void* vm /* src: GUESS (low) */) {
+void SkyrimScript__SavePatcher::PlayerBookShelfContainerScript_RemoveBooks_FixBookAmount(uint64_t* frame /* src: GUESS (medium) */, void* vm /* src: GUESS (low) */) {
     SKD_FN(1409ccc50);
     using namespace bookshelf_fix;
     const FuncPtr held((char*)((Struct_1409ccc50_a0*)frame)->unk10);

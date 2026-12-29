@@ -14,7 +14,7 @@ struct TESObjectREFR;
 struct ActionInput;
 struct Obj;
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" void TESActionData_Process(TESActionData* a);  // 14078db80
 struct BSStringPool__Entry;
@@ -50,7 +50,7 @@ extern "C" char sub_140376450(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     if (parsed) {
         *((unsigned long long*)afReturnValue) = 0;
         ActionInput_ctor((ActionInput*)&frame, 0, apRefObject, (BGSKeyword*)guard.s0, 0);
-        sub_14023fea0(&frame.v19);
+        ActionOutput_ctor(&frame.v19);
         frame.v21 = 0;
         frame.v18[0] = TESActionData_vftable;
         unsigned char succeeded = ((unsigned char (*)(char*))TESActionData_Process)((char*)&frame);  // src: GUESS (medium) (action success flag)

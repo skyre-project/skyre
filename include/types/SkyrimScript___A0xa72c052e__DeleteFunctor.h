@@ -21,7 +21,7 @@ struct SkyrimScript___A0xa72c052e__DeleteFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* sub_140a42da0(unsigned long long* dst /* src: GUESS (medium) */); // sub_140a42da0
-    SKD_METHOD bool sub_140a42e80(char* other /* src: GUESS (low) */); // sub_140a42e80
+    SKD_METHOD bool Save(char* other /* src: GUESS (low) */); // sub_140a42e80
     SKD_METHOD unsigned int TryBindAndSwapRef(void* other /* src: GUESS (medium) */); // sub_140a42ed0
     SKD_METHOD SkyrimScript___A0xa72c052e__DeleteFunctor* Destruct_140a506e0(unsigned int flags /* src: GUESS (medium) */); // sub_140a506e0
 };

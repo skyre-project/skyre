@@ -17,7 +17,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
 #include "types/BGSSaveGameBuffer.h"
-extern "C" char* TESCondition_ctor(void* a);
+extern "C" char* TESCondition_ctor(void* a);  // 1404a67f0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct Member {
@@ -42,7 +42,7 @@ struct Obj {
 }
 namespace {
 }
-extern "C" long long TESCondition_InitItem(long long a1, TESForm* a2);
+extern "C" long long TESCondition_InitItem(long long a1, TESForm* a2);  // 1404a6940
 namespace {
 // Struct_1403adcc0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403adcc0_holder {
@@ -53,13 +53,13 @@ static_assert(sizeof(Struct_1403adcc0_holder) == 0xCC0, "Struct_1403adcc0_holder
 }
 struct PlayerCharacter;
 extern "C" void sub_1403ae2b0(void* self, void* a2);
-extern "C" void* sub_1404a6660(void* self, Actor* a, Actor* b, void* p);
+extern "C" void* ConditionCheckParams_ctor_a6660(void* self, Actor* a, Actor* b, void* p);  // 1404a6660
 struct Actor;
 struct ConditionEvalContext;
 struct MemoryManager;
 struct TESCondition;
-extern "C" bool TESCondition_IsTrue_a6e70(TESCondition* self, ConditionEvalContext* p);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" bool TESCondition_IsTrue_a6e70(TESCondition* self, ConditionEvalContext* p);  // 1404a6e70
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -80,7 +80,7 @@ struct Struct_1403ade60_sceneHolder {
 };
 static_assert(sizeof(Struct_1403ade60_sceneHolder) == 0xCC0, "Struct_1403ade60_sceneHolder layout");
 }
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 namespace {
 struct Pair {
     void* p;
@@ -111,7 +111,7 @@ struct Struct_1403adff0_result {
 };
 static_assert(sizeof(Struct_1403adff0_result) == 0xB8, "Struct_1403adff0_result layout");
 }
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 namespace {
 }
 namespace {
@@ -122,7 +122,7 @@ struct Struct_1403adc90_self {
 };
 static_assert(sizeof(Struct_1403adc90_self) == 0x10, "Struct_1403adc90_self layout");
 }
-extern "C" void TESCondition_ClearAllConditionItems(void* p);
+extern "C" void TESCondition_ClearAllConditionItems(void* p);  // 1404a6d90
 namespace {
 // Struct_1403ae090_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ae090_obj {
@@ -133,7 +133,7 @@ struct Struct_1403ae090_obj {
 };
 static_assert(sizeof(Struct_1403ae090_obj) == 0x18, "Struct_1403ae090_obj layout");
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 // 140639f00
 namespace {
 typedef long long (*Fn5)(BGSSaveGameBuffer*, const void*, unsigned, int, int);
@@ -197,7 +197,7 @@ char BGSScenePhase::StartPhase(BGSScene* scene /* src: GUESS (medium) */, int mo
         return 0;
     TESQuest* quest = scene ? scene->parentQuest : 0;  // src: GUESS (low)
     char scratch[64];  // src: GUESS (low) -- output buffer for the quest lookup
-    sub_1404a6660(scratch, (Actor*)g_pPlayer, 0, quest);  // src: GUESS (low)
+    ConditionCheckParams_ctor_a6660(scratch, (Actor*)g_pPlayer, 0, quest);  // src: GUESS (low)
     if (TESCondition_IsTrue_a6e70((TESCondition*)self, (ConditionEvalContext*)scratch) && !self->unk11) {
         self->unk12 = 0;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -261,7 +261,7 @@ char BGSScenePhase::EndPhase(BGSScene* scene /* src: GUESS (medium) */, int phas
         quest = scene->parentQuest;
     else
         quest = 0;
-    sub_1404a6660(scratch, (Actor*)g_pPlayer, 0, quest);
+    ConditionCheckParams_ctor_a6660(scratch, (Actor*)g_pPlayer, 0, quest);
     if (!state->unk08)
         goto L8;
     if (!TESCondition_IsTrue_a6e70((TESCondition*)&state->unk08, (ConditionEvalContext*)scratch)) {

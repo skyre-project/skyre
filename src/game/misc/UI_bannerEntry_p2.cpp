@@ -113,7 +113,7 @@ __forceinline void UpdateIcon(UI_listEntry* banner, UI_Text* title) {
     const float top = title->top + 12.0f;
     const float bottom = title->top + 90.0f;
     const float titleLeft = title->left;
-    const float titleRight = sub_1415f50e0(title) + titleLeft;
+    const float titleRight = UIText_MeasureSelectedString_f50e0(title) + titleLeft;
 
     const ui::TileContent* content = ui::Content(banner);
     if (content->unkD5 || content->unkE5) {
@@ -320,7 +320,7 @@ void UI_bannerEntry::Update_141626790(float seconds /* src: GUESS (high) */) {
 
     UI_Text* text = (UI_Text*)this->unk90;  // src: GUESS (medium)
     const float textLeft = text->left;  // src: GUESS (high)
-    const float textRight = sub_1415f50e0(text) + textLeft;  // src: GUESS (high)
+    const float textRight = UIText_MeasureSelectedString_f50e0(text) + textLeft;  // src: GUESS (high)
     const float textTop = ((UI_Text*)this->unk90)->top;  // src: GUESS (high)
     sub_1415f5aa0(this->unk170, ui::FindPicture(ui::kPicture_Underline));
     ui::SetRect(this->unk170, textLeft, textTop + 180.0f, textRight, textTop + 187.0f);

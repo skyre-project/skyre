@@ -2,8 +2,8 @@
 // Adjustor thunk (-8) to sub_1407db0a0
 #include "types/BSTObjectDictionary.h"
 struct BSTObjectDictionary;
-extern "C" BSTObjectDictionary* sub_1407db0a0(void* a1, char a2);
+extern "C" BSTObjectDictionary* BSTObjectDictionary_delete_db0a0(void* a1, char a2);  // 1407db0a0
 
 extern "C" BSTObjectDictionary* sub_1407db028(char* a1, char a2) {
-    return sub_1407db0a0(a1 - 8, a2);
+    return BSTObjectDictionary_delete_db0a0(a1 - 8, a2);
 }

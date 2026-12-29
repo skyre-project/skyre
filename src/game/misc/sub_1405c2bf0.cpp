@@ -12,7 +12,7 @@ struct ActionInput;
 
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 struct BSStringPool__Entry;
 extern "C" void TESActionData_Process(TESActionData* a);  // 14078db80
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -42,7 +42,7 @@ extern "C" long long sub_1405c2bf0(Actor* self /* src: GUESS (low) */, int actio
     if (actionForm) {
         Frame frame;  // src: GUESS (medium)
         ActionInput_ctor((ActionInput*)&frame, 2, self, (BGSKeyword*)actionForm, 0);
-        sub_14023fea0(frame.v6);
+        ActionOutput_ctor(frame.v6);
         frame.v9 = 0;
         *(void**)&frame = TESActionData_vftable;
         bool matched = ((unsigned char (*)(char*))TESActionData_Process)((char*)&frame) && frame.v8 == 0;  // src: GUESS (medium)

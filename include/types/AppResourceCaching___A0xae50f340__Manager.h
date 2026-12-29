@@ -39,7 +39,7 @@ struct AppResourceCaching___A0xae50f340__Manager {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD AppResourceCaching___A0xae50f340__Manager* Destruct_14063cd20(char releaseMemory /* src: GUESS (medium) (bit 0 gates the final delete) */); // sub_14063cd20
-    SKD_METHOD BSEventNotifyControl sub_14063d780(Struct_14063d780* pathInfo /* src: GUESS (low) */); // sub_14063d780
+    SKD_METHOD BSEventNotifyControl ProcessEvent(Struct_14063d780* pathInfo /* src: GUESS (low) */); // sub_14063d780
 };
 
 static_assert(sizeof(AppResourceCaching___A0xae50f340__Manager) == 0x130, "AppResourceCaching___A0xae50f340__Manager layout");

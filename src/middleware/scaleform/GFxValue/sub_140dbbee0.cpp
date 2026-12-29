@@ -45,7 +45,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, void* c, void* d);  // 140d0dd80
-extern "C" void sub_140d70350(char* self, FmtInit* init);
+extern "C" void GMsgFormat_ctor(char* self, FmtInit* init);  // 140d70350
 extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
 extern "C" void GMsgFormat_FinishFormatD(char* self);  // 140d71e70
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
@@ -117,7 +117,7 @@ extern "C" void sub_140dbbee0(void** a1) {
     init.buf = outBuf;
 
     char fmtObj[1024];
-    sub_140d70350(fmtObj, &init);
+    GMsgFormat_ctor(fmtObj, &init);
     GMsgFormat_Parse(fmtObj, "{0} {1} {2:2} {3:02}:{4:02}:{5:02} GMT{6:+03}{7:02} {8}");
     GMsgFormat_FormatD1_char_const((long long)fmtObj, &wdayStr);
     GMsgFormat_FormatD1_char_const((long long)fmtObj, &DAT_1420cdea0[month]);

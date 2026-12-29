@@ -65,7 +65,7 @@ extern "C" bool sub_140275530(void* obj, float t, int z);
 extern "C" void SkyrimScript_RemoveMatchingEntries(unsigned key);  // 140a5d9f0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
-extern "C" char sub_1409cf9b0(SaveStorageWrapper* a, unsigned int b);
+extern "C" char GameScript_WriteFormIDToSave(SaveStorageWrapper* a, unsigned int b);  // 1409cf9b0
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" char SkyrimScript_ReadFormIDFromSave(void* a, void* b);  // 1409cfa00
 extern "C" SkyrimVM* DAT_1421a36e0;
@@ -127,10 +127,10 @@ LABEL_5: {
 // sub_140a42c00  name: SkyrimScript::`anonymous namespace'::DisableFunctor::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 7 of 13 other sourced functions in this slot have the name)
 // sub_140a42c00: validates a1/a2 via two predicates, then calls a2 vtable slot 0x28 or appends a1's byte to a2's buffer.
 // Known callees: sub_1409b2680 = SkyrimScript__DelayFunctor::Save, sub_1409cf9b0 = SkyrimScript_WriteNumericIDRecord, sub_1402fec00 = BufferedWriter::EnsureWriteSpace.
-char SkyrimScript___A0xa72c052e__DisableFunctor::sub_140a42c00(SaveStorageWrapper* writer /* src: GUESS (low) */) {
+char SkyrimScript___A0xa72c052e__DisableFunctor::Save(SaveStorageWrapper* writer /* src: GUESS (low) */) {
     SKD_FN(140a42c00);
     SaveStorageWrapper* writerBytes = writer;  // byte view of writer for field offsets; src: GUESS (medium)
-    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && sub_1409cf9b0(writer, this->referenceFormID)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && GameScript_WriteFormIDToSave(writer, this->referenceFormID)) {
         bool flagClear = ((char)writerBytes->useStreamBuffer == 0);  // src: GUESS (low)
         char value = this->flags;  // byte to emit; src: GUESS (medium)
         if (flagClear || !writerBytes->streamBuffer) {

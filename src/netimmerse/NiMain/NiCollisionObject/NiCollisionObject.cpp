@@ -96,7 +96,7 @@ struct Struct_14104d800_table_a {
     int unkD0[1];  // D0
 };
 }
-extern "C" long long sub_140edc750(void*, void*, void*);
+extern "C" long long NiCloningProcess_AddCloneMapping(void*, void*, void*);  // 140edc750
 
 // sub_14104d800  name: bhkWorld::AddObject  // src: LE_MAP (?AddObject@bhkWorld@@SAXPAVbhkNiCollisionObject@@AAUObjectRecData@bhkWorldNS@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14104d800: updates node flag bits, optional table-id assignment and virtual-dispatch refresh; clears a2 busy bit and bumps its counter.
@@ -326,5 +326,5 @@ void NiCollisionObject::Destruct_14156af60() {
 long long NiCollisionObject::CopyMembers(void* b, void* c) {
     SKD_FN(14156ad60);
     void* a = (void*)this;
-    return sub_140edc750(a, b, c);
+    return NiCloningProcess_AddCloneMapping(a, b, c);
 }

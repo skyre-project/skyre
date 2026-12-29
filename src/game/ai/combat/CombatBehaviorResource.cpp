@@ -214,7 +214,7 @@ static_assert(sizeof(Struct_140871c90_primaryRef) == 0x158, "Struct_140871c90_pr
 }
 extern "C" void* CombatBehaviorController_GetThread(const void* mgr, unsigned int id);  // 14086e340
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
-extern "C" bool sub_140ce0d50(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 
 // sub_1408717c0  name: CombatBehaviorResource::AcquireResource  // src: FO4_PDB (order: between 140871700 and 140871950; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 329, here 384)
 // sub_1408717c0 -- combat behaviour tree: queue node `node` with priority `prio` in the run queue a1+0x40 (sorted
@@ -449,7 +449,7 @@ void CombatBehaviorResource::LoadGame(BGSLoadGameBuffer* stream) {
     *(void**)&this->owner = primaryRef;
 
     unsigned firstCount = stream->ReadVarCount();  // src: GUESS (medium)
-    if (!firstCount || firstCount == this->interruptedThreadStack.size || firstCount <= this->interruptedThreadStack.capacity || (this->interruptedThreadStack.capacity ? sub_140ce0d50(&this->interruptedThreadStack.data, firstCount, this->interruptedThreadStack.size, 0, 0, 8u) : BSTArrayHeapAllocator_Allocate(&this->interruptedThreadStack.data, firstCount, 8))) {
+    if (!firstCount || firstCount == this->interruptedThreadStack.size || firstCount <= this->interruptedThreadStack.capacity || (this->interruptedThreadStack.capacity ? BSTArrayHeapAllocator_Reallocate(&this->interruptedThreadStack.data, firstCount, this->interruptedThreadStack.size, 0, 0, 8u) : BSTArrayHeapAllocator_Allocate(&this->interruptedThreadStack.data, firstCount, 8))) {
         this->interruptedThreadStack.size = firstCount;
     }
 
@@ -476,7 +476,7 @@ void CombatBehaviorResource::LoadGame(BGSLoadGameBuffer* stream) {
     }
 
     unsigned secondCount = stream->ReadVarCount();  // src: GUESS (medium)
-    if (!secondCount || secondCount == this->threadArray.size || secondCount <= this->threadArray.capacity || (this->threadArray.capacity ? sub_140ce0d50(&this->threadArray.data, secondCount, this->threadArray.size, 0, 0, 0x10u) : BSTArrayHeapAllocator_Allocate(&this->threadArray.data, secondCount, 0x10))) {
+    if (!secondCount || secondCount == this->threadArray.size || secondCount <= this->threadArray.capacity || (this->threadArray.capacity ? BSTArrayHeapAllocator_Reallocate(&this->threadArray.data, secondCount, this->threadArray.size, 0, 0, 0x10u) : BSTArrayHeapAllocator_Allocate(&this->threadArray.data, secondCount, 0x10))) {
         this->threadArray.size = secondCount;
     }
 

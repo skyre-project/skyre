@@ -196,7 +196,7 @@ __forceinline int SizeClass(int size /* src: GUESS (high) */) {
 // sub_1410e1130  name: hkThreadMemory::hkThreadMemory  // src: EXE (RTTI hkThreadMemory; stores its vtable into this last (constructor), in no vtable slot)
 // sub_1410e1130: hkThreadMemory-style ctor; sets vptr, zeroes 17x16-byte slots at +0x18, calls init helpers, returns this.
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* hkThreadMemory::sub_1410e1130(void* memoryInstance /* name src: FO4_PDB */) {
+void* hkThreadMemory::ctor(void* memoryInstance /* name src: FO4_PDB */) {
     SKD_FN(1410e1130);
     *(char**)this = hkThreadMemory_vftable;
     Struct_1410e1130_v4* cursor = (Struct_1410e1130_v4*)&this->free_list[0];

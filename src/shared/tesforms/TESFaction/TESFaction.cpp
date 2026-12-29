@@ -156,8 +156,8 @@ struct Struct_1403b4d50_appendLink {
 static_assert(sizeof(Struct_1403b4d50_appendLink) == 0x10, "Struct_1403b4d50_appendLink layout");
 }
 struct MemoryManager;
-extern "C" void* sub_14020d030(void* self);
-extern "C" TESTexture* TESTexture_ctor(TESTexture* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
+extern "C" TESTexture* TESTexture_ctor(TESTexture* self);  // 1401f2950
 extern "C" char vtbl_1417df548[];
 extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_14185be90[];
@@ -166,8 +166,8 @@ extern "C" char vtbl_14185c0a8[];
 namespace {
 struct Node_1403b6190;
 }
-extern "C" void* TESForm_dtor_e3350(void** self) noexcept;
-extern "C" void* TESTexture_dtor_f2a20(void** self) noexcept;
+extern "C" void* TESForm_dtor_e3350(void** self) noexcept;  // 1401e3350
+extern "C" void* TESTexture_dtor_f2a20(void** self) noexcept;  // 1401f2a20
 // 1415a743c
 namespace {
 
@@ -617,8 +617,8 @@ unsigned int TESFaction::AddRankData() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     Opaque_1403b4d50_newNode* newNode = (Opaque_1403b4d50_newNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (0x20 record)
     if (newNode) {
-        sub_14020d030(newNode);
-        sub_14020d030(((Struct_1403b4d50_newNode*)newNode)->unk08);
+        BGSLocalizedString_ctor(newNode);
+        BGSLocalizedString_ctor(((Struct_1403b4d50_newNode*)newNode)->unk08);
         TESTexture_ctor((TESTexture*)((Struct_1403b4d50_newNode*)newNode)->unk10);
     } else {
         newNode = 0;

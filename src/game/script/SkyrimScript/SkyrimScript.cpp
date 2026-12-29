@@ -1182,7 +1182,7 @@ extern "C" char* DAT_143258ee8;
 struct BSStorage;
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" bool sub_1409cf9b0(BSStorage* self, unsigned int id);
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* self, unsigned int id);  // 1409cf9b0
 extern "C" int DAT_14325a1e0;
 extern "C" long DAT_14325a1e4;
 extern "C" unsigned int DAT_14325a1f8;
@@ -2905,7 +2905,7 @@ bool SkyrimScript::SaveTESObjectREFRBindingData(BSMemStorage* self /* src: GUESS
     unsigned formId = *(unsigned*)((char*)g_pLookupPair + byteOff);  // src: GUESS (low)
     if (!formId)
       continue;
-    if (!sub_1409cf9b0(self, formId)) {
+    if (!GameScript_WriteFormIDToSave(self, formId)) {
       ok = false;
       continue;
     }

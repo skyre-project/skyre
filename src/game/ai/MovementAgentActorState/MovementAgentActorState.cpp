@@ -117,7 +117,7 @@ extern "C" char DAT_143350908[];
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
-extern "C" bool sub_1411d69f0(long long* a1);
+extern "C" bool IMovementState_CanStrafe(long long* a1);  // 1411d69f0
 extern "C" bool BSPathingFaceTarget_HasFaceTarget(char* a);  // 1412442c0
 extern "C" void ComputeAimAngles_442d0(char* a, void* b, void* out);  // 1412442d0
 extern "C" float DAT_1420d4920;
@@ -343,7 +343,7 @@ void MovementAgentActorState::UpdateSmallDelta(void* unused /* src: GUESS (high)
         float angleDiff = WrapAngle(targetAngle - pos.z);  // src: GUESS (medium)
         float thresholdScale = fBackPedalAngle_Pathfinding;  // src: GUESS (low)
         float weight = 1.0f;  // src: GUESS (medium)
-        if (!::sub_1411d69f0(*(long long**)&((Struct_1411ca920_self_b*)self)[-1].unk00) &&
+        if (!::IMovementState_CanStrafe(*(long long**)&((Struct_1411ca920_self_b*)self)[-1].unk00) &&
             (outer->priority) == 0 &&
             fabsf(angleDiff) < thresholdScale * 0.017453292f) {
             weight = 0.1f;
@@ -416,7 +416,7 @@ bool MovementAgentActorState::IsMovementBlocked() {
     Opaque_1411cad90_candidate* candidate = (Opaque_1411cad90_candidate*)((char* (*)(char*))(*(MovementAgentActorState_vtbl**)this)->GetAgentType)((char*)this);  // src: GUESS (low)
     if (!BSPathingFaceTarget_HasFaceTarget((char*)candidate))
         return true;
-    if (((bool (*)(char* a))::sub_1411d69f0)(((Struct_1411cad90_this*)this)[-1].unk10))  // a field 0x18 BEFORE this (the method runs on a sub-object; owner layout unknown)
+    if (((bool (*)(char* a))::IMovementState_CanStrafe)(((Struct_1411cad90_this*)this)[-1].unk10))  // a field 0x18 BEFORE this (the method runs on a sub-object; owner layout unknown)
         return false;
     return self->priority == 0;
 }

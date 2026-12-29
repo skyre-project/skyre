@@ -51,8 +51,8 @@ extern "C" char DAT_141a3b368[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* a1, void* a2, unsigned long long a3);  // 140deb630
-extern "C" void sub_140de74f0(void* a);
-extern "C" void sub_140de7450(void* a);
+extern "C" void GHashSetBase_dtor_e74f0(void* a);  // 140de74f0
+extern "C" void GHashSetBase_dtor_e7450(void* a);  // 140de7450
 extern "C" void GFxAmpViewStats_dtor_e7330(void* a);  // 140de7330
 extern "C" void GHashSetBase_Clear_e73c0(void* a);  // 140de73c0
 extern "C" void RefCountImpl_Release(void* a);  // 140cf3250
@@ -62,11 +62,11 @@ extern "C" void sub_140de7590(void** self) {
     Struct_140de7590_a* a = (Struct_140de7590_a*)self;
     a->unk00 = DAT_141a3b368;
     GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&a->unk38, &a->unk38, 0);
-    sub_140de74f0(&a->unkF8);
+    GHashSetBase_dtor_e74f0(&a->unkF8);
     if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)a->unkA0 & ~(uintptr_t)3) + 8), -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)a->unkA0 & ~(uintptr_t)3));
     DeleteCriticalSection((LPCRITICAL_SECTION)&a->unk70);
-    sub_140de7450(&a->unk68);
+    GHashSetBase_dtor_e7450(&a->unk68);
     {
         long long* unk60 = (long long*)a->unk60;
         if (unk60) {

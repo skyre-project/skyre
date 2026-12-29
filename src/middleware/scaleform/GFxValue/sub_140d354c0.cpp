@@ -53,7 +53,7 @@ struct Struct_140d354c0_unk98 {
 static_assert(sizeof(Struct_140d354c0_unk98) == 0x18, "Struct_140d354c0_unk98 layout");
 }
 
-extern "C" char sub_140d35f00(char* a1, char a2);
+extern "C" char GFxASCharacter_IsUsedAsMask(char* a1, char a2);  // 140d35f00
 extern "C" void GMatrix2D_TransformByInverse(float* a1, float* a2, float* a3);  // 140d03ee0
 extern "C" long long GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d33fa0
 extern "C" long long GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
@@ -85,7 +85,7 @@ extern "C" GFxSprite* sub_140d354c0(GFxGenericCharacter* self, float* a2, GFxCha
 
     if ((self->pMatrix3D_1) == 0) {
         char* c = (char*)(self->pParent);
-        if (!c || !sub_140d35f00(c, 1)) {
+        if (!c || !GFxASCharacter_IsUsedAsMask(c, 1)) {
             GMatrix2D_TransformByInverse(transform.m, ptOut, a2);
             goto LABEL_21;
         }

@@ -95,7 +95,7 @@ struct bhkRefObject : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD float GetBuoyancy();                     // sub_140404540
     SKD_METHOD void UnregisterCollisionListener();      // sub_140405be0
-    SKD_METHOD bool sub_140405c30();                    // sub_140405c30
+    SKD_METHOD bool IsNonSelfDamagingThrownObject();                    // sub_140405c30
     SKD_METHOD void SetPhysicsCollisionGroup(int v /* src: GUESS (low) */); // sub_14066cea0
     SKD_METHOD void ApplyHavokProperty(NiAVObject* target /* src: GUESS (medium) */, int id /* src: GUESS (medium) */); // sub_141047f70
     SKD_METHOD unsigned long long LookupKeyedValue(int key); // sub_141048090

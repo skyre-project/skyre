@@ -42,7 +42,7 @@ extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" bool sub_140cf9840(char* a1);
+extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
 
 extern "C" char* DAT_143204b30;
 extern "C" char DAT_14369a810[];
@@ -112,7 +112,7 @@ extern "C" void sub_1409a6bb0(GFxParams* params) {
     GFxVal v29(params->args[1]);
     GFxVal v26(params->args[2]);
 
-    bool isGamepad = sub_140cf9840(g_Main_ctor_ptr);
+    bool isGamepad = BSInputManager_IsGamepadConnected(g_Main_ctor_ptr);
     char* list1 = (char*)BGSDefaultObjectManager_GetDefaultObject((int)isGamepad + 0xBA);
     if (list1 && (v34.type & 0x8F) == 3 && (v29.type & 0x8F) != 0 && (v26.type & 0x8F) != 0) {
         unsigned int idx = v34.num;

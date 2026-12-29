@@ -450,8 +450,6 @@ struct RefRelease {
 // Opaque_140174460_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140174460_child;
 extern "C" void BSCurrent_ActionArray_dtor(void* obj);  // 140fcc500
-extern "C" void sub_14017e840();
-extern "C" void sub_14017f8b0();
 
 // sub_140167450  name: ExtraDataList::GetLinkedRef  // src: LE_MAP (?GetLinkedRef@ExtraDataList@@QBEPAVTESObjectREFR@@PAVBGSKeyword@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.5, gap 5.0)
 TESObjectREFR* ExtraDataList::GetLinkedRef(BGSKeyword* key /* src: GUESS (low) */) {
@@ -1364,75 +1362,75 @@ void ExtraDataList::ClearWaterCurrentActionArray() {
 void ExtraDataList::GetFollowerExtra() {
     SKD_FN(140162d00);
     char* a = (char*)this;
-    ((void (*)(char*, unsigned int))sub_14017e840)(a, 0x1du);
+    ((void (*)(char*, unsigned int))BaseExtraList_GetExtraByType)(a, 0x1du);
 }
 
 // sub_14016e7d0  name: ExtraDataList::RemoveLockPtr  // src: FO4_PDB (ExtraDataList::RemoveLockPtr; confidence: medium; stands at the same place in 1 paired function; size 1.0)
 void ExtraDataList::RemoveLockPtr() {
     SKD_FN(14016e7d0);
     char* a = (char*)this;
-    ((void (*)(char*, unsigned int))sub_14017f8b0)(a, 0x2au);
+    ((void (*)(char*, unsigned int))BaseExtraList_RemoveExtraByType)(a, 0x2au);
 }
 
 // sub_14016e800  name: ExtraDataList::RemoveOwnership  // src: FO4_PDB (ExtraDataList::RemoveOwnership; confidence: high; stands at the same place in 2 paired functions; size 1.0)
 void ExtraDataList::RemoveOwnership() {
     SKD_FN(14016e800);
     char* a = (char*)this;
-    ((void (*)(char*, unsigned int))sub_14017f8b0)(a, 0x21u);
+    ((void (*)(char*, unsigned int))BaseExtraList_RemoveExtraByType)(a, 0x21u);
 }
 
 // sub_14016e950  name: ExtraDataList::RemovePackageStartLocation  // src: FO4_PDB (ExtraDataList::RemovePackageStartLocation; confidence: high; stands at the same place in 2 paired functions; size 1.0)
 void ExtraDataList::RemovePackageStartLocation() {
     SKD_FN(14016e950);
     char* a = (char*)this;
-    ((void (*)(char*, unsigned int))sub_14017f8b0)(a, 0x18u);
+    ((void (*)(char*, unsigned int))BaseExtraList_RemoveExtraByType)(a, 0x18u);
 }
 
 // sub_14016eda0  name: ExtraDataList::RemoveLastFinishedSequence  // src: FO4_PDB (ExtraDataList::RemoveLastFinishedSequence; confidence: medium; stands at the same place in 1 paired function; size 1.0)
 void ExtraDataList::RemoveLastFinishedSequence() {
     SKD_FN(14016eda0);
     char* a = (char*)this;
-    ((void (*)(char*, unsigned int))sub_14017f8b0)(a, 0x40u);
+    ((void (*)(char*, unsigned int))BaseExtraList_RemoveExtraByType)(a, 0x40u);
 }
 
 // sub_14016fc00  name: ExtraDataList::RemoveModelSwap  // src: FO4_PDB (ExtraDataList::RemoveModelSwap; confidence: medium; stands at the same place in 1 paired function; size 1.0)
 void ExtraDataList::RemoveModelSwap() {
     SKD_FN(14016fc00);
     char* a = (char*)this;
-    ((void (*)(char*, unsigned int))sub_14017f8b0)(a, 0x58u);
+    ((void (*)(char*, unsigned int))BaseExtraList_RemoveExtraByType)(a, 0x58u);
 }
 
 // sub_1401701b0  name: ExtraDataList::RemoveSavedHavokData  // src: FO4_PDB (ExtraDataList::RemoveSavedHavokData; confidence: high; stands at the same place in 4 paired functions; size 1.0)
 void ExtraDataList::RemoveSavedHavokData() {
     SKD_FN(1401701b0);
     char* a = (char*)this;
-    ((void (*)(char*, unsigned int))sub_14017f8b0)(a, 0x3cu);
+    ((void (*)(char*, unsigned int))BaseExtraList_RemoveExtraByType)(a, 0x3cu);
 }
 
 // sub_140170f00  name: ExtraDataList::RemoveObjectHealth  // src: FO4_PDB (ExtraDataList::RemoveObjectHealth; confidence: medium; stands at the same place in 1 paired function; size 1.0)
 void ExtraDataList::RemoveObjectHealth() {
     SKD_FN(140170f00);
     char* a = (char*)this;
-    ((void (*)(char*, unsigned int))sub_14017f8b0)(a, 0x55u);
+    ((void (*)(char*, unsigned int))BaseExtraList_RemoveExtraByType)(a, 0x55u);
 }
 
 // sub_140171100  name: ExtraDataList::GetFactionChangesExtra  // src: FO4_PDB (ExtraDataList::GetFactionChangesExtra; confidence: high; stands at the same place in 8 paired functions; size 1.0)
 void ExtraDataList::GetFactionChangesExtra() {
     SKD_FN(140171100);
     char* a = (char*)this;
-    ((void (*)(char*, unsigned int))sub_14017e840)(a, 0x5bu);
+    ((void (*)(char*, unsigned int))BaseExtraList_GetExtraByType)(a, 0x5bu);
 }
 
 // sub_140171370  name: ExtraDataList::GetDismembermentExtra  // src: FO4_PDB (ExtraDataList::GetDismembermentExtra; confidence: high; stands at the same place in 5 paired functions; size 1.0)
 void ExtraDataList::GetDismembermentExtra() {
     SKD_FN(140171370);
     char* a = (char*)this;
-    ((void (*)(char*, unsigned int))sub_14017e840)(a, 0x5cu);
+    ((void (*)(char*, unsigned int))BaseExtraList_GetExtraByType)(a, 0x5cu);
 }
 
 // sub_1401728d0  name: ExtraDataList::GetExtraAliasInstanceArray  // src: FO4_PDB (ExtraDataList::GetExtraAliasInstanceArray; confidence: high; stands at the same place in 3 paired functions; size 1.0)
 void ExtraDataList::GetExtraAliasInstanceArray() {
     SKD_FN(1401728d0);
     char* a = (char*)this;
-    ((void (*)(char*, unsigned int))sub_14017e840)(a, 0x88u);
+    ((void (*)(char*, unsigned int))BaseExtraList_GetExtraByType)(a, 0x88u);
 }

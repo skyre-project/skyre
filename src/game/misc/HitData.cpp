@@ -261,7 +261,7 @@ extern "C" float DAT_14331c458[];
 extern "C" float DAT_1420a6f38;
 extern "C" char* Actor_GetBodyPartData(char* obj);  // 140671af0
 extern "C" void* BGSBodyPartData_GetBodyPart_8b740(char* self, int key);  // 14038b740
-extern "C" float sub_140420250(void* obj, char* p, float x);
+extern "C" float CombatFormulas_CalcTargetedLimbDamage(void* obj, char* p, float x);  // 140420250
 extern "C" bool sub_140441920(unsigned a);
 extern "C" void* sub_1406c9fa0(char* self, bool b);
 extern "C" NiAVObject* Projectile_PickSceneGraph_fc980(void* a, void* b, void* c, float* pf, unsigned char flag);  // 1407fc980
@@ -1049,7 +1049,7 @@ L51:
 L55:
     if (partData) {
         this->damageLimb = partData->unk7D;
-        float dmgScale = sub_140420250(&static_cast<ActorValueOwner&>(*hitRef), (char*)partData, this->totalDamage);  // src: GUESS (medium)
+        float dmgScale = CombatFormulas_CalcTargetedLimbDamage(&static_cast<ActorValueOwner&>(*hitRef), (char*)partData, this->totalDamage);  // src: GUESS (medium)
         this->targetedLimbDamage = dmgScale;
         if ((char*)hitRef == TESObjectREFR_pPlayerRefr) {
             dmgScale = dmgScale * fCombatPlayerLimbDamageMult;

@@ -34,7 +34,7 @@ struct Struct_1405c3280_event {
 };
 static_assert(sizeof(Struct_1405c3280_event) == 0x30, "Struct_1405c3280_event layout");
 }
-extern "C" bool sub_140405c30(void* a);
+extern "C" bool TESHavokUtilities_IsNonSelfDamagingThrownObject(void* a);  // 140405c30
 extern "C" void* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 extern "C" bhkCharacterController* Actor_GetCharController(Actor* a);  // 140675310
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(void* out, hkpWorldObject* self, int key);  // 141047d80
@@ -72,7 +72,7 @@ void bhkTelekinesisListener::contactPointCallback(void* eventData /* src: GUESS 
     hkpWorldObject* nodeB = (hkpWorldObject*)event->unk10;  // src: GUESS (low) (second node)
     if (!nodeB)
         return;
-    if (sub_140405c30((void*)nodeB->userData)) {
+    if (TESHavokUtilities_IsNonSelfDamagingThrownObject((void*)nodeB->userData)) {
         nodeA = (char*)event->unk10;
         nodeB = (hkpWorldObject*)event->unk08;
     }

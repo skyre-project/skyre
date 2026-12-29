@@ -145,9 +145,9 @@ struct AutoRegisterCombatObject : public AutoRegisterCreator {
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (medium) */); // sub_14084a260
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(unsigned int flags); // sub_14084a3c0
     SKD_METHOD AutoRegisterCombatObject* sub_14084aac0(); // sub_14084aac0
-    SKD_METHOD AutoRegisterCombatObject* sub_14084aec0(); // sub_14084aec0
+    SKD_METHOD AutoRegisterCombatObject* CombatMagicCaster_AutoRegisterFactories(); // sub_14084aec0
     SKD_METHOD void** InitSlots();                      // sub_14084bcc0
-    SKD_METHOD AutoRegisterCombatObject* sub_14084c0c0(); // sub_14084c0c0
+    SKD_METHOD AutoRegisterCombatObject* CombatInventoryItemMagicT_RegisterFactories(); // sub_14084c0c0
     SKD_METHOD AutoRegisterCombatObject* AutoRegisterCombatMagicCaster_14084c2c0(); // sub_14084c2c0
     SKD_METHOD unsigned long long* CombatBehaviorSet(); // sub_14084c4c0
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatTargetLocation(unsigned int flags /* src: GUESS (medium) */); // sub_140858450

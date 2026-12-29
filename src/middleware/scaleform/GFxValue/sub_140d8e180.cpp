@@ -45,7 +45,7 @@ extern "C" char DAT_141a300d0[];
 extern "C" char DAT_141a300e0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d8e070(void* a);
+extern "C" void GHashSetBase_dtor_8e070(void* a);  // 140d8e070
 extern "C" void GFxTextDocView_Close(void* a);  // 140e48b30
 extern "C" void GAutoPtr_GFxEditTextCharacter_CSSHolder_dtor(void* a);  // 140d8df70
 extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
@@ -68,7 +68,7 @@ extern "C" long long sub_140d8e180(GFxEditTextCharacter* self) {
     self->__vftable_GFxLogBase = DAT_141a300d0;
     self->unk98 = DAT_141a300e0;
     if (unk1B8) {
-        sub_140d8e070(unk1B8);
+        GHashSetBase_dtor_8e070(unk1B8);
         mmfree(unk1B8);
     }
     void* unk118 = self->unk118;

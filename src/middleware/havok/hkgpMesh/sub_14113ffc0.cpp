@@ -14,9 +14,9 @@ extern "C" char vtbl_141820b98[];
 extern "C" void hkgpMesh_reset(void*);  // 141140120
 extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(void*);  // 141134eb0
 extern "C" void hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_dtor(void*);  // 141123d50
-extern "C" void sub_141158040(void*);
+extern "C" void hkgpAbstractMeshDefinitions_List_reset_58040(void*);  // 141158040
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50b20(void*);  // 141150b20
-extern "C" void sub_141158160(void*);
+extern "C" void hkgpAbstractMeshDefinitions_List_reset_58160(void*);  // 141158160
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50c00(void*);  // 141150c00
 
 extern "C" void** sub_14113ffc0(hkgpMesh* self) {
@@ -50,9 +50,9 @@ extern "C" void** sub_14113ffc0(hkgpMesh* self) {
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(&self->unk50);
     hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_dtor(&self->unk70);
     (*(void**)self) = vtbl_141a98f00;
-    sub_141158040(&self->unk28);
+    hkgpAbstractMeshDefinitions_List_reset_58040(&self->unk28);
     hkGeometryProcessing_PoolAllocator_dtor_50b20(&self->unk28);
-    sub_141158160(&self->unk10);
+    hkgpAbstractMeshDefinitions_List_reset_58160(&self->unk10);
     hkGeometryProcessing_PoolAllocator_dtor_50c00(&self->unk10);
     (*(void**)self) = vtbl_141820b98;
     return (void**)vtbl_141820b98;

@@ -4,7 +4,7 @@
 #include "types/TESLevCharacter.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "global_names.h"  // global names
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void* DAT_1433d3750;
 
 extern "C" TESLevCharacter* sub_140a3b460(int* value /* src: GUESS (medium) */) {
@@ -16,14 +16,14 @@ extern "C" TESLevCharacter* sub_140a3b460(int* value /* src: GUESS (medium) */) 
     }
     if (tag != 1) return nullptr;
     // Unwrap the first object payload from the variant.
-    BSScript__Object* firstObject = (BSScript__Object*)*(char**)sub_141490780(value);  // src: GUESS (medium)
+    BSScript__Object* firstObject = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(value);  // src: GUESS (medium)
     if (!firstObject) return nullptr;
     SkyrimScript__HandlePolicy* dispatcher = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
     char* dispatcherVtable = *(char**)dispatcher;  // src: GUESS (medium)
     void* firstHandle = firstObject->GetHandle();  // src: GUESS (medium)
     // Dispatcher slot +8 validates the first handle against opcode 0x2c.
     if (((bool (*)(void*, int, void*))((const SkyrimScript__HandlePolicy_vtbl*)dispatcherVtable)->HandleIsType)(dispatcher, 0x2c, firstHandle)) {
-        BSScript__Object* secondObject = (BSScript__Object*)*(char**)sub_141490780(value);  // src: GUESS (medium)
+        BSScript__Object* secondObject = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(value);  // src: GUESS (medium)
         if (secondObject) {
             void* secondHandle = secondObject->GetHandle();  // src: GUESS (medium)
             SkyrimScript__HandlePolicy* dispatcher2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)

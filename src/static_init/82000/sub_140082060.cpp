@@ -6,7 +6,7 @@
 // VA 0x140082060, 87 bytes. Template family: only the three addresses + dtor differ.
 #include "global_names.h"  // global names
 extern "C" {
-char* sub_140450ac0();                                            // BSTCreateFactoryManager<> singleton accessor
+char* BSTSingletonImplicit_QInstance_50ac0();                                            // BSTCreateFactoryManager<> singleton accessor
 void  BSTScatterTable_Insert_502c0(void* table, const void* key, void** creator, char* out);   // register (key,&creator)
 int   crt_atexit(void (*)());                                  // atexit
 void  dtor_14178b0e0();
@@ -20,7 +20,7 @@ extern "C" void sub_140082060()
     {
         char out;                                                  // 1-byte out slot: lands below 'creator' like retail
         void* creator = &DAT_1420b0f58;
-        try { BSTScatterTable_Insert_502c0(sub_140450ac0() + 8, kPackageDataRef2TypeName, &creator, &out); } catch (...) { throw; }
+        try { BSTScatterTable_Insert_502c0(BSTSingletonImplicit_QInstance_50ac0() + 8, kPackageDataRef2TypeName, &creator, &out); } catch (...) { throw; }
         DAT_1420b0f58 = (void*)vtbl_1418c5f10;
     }                                                              // locals scoped so atexit stays a tail call
     crt_atexit(dtor_14178b0e0);

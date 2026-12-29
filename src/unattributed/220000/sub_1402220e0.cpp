@@ -82,7 +82,7 @@ struct Struct_1402220e0_cursor {
 static_assert(sizeof(Struct_1402220e0_cursor) == 0x10, "Struct_1402220e0_cursor layout");
 }
 
-extern "C" void sub_14020ade0(void* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(void* self);  // 14020aea0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_Clone_dc920(NiObject* self, NiCloningProcess* x);  // 140edc920
@@ -128,7 +128,7 @@ struct CloneProc {
     alignas(8) char d[0x78];
     ~CloneProc() {
         BSTArrayBase_ClearAndDeallocate(d + 0x38);
-        sub_14020ade0(d + 8);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor(d + 8);
     }
 };
 

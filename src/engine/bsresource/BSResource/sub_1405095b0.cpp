@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_1405095b0_owner) == 0x170, "Struct_1405095b0_owner l
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
-extern "C" void sub_140509820(void* base, void* val, unsigned int count);
+extern "C" void BSResource_EntryQueue_Push(void* base, void* val, unsigned int count);  // 140509820
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" unsigned int sub_140509420(void* a1, void* a2, void* a3, BSResourceCacheSlot* a4, int a5);
 extern "C" long long BSResource_ClaimCacheSlot(void* pool, BSResourceCacheSlot* node);  // 140507c50
@@ -87,7 +87,7 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
                 stateWord = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newState, stateWord);
                 if (stateWord == oldState) {
                     if (!refCount)
-                        sub_140509820(&owner->unk128, entry, owner->unk158 + 1);
+                        BSResource_EntryQueue_Push(&owner->unk128, entry, owner->unk158 + 1);
                     return (unsigned)stateWord;
                 }
                 continue;
@@ -156,7 +156,7 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
                 break;
             pendingState = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x40000000, pendingState);
             if (pendingState == startState) {
-                sub_140509820(&owner->unk128, entry, owner->unk158 + 1);
+                BSResource_EntryQueue_Push(&owner->unk128, entry, owner->unk158 + 1);
                 return ret;  // src: GUESS (low)
             }
         }

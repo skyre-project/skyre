@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_14041f5e0_inner) == 0x38, "Struct_14041f5e0_inner la
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_14185e6d0[];
 extern "C" float DAT_1420a13a8;
-extern "C" float sub_14041e9b0(void* a, TESObjectWEAP* b, int c, float d, float e, unsigned char f);
+extern "C" float CombatFormulas_CalcWeaponDamage_1e9b0(void* a, TESObjectWEAP* b, int c, float d, float e, unsigned char f);  // 14041e9b0
 extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float a1);  // 140421a40
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_1431a5720[];
@@ -139,11 +139,11 @@ ActorValueOwner* ActorValueOwner::DeletingDtor(unsigned int flags /* src: GUESS 
 
 // sub_14041ec50  name: CombatFormulas::CalcWeaponDamagePerSecond  // src: LE_MAP (?CalcWeaponDamagePerSecond@CombatFormulas@@SAMPAVActorValueOwner@@PBVTESObjectWEAP@@PBVTESAmmo@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.0, gap 9.0)
 // sub_14041ec50 -- weighted float: sub_14041e9b0(...) scaled by owner+0x170 and one of two globals chosen by owner type byte (+0x19d) bits.
-float ActorValueOwner::sub_14041ec50(TESObjectWEAP* owner__p /* src: GUESS (medium) */, TESAmmo* p3 /* src: GUESS (low) */) {
+float ActorValueOwner::CalcWeaponDamagePerSecond(TESObjectWEAP* owner__p /* src: GUESS (medium) */, TESAmmo* p3 /* src: GUESS (low) */) {
     TESObjectWEAP* owner = owner__p;
     SKD_FN(14041ec50);
     if (!owner) owner = pUnarmed;  // null owner falls back to a global default
-    float weight = ((float (*)(void*, void*, void*, float, float, char))::sub_14041e9b0)(this, owner, p3, 1.0f, 1.0f, 0);  // src: GUESS (low)
+    float weight = ((float (*)(void*, void*, void*, float, float, char))::CombatFormulas_CalcWeaponDamage_1e9b0)(this, owner, p3, 1.0f, 1.0f, 0);  // src: GUESS (low)
     // owner type byte 7 or 9 selects the second global; any other type selects the first
     if ((((unsigned)owner->weaponData.animationType - 7u) & 0xfd) != 0) return owner->weaponData.speed * fCombatDPSMeleeSpeedMult * weight;
     return owner->weaponData.speed * fCombatDPSBowSpeedMult * weight;
@@ -234,7 +234,7 @@ float ActorValueOwner::CalculateScaledMagnitude(TESObjectWEAP* record /* src: GU
 // sub_140420250  name: CombatFormulas::CalcTargetedLimbDamage  // src: LE_MAP (?CalcTargetedLimbDamage@CombatFormulas@@SAMPAVActorValueOwner@@PAVBGSBodyPart@@M@Z, matched within its source file (tools: small pool), confidence: medium: score 16.1, gap 13.6)
 // sub_140420250 -- percentage helper: f = (float)p->+0x7e * 0.01; d = obj->vtbl[3](obj, 0x18);
 // if d > 0: f <= 0 ? 0 : (x / (d * f)) * 100; otherwise x. Null obj or p: 0.
-float ActorValueOwner::sub_140420250(Struct_140420250* rec /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
+float ActorValueOwner::CalcTargetedLimbDamage(Struct_140420250* rec /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
     SKD_FN(140420250);
     if (this == nullptr || rec == nullptr)
         return 0.0f;

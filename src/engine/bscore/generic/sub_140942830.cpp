@@ -9,15 +9,15 @@ struct Actor;
 struct BaseExtraList;
 struct TESObjectWEAP;
 
-extern "C" BaseExtraList* sub_140228e10(void* s, char flag);
+extern "C" BaseExtraList* InventoryEntryData_GetWornExtra(void* s, char flag);  // 140228e10
 extern "C" bool Actor_RefreshChargeExtra(Actor* self, TESObjectWEAP* a, BaseExtraList* b);  // 1406d9400
 
 extern "C" int sub_140942830(_A0x76f1ac9e__RefreshEnchantedWeaponsVisitor* self, InventoryEntryData* a2 /* src: GUESS (low) (pointer to a slot holding a string key) */) {
     TESObjectWEAP* keyBefore = (TESObjectWEAP*)(a2->object);  // src: GUESS (medium) (value read before the first resolve)
-    BaseExtraList* resolvedA = sub_140228e10(a2, 1);  // src: GUESS (medium) (first resolve, flag 1)
+    BaseExtraList* resolvedA = InventoryEntryData_GetWornExtra(a2, 1);  // src: GUESS (medium) (first resolve, flag 1)
     Actor_RefreshChargeExtra((Actor*)self->actor, keyBefore, resolvedA);
     TESObjectWEAP* keyAfter = (TESObjectWEAP*)(a2->object);  // src: GUESS (medium) (value re-read after the first resolve)
-    BaseExtraList* resolvedB = sub_140228e10(a2, 0);  // src: GUESS (medium) (second resolve, flag 0)
+    BaseExtraList* resolvedB = InventoryEntryData_GetWornExtra(a2, 0);  // src: GUESS (medium) (second resolve, flag 0)
     Actor_RefreshChargeExtra((Actor*)self->actor, keyAfter, resolvedB);
     return 1;
 }

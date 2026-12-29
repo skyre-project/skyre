@@ -5,7 +5,7 @@
 #include "types/TESQuest.h"
 #include "types/BSScript__Object.h"
 #include "global_names.h"  // global names
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
 // Returns 0 unless the handle's tag resolves to kind 1 and the global dispatcher accepts its key.
@@ -19,13 +19,13 @@ extern "C" TESQuest* sub_140a61710(unsigned* handle /* src: GUESS (low) */) {
     }
     if (kind != 1)
         return nullptr;
-    BSScript__Object* target = (BSScript__Object*)(*(void**)sub_141490780(handle));  // src: GUESS (medium)
+    BSScript__Object* target = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(handle));  // src: GUESS (medium)
     if (!target)
         return nullptr;
     char* vtbl = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
     void* key = target->GetHandle();  // src: GUESS (medium)
     if (((unsigned char (*)(void*, int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x4d, key)) {
-        BSScript__Object* target2 = (BSScript__Object*)(*(void**)sub_141490780(handle));  // src: GUESS (low)
+        BSScript__Object* target2 = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(handle));  // src: GUESS (low)
         if (target2) {
             void* key2 = target2->GetHandle();  // src: GUESS (low)
             if (((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)key2))

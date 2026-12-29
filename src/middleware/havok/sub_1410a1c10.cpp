@@ -147,7 +147,7 @@ extern "C" void sub_1410a1c10(Struct_1410a1c10_a1* a1) {
 
         hkCpuJobThreadPool* p1 = (hkCpuJobThreadPool*)hkTlsAlloc(0x340);
         p1->memSizeAndFlags = 0x340;
-        a1->unk30 = p1->sub_1410e4c90((char*)&ci1);
+        a1->unk30 = p1->ctor((char*)&ci1);
 
         {
             CInfo2 ci2;

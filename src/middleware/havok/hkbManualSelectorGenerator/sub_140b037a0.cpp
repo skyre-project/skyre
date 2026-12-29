@@ -12,5 +12,5 @@ extern "C" void* sub_140b037a0(hkbManualSelectorGenerator* a1) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkbManualSelectorGenerator* v3 = (hkbManualSelectorGenerator*)value->heap->blockAlloc(0x60);
     v3->memSizeAndFlags = 0x60;
-    return v3->sub_140b032c0(a1);
+    return v3->ctor(a1);
 }

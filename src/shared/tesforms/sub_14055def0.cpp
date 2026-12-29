@@ -8,14 +8,14 @@
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
 struct TESForm;
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da: RTDynamicCast
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df648[];
 
 extern "C" TESObjectWEAP* sub_14055def0(volatile long** slot /* src: GUESS (medium) */, BGSLoadGameBuffer* key /* src: GUESS (low) */) {
-    CombatProjectileAimController* newObj = sub_140855090(key);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(key);  // src: GUESS (medium)
     NiRefObject* oldObj = (NiRefObject*)*slot;  // src: GUESS (medium)
     if ((void*)oldObj != (void*)newObj) {
         if (newObj)

@@ -33,12 +33,12 @@ extern "C" BSSkyShader* DAT_1434364f0;
 extern "C" char* sub_141010670(void* a);
 extern "C" void sub_1410106b0(void* a, void* b);
 extern "C" void sub_1410106d0(void* a, void* b);
-extern "C" void BSGraphics_State_SetCameraData(BSGraphics__State* a, NiCamera* b, unsigned int c);
-extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext(void);
-extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);
-extern "C" void* BSShader_MakeRenderPass(BSShader* a, BSShaderProperty* b, BSTriShape* c, int d, unsigned char e, void* f);
-extern "C" long long sub_141560340(BSRenderPass* a, unsigned int b, unsigned char c, unsigned int d);
-extern "C" long long BSBatchRenderer_EndPass(int a);
+extern "C" void BSGraphics_State_SetCameraData(BSGraphics__State* a, NiCamera* b, unsigned int c);  // 14101c660
+extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext(void);  // 141555990
+extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
+extern "C" void* BSShader_MakeRenderPass(BSShader* a, BSShaderProperty* b, BSTriShape* c, int d, unsigned char e, void* f);  // 141555820
+extern "C" long long BSBatchRenderer_RenderPassImmediately(BSRenderPass* a, unsigned int b, unsigned char c, unsigned int d);  // 141560340
+extern "C" long long BSBatchRenderer_EndPass(int a);  // 1415608d0
 // 1415608d0
 namespace {
 struct TagScope {
@@ -90,7 +90,7 @@ unsigned int BSShaderAccumulator::SetupDepth(BSGeometry* geometry /* src: GUESS 
                 BSSpinLockState* lock = BSGraphics_GetThreadRenderContext();  // src: GUESS (low)
                 BSAutoLock_BSSpinLock_ctor(guard, lock);
                 BSRenderPass* renderPass = (BSRenderPass*)BSShader_MakeRenderPass((BSShader*)g_pBSSkyShader, shader, (BSTriShape*)geometry, 2, 0, nullptr);  // src: GUESS (medium)
-                sub_141560340(renderPass, 2, 0, 0);
+                BSBatchRenderer_RenderPassImmediately(renderPass, 2, 0, 0);
                 renderPass->ClearRenderPass();
                 BSBatchRenderer_EndPass(0);
                 sub_1410106d0(BSGraphics_gRenderer, cached);

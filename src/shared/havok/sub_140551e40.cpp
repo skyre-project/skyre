@@ -31,7 +31,7 @@ extern "C" bhkCharacterController* Actor_GetCharController(Actor*);  // 14067531
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0: TaskQueueInterface::ShouldUseTaskQueue
 extern "C" void TaskQueueInterface_QueueHavokCollisionFilterChange(void*, void*, unsigned int);  // 140668580
 extern "C" HavokCollidableRecord* bhkWorldObject_GetCollidable(bhkWorldObject*);  // 141047b20
-extern "C" void sub_141047ba0(bhkWorldObject*);
+extern "C" void bhkWorldObject_UpdateCFilter(bhkWorldObject*);  // 141047ba0
 extern "C" void* DAT_143242650;
 extern "C" void sub_140551e40(Actor* self) {
     self->boolFlags |= 0x800000;
@@ -57,7 +57,7 @@ extern "C" void sub_140551e40(Actor* self) {
                     }
                     HavokCollidableRecord* record = bhkWorldObject_GetCollidable((bhkWorldObject*)refObj);  // src: GUESS (low)
                     if (record != nullptr) record->collisionFilterInfo = flagWord2;
-                    sub_141047ba0((bhkWorldObject*)refObj);
+                    bhkWorldObject_UpdateCFilter((bhkWorldObject*)refObj);
                 }
             }
         }

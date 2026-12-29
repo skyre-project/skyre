@@ -13,12 +13,12 @@
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
-extern "C" void __cdecl sub_140f8fa70(void* p);
-extern "C" void __cdecl EmptyFunction_8faa0(void* p);
-extern "C" void NiRotKey_LoadBinary(char* elem, BSStream* ctx);
-extern "C" long long NiRotKey_SaveBinary(Struct_140f60230* a1, char* a2);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" void __cdecl NiBezRotKey_ctor(void* p);  // 140f8fa70
+extern "C" void __cdecl EmptyFunction_8faa0(void* p);  // 140f8faa0
+extern "C" void NiRotKey_LoadBinary(char* elem, BSStream* ctx);  // 140f6f530
+extern "C" long long NiRotKey_SaveBinary(Struct_140f60230* a1, char* a2);  // 140f6f580
 namespace {
 // Struct_140f8f6e0_newSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8f6e0_newSlot {
@@ -34,12 +34,12 @@ struct Struct_140f8f6e0_keys {
 };
 static_assert(sizeof(Struct_140f8f6e0_keys) == 0x8, "Struct_140f8f6e0_keys layout");
 }
-extern "C" bool NiAnimationKey_OkayToInsert(float a1, void* a2, unsigned int a3, void* a4, unsigned char a5);
-extern "C" void* NiRotKey_GenInterpDefault(void* a1, float a2, char* a3, int a4, unsigned a5, unsigned char a6);
-extern "C" void NiBezRotKey_FillDerivedVals(char* a1, unsigned int a2, unsigned char a3);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void operator_delete_array_sized(void* block, unsigned long long size);
-extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long size);
+extern "C" bool NiAnimationKey_OkayToInsert(float a1, void* a2, unsigned int a3, void* a4, unsigned char a5);  // 140f60810
+extern "C" void* NiRotKey_GenInterpDefault(void* a1, float a2, char* a3, int a4, unsigned a5, unsigned char a6);  // 140f6fa90
+extern "C" void NiBezRotKey_FillDerivedVals(char* a1, unsigned int a2, unsigned char a3);  // 140f8f970
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
+extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long size);  // 1415a97ec
 // 1415a97ec
 namespace {
 struct Val16 {
@@ -70,10 +70,10 @@ static_assert(sizeof(Struct_140f8f8c0_pairB) == 0x18, "Struct_140f8f8c0_pairB la
 }
 // Opaque_140f8f8c0_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f8f8c0_out;
-extern "C" void NiQuaternion_Squad(void* out, float t, float* aLo /* src: GUESS (low) */, float* aHi /* src: GUESS (low) */, float* bHi /* src: GUESS (low) */, float* bLo /* src: GUESS (low) */);
-extern "C" char NiRotKey_Equal(void* a, void* b);
-extern "C" void* NiQuaternion_Intermediate(void* a1, void* a2, void* a3, void* a4);
-extern "C" void NiRotKey_FillDerivedVals(void* a1, unsigned int a2, unsigned char a3);
+extern "C" void NiQuaternion_Squad(void* out, float t, float* aLo /* src: GUESS (low) */, float* aHi /* src: GUESS (low) */, float* bHi /* src: GUESS (low) */, float* bLo /* src: GUESS (low) */);  // 140ef8f90
+extern "C" char NiRotKey_Equal(void* a, void* b);  // 140f6f600
+extern "C" void* NiQuaternion_Intermediate(void* a1, void* a2, void* a3, void* a4);  // 140ef8e30
+extern "C" void NiRotKey_FillDerivedVals(void* a1, unsigned int a2, unsigned char a3);  // 140f6f670
 // 140f6f670
 namespace {
 struct Vec4 {
@@ -95,7 +95,7 @@ struct Struct_140f8fa70_self {
 };
 static_assert(sizeof(Struct_140f8fa70_self) == 0x8, "Struct_140f8fa70_self layout");
 }
-extern "C" char* NiQuaternion_ctor_f8a30(void* a, float b, float c, float d, float e);
+extern "C" char* NiQuaternion_ctor_f8a30(void* a, float b, float c, float d, float e);  // 140ef8a30
 
 // sub_140f8f440  name: NiBezRotKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiBezRotKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 2.6 above the next one)
 // static
@@ -115,7 +115,7 @@ unsigned long long* NiBezRotKey::CreateFromStream(BSStream* ctx /* src: GUESS (l
     if (block) {
         *block = n;
         result = block + 1;
-        EHVectorConstructorIterator(result, 0x24, n, sub_140f8fa70, EmptyFunction_8faa0);
+        EHVectorConstructorIterator(result, 0x24, n, NiBezRotKey_ctor, EmptyFunction_8faa0);
     } else {
         result = nullptr;
     }
@@ -170,7 +170,7 @@ unsigned long long* NiBezRotKey::CreateArray(unsigned int count /* src: GUESS (h
         // Header slot holds the element count.
         *block = count64;
         unsigned long long* elements = block + 1;  // src: GUESS (high)
-        EHVectorConstructorIterator(block + 1, 0x24, count64, (void(__cdecl*)(void*))sub_140f8fa70, EmptyFunction_8faa0);
+        EHVectorConstructorIterator(block + 1, 0x24, count64, (void(__cdecl*)(void*))NiBezRotKey_ctor, EmptyFunction_8faa0);
         return elements;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -207,7 +207,7 @@ bool NiBezRotKey::Insert(float time /* src: GUESS (high) */, void* keys__p, unsi
     if (newHeader) {
         *newHeader = newCount;
         newKeys = (char*)(newHeader + 1);
-        EHVectorConstructorIterator(newKeys, 0x24, newCount, (void(__cdecl*)(void*))sub_140f8fa70, EmptyFunction_8faa0);
+        EHVectorConstructorIterator(newKeys, 0x24, newCount, (void(__cdecl*)(void*))NiBezRotKey_ctor, EmptyFunction_8faa0);
     } else {
         newKeys = nullptr;
     }

@@ -13,7 +13,7 @@ extern "C" void sub_1417b6a70(void);
 
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void* sub_1407a6e20(void* a1);
+extern "C" void* BSTSingletonImplicit_QInstance_a6e20(void* a1);  // 1407a6e20
 extern "C" void BSTScatterTable_Insert_a6be0(void* p, int* v, void** pp, char* ctx);  // 1407a6be0
 
 extern "C" int sub_1400f29c0(void* a1) {
@@ -27,7 +27,7 @@ extern "C" int sub_1400f29c0(void* a1) {
         DAT_143350a68 = (void*)DAT_141ac4418;
         void** factory = &DAT_143350a68;
         char inserted;
-        char* factoryTable = (char*)sub_1407a6e20(a1) + 8;
+        char* factoryTable = (char*)BSTSingletonImplicit_QInstance_a6e20(a1) + 8;
         BSTScatterTable_Insert_a6be0(factoryTable, &v5, (void**)&factory, &inserted);
         DAT_143350a68 = (void*)DAT_141ac4458;
         return crt_atexit(sub_1417b6a70);

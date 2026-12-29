@@ -13,5 +13,5 @@ extern "C" long long sub_140c8e650(long long bodyA, long long bodyB, long long i
     hkMemoryAllocator* obj = tls->heap;
     hkpShapeCollectionAgent* shapeCollectionAgent = (hkpShapeCollectionAgent*)obj->blockAlloc(0x68);
     shapeCollectionAgent->memSizeAndFlags = 0x68;
-    return (long long)shapeCollectionAgent->sub_140c8e460((void**)bodyA, (char*)bodyB, (char**)input, (char*)mgr);
+    return (long long)shapeCollectionAgent->ctor((void**)bodyA, (char*)bodyB, (char**)input, (char*)mgr);
 }

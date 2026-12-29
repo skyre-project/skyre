@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141080bc0_self) == 0x18, "Struct_141080bc0_self layo
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // Known as Havok_DispatchObjectEvent; the two flags are passed through as 1, 1 here.
-extern "C" char sub_14104ca70(NiAVObject* target /* src: GUESS (medium) */, unsigned char flagA /* src: GUESS (low) */, unsigned char force /* src: GUESS (medium) */) throw(...);
+extern "C" char bhkWorld_RemoveObjects(NiAVObject* target /* src: GUESS (medium) */, unsigned char flagA /* src: GUESS (low) */, unsigned char force /* src: GUESS (medium) */) throw(...);  // 14104ca70
 
 namespace {
 struct TagScope {
@@ -33,6 +33,6 @@ extern "C" void sub_141080bc0(Struct_141080bc0_self* self) throw(...) {
     TagScope scope(0x45);  // src: GUESS (medium) (RAII guard around the child call)
     NiNode* child = (NiNode*)self->unk10;  // src: GUESS (high) (pointer loaded from +0x10, then passed to reset call)
     if (child) {
-        sub_14104ca70(child, 1, 1);
+        bhkWorld_RemoveObjects(child, 1, 1);
     }
 }

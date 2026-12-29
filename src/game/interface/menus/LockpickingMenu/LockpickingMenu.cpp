@@ -182,7 +182,7 @@ struct Obj140ccb320;
 struct Provider;
 extern "C" void* IMenu_ctor(void* self);  // 14116ed40
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" void sub_1403ccde0(void* self, void* a2);
+extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* a2);  // 1403ccde0
 extern "C" void* BGSAudio_GetSoundDescriptor_59a70(const char* name);  // 140559a70
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
@@ -355,18 +355,18 @@ extern "C" char DAT_141979aa8[];
 extern "C" char DAT_14185ec08[];
 extern "C" char DAT_1418f02e0[];
 extern "C" void* DAT_143275ae0;
-extern "C" void sub_1403cd9e0(void* dst, void* src);
+extern "C" void BSTEventSource_UnregisterSink(void* dst, void* src);  // 1403cd9e0
 extern "C" void sub_14020c650(char* node);
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 struct GFxValue;
 struct Obj;
 struct ActorValueOwner;
-extern "C" void* GetSharedRandomGenerator();
-extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);
-extern "C" float GamePlayFormulas_GetSweetSpotAngle(float a1, unsigned int a2, unsigned int a3, float a4);
-extern "C" float GamePlayFormulas_GetPartialPickAngle(float a1, unsigned int a2);
-extern "C" float GamePlayFormulas_GetPickBreakSeconds(float a1, int a2, float a3);
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);
+extern "C" void* GetSharedRandomGenerator();  // 1401ea850
+extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
+extern "C" float GamePlayFormulas_GetSweetSpotAngle(float a1, unsigned int a2, unsigned int a3, float a4);  // 140421650
+extern "C" float GamePlayFormulas_GetPartialPickAngle(float a1, unsigned int a2);  // 140421700
+extern "C" float GamePlayFormulas_GetPickBreakSeconds(float a1, int a2, float a3);  // 140421780
+extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
 extern "C" void* vtbl_141978dd0[];
 namespace {
 
@@ -533,7 +533,7 @@ LockpickingMenu* LockpickingMenu::Construct() {
             BSSoundHandle_SetOutputModel((int*)&self->pickTensionSoundHandle, catObj);
         }
 
-        sub_1403ccde0(&((UI*)UI_pInstance)->sinks, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*self));
+        BSTEventSource_MenuOpenCloseEvent_RegisterSink(&((UI*)UI_pInstance)->sinks, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*self));
     }
 
     return self;
@@ -788,7 +788,7 @@ LockpickingMenu* LockpickingMenu::DeletingDtor(unsigned int flags /* src: GUESS 
     *(void**)menu = LockpickingMenu_vftable;
     *(void**)&static_cast<MenuEventHandler&>(*menu) = LockpickingMenu_vftable_MenuEventHandler;
     *(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu) = LockpickingMenu_vftable_BSTEventSink;
-    sub_1403cd9e0(&((UI*)UI_pInstance)->sinks, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // src: GUESS (low)
+    BSTEventSource_UnregisterSink(&((UI*)UI_pInstance)->sinks, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // src: GUESS (low)
     menu->CleanupMenu();  // src: GUESS (low)
     LockpickingMenu_pLockTarget_S = 0;
     sub_14020c650((char*)menu->pickModel.entry);  // src: GUESS (low)

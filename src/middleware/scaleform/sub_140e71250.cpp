@@ -335,7 +335,7 @@ extern "C" float* GMatrix2D_Append(float* a1, float* a2);  // 140d034f0
 extern "C" void GMatrix2D_SetInverse(float* a1, float* a2);  // 140d03ac0
 extern "C" void GMatrix2D_Transform(float* m, float* out, float* in);  // 140d03e90
 extern "C" bool Scaleform_Render_Text_LineBuffer_IsLineVisible(char* a1, unsigned int a2, float a3);  // 140e33470
-extern "C" unsigned long long sub_140e331c0(char* line);
+extern "C" unsigned long long GFxTextLineBuffer_Line_GetFormatData(char* line);  // 140e331c0
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(char* it);  // 140e33f40
 extern "C" bool GHighlighterPosIterator_IsFinished(char* fmt);  // 140e77690
 extern "C" void GHighlighterPosIterator_add(char* fmt, unsigned long long n);  // 140e76010
@@ -586,7 +586,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
             bool packed = F_(int, line, 0) < 0;
             u32 cnt = packed ? (u32) * (u8*)&((Struct_140e71250_a0*)line)->unk1C : *(u32*)&((Struct_140e71250_a0*)line)->unk04;
             char* recs = line + (packed ? 0x1e : 0x2a);
-            u64 aux = sub_140e331c0(line);
+            u64 aux = GFxTextLineBuffer_Line_GetFormatData(line);
             initIter(&it);
             it.end = (u16*)&((Struct_140e71250_recs_el*)recs)[(u64)cnt];
             it.cur = (u16*)recs;
@@ -989,7 +989,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
                     cnt = *(u32*)&((Struct_140e71250_a0*)line)->unk04;
                 }
                 char* recs = line + (packed ? 0x1e : 0x2a);
-                u64 aux = sub_140e331c0(line);
+                u64 aux = GFxTextLineBuffer_Line_GetFormatData(line);
                 initIter(&it);
                 FmtIter tmpFmt;
                 FmtIter* fr = (FmtIter*)GFxTextHighlighter_GetPosIterator(lr.fmtSrc, &tmpFmt, (void*)(u64)first, (void*)(u64)-1);

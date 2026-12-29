@@ -73,7 +73,7 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a64450[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** sub_140fc0d30(void** self);
+extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 namespace {
 struct TagScope {
     unsigned* p;
@@ -108,7 +108,7 @@ void** NiPSysFieldMagnitudeCtlr::CreateClone(NiCloningProcess* extra /* src: FO4
     void** allocated = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (allocated) {
-        ::sub_140fc0d30(allocated);
+        ::NiPSysModifierFloatCtlr_ctor(allocated);
         *allocated = NiPSysFieldMagnitudeCtlr_vftable;
         result = allocated;
     } else {
@@ -191,7 +191,7 @@ void** NiPSysFieldMagnitudeCtlr::CreateObject() {
     void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (ctlr) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) sub_140fc0d30)((NiPSysModifierFloatCtlr*)ctlr);
+        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);
         *ctlr = NiPSysFieldMagnitudeCtlr_vftable;
         result = ctlr;
     } else {

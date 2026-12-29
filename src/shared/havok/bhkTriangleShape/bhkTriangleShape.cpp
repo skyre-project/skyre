@@ -113,7 +113,7 @@ struct TagScope_1410b2030 {
 extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* shape /* src: GUESS (medium) */, BSStream* stream /* src: GUESS (low) */);  // 141083c10
 extern "C" char DAT_141867590[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" hkReferencedObject* sub_141083d00(bhkRefObject* shape, void* record);
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* shape, void* record);  // 141083d00
 // the part every convex shape has
 namespace {
 struct Float4 {
@@ -154,7 +154,7 @@ struct TagScope_1410b24a0 {
     __forceinline ~TagScope_1410b24a0() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141827e28[];
 extern "C" char DAT_141827fe0[];
@@ -392,7 +392,7 @@ bhkTriangleShape* bhkTriangleShape::DeletingDtor(unsigned int flags /* src: GUES
 void bhkTriangleShape::CopyCinfo(void* record__p) {
     SKD_FN(1410b23c0);
     Struct_1410b23c0_record* record /* src: GUESS (high) */ = (Struct_1410b23c0_record*)record__p;
-    sub_141083d00(this, record);
+    bhkConvexShape_GetCinfo(this, record);
     const Struct_1410b23c0_triangle* triangle = (const Struct_1410b23c0_triangle*)this->referencedObject;
     if (!triangle)
         return;

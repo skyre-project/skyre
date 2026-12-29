@@ -153,12 +153,12 @@ __forceinline Slot* Data(SortedArray& a) {
     return (int)a.hdr < 0 ? a.inl : a.heap;
 }
 }
-extern "C" void BSTArrayBase_ctor(unsigned* size);
-extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* size, Functor* f, Slot* data, unsigned cap, unsigned index, unsigned elemSize);
-extern "C" Struct_140824bb0* CombatInventoryResourceManager_GetActorValueEntry(BudgetCtx* ctx, char* entry, unsigned id);
-extern "C" void BSScrapArrayAllocator_Deallocate(BudgetCtx* ctx);
-extern "C" void BSTArrayBase_dtor_e0ca0(unsigned* size);
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(SortedArray* arr);
+extern "C" void BSTArrayBase_ctor(unsigned* size);  // 140ce0970
+extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* size, Functor* f, Slot* data, unsigned cap, unsigned index, unsigned elemSize);  // 140ce0ab0
+extern "C" Struct_140824bb0* CombatInventoryResourceManager_GetActorValueEntry(BudgetCtx* ctx, char* entry, unsigned id);  // 140829f30
+extern "C" void BSScrapArrayAllocator_Deallocate(BudgetCtx* ctx);  // 140ce11f0
+extern "C" void BSTArrayBase_dtor_e0ca0(unsigned* size);  // 140ce0ca0
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(SortedArray* arr);  // 140ce2900
 namespace {
 // Struct_140824f60_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140824f60_a1 {
@@ -185,7 +185,7 @@ struct Struct_140824f60_p {
 };
 static_assert(sizeof(Struct_140824f60_p) == 0x8, "Struct_140824f60_p layout");
 }
-extern "C" bool sub_140825220(Struct_140825340* owner, BGSEquipSlot* group);
+extern "C" bool CombatInventory_CheckSlot(void* a1, void* slot);  // 140825220
 extern "C" unsigned sub_140825340(Struct_140825340* owner, BGSEquipSlot* node);
 namespace {
 // Struct_140826ba0_form_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -233,15 +233,14 @@ extern "C" char DAT_14219d180[];
 extern "C" char DAT_14219dd57;
 extern "C" void* DAT_14219d258;
 extern "C" __declspec(thread) int boot_tls2a08;
-extern "C" void* BGSEquipType_GetEquipSlotForForm(char* form);
-extern "C" bool CombatInventory_CheckSlot(char* a1, void* slot);
-extern "C" void* CombatInventory_CreateMagicInventoryItem(char* a1, int kind, char* form, MagicItem* data);
-extern "C" bool CombatInventory_AddItem_269a0(char* a1, void* item, void* slot);
-extern "C" void CombatMagicItemSkillChecker_ctor(void* functor, char* actor, char* spell);
-extern "C" bool CombatMagicItemSkillChecker_CheckValid(void* functor);
-extern "C" bool CombatInventory_AddArmor(CombatInventory* a1, char* form);
-extern "C" bool CombatInventory_AddMeleeWeapon(CombatInventory* a1, char* form);
-extern "C" float CombatInventoryItemTorch_CalculateScore_2e420(char* controller, char* form);
+extern "C" void* BGSEquipType_GetEquipSlotForForm(char* form);  // 1401d7470
+extern "C" void* CombatInventory_CreateMagicInventoryItem(char* a1, int kind, char* form, MagicItem* data);  // 140828180
+extern "C" bool CombatInventory_AddItem_269a0(char* a1, void* item, void* slot);  // 1408269a0
+extern "C" void CombatMagicItemSkillChecker_ctor(void* functor, char* actor, char* spell);  // 140833340
+extern "C" bool CombatMagicItemSkillChecker_CheckValid(void* functor);  // 1408333e0
+extern "C" bool CombatInventory_AddArmor(CombatInventory* a1, char* form);  // 1408279c0
+extern "C" bool CombatInventory_AddMeleeWeapon(CombatInventory* a1, char* form);  // 140827600
+extern "C" float CombatInventoryItemTorch_CalculateScore_2e420(char* controller, char* form);  // 14082e420
 namespace {
 // Struct_140826ba0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140826ba0_form {
@@ -263,19 +262,19 @@ struct Struct_140826ba0_actor {
 };
 static_assert(sizeof(Struct_140826ba0_actor) == 0x200, "Struct_140826ba0_actor layout");
 }
-extern "C" float CombatUtilities_CalculateItemMaxRange(char* actor, char* form, void* a3);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
+extern "C" float CombatUtilities_CalculateItemMaxRange(char* actor, char* form, void* a3);  // 14086afe0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool sub_14068ac70(char* actor, char* form, bool a3);
-extern "C" void* BGSEquipSlot_GetRightHandSlot(void);
-extern "C" void* BGSEquipSlot_GetEitherHandSlot(void);
-extern "C" void CombatInventory_AddRangedWeapon(char* a1, char* weapon, TESAmmo* ammo);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elemSize);
-extern "C" int TESShout_GetHighestVariation(char* shout);
-extern "C" void BGSDefaultObjectManager_ctor(void* p);
+extern "C" void* BGSEquipSlot_GetRightHandSlot(void);  // 14038fa40
+extern "C" void* BGSEquipSlot_GetEitherHandSlot(void);  // 14038fa50
+extern "C" void CombatInventory_AddRangedWeapon(char* a1, char* weapon, TESAmmo* ammo);  // 1408277f0
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elemSize);  // 140ce0a20
+extern "C" int TESShout_GetHighestVariation(char* shout);  // 140387e20
+extern "C" void BGSDefaultObjectManager_ctor(void* p);  // 14031b830
 extern "C" void sub_14173c080(void);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 // 1415a7d0c
 namespace {
 struct Functor_140826ba0 {
@@ -646,7 +645,7 @@ bool CombatInventory::CheckSlot(BGSEquipSlot* group /* src: GUESS (medium) */) {
     if (childCount) {
         // Child-group mode: AND/OR over children, flag selects the combining operator.
         unsigned char flag = *(unsigned char*)&group->flags & 1;  // src: GUESS (low)
-        while ((unsigned char)sub_140825220(owner, (BGSEquipSlot*)(((char**)group->parentSlots.data)[pos])) == flag /* src: GUESS (low) */) {
+        while ((unsigned char)CombatInventory_CheckSlot(owner, (BGSEquipSlot*)(((char**)group->parentSlots.data)[pos])) == flag /* src: GUESS (low) */) {
             pos++;
             if (pos >= group->parentSlots.size)
                 return flag;  // src: GUESS (low)

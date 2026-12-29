@@ -17,7 +17,7 @@ struct Variant {
 };
 }
 
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -67,7 +67,7 @@ extern "C" unsigned int sub_140a5e510(
     void* info;  // src: GUESS (medium)
     Opaque_140a5e510_resolved* resolved;  // src: GUESS (medium)
     // Chain: variant must be an object, its VM object must pass the type 0x29 check, then the method must resolve
-    if (varType == 1 && (vmObj = (BSScript__Object*)*(char**)sub_141490780(varSrc)) != nullptr && (**(bool(__fastcall***)(char*, unsigned, void*))BSScript_Object_pHandlePolicy == nullptr ? false : (*(bool(__fastcall**)(char*, unsigned, void*))(*(char**)BSScript_Object_pHandlePolicy + 0x8))(BSScript_Object_pHandlePolicy, 0x29, vmObj->GetHandle())) && (vmObj2 = (BSScript__Object*)*(char**)sub_141490780(varSrc)) != nullptr && (info = vmObj2->GetHandle(), (*(bool(__fastcall**)(char*, void*))(*(char**)BSScript_Object_pHandlePolicy + 0x10))(BSScript_Object_pHandlePolicy, info)) && (resolved = (Opaque_140a5e510_resolved*)(*(void*(__fastcall**)(char*, unsigned, void*))(*(char**)BSScript_Object_pHandlePolicy + 0x40))(BSScript_Object_pHandlePolicy, 0x29, info)) != nullptr) {
+    if (varType == 1 && (vmObj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(varSrc)) != nullptr && (**(bool(__fastcall***)(char*, unsigned, void*))BSScript_Object_pHandlePolicy == nullptr ? false : (*(bool(__fastcall**)(char*, unsigned, void*))(*(char**)BSScript_Object_pHandlePolicy + 0x8))(BSScript_Object_pHandlePolicy, 0x29, vmObj->GetHandle())) && (vmObj2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(varSrc)) != nullptr && (info = vmObj2->GetHandle(), (*(bool(__fastcall**)(char*, void*))(*(char**)BSScript_Object_pHandlePolicy + 0x10))(BSScript_Object_pHandlePolicy, info)) && (resolved = (Opaque_140a5e510_resolved*)(*(void*(__fastcall**)(char*, unsigned, void*))(*(char**)BSScript_Object_pHandlePolicy + 0x40))(BSScript_Object_pHandlePolicy, 0x29, info)) != nullptr) {
         dispatchFn(targetArg, flags, resolved, ctxA, ctxB);
     } else {
         success = 0;

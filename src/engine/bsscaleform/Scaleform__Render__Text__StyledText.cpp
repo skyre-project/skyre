@@ -29,10 +29,10 @@ struct Struct_140e3c150_topRecord {
 };
 static_assert(sizeof(Struct_140e3c150_topRecord) == 0x40, "Struct_140e3c150_topRecord layout");
 }
-extern "C" StyledTextContextRecord* sub_140e3e8f0(void* self);
-extern "C" long long* GFxTextAllocator_AllocateParagraph_3bf70(StyledTextContextRecord* x);
-extern "C" void GArrayDataBase_ResizeNoConstruct(void* arr, void* arr2, unsigned long long n);
-extern "C" void GFxTextParagraph_SetFormat_45450(StyledTextBuffer* rec, void* a, void* p);
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* self);  // 140e3e8f0
+extern "C" long long* GFxTextAllocator_AllocateParagraph_3bf70(StyledTextContextRecord* x);  // 140e3bf70
+extern "C" void GArrayDataBase_ResizeNoConstruct(void* arr, void* arr2, unsigned long long n);  // 140e44f80
+extern "C" void GFxTextParagraph_SetFormat_45450(StyledTextBuffer* rec, void* a, void* p);  // 140e45450
 struct GFxTextFormat;
 struct IntervalRangeArray;
 struct ScaleformStyledTextRecord;
@@ -62,14 +62,14 @@ struct Struct_140e3c730_para {
 };
 static_assert(sizeof(Struct_140e3c730_para) == 0x48, "Struct_140e3c730_para layout");
 }
-extern "C" void GFxTextParagraph_RemoveTermNull(IntervalRangeArray* para);
-extern "C" unsigned long long crt_wcslen(const void* s);
-extern "C" unsigned long long GString_GetLength(void* p);
-extern "C" ScaleformStyledTextRecord* Scaleform_Render_Text_StyledText_AppendNewParagraph(void* doc, void* fmt);
-extern "C" void GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange(IntervalRangeArray* p, long long pos, long long len);
-extern "C" long long GFxTextParagraph_TextBuffer_CreatePosition(void* para, void* ctx, long long pos, long long len);
-extern "C" void TextContainer_SetFormatForRange(void* para, void* ctx, const void* fmt, unsigned long long pos, unsigned long long z);
-extern "C" void GFxTextParagraph_AppendTermNull(void* para, void* ctx, GFxTextFormat* fmt);
+extern "C" void GFxTextParagraph_RemoveTermNull(IntervalRangeArray* para);  // 140e44b00
+extern "C" unsigned long long crt_wcslen(const void* s);  // 140cfc570
+extern "C" unsigned long long GString_GetLength(void* p);  // 140cfeb40
+extern "C" ScaleformStyledTextRecord* Scaleform_Render_Text_StyledText_AppendNewParagraph(void* doc, void* fmt);  // 140e3c150
+extern "C" void GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange(IntervalRangeArray* p, long long pos, long long len);  // 140e3e690
+extern "C" long long GFxTextParagraph_TextBuffer_CreatePosition(void* para, void* ctx, long long pos, long long len);  // 140e3df90
+extern "C" void TextContainer_SetFormatForRange(void* para, void* ctx, const void* fmt, unsigned long long pos, unsigned long long z);  // 140e46150
+extern "C" void GFxTextParagraph_AppendTermNull(void* para, void* ctx, GFxTextFormat* fmt);  // 140e3ca90
 struct BSScaleformResourceTable;
 namespace {
 // Struct_140e3dc20_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -80,11 +80,11 @@ struct Struct_140e3dc20_a2 {
 static_assert(sizeof(Struct_140e3dc20_a2) == 0x20, "Struct_140e3dc20_a2 layout");
 }
 typedef uint64_t u64;
-extern "C" void* AppendNode_3c060(void* a1, void* a2);
-extern "C" void Reset_3ccc0(void* p1);
-extern "C" void StyledText_InsertStyledRange(void* a1, BSScaleformResourceTable* a2, void* a3, long long a4, long long a5, unsigned long long a6);
-extern "C" unsigned long long* GFxStyledText_EnsureTermNull(void* a1);
-extern "C" long long StyledText_GetTextLength(void* a1);
+extern "C" void* AppendNode_3c060(void* a1, void* a2);  // 140e3c060
+extern "C" void Reset_3ccc0(void* p1);  // 140e3ccc0
+extern "C" void StyledText_InsertStyledRange(void* a1, BSScaleformResourceTable* a2, void* a3, long long a4, long long a5, unsigned long long a6);  // 140e3d7a0
+extern "C" unsigned long long* GFxStyledText_EnsureTermNull(void* a1);  // 140e3e600
+extern "C" long long StyledText_GetTextLength(void* a1);  // 140e40800
 extern "C" char DAT_141b58020;
 namespace {
 
@@ -144,7 +144,7 @@ ScaleformStyledTextRecord* Scaleform__Render__Text__StyledText::AppendNewParagra
         }
         prevEnd = (short*)(recLen + topRecord->unk38);
     }
-    Opaque_140e3c150_createdRec* createdRec = (Opaque_140e3c150_createdRec*)GFxTextAllocator_AllocateParagraph_3bf70(sub_140e3e8f0(self));  // src: GUESS (medium)
+    Opaque_140e3c150_createdRec* createdRec = (Opaque_140e3c150_createdRec*)GFxTextAllocator_AllocateParagraph_3bf70(GFxStyledText_GetAllocator(self));  // src: GUESS (medium)
     GArrayDataBase_ResizeNoConstruct(&*(long long*)&self->Paragraphs, &*(long long*)&self->Paragraphs, (long long)self->Paragraphs_Size + 1);
     ((void**)self->Paragraphs)[(long long)self->Paragraphs_Size - 1] = createdRec;
     StyledTextBuffer* newRec = (StyledTextBuffer*)((char**)self->Paragraphs)[(long long)self->Paragraphs_Size - 1];  // src: GUESS (high)
@@ -362,7 +362,7 @@ u64* Scaleform__Render__Text__StyledText::CopyStyledText(BSTask* a2, uint64_t a3
                     uint64_t copyLen = len - offsetInPara;
                     if (copyLen >= remLen)
                         copyLen = remLen;
-                    BSScaleformResourceTable* alloc = (BSScaleformResourceTable*)sub_140e3e8f0(a2);
+                    BSScaleformResourceTable* alloc = (BSScaleformResourceTable*)GFxStyledText_GetAllocator(a2);
                     StyledText_InsertStyledRange(newPara, alloc, p, offsetInPara, 0, copyLen);
                     remLen -= copyLen;
                     if (idx < (int64_t)srcArr->size)
@@ -373,7 +373,7 @@ u64* Scaleform__Render__Text__StyledText::CopyStyledText(BSTask* a2, uint64_t a3
                     uint64_t len = cur->GetContentLength();
                     if (len > remLen) {
                         char* newPara = (char*)Scaleform_Render_Text_StyledText_AppendNewParagraph(a2, cur->style);
-                        BSScaleformResourceTable* alloc = (BSScaleformResourceTable*)sub_140e3e8f0(a2);
+                        BSScaleformResourceTable* alloc = (BSScaleformResourceTable*)GFxStyledText_GetAllocator(a2);
                         StyledText_InsertStyledRange(newPara, alloc, cur, 0, 0, remLen);
                         break;
                     }

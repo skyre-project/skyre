@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140f606c0_block) == 0x38, "Struct_140f606c0_block la
 extern "C" unsigned char DAT_14331eb80[];
 extern "C" char DAT_14331e820[];
 typedef __int64 (*fn_t_140f606c0)(float, __int64*, int*);
-extern "C" __int64 sub_140f606c0(s64 tableRow, int kind, s64* ctx, int* state, float valA, float valB);
+extern "C" __int64 NiAnimationKey_GuaranteeKeyAtStartAndEnd(s64 tableRow, int kind, s64* ctx, int* state, float valA, float valB);  // 140f606c0
 
 // sub_140f601e0  name: NiAnimationKey::LoadBinary  // src: LE_MAP (?LoadBinary@NiAnimationKey@@IAEXAAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f601e0: forwards dst to the object at self->[0x298] via fnptr +0x10, accumulates result into obj+8.
@@ -69,7 +69,7 @@ __int64 NiAnimationKey::GuaranteeKeyAtStartAndEnd(s64 tableRow /* src: GUESS (lo
             __int64 tmp = *dst;  // src: GUESS (low)
             int tmpFlag = flagVal;  // src: GUESS (low)
             if (flagVal) {
-                sub_140f606c0(0, idx, &tmp, &tmpFlag, valA, valB);
+                NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, idx, &tmp, &tmpFlag, valA, valB);
                 copy = tmp;
                 flagVal = tmpFlag;
             }

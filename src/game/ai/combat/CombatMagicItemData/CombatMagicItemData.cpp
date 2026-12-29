@@ -183,7 +183,7 @@ static_assert(sizeof(Struct_140833090_form) == 0xC0, "Struct_140833090_form layo
 extern "C" char DAT_1419536e8[];
 extern "C" unsigned char EffectItem_IsHostile(char* a);  // 1401489c0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" void sub_140833090(char* a, char* b, void* c, float d);
+extern "C" void CombatMagicItemData_AddEffect(char* a, char* b, void* c, float d);  // 140833090
 extern "C" unsigned int DAT_142076028[];
 extern "C" char* DAT_143254a70;
 extern "C" float DAT_141b5be28;
@@ -288,7 +288,7 @@ long long CombatMagicItemData::operator()(Effect* apEffect /* name src: FO4_PDB 
                               | (unsigned long long)(unsigned)((((itemIdx << 8) | (unsigned char)slotIdx)) << 8) | (2ULL * subKey);
     Struct_140832d20_g* g = (Struct_140832d20_g*)CombatMagicEffectDataManager_pInstance;  // src: GUESS (low)
     HNode* hit1 = hfind((char*)g, key1);  // src: GUESS (low)
-    if (hit1) ::sub_140833090((char*)this, (char*)ctx, hit1->value, kFloat_1_copy10);
+    if (hit1) ::CombatMagicItemData_AddEffect((char*)this, (char*)ctx, hit1->value, kFloat_1_copy10);
     if (!hasSecond) return 1;
     unsigned slot2 = ((unsigned*)cfg)[0x38];  // src: GUESS (low)
     if (slot2 == 0xFFFFFFFFu) return 1;
@@ -301,7 +301,7 @@ long long CombatMagicItemData::operator()(Effect* apEffect /* name src: FO4_PDB 
     HNode* hit2 = hfind((char*)g, key2);  // src: GUESS (low)
     if (hit2) {
         float hitScale = (((unsigned*)cfg)[0x38] == 0xFFFFFFFFu) ? 0.0f : (cfg->data).secondAVWeight;  // src: GUESS (low)
-        ::sub_140833090((char*)this, (char*)ctx, hit2->value, hitScale);
+        ::CombatMagicItemData_AddEffect((char*)this, (char*)ctx, hit2->value, hitScale);
     }
     return 1;
 }

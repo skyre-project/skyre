@@ -84,7 +84,7 @@ struct Struct_140bb2500_owner {
 static_assert(sizeof(Struct_140bb2500_owner) == 0x38, "Struct_140bb2500_owner layout");
 }
 extern "C" long long hkbRagdollDriver_getRagdoll(long long);  // 140ac6cb0
-extern "C" long long sub_140acae70(void* p);
+extern "C" long long hkbContext_getWorld(void* p);  // 140acae70
 extern "C" void hkArrayUtil_reserve(void* tag, void* arr, int n, int elem);  // 140aa36f0
 extern "C" void hkArrayUtil_reserveMore(void* tag, void* arr, int elem);  // 140aa3780
 extern "C" void hkpWorld_updateCollisionFilterOnEntity(hkpWorld* a, hkpEntity* b, int c, int d);  // 140b56fd0
@@ -100,8 +100,8 @@ extern "C" void* hkbBoneIndexArray_ctor(void* a, void* b);  // 140b16830
 namespace {
 }
 extern "C" char DAT_1419c0800[];
-extern "C" char* hkStringPtr_ctor_a77c0(void* a);
-extern "C" long long BSRagdollContactListenerModifier_UpdateContactListeners(RagdollContactModifierHolder* a1, BSRagdollContactListenerModifier* a2, bool a3);
+extern "C" char* hkStringPtr_ctor_a77c0(void* a);  // 140aa77c0
+extern "C" long long BSRagdollContactListenerModifier_UpdateContactListeners(RagdollContactModifierHolder* a1, BSRagdollContactListenerModifier* a2, bool a3);  // 140bb1c50
 namespace {
 // Struct_140bb1fe0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb1fe0_DAT_1420bce08 {
@@ -145,15 +145,15 @@ typedef TableView HashTable;
 typedef TableView Map;
 }
 extern "C" void** DAT_1420bce08;
-extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);
-extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);
-extern "C" void hkMapBase_dtor(void* self);
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
+extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);  // 140aa3430
+extern "C" void hkMapBase_dtor(void* self);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
-extern "C" int hkMapBase_getSizeInBytesFor(int a1);
-extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const HashTable* table, uint64_t key, uint64_t defaultVal);
-extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(TableView* self, TableEntry* buffer, uint32_t byteSize);
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);
-extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);
+extern "C" int hkMapBase_getSizeInBytesFor(int a1);  // 140aa6930
+extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const HashTable* table, uint64_t key, uint64_t defaultVal);  // 140aa6960
+extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(TableView* self, TableEntry* buffer, uint32_t byteSize);  // 140aa69f0
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);  // 140aa77f0
 namespace {
 // Struct_140bb2470_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb2470_entry {
@@ -191,7 +191,7 @@ static_assert(sizeof(Struct_140bb2470_self) == 0x38, "Struct_140bb2470_self layo
 void BSRagdollContactListenerModifier::attachListener(RagdollContactModifierHolder* holder /* src: GUESS (low) */) {
     SKD_FN(140bb2500);
     this->detachListener();  // ClearContactListeners first
-    if (this->bones != nullptr && (long long)holder->character != 0 && *(long long*)((long long)holder->character + 0x30) != 0 && hkbRagdollDriver_getRagdoll(*(long long*)((long long)holder->character + 0x30)) != 0 && sub_140acae70(holder) != 0) {
+    if (this->bones != nullptr && (long long)holder->character != 0 && *(long long*)((long long)holder->character + 0x30) != 0 && hkbRagdollDriver_getRagdoll(*(long long*)((long long)holder->character + 0x30)) != 0 && hkbContext_getWorld(holder) != 0) {
         int childCount = *(int*)((long long)this->bones + 0x38);  // src: GUESS (medium)
         if ((int)(this->ragdollRigidBodiesCapacityAndFlags & 0x3fffffff) < childCount) hkArrayUtil_reserve(vtbl_1420bce08, &this->ragdollRigidBodiesData, childCount, 8);
         Struct_140bb2500_list* list = (Struct_140bb2500_list*)*(long long*)&this->bones;  // src: GUESS (medium)

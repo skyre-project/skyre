@@ -14,12 +14,12 @@ struct Struct_14108c640_state {
 static_assert(sizeof(Struct_14108c640_state) == 0x24, "Struct_14108c640_state layout");
 }
 
-extern "C" unsigned long long sub_141082fb0(bhkRefObject* a, void* b);
+extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject* a, void* b);  // 141082fb0
 extern "C" long long sub_141086d10(void* a, Struct_141086d10* b);
 extern "C" char DAT_141829440[];
 
 extern "C" long long sub_14108c640(bhkRefObject* self, Struct_141086d10* state /* src: GUESS (low) */) {
-    long long calleeResult = sub_141082fb0(self, state);  // src: GUESS (medium)
+    long long calleeResult = bhkShape_GetCinfo(self, state);  // src: GUESS (medium)
     hkReferencedObject* refObject = self->referencedObject;  // src: GUESS (high)
     if (refObject)
         return sub_141086d10(refObject, state);

@@ -72,9 +72,9 @@ __forceinline void Msg(void* obj, const char* m, unsigned w, int lvl) {
     ((void (*)(void*, const char*, unsigned, int))(*(const BSScript__IVirtualMachine_vtbl**)obj)->PostErrorToLogger_2)(obj, m, w, lvl);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 }
-extern "C" bool sub_1409d1ad0(BSMemStorage* a, void* b);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(BSMemStorage* a, void* b);  // 1409d1ad0
 struct SaveStorageWrapper;
-extern "C" bool sub_1409cf9b0(void* a, unsigned v);
+extern "C" bool GameScript_WriteFormIDToSave(void* a, unsigned v);  // 1409cf9b0
 extern "C" int BSStream_WriteUInt32(SaveStorageWrapper* self, unsigned value);  // 1409b0ce0
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" char SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
@@ -131,10 +131,10 @@ L11: {
 
 // sub_140a41720  name: SkyrimScript::`anonymous namespace'::AddItemFunctor::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 7 of 13 other sourced functions in this slot have the name)
 // Validates a1 fields against a2 via helper calls, then writes a flag byte through a2's buffer or a vtable call.
-char SkyrimScript___A0xa72c052e__AddItemFunctor::sub_140a41720(BSMemStorage* writer /* src: GUESS (low) */) {
+char SkyrimScript___A0xa72c052e__AddItemFunctor::Save(BSMemStorage* writer /* src: GUESS (low) */) {
     SKD_FN(140a41720);
     bool flag;  // src: GUESS (medium)
-    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && sub_1409d1ad0(writer, &this->containerHandle[0]) && sub_1409cf9b0(writer, this->itemOrSourceContainerFormID) && !BSStream_WriteUInt32((SaveStorageWrapper*)writer, this->count)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && SkyrimScript_SaveObjectReferenceHandle(writer, &this->containerHandle[0]) && GameScript_WriteFormIDToSave(writer, this->itemOrSourceContainerFormID) && !BSStream_WriteUInt32((SaveStorageWrapper*)writer, this->count)) {
         flag = this->silent != 0;
         // Fast path: writer already has a buffer; append the flag byte directly.
         if (writer->useStreamBuffer && writer->streamBuffer) {
@@ -154,7 +154,7 @@ char SkyrimScript___A0xa72c052e__AddItemFunctor::sub_140a41720(BSMemStorage* wri
 }
 
 // sub_140a417f0  name: SkyrimScript::`anonymous namespace'::AddItemFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 6 of 14 other sourced functions in this slot have the name)
-unsigned int SkyrimScript___A0xa72c052e__AddItemFunctor::sub_140a417f0(BSMemStorage* stream /* src: GUESS (medium) */) {
+unsigned int SkyrimScript___A0xa72c052e__AddItemFunctor::Load(BSMemStorage* stream /* src: GUESS (medium) */) {
     SKD_FN(140a417f0);
     bool ok = false;  // src: GUESS (medium)
     char flagByte = 0;  // src: GUESS (medium)

@@ -47,7 +47,7 @@ extern "C" ProcessLists* DAT_14219e570;
 extern "C" char* DAT_1421a05d0;
 extern "C" unsigned DAT_14324430c;
 extern "C" int Calendar_GetYear(Struct_140645ef0*);
-extern "C" unsigned sub_140645fa0(Struct_140645ef0*);
+extern "C" unsigned Calendar_GetMonth(Struct_140645ef0*);  // 140645fa0
 extern "C" char Calendar_GetDay(Struct_140645ef0*);  // 140645fc0
 BSA33_DEFINE_LOCKG(LockG, BSReadWriteLock_LockForRead, BSReadWriteLock_UnlockForRead)
 namespace {
@@ -92,7 +92,7 @@ struct Struct_1407b73d0_refObj {
 static_assert(sizeof(Struct_1407b73d0_refObj) == 0x100, "Struct_1407b73d0_refObj layout");
 }
 #define F_(T, p, o) (*(T*)((char*)(p) + (o)))
-extern "C" bool sub_14018ff80(void*, void*);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" void* sub_140701340(AIProcess*);
 extern "C" void AIProcess_SetCrimeReaction(void*, void*);  // 140701320
 extern "C" void* ExtraDataList_GetPlayerCrimeList(void*);  // 140164df0
@@ -102,7 +102,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
 struct Ref {
     char* obj;  // src: GUESS (medium) resolved referenced object
-    __forceinline Ref(void* src /* src: GUESS (medium) handle slot address */) : obj(0) { sub_14018ff80(src, &obj); }
+    __forceinline Ref(void* src /* src: GUESS (medium) handle slot address */) : obj(0) { BSPointerHandleManagerInterface_GetSmartPointer_8ff80(src, &obj); }
     __forceinline ~Ref() {
         if (obj) {
             char* ctrl = obj + 0x20;  // refcount control block (src: GUESS (low))
@@ -335,7 +335,7 @@ unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record i
     self->crimeFaction = 0;
     Struct_140645ef0* queryObj = (Struct_140645ef0*)Calendar_pInstance;  // src: GUESS (medium) query target for the flag packing below
     int stateA = Calendar_GetYear(queryObj);  // src: GUESS (low) first query result
-    unsigned stateB = sub_140645fa0(queryObj);  // src: GUESS (low) second query result
+    unsigned stateB = Calendar_GetMonth(queryObj);  // src: GUESS (low) second query result
     char stateC = Calendar_GetDay(queryObj);  // src: GUESS (low) third query result
     ((unsigned*)self)[0x14] = (int)stateC | ((stateB | (stateA << 4)) << 9);
     ((unsigned*)self)[0x15] = AITimer_fTimer;
@@ -475,7 +475,7 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
     if (elapsed >= fKillWitnessesTimerSetting) {
         record->reported = 1;
         TESObjectREFR* actor = 0;  // src: GUESS (medium) [retyped actor -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-        sub_14018ff80(&record->criminalHandle, &actor);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&record->criminalHandle, &actor);
         TESObjectREFR* ref = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&record->victimHandle, &ref);
         char event[80];  // src: GUESS (medium)
@@ -501,7 +501,7 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
         unsigned i = 0;  // src: GUESS (medium)
         while (ok) {
             Struct_1407b7550_actor* actor = 0;  // src: GUESS (medium)
-            sub_14018ff80(&((unsigned int*)record->actorHandles.data)[i], &actor);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((unsigned int*)record->actorHandles.data)[i], &actor);
             if (!actor || !((TESObjectREFR*)actor)->IsDead(true))
                 ok = false;
             else if (char* proc = actor->unkF8)  // src: GUESS (medium) (actor's current process)
@@ -557,7 +557,7 @@ void Crime::SaveGame(BGSSaveGameBuffer* buf) {
         for (unsigned i = 0; i < count; ++i) {
             unsigned h = arr->data[i];
             RefGuard_1407b7830 g;
-            sub_14018ff80(&h, &g.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&h, &g.p);
             SaveForm(buf, (unsigned long long)g.p);
         }
     }

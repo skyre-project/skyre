@@ -22,7 +22,7 @@ extern "C" char vtbl_141a8aaf0[];
 struct Opaque_1410a0350_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1410a0350_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" hkpSafeEaseConstraintsAction* sub_1410a0350(hkpSafeEaseConstraintsAction* self, Opaque_1410a0350_a2* a2, Opaque_1410a0350_a3* a3) {
-    self->sub_140c40d80(a2, a3);
+    self->ctor(a2, a3);
     void* listener = ((Struct_1410a0350_self*)self)->unk68;
     *(void**)self = vtbl_141a8aaa8;
     *(void**)listener = vtbl_141a8aaf0;

@@ -270,7 +270,7 @@ extern "C" long long sub_1404e69c0(Struct_14021fd70* self);
 extern "C" void BSTScatterTable_u64_u64_insert_or_assign_e5650(void*, void*, void*, void*);  // 1404e5650
 extern "C" void BucketQueue_Insert(void*, void*);  // 1404e5d80
 extern "C" long long* BSTaskletManager_QInstance(void);  // 140ec3870
-extern "C" char sub_1404e6460(void*);
+extern "C" char AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStep(void*);  // 1404e6460
 extern "C" void TeleportDoorSearch_FlattenResultList(void*, long long, void*, void*);  // 1404e5300
 typedef uint64_t u64;
 struct IAllocatorFunctor;
@@ -546,7 +546,7 @@ bool TeleportDoorSearch::BuildNodePath(unsigned* start, unsigned* goal, Struct_1
     const unsigned int kStepsAtOnce = 50;
     unsigned int numSteps = 0;
     for (bool isDone = false; !isDone;) {
-        isDone = sub_1404e6460(this) != 0;
+        isDone = AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStep(this) != 0;
         if (search.isInTasklet && ++numSteps == kStepsAtOnce) {
             Sleep(1);
             numSteps = 0;

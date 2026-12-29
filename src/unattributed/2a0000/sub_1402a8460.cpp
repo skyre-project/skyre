@@ -24,7 +24,7 @@ struct NiFloatInterpolator;
 struct NiObject;
 
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" char* sub_1402a8af0(char* self);
+extern "C" char* NiLinFloatKey_ctor(char* self);  // 1402a8af0
 extern "C" void dtor_1402a8bb0(void* self);
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
@@ -63,7 +63,7 @@ struct ScrapBuf {
 struct KeyElem {
     char data[8];
     KeyElem() {
-        sub_1402a8af0(data);
+        NiLinFloatKey_ctor(data);
     }
     ~KeyElem() {
         dtor_1402a8bb0(data);

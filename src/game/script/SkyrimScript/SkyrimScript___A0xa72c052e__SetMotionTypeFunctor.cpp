@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140a48fd0_stream) == 0x20, "Struct_140a48fd0_stream 
 // Opaque_140a517d0_noneVar: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a517d0_noneVar;
 struct Stream;
-extern "C" bool sub_1409d1ad0(void* a, void* b);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* a, void* b);  // 1409d1ad0
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
 extern "C" bool SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;
@@ -67,11 +67,11 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 // sub_140a48fd0  name: SkyrimScript::`anonymous namespace'::SetMotionTypeFunctor::Save  // src: LE_MAP (order: between 140a48f50 and 140a491d0, callees or strings agree)
 // sub_140a48fd0: conditional byte writes to a2 stream via sub_1402fec00 or vtable slot 0x28.
-char SkyrimScript___A0xa72c052e__SetMotionTypeFunctor::sub_140a48fd0(void* stream /* src: GUESS (low) */) {
+char SkyrimScript___A0xa72c052e__SetMotionTypeFunctor::Save(void* stream /* src: GUESS (low) */) {
     SKD_FN(140a48fd0);
     char flag;  // src: GUESS (medium) (byte copied from rec+0x14, then rec+0x20 flag)
     // Both checks must pass before anything is written.
-    if (!((SkyrimScript__DelayFunctor*)this)->Save(stream) || !sub_1409d1ad0(stream, &this->objectToChangeHandle[0]))
+    if (!((SkyrimScript__DelayFunctor*)this)->Save(stream) || !SkyrimScript_SaveObjectReferenceHandle(stream, &this->objectToChangeHandle[0]))
         return 0;
     flag = *((char*)&this->motionType);
     // Stream at +0x18 with a buffer at +0x10 takes the direct buffer path; otherwise use the virtual write.

@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140d17300_v1) == 0x108, "Struct_140d17300_v1 layout"
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140d173e0(void* a, void* b, unsigned long long n);
+extern "C" void GArrayDataBase_Reserve(void* a, void* b, unsigned long long n);  // 140d173e0
 
 extern "C" unsigned long long sub_140d17300(GASPagedStack_GPtr_GASFunctionObject_32* self) {
     Struct_140d17300_v1* unk38 = (Struct_140d17300_v1*)(uint64_t)self->pReserved;
@@ -44,7 +44,7 @@ extern "C" unsigned long long sub_140d17300(GASPagedStack_GPtr_GASFunctionObject
             grow = true;
         }
         if (grow)
-            sub_140d173e0((uint64_t*)&self->Pages_Data, (uint64_t*)&self->Pages_Data, paddedCapacity);
+            GArrayDataBase_Reserve((uint64_t*)&self->Pages_Data, (uint64_t*)&self->Pages_Data, paddedCapacity);
         char* unk20 = (char*)(uint64_t)self->Pages_Data;
         self->Pages_Size = newSize;
         *(unsigned long long*)(unk20 + 8 * newSize - 8) = (unsigned long long)unk38;

@@ -221,7 +221,7 @@ struct bhkCompressedMeshShapeObj {
 // sub_1410a9d30: lazily allocates/attaches a 0x30-byte record at owner[3] under a TLS tag scope; reports whether it was null in *wasNull.
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141082fb0(u64* self /* src: GUESS (low) */, void* obj /* src: GUESS (low) */);
+extern "C" void bhkShape_GetCinfo(u64* self /* src: GUESS (low) */, void* obj /* src: GUESS (low) */);  // 141082fb0
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141829440[];
 namespace {
@@ -248,7 +248,7 @@ struct RefObj {
 };
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
-extern "C" char* sub_1410e55b0(char* a1, int a2, float a3);
+extern "C" char* hkpCompressedMeshShape_ctor(char* a1, int a2, float a3);  // 1410e55b0
 extern "C" void sub_1410e5f90(void* a1, void* a2);
 namespace {
 
@@ -454,7 +454,7 @@ long long bhkCompressedMeshShape::CreateCinfo(bool* wasNull /* src: GUESS (high)
         }
         *(u64*)&owner->serializable = (u64)block;
         if (owner->referencedObject) {
-            sub_141082fb0((u64*)owner, block);
+            bhkShape_GetCinfo((u64*)owner, block);
             Struct_1410a9d30_source* source = (Struct_1410a9d30_source*)owner->referencedObject;  // src: GUESS (low)
             NiRefObject* oldRef = (NiRefObject*)block->unk08;  // src: GUESS (low)
             volatile long* newRef = (volatile long*)owner->data;  // src: GUESS (low)
@@ -484,7 +484,7 @@ void bhkCompressedMeshShape::Init_1410a9e80(char* input /* src: GUESS (low) */) 
     Struct_1410a9e80_shape* shape = (Struct_1410a9e80_shape*)allocRouter->blockAlloc(0x140);  // src: GUESS (medium) new hkpCompressedMeshShapeShared
     shape->unk08 = 0x140;
 
-    sub_1410e55b0((char*)shape, 0x11, ((Struct_1410a9e80_input*)input)->unk10);
+    hkpCompressedMeshShape_ctor((char*)shape, 0x11, ((Struct_1410a9e80_input*)input)->unk10);
     shape->unk00 = vtbl_141a8b9e0;
     shape->unk20 = vtbl_141a8ba50;
 

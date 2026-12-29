@@ -10,7 +10,7 @@ struct Prototype {  // GHashNode<GASBuiltinType, GPtr<GASObject>>
 };
 }  // namespace
 
-extern "C" void sub_140d1ebe0(void** table);  // Clear
+extern "C" void GHashSetBase_Clear_1ebe0(void** table);  // 140d1ebe0: Clear
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GPtr_GASObject_Add(void** table, void* heapOwner, const Prototype* prototype, size_t hash);  // 140d1b480: Add
 
 extern "C" void sub_140d2f870(void** table, void* heapOwner, size_t count) {
@@ -23,5 +23,5 @@ extern "C" void sub_140d2f870(void** table, void* heapOwner, size_t count) {
             GHashSetBase_GHashNode_GASBuiltinType_GPtr_GASObject_Add((void**)newTable, heapOwner, prototype, gfx::FixedSizeHash(&prototype->type, sizeof(prototype->type)));
             gfx::ReleaseCollected(prototype->object);  // the new table has a reference of its own
         },
-        sub_140d1ebe0);
+        GHashSetBase_Clear_1ebe0);
 }

@@ -13,8 +13,8 @@
 #include "global_names.h"  // global names
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141b3d490[];
-extern "C" void sub_141554f40(void* obj, int v);
-extern "C" long long ReleaseRefCountedSlot_54ed0(void* obj);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* obj, int v);  // 141554f40
+extern "C" long long ReleaseRefCountedSlot_54ed0(void* obj);  // 141554ed0
 // 141554ed0
 namespace {
 struct TagScope {
@@ -65,8 +65,8 @@ __int64 ImageSpaceManager::RenderEffect_1414ee060(unsigned index /* src: GUESS (
     v17 = 0;
     v18 = si128;
     v19 = 0;
-    sub_141554f40(&v14, value0);
-    sub_141554f40(&v17, value1);
+    ImageSpaceTexture_SetTextureRenderTarget(&v14, value0);
+    ImageSpaceTexture_SetTextureRenderTarget(&v17, value1);
     slot->SetEffectTexture(0, (char*)&v17, 0);
     unsigned count = 0;  // src: GUESS (medium)
     if (hookArg)

@@ -109,7 +109,7 @@ extern "C" unsigned int DAT_14219e55c;
 extern "C" long long DAT_143211910;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void MagicCaster_SaveGame(void* a, BGSSaveGameBuffer* b);  // 1405cd440
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 typedef unsigned long long (*Fn639b00)(char*, unsigned long long, unsigned);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -219,7 +219,7 @@ unsigned long long NonActorMagicCaster::SaveGame_1405d9020(BGSSaveGameBuffer* bu
     ((Fn639b00)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (*(unsigned long long*)(float*)&self->casterObject), 0);
     unsigned handle = *(unsigned int*)(float*)&self->blameActor;  // src: GUESS (high) (passed by pointer to GetSmartPointer as handle)
     TESObjectREFR* resolved = 0;  // src: GUESS (medium) (out param of GetSmartPointer)
-    sub_14018ff80(&handle, (char**)&resolved);  // BSPointerHandleManagerInterface::GetSmartPointer
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&resolved);  // BSPointerHandleManagerInterface::GetSmartPointer
     TESObjectREFR* refObj = resolved;  // src: GUESS (medium) (refcounted object, refcount at +0x28)
     unsigned long long result = ((Fn639b00)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)resolved, 0);
     if (refObj) {

@@ -2,7 +2,7 @@
 // sub_1400e6fc0 -- .CRT$XCU static initialiser, written from the original\'s instructions
 // (instruction-level translation; registers are locals, X16 = an xmm register)
 #include "global_names.h"  // global names
-extern "C" unsigned long long sub_140f93010(unsigned long long, unsigned long long, unsigned long long, unsigned long long);
+extern "C" unsigned long long NiStepPosKey_CreateFromStream(unsigned long long, unsigned long long, unsigned long long, unsigned long long);  // 140f93010
 extern "C" unsigned long long NiStepPosKey_SaveToStream(unsigned long long, unsigned long long, unsigned long long, unsigned long long);  // 140f93120
 extern "C" unsigned long long sub_140f93180(unsigned long long, unsigned long long, unsigned long long, unsigned long long);
 extern "C" unsigned long long NiStepPosKey_CreateArray(unsigned long long, unsigned long long, unsigned long long, unsigned long long);  // 140f931a0
@@ -36,7 +36,7 @@ extern "C" unsigned long long sub_1400e6fc0() {
     *(unsigned int*)NiStepPosKeyautoloaderresult = 0x0u;
     return rax;
 L_1400e6fd4:
-    rax = (unsigned long long)sub_140f93010;
+    rax = (unsigned long long)NiStepPosKey_CreateFromStream;
     *(unsigned char*)DAT_14331f091 = 0x1u;
     *(unsigned long long*)DAT_14331de58 = rax;
     rax = (unsigned long long)NiStepPosKey_SaveToStream;

@@ -322,7 +322,7 @@ extern "C" char* BSRenderPass_GetAlphaProperty(char* a);  // 141555400
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
 extern "C" void BSUtilities_GetInverseWorldMatrix(const void* src, long long mode, void* dst);  // 140fdeec0
 extern "C" void NiTransform_ToCameraRelativeMatrix(void* dst, const void* src);  // 1415170c0
-extern "C" void** sub_14154d070(void* a);
+extern "C" void** BSRenderPass_QLights(void* a);  // 14154d070
 extern "C" void sub_141578ad0(BSShader* a1, NiAlphaProperty* a2, void* a3, bool a4);
 extern "C" void* D3DXMatrixTranspose_a9c78(void* dst, const void* src);  // 1415a9c78
 extern "C" void* D3DXVec3TransformCoord_a9ca2(void* out, const void* v, const void* m);  // 1415a9ca2
@@ -645,9 +645,9 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             uint32_t numPt = clamped - 1;
             if (numPt != 0) {
                 for (uint32_t i = 0; i < numPt; ++i) {
-                    Struct_141557090_entry1* entry1 = (Struct_141557090_entry1*)sub_14154d070(v5)[i + 1];
+                    Struct_141557090_entry1* entry1 = (Struct_141557090_entry1*)BSRenderPass_QLights(v5)[i + 1];
                     Struct_141557090_lgt* lgt = entry1->unk48;
-                    Struct_141557090_entry2* entry2 = (Struct_141557090_entry2*)sub_14154d070(v5)[i + 1];
+                    Struct_141557090_entry2* entry2 = (Struct_141557090_entry2*)BSRenderPass_QLights(v5)[i + 1];
                     float fade = entry2->unk14 * lgt->unk134;
                     pColR[i] = fade * lgt->unk11C;
                     pColG[i] = fade * lgt->unk120;

@@ -32,7 +32,7 @@ struct ScrapArray {
 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
 extern "C" void TESActorBaseData_SetFlagBit(TESActorBaseData* self, unsigned int p2, char p3, char p4);  // 1401dd2c0
-extern "C" int sub_1403afeb0(TESNPC* a1);
+extern "C" int TESActorBase_GetSex(TESNPC* a1);  // 1403afeb0
 extern "C" long long TESNPC_FillCharGenPresetList(TESRace* a1, int a2, void* a3);  // 1403c6420
 extern "C" int Actor_GetSex(Actor* a);  // 140675bc0
 extern "C" void AIProcess_Set3DUpdateFlag(AIProcess* a, void* b);  // 140724600
@@ -103,7 +103,7 @@ extern "C" bool sub_140353820(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         if ((char*)actor == TESObjectREFR_pPlayerRefr && needScrap) {
             ScopedScrapArray scrap;
             TESRace* unk158 = process->race;  // src: GUESS (low)
-            unsigned int scrapId = sub_1403afeb0(process);  // src: GUESS (low)
+            unsigned int scrapId = TESActorBase_GetSex(process);  // src: GUESS (low)
             TESNPC_FillCharGenPresetList(unk158, scrapId, &scrap.arr);
             process->CopyHeadData((TESNPC*)*scrap.arr.data);
         }

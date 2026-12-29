@@ -174,7 +174,7 @@ extern "C" const char* DAT_142077cc0;
 extern "C" const char* DAT_142077cd8;
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
 extern "C" __declspec(dllimport) int strcat_s(char*, unsigned long long, const char*);
-extern "C" void sub_14159aa60(BSWin32SaveDataSystemUtility*, const char*, char*);
+extern "C" void BGSSaveLoadManager_GetFullFileName(BSWin32SaveDataSystemUtility*, const char*, char*);  // 14159aa60
 extern "C" char DAT_141b52250[];
 namespace {
 struct FileObj {
@@ -186,10 +186,10 @@ struct FileObj {
 }
 extern "C" void sub_14159aad0(BSWin32SaveDataSystemUtility* self, void** out, void* a2, int z);
 struct UISaveLoadManager;
-extern "C" void sub_1406309a0(void* self, void* a2);
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void* a1);
+extern "C" void BSTEventSource_UnregisterSink_309a0(void* self, void* a2);  // 1406309a0
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void* a1);  // 14116f430
 extern "C" char off_141985120[];
 extern "C" char off_141985138[];
 extern "C" char vtbl_1418f5128[];
@@ -243,7 +243,7 @@ struct Obj : Base {
         vt1 = off_141985138;
         // mgr+8 is the sinks array of the save utility singleton
         BSWin32SaveDataSystemUtility* mgr = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
-        sub_1406309a0(&mgr->sinks, this);
+        BSTEventSource_UnregisterSink_309a0(&mgr->sinks, this);
     }
 };
 }
@@ -489,8 +489,8 @@ int BSWin32SaveDataSystemUtility::CreateSaveDirectory_14159ca60(char* pathBuf /*
 int BSWin32SaveDataSystemUtility::PrepareFileSavePath(const char* fileName /* src: GUESS (high) */, char* dstPath /* src: GUESS (high) */, char tmpSave /* src: GUESS (medium) */, char ignoreINI /* src: GUESS (medium) */) {
     SKD_FN(14159cac0);
     char tmpPath[272];  // src: GUESS (medium) directory prefix buffer
-    char sourcePath[280];  // src: GUESS (medium) built by ::sub_14159aa60 from fileName
-    ::sub_14159aa60(this, fileName, sourcePath);
+    char sourcePath[280];  // src: GUESS (medium) built by ::BGSSaveLoadManager_GetFullFileName from fileName
+    ::BGSSaveLoadManager_GetFullFileName(this, fileName, sourcePath);
     strcpy_s(tmpPath, 0x104, BSUtilities_pPersonalPath);
     const char* pathSuffix /* src: GUESS (medium) */ = sLocalSavePath_General;
     if (ignoreINI)

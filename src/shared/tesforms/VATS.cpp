@@ -78,7 +78,7 @@ extern "C" float DAT_141b5be28;
 extern "C" char DAT_1432755f0[];
 extern "C" char DAT_1417e16e8[];
 extern "C" unsigned DAT_143230774;
-extern "C" void sub_140808760(VATS* p1);
+extern "C" void VATS_ClearCommandList(VATS* p1);  // 140808760
 extern "C" unsigned char BSTimer_SetGlobalTimeMultiplier(char* self, float scale, bool force);  // 140ce3970
 extern "C" void HitData_ctor_ef7d0(char* p);  // 1407ef7d0
 extern "C" long long VATS_SetMode(char* p, unsigned n);  // 140805d50
@@ -260,7 +260,7 @@ extern "C" void VATS_QuitVATSPlayback(VATS* vats, bool, bool, bool);  // 140806b
 extern "C" void VATS_UpdateCurrentCameraAction(VATS* vats, Command* command);  // 140808920
 extern "C" void VATS_UpdateVATSLight(VATS* vats, Actor* target);  // 140808ca0
 extern "C" bool VATS_UseNextCamera(VATS* vats);  // 1408091c0
-extern "C" float sub_140866b20(Actor* actor, TESObjectWEAP* weapon);
+extern "C" float CombatUtilities_GetWeaponReach(Actor* actor, TESObjectWEAP* weapon);  // 140866b20
 extern "C" void PlayerCamera_ForceVATSMode(PlayerCamera* camera, BGSCameraShot* shot);  // 1408f9250
 extern "C" NiAVObject* BSUtilities_GetObjectByName(NiAVObject* root, void** name, bool);  // 140fddac0
 extern "C" float DAT_1420a5558;
@@ -429,7 +429,7 @@ __forceinline void PrepareAttack(VATS* vats, Command* command) {
             vats->stranger->UpdateAlpha();
         }
     } else {  // the results are not used
-        sub_140866b20(attacker, Actor_GetCurrentWeapon(attacker, false));
+        CombatUtilities_GetWeaponReach(attacker, Actor_GetCurrentWeapon(attacker, false));
         if (Actor_GetCurrentWeapon(vats->attacker, false))
             Actor_GetCurrentWeapon(vats->attacker, false);
     }
@@ -612,7 +612,7 @@ __forceinline void EndPlayback(VATS* vats) {
         return;
     if (!canEnd)
         return;
-    sub_140808760(vats);
+    VATS_ClearCommandList(vats);
     fEndVATSDelay = fVATSPlaybackDelay;
     SetGameSpeed(1.0f);
 }
@@ -864,7 +864,7 @@ L5:
             goto L9;
     }
     if (refresh) {
-        sub_140808760(this);
+        VATS_ClearCommandList(this);
         fEndVATSDelay = fVATSPlaybackDelay;
         BSTimer_SetGlobalTimeMultiplier(g_appTimer, kFloat_1_copy10, false);
     }
@@ -944,7 +944,7 @@ void VATS::QuitVATSPlayback(bool forceUpdate /* src: GUESS (medium) */, bool com
             if (resetThreshold)
                 fEndVATSDelay = kFloat_Neg100;
         } else {
-            sub_140808760(this);
+            VATS_ClearCommandList(this);
             fEndVATSDelay = fVATSPlaybackDelay;
             BSTimer_SetGlobalTimeMultiplier(g_appTimer, kFloat_1_copy10, false);
         }

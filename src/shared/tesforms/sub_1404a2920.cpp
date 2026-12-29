@@ -13,7 +13,7 @@ struct Opaque_1404a2920_item;
 // Opaque_1404a2920_val: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404a2920_val;
 
-extern "C" void sub_1404a30c0(long long* a1, long long* a2, long long (*a3)(long long, long long), long long a4);
+extern "C" void BSSimpleList_TESPackage_AddTail(long long* a1, long long* a2, long long (*a3)(long long, long long), long long a4);  // 1404a30c0
 extern "C" void* BSSimpleList_RemoveAll_a32a0(void** a1, void* (*a2)(void*, unsigned long long), unsigned long long a3);  // 1404a32a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
@@ -80,7 +80,7 @@ extern "C" void sub_1404a2920(ListNode* head /* src: GUESS (medium) list head se
 insert_step:
     if (!target) {
         if (after) {
-            sub_1404a30c0((long long*)head, (long long*)&item, nullptr, 0);  // BSSimpleList_Append
+            BSSimpleList_TESPackage_AddTail((long long*)head, (long long*)&item, nullptr, 0);  // BSSimpleList_Append
         } else {
             if (head->item) {
                 ListNode* n = new ListNode(head->item);  // src: GUESS (medium) displaced item node
@@ -120,7 +120,7 @@ do_insert:
             }
             head->item = item;
         } else {
-            sub_1404a30c0((long long*)found, (long long*)&item, nullptr, 0);  // BSSimpleList_Append
+            BSSimpleList_TESPackage_AddTail((long long*)found, (long long*)&item, nullptr, 0);  // BSSimpleList_Append
         }
     } else {
         if (found->item) {

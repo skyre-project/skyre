@@ -12,8 +12,8 @@ extern "C" void* CombatBehaviorChildSelector_Create();  // 1408c5860
 extern "C" void* CombatBehaviorCircle_Create();  // 1408c58f0
 extern "C" void* CombatBehaviorStrafe_Create();  // 1408c5980
 extern "C" void CombatBehaviorContextRangedMovement_CheckOutOfRange();  // 1408c3e70
-extern "C" float sub_1408f3650(Actor* attacker);  // the combat style's chance to strafe
-extern "C" bool sub_1411d69f0(long long* movementState);
+extern "C" float CombatAIFormulas_CalcStrafeChance(Actor* attacker);  // 1408f3650: the combat style's chance to strafe
+extern "C" bool IMovementState_CanStrafe(long long* movementState);  // 1411d69f0
 extern "C" char vtbl_1418ed270[];  // CombatBehaviorRepeat
 extern "C" char vtbl_1418ed490[];  // CombatBehaviorIdle, for a time
 extern "C" char vtbl_14195b290[];  // value: a fixed number
@@ -28,9 +28,9 @@ using namespace combat_tree;
 // The nodes that the tree has twice, for both distances.
 __forceinline Branch Idle() { return Branch("Ranged Movement Idle", Node(vtbl_1418ed490, 0.25f)); }
 __forceinline Branch Circle() { return Valued("Circle", CombatBehaviorCircle_Create(), vtbl_14195b290, 1); }
-__forceinline Branch Strafe() { return Valued("Strafe", CombatBehaviorStrafe_Create(), vtbl_141964588, Function{&sub_1411d69f0}); }
+__forceinline Branch Strafe() { return Valued("Strafe", CombatBehaviorStrafe_Create(), vtbl_141964588, Function{&IMovementState_CanStrafe}); }
 __forceinline Branch StrafeSelector() {
-    const FunctionAndArgument chance = {&sub_1408f3650};
+    const FunctionAndArgument chance = {&CombatAIFormulas_CalcStrafeChance};
     return Branch("Strafe Selector", &chance, CombatBehaviorChildSelector_Create());
 }
 __forceinline Branch FindAttackLocation() { return Branch("Find Attack Location", CombatBehaviorTree_CreateLink("FindAttackLocation")); }

@@ -264,7 +264,7 @@ extern "C" InventoryEntryData* ItemList_GetSelectedEntry(ItemList* p);  // 14090
 extern "C" void* sub_14090f790(void* out, void* a, void* b);
 extern "C" char DisableHeavyItemsFunc_IsItemTooHeavy(void* self, TESForm* a, int v, char f, void* p);  // 14090f7d0
 extern "C" TESForm* ExtraDataList_GetOwner(void* self);  // 140164570
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(TESObjectREFR* a, const TESBoundObject* b);  // 14098dea0
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned DAT_14369a278;
@@ -296,7 +296,7 @@ extern "C" ControlMap* DAT_1431a5690;
 extern "C" void* DAT_143204b30;
 extern "C" long long ControlMap_PopInputContext(void* self, int x);  // 140cef980
 extern "C" long long ControlMap_PushInputContext(void* self, int x);  // 140cef8a0
-extern "C" bool sub_140cf97b0(void* self);
+extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
 
 // sub_14092eb30  name: GiftMenu::GiftMenu  // src: LE_MAP (??0GiftMenu@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 19.5, gap 5.1)
 // GiftMenu ctor: base init, member setup, load "GiftMenu" movie, bind Menu_mc, check bPCControlsReady, cleanup.
@@ -747,9 +747,9 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
         return;
 
     handle = 0;
-    sub_14018ff80(&(*(unsigned*)&GiftMenu_hSourceRef), &handle);  // resolves GetSmartPointer into handle
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&(*(unsigned*)&GiftMenu_hSourceRef), &handle);  // resolves GetSmartPointer into handle
     handles[0] = 0;
-    sub_14018ff80(&GiftMenu_hDestRef, handles);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&GiftMenu_hDestRef, handles);
     TESBoundObject* target = cachePair->object;  // src: GUESS (medium) first pointer of the pair
     flags = *(double*)((char*)self->_args + 0x10);
     sub_14090f790(outBuf, &(*(unsigned*)&GiftMenu_hSourceRef), &GiftMenu_hDestRef);
@@ -883,12 +883,12 @@ long long GiftMenu::QuantitySliderOpen() {
     if (state[0x10]) {
         dispatchResult = ControlMap_PopInputContext(ControlMap_pInstance, 3);  // src: GUESS (low)
         if (owner[0x78]) {
-            bool stillActive = sub_140cf97b0(g_Main_ctor_ptr);  // src: GUESS (low)
+            bool stillActive = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);  // src: GUESS (low)
             if (!stillActive)
                 return ControlMap_PushInputContext(ControlMap_pInstance, 9);
         }
     } else {
-        if (owner[0x78] && !sub_140cf97b0(g_Main_ctor_ptr))
+        if (owner[0x78] && !BSInputManager_QUsingGamepad(g_Main_ctor_ptr))
             ControlMap_pInstance->PopInputContext(9);
         return ControlMap_PushInputContext(ControlMap_pInstance, 3);
     }

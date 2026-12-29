@@ -543,7 +543,7 @@ struct Struct_14077d0e0_self {
 static_assert(sizeof(Struct_14077d0e0_self) == 0xB0, "Struct_14077d0e0_self layout");
 }
 extern "C" long long Calendar_GetYear(void* a1);  // 140645ef0
-extern "C" int sub_140645fa0(void* a1);
+extern "C" int Calendar_GetMonth(void* a1);  // 140645fa0
 extern "C" bool Calendar_GetDay(void* a1);  // 140645fc0
 extern "C" float Calendar_GetHour(void* a1);  // 140645fe0
 extern "C" void Actor_InitPackageLocations_867d0(Actor* a, void* b);  // 1406867d0
@@ -689,7 +689,7 @@ static_assert(sizeof(Struct_14077d7b0_newEntry) == 0x18, "Struct_14077d7b0_newEn
 struct IAllocatorFunctor;
 extern "C" char* MovementAvoidBoxResult_Init(char* a);  // 1411f29d0
 extern "C" bool BSActorPathingMessageQueue_TryPop(char* self, void* arg);  // 1411f2cc0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
 extern "C" TESForm* PathingCell_GetWorldSpace(PathingCell* s);  // 1404e0270
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -1205,7 +1205,7 @@ extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
 extern "C" char* ExtraDataList_GetFollowerExtra(char* a /* src: GUESS (low) */);  // 140162d00
 extern "C" char* Actor_GetCurrentPackageTarget(Actor* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 14067f580
-extern "C" void sub_140782c90(ProcessLists* root /* src: GUESS (medium) */, PlayerCharacter* parent /* src: GUESS (medium) */, char* handles /* src: GUESS (medium) */);
+extern "C" void ProcessLists_BuildFollowerListRecursive(ProcessLists* root /* src: GUESS (medium) */, PlayerCharacter* parent /* src: GUESS (medium) */, char* handles /* src: GUESS (medium) */);  // 140782c90
 namespace {
 struct Functor { void* vtbl; void* array; };
 
@@ -1357,7 +1357,7 @@ extern "C" void AIProcess_CalculateLightValue(void* a1, Actor* a2, bool a3);  //
 extern "C" void AIProcess_ResolveEquipmentQueue(void* a1, Actor* a2);  // 140720d90
 extern "C" char Actor_UpdateQueuedScenegraph(Actor* a1);  // 14067e300
 extern "C" char ShadowSceneNode_UpdateObjectLighting(char* s, NiAVObject* p, char flag);  // 14150e780
-extern "C" char sub_140784240(unsigned* a1, char a2);
+extern "C" char ProcessLists_UpdateActorAnimScenegraph(unsigned* a1, char a2);  // 140784240
 extern "C" float DAT_143275608;
 extern "C" Main* DAT_143230530;
 extern "C" char* DAT_1420d68b0;
@@ -1390,7 +1390,7 @@ static_assert(sizeof(Struct_140784770_item) == 0x40, "Struct_140784770_item layo
 }
 extern "C" void* ClearLinkedList_8c200(void** a1, void* (*a2)(void*, void*), Opaque_14078c200_callbackArg* a3);
 extern "C" void MuzzleFlash_Reset(void* self);  // 1407f5a50
-extern "C" void sub_1407f5c70(ReferenceEffectLightAttachment* a1, float a2, TESObjectREFR* a3);
+extern "C" void MuzzleFlash_Update(ReferenceEffectLightAttachment* a1, float a2, TESObjectREFR* a3);  // 1407f5c70
 // 1415a743c
 namespace {
 struct ListNode_140784770 {
@@ -2198,7 +2198,7 @@ void ProcessLists::InitPackageLocations() {
     Struct_14077d0e0_self* self = (Struct_14077d0e0_self*)this;
     AIProcess_fCurrentGameHour = Calendar_GetHour((*(void**)&Calendar_pInstance));
     g_ProcessLists_UpdateProcessLists_int_2 = Calendar_GetYear((*(void**)&Calendar_pInstance));
-    g_ProcessLists_UpdateProcessLists_int = sub_140645fa0((*(void**)&Calendar_pInstance));
+    g_ProcessLists_UpdateProcessLists_int = Calendar_GetMonth((*(void**)&Calendar_pInstance));
     g_ProcessLists_UpdateProcessLists_flag = Calendar_GetDay((*(void**)&Calendar_pInstance));
 
     HandleArray** handleLists = (HandleArray**)&self->unk90;  // src: GUESS (medium) array of 4 handle lists
@@ -2268,7 +2268,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
     ((void (*)(unsigned* lock, unsigned spins))BSRecursiveLock_Lock)((unsigned*)lock, 0);
     AIProcess_fCurrentGameHour = ((float (*)(const char* a1))Calendar_GetHour)(Calendar_pInstance);
     (*(int*)&g_ProcessLists_UpdateProcessLists_int_2) = ((int (*)(char* a1))Calendar_GetYear)(Calendar_pInstance);
-    (*(int*)&g_ProcessLists_UpdateProcessLists_int) = ((int (*)(char* a1))sub_140645fa0)(Calendar_pInstance);
+    (*(int*)&g_ProcessLists_UpdateProcessLists_int) = ((int (*)(char* a1))Calendar_GetMonth)(Calendar_pInstance);
     (*(char*)&g_ProcessLists_UpdateProcessLists_flag) = ((unsigned char (*)(char* a1))Calendar_GetDay)(Calendar_pInstance);
 
     char pathCtx[16];  // src: GUESS (low) (scratch passed to path helpers)
@@ -2284,7 +2284,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
             break;
         if (BSActorPathingMessageQueue_TryPop(queueIt->unk10, pathCtx)) {
             TESObjectREFR* handleOut = 0;  // src: GUESS (medium)
-            sub_14018ff80((unsigned*)queueIt, (char**)&handleOut);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)queueIt, (char**)&handleOut);
             Actor* handleObj = (Actor*)handleOut;  // src: GUESS (medium)
             if (handleObj) {
                 Struct_14077d7b0_pathOwner* pathOwner = (Struct_14077d7b0_pathOwner*)queueIt->unk08;  // src: GUESS (medium)
@@ -2328,7 +2328,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
         if (handleIt == handleEnd)
             break;
         char* moverOut = 0;  // src: GUESS (medium)
-        sub_14018ff80((unsigned*)handleIt, &moverOut);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)handleIt, &moverOut);
         Struct_14077d7b0_curMover* curMover = (Struct_14077d7b0_curMover*)moverOut;  // src: GUESS (medium)
         if (curMover) {
             if (curMover->unk10 & 0x200000) {
@@ -2544,7 +2544,7 @@ long long* ProcessLists::GetActorTargetinganObject(unsigned formId /* src: GUESS
                 do {
                     unsigned handle = ((unsigned*)handleTable->unk00)[(size_t)index]; // src: GUESS (medium)
                     char* resolvedA = 0; // src: GUESS (medium)
-                    ((bool (*)(void* handle, void* out))sub_14018ff80)(&handle, &resolvedA);
+                    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&handle, &resolvedA);
                     Actor* obj = (Actor*)resolvedA; // src: GUESS (medium) [retyped obj -> Actor: GUESS (confidence: medium), read off the code]
                     if (obj) {
                         AIProcess* extra = obj->currentProcess; // src: GUESS (medium)
@@ -2617,7 +2617,7 @@ bool ProcessLists::IsActorTargetingREFinPackage(TESObjectREFR* a2, int a3, bool 
                         break;
                     h1 = ((unsigned*)(arr->unk00))[j];
                     RefGuard_14077e960 g1;
-                    ((bool (*)(void* handle, void* out))sub_14018ff80)(&h1, &g1.p);
+                    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&h1, &g1.p);
                     Struct_14077e960_v11* actorObj = (Struct_14077e960_v11*)g1.p;  // src: GUESS (confidence: low)
                     if (actorObj) {
                         Struct_14077e960_v12* v12 = (Struct_14077e960_v12*)((char* (*)(char*))Actor_GetCurrentPackage_a15c0)((char*)actorObj);
@@ -3052,8 +3052,8 @@ void ProcessLists::BuildFollowerListRecursive(PlayerCharacter* parent /* src: GU
                 unsigned id = arr->unk10[(unsigned long long)i].unk00;  // src: GUESS (medium)
                 if (addUnique(handles, id)) {
                     char* obj = 0;  // src: GUESS (medium)
-                    ((bool (*)(void* handle, void* out))sub_14018ff80)(&id, &obj);
-                    sub_140782c90(this, (PlayerCharacter*)obj, handles);  // src: GUESS (low)
+                    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&id, &obj);
+                    ProcessLists_BuildFollowerListRecursive(this, (PlayerCharacter*)obj, handles);  // src: GUESS (low)
                     if (obj) release(obj);
                 }
             }
@@ -3063,7 +3063,7 @@ void ProcessLists::BuildFollowerListRecursive(PlayerCharacter* parent /* src: GU
     for (unsigned i = 0; i < this->highActorHandles.size; ++i) {  // src: GUESS (high)
         unsigned id = ((unsigned*)this->highActorHandles.data)[(unsigned long long)i];  // src: GUESS (medium)
         char* obj = 0;  // src: GUESS (medium)
-        ((bool (*)(void* handle, void* out))sub_14018ff80)(&id, &obj);
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&id, &obj);
         if (obj) {
             int tmp;  // src: GUESS (low)
             unsigned* h = (unsigned*)Actor_GetCurrentPackageTarget((Actor*)obj, &tmp);  // src: GUESS (low)
@@ -3072,7 +3072,7 @@ void ProcessLists::BuildFollowerListRecursive(PlayerCharacter* parent /* src: GU
             if (((TESPackage* (*)(Actor* a /* src: GUESS (low) */))Actor_GetCurrentPackage_a15c0)((Actor*)obj) &&
                 (*(unsigned char*)(((char*)((TESPackage* (*)(Actor* a /* src: GUESS (low) */))Actor_GetCurrentPackage_a15c0)((Actor*)obj)) + 0x24) == 2 || *(unsigned char*)(((char*)((TESPackage* (*)(Actor* a /* src: GUESS (low) */))Actor_GetCurrentPackage_a15c0)((Actor*)obj)) + 0x24) == 7) &&
                 owner == (char*)parent) {
-                if (addUnique(handles, id)) sub_140782c90(this, (PlayerCharacter*)obj, handles);  // src: GUESS (low)
+                if (addUnique(handles, id)) ProcessLists_BuildFollowerListRecursive(this, (PlayerCharacter*)obj, handles);  // src: GUESS (low)
             }
             if (owner) release(owner);
             release(obj);
@@ -3230,7 +3230,7 @@ char ProcessLists::UpdateActorAnimScenegraph(unsigned* handle /* src: GUESS (hig
                         unsigned linked; // src: GUESS (medium) linked handle, recursed on
                         Actor_GetMountHandle(actor, &linked);
                         if (linked != BSUntypedPointerHandle_16_10_hNull)
-                            sub_140784240(&linked, 1);
+                            ProcessLists_UpdateActorAnimScenegraph(&linked, 1);
                     }
                 }
                 NiAVObject* hiProcess = actor->Get3D2(); // src: GUESS (medium) high-process object
@@ -3339,7 +3339,7 @@ void ProcessLists::UpdateReferenceMuzzleFlashes(float delta /* src: GUESS (mediu
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &resolved);
             guard.ptr = resolved;
 
-            sub_1407f5c70((ReferenceEffectLightAttachment*)item, delta, (TESObjectREFR*)resolved);
+            MuzzleFlash_Update((ReferenceEffectLightAttachment*)item, delta, (TESObjectREFR*)resolved);
 
             if (!active) {
                 ListNode_140784770* second = head->next;  // src: GUESS (medium)
@@ -3574,7 +3574,7 @@ void ProcessLists::SendWereWolfTransformationToHigh() {
     for (;;) {
         {
             char* objPtr = 0;  // src: GUESS (medium)
-            ((bool (*)(void* handle, void* out))sub_14018ff80)((unsigned*)this->highActorHandles.data + index, &objPtr);
+            ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)((unsigned*)this->highActorHandles.data + index, &objPtr);
             Ref guard;  // src: GUESS (medium)
             guard.refCounted = objPtr;
             Actor* actor = (Actor*)objPtr;  // src: GUESS (high)

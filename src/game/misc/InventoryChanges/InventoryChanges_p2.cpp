@@ -328,7 +328,7 @@ extern "C" void InventoryChanges_SetFavorite(InvChanges* changes, InvEntry* entr
 extern "C" void* InventoryChanges_EntryList_dtor(void* node, unsigned flags);  // 140240480
 extern "C" void BSSimpleList_Append_40b70(ListNode* list, InvEntry** entry, void* fn, Opaque_140240b70_arg* arg);
 extern "C" unsigned* BSPointerHandleManagerInterface_GetHandle(unsigned* out, char* ref);  // 140240f50
-extern "C" bool sub_1402410c0(char* list, unsigned type);
+extern "C" bool ExtraDataList_HasExtra(char* list, unsigned type);  // 1402410c0
 extern "C" void BSTEventSource_SendEvent_41620(char* source, ItemSoldEvent* event);  // 140241620
 extern "C" void TESObjectREFR_SetScale(char* ref, float scale);  // 1402e6f80
 extern "C" bool TESObjectREFR_RemoveWornItem(char* ref, char* item, int count, char* list);  // 1402e8300
@@ -337,7 +337,7 @@ extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* ref, unsigned* out);  /
 extern "C" TESForm* TESObjectREFR_GetOwner(char* ref);  // 140300440
 extern "C" void* TESObjectREFR_GetExtraOwnerForm_ExtraList(char* ref);  // 140300730
 extern "C" void TESObjectREFR_SetOwner(char* ref, char* owner);  // 140300740
-extern "C" int sub_1403afeb0(char* base);
+extern "C" int TESActorBase_GetSex(char* base);  // 1403afeb0
 extern "C" void* Actor_GetActorBase(char* actor);  // 14069dcd0
 extern "C" void ActorEquipManager_EquipObject_dc310(char* mgr, Actor* actor, char* item, BaseExtraList* list, int count, void* slot, bool queue, bool force, bool silent, bool applyNow);  // 1406dc310
 extern "C" bool ActorEquipManager_UnequipObject(char* mgr, Actor* actor, TESBoundObject* item, char* list, int count, void* slot, bool queue, bool force, bool silent, bool applyNow, void* slotToReplace);  // 1406dcb00
@@ -508,7 +508,7 @@ void SetOwnerIfNeeded(char* created, char* ref, bool allowSpecialRef) {
         return;
     }
     char* base = BaseObject(ref);
-    if (FormType(base) == 0x2B && sub_1403afeb0(base) == 1) {
+    if (FormType(base) == 0x2B && TESActorBase_GetSex(base) == 1) {
         TESBipedModelForm* biped = (TESBipedModelForm*)RTDynamicCast_a97da(BaseObject(created), 0, desc_1420dba80, desc_1420ded08, 0);
         if (biped && TESBipedModelForm_GetWorldTESModel(biped, 1) != TESBipedModelForm_GetWorldTESModel(biped, 0))
             TESObjectREFR_SetOwner(created, BaseObject(ref));
@@ -1007,7 +1007,7 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
                         // ---- the list is worn: unequip it, then retry the removal ----
                         unsigned n = ExtraDataList_GetCount_7ee40(xl);
                         bool forgetList = n <= 1 ||
-                                          (n == 2 && (ExtraDataList_GetCount_648f0(xl) > 1 || ExtraDataList_HasLeveledItem((BaseExtraList*)xl) || sub_1402410c0(xl, 0x8e)));
+                                          (n == 2 && (ExtraDataList_GetCount_648f0(xl) > 1 || ExtraDataList_HasLeveledItem((BaseExtraList*)xl) || ExtraDataList_HasExtra(xl, 0x8e)));
                         char* wornA = FirstMatching(entry, false, true);
                         char* wornB = FirstMatching(entry, false, false);
                         Actor* actor = (Actor*)((ref && FormType(ref) == kActorType) ? ref : nullptr);
@@ -1373,7 +1373,7 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
                             const short c = ExtraDataList_GetCount_648f0(xl);
                             if (ExtraDataList_GetCount_7ee40(xl) <= 1 ||
                                 (ExtraDataList_GetCount_7ee40(xl) == 2 &&
-                                 (c > 1 || ExtraDataList_HasLeveledItem((BaseExtraList*)xl) || sub_1402410c0(xl, 0x8e))))
+                                 (c > 1 || ExtraDataList_HasLeveledItem((BaseExtraList*)xl) || ExtraDataList_HasExtra(xl, 0x8e))))
                                 extraList = nullptr;
                             const int ci = c;
                             if (TESObjectREFR_RemoveWornItem(ref, entry->object, c, xl)) {

@@ -43,8 +43,8 @@ struct Struct_140474400_node {
 static_assert(sizeof(Struct_140474400_node) == 0x18, "Struct_140474400_node layout");
 }
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void* sub_140449860(void) throw(...);
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey) throw(...);
+extern "C" void* BSTSingletonImplicit_QInstance(void) throw(...);  // 140449860
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey) throw(...);  // 140461a70
 extern "C" char DAT_1418c7650[];
 extern "C" char DAT_1418c6910[];
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -80,7 +80,7 @@ void BGSProcedureHoldPositionExecState::Destruct() noexcept {
     if (child) {
         Opaque_140474240_childKey* childKey = (Opaque_140474240_childKey*)((unsigned long long (*)(char*))(*(IAIWorldLocation_vtbl**)child)->QType)((char*)child);  // src: GUESS (low) key returned by child vfunc +0x98
         // handler lookup by key; the global manager is passed straight in as the first argument
-        BSTDerivedCreator* handler = (BSTDerivedCreator*)sub_140461a70((char*)sub_140449860(), (unsigned long long*)childKey);  // src: GUESS (low)
+        BSTDerivedCreator* handler = (BSTDerivedCreator*)BSTFactoryManager_GetFactory((char*)BSTSingletonImplicit_QInstance(), (unsigned long long*)childKey);  // src: GUESS (low)
         if (handler)
             handler->Destroy(child);
     }
@@ -97,8 +97,8 @@ void BGSProcedureHoldPositionExecState::RecycleChildren() {
     if (obj) {
         // Virtual slot 0x98 yields the lookup key for the held object.
         unsigned long long key = ((unsigned long long (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->QType)(obj);  // src: GUESS (low)
-        Opaque_140474300_manager* manager = (Opaque_140474300_manager*)sub_140449860();  // src: GUESS (low)
-        unsigned long long found = sub_140461a70((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
+        Opaque_140474300_manager* manager = (Opaque_140474300_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        unsigned long long found = BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
         if (found)
             (*(void (**)(void*, void*))(*(char**)found + 0x10))((void*)found, obj);
         this->holdLocation = nullptr;
@@ -138,7 +138,7 @@ void BGSProcedureHoldPositionExecState::LoadGame(BGSLoadGameBuffer* buffer /* sr
         IAIWorldLocation* handler = 0;  // src: GUESS (medium) result stored into this->holdLocation
         guard.key = 0;
         buffer->LoadStringA_140637c30(&guard.key);
-        Struct_140474400_mgr* mgr = (Struct_140474400_mgr*)sub_140449860();  // src: GUESS (medium) hash table owner
+        Struct_140474400_mgr* mgr = (Struct_140474400_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium) hash table owner
         BSCRC32_CRC_8Bytes(&hash, guard.key);
         unsigned long long bucketBase = mgr->unk1A0;  // src: GUESS (medium) bucket array
         if (bucketBase) {

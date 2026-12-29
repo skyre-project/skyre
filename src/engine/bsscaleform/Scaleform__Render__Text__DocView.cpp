@@ -92,9 +92,9 @@ struct Struct_140e48710_selfBytes {
 static_assert(sizeof(Struct_140e48710_selfBytes) == 0x1D0, "Struct_140e48710_selfBytes layout");
 }
 struct Doc;
-extern "C" long long StyledText_GetTextLength(void* p);
-extern "C" char GFxStyledText_GetTextAndParagraphFormat(void* p, void* a, void* b, long long n);
-extern "C" long long GFxStyledText_AppendString(void* self, const char* str, long long len, int keepCRLF, void* fmt, void* pfmt);
+extern "C" long long StyledText_GetTextLength(void* p);  // 140e40800
+extern "C" char GFxStyledText_GetTextAndParagraphFormat(void* p, void* a, void* b, long long n);  // 140e41ca0
+extern "C" long long GFxStyledText_AppendString(void* self, const char* str, long long len, int keepCRLF, void* fmt, void* pfmt);  // 140e3c400
 extern "C" long long sub_140e3c3e0(void* self, const char* str, long long len, int keepCRLF);
 namespace {
 // Struct_140e487d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -116,8 +116,8 @@ struct Struct_140e487d0_self {
 };
 static_assert(sizeof(Struct_140e487d0_self) == 0x1D0, "Struct_140e487d0_self layout");
 }
-extern "C" long long Scaleform_Render_Text_StyledText_AppendString(void* obj, void* a2, unsigned long long a3, int, void* v9, const void* v8);
-extern "C" long long GFxStyledText_AppendString_DefaultFormat(void* a1, long long a2, long long a3, long long a4);
+extern "C" long long Scaleform_Render_Text_StyledText_AppendString(void* obj, void* a2, unsigned long long a3, int, void* v9, const void* v8);  // 140e3c730
+extern "C" long long GFxStyledText_AppendString_DefaultFormat(void* a1, long long a2, long long a3, long long a4);  // 140e3c710
 struct GFxDrawingContext;
 namespace {
 // Struct_140e48c80_allocated: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -132,7 +132,7 @@ struct Struct_140e48c80_allocated {
 static_assert(sizeof(Struct_140e48c80_allocated) == 0x104, "Struct_140e48c80_allocated layout");
 }
 extern "C" char* sub_140e75ec0(void* a);
-extern "C" GFxDrawingContext* GFxDrawingContext_ctor(GFxDrawingContext* a);
+extern "C" GFxDrawingContext* GFxDrawingContext_ctor(GFxDrawingContext* a);  // 140e06900
 namespace {
 // Struct_140e48ee0_ownerPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e48ee0_ownerPtr {
@@ -162,10 +162,10 @@ static_assert(sizeof(Struct_140e48ee0_entryArray) == 0x10, "Struct_140e48ee0_ent
 namespace {
 }
 extern "C" char sub_140e06f20(void* a1, void* a2, void* a3, const void* a4, int a5, unsigned char a6);
-extern "C" unsigned int sub_140e332c0(const void* a1);
-extern "C" void Scaleform_Render_Text_DocView_Format(void* param_1);
+extern "C" unsigned int GFxTextLineBuffer_GetVScrollOffsetInTwips(const void* a1);  // 140e332c0
+extern "C" void Scaleform_Render_Text_DocView_Format(void* self);  // 140e4b740
 extern "C" bool sub_140e763a0(void* a1, void* a2, void* a3, void* a4, unsigned long long a5, float a6, float a7);
-extern "C" void Scaleform_Render_Text_Highlighter_UpdateGlyphIndices(void* self, void* other);
+extern "C" void Scaleform_Render_Text_Highlighter_UpdateGlyphIndices(void* self, void* other);  // 140e77c00
 // 140e77c00
 namespace {
 struct CopyBlock1D0 {
@@ -189,16 +189,16 @@ struct Struct_140e49d30_req {
 static_assert(sizeof(Struct_140e49d30_req) == 0x18, "Struct_140e49d30_req layout");
 }
 extern "C" char DAT_141b58020[];
-extern "C" bool GFxTextFormat_IsFontSame(GFxTextFormatRecord*, GFxTextFormatRecord*);
+extern "C" bool GFxTextFormat_IsFontSame(GFxTextFormatRecord*, GFxTextFormatRecord*);  // 140dff9b0
 extern "C" void sub_140d4fb80(void*);
-extern "C" char* sub_140dfebb0(GFxTextFormatRecord*);
-extern "C" unsigned long long GFxFontManager_CreateFontHandle(void*, unsigned long long, unsigned, unsigned char, void*);
+extern "C" char* GFxTextFormat_GetFontList(GFxTextFormatRecord*);  // 140dfebb0
+extern "C" unsigned long long GFxFontManager_CreateFontHandle(void*, unsigned long long, unsigned, unsigned char, void*);  // 140dfb120
 extern "C" unsigned long long sub_140dfc2e0(void*);
-extern "C" char* GStringBuffer_ctor_fcaa0(GStringBuffer*, GMemoryHeap*);
-extern "C" void* GString_ctor_fc9d0(void*);
-extern "C" unsigned long long* GString_ctor_fc640(GString*, void*);
+extern "C" char* GStringBuffer_ctor_fcaa0(GStringBuffer*, GMemoryHeap*);  // 140cfcaa0
+extern "C" void* GString_ctor_fc9d0(void*);  // 140cfc9d0
+extern "C" unsigned long long* GString_ctor_fc640(GString*, void*);  // 140cfc640
 extern "C" void sub_140cfd1d0(GStringBuffer*);
-extern "C" void GFxLogBase_LogError_FromSubobject(void*, const char*, ...);
+extern "C" void GFxLogBase_LogError_FromSubobject(void*, const char*, ...);  // 140d4c270
 extern "C" int* sub_140e470f0(GFxHashTableRef*, void*, void*, unsigned long long);
 typedef void (*FreeFn)(void*, void*);
 namespace {
@@ -479,21 +479,20 @@ static_assert(offsetof(ParagraphFormatter, temporaryLine) == 0xB00, "ParagraphFo
 static_assert(offsetof(ParagraphFormatter, needsHorizontalAlign) == 0xB24, "ParagraphFormatter layout");
 
 }
-extern "C" void sub_140e4b740(TextDocView* self);
-extern "C" unsigned Scaleform_Render_Text_DocView_GetMaxHScrollValue(TextDocView* view);
-extern "C" unsigned GFxTextDocView_GetMaxVScroll(TextDocView* view);
-extern "C" void Scaleform_Render_Text_LineBuffer_RemoveLines(TextLines* lines, size_t first, unsigned count);
+extern "C" unsigned Scaleform_Render_Text_DocView_GetMaxHScrollValue(TextDocView* view);  // 140e4dab0
+extern "C" unsigned GFxTextDocView_GetMaxVScroll(TextDocView* view);  // 140e4db20
+extern "C" void Scaleform_Render_Text_LineBuffer_RemoveLines(TextLines* lines, size_t first, unsigned count);  // 140e33810
 extern "C" void sub_140e33f30(TextLines* lines, unsigned offset);
-extern "C" void sub_140e33f20(TextLines* lines, unsigned line);
+extern "C" void GFxTextLineBuffer_SetFirstVisibleLine(TextLines* lines, unsigned line);  // 140e33f20
 extern "C" int sub_140e33260(TextLines* lines);
-extern "C" void Scaleform_Render_Text_LineBuffer_Scale(TextLines* lines, float scale);
-extern "C" void* sub_140e331c0(TextLine* line);
+extern "C" void Scaleform_Render_Text_LineBuffer_Scale(TextLines* lines, float scale);  // 140e33b60
+extern "C" void* GFxTextLineBuffer_Line_GetFormatData(TextLine* line);  // 140e331c0
 extern "C" void sub_140e32fc0(void* allocator, TextLine* line);
-extern "C" uint64_t GetWideStringLength_40870(Paragraph* paragraph);
+extern "C" uint64_t GetWideStringLength_40870(Paragraph* paragraph);  // 140e40870
 extern "C" uint64_t sub_140e53a20(TextEditor* editor, uint64_t position);
-extern "C" void Scaleform_Render_Text_ParagraphFormatter_Format(ParagraphFormatter* formatter, Paragraph* paragraph);
-extern "C" void Scaleform_Render_Text_GFxLineCursor_ctor(void* textFormat);
-extern "C" void GFxLineCursor_dtor(void* textFormat);
+extern "C" void Scaleform_Render_Text_ParagraphFormatter_Format(ParagraphFormatter* formatter, Paragraph* paragraph);  // 140e4a3c0
+extern "C" void Scaleform_Render_Text_GFxLineCursor_ctor(void* textFormat);  // 140e472c0
+extern "C" void GFxLineCursor_dtor(void* textFormat);  // 140e47730
 extern "C" void sub_140e476a0(void** table);
 // releases a reference
 namespace {
@@ -526,7 +525,7 @@ __forceinline bool AlignLine(const TextDocView* view, TextLine* line) {
 
 __forceinline unsigned GetMaxHScroll(TextDocView* view) {
     if (view->NeedsReformat()) {
-        sub_140e4b740(view);
+        Scaleform_Render_Text_DocView_Format(view);
         view->ClearReformat();
     }
     if (view->flags & TextDocView::kWordWrap)
@@ -734,7 +733,7 @@ __forceinline bool LimitScrolling(TextDocView* view, unsigned oldMaxHScroll, uns
         if (maxVScroll <= line)
             line = maxVScroll;
         if (view->firstVisibleLine != line) {
-            sub_140e33f20(&view->lines, line);
+            GFxTextLineBuffer_SetFirstVisibleLine(&view->lines, line);
             if (DocumentListener* listener = view->listener)
                 listener->vtbl->OnVScroll(listener, view, line);
         }
@@ -752,7 +751,7 @@ __forceinline bool StartsWithBitmapFont(TextLines* lines) {
     const unsigned kBitmapFont = 0x8000;  // src: GUESS (medium)
     if (!line->GlyphCount() || !(line->FirstGlyphFlags() & kHasFont))
         return false;
-    Struct_140e4b740_StartsWithBitmapFont_fontHandle* fontHandle = (Struct_140e4b740_StartsWithBitmapFont_fontHandle*)*(char**)sub_140e331c0(line);  // src: GUESS (medium)
+    Struct_140e4b740_StartsWithBitmapFont_fontHandle* fontHandle = (Struct_140e4b740_StartsWithBitmapFont_fontHandle*)*(char**)GFxTextLineBuffer_Line_GetFormatData(line);  // src: GUESS (medium)
     Struct_140e4b740_StartsWithBitmapFont_font* font = (Struct_140e4b740_StartsWithBitmapFont_font*)((Struct_140e4b740_unk30*)fontHandle->unk30)->unk18;  // src: GUESS (medium)
     return (font->unk1C & kBitmapFont) != 0;
 }
@@ -811,13 +810,13 @@ struct GlyphIter {
 };
 }
 typedef long long longlong;
-extern "C" void GRefCountNTSImpl_Release(void* self);
-extern "C" long long* GFxTextLineBuffer_Line_Begin(void* src, void* dst);
-extern "C" long long Scaleform_Render_Text_LineBuffer_FindLineByTextPos(void* a1, void* a2, unsigned long long a3);
-extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void* s);
-extern "C" char* GHighlighterPosIterator_add(void* a, void* b);
-extern "C" bool GHighlighterPosIterator_IsFinished(void* a);
-extern "C" void* Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(void* p1, void* p2, float a3);
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
+extern "C" long long* GFxTextLineBuffer_Line_Begin(void* src, void* dst);  // 140e087c0
+extern "C" long long Scaleform_Render_Text_LineBuffer_FindLineByTextPos(void* a1, void* a2, unsigned long long a3);  // 140e32e40
+extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void* s);  // 140e33f40
+extern "C" char* GHighlighterPosIterator_add(void* a, void* b);  // 140e76010
+extern "C" bool GHighlighterPosIterator_IsFinished(void* a);  // 140e77690
+extern "C" void* Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(void* p1, void* p2, float a3);  // 140e32ce0
 // 140e77690
 namespace {
 
@@ -1023,13 +1022,13 @@ struct Struct_140e4f0b0_styledText {
 };
 static_assert(sizeof(Struct_140e4f0b0_styledText) == 0x40, "Struct_140e4f0b0_styledText layout");
 }
-extern "C" unsigned long long GString_GetLength(unsigned long long* p);
-extern "C" void GFxTextFormat_dtor(char* self);
-extern "C" long long* GFxTextParagraph_FormatRunIterator_times(long long* a1);
+extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
+extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
+extern "C" long long* GFxTextParagraph_FormatRunIterator_times(long long* a1);  // 140e3b9a0
 extern "C" void sub_140e3bc00(long long* a1);
-extern "C" void* GParagraph_GetIterator(char* self, long long* out);
-extern "C" void* GFxStyledText_GetParagraphByIndex(char* self, long long* out, unsigned long long key, unsigned long long* outOff);
-extern "C" GFxTextFormatRecord* GFxTextParagraph_GetTextFormat(char* a1, char* a2, unsigned long long a3, unsigned long long a4);
+extern "C" void* GParagraph_GetIterator(char* self, long long* out);  // 140e405b0
+extern "C" void* GFxStyledText_GetParagraphByIndex(char* self, long long* out, unsigned long long key, unsigned long long* outOff);  // 140e41280
+extern "C" GFxTextFormatRecord* GFxTextParagraph_GetTextFormat(char* a1, char* a2, unsigned long long a3, unsigned long long a4);  // 140e41f10
 // 140e77690
 namespace {
 
@@ -1145,8 +1144,8 @@ struct Struct_140e500c0_child {
 };
 static_assert(sizeof(Struct_140e500c0_child) == 0x20, "Struct_140e500c0_child layout");
 }
-extern "C" int GFxTextDocView_GetMaxHScroll(void*);
-extern "C" bool GFxTextDocView_SetHScrollOffset(void*, unsigned int);
+extern "C" int GFxTextDocView_GetMaxHScroll(void*);  // 140e4da80
+extern "C" bool GFxTextDocView_SetHScrollOffset(void*, unsigned int);  // 140e4fd80
 
 // sub_140e48710  name: Scaleform::Render::Text::DocView::AppendText  // src: FO4_PDB (Scaleform::Render::Text::DocView::AppendText, grow rv6 G1)
 // sub_140e48710: looks up a range via sub_140e40800/41ca0, dispatches the text write (3c400 or 3c3e0), then vcall slot 1 with 6.
@@ -1221,7 +1220,7 @@ char Scaleform__Render__Text__DocView::CreateVisibleTextLayout(Struct_140e48ee0*
 
     Struct_140e48ee0_entryArray* entryArray = (Struct_140e48ee0_entryArray*)&srcState->unk48;  // {data, count} array (src: GUESS (low))
     float layoutWidth = srcState->unk84;  // src: GUESS (medium)
-    float layoutHeight = sub_140e332c0(entryArray);  // src: GUESS (medium)
+    float layoutHeight = GFxTextLineBuffer_GetVScrollOffsetInTwips(entryArray);  // src: GUESS (medium)
 
     if (!self->unk30) {
         Struct_140e48ee0_ownerPtr* ownerPtr = (Struct_140e48ee0_ownerPtr*)srcState->unk180;  // src: GUESS (medium)
@@ -1312,7 +1311,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                 } else {
                     unsigned char b4 = ((Struct_140e49d30*)this)->unk1C6;
                     unsigned char b5 = rec->unk40;
-                    unsigned long long* pp = (unsigned long long*)sub_140dfebb0(rec);
+                    unsigned long long* pp = (unsigned long long*)GFxTextFormat_GetFontList(rec);
                     v = GFxFontManager_CreateFontHandle(ctx, (*pp & ~3ull) + 0xc, ((b5 & 2) | (b4 & 0x20)) >> 1 | ((b5 & 1) * 2),
                                                         ~(unsigned char)(fl >> 0xc) & 1, 0);
                     if (*cached != 0) sub_140d4fb80((Struct_140d4fb80*)(*cached));  // src: GUESS (low)
@@ -1330,7 +1329,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                         unsigned char b4 = ((Struct_140e49d30*)this)->unk1C6;
                         unsigned short f2 = ((GFxTextFormatRecord*)(*keyPtr))->unk42;
                         unsigned char b5 = ((GFxTextFormatRecord*)(*keyPtr))->unk40;
-                        unsigned long long* pp = (unsigned long long*)sub_140dfebb0((GFxTextFormatRecord*)(*keyPtr));
+                        unsigned long long* pp = (unsigned long long*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*keyPtr));
                         Struct_140d4fb80* lv = (Struct_140d4fb80*)(GFxFontManager_CreateFontHandle(ctx, (*pp & ~3ull) + 0xc, ((b4 & 0x20) | (b5 & 2)) >> 1 | ((b5 & 1) * 2),
                                                                                                    ~(unsigned char)(f2 >> 0xc) & 1, &sink));
                         GVClass_141a2fcd0* o20 = (GVClass_141a2fcd0*)((Struct_140e49d30*)this)->unk20;  // src: GUESS (confidence: medium) (read off the code: o20 -> GVClass_141a2fcd0)
@@ -1346,7 +1345,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                         if (isNull) relStr(s98);
                         if (!isNull) relStr(s90);
                         const char* msg = *(char**)sink.buf ? *(char**)sink.buf : str_Empty_19;
-                        u64* pp2 = (u64*)sub_140dfebb0((GFxTextFormatRecord*)(*keyPtr));
+                        u64* pp2 = (u64*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*keyPtr));
                         GFxLogBase_LogError_FromSubobject((void*)((long long)((Struct_140e49d30*)this)->unk1B8 + 0x18), "Missing font \"%s\" in \"%s\". Search log:\n%s",
                                                           (char*)((*pp2 & ~3ull) + 0xc), (char*)((res & ~3ull) + 0xc), msg);
                         ((Struct_140e49d30*)this)->unk1C8 |= 0x10;
@@ -1616,7 +1615,7 @@ uint64_t Scaleform__Render__Text__DocView::GetCharIndexAtPoint(float px /* src: 
     float x = px - (view->unk74 - view->unk158);  // src: GUESS (medium)
     float y = py - (view->unk78 - view->unk15C);  // src: GUESS (medium)
 
-    unsigned int topLine = sub_140e332c0(&view->unk48);  // src: GUESS (low)
+    unsigned int topLine = GFxTextLineBuffer_GetVScrollOffsetInTwips(&view->unk48);  // src: GUESS (low)
     LineRef lineRef;  // src: GUESS (high)
     Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(&view->unk48, &lineRef, (float)(uint64_t)topLine + y);
 
@@ -1898,7 +1897,7 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
 
     float x = pointX - (self->unk74 - self->unk158);
     float y = pointY - (self->unk78 - self->unk15C);
-    uint32_t vScroll = ((int (*)(void* p1))sub_140e332c0)(&self->unk48);
+    uint32_t vScroll = ((int (*)(void* p1))GFxTextLineBuffer_GetVScrollOffsetInTwips)(&self->unk48);
 
     LineLookup lineIt;
     Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(&self->unk48, &lineIt, (float)(unsigned int)vScroll + y);
@@ -2098,7 +2097,7 @@ char Scaleform__Render__Text__DocView::SetBottomVScroll(unsigned int targetIndex
         topIndex = maxIndex;
     // Only notify when the top index actually moved.
     if (self->unk70 != topIndex) {
-        ((void (*)(void* a1, int a2))sub_140e33f20)(list, topIndex);
+        ((void (*)(void* a1, int a2))GFxTextLineBuffer_SetFirstVisibleLine)(list, topIndex);
         void* callback = self->unk20;  // src: GUESS (low)
         if (callback) {
             (*(void (**)(void*, char*, unsigned int))(*(char**)callback + 0x18))(callback, (char*)self, topIndex);
@@ -2190,7 +2189,7 @@ void Scaleform__Render__Text__DocView::SetViewRect(float* r /* src: GUESS (mediu
                 unsigned other = ((int (*)(void*))GFxTextDocView_GetMaxVScroll)(self);  // src: GUESS (low)
                 if (other < sz) sz = other;
                 if (self->unk70 != sz) {
-                    ((void (*)(void*, int))sub_140e33f20)(&self->unk48, sz);
+                    ((void (*)(void*, int))GFxTextLineBuffer_SetFirstVisibleLine)(&self->unk48, sz);
                     void** owner = (void**)self->unk20;  // src: GUESS (medium)
                     if (owner) ((void (*)(void*, void*, unsigned int))(*(GFxTextDocListener_vtbl**)owner)->View_OnVScroll)(owner, self, sz);  // class: GUESS (confidence: medium) (read, not recorded)
                 }

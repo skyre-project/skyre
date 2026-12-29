@@ -44,7 +44,7 @@ extern "C" void hkDataObject_Value_assign_const_hkDataObject(void* a, void* b); 
 extern "C" unsigned int hkDataObject_Value_getType(long long* a1);  // 140c5acb0
 extern "C" void sub_140c5ad30(char* a, char* b, char* c);
 extern "C" char* hkDataObject_ctor_5b100(char* a, char* b);  // 140c5b100
-extern "C" void sub_140c5b120(void* a);
+extern "C" void hkDataArray_dtor(void* a);  // 140c5b120
 // hkfix: tail-jumps (*a)->vfn[0x20] with rdx forwarded -- takes the count.
 extern "C" void sub_140c5b180(char* a, int n);
 extern "C" unsigned int ReadPackedInt(char* a1);  // 140c68470
@@ -78,7 +78,7 @@ extern "C" void sub_140c69610(Struct_140c68730* a1, long long* a2, Desc48* a3) {
         char* res = (*(char* (**)(void*, char**, Desc48*))(*(char**)mgr + 0x28))(mgr, &v23, a3);
         hkDataObject_ctor_5b100((char*)&v22, res);
         Reader_readArrayItems((char*)a1, &v22, ((Struct_140c69610_a3*)a3)->unk20);
-        sub_140c5b120(&v22);
+        hkDataArray_dtor(&v22);
         hkRefPtr_Release(&v23);
         return;
     }
@@ -96,7 +96,7 @@ extern "C" void sub_140c69610(Struct_140c68730* a1, long long* a2, Desc48* a3) {
         hkDataObject_ctor_5b100((char*)&v22, res);
         sub_140c5b180((char*)&v22, count);
         Reader_readArrayItems((char*)a1, &v22, count);
-        sub_140c5b120(&v22);
+        hkDataArray_dtor(&v22);
         hkRefPtr_Release(&v23);
         return;
     }

@@ -22,7 +22,7 @@ extern "C" char DAT_143338998[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* a, bhkConstraint* b, NiCloningProcess* c);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, bhkConstraint* b, NiCloningProcess* c);  // 141091ca0
 namespace {
 struct TagScope {
     int* slot;
@@ -56,7 +56,7 @@ void* bhkHingeLimitsConstraint::Create(void* attachData /* src: GUESS (low) */) 
         result = 0;
     }
     SpinLock_Acquire();
-    sub_141091ca0(this, result, (NiCloningProcess*)attachData);
+    bhkConstraint_CopyMembers(this, result, (NiCloningProcess*)attachData);
     SpinLock_Release();
     return result;
 }

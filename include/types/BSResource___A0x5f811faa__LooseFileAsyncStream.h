@@ -32,7 +32,7 @@ struct BSResource___A0x5f811faa__LooseFileAsyncStream {
     SKD_METHOD long long* CreateAsyncChild(void* out /* src: GUESS (medium) out-slot for the new child */); // sub_140ed5a00
     __declspec(noinline) void ReleaseSecondary();                 // sub_140ed5c80
     SKD_METHOD unsigned BeginOpen();                    // sub_140ed5df0
-    SKD_METHOD long long sub_140ed6330(size_t offset /* src: GUESS (low) */, size_t size /* src: GUESS (low) */, unsigned long long buffer /* src: GUESS (low) */); // sub_140ed6330
+    SKD_METHOD long long DoStartPacketAlignedBufferedRead(size_t offset /* src: GUESS (low) */, size_t size /* src: GUESS (low) */, unsigned long long buffer /* src: GUESS (low) */); // sub_140ed6330
     SKD_METHOD int Read(void* buffer /* src: GUESS (medium) */, unsigned len /* src: GUESS (medium) */, long long out /* src: GUESS (medium) */); // sub_140ed6360
     SKD_METHOD int Write(const void* buffer /* src: GUESS (medium) */, unsigned size /* src: GUESS (medium) */, ptrdiff_t offset /* src: GUESS (low) */); // sub_140ed63c0
     SKD_METHOD int ProcessRequest(long long request /* src: GUESS (low) */); // sub_140ed6420

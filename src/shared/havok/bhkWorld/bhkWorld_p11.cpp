@@ -85,7 +85,7 @@ struct Struct_14104e3f0_owner {
 static_assert(sizeof(Struct_14104e3f0_owner) == 0x28, "Struct_14104e3f0_owner layout");
 }
 extern "C" void bhkWorld_RemoveBatchedEntities(bhkWorld* self);  // 14104e210
-extern "C" void sub_14104e8e0(bhkWorld* a);
+extern "C" void bhkWorld_RemoveBatchedConstraints(bhkWorld* a);  // 14104e8e0
 extern "C" void TaskSlots_Teardown(bhkWorld* a);  // 14104e760
 extern "C" void hkReferencedObject_RemoveReference(void* o);  // 140aa2770
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -168,7 +168,7 @@ void bhkWorld::EndDeferredOperation(bool full /* src: GUESS (medium) */) {
 // Finally chains to sub_14104e3f0 / sub_14104e210 depending on `full`.
 void* bhkWorld::ReleasePendingObjects(bool full /* src: GUESS (high) */) {
     SKD_FN(14104e070);
-    ::sub_14104e8e0(this);
+    ::bhkWorld_RemoveBatchedConstraints(this);
     TaskSlots_Teardown(this);
     {
         TagScope tag(0x34);  // src: GUESS (medium) alloc tag scope for the teardown
@@ -178,7 +178,7 @@ void* bhkWorld::ReleasePendingObjects(bool full /* src: GUESS (high) */) {
             if (world1) {
                 ahkpWorld* o = this->GetWorld2();  // src: GUESS (medium)
                 Guard g((char*)o);
-                world1->sub_140b56780((long long*)this->pendingRemovePhantoms.data, this->pendingRemovePhantoms.size);
+                world1->removePhantomBatch((long long*)this->pendingRemovePhantoms.data, this->pendingRemovePhantoms.size);
                 for (unsigned i = 0; i < this->pendingRemovePhantoms.size; ++i) {
                     Struct_14104e070_it* it = (Struct_14104e070_it*)((char**)this->pendingRemovePhantoms.data)[i];
                     if (it) it = it->unk18;

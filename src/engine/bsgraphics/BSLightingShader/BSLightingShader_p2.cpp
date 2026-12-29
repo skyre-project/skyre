@@ -120,9 +120,9 @@ struct ScatterNode {
 extern "C" unsigned long sub_14154ad10(BSLightingShader*, int);
 extern "C" unsigned int sub_141562bf0(void*);
 extern "C" void* DAT_1432309e0;
-extern "C" unsigned int BSLightingShader_func_896d0(void* id /* src: GUESS (low) */);
-extern "C" unsigned int BSLightingShaderMacros_GetVertexShaderID(void* id /* src: GUESS (low) */);
-extern "C" __int64 BSLightingShader_IncrementKeyRefCount(BSLightingShader* shader, unsigned int resolvedID);
+extern "C" unsigned int BSLightingShader_func_896d0(void* id /* src: GUESS (low) */);  // 1415896d0
+extern "C" unsigned int BSLightingShaderMacros_GetVertexShaderID(void* id /* src: GUESS (low) */);  // 1415896f0
+extern "C" __int64 BSLightingShader_IncrementKeyRefCount(BSLightingShader* shader, unsigned int resolvedID);  // 14154aa10
 namespace {
 // Struct_14154b6a0_BSGraphics_pDefaultContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14154b6a0_BSGraphics_pDefaultContext {
@@ -130,7 +130,7 @@ struct Struct_14154b6a0_BSGraphics_pDefaultContext {
     unsigned char unk50;  // 50
 };
 }
-extern "C" long long NiTransform_ToCameraRelativeMatrix(void* out, float* src);
+extern "C" long long NiTransform_ToCameraRelativeMatrix(void* out, float* src);  // 1415170c0
 extern "C" long long DAT_1420cff48;
 namespace {
 // Struct_14154bb90_lightData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -172,8 +172,8 @@ extern "C" float DAT_1420cff64;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" float DAT_14331c458[3];
 extern "C" int DAT_1433d3db0;
-extern "C" unsigned long long sub_14154d070(void*);
-extern "C" void* D3DXVec3TransformCoord_a9ca2(void*, const void*, const void*);
+extern "C" unsigned long long BSRenderPass_QLights(void*);  // 14154d070
+extern "C" void* D3DXVec3TransformCoord_a9ca2(void*, const void*, const void*);  // 1415a9ca2
 // 1415a9ca2
 namespace {
 struct Vec3 {

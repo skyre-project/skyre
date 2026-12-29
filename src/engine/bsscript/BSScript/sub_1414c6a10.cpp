@@ -19,13 +19,13 @@ struct ScrapArray;
 
 extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr) throw(...);  // 140ce11f0
-extern "C" void sub_1414c7a60(void* self) throw(...);
+extern "C" void BSScript_Internal_SuspendedStack_dtor(void* self) throw(...);  // 1414c7a60
 
 namespace {
 // one 0x10-byte element of the scrap array; its destructor is sub_1414c7a60
 struct ScrapElement_1414c6a10 {
     unsigned char bytes[0x10];
-    ~ScrapElement_1414c6a10() { sub_1414c7a60(this); }
+    ~ScrapElement_1414c6a10() { BSScript_Internal_SuspendedStack_dtor(this); }
 };
 // the count part of the array, destroyed after the elements are gone
 struct ScrapCount_1414c6a10 {

@@ -149,7 +149,7 @@ struct Struct_141492470_handleKey {
 };
 static_assert(sizeof(Struct_141492470_handleKey) == 0x8, "Struct_141492470_handleKey layout");
 }
-extern "C" long long* sub_141496460(void* out, void* obj);
+extern "C" long long* BSTSmartPointer_assign_96460(void* out, void* obj);  // 141496460
 extern "C" ScriptObjectTypeEntry* BSScript_ObjectTypeInfo_FindLinkedState(Struct_141492010* a1, unsigned long long v);  // 1414966d0
 extern "C" long long DAT_1433d37b8;
 struct BSScript__ObjectTypeInfo;
@@ -188,7 +188,7 @@ struct Node {
     uint32_t flags;
 };
 }
-extern "C" bool sub_141492e00(BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */, char** out /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */);
+extern "C" bool BSScript_ObjectTypeInfo_GetNameForVariable(BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */, char** out /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */);  // 141492e00
 namespace {
 struct TagScope_141492e00 {
     unsigned* ptr;
@@ -343,10 +343,10 @@ struct Elem {
     int v;
 };
 }
-extern "C" int sub_141495940(BSScript__ObjectTypeInfo* ctx, Elem* entries, unsigned count);
+extern "C" int BSScript_ObjectTypeInfo_QuickSortEntries(BSScript__ObjectTypeInfo* ctx, Elem* entries, unsigned count);  // 141495940
 extern "C" void BSScript_SwapEntries(const void* a1, const void* a2);  // 141495340
 extern "C" void* sub_141496290(void* d, const void* s);
-extern "C" int sub_141495ad0(BSScript__ObjectTypeInfo* a1, const char** a2, unsigned int a3);
+extern "C" int BSScript_ObjectTypeInfo_QuickSortRecordsByName(BSScript__ObjectTypeInfo* a1, const char** a2, unsigned int a3);  // 141495ad0
 namespace {
 // Struct_141495e20_release_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141495e20_release_p {
@@ -379,7 +379,7 @@ __forceinline void release(Struct_141495e20_release_p* p) {
     if (p) refs::Release((refs::CountedObject*)p);
 }
 }
-extern "C" int sub_141495e20(BSScript__ObjectTypeInfo* ctx, void** entries, unsigned int count);
+extern "C" int BSScript_ObjectTypeInfo_ScriptClassLinker_QuickSortByName(BSScript__ObjectTypeInfo* ctx, void** entries, unsigned int count);  // 141495e20
 namespace {
 // Struct_141496600_unk30_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141496600_unk30_el {
@@ -625,7 +625,7 @@ char BSScript__ObjectTypeInfo::GetStaticFunction(void* handleKey__p, void** outR
             break;
         }
     }
-    sub_141496460(outRef, match);
+    BSTSmartPointer_assign_96460(outRef, match);
     return 1;
 }
 
@@ -734,7 +734,7 @@ __int64 BSScript__ObjectTypeInfo::GetStateFunction(void* key__p, void* handle__p
                     break;
                 }
             }
-            sub_141496460(outRef, found);
+            BSTSmartPointer_assign_96460(outRef, found);
             return 1;
         }
     }
@@ -779,7 +779,7 @@ bool BSScript__ObjectTypeInfo::GetNameForVariable(char** out /* src: GUESS (low)
 
     bool found = false;  // src: GUESS (high)
     if (index < baseCount) {
-        found = sub_141492e00(parentNode, out, index);  // src: GUESS (low)
+        found = BSScript_ObjectTypeInfo_GetNameForVariable(parentNode, out, index);  // src: GUESS (low)
     } else {
         uint32_t flags = node->linkedValid;  // src: GUESS (medium)
         unsigned int localCount = (flags >> 8) & 0x3FF;  // src: GUESS (medium)
@@ -1202,7 +1202,7 @@ int BSScript__ObjectTypeInfo::QuickSortEntries(void* entries__p, unsigned count 
         result = BSScript_Internal_SortEntry_Swap(entries, hi);
         unsigned leftCount = hi - entries;  // src: GUESS (medium)
         if (leftCount >= 2)
-            result = sub_141495940(this, entries, leftCount);
+            result = BSScript_ObjectTypeInfo_QuickSortEntries(this, entries, leftCount);
         unsigned rightCount = n - leftCount;  // src: GUESS (medium)
         if (rightCount <= 2)
             break;
@@ -1221,7 +1221,7 @@ L13:
 }
 
 // sub_141495ad0  name: BSScript::ObjectTypeInfo::QuickSortRecordsByName  // src: GUESS (confidence: medium) (recursive quicksort over 0x48-byte records keyed by case-insensitive _stricmp; called from ScriptCla)
-int BSScript__ObjectTypeInfo::BSScript_ObjectTypeInfo_QuickSortRecordsByName(const char** records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+int BSScript__ObjectTypeInfo::QuickSortRecordsByName(const char** records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(141495ad0);
     unsigned int n = count;  // src: GUESS (medium)
     int result = 0;  // src: GUESS (medium)
@@ -1254,7 +1254,7 @@ int BSScript__ObjectTypeInfo::BSScript_ObjectTypeInfo_QuickSortRecordsByName(con
         BSScript_SwapEntries(records, hi);
         long long leftCount = ((char*)hi - (char*)records) / 0x48;  // src: GUESS (medium)
         if ((unsigned int)leftCount >= 2)
-            result = sub_141495ad0(this, records, leftCount);
+            result = BSScript_ObjectTypeInfo_QuickSortRecordsByName(this, records, leftCount);
         unsigned int rightCount = n - (unsigned int)leftCount;  // src: GUESS (medium)
         if (rightCount <= 2) break;
         n = rightCount - 1;
@@ -1269,7 +1269,7 @@ L14:
 }
 
 // sub_141495e20  name: BSScript::ObjectTypeInfo::ScriptClassLinker_QuickSortByName  // src: GUESS (confidence: medium) (recursive quicksort over refcounted entries comparing names via _stricmp; called from LinkClass)
-int BSScript__ObjectTypeInfo::BSScript_ObjectTypeInfo_ScriptClassLinker_QuickSortByName(void** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+int BSScript__ObjectTypeInfo::QuickSortByName(void** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(141495e20);
     unsigned int range = count;  // src: GUESS (medium)
     int result = 0;
@@ -1318,7 +1318,7 @@ int BSScript__ObjectTypeInfo::BSScript_ObjectTypeInfo_ScriptClassLinker_QuickSor
     LABEL_8:
         result = SwapRefCountedPointers(entries, hi);
         unsigned int leftCount = hi - entries;  // src: GUESS (medium)
-        if (leftCount >= 2) result = sub_141495e20(this, entries, leftCount);
+        if (leftCount >= 2) result = BSScript_ObjectTypeInfo_ScriptClassLinker_QuickSortByName(this, entries, leftCount);
         unsigned int rightCount = range - leftCount;  // src: GUESS (medium)
         if (rightCount <= 2) break;
         range = rightCount - 1;

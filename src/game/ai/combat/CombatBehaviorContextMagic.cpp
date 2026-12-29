@@ -360,7 +360,7 @@ static_assert(sizeof(Struct_1408b4fc0_actorData) == 0xD8, "Struct_1408b4fc0_acto
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dba60[];
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 namespace {
 // Struct_1408b4710_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -940,7 +940,7 @@ long long CombatBehaviorContextMagic::LoadGame(BGSLoadGameBuffer* stream /* src:
     stream->ReadTag3((int*)&keyVal);
     TESForm* form = TESForm_GetFormByNumericID(keyVal);  // src: GUESS (medium)
     *(int64_t*)&outSlots->unk08 = (long long)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420dba60, 0);
-    CombatProjectileAimController* ptrNew = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* ptrNew = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* ptrOld = (NiRefObject*)outSlots->unk10;  // src: GUESS (medium)
     if ((volatile long*)ptrOld != (volatile long*)ptrNew) {
         if (ptrNew)
@@ -949,7 +949,7 @@ long long CombatBehaviorContextMagic::LoadGame(BGSLoadGameBuffer* stream /* src:
         if (ptrOld && _InterlockedExchangeAdd((volatile long*)&ptrOld->_refCount, -1) == 1)
             ptrOld->DeleteThis();
     }
-    long long ret = (long long)sub_140855090(stream);  // src: GUESS (medium)
+    long long ret = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* ptrOldB = (volatile long*)outSlots->unk18;  // src: GUESS (medium)
     if (ptrOldB != (volatile long*)ret) {
         if (ret)

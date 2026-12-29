@@ -14,16 +14,16 @@ static_assert(sizeof(Struct_141150d10_p) == 0x30, "Struct_141150d10_p layout");
 }
 extern "C" char DAT_141a98f00[];
 extern "C" char DAT_141820b98[];
-extern "C" void sub_141158040(void*);
+extern "C" void hkgpAbstractMeshDefinitions_List_reset_58040(void*);  // 141158040
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50b20(void*);  // 141150b20
-extern "C" void sub_141158160(void*);
+extern "C" void hkgpAbstractMeshDefinitions_List_reset_58160(void*);  // 141158160
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50c00(void*);  // 141150c00
 
 extern "C" void** sub_141150d10(Struct_141150d10_p* p) {
     p->unk00 = hkgpAbstractMesh_hkgpMeshBase_Triangle_hkContainerHeapAllocator_vftable;
-    sub_141158040(&p->unk28);
+    hkgpAbstractMeshDefinitions_List_reset_58040(&p->unk28);
     hkGeometryProcessing_PoolAllocator_dtor_50b20(&p->unk28);
-    sub_141158160(&p->unk10);
+    hkgpAbstractMeshDefinitions_List_reset_58160(&p->unk10);
     hkGeometryProcessing_PoolAllocator_dtor_50c00(&p->unk10);
     p->unk00 = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

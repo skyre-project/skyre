@@ -7,7 +7,7 @@
 struct Opaque_140e355a0_ctx;
 
 extern "C" uint32_t G_towlower(uint32_t c);  // 140cfc3e0
-extern "C" void sub_140e00740(char* self, unsigned char v);
+extern "C" void GFxTextFormat_SetItalic(char* self, unsigned char v);  // 140e00740
 
 namespace {
 
@@ -67,11 +67,11 @@ extern "C" void sub_140e35a20(Opaque_140e355a0_ctx* ctx /* src: GUESS (low) (par
 
     if (StrncmpCharIter(text, textLen, "normal", 6) == 0) {
         for (size_t i = 0; i < targets->size; ++i) {  // src: GUESS (high) (loop index over targets)
-            sub_140e00740(targets->data[i], 0);
+            GFxTextFormat_SetItalic(targets->data[i], 0);
         }
     } else if (StrncmpCharIter(text, textLen, "italic", 6) == 0) {
         for (size_t i = 0; i < targets->size; ++i) {  // src: GUESS (high) (loop index over targets)
-            sub_140e00740(targets->data[i], 1);
+            GFxTextFormat_SetItalic(targets->data[i], 1);
         }
     }
 }

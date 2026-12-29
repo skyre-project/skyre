@@ -175,7 +175,7 @@ typedef unsigned (*Hash)(void*, unsigned);
 typedef bool (*Eq)(void*, unsigned, unsigned);
 typedef void (*Op)(void*, void*);
 }
-extern "C" bool sub_1401ee0e0(NiNode* node, char* map, unsigned* cursor);
+extern "C" bool SwapTexturesRecurse_ee0e0(NiNode* node, char* map, unsigned* cursor);  // 1401ee0e0
 extern "C" char DAT_14331c660[];
 namespace {
 struct RelPtr {
@@ -191,7 +191,7 @@ struct RelPtr {
 }
 extern "C" void NiAVObject_ctor(void*);  // 140ee10b0
 extern "C" void NiAVObject_dtor_e0890(void*);  // 140ee0890
-extern "C" void* sub_140ee3470(unsigned);
+extern "C" void* NiTNewInterface_NiPointer_NiAVObject_Allocate(unsigned);  // 140ee3470
 extern "C" void NiTObjectArray_NiPointer_NiAVObject_delete(void*, unsigned);  // 140ee32a0
 extern "C" char vtbl_141a46540[];
 extern "C" char vtbl_141a46520[];
@@ -208,7 +208,7 @@ struct Arr {
         f14 = 0x10000;
         num = 0;
         void* p = 0;
-        if (n != 0) p = sub_140ee3470(n);
+        if (n != 0) p = NiTNewInterface_NiPointer_NiAVObject_Allocate(n);
         data = p;
         vt = vtbl_141a46530;
     }
@@ -273,7 +273,7 @@ struct Ref_140ee1d60 {
     }
 };
 }
-extern "C" void* sub_141519a90(char* self);
+extern "C" void* BSLightingShaderProperty_FindPerPixelLighting_Recurse(char* self);  // 141519a90
 namespace {
 typedef void* (*VFn0)(void*);
 inline void** vtab(void* o) { return *(void***)o; }
@@ -315,7 +315,7 @@ struct NiNodeObj : NodeMid {
 // +8 bucket-of-key, +0x10 key-equals, +0x20 free-entry, +0x30 destroy-entry; buckets at +0x10, count +0x18).
 // For a leaf, look up the entry at the running cursor *a3; mark the owner (+0xf4 |= 1) or rewire a
 // proxy object's resource, then erase the entry and return true when the map becomes empty.
-bool NiNode::sub_1401ee0e0(char* map__p /* src: GUESS (medium) */, unsigned* cursor /* src: GUESS (medium) */) {
+bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigned* cursor /* src: GUESS (medium) */) {
     BSMapBase* map = (BSMapBase*)map__p;
     SKD_FN(1401ee0e0);
     NiNode* node /* src: GUESS (medium) */ = this;
@@ -328,7 +328,7 @@ bool NiNode::sub_1401ee0e0(char* map__p /* src: GUESS (medium) */, unsigned* cur
         for (long long offset = 0;; offset += 8) {  // src: GUESS (medium) -- byte offset into child array
             NiNode* child = (NiNode*)(*(char**)(offset + (char*)childHost->unk118));  // src: GUESS (medium) -- child node
             if (child) {
-                if (::sub_1401ee0e0(child, (char*)map, cursor)) return true;
+                if (::SwapTexturesRecurse_ee0e0(child, (char*)map, cursor)) return true;
             }
             if (++childIndex >= childCount) return false;
         }

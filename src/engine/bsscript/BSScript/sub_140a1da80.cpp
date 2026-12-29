@@ -4,7 +4,7 @@
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/BGSScene.h"
 #include "global_names.h"  // global names
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
 // Type-tag gate, then query chain via DAT_1433d3750 vtable (+8, +0x10) and tail-call +0x40.
@@ -19,13 +19,13 @@ extern "C" BGSScene* sub_140a1da80(int* variant /* src: GUESS (low) */) {
     }
     if (typeTag != 1)
         return nullptr;
-    BSScript__Object* boundObj = (BSScript__Object*)*(char**)sub_141490780(variant);  // src: GUESS (medium)
+    BSScript__Object* boundObj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(variant);  // src: GUESS (medium)
     if (!boundObj)
         return nullptr;
     char* queryVtbl = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
     void* handle = boundObj->GetHandle();  // src: GUESS (medium)
     if (((unsigned char (*)(void*, int, void*))((const SkyrimScript__HandlePolicy_vtbl*)queryVtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x7A, handle)) {
-        BSScript__Object* boundObj2 = (BSScript__Object*)*(char**)sub_141490780(variant);  // src: GUESS (medium)
+        BSScript__Object* boundObj2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(variant);  // src: GUESS (medium)
         if (boundObj2) {
             void* handle2 = boundObj2->GetHandle();  // src: GUESS (medium)
             if (((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)handle2))

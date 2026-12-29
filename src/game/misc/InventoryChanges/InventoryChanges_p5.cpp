@@ -213,14 +213,14 @@ extern "C" BaseExtraList* ExtraDataList_ctor(void*);  // 140157420
 extern "C" void ExtraDataList_dtor_57470(void*);  // 140157470
 extern "C" void operator_delete_sized(void*, unsigned);  // 1415a743c
 extern "C" void BaseExtraList_GetExtraByType_0x6a(void*);  // 140171680
-extern "C" char sub_1402410c0(BaseExtraList*, int);
+extern "C" char ExtraDataList_HasExtra(BaseExtraList*, int);  // 1402410c0
 extern "C" TESForm* ExtraDataList_GetOwner(void*);  // 140164570
 extern "C" void ExtraDataList_RemoveOwnership(void*);  // 14016e800
 extern "C" InventoryEntryData* AIProcess_GetBothHands(AIProcess*);  // 1407206a0
 extern "C" InventoryEntryData* AIProcess_GetCurrentWeapon(AIProcess*, int);  // 140720660
 extern "C" char ItemChange_GetWorn(void*);  // 140228d30
 extern "C" void ExtraDataList_SetWorn(void*, bool, int);  // 1401600d0
-extern "C" BaseExtraList* sub_140228e10(void*, int);
+extern "C" BaseExtraList* InventoryEntryData_GetWornExtra(void*, int);  // 140228e10
 extern "C" short ExtraDataList_GetCount_648f0(BaseExtraList*);  // 1401648f0
 extern "C" void ExtraDataList_SetCount(void*, unsigned short);  // 140160760
 extern "C" int* ExtraDataList_GetContainerReferenceHandle(void*, void*);  // 140164c80
@@ -557,7 +557,7 @@ extern "C" char ModelLoader_IsReferenceQueued(void*, void*);  // 140196600
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int);  // 140154440
 extern "C" void ActionInput_ctor(void*, int, Actor*, BGSKeyword*, void*);  // 1401f3a20
-extern "C" void sub_14023fea0(void*);
+extern "C" void ActionOutput_ctor(void*);  // 14023fea0
 extern "C" void TESActionData_Process(void*);  // 14078db80
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void ActionInput_dtor_f3900(void*);  // 1401f3900
@@ -1271,7 +1271,7 @@ void InventoryChanges::AddItem(TESForm* baseForm /* src: GUESS (high) */, void**
     }
 
     if ((baseForm->formFlags & 0x400000) != 0 ||
-        (extra && sub_1402410c0((BaseExtraList*)extra, 0x9f)))
+        (extra && ExtraDataList_HasExtra((BaseExtraList*)extra, 0x9f)))
         this->UpdateUniqueIDForExtra((BaseExtraList*)extra, 0, baseForm);
     if (extra) {
         PlayerCharacter* g = g_pPlayer;
@@ -1295,7 +1295,7 @@ void InventoryChanges::AddItem(TESForm* baseForm /* src: GUESS (high) */, void**
                     }
                     pl->countDelta += addCount;
                     if (entry && ItemChange_GetWorn(entry)) {
-                        BaseExtraList* e = sub_140228e10(entry, 0);
+                        BaseExtraList* e = InventoryEntryData_GetWornExtra(entry, 0);
                         if (e)
                             ExtraDataList_SetCount(e, ExtraDataList_GetCount_648f0(e) + (short)addCount);
                     } else {
@@ -1426,9 +1426,9 @@ L160: {
                             if (((ExtraDataList*)v71)->IsWorn(0, 0)) v70 = v71;
                             v69 = (InventoryEntryData*)v69->extraLists;
                         } while (!v70);
-                        if (sub_1402410c0(v70, 0x24)) {
+                        if (ExtraDataList_HasExtra(v70, 0x24)) {
                             unsigned short v72 = *(unsigned short*)&entry->unk10 + addCount;
-                            ExtraDataList_SetCount(sub_140228e10(entry, 0), v72);
+                            ExtraDataList_SetCount(InventoryEntryData_GetWornExtra(entry, 0), v72);
                         }
                         break;
                     }
@@ -2063,7 +2063,7 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
             needCreateEntry = true;
     } else if (!entry) {
         needCreateEntry = true;
-    } else if (sub_140228e10(entry, equipIndex)) {
+    } else if (InventoryEntryData_GetWornExtra(entry, equipIndex)) {
         gotoSecondHalf = true;
     }
 
@@ -2292,7 +2292,7 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
                         __declspec(align(8)) char actBuf[0x60];  // src: GUESS (low)
                         BGSKeyword* ctorArg = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x70);  // src: GUESS (low)
                         ActionInput_ctor(actBuf, 2, actor, ctorArg, 0);
-                        sub_14023fea0(&((TESActionData*)actBuf)->animEvent);
+                        ActionOutput_ctor(&((TESActionData*)actBuf)->animEvent);
                         ((Struct_140231280_actBuf*)actBuf)->unk58 = 0;
                         *(void**)actBuf = vtbl_1418058f8;
                         TESActionData_Process(actBuf);

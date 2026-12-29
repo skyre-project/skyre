@@ -532,8 +532,8 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void SetDirectionVector(float* vec /* src: GUESS (medium) */, bool accumulate /* src: GUESS (medium) */); // sub_140801650
     SKD_METHOD float UpdateHeadingTowardTarget(float dt /* src: GUESS (medium) */, float* outRot /* src: GUESS (medium) */); // sub_140869190
     SKD_METHOD bool IsTargetBehindDirection(float* target /* src: GUESS (medium) */); // sub_14086a870
-    SKD_METHOD bool sub_14086a950(float* target /* src: GUESS (low) */); // sub_14086a950
-    SKD_METHOD void sub_14086aca0(char* form /* src: GUESS (medium) */, float* outFloor /* src: GUESS (medium) */, float* outClamp /* src: GUESS (medium) */, TESAmmo* extraForm /* src: GUESS (medium) */); // sub_14086aca0
+    SKD_METHOD bool IsActorMovingToward(float* target /* src: GUESS (low) */); // sub_14086a950
+    SKD_METHOD void CalculateItemRanges(char* form /* src: GUESS (medium) */, float* outFloor /* src: GUESS (medium) */, float* outClamp /* src: GUESS (medium) */, TESAmmo* extraForm /* src: GUESS (medium) */); // sub_14086aca0
     SKD_METHOD CombatPathT* Create(int* pos /* src: GUESS (medium) */, float maxDist /* src: GUESS (low) */, int mode /* src: GUESS (medium) */); // sub_1408ed500
     SKD_METHOD char* Create_1408ed620(Opaque_1408ed620_dest* dest /* src: GUESS (low) */, int flags /* src: GUESS (low) */); // sub_1408ed620
     SKD_METHOD float EvaluateTargetScore(TESObjectREFR* ref /* src: GUESS (low) */); // sub_1408f29c0

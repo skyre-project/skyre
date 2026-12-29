@@ -39,7 +39,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void* GString_Substring(unsigned long long* a1, void** a2, unsigned long long a3, unsigned long long a4);  // 140cff530
-extern "C" unsigned long long* sub_140cff5f0(unsigned long long* param_1, unsigned long long* param_2);
+extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
 extern "C" void GFxResource_AddRef_077d0(void* self);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
@@ -63,7 +63,7 @@ extern "C" GASBitmapData* sub_140dabe60(GASEnvironment* a1, unsigned long long* 
         GFxResource_AddRef_077d0(v6);
         GString__DataDesc* v7 = (GString__DataDesc*)(*a2 & ~3ULL);
         if ((((unsigned char)v7->Data[0] - 0x49) & 0xDF) == 0) {
-            sub_140cff5f0(a2, &v34);
+            GString_ToLower(a2, &v34);
             unsigned long long* v8 = (unsigned long long*)GString_Substring(&v34, &v36, 0, 6);
             int cmp1 = strcmp(((GString__DataDesc*)(*v8 & ~3ULL))->Data, "img://");
             uintptr_t d36 = (uintptr_t)v36 & ~3ULL;

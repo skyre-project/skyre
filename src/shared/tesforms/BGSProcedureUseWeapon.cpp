@@ -49,7 +49,7 @@ extern "C" void* sub_14045adc0(void);
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" long long BGSProcedureTravelExecState_Init(void* a1, BGSAIWorldLocationRefRadius* a2);  // 1404884f0
 extern "C" void BGSProcedureTravelExecState_Process(long long a1, long long* a2, unsigned char a3);  // 140488530
-extern "C" void sub_140491990(void* a1, long long* a2);
+extern "C" void BGSProcedureUseWeapon_ProcessHigh(void* a1, long long* a2);  // 140491990
 extern "C" u64 DAT_1431ec978;
 extern "C" char DAT_1418d2420[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -153,7 +153,7 @@ void BGSProcedureUseWeapon::Process(long long* actionData /* src: GUESS (low) */
     if (state < 0)
         return;
     if (state <= 1) {
-        ::sub_140491990(this, actionData);
+        ::BGSProcedureUseWeapon_ProcessHigh(this, actionData);
         return;
     }
     if (state > 3)

@@ -123,7 +123,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned int* ha
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(const unsigned int* handle, refhandle::ReferencePointer* result);  // 1402676c0
 extern "C" unsigned int* ProcessLists_GetActorRefInHigh_7fb90(ProcessLists* self, unsigned int* handle, const TESForm* base, bool unk3);  // 14077fb90
 extern "C" int TESPackage_GetObjectTypeFromForm(TESBoundObject* object);  // 14049e030
-extern "C" int sub_14068be50(Actor* self);
+extern "C" int TESObjectREFR_GetGoldAmount(Actor* self);  // 14068be50
 extern "C" int TESValueForm_GetFormValue(TESBoundObject* object);  // 1401f3560
 extern "C" bool Actor_HasObjects(Actor* self, TESObjectMISC* item, unsigned int unk2, unsigned int unk3, unsigned int unk4, unsigned int* unk5);  // 14068be80
 extern "C" void TESObjectREFR_SetTargeted(TESObjectREFR* self, bool set);  // 1402e4920
@@ -220,7 +220,7 @@ __forceinline bool CanBuy(Actor* actor, Actor* owner, const Wish& wish) {
         return false;
     if (TESPackage_GetObjectTypeFromForm(wish.object) == kGoldObjectType)
         return true;
-    const int gold = sub_14068be50(actor);  // src: GUESS (medium)
+    const int gold = TESObjectREFR_GetGoldAmount(actor);  // src: GUESS (medium)
     return gold >= TESValueForm_GetFormValue(wish.object);
 }
 
@@ -572,7 +572,7 @@ struct Struct_140714c60_p {
 };
 static_assert(sizeof(Struct_140714c60_p) == 0x48, "Struct_140714c60_p layout");
 }
-extern "C" PackageProcedureNodeState* sub_1407220d0(AIProcess*);
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess*);  // 1407220d0
 extern "C" int dword_14219E55C;
 namespace {
 struct Ref {
@@ -1068,7 +1068,7 @@ struct Obj_140720740;
 }
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void ReleaseRefCountedBuffer(char* self);  // 140222700
-extern "C" bool sub_1402237f0(long long* node);
+extern "C" bool RemoveScabbard_237f0(long long* node);  // 1402237f0
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" long long* IntrusivePtr_Assign(long long* self, long long* p);  // 1402b60c0
 extern "C" void sub_14064e660(char* self, char** pp);
@@ -1201,7 +1201,7 @@ __forceinline void SetModel(AIProcess* process, Obj_140720740* model, bool isPla
         if (isPlayer) p1stPersonWeaponBone = 0;
     } else if (process->middleHigh) {
         *(unsigned long long*)&process->middleHigh->weaponNode = BSUtilities_GetObjectByName(model, (char*)&FixedStrings_GetSingleton()->weapon, true);
-        sub_1402237f0(*(long long**)&process->middleHigh->weaponNode);  // the scabbard goes
+        RemoveScabbard_237f0(*(long long**)&process->middleHigh->weaponNode);  // the scabbard goes
     }
 }
 
@@ -1383,7 +1383,7 @@ extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4
 extern "C" void BipedAnim_dtor(char* self);  // 140217d30
 extern "C" void BipedAnim_ClearDroppedWeapons(char* mgr);  // 14021aaa0
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
-extern "C" unsigned long long sub_140555f80(char* flag, long long** pobj);
+extern "C" unsigned long long RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call(char* flag, long long** pobj);  // 140555f80
 extern "C" void Actor_TryMoveToMiddleLow_75b90(Actor* ref);  // 140675b90
 extern "C" void sub_1406b8190(void* self, void* arg);
 extern "C" void PlayerCamera_StopBleedoutMode(char* self, unsigned char flag);  // 1408f9eb0
@@ -1807,7 +1807,7 @@ extern "C" void AIProcess_ProcessFleeNonCombat_MiddleHigh(AIProcess* a1, Actor* 
 extern "C" bool AIProcess_ProcessActivate_MiddleHigh(AIProcess* a1, float* a2, bool a3);  // 14072f420
 extern "C" void AIProcess_ProcessAcquire_MiddleHigh(AIProcess* a1, TESObjectREFR* a2);  // 14072fa90
 extern "C" char AIProcess_ProcessAlarm_MiddleHigh(AIProcess* a1, Actor* a2);  // 14072fee0
-extern "C" void sub_1407319d0(AIProcess* self, char* actor, char* a3);
+extern "C" void AIProcess_ProcessEat_MiddleHigh(AIProcess* self, char* actor, char* a3);  // 1407319d0
 extern "C" void AIProcess_ProcessDialogue_MiddleHigh(AIProcess* a1, Actor* a2);  // 140732460
 extern "C" void AIProcess_ProcessDialogueActivate_MiddleHigh(AIProcess* self, TESObjectREFR* actor);  // 140732710
 extern "C" void* BSSimpleList_delete_35990(long long* self, unsigned flags);  // 140735990
@@ -2934,7 +2934,7 @@ char AIProcess::CheckIfHasObject_High(Actor* target /* src: GUESS (low) */, int 
         return result;
     }
 
-    refKey = *(int*)(((char*)sub_1407220d0(this)) + 0x18);
+    refKey = *(int*)(((char*)AIProcess_GetActorPackage(this)) + 0x18);
     Ref h;  // src: GUESS (medium) held reference, released by the destructor
     ((bool (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&refKey, &h.p);
     if (!h.p) {
@@ -4120,7 +4120,7 @@ void AIProcess::ClearKnockState(Actor* a2) {
                         char* arr = (char*)&animGraphMgr->unk48;
                         if (animGraphMgr->unk40 >= 0)
                             arr = (char*)animGraphMgr->unk48;
-                        continueScan = sub_140555f80(&hasActiveEntry, &((long long**)arr)[(size_t)entryIndex]);
+                        continueScan = RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call(&hasActiveEntry, &((long long**)arr)[(size_t)entryIndex]);
                         ++entryIndex;
                     } while (entryIndex < animGraphMgr->unk50);
                 }
@@ -4819,7 +4819,7 @@ void AIProcess::UpdateMiddleHigh_14072bb00(Actor* actor) {
             AIProcess_ProcessAcquire_MiddleHigh(this, actor);
             break;
         case 5:
-            sub_1407319d0(this, (char*)actor, 0);
+            AIProcess_ProcessEat_MiddleHigh(this, (char*)actor, 0);
             break;
         case 6:
             AIProcess_ProcessFollow(this, actor, true, -1, false);

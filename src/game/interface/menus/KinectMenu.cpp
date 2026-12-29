@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_1405b83f0_msgQueue) == 0x380, "Struct_1405b83f0_msgQ
 // Opaque_1405b83f0_templ: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405b83f0_templ;
 extern "C" void KinectMenu_UpdateDisabledState(KinectMenu* self);  // 1405b8620
-extern "C" void sub_1403ccde0(void* a, void* b);
+extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* a, void* b);  // 1403ccde0
 extern "C" char DAT_1418f4df0[];
 extern "C" char DAT_1418f4e40[];
 extern "C" BSScaleformManager* DAT_14369b060;
@@ -77,7 +77,7 @@ struct TagScope {
     ~TagScope() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" void sub_1403cd9e0(char* a1, void* a2);
+extern "C" void BSTEventSource_UnregisterSink(char* a1, void* a2);  // 1403cd9e0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 extern "C" void crt_global_delete(__int64 aw1);  // 141177a80
@@ -119,7 +119,7 @@ struct KinectMenu_1405b8a40 : BaseIMenu, BaseSink {
     __forceinline ~KinectMenu_1405b8a40() {
         BaseIMenu::vptr = vtbl_1418f4df0;
         BaseSink::vptr = vtbl_1418f4e40;
-        sub_1403cd9e0(UI_pInstance + 8, static_cast<BaseSink*>(this));
+        BSTEventSource_UnregisterSink(UI_pInstance + 8, static_cast<BaseSink*>(this));
     }
 };
 }
@@ -133,8 +133,8 @@ struct Struct_1405b8770_eventData {
 };
 static_assert(sizeof(Struct_1405b8770_eventData) == 0x20, "Struct_1405b8770_eventData layout");
 }
-extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);
-extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);
+extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
+extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 namespace {
 
@@ -205,7 +205,7 @@ KinectMenu* KinectMenu::Construct() {
     this->menuFlags = 0x18800;
     this->depthPriority = 6;
     this->UpdateDisabledState();
-    ::sub_1403ccde0(&((UI*)UI_pInstance)->sinks, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
+    ::BSTEventSource_MenuOpenCloseEvent_RegisterSink(&((UI*)UI_pInstance)->sinks, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
     return this;
 }
 
@@ -389,7 +389,7 @@ void* KinectMenu::Create() {
         menu->menuFlags = 0x18800;
         menu->depthPriority = 6;
         menu->UpdateDisabledState();  // src: GUESS (low)
-        sub_1403ccde0((char*)&((UI*)UI_pInstance)->sinks.data, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // src: GUESS (low)
+        BSTEventSource_MenuOpenCloseEvent_RegisterSink((char*)&((UI*)UI_pInstance)->sinks.data, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // src: GUESS (low)
     }
     return menu;  // src: GUESS (low)
 }

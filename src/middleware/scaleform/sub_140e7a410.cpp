@@ -33,7 +33,7 @@ extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(char* self, int need);  // 140d78540
 extern "C" int GFxStream_ReadMatrix(void* a1, void* a2);  // 140d78d90
-extern "C" __int64 sub_140d79300(char* a1, char* a2);
+extern "C" __int64 GFxStream_ReadRgba(char* a1, char* a2);  // 140d79300
 extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* a1, char* a2, unsigned* a3);  // 140d80f70
 extern "C" __int64 GGradientData_ctor(__int64 a1, char a2, unsigned short a3, char a4);  // 140e03830
 extern "C" void* GFxResourcePtr_GFxImageResource_assign_03b30(void* a1, void* a2);  // 140e03b30
@@ -107,8 +107,8 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* a2, int 
     unsigned char t = *(unsigned char*)a4;
     if (t == 0) {
         unsigned int c2;
-        sub_140d79300(s, (char*)&a5);
-        sub_140d79300(s, (char*)&c2);
+        GFxStream_ReadRgba(s, (char*)&a5);
+        GFxStream_ReadRgba(s, (char*)&c2);
         *(unsigned int*)&a4->RawColor = (unsigned int)(uintptr_t)a5;
         *(unsigned int*)&*(long long*)&dst2->RawColor = c2;
         GFxLogBase_LogParse_634c0(s, str_141a3ffb8);

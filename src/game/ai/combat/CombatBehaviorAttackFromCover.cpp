@@ -232,7 +232,7 @@ struct BGSLoadGameBuffer;
 namespace {
 }
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408d3d20  name: CombatBehaviorAttackFromCover::Enter  // src: LE_MAP (?Enter@CombatBehaviorAttackFromCover@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1408d3d20: resolves a TLS-held handle into a ref-counted object at a1+0x10, then writes two float constants to a1.
@@ -438,7 +438,7 @@ __int64 CombatBehaviorAttackFromCover::LoadGame(BGSLoadGameBuffer* apLoadGameBuf
     volatile long* oldRef;  // src: GUESS (medium)
     AITimer_LoadGame(self, apLoadGameBuffer);
     AITimer_LoadGame(&self->attackTimer.startTime, apLoadGameBuffer);
-    newRef = sub_140855090(apLoadGameBuffer);  // src: GUESS (low)
+    newRef = ReadTaggedObject_55090(apLoadGameBuffer);  // src: GUESS (low)
     oldRef = (volatile long*)self->path;
     if (oldRef != (volatile long*)newRef) {
         if (newRef)

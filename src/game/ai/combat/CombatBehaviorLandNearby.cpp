@@ -103,7 +103,7 @@ extern "C" void BSTSmallArray_Push_aec00(void* arr, void* ref);  // 1408aec00
 extern "C" void ProcessLists_CollectRefsAboveBoundRadius(void* mgr, void* arr);  // 1408aef80
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" long long CombatPath_AddPathRecord(char* a1, unsigned* a2);  // 1408d9320
-extern "C" void* sub_1408eda70(void* a1, float* a2, float a3, float a4, int a5, int a6);
+extern "C" void* CombatPathUtilities_CreateLandingPath(void* a1, float* a2, float a3, float a4, int a5, int a6);  // 1408eda70
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
@@ -247,7 +247,7 @@ void CombatBehaviorLandNearby::Enter() {
             unsigned int posBuf[6];
             unsigned int* pos = ((TESObjectREFR*)sharedRef)->GetWorldLocation(posBuf);  // src: GUESS (low) position buffer
             float maxDist = ((Struct_1408ab900_pathRef*)pathRef)->unk10;  // src: GUESS (medium) search radius
-            volatile long* newRes = (volatile long*)sub_1408eda70(targetRef, (float*)pos, 0.0f, maxDist, navFlag, 3);  // src: GUESS (medium) new location result
+            volatile long* newRes = (volatile long*)CombatPathUtilities_CreateLandingPath(targetRef, (float*)pos, 0.0f, maxDist, navFlag, 3);  // src: GUESS (medium) new location result
             volatile long* oldRes = *pathRef;  // src: GUESS (medium) previous location result
             if (oldRes != newRes) {
                 if (newRes) {
@@ -275,7 +275,7 @@ void CombatBehaviorLandNearby::Enter() {
                 pwe.extra = (char*)ext;
                 int navFlag = ((Actor*)targetRef)->IsMountedBy(sharedRef) ? 3 : 0;  // src: GUESS (low) nav filter flag
                 float maxDist = ((Struct_1408ab900_pathRef*)pathRef)->unk10;  // src: GUESS (medium) search radius
-                volatile long* newRes = (volatile long*)sub_1408eda70(targetRef, &pwe.x, 0.0f, maxDist, navFlag, 3);  // src: GUESS (medium) new location result
+                volatile long* newRes = (volatile long*)CombatPathUtilities_CreateLandingPath(targetRef, &pwe.x, 0.0f, maxDist, navFlag, 3);  // src: GUESS (medium) new location result
                 BSTSmartPointer_CombatPath_Set(pathRef, newRes);
             }
         }

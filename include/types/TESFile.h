@@ -109,7 +109,7 @@ struct TESFile {
     SKD_METHOD unsigned GetCurrentSubRecordType();      // sub_1401cdc10
     SKD_METHOD TESFile* GetThreadSafeFile(unsigned int token /* src: GUESS (low) */); // sub_1401ce7e0
     SKD_METHOD void RemoveFromOwnedIDMap();             // sub_1401d0240
-    SKD_METHOD bool sub_1401eba40(unsigned* dst /* src: GUESS (medium) destination buffer */, unsigned count /* src: GUESS (medium) number of triples */); // sub_1401eba40
+    SKD_METHOD bool ReadTripleWordArray(unsigned* dst /* src: GUESS (medium) destination buffer */, unsigned count /* src: GUESS (medium) number of triples */); // sub_1401eba40
     SKD_METHOD bool ReadUInt16_1403eaa30(unsigned short* dst /* src: GUESS (medium) */); // sub_1403eaa30
     SKD_METHOD BGSTypedItem* LoadNamedFormSubrecord();  // sub_14048a1f0
     SKD_METHOD void DecompressCurrentForm();            // sub_1401cee60

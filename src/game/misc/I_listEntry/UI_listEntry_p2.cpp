@@ -119,7 +119,7 @@ __forceinline void Grow(UI_listEntry* entry, const ui::Rect& rect, float scale) 
 __forceinline void MakeRoom(const UI_listEntry* entry, ui::Rect* rect) {
     if (!entry->unk145)
         return;
-    const float shift = -sub_1415f50e0(entry->unkA0) - 5.0f;
+    const float shift = -UIText_MeasureSelectedString_f50e0(entry->unkA0) - 5.0f;
     rect->left += shift;
     rect->right += shift;
 }

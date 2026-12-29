@@ -18,7 +18,7 @@ extern "C" char DAT_141a04ec8[];
 
 // sub_140bbc2e0  name: QuaternionNlerp  // src: GUESS (confidence: medium) (blends two quaternions with shortest-path sign flip, then normalizes via rsqrt; no slerp term)
 // sub_140bbc2e0: quaternion nlerp with shortest-path check and rsqrt normalization
-void BSTweenerModifier::sub_140bbc2e0(void* quatA__p, void* quatB__p, float blend /* src: GUESS (medium) */, void* out__p) {
+void BSTweenerModifier::QuaternionNlerp(void* quatA__p, void* quatB__p, float blend /* src: GUESS (medium) */, void* out__p) {
     SKD_FN(140bbc2e0);
     const __m128* quatA /* src: GUESS (medium) */ = (const __m128*)quatA__p;
     const __m128* quatB /* src: GUESS (medium) */ = (const __m128*)quatB__p;

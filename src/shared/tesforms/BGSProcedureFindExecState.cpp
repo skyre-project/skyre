@@ -41,8 +41,8 @@ struct Struct_1404692a0_owner {
 static_assert(sizeof(Struct_1404692a0_owner) == 0x1A8, "Struct_1404692a0_owner layout");
 }
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void* sub_140449860(void) throw(...);
-extern "C" unsigned long long sub_140461a70(void* self, unsigned long long key) throw(...);
+extern "C" void* BSTSingletonImplicit_QInstance(void) throw(...);  // 140449860
+extern "C" unsigned long long BSTFactoryManager_GetFactory(void* self, unsigned long long key) throw(...);  // 140461a70
 extern "C" char DAT_1418c7510[];
 extern "C" char DAT_1418c6910[];
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -80,7 +80,7 @@ void** BGSProcedureFindExecState::Destruct() noexcept {
     BGSAIWorldLocationRefRadius* childState = (BGSAIWorldLocationRefRadius*)this->location;  // src: GUESS (medium)
     if (childState) {
         Opaque_1404690f0_key* key = (Opaque_1404690f0_key*)((void* (*)(void*))(*(BGSAIWorldLocationRefRadius_vtbl**)childState)->QType)(childState);  // src: GUESS (low)
-        BSTDerivedCreator* execState = (BSTDerivedCreator*)sub_140461a70(sub_140449860(), (unsigned long long)key);  // src: GUESS (medium)
+        BSTDerivedCreator* execState = (BSTDerivedCreator*)BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance(), (unsigned long long)key);  // src: GUESS (medium)
         if (execState)
             Release_1404690f0(execState, childState);
     }
@@ -96,8 +96,8 @@ void BGSProcedureFindExecState::RecycleChildren() {
     BGSAIWorldLocationRefRadius* radius = this->location;  // src: GUESS (medium)
     if (radius) {
         Opaque_140469180_key* key = (Opaque_140469180_key*)((void* (*)(void*))(*(BGSAIWorldLocationRefRadius_vtbl**)(radius))->QType)(radius);  // src: GUESS (medium) // vfunc 0x98 yields the lookup key
-        Opaque_140469180_table* table = (Opaque_140469180_table*)sub_140449860();  // src: GUESS (low)
-        unsigned long long hit = sub_140461a70(table, (unsigned long long)key);  // src: GUESS (medium)
+        Opaque_140469180_table* table = (Opaque_140469180_table*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        unsigned long long hit = BSTFactoryManager_GetFactory(table, (unsigned long long)key);  // src: GUESS (medium)
         if (hit)
             (*(void (**)(void*, void*))(*(char**)hit + 0x10))((void*)hit, radius);
         this->location = nullptr;
@@ -143,7 +143,7 @@ void BGSProcedureFindExecState::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: G
         found = 0;
         keyArr[0] = 0;
         loadBuffer->LoadStringA_140637c30(keyArr);
-        owner = (Struct_1404692a0_owner*)sub_140449860();
+        owner = (Struct_1404692a0_owner*)BSTSingletonImplicit_QInstance();
         BSCRC32_CRC_8Bytes(&hashIdx, keyArr[0]);
         bucketsPtr = owner->unk1A0;
         if (bucketsPtr) {

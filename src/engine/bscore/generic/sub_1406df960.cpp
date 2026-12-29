@@ -11,7 +11,7 @@
 #include "global_names.h"  // global names
 struct BaseExtraList;
 
-extern "C" BaseExtraList* sub_140228e10(void* s, char flag);
+extern "C" BaseExtraList* InventoryEntryData_GetWornExtra(void* s, char flag);  // 140228e10
 extern "C" unsigned int InventoryEntryData_GetCountDelta(void* a);  // 140228e80
 extern "C" void BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void BGSEquipSlot_GetRightHandSlot();  // 14038fa40
@@ -40,8 +40,8 @@ extern "C" uint64_t sub_1406df960(_A0x2e88eb60__nequipAllVisitor* self /* src: G
 
     TESBoundObject* item = entry->object;  // src: GUESS (low)
     if (item) {
-        BaseExtraList* slotA = sub_140228e10(entryChars, 1);  // src: GUESS (low)
-        BaseExtraList* slotB = sub_140228e10(entryChars, 0);  // src: GUESS (low)
+        BaseExtraList* slotA = InventoryEntryData_GetWornExtra(entryChars, 1);  // src: GUESS (low)
+        BaseExtraList* slotB = InventoryEntryData_GetWornExtra(entryChars, 0);  // src: GUESS (low)
         unsigned int flags;  // src: GUESS (low)
         if (item->formType == 0x2a)
             flags = InventoryEntryData_GetCountDelta(entryChars);

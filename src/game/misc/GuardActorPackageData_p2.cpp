@@ -4,7 +4,7 @@
 #include "types/GuardActorPackageData.h"
 #include "field_vcall_array_lock_bit_helpers.h"
 struct TESForm;
-extern "C" bool sub_14018ff80(void*, void*);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" void TESObjectREFR_SetTargeted(TESForm*, bool);  // 1402e4920
 
 // sub_1407bbf00  name: GuardActorPackageData::SetWarnedActor  // src: LE_MAP (?SetWarnedActor@GuardActorPackageData@@QAEXV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BA@$09@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -15,6 +15,6 @@ void GuardActorPackageData::SetWarnedActor(unsigned* id /* src: GUESS (high) */)
     // the stored id doubles as the handle that sub_14018ff80 resolves
     this->guardWarnedActorHandle = *id;
     RefP ref;  // src: GUESS (medium)
-    sub_14018ff80(&this->guardWarnedActorHandle, &ref.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->guardWarnedActorHandle, &ref.p);
     if (ref.p) TESObjectREFR_SetTargeted((TESForm*)ref.p, true);
 }
