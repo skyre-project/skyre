@@ -153,19 +153,12 @@ def defined_in(t):
 
 def members(rel, blank):
     """functions whose METHOD is still called sub_<address>: that is a class member's name, not a symbol"""
-    out = set(re.findall(r"(?:[\w>]::|->|\.)\s*(?:~\s*)?sub_(14[0-9a-f]{7})\b", blank))
+    out = set(re.findall(r"(?:[\w>]\s*::|->|\.)\s*(?:~\s*)?sub_(14[0-9a-f]{7})\b", blank))
     if "/types/" in rel:
         for ln in blank.split("\n"):
             if not re.match(r"\s*extern\b", ln):
                 out |= set(SUB.findall(ln))
     return out
-
-
-def on_purpose(t, names):
-    """functions declared twice in this file: by name, and by address with throw(...). The second makes the compiler write
-    the original's exception handling for the calls below it, so both stay"""
-    return {va for va in re.findall(r"(?m)^extern\b[^\n]*?\bsub_(14[0-9a-f]{7})\s*\([^\n]*\)\s*throw\(\.\.\.\)\s*;", t)
-            if va in names and re.search(r"\b%s\b" % names[va][0], t)}
 
 
 def note_address(t, inv):
@@ -274,7 +267,7 @@ def main():
         if not any(v in waiting or v in now for v in SUB.findall(t)):
             continue
         keep, blank = defined_in(t)
-        keep |= set(re.findall(r"__declspec\(dllimport\)[^;]*?\bsub_(14[0-9a-f]{7})", blank)) | on_purpose(t, now)
+        keep |= set(re.findall(r"__declspec\(dllimport\)[^;]*?\bsub_(14[0-9a-f]{7})", blank))
         member |= members(f, blank)
         for va in set(SUB.findall(blank)) - keep - {own_va(f)}:
             if va in waiting or va in now:
@@ -312,7 +305,7 @@ def main():
     for f, t in text.items():
         if not any(o in t for o in moves):
             continue
-        keep = {"sub_" + v for v in defined_in(t)[0] | on_purpose(t, now)} | {"sub_%s" % own_va(f)}
+        keep = {"sub_" + v for v in defined_in(t)[0]} | {"sub_%s" % own_va(f)}
         new = TOK.sub(lambda m: moves[m.group(1)] if m.group(1) in moves and m.group(1) not in keep else m.group(0), t)
         if new != t:
             changed += 1

@@ -46,6 +46,10 @@ void BGSListForm::ClearData() {
 still calls `sub_<address>` reaches it, and the tools find the method by its address. Exactly one `SKD_FN` per
 method, with the same address as its tag line.
 
+`SKD_MAY_THROW(<address>)` names a function by its address in a second declaration with `throw(...)`. A few functions need it:
+the original's exception tables show that the compiler expected one of their calls to throw, and an `extern "C"` function
+counts as not throwing.
+
 The method's declaration in the class header carries `SKD_METHOD` (no inlining, no exceptions), so it compiles the
 way the free function did. Constructors, destructors and methods that return a class by value are written as
 ordinary methods (`Construct`, `DeletingDtor`) with the C++ name in their tag line, because real C++ constructors and

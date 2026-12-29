@@ -17,6 +17,11 @@
 #define SKD_STR_(x) #x
 #define SKD_FN(va) __pragma(comment(linker, "/alternatename:sub_" SKD_STR_(va) "=" __FUNCDNAME__))
 
+// SKD_MAY_THROW(140ce3520) -- the function at this address, for a second declaration with throw(...) beside the one by its
+// name. An extern "C" function counts as not throwing. Where the original's exception tables show that the compiler
+// expected the call to throw, the call goes through the second declaration.
+#define SKD_MAY_THROW(va) sub_##va
+
 // SKD_METHOD -- on the class-header declaration of every method a class file implements: the method keeps the code
 // generation of the `extern "C"` function it used to be.
 //  * __declspec(nothrow): the build's /EHsc treats extern "C" functions as not throwing; a C++ member is not, and
