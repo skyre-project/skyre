@@ -2,6 +2,7 @@
 // Takes a handler off the list of those that are called when this object changes. Returns false if it was not there.
 #include <windows.h>
 #include "gfx_array.h"
+#include "gfx_waitable.h"
 
 namespace {
 struct WaitHandler {
@@ -13,11 +14,6 @@ struct HandlerArray {  // GWaitable::HandlerArray
     gfx::ArrayData handlers;            // 08
     CRITICAL_SECTION lock;              // 20
 };
-struct Waitable {  // GWaitable
-    char unk00[0x10];                   // 00
-    HandlerArray* handlers;             // 10  null if this kind of object has no handlers
-};
-static_assert(offsetof(HandlerArray, lock) == 0x20 && offsetof(Waitable, handlers) == 0x10, "GWaitable layout");
 }  // namespace
 
 static __forceinline bool Remove(gfx::ArrayData* handlers, void* function, void* userData) {
@@ -34,8 +30,8 @@ static __forceinline bool Remove(gfx::ArrayData* handlers, void* function, void*
     return false;
 }
 
-extern "C" bool sub_140d76530(Waitable* self, void* function, void* userData) {
-    HandlerArray* handlers = self->handlers;
+extern "C" bool sub_140d76530(gfx::Waitable* self, void* function, void* userData) {
+    HandlerArray* handlers = (HandlerArray*)self->handlers;
     if (!handlers)
         return false;
     EnterCriticalSection(&handlers->lock);

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "bnet_b_async_operation.h"
 
 namespace {
 // Struct_1413cb3d0_unk170: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -55,17 +56,7 @@ struct Struct_1413cb3d0_lock_obj {
 static_assert(sizeof(Struct_1413cb3d0_lock_obj) == 0x18, "Struct_1413cb3d0_lock_obj layout");
 }
 
-namespace {
-// Struct_1413cb3d0_sub_120: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperation, field names from there)
-struct Struct_1413cb3d0_sub_120 {
-    void* vtbl;  // 00
-    unsigned char _pad_8[0x8];
-    void* proxy;                        // 10
-    void* state;                        // 18
-    void* unk20;                        // 20
-};
-static_assert(sizeof(Struct_1413cb3d0_sub_120) == 0x28, "Struct_1413cb3d0_sub_120 layout");
-}
+// AsyncOperation in sub_1413cb3d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1413cb3d0_sub_e0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -170,7 +161,7 @@ extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* a1, SharedPtr* a2, void** a3
     a1->unk00 = vtbl_141ae88c0;
     a1->unk18 = vtbl_141ae8910;
 
-    Struct_1413cb3d0_sub_120* sub_120 = (Struct_1413cb3d0_sub_120*)&a1->unk120;
+    bnet::AsyncOperation* sub_120 = (bnet::AsyncOperation*)&a1->unk120;
     bnet_AsyncOperation_ctor(sub_120);
     sub_120->vtbl = vtbl_141ae8920;
     sub_120->proxy = nullptr;
@@ -179,7 +170,7 @@ extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* a1, SharedPtr* a2, void** a3
     lock_obj->unk08 = 1;
     lock_obj->unk00 = vtbl_141ae87c8;
     bnet_CriticalSection_ctor(&lock_obj->unk10);
-    sub_120->state = lock_obj;
+    sub_120->state = (bnet::AsyncOperationState*)lock_obj;
     sub_120->unk20 = nullptr;
 
     a1->unk00 = vtbl_141b09b40;

@@ -7,6 +7,7 @@
 #include "types/Struct_140dddd70.h"
 #include <stdint.h>
 #include "types/GASCFunctionObject.h"
+#include "types/GASObject.h"
 
 namespace {
 // Struct_140de2820_v12_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -63,14 +64,7 @@ struct Struct_140de2820_v13 {
 static_assert(sizeof(Struct_140de2820_v13) == 0x14, "Struct_140de2820_v13 layout");
 }
 
-namespace {
-// Struct_140de2820_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140de2820_v15 {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-};
-static_assert(sizeof(Struct_140de2820_v15) == 0x14, "Struct_140de2820_v15 layout");
-}
+// GASObject in sub_140de2820: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140de2820_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -126,7 +120,7 @@ struct Struct_140de2820_v12 {
     unsigned char _pad_14[0xC];
     void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    Struct_140de2820_v15* pProto;  // 30
+    GASObject* pProto;  // 30
     unsigned char _pad_38[0x38];
     unsigned int unk70;                 // 70
     unsigned int unk74;                 // 74
@@ -264,11 +258,11 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
         if (prototype) {
             prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
         }
-        Struct_140de2820_v15* unk30 = pthis->pProto;
+        GASObject* unk30 = pthis->pProto;
         if (unk30) {
-            int unk10 = unk30->unk10;
+            int unk10 = unk30->RefCount;
             if ((unk10 & 0x3FFFFFF) != 0) {
-                unk30->unk10 = unk10 - 1;
+                unk30->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
             }
         }

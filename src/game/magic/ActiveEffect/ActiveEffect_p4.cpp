@@ -124,14 +124,7 @@ struct Struct_1405bdb00_baseForm {
 };
 static_assert(sizeof(Struct_1405bdb00_baseForm) == 0xC8, "Struct_1405bdb00_baseForm layout");
 }
-namespace {
-// Struct_1405bdb00_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405bdb00_container {
-    unsigned char _pad_0[0x10];
-    Struct_1405bdb00_baseForm* unk10;  // 10
-};
-static_assert(sizeof(Struct_1405bdb00_container) == 0x18, "Struct_1405bdb00_container layout");
-}
+// Effect in sub_1405bdb00: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1405bdb00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of ActiveEffect at the same offsets
@@ -141,7 +134,7 @@ struct Struct_1405bdb00_self {
     unsigned int caster;  // 34
     unsigned char _pad_38[0x8];
     void* spell;                        // 40  // src: FO4_PDB (confidence: high) (ActiveEffect::pSpell)
-    Struct_1405bdb00_container* effect;  // 48
+    Effect* effect;  // 48
     unsigned char _pad_50[0x2C];
     unsigned int flags;  // 7C
 };
@@ -421,8 +414,8 @@ void ActiveEffect::GetDescription(void* outStr__p, void* ctxA /* src: GUESS (low
 bool ActiveEffect::CheckSkillUseConditions() {
     SKD_FN(1405bdb00);
     Struct_1405bdb00_self* self /* src: GUESS (medium) */ = (Struct_1405bdb00_self*)this;
-    Struct_1405bdb00_container* container = self->effect;  // src: GUESS (low)
-    Struct_1405bdb00_baseForm* baseForm = container->unk10;  // src: GUESS (low)
+    Effect* container = self->effect;  // src: GUESS (low)
+    Struct_1405bdb00_baseForm* baseForm = (Struct_1405bdb00_baseForm*)container->baseEffect;  // src: GUESS (low)
     unsigned long long formType = baseForm->unkC0;  // src: GUESS (medium)
     // flag bit 7 of the per-type table gates the whole check
     if (((g_EffectSetting_InitItemImpl_data[6 * formType] >> 7) & 1) == 0)

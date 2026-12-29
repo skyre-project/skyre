@@ -1,15 +1,8 @@
 #include "global_names.h"
+#include "types/BSAsyncRequest.h"
 // name: BSAsyncRequest<std::function<...>>::BSAsyncRequest  // src: EXE (RTTI ?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBVBSUserContent@2@@Z@std@@@BSPlatform; stores vtbl_141aef7e0 as its own vptr)
 // BSAsyncRequest<std::function<...>> ctor: base init, vptr, move-take of a3+0x38 into this+0x80.
 
-namespace {
-// Struct_141334a00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141334a00_self {
-    unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141334a00_self) == 0x50, "Struct_141334a00_self layout");
-}
 
 namespace {
 // Struct_141334a00_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -31,7 +24,7 @@ static_assert(sizeof(Struct_141334a00_rdi) == 0x40, "Struct_141334a00_rdi layout
 extern "C" void** BSAsyncRequestBase_ctor(void** self, void*);  // 1412b1fc0
 extern "C" char DAT_141aef7e0[];
 
-extern "C" void** sub_141334a00(Struct_141334a00_self* self, void* a2, Struct_141334a00_a3* a3) {
+extern "C" void** sub_141334a00(BSAsyncRequest* self, void* a2, Struct_141334a00_a3* a3) {
     void* r;
     void* rcx;
     Struct_141334a00_rdi* rdi;

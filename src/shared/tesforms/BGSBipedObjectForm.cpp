@@ -5,14 +5,6 @@
 #include "types/BaseFormComponent.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1401d2110_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401d2110_self {
-    unsigned char _pad_0[0x8];
-    double unk08;  // 08
-};
-static_assert(sizeof(Struct_1401d2110_self) == 0x10, "Struct_1401d2110_self layout");
-}
 extern "C" char vtbl_1417f7770[];
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char desc_1420db9a8[];
@@ -41,7 +33,7 @@ void* BGSBipedObjectForm::CopyComponent_1401d2110(BaseFormComponent* rhs) {
     BaseFormComponent* bipedForm = static_cast<BaseFormComponent*>(  // src: GUESS (low)
         RTDynamicCast_a97da(rhs, 0, desc_1420db9a8, desc_1420dfb70, 0));
     if (bipedForm)
-        ((Struct_1401d2110_self*)self)->unk08 = ((Struct_1401d2110_self*)bipedForm)->unk08;
+        ((BGSBipedObjectForm*)self)->bipedModelData = ((BGSBipedObjectForm*)bipedForm)->bipedModelData;
     return bipedForm;  // src: GUESS (low)
 }
 

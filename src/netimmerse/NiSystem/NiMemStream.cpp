@@ -9,23 +9,7 @@
 #include "types/BSShaderAccumulator.h"
 #include "polymorphic_object.h"
 
-namespace {
-// Struct_14156a900_this: the fields this code uses; src: SHAPE (2 accesses, used as NiMemStream by the code it comes from or goes to, field names from there)
-struct Struct_14156a900_this {
-    unsigned char _pad_0[0x28];
-    unsigned int pos;  // 28
-    unsigned char _pad_2C[0x4];
-    unsigned int allocSize;  // 30
-};
-}
 
-namespace {
-// Struct_14156a970_this: the fields this code uses; src: SHAPE (1 accesses, used as NiMemStream by the code it comes from or goes to, field names from there)
-struct Struct_14156a970_this {
-    unsigned char _pad_0[0x30];
-    unsigned int allocSize;  // 30
-};
-}
 struct NiBinaryStream;
 
 // Opaque_14156a970_buffer: an object the code only passes on; src: SHAPE (class not known)
@@ -43,8 +27,6 @@ struct Opaque_14156aab0_fn1;
 struct Opaque_14156aab0_fn2;
 extern "C" __int64 sub_14156a7d0(char* a1, void* a2, unsigned a3, unsigned* a4, unsigned a5);
 extern "C" unsigned sub_14156a860(long long a1, const void* a2, unsigned a3, unsigned* a4, unsigned a5);
-namespace {
-}
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);
 struct NiMemStream;
 extern "C" void SwapEndianFieldRecords(void* p, unsigned int total, void* sizes, unsigned int count);
@@ -59,8 +41,8 @@ NiMemStream* NiMemStream::Construct_14156a900(long long buf /* src: GUESS (mediu
     // vtable pointer lives in the header's __vftable slot (offset 0)
     (*(void**)this) = vtbl_141b4af08;
     // size fields: read offset 0, total size n (both copies)
-    ((Struct_14156a900_this*)((long long*)this))->pos = 0;
-    ((Struct_14156a900_this*)((long long*)this))->allocSize = n;
+    ((NiMemStream*)((long long*)this))->pos = 0;
+    ((NiMemStream*)((long long*)this))->allocSize = n;
     this->end = n;
     // flag word set to 1 so the stream is treated as valid
     *(unsigned short*)&this->userMemory = 1;
@@ -76,7 +58,7 @@ void* NiMemStream::Construct_14156a970() {
     SKD_FN(14156a970);
     NiBinaryStream_ctor(this);
     (*(const NiMemStream_vtbl**)this) = (const NiMemStream_vtbl*)vtbl_141b4af08;  // header vtbl slot at 00
-    ((Struct_14156a970_this*)((long long*)this))->allocSize = 0x400;
+    ((NiMemStream*)((long long*)this))->allocSize = 0x400;
     Opaque_14156a970_buffer* buffer = (Opaque_14156a970_buffer*)crt_NiMalloc(0x400);  // src: GUESS (medium) 0x400-byte data buffer
     *(long long*)&this->buffer = (long long)buffer;
     *(long long*)&this->pos = 0;

@@ -2,6 +2,7 @@
 // sub_1414d79f0: resolves local and member variable index operands in Papyrus instruction blocks to string operands
 #include "types/BSScript__ErrorLogger.h"
 #include "types/SkyrimScript__Logger.h"
+#include "types/BSScript__UnlinkedTypes__InstructionStream.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -25,14 +26,6 @@ static_assert(sizeof(Struct_1414d79f0_unk00_el) == 0x10, "Struct_1414d79f0_unk00
 
 namespace {
 struct Struct_1414d79f0_block;
-}
-namespace {
-// Struct_1414d79f0_func: a record only this function uses, as far as it is known; src: SHAPE (the class is BSScript::UnlinkedTypes::InstructionStream, field names from there)
-struct Struct_1414d79f0_func {
-    unsigned char _pad_0[0x30];
-    Struct_1414d79f0_block* head;  // 30
-};
-static_assert(sizeof(Struct_1414d79f0_func) == 0x38, "Struct_1414d79f0_func layout");
 }
 
 namespace {
@@ -112,8 +105,8 @@ struct TempOperand {
 
 }  // namespace
 
-extern "C" void sub_1414d79f0(Struct_1414d79f0_func* func /* src: GUESS (low) */, Struct_1414d79f0_locals* locals /* src: GUESS (low) */, Struct_1414d79f0_members* members /* src: GUESS (low) */, SkyrimScript__Logger* errorSink /* src: GUESS (medium) */, const char** scriptName /* src: GUESS (medium) */, const char** funcName /* src: GUESS (medium) */) {
-    Struct_1414d79f0_block* block = func->head;  // src: GUESS (medium) first instruction block, linked via +0x8
+extern "C" void sub_1414d79f0(BSScript__UnlinkedTypes__InstructionStream* func /* src: GUESS (low) */, Struct_1414d79f0_locals* locals /* src: GUESS (low) */, Struct_1414d79f0_members* members /* src: GUESS (low) */, SkyrimScript__Logger* errorSink /* src: GUESS (medium) */, const char** scriptName /* src: GUESS (medium) */, const char** funcName /* src: GUESS (medium) */) {
+    Struct_1414d79f0_block* block = (Struct_1414d79f0_block*)func->head;  // src: GUESS (medium) first instruction block, linked via +0x8
     while (block) {
         unsigned int opIndex = 0;  // src: GUESS (high) loop counter over block ops
         if (block->unk10 > 0) {

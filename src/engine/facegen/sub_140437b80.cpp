@@ -3,17 +3,11 @@
 #include "types/NiExtraData.h"
 #include "types/FaceGenMorphEntry.h"
 #include "types/NiObjectNET.h"
+#include "types/BSFaceGenBaseMorphExtraData.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140437b80_obj: the part of an object this function uses; src: SHAPE (a view, passed to methods of BSFaceGenBaseMorphExtraData, field names from there)
-struct Struct_140437b80_obj {
-    unsigned char _pad_0[0x24];
-    unsigned int vertsModelCount;  // 24
-};
-static_assert(sizeof(Struct_140437b80_obj) == 0x28, "Struct_140437b80_obj layout");
-}
+// BSFaceGenBaseMorphExtraData in sub_140437b80: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 typedef long long i64;
 
@@ -40,7 +34,7 @@ struct Vec3 {
 // morph: index map (+0x10 base, +0x18 indices, +0x28 count); target: owner whose vertex data is morphed
 extern "C" void sub_140437b80(FaceGenMorphEntry* morph /* src: GUESS (low) */, NiObjectNET* target /* src: GUESS (medium) */, float weight /* src: GUESS (high) */) {
     if (weight >= -1.0f && weight <= 1.0f) {
-        Struct_140437b80_obj* obj = (Struct_140437b80_obj*)(target ? (char*)target->GetExtraData(&BSFaceGenBaseMorphExtraData_sTag) : nullptr);  // src: GUESS (low) resolved target data owner
+        BSFaceGenBaseMorphExtraData* obj = (BSFaceGenBaseMorphExtraData*)(target ? (char*)target->GetExtraData(&BSFaceGenBaseMorphExtraData_sTag) : nullptr);  // src: GUESS (low) resolved target data owner
         unsigned int count = morph->vertexIndexCount;  // src: GUESS (medium) number of morph entries
         if (obj->vertsModelCount < count)
             count = obj->vertsModelCount;

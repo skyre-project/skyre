@@ -6,14 +6,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140b14f60_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b14f60_v3 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140b14f60_v3) == 0xA, "Struct_140b14f60_v3 layout");
-}
+// hkbProxyModifier in sub_140b14f60: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkbProxyModifier_ctor_14a30(void* a, void* b);  // 140b14a30
@@ -21,7 +14,7 @@ extern "C" void* hkbProxyModifier_ctor_14a30(void* a, void* b);  // 140b14a30
 extern "C" void* sub_140b14f60(hkbProxyModifier* a1) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    Struct_140b14f60_v3* v3 = (Struct_140b14f60_v3*)obj->blockAlloc(0x120);
-    v3->unk08 = 0x120;
+    hkbProxyModifier* v3 = (hkbProxyModifier*)obj->blockAlloc(0x120);
+    v3->memSizeAndFlags = 0x120;
     return hkbProxyModifier_ctor_14a30(v3, a1);
 }

@@ -1,15 +1,9 @@
 // name: BSTEventSource::RemoveEventSink  // src: GUESS (confidence: high) (under the source's lock removes the sink from both lists, or notes it for later removal while notifying)
 #include "types/Struct_1401c81a0.h"
+#include "types/BSTEventSource.h"
 #include <windows.h>
 #include <intrin.h>
 
-namespace {
-// Struct_14063e1e0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is BSTEventSource, field names from there)
-struct Struct_14063e1e0_self {
-    void* sinks;  // 00
-};
-static_assert(sizeof(Struct_14063e1e0_self) == 0x8, "Struct_14063e1e0_self layout");
-}
 
 // Opaque_14063e1e0_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14063e1e0_entry;
@@ -43,7 +37,7 @@ struct LockRelease {
 
 // Removes a pointer entry from the three owned arrays, under the lock at self+0x48.
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_14063e1e0(Struct_14063e1e0_self* selfPtr /* src: GUESS (medium) */, Opaque_14063e1e0_entry* entry /* src: GUESS (medium) */) {
+extern "C" void sub_14063e1e0(BSTEventSource* selfPtr /* src: GUESS (medium) */, Opaque_14063e1e0_entry* entry /* src: GUESS (medium) */) {
     Struct_1401c81a0* const self_ = (Struct_1401c81a0*)selfPtr;
     char* self = (char*)selfPtr;
     if (!entry) return;

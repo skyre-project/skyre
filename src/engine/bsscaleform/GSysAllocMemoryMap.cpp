@@ -13,8 +13,6 @@
 #include <intrin.h>
 #include <stddef.h>
 // sub_141184dd0: init object (vtable, source ptr, fields), call virtual slot 0 on a2, compute highest-set-byte bit index, store size; returns a1.
-namespace {
-}
 extern "C" char DAT_141a9cda8[];
 extern "C" unsigned char DAT_141ab7ad0[];
 extern "C" long long GSysAllocMemoryMap_allocMem_85a70(Struct_1411855b0* a1, unsigned long long a2, unsigned long long a3);  // 141185a70
@@ -152,14 +150,6 @@ __forceinline size_t FindPage(const unsigned int* bits, size_t page, bool isUsed
     _BitScanForward(&bit, wanted);
     return index * kBitsPerWord + bit;
 }
-}
-namespace {
-// Struct_141185b20_self: a record only this function uses, as far as it is known; src: SHAPE (used as GSysAllocMemoryMap by the code it comes from or goes to, field names from there)
-struct Struct_141185b20_self {
-    unsigned char _pad_0[0x338];
-    long long NumSegments;  // 338
-};
-static_assert(sizeof(Struct_141185b20_self) == 0x340, "Struct_141185b20_self layout");
 }
 namespace {
 // Struct_141185b80_self_a_e20: an element of the array at 20, the fields this code uses; src: SHAPE (class not known)
@@ -450,7 +440,7 @@ char* GSysAllocMemoryMap::allocMem_1411855b0(size_t segmentIndex, size_t size, s
 // entries (from +0x38, key = first qword) whose key is >= size.
 long long GSysAllocMemoryMap::GSysAllocMemoryMap_FindAllocatorSizeClassIndex(size_t size /* src: GUESS (medium) */) {
     SKD_FN(141185b20);
-    Struct_141185b20_self* self = (Struct_141185b20_self*)this;
+    GSysAllocMemoryMap* self = this;
     long long entryCount = self->NumSegments;  // src: GUESS (high)
     s64 first = 0;  // src: GUESS (high) lower-bound search start
     while (entryCount > 0) {

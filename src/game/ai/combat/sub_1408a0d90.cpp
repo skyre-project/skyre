@@ -2,6 +2,7 @@
 // Updates TLS +0x6a0 context state and calls vfunc +0x530(ref, 1) on the resolved reference.
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
+#include "types/CombatController.h"
 #include <stdint.h>
 #include <intrin.h>
 
@@ -34,18 +35,7 @@ struct Struct_1408a0d90_ctxSlot {
 static_assert(sizeof(Struct_1408a0d90_ctxSlot) == 0x8, "Struct_1408a0d90_ctxSlot layout");
 }
 
-namespace {
-// Struct_1408a0d90_infoArg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408a0d90_infoArg {
-    unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
-    unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
-    unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
-};
-static_assert(sizeof(Struct_1408a0d90_infoArg) == 0xD8, "Struct_1408a0d90_infoArg layout");
-}
+// CombatController in sub_1408a0d90: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1408a0d90_tlsCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -92,15 +82,15 @@ extern "C" void sub_1408a0d90() {
     char** tlsBlock = reinterpret_cast<char**>(__readgsqword(0x58));  // src: GUESS (medium)
     Struct_1408a0d90_ctxSlot* ctxSlot = (Struct_1408a0d90_ctxSlot*)(tlsBlock[_tls_index] + 0x6A0);  // src: GUESS (medium)
     Struct_1408a0d90_tlsCtx* tlsCtx = ctxSlot->unk00;  // src: GUESS (medium)
-    Struct_1408a0d90_infoArg* ctxInfo = (Struct_1408a0d90_infoArg*)*reinterpret_cast<char**>((char*)(tlsCtx->unk158)->unk20);  // src: GUESS (medium)
+    CombatController* ctxInfo = (CombatController*)*reinterpret_cast<char**>((char*)(tlsCtx->unk158)->unk20);  // src: GUESS (medium)
 
     char* refPtr;  // src: GUESS (medium)
     unsigned int handle;  // src: GUESS (high)
-    if (ctxInfo->unkC8 != 0) {
-        refPtr = (char*)ctxInfo->unkD0;
+    if (ctxInfo->cacheCount != 0) {
+        refPtr = (char*)ctxInfo->cachedAttacker;
         handle = 0;
     } else {
-        handle = ctxInfo->unk28;
+        handle = ctxInfo->attackerHandle;
         refPtr = nullptr;
     }
 
@@ -131,7 +121,7 @@ extern "C" void sub_1408a0d90() {
     }
     char* targetObj = (char*)targetSlot->unk00;  // src: GUESS (medium)
     if (targetObj && (targetObj[0x94] & 1) != 0) {
-        Struct_1408a0d90_infoArg* infoArg = (Struct_1408a0d90_infoArg*)*reinterpret_cast<char**>((char*)(tlsCtx->unk158)->unk20);  // src: GUESS (medium)
+        CombatController* infoArg = (CombatController*)*reinterpret_cast<char**>((char*)(tlsCtx->unk158)->unk20);  // src: GUESS (medium)
         CombatController_ForceStance(infoArg, 1);
     }
 

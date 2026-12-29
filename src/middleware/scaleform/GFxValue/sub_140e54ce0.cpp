@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Style-sheet/object-slot setup: validates a1 via sub_140d0c840(a1,0x1F), then either re-tags a1+8 or builds a refcounted helper object and dispatches through sub_140d41870.
 #include "types/GMemoryHeap.h"
+#include "types/GASFnCall.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -15,20 +16,7 @@ struct Struct_140e54ce0_v15 {
 static_assert(sizeof(Struct_140e54ce0_v15) == 0x18, "Struct_140e54ce0_v15 layout");
 }
 
-namespace {
-// Struct_140e54ce0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASFnCall at the same offsets
-struct Struct_140e54ce0_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;                        // 08
-    unsigned long long ThisPtr;           // 10
-    unsigned char _pad_18[0x18];
-    void* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140e54ce0_a1) == 0x40, "Struct_140e54ce0_a1 layout");
-}
+// GASFnCall in sub_140e54ce0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140e54ce0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -59,14 +47,14 @@ extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3f960[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" char sub_140e54ce0(Struct_140e54ce0_a1* object /* src: GUESS (low) */) {
+extern "C" char sub_140e54ce0(GASFnCall* object /* src: GUESS (low) */) {
     unsigned long long unk10 = 0;
     Struct_140e54ce0_v15* v15 = 0;
     if (!GASFnCall_CheckThisPtr((void**)object, 0x1F)) {
         reinterpret_cast<void (*)(char*, char*, int, int)>(GASFnCall_ThisPtrError)((char*)object, str_StyleSheet, 0, 0);
         return unk10;
     }
-    unk10 = object->ThisPtr;
+    unk10 = (unsigned long long)object->ThisPtr;
     char* pobj = unk10 ? (char*)(unk10 - 0x20) : 0;
     if (!pobj)
         return unk10;

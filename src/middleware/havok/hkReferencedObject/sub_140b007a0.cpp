@@ -2,15 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b007a0: append a tagged record to arrays at this+0x20/+0x50/+0x60 and this->[0x78]->[0x30], then tail-call sub_140adc0c0.
 #include "global_names.h"  // global names
+#include "types/hkbBehaviorGraphStringData.h"
 
-namespace {
-// Struct_140b007a0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b007a0_v9 {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b007a0_v9) == 0x38, "Struct_140b007a0_v9 layout");
-}
+// hkbBehaviorGraphStringData in sub_140b007a0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140b007a0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,7 +22,7 @@ struct Struct_140b007a0_a1 {
     unsigned char wordMinVariableValues[0x10];          // 50  src: SHAPE (embedded object: address only)
     unsigned char wordMaxVariableValues[0x10];          // 60  src: SHAPE (embedded object: address only)
     char* variableInitialValues;                        // 70
-    Struct_140b007a0_v9* stringData;         // 78
+    hkbBehaviorGraphStringData* stringData;         // 78
 };
 static_assert(sizeof(Struct_140b007a0_a1) == 0x80, "Struct_140b007a0_a1 layout");
 }
@@ -63,8 +57,8 @@ extern "C" unsigned int sub_140b007a0(Struct_140b007a0_a1* self, Opaque_140b007a
     unsigned long long v14;
     *(volatile unsigned char*)&unk04 = 5;
     hkStringPtr_ctor_a76e0(&v14, a2, name, object);
-    Struct_140b007a0_v9* unk78 = self->stringData;
-    ArrData* A = (ArrData*)&unk78->unk30;
+    hkbBehaviorGraphStringData* unk78 = self->stringData;
+    ArrData* A = (ArrData*)&unk78->variableNames;
     if (A->count == (A->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, A, 8);
     char* newName = (char*)&((unsigned long long*)A->data)[A->count];

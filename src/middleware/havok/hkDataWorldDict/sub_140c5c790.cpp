@@ -5,6 +5,7 @@
 // records (+0x40, count +0x48) are searched backwards and the hit re-keyed. Retail writes record[-1] when
 // nothing matches; kept.
 #include "types/hkDataWorldDict.h"
+#include "types/hkDataWorldDict__ObjectTracker.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -40,16 +41,7 @@ struct Struct_140c5c790_unk40_el {
 static_assert(sizeof(Struct_140c5c790_unk40_el) == 0x28, "Struct_140c5c790_unk40_el layout");
 }
 
-namespace {
-// Struct_140c5c790_tracker: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkDataWorldDict::ObjectTracker, field names from there)
-struct Struct_140c5c790_tracker {
-    unsigned char _pad_0[0x20];
-    char* subclasses;  // 20
-    unsigned char _pad_28[0x80];
-    char* arraysFromClass;  // A8
-};
-static_assert(sizeof(Struct_140c5c790_tracker) == 0xB0, "Struct_140c5c790_tracker layout");
-}
+// hkDataWorldDict::ObjectTracker in sub_140c5c790: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140c5c790_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -148,14 +140,14 @@ extern "C" void sub_140c5c790(hkDataWorldDict* self, char** classRef, char* oldM
         }
     }
 
-    Struct_140c5c790_tracker* tracker = (Struct_140c5c790_tracker*)self->tracker;
+    hkDataWorldDict__ObjectTracker* tracker = (hkDataWorldDict__ObjectTracker*)self->tracker;
     PtrArray arrays;  // rbp-0x40
     arrays.data = 0;
     arrays.size = 0;
     arrays.cap = 0x80000000;
     int idx = sub_140c60ae0(&tracker->arraysFromClass, klass);
     while (idx != -1) {
-        char* tbl = tracker->arraysFromClass;
+        char* tbl = (char*)tracker->arraysFromClass;
         long long o = (long long)idx * 0x10;
         if (arrays.size == (arrays.cap & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, &arrays, 8);
@@ -165,11 +157,11 @@ extern "C" void sub_140c5c790(hkDataWorldDict* self, char** classRef, char* oldM
     }
     idx = hkSerializeMultiMap_getFirstIndex_60ad0(&tracker->subclasses, klass);
     if (idx != -1) {
-        char* tbl = tracker->subclasses;
+        char* tbl = (char*)tracker->subclasses;
         do {
             long long o = (long long)idx * 0x10;
             hkDataWorldDict_ObjectTracker_getTrackedStructArrays((char*)tracker, *(void**)(tbl + o), 1, &arrays);
-            tbl = tracker->subclasses;
+            tbl = (char*)tracker->subclasses;
             idx = ((Struct_140c5c790_tbl*)((char*)tbl + o))->unk08;
         } while (idx != -1);
     }

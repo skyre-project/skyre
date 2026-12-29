@@ -610,14 +610,7 @@ __forceinline SubArray2::~SubArray2() noexcept {
 }
 // Opaque_140697b20_childArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140697b20_childArray;
-namespace {
-// Struct_140697b20_childRef: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of NiAVObject, field names from there)
-struct Struct_140697b20_childRef {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4
-};
-static_assert(sizeof(Struct_140697b20_childRef) == 0xF8, "Struct_140697b20_childRef layout");
-}
+// NiAVObject in sub_140697b20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140697b20_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140697b20_owner {
@@ -2096,7 +2089,7 @@ long long Actor::IsSkinnedToLimb(unsigned int mode /* src: GUESS (low) */, NiNod
     BGSBodyPartData* cachedRef;  // src: GUESS (low)
     TESRace* extraRef;  // src: GUESS (low)
     Opaque_140697b20_childArray* childArray;  // src: GUESS (medium)
-    Struct_140697b20_childRef* childRef;  // src: GUESS (medium)
+    NiAVObject* childRef;  // src: GUESS (medium)
     unsigned int childIndex;  // src: GUESS (high)
 
     // Resolve the base ref, then pick a cached handle (global, or ref+0x1F8 fallback).
@@ -2126,7 +2119,7 @@ body:
     if (owner->unk122) {
         do {
             childArray = (Opaque_140697b20_childArray*)owner->unk118;
-            childRef = (Struct_140697b20_childRef*)((char**)childArray)[childIndex];
+            childRef = (NiAVObject*)((char**)childArray)[childIndex];
             if (childRef && NiAVObject_HasSkinInstanceRecursive((long long*)childRef) && Actor_IsSkinnedToLimb(this, (char*)childRef, outList)) {
                 if (!mode)
                     childRef->flags &= ~1u;

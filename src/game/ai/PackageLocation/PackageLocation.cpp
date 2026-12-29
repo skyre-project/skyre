@@ -59,14 +59,7 @@ struct Struct_1404a44f0_ptr {
 static_assert(sizeof(Struct_1404a44f0_ptr) == 0x41, "Struct_1404a44f0_ptr layout");
 }
 
-namespace {
-// Struct_1404a44f0_space: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404a44f0_space {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_1404a44f0_space) == 0x1B, "Struct_1404a44f0_space layout");
-}
+// TESWorldSpace in sub_1404a44f0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 // Opaque_1404a3f00_a: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404a3f00_a;
@@ -726,13 +719,13 @@ unsigned int PackageLocation::IsRefAtLocation(char** params /* src: GUESS (low) 
                 pt.x = (*(float*)&NiPoint3_ZERO);
                 pt.y = g_HighProcessData_ctor_float;
                 pt.z = g_HighProcessData_ctor_float_2;
-                Struct_1404a44f0_space* space = nullptr;
+                TESWorldSpace* space = nullptr;
                 char* ref = params[0];
                 bool ok = ((TESObjectREFR*)ref)->GetEditorLocation2((unsigned int*)&pos, (unsigned int*)&pt, (void**)&space, nullptr);
                 if (!ok || !space) {
                     break;
                 }
-                if (space->unk1A == 0x3C) {
+                if (space->formType == 0x3C) {
                     cell = (char*)space;
                 } else {
                     world = (TESWorldSpace*)space;

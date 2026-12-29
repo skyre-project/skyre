@@ -1,15 +1,9 @@
+#include "bs_bnet_operation.h"
 // name: bnet::MakeOperation_AndQueueCallback_1412db1b0  // src: GUESS (confidence: medium) (makes an operation proxy with the error number, stores number and id in the callback and queues it for calling)
 // sub_1412db1b0: runs the base init sub_1412ed530, stamps the record a3->obj (+0x90/+0x78), moves the
 // (obj, completion fn) pair out of a3, hands it to sub_1412dd9e0 and then invokes the completion fn; returns a1.
 
-namespace {
-// Struct_1412db1b0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperationProxy, field names from there)
-struct Struct_1412db1b0_a1 {
-    unsigned char _pad_0[0x8];
-    long long operation;  // 08
-};
-static_assert(sizeof(Struct_1412db1b0_a1) == 0x10, "Struct_1412db1b0_a1 layout");
-}
+// AsyncOperationProxy in sub_1412db1b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 struct Proxy;
 extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530
 extern "C" long long* bnet_GetCallbackQueue(long long* out);  // 14133f250
@@ -22,7 +16,7 @@ struct Rec {
 };
 }
 
-extern "C" char* sub_1412db1b0(Struct_1412db1b0_a1* self /* src: GUESS (medium) */, long long a2, long long* a3) {
+extern "C" char* sub_1412db1b0(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long a2, long long* a3) {
     volatile int st;
     try {
         st = 0;

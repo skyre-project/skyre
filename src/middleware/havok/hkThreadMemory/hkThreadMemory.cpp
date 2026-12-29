@@ -48,14 +48,6 @@ struct Struct_1410e0de0_self_b {
 };
 }
 namespace {
-// Struct_1410e0de0_self_2: the part of an object this function uses; src: SHAPE (a view, used as hkThreadMemory by the code it comes from or goes to, field names from there)
-struct Struct_1410e0de0_self_2 {
-    unsigned char _pad_0[0x8];
-    void* memory;  // 08
-};
-static_assert(sizeof(Struct_1410e0de0_self_2) == 0x10, "Struct_1410e0de0_self_2 layout");
-}
-namespace {
 // Struct_1410e0de0_self_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e0de0_self_el {
     unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
@@ -106,16 +98,6 @@ struct Struct_1410e0e60_self_b {
     unsigned char _pad_0[0x16C];
     signed char unk16C;  // 16C
 };
-}
-namespace {
-// Struct_1410e0e60_self_2: the part of an object this function uses; src: SHAPE (a view, used as hkThreadMemory by the code it comes from or goes to, field names from there)
-struct Struct_1410e0e60_self_2 {
-    unsigned char _pad_0[0x8];
-    void* memory;                        // 08
-    int maxNumElemsOnFreeList;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1410e0e60_self_2) == 0x18, "Struct_1410e0e60_self_2 layout");
 }
 namespace {
 // Struct_1410e0e60_self_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -258,7 +240,7 @@ void* hkThreadMemory::blockAlloc_1410e0de0(int size /* src: GUESS (high) */) {
     SKD_FN(1410e0de0);
     Struct_1410e0de0_self_el* self = (Struct_1410e0de0_self_el*)this;
     if (size > 0x2000) {
-        void** parent = (void**)(((Struct_1410e0de0_self_2*)self)->memory);  // src: GUESS (medium) parent allocator per header comment
+        void** parent = (void**)(((hkThreadMemory*)self)->memory);  // src: GUESS (medium) parent allocator per header comment
         return ((hkMemoryAllocator*)parent)->blockAlloc(size);
     }
     int row;  // src: GUESS (medium) free-list row index
@@ -284,7 +266,7 @@ void hkThreadMemory::blockFree_1410e0e60(HkThreadFreeListNode* block /* src: GUE
     if (!block)
         return;
     if (size > 0x2000) {
-        void** parent = (void**)(((Struct_1410e0e60_self_2*)self)->memory);  // src: GUESS (medium)
+        void** parent = (void**)(((hkThreadMemory*)self)->memory);  // src: GUESS (medium)
         ((hkMemoryAllocator*)parent)->blockFree((void*)block, size);
         return;
     }
@@ -294,7 +276,7 @@ void hkThreadMemory::blockFree_1410e0e60(HkThreadFreeListNode* block /* src: GUE
     else
         row = ((Struct_1410e0e60_self_b*)((char*)self + ((long long)(size + 0xf) >> 4)))->unk16C;
     // Row already at its cap: hand the block to the trimming path instead of pushing it.
-    if (self[((long long)row + 2)].unk00 >= (((Struct_1410e0e60_self_2*)self)->maxNumElemsOnFreeList)) {
+    if (self[((long long)row + 2)].unk00 >= (((hkThreadMemory*)self)->maxNumElemsOnFreeList)) {
         hkThreadMemory_onRowFull((char*)self, row, (void**)block);
         return;
     }

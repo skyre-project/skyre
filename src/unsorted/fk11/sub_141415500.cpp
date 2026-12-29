@@ -2,6 +2,7 @@
 // sub_141415500: unescapes a string from a2, populates a record at a1+0x23028+0x878, and invokes virtual methods +0x28 and +0x30 on a1.
 #include <stdint.h>
 #include <stddef.h>
+#include "bnet_request.h"
 
 namespace {
 // Struct_141415500_dst_3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -60,16 +61,7 @@ struct Struct_141415500_dst_s2 {
 static_assert(sizeof(Struct_141415500_dst_s2) == 0x10, "Struct_141415500_dst_s2 layout");
 }
 
-namespace {
-// Struct_141415500_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_141415500_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141415500_a2) == 0x18, "Struct_141415500_a2 layout");
-}
+// HttpResponse in sub_141415500: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_141415500_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -141,7 +133,7 @@ struct TempRecord {
 
 }  // namespace
 
-extern "C" __int64 sub_141415500(Struct_141415500_a1* client /* src: GUESS (medium) */, Struct_141415500_a2* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_141415500(Struct_141415500_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span[3];
     Struct_141415500_s* s = (Struct_141415500_s*)bnet_HttpResponse_GetErrorMessage((char*)reply, span);
 

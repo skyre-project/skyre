@@ -10,15 +10,9 @@
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkbCompiledExpressionSet.h"
 
-namespace {
-// Struct_140b00f90_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b00f90_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140b00f90_mem) == 0xA, "Struct_140b00f90_mem layout");
-}
+// hkbCompiledExpressionSet in sub_140b00f90: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140b00f90_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -83,8 +77,8 @@ extern "C" void sub_140b00f90(hkbExpressionCondition* a1, hkbContext* context /*
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* memSys = tls->heap;
-    Struct_140b00f90_mem* mem = (Struct_140b00f90_mem*)memSys->blockAlloc(0x38);
-    mem->unk08 = 0x38;
+    hkbCompiledExpressionSet* mem = (hkbCompiledExpressionSet*)memSys->blockAlloc(0x38);
+    mem->memSizeAndFlags = 0x38;
     RefObj* newObj = hkbCompiledExpressionSet_ctor(mem);
 
     RefObj* oldObj = (RefObj*)a1->compiledExpressionSet;

@@ -1,3 +1,4 @@
+#include "types/GFxMovieRoot.h"
 // name: GFxSprite::IncrementFrameAndCheckForLoop  // src: GUESS (confidence: medium) (goes to the next frame, or to the first one after the last)
 // Decrements/clamps the index at +0x14C against a virtual count from +0x110; flags and dispatches when exhausted.
 
@@ -10,15 +11,7 @@ struct Struct_140d62e30_unk00 {
 static_assert(sizeof(Struct_140d62e30_unk00) == 0x298, "Struct_140d62e30_unk00 layout");
 }
 
-namespace {
-// Struct_140d62e30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d62e30_p {
-    unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
-    unsigned char _pad_25E4[0x4];
-};
-static_assert(sizeof(Struct_140d62e30_p) == 0x25E8, "Struct_140d62e30_p layout");
-}
+// GFxMovieRoot in sub_140d62e30: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d62e30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -27,7 +20,7 @@ struct Struct_140d62e30_a1 {
     Struct_140d62e30_unk00* __vftable;  // 00
     unsigned char _pad_8[0x108];
     void* pDef;                       // 110
-    Struct_140d62e30_p* pRoot;         // 118
+    GFxMovieRoot* pRoot;         // 118
     unsigned char _pad_120[0x8];
     unsigned char unk128[0x24];         // 128  src: SHAPE (embedded object: address only)
     unsigned int CurrentFrame;                // 14C
@@ -73,8 +66,8 @@ extern "C" long long sub_140d62e30(Struct_140d62e30_a1* a1) {
                 return (*(long long (**)(void*, unsigned int))(a1->__vftable)->unk290)(a1, 1);
             }
             GFxDisplayList_MarkAllEntriesForRemoval(&a1->unk128, 0);
-            Struct_140d62e30_p* p = a1->pRoot;
-            p->unk25E0 |= 0x400;
+            GFxMovieRoot* p = a1->pRoot;
+            p->Flags |= 0x400;
             return (long long)p;
         }
         return result;

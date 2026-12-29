@@ -353,14 +353,7 @@ struct Struct_1402b3380_shaderProp {
 static_assert(sizeof(Struct_1402b3380_shaderProp) == 0x10C, "Struct_1402b3380_shaderProp layout");
 }
 
-namespace {
-// Struct_1402a9170_cur40: a record only this function uses, as far as it is known; src: SHAPE (used as LandTextureLayerData by the code it comes from or goes to, field names from there)
-struct Struct_1402a9170_cur40 {
-    unsigned char _pad_0[0x49C0];
-    float baseHeight;  // 49C0
-};
-static_assert(sizeof(Struct_1402a9170_cur40) == 0x49C4, "Struct_1402a9170_cur40 layout");
-}
+// LandTextureLayerData in sub_1402a9170: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1402aec40_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -452,14 +445,7 @@ struct Struct_1402b3380_descSharedSlot {
 static_assert(sizeof(Struct_1402b3380_descSharedSlot) == 0x8, "Struct_1402b3380_descSharedSlot layout");
 }
 
-namespace {
-// Struct_1402b3380_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402b3380_entry {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_1402b3380_entry) == 0x28, "Struct_1402b3380_entry layout");
-}
+// TESLandTexture in sub_1402b3380: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1402ad340_quad: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1054,7 +1040,7 @@ bool TESObjectLAND::Load(TESFile* mod) {
 
                 for (int q = 0; q < 4; ++q) {
                     for (int j = 0; j < 289; ++j) {
-                        Struct_1402a9170_cur40* cur40 = ((Struct_1402a9170_cur40*)this->loadedData);
+                        LandTextureLayerData* cur40 = ((LandTextureLayerData*)this->loadedData);
                         float* cell = &((float(*)[289])(((Struct_1402a9170_cur40_2*)cur40)->unk20))[q][j];
                         *cell -= cur40->baseHeight;
                     }
@@ -2246,9 +2232,9 @@ unsigned char TESObjectLAND::InitLandscape() {
             }
             BSShaderProperty_SetMaterial(shaderProp, descriptor, true);
 
-            Struct_1402b3380_entry* entry = (Struct_1402b3380_entry*)((Struct_1402b3380_loadedData*)((char*)this->loadedData + slotOff))->unk4890;  // src: GUESS (medium)
+            TESLandTexture* entry = (TESLandTexture*)((Struct_1402b3380_loadedData*)((char*)this->loadedData + slotOff))->unk4890;  // src: GUESS (medium)
             BGSTextureSet* texSet;  // src: GUESS (medium)
-            if (entry && (texSet = (BGSTextureSet*)entry->unk20) != 0) {
+            if (entry && (texSet = (BGSTextureSet*)entry->textureSet) != 0) {
                 unsigned char flagA = TESLandTexture_HasShaderTextureIndex((char*)entry);  // src: GUESS (low)
                 unsigned char flagB = TESLandTexture_GetSpecularExponent((char*)entry);  // src: GUESS (low)
                 char* tex = BGSTextureSet_GetAsShaderTextureSet(texSet);
@@ -2259,9 +2245,9 @@ unsigned char TESObjectLAND::InitLandscape() {
                 BSShaderProperty_SetTextureSlot(shaderProp, 0, tex, kFloat_30, 0);
             }
             for (int i = 1; i < 7; ++i) {
-                Struct_1402b3380_entry* entry2 = (Struct_1402b3380_entry*)*(char**)(texOff + (char*)this->loadedData);  // src: GUESS (medium)
+                TESLandTexture* entry2 = (TESLandTexture*)*(char**)(texOff + (char*)this->loadedData);  // src: GUESS (medium)
                 if (entry2) {
-                    BGSTextureSet* texSet2 = (BGSTextureSet*)entry2->unk20;  // src: GUESS (medium)
+                    BGSTextureSet* texSet2 = (BGSTextureSet*)entry2->textureSet;  // src: GUESS (medium)
                     if (texSet2) {
                         unsigned char flagC = TESLandTexture_HasShaderTextureIndex((char*)entry2);  // src: GUESS (low)
                         unsigned char flagD = TESLandTexture_GetSpecularExponent((char*)entry2);  // src: GUESS (low)

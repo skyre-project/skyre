@@ -122,14 +122,6 @@ struct Struct_1414b7160_elem {
 static_assert(sizeof(Struct_1414b7160_elem) == 0x10, "Struct_1414b7160_elem layout");
 }
 
-namespace {
-// Struct_1414b8dd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414b8dd0_self {
-    unsigned char _pad_0[0x9300];
-    unsigned char stacksToResumeOverflow[0x8];  // 9300  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSScript::Internal::VirtualMachine::pStacksToResumeOverflow)
-};
-static_assert(sizeof(Struct_1414b8dd0_self) == 0x9308, "Struct_1414b8dd0_self layout");
-}
 
 namespace {
 // Struct_1414b4460_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -4376,7 +4368,7 @@ unsigned int BSScript__Internal__VirtualMachine::ReleaseHandleAndRelookup(int lo
     SKD_FN(1414b8dd0);
     // `this` is the BSScript__IVMSaveLoadInterface sub-object at +0x18 (retail: BSScript__Internal__VirtualMachine's vtable for BSScript__IVMSaveLoadInterface, slot 0xf); the object is `outer`
     BSScript__Internal__VirtualMachine* outer = reinterpret_cast<BSScript__Internal__VirtualMachine*>(reinterpret_cast<char*>(this) - 0x18);
-    Struct_1414b8dd0_self* self /* src: GUESS (medium) */ = (Struct_1414b8dd0_self*)this;
+    BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */ = this;
     int keyCopy = lookupKey;  // src: GUESS (low) -- passed by address to sub_1414c9f60
     volatile long* lock = (volatile long*)&self->stacksToResumeOverflow;  // src: GUESS (medium) -- spin lock at +0x9300
     BSRecursiveLock_Lock((unsigned*)&self->stacksToResumeOverflow, 0);

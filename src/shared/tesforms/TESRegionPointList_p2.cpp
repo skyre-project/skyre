@@ -94,8 +94,6 @@ struct Struct_140259d60_newNode {
 };
 static_assert(sizeof(Struct_140259d60_newNode) == 0x10, "Struct_140259d60_newNode layout");
 }
-namespace {
-}
 extern "C" float TESRegionPoint_GetDistanceSquared(const void* p, const void* q);  // 1402595a0
 extern "C" char TESRegionPoint_LineSegmentsIntersect(void* a, void* b, void* c, void* d);  // 140259680
 extern "C" void* BSSimpleList_TESRegionPoint_RemoveAll(Struct_140259d60* a1, long long (*a2)(void*, long long), long long a3);  // 14025b490
@@ -139,8 +137,6 @@ static_assert(sizeof(Struct_14025aa30_node_2) == 0x30, "Struct_14025aa30_node_2 
 // Opaque_14025aa30_existingNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14025aa30_existingNode;
 namespace {
-}
-namespace {
 // Struct_14025aa30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14025aa30_node {
     void* unk00;                        // 00
@@ -161,8 +157,6 @@ extern "C" char TESRegionPointList_Add(void* self, void* p, float z);  // 140259
 // Opaque_14025ac10_query: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14025ac10_query;
 // sub_14025ad80 -- point-in-polygon test on a circular linked list of float2 pointers with cached bounding box (lazy min/max)
-namespace {
-}
 extern "C" float TESRegionPoint_XIntercept(void* a, void* b, float y);  // 140259640
 extern "C" void* NiPoint2_ctor(void* self);  // 140259190
 extern "C" bool NiPoint2_IsNearlyEqual(const void* a1, const void* a2);  // 1402592a0
@@ -199,8 +193,6 @@ struct PolyNode {
 
 }
 // sub_14025b1d0: scan linked list at a1 (next at +8), return node whose sub_1402595a0(node,a2) is minimal (node != a2), or null.
-namespace {
-}
 // sub_14025b250: validates args and walks the ring at a1 (count >= 3), returning 1 if sub_140259680 matches any pair.
 // sub_140259680 is SegmentsIntersect2D; the walk tests each adjacent pair of ring entries against it.
 // Opaque_14025b250_ctxA: an object the code only passes on; src: SHAPE (class not known)
@@ -209,8 +201,6 @@ struct Opaque_14025b250_ctxA;
 struct Opaque_14025b250_ctxB;
 // Opaque_14025b250_curForm: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14025b250_curForm;
-namespace {
-}
 namespace {
 // Struct_14025b250_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14025b250_cur {
@@ -246,15 +236,6 @@ struct Container {
 
 }
 namespace {
-// Struct_14025a5f0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as TESRegionPointList by the code it comes from or goes to, field names from there)
-struct Struct_14025a5f0_a1 {
-    unsigned char _pad_0[0x28];
-    float maxY;  // 28
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_14025a5f0_a1) == 0x30, "Struct_14025a5f0_a1 layout");
-}
-namespace {
 struct Item_14025a5f0 {
     int32_t pad0;
     float val;
@@ -273,17 +254,6 @@ struct Struct_14025acb0_cur {
     char* unk08;                        // 08
 };
 static_assert(sizeof(Struct_14025acb0_cur) == 0x10, "Struct_14025acb0_cur layout");
-}
-namespace {
-// Struct_14025acb0_list: a record only this function uses, as far as it is known; src: SHAPE (used as TESRegionPointList by the code it comes from or goes to, field names from there)
-struct Struct_14025acb0_list {
-    unsigned char _pad_0[0x8];
-    char* next;  // 08
-    unsigned char _pad_10[0x20];
-    unsigned int count;  // 30
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_14025acb0_list) == 0x38, "Struct_14025acb0_list layout");
 }
 namespace {
 // Struct_14025acb0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1114,7 +1084,7 @@ float TESRegionPointList::GetMinY() {
 // sub_14025a5f0: returns cached max float at +0x28 or computes max of +0x4 over linked list at +0x0
 float TESRegionPointList::GetMaxY() {
     SKD_FN(14025a5f0);
-    Struct_14025a5f0_a1* maxHolder = (Struct_14025a5f0_a1*)this;
+    TESRegionPointList* maxHolder = this;
     unsigned bits = 0xFF7FFFFFu;
     float minVal = *(float*)&bits;
     float cached = maxHolder->maxY;
@@ -1138,7 +1108,7 @@ float TESRegionPointList::GetMaxY() {
 // Nested-list pair scan: calls sub_140259680 on node-pairs, returns 1 on first hit.
 char TESRegionPointList::SelfIntersects(char allowWrap /* src: GUESS (low) */) {
     SKD_FN(14025acb0);
-    Struct_14025acb0_list* list /* src: GUESS (medium) */ = (Struct_14025acb0_list*)this;
+    TESRegionPointList* list /* src: GUESS (medium) */ = this;
     if (list->count >= 4u) {
         Struct_14025acb0_node* node = (Struct_14025acb0_node*)list->next;  // src: GUESS (medium)
         char* prev = (char*)list;  // src: GUESS (medium)

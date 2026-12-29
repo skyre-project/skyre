@@ -15,18 +15,16 @@
 #include "types/Struct_140e67630.h"
 #include "types/Struct_140e654c0.h"
 #include "types/GFxMeshSet.h"
+#include "types/GFxMeshCache.h"
 #include <math.h>
 #include <string.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
-struct Struct_140e271e0_v31;
-}
-namespace {
 // Struct_140e271e0_unkA8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e271e0_unkA8 {
     unsigned char _pad_0[0x28];
-    Struct_140e271e0_v31* unk28;  // 28
+    GFxMeshCache* unk28;  // 28
 };
 static_assert(sizeof(Struct_140e271e0_unkA8) == 0x30, "Struct_140e271e0_unkA8 layout");
 }
@@ -42,14 +40,7 @@ struct Struct_140e271e0_unk00 {
 static_assert(sizeof(Struct_140e271e0_unk00) == 0xEC, "Struct_140e271e0_unk00 layout");
 }
 
-namespace {
-// Struct_140e271e0_v31: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxMeshCache, field names from there)
-struct Struct_140e271e0_v31 {
-    unsigned char _pad_0[0x10];
-    void* pHeap;  // 10
-};
-static_assert(sizeof(Struct_140e271e0_v31) == 0x18, "Struct_140e271e0_v31 layout");
-}
+// GFxMeshCache in sub_140e271e0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" GFxScale9GridInfo* GFxCharacter_CreateScale9Grid(char* a1, float a2);  // 140d31ec0
 extern "C" float sub_140d038a0(float* a1);
@@ -71,7 +62,7 @@ inline unsigned int bitsOf(float f) {
 extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool edgeAADisabled, GFxCharacter* inst) {
     GFxDisplayContext* parent = (GFxDisplayContext*)params->Context;
     Struct_140e654c0* unk68 = (Struct_140e654c0*)(void*)parent->pRenderConfig;
-    Struct_140e271e0_v31* unk28 = ((Struct_140e271e0_unkA8*)(void*)parent->pMeshCacheManager)->unk28;
+    GFxMeshCache* unk28 = ((Struct_140e271e0_unkA8*)(void*)parent->pMeshCacheManager)->unk28;
     unsigned char useEdgeAA;
     if ((*(unsigned char*)&unk68->unk24 & 0x10) && (unk68->unk2C & 0x100) &&
         ((unk68->unk2C & 0x200) || !(self->unk38 & 1)) && !edgeAADisabled &&

@@ -110,14 +110,6 @@ struct Struct_141003860_dst {
 };
 static_assert(sizeof(Struct_141003860_dst) == 0x38, "Struct_141003860_dst layout");
 }
-namespace {
-// Struct_141003860_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141003860_src {
-    unsigned char _pad_0[0x30];
-    long long tableCurve;  // 30  // src: FO4_PDB (confidence: medium) (BSPSysScaleModifier::spTableCurve)
-};
-static_assert(sizeof(Struct_141003860_src) == 0x38, "Struct_141003860_src layout");
-}
 struct MemoryManager;
 namespace {
 extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
@@ -294,11 +286,11 @@ BSPSysScaleModifier* BSPSysScaleModifier::DeletingDtor_141003d70(unsigned int sh
 // sub_141003860  name: BSPSysScaleModifier::CopyMembers  // src: FO4_PDB (BSPSysScaleModifier::CopyMembers, obj order: same position between paired neighbours, sim 0.92)
 long long BSPSysScaleModifier::CopyMembers_141003860(void* pkDest__p, NiCloningProcess* kCloning /* name src: FO4_PDB */) {
     SKD_FN(141003860);
-    Struct_141003860_src* src /* src: GUESS (medium) */ = (Struct_141003860_src*)this;
+    BSPSysScaleModifier* src /* src: GUESS (medium) */ = this;
     Struct_141003860_dst* pkDest /* name src: FO4_PDB */ = (Struct_141003860_dst*)pkDest__p;
     ((void (*)(NiPSysModifier* src, NiPSysModifier* dst, NiCloningProcess*))NiPSysModifier_CopyMembers)((NiPSysModifier*)src, (NiPSysModifier*)pkDest, kCloning);
     volatile long* oldCtrl = (volatile long*)pkDest->tableCurve;  // src: GUESS (medium)
-    long long ctrl = src->tableCurve;  // src: GUESS (medium)
+    long long ctrl = (long long)src->tableCurve;  // src: GUESS (medium)
     if (oldCtrl != (volatile long*)ctrl) {
         if (ctrl)
             _InterlockedIncrement((volatile long*)(ctrl + 8));

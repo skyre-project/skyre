@@ -1,16 +1,9 @@
 // name: bnet::Mods::ListContentRequest::StoreErrorMessage  // src: GUESS (confidence: medium) (JSON string handler: unescapes the error text and stores it with its place in the kept answer)
 // sub_14135ef90: JSON string-token handler.
 #include <stddef.h>
+#include "bnet_request.h"
 
-namespace {
-// Struct_14135ef90_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_14135ef90_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-};
-static_assert(sizeof(Struct_14135ef90_a2) == 0x14, "Struct_14135ef90_a2 layout");
-}
+// HttpResponse in sub_14135ef90: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14135ef90_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -54,7 +47,7 @@ extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long
 extern "C" int crt_memcpy_s_5f280(void* dest, size_t destSize, const void* src, size_t count);  // 14135f280
 extern "C" long long* bnet_HttpResponse_GetErrorMessage(char* self, long long* out);  // 1413e07b0
 
-extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, Struct_14135ef90_a2* a2) {
+extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, HttpResponse* a2) {
     char c1[8];
     long long tmp[3];
     SBuf u;

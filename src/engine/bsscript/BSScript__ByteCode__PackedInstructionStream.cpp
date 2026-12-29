@@ -43,18 +43,6 @@ struct Cursor {
 };
 }
 extern "C" long long BSScript_ByteCode_Argument_SkipBitStream(void*, unsigned int, unsigned int);  // 1414a28c0
-namespace {
-// Struct_1414a3410_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSScript::ByteCode::PackedInstructionStream at the same offsets
-struct Struct_1414a3410_stream {
-    unsigned int numInstructionBits;                      // 00
-    unsigned short jumpTargetBitCount;                    // 04
-    unsigned char ubLocalVariableBitCount;   // 06  // src: FO4_PDB (confidence: medium) (BSScript::ByteCode::PackedInstructionStream::ubLocalVariableBitCount)
-    unsigned char ubMemberVariableBitCount;  // 07  // src: FO4_PDB (confidence: medium) (BSScript::ByteCode::PackedInstructionStream::ubMemberVariableBitCount)
-    void* instructions;                             // 08
-};
-static_assert(sizeof(Struct_1414a3410_stream) == 0x10, "Struct_1414a3410_stream layout");
-}
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 // 140eb1100
 namespace {
@@ -82,15 +70,6 @@ struct Visitor {
 };
 }
 extern "C" unsigned char BSScript_ByteCode_Argument_ReadBitStream(Var* out, Cursor_1414a3410* cur, unsigned w1, unsigned w2);  // 1414a23a0
-namespace {
-// Struct_1414a3750_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414a3750_self {
-    unsigned int numInstructionBits;  // 00  // src: FO4_PDB (confidence: medium) (BSScript::ByteCode::PackedInstructionStream::uiNumInstructionBits)
-    unsigned char _pad_4[0x4];
-    void* instructions;  // 08  // src: FO4_PDB (confidence: high) (BSScript::ByteCode::PackedInstructionStream::pkInstructions)
-};
-static_assert(sizeof(Struct_1414a3750_self) == 0x10, "Struct_1414a3750_self layout");
-}
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out /* src: GUESS (low) */, const char* data /* src: GUESS (low) */, unsigned int bits /* src: GUESS (low) */);  // 140ce2510
 
 // sub_1414a3150  name: BSScript::ByteCode::PackedInstructionStream::~PackedInstructionStream  // src: LE_MAP (??1PackedInstructionStream@ByteCode@BSScript@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 10.5)
@@ -233,7 +212,7 @@ uint32_t BSScript__ByteCode__PackedInstructionStream::GetOffsetForInstructionNum
 // at +4 ran into the caller's frame and the immediate path handed the visitor a stale value.
 unsigned long long BSScript__ByteCode__PackedInstructionStream::ForEachInstruction(void* apFunctor__p) {
     SKD_FN(1414a3410);
-    Struct_1414a3410_stream* stream /* src: GUESS (medium) */ = (Struct_1414a3410_stream*)this;
+    BSScript__ByteCode__PackedInstructionStream* stream /* src: GUESS (medium) */ = this;
     Visitor* apFunctor /* name src: FO4_PDB */ = (Visitor*)apFunctor__p;
     uint64_t* data = (uint64_t*)stream->instructions;  // src: GUESS (medium) stream bit words start
     Cursor_1414a3410 cursor;  // src: GUESS (medium) read cursor handed to sub_1414a23a0
@@ -360,7 +339,7 @@ unsigned long long BSScript__ByteCode__PackedInstructionStream::ForEachInstructi
                         if (tmp.type - 1 <= 1)
                             BSFixedString_Release(&tmp.value);
                     } else {
-                        ok = BSScript_ByteCode_Argument_ReadBitStream(&var, &cursor, stream->ubLocalVariableBitCount, stream->ubMemberVariableBitCount);
+                        ok = BSScript_ByteCode_Argument_ReadBitStream(&var, &cursor, stream->localVariableBitCount, stream->memberVariableBitCount);
                         bitPos = cursor.bit;
                         words = cursor.p;
                     }
@@ -383,7 +362,7 @@ unsigned long long BSScript__ByteCode__PackedInstructionStream::ForEachInstructi
 // sub_1414a3750  name: BSScript::ByteCode::PackedInstructionStream::GetChecksum  // src: FO4_PDB (BSScript::ByteCode::PackedInstructionStream::GetChecksum, tufill sim 0.97)
 unsigned int BSScript__ByteCode__PackedInstructionStream::GetChecksum() {
     SKD_FN(1414a3750);
-    Struct_1414a3750_self* self /* src: GUESS (medium) */ = (Struct_1414a3750_self*)this;
+    BSScript__ByteCode__PackedInstructionStream* self /* src: GUESS (medium) */ = this;
     char* data = (char*)self->instructions;  // src: GUESS (medium)
     unsigned int crc = 0;  // src: GUESS (medium)
     if (!data || !self->numInstructionBits)

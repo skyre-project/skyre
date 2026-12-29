@@ -204,14 +204,7 @@ struct Struct_1401e3020_DAT_14219ded8 {
 static_assert(sizeof(Struct_1401e3020_DAT_14219ded8) == 0xDB0, "Struct_1401e3020_DAT_14219ded8 layout");
 }
 
-namespace {
-// Struct_1401e5b30_list: the part of an object this function uses; src: SHAPE (a view, passed to methods of TESFileArray, field names from there)
-struct Struct_1401e5b30_list {
-    unsigned char _pad_0[0x8];
-    int numElements;  // 08
-};
-static_assert(sizeof(Struct_1401e5b30_list) == 0xC, "Struct_1401e5b30_list layout");
-}
+// TESFileArray in sub_1401e5b30: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1401e6640_DAT_1421a36e0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -972,6 +965,7 @@ static_assert(sizeof(Struct_140973930_entries) == 0x18, "Struct_140973930_entrie
 }
 extern "C" char DAT_1420db9f8[];
 #include "types/_nested.h"
+#include "types/TESFileArray.h"
 #include "global_names.h"  // global names
 struct IOManager;
 struct PlayerCharacter;
@@ -1734,7 +1728,7 @@ void* TESForm::SetFile(TESFile* apFile /* name src: FO4_PDB */) {
             return result;
         }
     }
-    Struct_1401e5b30_list* list = (Struct_1401e5b30_list*)this->sourceFiles.array;  // src: GUESS (medium) -- source-file list when clearing
+    TESFileArray* list = (TESFileArray*)this->sourceFiles.array;  // src: GUESS (medium) -- source-file list when clearing
     result = apFile;
     if (list) {
         result = (TESFile*)TESFileArray_Remove((clib::BSTArray<void>*)list, ((char**)((char**)list)[0])[(unsigned)(list->numElements - 1)]);

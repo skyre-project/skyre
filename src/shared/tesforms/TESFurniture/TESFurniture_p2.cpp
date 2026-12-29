@@ -10,6 +10,7 @@
 #include "types/NiExtraData.h"
 #include "types/NiObject.h"
 #include "types/NiObjectNET.h"
+#include "types/NiNode.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -23,14 +24,7 @@ struct Struct_TESFurniture_entryPointDataArray_data_el {
 };
 }
 
-namespace {
-// Struct_14026f900_existing: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14026f900_existing {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-static_assert(sizeof(Struct_14026f900_existing) == 0xC, "Struct_14026f900_existing layout");
-}
+// NiNode in sub_14026f900: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14026f900_loadedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -444,9 +438,9 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
                                 Struct_14026f900_loadedRef* loadedRef = (Struct_14026f900_loadedRef*)loadedObj;  // src: GUESS (medium)
                                 if (!loadRc && loadedObj) {
                                     NiObject* holderSrc = loadedObj->Clone();  // src: GUESS (medium)
-                                    Struct_14026f900_existing* existing = (Struct_14026f900_existing*)vcall0(holderSrc, 0x18);  // src: GUESS (medium)
+                                    NiNode* existing = (NiNode*)vcall0(holderSrc, 0x18);  // src: GUESS (medium)
                                     if (existing) {
-                                        _InterlockedIncrement((volatile long*)&existing->unk08);
+                                        _InterlockedIncrement((volatile long*)&existing->_refCount);
                                         holder = (Struct_14026f900_holder*)existing;
                                     } else {
                                         Struct_14026f900_newNode* newNode = (Struct_14026f900_newNode*)MemoryManager_Allocate_0b9f0(0x128);  // src: GUESS (medium)

@@ -17,15 +17,6 @@ static_assert(sizeof(Struct_1408bc1b0_p) == 0x10, "Struct_1408bc1b0_p layout");
 // Opaque_1408bc1b0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408bc1b0_p;
 namespace {
-}
-namespace {
-// Struct_1408bc2d0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bc2d0_slot {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1408bc2d0_slot) == 0x8, "Struct_1408bc2d0_slot layout");
-}
-namespace {
 // Struct_1408bc2d0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bc2d0_oldRef {
     long unk00;  // 00
@@ -53,7 +44,7 @@ void** CombatBehaviorFollowPath::Construct_1408bc1b0(void* volatile* src) {
 // sub_1408bc2d0  name: CombatBehaviorFollowPath::LoadGame  // src: FO4_PDB (order: between 1408bc1b0 and 1408bc6b0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 66, here 75)
 void* CombatBehaviorFollowPath::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (low) */) {
     SKD_FN(1408bc2d0);
-    Struct_1408bc2d0_slot* slot /* src: GUESS (medium) */ = (Struct_1408bc2d0_slot*)this;
+    CombatBehaviorFollowPath* slot /* src: GUESS (medium) */ = this;
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_1408bc2d0_oldRef* oldRef = (Struct_1408bc2d0_oldRef*)slot->unk00;  // src: GUESS (medium)
     if (slot->unk00 != newRef) {

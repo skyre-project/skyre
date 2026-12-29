@@ -10,14 +10,7 @@
 #include "global_names.h"  // global names
 #include "types/hkpWorld.h"
 
-namespace {
-// Struct_140ba7e70_v9: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
-struct Struct_140ba7e70_v9 {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ba7e70_v9) == 0x158, "Struct_140ba7e70_v9 layout");
-}
+// hkpEntity in sub_140ba7e70: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140ba7ca0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -297,7 +290,7 @@ long long hkpGravityGun::gravityGunPush(void* a2__p, void* a3__p, void* a4) {
         result = (*(long long (**)(void*, void*))(*(char**)o + 0x80))(o, &v10);
         v7->collidable.broadPhaseHandle.objectQualityType = 6;
     } else {
-        Struct_140ba7e70_v9* v9 = (Struct_140ba7e70_v9*)this->pickBody(a2, a3, (char*)a4);
+        hkpEntity* v9 = (hkpEntity*)this->pickBody(a2, a3, (char*)a4);
         result = (long long)v9;
         if (v9) {
             v10 = _mm_mul_ps(_mm_set1_ps(this->impulseAppliedWhenObjectNotPicked), *a2);

@@ -22,8 +22,6 @@ struct Opaque_1405cf880_extra12;
 struct Opaque_1405cf880_extra14;
 // Opaque_1405cf880_parent: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405cf880_parent;
-namespace {
-}
 extern "C" unsigned int EffectItem_GetArea(Effect* p);
 extern "C" float DAT_1420aac88;
 struct Actor;
@@ -41,31 +39,6 @@ struct Struct_1405cf950_caster {
     float unk3C;  // 3C
 };
 static_assert(sizeof(Struct_1405cf950_caster) == 0x40, "Struct_1405cf950_caster layout");
-}
-namespace {
-// Struct_1405cf950_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of MagicCaster::FindTargetsInAreaFunctor at the same offsets
-struct Struct_1405cf950_state {
-    void* caster;                        // 00
-    void* target;                        // 08
-    void* effectItem;                        // 10
-    void* dominantEffect;                        // 18
-    void* spell;                        // 20
-    void* sourceObject;                        // 28
-    void* actorCaster;                        // 30
-    float effectivenessMult;                        // 38
-    unsigned char _pad_3C[0x4];
-    void* location;                        // 40
-    float areaSq;                        // 48
-    unsigned char _pad_4C[0x4];
-    void* projectile;                        // 50
-    int targetCount;                          // 58
-    char loadCast;                         // 5C
-    char adjustOnlyHostileEffectiveness;                         // 5D
-    char targetLocationEffectAppliedToCaster;                         // 5E
-    char skipAreaCheck;                         // 5F
-};
-static_assert(sizeof(Struct_1405cf950_state) == 0x60, "Struct_1405cf950_state layout");
 }
 extern "C" float TESObjectREFR_GetDistanceSqFromPoint(TESObjectREFR* form, void* pos);
 extern "C" float EffectItem_GetMagnitude(void* p);
@@ -148,7 +121,7 @@ void* MagicCaster__FindTargetsInAreaFunctor::FindTargetsInAreaFunctor(void* owne
 // PostCreationCallback + an effect-cast descriptor on the stack, hands it to the target's vslot 1, then post-processes.
 int MagicCaster__FindTargetsInAreaFunctor::sub_1405cf950(Actor* candidate /* src: GUESS (medium) */) {
     SKD_FN(1405cf950);
-    Struct_1405cf950_state* state /* src: GUESS (medium) */ = (Struct_1405cf950_state*)this;
+    MagicCaster__FindTargetsInAreaFunctor* state /* src: GUESS (medium) */ = this;
     Actor* typedRef = 0;  // src: GUESS (medium) form type 0x3E ref; only kept if it matches
     if ((char)candidate->formType == 0x3E)
         typedRef = candidate;

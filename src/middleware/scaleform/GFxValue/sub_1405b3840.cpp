@@ -2,19 +2,13 @@
 // sub_1405b3840: loads and validates plugin list from storage, queuing an error message box on failure
 #include "types/BSWin32GameDataSystemUtility.h"
 #include "types/MemoryManager.h"
+#include "types/TESFile.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1405b3840_file: the part of an object this function uses; src: SHAPE (a view, passed to methods of TESFile, field names from there)
-struct Struct_1405b3840_file {
-    unsigned char _pad_0[0x38];
-    void* file;  // 38
-};
-static_assert(sizeof(Struct_1405b3840_file) == 0x40, "Struct_1405b3840_file layout");
-}
+// TESFile in sub_1405b3840: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1405b3840_btnArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -206,13 +200,13 @@ extern "C" unsigned char sub_1405b3840(void* a1) {
             if (!cond)
                 break;
 
-            Struct_1405b3840_file* file = (Struct_1405b3840_file*)TESDataHandler_GetListFile(g_pTESDataHandler, *it);
+            TESFile* file = (TESFile*)TESDataHandler_GetListFile(g_pTESDataHandler, *it);
             if (!file) {
                 PathStr path;
                 BSWin32GameDataSystemUtility* root = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
                 BSString_Format_c9390(path.buf, "%sdata/", (char*)&root->modsStagingDirectory);
                 const char* dir = path.ptr ? path.ptr : &str_Empty_19;
-                file = (Struct_1405b3840_file*)new ArchiveStream(dir, *it);
+                file = (TESFile*)new ArchiveStream(dir, *it);
                 if (file->file)
                     TESFile_AddToDataHandler((char*)file);
             }

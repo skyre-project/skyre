@@ -1,21 +1,12 @@
 // name: hkArray<void*>::~hkArray_141050e20  // src: GUESS (confidence: high) (sets the size to 0 and frees capacity * 8 bytes unless the block is not its own)
 // sub_141050e20: clears a dynamic-array header and frees its buffer via the global allocator's vtable slot 4.
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141050e20_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of hkArray at the same offsets
-struct Struct_141050e20_p {
-    void* data;                        // 00
-    unsigned int size;                 // 08
-    unsigned int capacityAndFlags;                 // 0C
-};
-static_assert(sizeof(Struct_141050e20_p) == 0x10, "Struct_141050e20_p layout");
-}
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_141050e20(Struct_141050e20_p* p) {
+extern "C" void sub_141050e20(clib::hkArray* p) {
     try {
         p->size = 0;
         unsigned cap = p->capacityAndFlags;

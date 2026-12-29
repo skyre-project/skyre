@@ -2,16 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cf70c0: array resize/reallocate (0x18-byte elements, MM allocator at DAT_143275ae0; a3==0 frees).
 #include "types/GMemoryHeap.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140cf70c0_v12: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxValue, field names from there)
-struct Struct_140cf70c0_v12 {
-    unsigned char _pad_0[0x8];
-    unsigned int type;  // 08
-};
-static_assert(sizeof(Struct_140cf70c0_v12) == 0xC, "Struct_140cf70c0_v12 layout");
-}
+// GFxValue in sub_140cf70c0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140cf70c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -51,7 +45,7 @@ extern "C" void sub_140cf70c0(Struct_140cf70c0_a1* self, long long pheapAddr /* 
             long long offset = 0;
             do {
                 GFxValue_GFxValue_copy((void*)(offset + newData), (void*)(offset + self->unk00));
-                Struct_140cf70c0_v12* v12 = (Struct_140cf70c0_v12*)(offset + self->unk00);
+                clib::GFxValue* v12 = (clib::GFxValue*)(offset + self->unk00);
                 if ((v12->type & 0x40) != 0)
                     GFxValue_ReleaseManagedValue(v12);
                 ++index;

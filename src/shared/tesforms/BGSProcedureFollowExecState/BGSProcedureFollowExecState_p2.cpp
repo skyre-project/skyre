@@ -30,6 +30,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/Struct_14046f7f0.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_niAddRef_a0_3: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -77,14 +78,7 @@ struct Struct_1404703c0_mp_2 {
 };
 static_assert(sizeof(Struct_1404703c0_mp_2) == 0x18, "Struct_1404703c0_mp_2 layout");
 }
-namespace {
-// Struct_1404703c0_P2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSPathingGoal, field names from there)
-struct Struct_1404703c0_P2 {
-    unsigned char _pad_0[0x10];
-    unsigned char location[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404703c0_P2) == 0x18, "Struct_1404703c0_P2 layout");
-}
+// BSPathingGoal in sub_1404703c0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1404703c0_DAT_14209fe58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404703c0_DAT_14209fe58 {
@@ -580,7 +574,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                 V3 s = {0, 0, 0};  // rbp+0x38
                                 IMovementState_GetDirectionAngles(tact + 0xc0, &s.x);
                                 float z = s.z;
-                                Struct_1404703c0_P2* P2 = (Struct_1404703c0_P2*)&this->request->goal;
+                                clib::BSPathingGoal* P2 = (clib::BSPathingGoal*)&this->request->goal;
                                 float a = BSPathingGoal_GetZAngle((char*)P2, (char*)&P2->location);
                                 turned = fabsf(GetShortestAngleDifference(a, z)) > quarterPi;
                             } else if (m) {

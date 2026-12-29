@@ -563,14 +563,6 @@ namespace {
 struct Struct_140635b60_target;
 }
 namespace {
-// Struct_140635b60_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSSaveLoadStatsMap by the code it comes from or goes to, field names from there)
-struct Struct_140635b60_self {
-    unsigned char _pad_0[0x30];
-    Struct_140635b60_target* file;  // 30
-};
-static_assert(sizeof(Struct_140635b60_self) == 0x38, "Struct_140635b60_self layout");
-}
-namespace {
 // Struct_140635b60_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140635b60_target {
     unsigned char _pad_0[0x8];
@@ -581,14 +573,6 @@ struct Struct_140635b60_target {
 static_assert(sizeof(Struct_140635b60_target) == 0x20, "Struct_140635b60_target layout");
 }
 struct MemoryManager;
-namespace {
-// Struct_140635bb0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as BGSSaveLoadStatsMap by the code it comes from or goes to, field names from there)
-struct Struct_140635bb0_owner {
-    unsigned char _pad_0[0x20];
-    unsigned char miscSaveStats[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140635bb0_owner) == 0x28, "Struct_140635bb0_owner layout");
-}
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
@@ -1418,8 +1402,8 @@ unsigned int BGSSaveLoadStatsMap::GetCompressedSize(FormSaveRecord* in /* src: G
 // sub_140635b60  name: BGSSaveLoadStatsMap::WriteFile  // src: FO4_PDB (?WriteFile@BGSSaveLoadStatsMap@@IEAAXPEBD@Z, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 5.2)
 void BGSSaveLoadStatsMap::WriteFile_140635b60(const char* s) {
     SKD_FN(140635b60);
-    Struct_140635b60_self* self = (Struct_140635b60_self*)this;
-    Struct_140635b60_target* target = self->file;  // src: GUESS (low) (object at self+0x30, no header shown)
+    BGSSaveLoadStatsMap* self = this;
+    Struct_140635b60_target* target = (Struct_140635b60_target*)self->file;  // src: GUESS (low) (object at self+0x30, no header shown)
     if (target) {
         u64 len = -1;  // src: GUESS (medium) (strlen loop, unsigned counter) [retyped len -> u64: GUESS (confidence: low), read off the code]
         do
@@ -1434,7 +1418,7 @@ void BGSSaveLoadStatsMap::WriteFile_140635b60(const char* s) {
 // Inserts an allocated 0x10C-byte entry into the sorted list at a1 + 0x20.
 void BGSSaveLoadStatsMap::AddMiscSaveStat(const char* name /* src: GUESS (high) */, unsigned int valueA /* src: GUESS (medium) */, unsigned int valueB /* src: GUESS (medium) */) {
     SKD_FN(140635bb0);
-    Struct_140635bb0_owner* owner /* src: GUESS (medium) */ = (Struct_140635bb0_owner*)this;
+    BGSSaveLoadStatsMap* owner /* src: GUESS (medium) */ = this;
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     Entry_140635bb0* entry = (Entry_140635bb0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10C, 0, false);  // src: GUESS (medium)

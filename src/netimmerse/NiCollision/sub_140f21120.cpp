@@ -5,6 +5,7 @@
 #include "types/Struct_140f20b20.h"
 #include <stdint.h>
 #include "types/CollisionPairContext.h"
+#include "types/NiCollisionData.h"
 struct NiAVObject;
 struct NiCollisionData;
 struct NiCollisionRecord;
@@ -28,14 +29,7 @@ struct Struct_140f21120_c1 {
 static_assert(sizeof(Struct_140f21120_c1) == 0x34, "Struct_140f21120_c1 layout");
 }
 
-namespace {
-// Struct_140f21120_nodeA: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of NiCollisionData, field names from there)
-struct Struct_140f21120_nodeA {
-    unsigned char _pad_0[0x40];
-    char* worldABV;  // 40
-};
-static_assert(sizeof(Struct_140f21120_nodeA) == 0x48, "Struct_140f21120_nodeA layout");
-}
+// NiCollisionData in sub_140f21120: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" void NiCollisionData_CreateWorldVertices(void* self);  // 140f23900
 extern "C" void NiCollisionData_UpdateWorldVertices(void* self);  // 140f23910
@@ -49,7 +43,7 @@ extern "C" char NiCollisionUtils_TriToBndVolTestIntersect(float a1, NiCollisionR
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Struct_140f20b20* contactA /* src: GUESS (medium) */, Struct_140f20b20* contactB /* src: GUESS (medium) */, Struct_140f20b20* hitFlag /* src: GUESS (medium) */) {
-    Struct_140f21120_nodeA* nodeA = (Struct_140f21120_nodeA*)*(char**)&contactA->unk10;  // src: GUESS (medium)
+    NiCollisionData* nodeA = (NiCollisionData*)*(char**)&contactA->unk10;  // src: GUESS (medium)
     NiCollisionTarget* nodeB = (NiCollisionTarget*)*(char**)&contactB->unk10;  // src: GUESS (medium)
 
     switch (NiCollisionData_GetCollisionTestType((char*)nodeA, nodeB)) {

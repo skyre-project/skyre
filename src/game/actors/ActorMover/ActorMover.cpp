@@ -357,14 +357,6 @@ struct Struct_1407918b0_releasedObj {
 static_assert(sizeof(Struct_1407918b0_releasedObj) == 0x10, "Struct_1407918b0_releasedObj layout");
 }
 namespace {
-// Struct_1407918b0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as ActorMover by the code it comes from or goes to, field names from there)
-struct Struct_1407918b0_owner {
-    unsigned char _pad_0[0x8];
-    void* actor;  // 08
-};
-static_assert(sizeof(Struct_1407918b0_owner) == 0x10, "Struct_1407918b0_owner layout");
-}
-namespace {
 // Struct_1407919f0_childIface: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407919f0_childIface {
     unsigned char _pad_0[0x8];
@@ -380,14 +372,6 @@ struct Struct_1407919f0_idRefObject {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407919f0_idRefObject) == 0x10, "Struct_1407919f0_idRefObject layout");
-}
-namespace {
-// Struct_1407919f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as ActorMover by the code it comes from or goes to, field names from there)
-struct Struct_1407919f0_self {
-    unsigned char _pad_0[0x8];
-    void* actor;  // 08
-};
-static_assert(sizeof(Struct_1407919f0_self) == 0x10, "Struct_1407919f0_self layout");
 }
 
 // sub_14078fca0  name: ActorMover::SetGoal  // src: LE_MAP (?SetGoal@ActorMover@@QAE_NABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -781,7 +765,7 @@ bool ActorMover::HasLookAtTarget() {
 // sub_1407918b0: fetches a cached refcounted object via sub_1406a51b0, queries it against *a2 and returns the match flag (also writes *a3 when non-null).
 bool ActorMover::IsRequestComplete(s64* queryKey /* src: GUESS (medium) */, bool* outFlag /* src: GUESS (medium) */) {
     SKD_FN(1407918b0);
-    Struct_1407918b0_owner* owner /* src: GUESS (low) */ = (Struct_1407918b0_owner*)this;
+    ActorMover* owner /* src: GUESS (low) */ = this;
     bool matched = true;  // src: GUESS (high) returned match flag
     bool cachedFlag = true;  // src: GUESS (low) value written to *outFlag
     volatile long* cachedRef = *(volatile long**)((char* (*)(char* a))Actor_QMovementControllerNPC)((char*)owner->actor);  // src: GUESS (medium)
@@ -825,7 +809,7 @@ bool ActorMover::IsRequestComplete(s64* queryKey /* src: GUESS (medium) */, bool
 // sub_1407919f0  name: ActorMover::IsRequestCompleteResend  // src: FO4_PDB (order: between 140791800 and 140791c00; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 322, here 343)
 bool ActorMover::IsRequestCompleteResend(s64* expectedId /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */) {
     SKD_FN(1407919f0);
-    Struct_1407919f0_self* self /* src: GUESS (low) */ = (Struct_1407919f0_self*)this;
+    ActorMover* self /* src: GUESS (low) */ = this;
     bool matchResult = 1;  // src: GUESS (medium)
     bool outFlagLocal = 1;  // src: GUESS (medium)
     Struct_1407919f0_childIface* childIface = (Struct_1407919f0_childIface*)*(char**)((char* (*)(Actor* a))Actor_QMovementControllerNPC)((Actor*)self->actor);  // src: GUESS (medium)

@@ -8,6 +8,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
+#include "types/GASRectangleObject.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -79,14 +80,7 @@ struct Struct_140d66ce0_obj {
 static_assert(sizeof(Struct_140d66ce0_obj) == 0xA0, "Struct_140d66ce0_obj layout");
 }
 
-namespace {
-// Struct_140d66ce0_v33: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d66ce0_v33 {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_140d66ce0_v33) == 0x28, "Struct_140d66ce0_v33 layout");
-}
+// GASRectangleObject in sub_140d66ce0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d66ce0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -179,7 +173,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
                 break;
             }
             char* v31 = getRoot((char*)self);
-            Struct_140d66ce0_v33* v33 = (Struct_140d66ce0_v33*)GASValue_ToObject(v43, v31);
+            GASRectangleObject* v33 = (GASRectangleObject*)GASValue_ToObject(v43, v31);
             typedef int (*ClassIdFn)(void*);
             if (v33 && ((ClassIdFn)((void**)v33->unk20)[0x10 / 8])(&v33->unk20) == 0x11) {
                 double rect[4];

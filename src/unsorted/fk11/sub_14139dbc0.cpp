@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <new>
 #include "skd_ints.h"
+#include "bnet_request.h"
 
 namespace {
 // Struct_14139dbc0_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -52,16 +53,7 @@ struct Struct_14139dbc0_dst {
 static_assert(sizeof(Struct_14139dbc0_dst) == 0xA0, "Struct_14139dbc0_dst layout");
 }
 
-namespace {
-// Struct_14139dbc0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_14139dbc0_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14139dbc0_a2) == 0x18, "Struct_14139dbc0_a2 layout");
-}
+// HttpResponse in sub_14139dbc0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14139dbc0_pSpan: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -127,7 +119,7 @@ struct GuardRec {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_14139dbc0(Struct_14139dbc0_a1* client /* src: GUESS (medium) */, Struct_14139dbc0_a2* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14139dbc0(Struct_14139dbc0_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span[2];
     Struct_14139dbc0_pSpan* pSpan = (Struct_14139dbc0_pSpan*)bnet_HttpResponse_GetErrorMessage((char*)reply, span);
 

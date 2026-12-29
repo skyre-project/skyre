@@ -71,15 +71,6 @@ struct Struct_1409c6d30_dataBase {
 static_assert(sizeof(Struct_1409c6d30_dataBase) == 0x18, "Struct_1409c6d30_dataBase layout");
 }
 
-namespace {
-// Struct_1409c6260_base: the part of an object this function uses; src: SHAPE (a view, used as SkyrimScript::QuestCallbackMgr by the code it comes from or goes to, field names from there)
-struct Struct_1409c6260_base {
-    unsigned char _pad_0[0x8];
-    void* __vftable_BSTEventSink;                        // 08
-    void* __vftable_BSTEventSink_10;                        // 10
-};
-static_assert(sizeof(Struct_1409c6260_base) == 0x18, "Struct_1409c6260_base layout");
-}
 
 namespace {
 // Struct_1409c6800_record: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -854,8 +845,8 @@ void* SkyrimScript__QuestCallbackMgr::Script_1409c6260() {
     else
         GameScript_QuestCallbackMgr_pInstance = 0;
     (*(void**)base) = SkyrimScript_QuestCallbackMgr_vftable;
-    ((Struct_1409c6260_base*)base)->__vftable_BSTEventSink = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink;
-    ((Struct_1409c6260_base*)base)->__vftable_BSTEventSink_10 = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink_2;
+    ((SkyrimScript__QuestCallbackMgr*)base)->__vftable_BSTEventSink = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink;
+    ((SkyrimScript__QuestCallbackMgr*)base)->__vftable_BSTEventSink_10 = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink_2;
     *(unsigned long long*)&base->questStartCallbacksLock = 0;
     *(unsigned long long*)&base->unk34 = 0;
     base->unk3C = 0;
@@ -876,9 +867,9 @@ void* SkyrimScript__QuestCallbackMgr::Script_1409c6260() {
     Struct_1409c6260_eventHolder* eventHolder = (Struct_1409c6260_eventHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
     sub_14053d9b0(&eventHolder->unkAA8, base);
     Struct_1409c6260_eventHolder2* eventHolder2 = (Struct_1409c6260_eventHolder2*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-    sub_1409cb930(&eventHolder2->unkB00, &((Struct_1409c6260_base*)base)->__vftable_BSTEventSink);
+    sub_1409cb930(&eventHolder2->unkB00, &((SkyrimScript__QuestCallbackMgr*)base)->__vftable_BSTEventSink);
     HighProcessData* eventHolder3 = (HighProcessData*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-    sub_14071f010(eventHolder3, &((Struct_1409c6260_base*)base)->__vftable_BSTEventSink_10);
+    sub_14071f010(eventHolder3, &((SkyrimScript__QuestCallbackMgr*)base)->__vftable_BSTEventSink_10);
     return self;  // src: GUESS (low)
 }
 

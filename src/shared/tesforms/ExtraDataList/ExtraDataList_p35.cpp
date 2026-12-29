@@ -164,14 +164,6 @@ struct LockGuard_140171110 {
 }
 // sub_140171380: lock a1+0x18, conditionally call sub_14017fa30 on sub_14017e840(a1,0x5c), unlock.
 struct BSExtraData_140171380;
-namespace {
-// Struct_140171380_self: a record only this function uses, as far as it is known; src: SHAPE (used as ExtraDataList by the code it comes from or goes to, field names from there)
-struct Struct_140171380_self {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140171380_self) == 0x20, "Struct_140171380_self layout");
-}
 
 // sub_140163610  name: ExtraDataList::SetTerminalState  // src: GUESS (confidence: medium) (looks up type 0x4f extra, creates an ExtraTerminalState if missing via Add, writes flag at +0x11)
 // sub_140163610: sets TLS tag 0x61, locks obj+0x18, looks up/creates ExtraTerminalState record, restores tag.
@@ -303,7 +295,7 @@ long long ExtraDataList::GetKeyedExtraEntry(TESObjectREFR* key /* src: GUESS (lo
 // sub_140171380: lock a1+0x18, conditionally call sub_14017fa30 on sub_14017e840(a1,0x5c), unlock.
 void ExtraDataList::RemoveDismembermentExtra() {
     SKD_FN(140171380);
-    Struct_140171380_self* self /* src: GUESS (medium) */ = (Struct_140171380_self*)this;
+    ExtraDataList* self /* src: GUESS (medium) */ = this;
     char* lock = (char*)&self->_lock;  // src: GUESS (medium) lock lives at +0x18
     try {
         ((void (*)(void* lock /* src: GUESS (medium) */))BSReadWriteLock_LockForWrite)(lock);

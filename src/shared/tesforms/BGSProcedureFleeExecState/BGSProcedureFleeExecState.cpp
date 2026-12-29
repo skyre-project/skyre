@@ -581,14 +581,6 @@ struct Ctx {
     char flag;  // src: GUESS (low) - byte copied from self+0x6c
 };
 }
-namespace {
-// Struct_14046bd20_cache: a record only this function uses, as far as it is known; src: SHAPE (used as BGSProcedureFleeExecState by the code it comes from or goes to, field names from there)
-struct Struct_14046bd20_cache {
-    unsigned char _pad_0[0x64];
-    unsigned int refFleeToHandle;  // 64
-};
-static_assert(sizeof(Struct_14046bd20_cache) == 0x68, "Struct_14046bd20_cache layout");
-}
 
 // sub_140469ee0  name: BGSProcedureFleeExecState::BGSProcedureFleeExecState  // src: FO4_PDB (BGSProcedureFleeExecState::BGSProcedureFleeExecState, vtref sim 0.77)
 BGSProcedureFleeExecState* BGSProcedureFleeExecState::Construct() {
@@ -1289,7 +1281,7 @@ void BGSProcedureFleeExecState::RemoveAvoidedRef(const uint32_t* value /* src: G
 // 0x73. Returns the new array. An unwritten trap stub until 2026-11-12 (npcs.txt).
 unsigned* BGSProcedureFleeExecState::CreateAvoidNodeArray() {
     SKD_FN(14046bdc0);
-    BGSProcedureFleeExecState* owner /* src: GUESS (medium) */ = (BGSProcedureFleeExecState*)this;
+    BGSProcedureFleeExecState* owner /* src: GUESS (medium) */ = this;
     unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (high)
     unsigned saved = *tag;  // src: GUESS (high)
     *tag = 0x73;
@@ -1633,7 +1625,7 @@ unsigned int BGSProcedureFleeExecState::FindNearestValidTarget(TESObjectREFR* ta
 // sub_14046bd20: cache a 32-bit value into a1+0x64, from DAT_14219e55c or via sub_14017e640(a2)
 unsigned int BGSProcedureFleeExecState::CacheRefHandle(TESObjectREFR* refr /* src: GUESS (medium) */) {
     SKD_FN(14046bd20);
-    Struct_14046bd20_cache* cache /* src: GUESS (medium) */ = (Struct_14046bd20_cache*)this;
+    BGSProcedureFleeExecState* cache /* src: GUESS (medium) */ = this;
     unsigned int refHandle;  // src: GUESS (medium) (output of CreateRefHandle)
     if (!((long long)refr) || (refr->_refCount & 0x3ff) != 0) {
         CreateRefHandle(&refHandle, refr);  // src: GUESS (low)

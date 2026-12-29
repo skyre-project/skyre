@@ -2,6 +2,7 @@
 // Passes over one instruction of a Papyrus function. The instructions are packed bit by bit: 6 bits for the kind, then the
 // operands, then the target of a jump. False if there is no such kind.
 #include <stdint.h>
+#include "types/BSScript__ByteCode__PackedInstructionStream.h"
 
 namespace {
 
@@ -16,13 +17,6 @@ struct BitReader {
     }
 };
 
-// field names: those of BSScript::ByteCode::PackedInstructionStream at the same offsets
-struct InstructionStream {
-    unsigned unk0;
-    uint16_t jumpTargetBits;            // 04
-    uint8_t localVariableBitCount;                       // 06  the two sizes that reading an operand needs
-    uint8_t memberVariableBitCount;                       // 07
-};
 
 using ReadOperand = void (*)(BitReader* reader, unsigned bits, unsigned otherBits);
 
@@ -51,7 +45,7 @@ static __forceinline uint64_t ReadOpcode(BitReader* reader, uint64_t bits) {
 }
 
 // body: MUDCRAB (unmapped/support/PackedInstructionStream_14a37d0.cpp)
-extern "C" bool sub_1414a37d0(const InstructionStream* self, BitReader& reader, ReadOperand readOperand) {
+extern "C" bool sub_1414a37d0(const BSScript__ByteCode__PackedInstructionStream* self, BitReader& reader, ReadOperand readOperand) {
     bool ok = true;
     int opcode = (int)ReadOpcode(&reader, kOpcodeBits);
     switch (opcode) {
@@ -67,11 +61,11 @@ extern "C" bool sub_1414a37d0(const InstructionStream* self, BitReader& reader, 
     case 0:
         break;
     case 20:
-        reader.Skip(self->jumpTargetBits);
+        reader.Skip(self->jumpTargetBitCount);
         break;
     case 21: case 22:
         readOperand(&reader, self->localVariableBitCount, self->memberVariableBitCount);
-        reader.Skip(self->jumpTargetBits);
+        reader.Skip(self->jumpTargetBitCount);
         break;
     case 23: case 24: case 25: {
         uint64_t numArguments = BitReader_ReadBits(&reader, kArgumentCountBits);

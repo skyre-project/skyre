@@ -44,17 +44,6 @@ struct Struct_1407ddd60_src {
 static_assert(sizeof(Struct_1407ddd60_src) == 0x90, "Struct_1407ddd60_src layout");
 }
 
-namespace {
-// Struct_1407de750_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407de750_self_2 {
-    unsigned char _pad_0[0x20];
-    char* unk20;  // 20
-    unsigned char _pad_28[0x8];
-    char* unk30;                        // 30
-    char* unk38;                        // 38
-};
-static_assert(sizeof(Struct_1407de750_self_2) == 0x40, "Struct_1407de750_self_2 layout");
-}
 
 namespace {
 // Struct_1407de340_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -83,17 +72,6 @@ struct Struct_1407de340_v26 {
 static_assert(sizeof(Struct_1407de340_v26) == 0x28, "Struct_1407de340_v26 layout");
 }
 
-namespace {
-// Struct_1407ddd00_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ddd00_obj {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-    unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-};
-static_assert(sizeof(Struct_1407ddd00_obj) == 0x40, "Struct_1407ddd00_obj layout");
-}
 
 namespace {
 // Struct_1407ddec0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -340,9 +318,9 @@ void* ArrowProjectile::Construct_1407ddd00() {
     obj->Construct_1407f1fc0();  // base ctor MissileProjectile::MissileProjectile (known name from call list)
     this->formType = 0x40;
     *(void**)obj = ArrowProjectile_vftable;
-    ((Struct_1407ddd00_obj*)obj)->unk20 = ArrowProjectile_vftable_BSHandleRefObject;
-    ((Struct_1407ddd00_obj*)obj)->unk30 = ArrowProjectile_vftable_BSTEventSink;
-    ((Struct_1407ddd00_obj*)obj)->unk38 = ArrowProjectile_vftable_IAnimationGraphManagerHolder;
+    ((ArrowProjectile*)obj)->__vftable_BSHandleRefObject_ = ArrowProjectile_vftable_BSHandleRefObject;
+    ((ArrowProjectile*)obj)->__vftable_BSTEventSink_ = ArrowProjectile_vftable_BSTEventSink;
+    ((ArrowProjectile*)obj)->__vftable_IAnimationGraphManagerHolder_ = ArrowProjectile_vftable_IAnimationGraphManagerHolder;
     this->enchantItem = nullptr;
     this->poison = nullptr;
     return obj;  // src: GUESS (low)
@@ -624,9 +602,9 @@ void* ArrowProjectile::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high)
     ArrowProjectile* self = objPtr;  // src: GUESS (low)
     // Reset the vtable pointers to the ArrowProjectile base and its secondary interfaces.
     (*(char**)self) = ArrowProjectile_vftable;
-    (((Struct_1407de750_self_2*)self)->unk20) = ArrowProjectile_vftable_BSHandleRefObject;
-    (((Struct_1407de750_self_2*)self)->unk30) = ArrowProjectile_vftable_BSTEventSink;
-    (((Struct_1407de750_self_2*)self)->unk38) = ArrowProjectile_vftable_IAnimationGraphManagerHolder;
+    (((ArrowProjectile*)self)->__vftable_BSHandleRefObject_) = ArrowProjectile_vftable_BSHandleRefObject;
+    (((ArrowProjectile*)self)->__vftable_BSTEventSink_) = ArrowProjectile_vftable_BSTEventSink;
+    (((ArrowProjectile*)self)->__vftable_IAnimationGraphManagerHolder_) = ArrowProjectile_vftable_IAnimationGraphManagerHolder;
     AlchemyItem* handle = self->poison;  // src: GUESS (medium)
     // Release the handle through the manager only when it is valid and the guard flag is clear.
     if (handle && TESForm_IsCreated((char*)handle) &&

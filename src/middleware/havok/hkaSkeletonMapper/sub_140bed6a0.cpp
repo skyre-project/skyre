@@ -7,6 +7,7 @@
 //        +0x20/+0x28 simple mappings (stride 0x40), +0x30/+0x38 chain mappings (stride 0x70), +0x84 mapping type.
 #include "types/hkaSkeletonMapper.h"
 #include "types/hkaSkeleton.h"
+#include "types/hkLifoAllocator.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -46,18 +47,7 @@ struct Struct_140bed6a0_base {
 };
 }
 
-namespace {
-// Struct_140bed6a0_lifo: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
-struct Struct_140bed6a0_lifo {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10
-    unsigned char _pad_14[0x4];
-    char* cur;                        // 18
-    char* end;                        // 20
-    char* firstNonLifoEnd;                        // 28
-};
-static_assert(sizeof(Struct_140bed6a0_lifo) == 0x30, "Struct_140bed6a0_lifo layout");
-}
+// hkLifoAllocator in sub_140bed6a0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140bed6a0_in: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -206,9 +196,9 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, sh
     char* buf;
     {
         int nA = a1->mapping.skeletonA->bones.size;
-        Struct_140bed6a0_lifo* lifo = (Struct_140bed6a0_lifo*)Tls(hkMemoryRouter_s_memoryRouter);
+        hkLifoAllocator* lifo = (hkLifoAllocator*)Tls(hkMemoryRouter_s_memoryRouter);
         bytes = (nA * 0x30 + 0x7F) & 0xFFFFFF80;
-        buf = lifo->cur;
+        buf = (char*)lifo->cur;
         char* next = buf + bytes;
         if (bytes > lifo->slabSize || next > lifo->end)
             buf = (char*)hkLifoAllocator_allocateFromNewSlab(lifo, bytes);
@@ -318,7 +308,7 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, sh
     }
     Profile("lt");
 
-    Struct_140bed6a0_lifo* lifo = (Struct_140bed6a0_lifo*)Tls(hkMemoryRouter_s_memoryRouter);
+    hkLifoAllocator* lifo = (hkLifoAllocator*)Tls(hkMemoryRouter_s_memoryRouter);
     int sz = (bytes + 0xF) & 0xFFFFFFF0;
     if (bytes > lifo->slabSize || buf + sz != lifo->cur || lifo->firstNonLifoEnd == buf)
         return hkLifoAllocator_slowBlockFree(lifo, buf, sz);

@@ -29,14 +29,7 @@ struct Struct_140ba29d0_result {
 static_assert(sizeof(Struct_140ba29d0_result) == 0x58, "Struct_140ba29d0_result layout");
 }
 
-namespace {
-// Struct_140ba29d0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba29d0_v6 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140ba29d0_v6) == 0xA, "Struct_140ba29d0_v6 layout");
-}
+// hkpAngularDashpotAction in sub_140ba29d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140ba29d0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -65,8 +58,8 @@ extern "C" hkpAction* /* src: LE_MAP */ sub_140ba29d0(hkpAngularDashpotAction* a
         return nullptr;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    Struct_140ba29d0_v6* v6 = (Struct_140ba29d0_v6*)obj->blockAlloc(0x60);
-    v6->unk08 = 0x60;
+    hkpAngularDashpotAction* v6 = (hkpAngularDashpotAction*)obj->blockAlloc(0x60);
+    v6->memSizeAndFlags = 0x60;
     Struct_140ba29d0_inner* inner = (Struct_140ba29d0_inner*)a2->unk00;
     Struct_140ba29d0_result* result = (Struct_140ba29d0_result*)hkpAngularDashpotAction_ctor(v6, inner->unk00, inner->unk08, *(void**)&a1->userData);
     _mm_store_ps(&result->unk40, _mm_load_ps((float*)&a1->rotation));

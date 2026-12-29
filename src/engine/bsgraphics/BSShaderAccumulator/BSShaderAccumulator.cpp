@@ -466,17 +466,6 @@ static_assert(sizeof(Struct_14151ed40_list) == 0x8, "Struct_14151ed40_list layou
 // Opaque_14151ed40_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14151ed40_arg2;
 namespace {
-// Struct_14151ed40_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSShaderAccumulator by the code it comes from or goes to, field names from there)
-struct Struct_14151ed40_self {
-    unsigned char _pad_0[0x130];
-    void* batchRenderer;  // 130
-    unsigned char _pad_138[0x18];
-    unsigned int renderMode;  // 150
-    unsigned char _pad_154[0x4];
-};
-static_assert(sizeof(Struct_14151ed40_self) == 0x158, "Struct_14151ed40_self layout");
-}
-namespace {
 // Struct_14151ed40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14151ed40_entry {
     unsigned char _pad_0[0x18];
@@ -926,9 +915,9 @@ long long BSShaderAccumulator::UpdateSunOcclusionTestResults() {
         if (minValue < 0xa)
             *(int*)&this->percentSunOccludedStored = 0x3f800000;
         this->sunPixelCount = minValue;
-        (*(long long*)&((BSShaderAccumulator*)this)->sunOcclusionTests[0].percentOccluded) = 0;
-        (*(long long*)&((BSShaderAccumulator*)this)->sunOcclusionTests[1].percentOccluded) = 0;
-        (*(long long*)&((BSShaderAccumulator*)this)->sunOcclusionTests[2].percentOccluded) = 0;
+        (*(long long*)&this->sunOcclusionTests[0].percentOccluded) = 0;
+        (*(long long*)&this->sunOcclusionTests[1].percentOccluded) = 0;
+        (*(long long*)&this->sunOcclusionTests[2].percentOccluded) = 0;
     }
     return retVal;
 }
@@ -1136,7 +1125,7 @@ unsigned int BSShaderAccumulator::AccumulateSceneGraph_1e430(BSFadeNode* target 
 // sub_14151ed40: vtable-dispatch lookup on a3, then walks the result list calling sub_141561610 for entries with type 6/7.
 char BSShaderAccumulator::ProcessEntryList(void* arg2__p, char* target /* src: GUESS (medium) */) {
     SKD_FN(14151ed40);
-    Struct_14151ed40_self* self /* src: GUESS (medium) */ = (Struct_14151ed40_self*)this;
+    BSShaderAccumulator* self /* src: GUESS (medium) */ = this;
     Opaque_14151ed40_arg2* lookupKey /* src: GUESS (low) */ = (Opaque_14151ed40_arg2*)arg2__p;
     // Ask the target's virtual lookup for the entry list keyed by self's 0x150 field.
     Struct_14151ed40_list* list = (Struct_14151ed40_list*)(*(void* (**)(void*, void*, unsigned int, void*))(*(char**)target + 0x150))(  // src: GUESS (low)

@@ -3,17 +3,9 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
+#include "bnet_request.h"
 
-namespace {
-// Struct_141414b70_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_141414b70_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141414b70_a2) == 0x18, "Struct_141414b70_a2 layout");
-}
+// HttpResponse in sub_141414b70: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_141414b70_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -104,7 +96,7 @@ struct TempEntry {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_141414b70(uint64_t* client /* src: GUESS (medium) */, Struct_141414b70_a2* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_141414b70(uint64_t* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span[3];
     Struct_141414b70_r* r = (Struct_141414b70_r*)bnet_HttpResponse_GetErrorMessage(reply, span);
 

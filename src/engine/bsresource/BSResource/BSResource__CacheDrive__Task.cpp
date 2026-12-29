@@ -59,8 +59,6 @@ struct Struct_140ed8610_other {
 };
 static_assert(sizeof(Struct_140ed8610_other) == 0x28, "Struct_140ed8610_other layout");
 }
-namespace {
-}
 extern "C" void BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(void* obj, void* arg);  // 140eda5c0
 namespace {
 // Struct_140ed9300_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -69,8 +67,6 @@ struct Struct_140ed9300_obj {
     int unk08;  // 08
 };
 static_assert(sizeof(Struct_140ed9300_obj) == 0xC, "Struct_140ed9300_obj layout");
-}
-namespace {
 }
 namespace {
 // Struct_140ed9300_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -233,16 +229,6 @@ struct Struct_140ed9b20_obj {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ed9b20_obj) == 0x18, "Struct_140ed9b20_obj layout");
-}
-namespace {
-// Struct_140eda0f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSResource::CacheDrive::Task at the same offsets
-struct Struct_140eda0f0_a1 {
-    unsigned char _pad_0[0x38];
-    unsigned char cancel;                // 38
-    unsigned char initialCachingCompleted;                // 39
-};
-static_assert(sizeof(Struct_140eda0f0_a1) == 0x3A, "Struct_140eda0f0_a1 layout");
 }
 namespace {
 // Struct_140eda0f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -473,7 +459,7 @@ int BSResource__CacheDrive__Task::SetDestStreamSize(void* objRef__p, long long a
 // sub_140eda0f0: copies stream data between endpoints with pause/resume synchronization
 uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData(void* a2__p, volatile long** destStream /* src: GUESS (low) */, volatile long** srcStream /* src: GUESS (low) */, u64* listener /* src: GUESS (low) */) {
     SKD_FN(140eda0f0);
-    Struct_140eda0f0_a1* copyTask = (Struct_140eda0f0_a1*)this;
+    BSResource__CacheDrive__Task* copyTask = this;
     Struct_140eda0f0_a2* request = (Struct_140eda0f0_a2*)a2__p;
     volatile long* src = *srcStream;
     _m_prefetchw(src + 4);

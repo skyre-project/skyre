@@ -33,6 +33,7 @@
 #include "types/Struct_140819190_unk20_el.h"
 #include "types/Character.h"
 #include "types/Struct_14081b810.h"
+#include "types/CombatState.h"
 
 namespace {
 // Struct_relH_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -662,22 +663,8 @@ struct Struct_14081f950_entry {
 };
 static_assert(sizeof(Struct_14081f950_entry) == 0x10, "Struct_14081f950_entry layout");
 }
-namespace {
-// Struct_14081f950_linked_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14081f950_linked::unk08; used as CombatState by the code it comes from or goes to, field names from there)
-struct Struct_14081f950_linked_unk08 {
-    unsigned char _pad_0[0x78];
-    float continuousDamageTaken;  // 78
-};
-static_assert(sizeof(Struct_14081f950_linked_unk08) == 0x7C, "Struct_14081f950_linked_unk08 layout");
-}
-namespace {
-// Struct_14081f950_linked: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of CombatController, field names from there)
-struct Struct_14081f950_linked {
-    unsigned char _pad_0[0x8];
-    Struct_14081f950_linked_unk08* state;  // 08
-};
-static_assert(sizeof(Struct_14081f950_linked) == 0x10, "Struct_14081f950_linked layout");
-}
+// CombatState in sub_14081f950: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
+// CombatController in sub_14081f950: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_14081f950_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatGroup at the same offsets
@@ -1481,7 +1468,7 @@ float CombatGroup::GetAverageEntryWeight(char* target /* src: GUESS (medium) */)
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(entry, &ref);
         if (ref) {
             RefGuard_14081f950 guard(((char*)ref));  // src: GUESS (low)  // releases the resolved ref on scope exit
-            Struct_14081f950_linked* linked = (Struct_14081f950_linked*)ref->unk160;  // src: GUESS (low)
+            CombatController* linked = (CombatController*)ref->unk160;  // src: GUESS (low)
             bool useFallback = false;  // src: GUESS (medium)
             if (target == (char*)ref) {
                 if (!linked) {

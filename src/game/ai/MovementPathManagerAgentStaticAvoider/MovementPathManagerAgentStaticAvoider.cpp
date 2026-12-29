@@ -74,17 +74,8 @@ static_assert(sizeof(Struct_14121c470_TellBlocked_DAT_143350a00) == 0x28, "Struc
 }
 
 namespace {
-// Struct_14121c810_self: the object as SetNewPath sees it. The method belongs to a base that probably starts 0x20 into the
+// MovementPathManagerAgentStaticAvoider: the object as SetNewPath sees it. The method belongs to a base that probably starts 0x20 into the
 // class, so these offsets are not offsets of MovementPathManagerAgentStaticAvoider; src: SHAPE (class not known)
-struct Struct_14121c810_self {
-    unsigned char _pad_0[0x10];
-    char* unk10;  // 10
-    unsigned char _pad_18[0x78];
-    long long unk90;                    // 90
-    float unk98;                        // 98
-    unsigned int unk9C;                 // 9C
-};
-static_assert(sizeof(Struct_14121c810_self) == 0xA0, "Struct_14121c810_self layout");
 }
 
 namespace {
@@ -379,7 +370,7 @@ void MovementPathManagerAgentStaticAvoider::Shutdown() {
 // sub_14121c810: swap refcounted ptr at +0x90, sample 3 virtuals into scratch buf, update float pair +0x98/+0x9c, tail virtual call on +0x10.
 long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /* src: GUESS (medium) */) {
     SKD_FN(14121c810);
-    Struct_14121c810_self* self /* src: GUESS (low) */ = (Struct_14121c810_self*)this;
+    MovementPathManagerAgentStaticAvoider* self /* src: GUESS (low) */ = this;
     // Scratch buffer filled by the owner's virtual at +0x40 and read by the sampling calls below.
     struct Buf {
         unsigned long long q[5];
@@ -435,7 +426,7 @@ long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /*
             *(unsigned*)pairY = *(unsigned*)fTotalTimeThreshold_Pathfinding;
     }
     // Tail call through the interface subobject at +0x10.
-    return ((long long (*)(void*))(*(const IMovementSetStaticAvoider_vtbl**)&self->unk10)->ResetErrorTracker)(&self->unk10);
+    return ((long long (*)(void*))(*(const IMovementSetStaticAvoider_vtbl**)&self->movementState)->ResetErrorTracker)(&self->movementState);
 }
 
 namespace static_avoider {
@@ -844,7 +835,7 @@ bool MovementPathManagerAgentStaticAvoider::GetHadTimeToFindErrors_14121d070() {
 // locals: src: GUESS (confidence: low) (named from their use)
 void MovementPathManagerAgentStaticAvoider::Init() {
     SKD_FN(14121c750);
-    MovementPathManagerAgentStaticAvoider* a = (MovementPathManagerAgentStaticAvoider*)this;
+    MovementPathManagerAgentStaticAvoider* a = this;
     char* avoider = *(char**)&static_cast<IMovementSetStaticAvoider&>(*a);
     ((void (*)(char*))((const IMovementSetStaticAvoider_vtbl*)avoider)->ResetErrorTracker)(((char*)&static_cast<IMovementSetStaticAvoider&>(*a)));  // class: GUESS (confidence: medium) (read, not recorded)
     return;

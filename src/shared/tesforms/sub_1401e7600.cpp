@@ -1,6 +1,7 @@
 // name: BSTHashMap<BSFixedString,TESForm *>::~BSTHashMap  // src: LE_MAP (matched by reading the code, confidence: high: releases string keys and frees the forms-by-editor-ID table; LE map has it in TESForm.obj)
 // Clears a 0x18-stride entry array owned by this (releasing each live entry), then resets the array header.
 #include "types/MemoryManager.h"
+#include "types/BSTHashMap.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -22,19 +23,6 @@ struct Struct_1401e7600_entries {
 static_assert(sizeof(Struct_1401e7600_entries) == 0x18, "Struct_1401e7600_entries layout");
 }
 
-namespace {
-// Struct_1401e7600_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSTHashMap at the same offsets
-struct Struct_1401e7600_self {
-    unsigned char _pad_0[0x4];
-    int capacity;  // 04
-    unsigned char _pad_8[0x4];
-    int good;  // 0C
-    unsigned char _pad_10[0x10];
-    void* entries;  // 20
-};
-static_assert(sizeof(Struct_1401e7600_self) == 0x28, "Struct_1401e7600_self layout");
-}
 
 extern "C" void BSTScatterTableKernel_NoOpFunctor_e7cd0(void*, void*) throw(...);  // 1401e7cd0
 extern "C" void BSFixedString_Release(void* str) throw(...);  // 140eb1100
@@ -52,7 +40,7 @@ struct EntryGuard_1401e7600 {
 }
 
 // body: MUDCRAB (unmapped/support/ScatterTable_1e7600.cpp)
-extern "C" void sub_1401e7600(Struct_1401e7600_self* self) noexcept {
+extern "C" void sub_1401e7600(BSTHashMap* self) noexcept {
     Struct_1401e7600_entries* entries = (Struct_1401e7600_entries*)self->entries;  // src: GUESS (medium)
     if (entries) {
         int count = self->capacity;  // src: GUESS (medium)

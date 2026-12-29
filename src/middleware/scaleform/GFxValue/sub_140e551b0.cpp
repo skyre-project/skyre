@@ -2,6 +2,7 @@
 // sub_140e551b0: StyleSheet method handler
 #include "types/GASObject.h"
 #include "types/Struct_140cf42d0.h"
+#include "types/GASFnCall.h"
 #include <stdint.h>
 
 namespace {
@@ -32,20 +33,7 @@ struct Struct_140e551b0_r8_base {
 static_assert(sizeof(Struct_140e551b0_r8_base) == 0x558, "Struct_140e551b0_r8_base layout");
 }
 
-namespace {
-// Struct_140e551b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASFnCall at the same offsets
-struct Struct_140e551b0_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;                        // 08
-    void* ThisPtr;                        // 10
-    unsigned char _pad_18[0x18];
-    void* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140e551b0_a1) == 0x40, "Struct_140e551b0_a1 layout");
-}
+// GASFnCall in sub_140e551b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" char* GASFnCall_Arg(void** self, unsigned int idx);  // 140d0c7f0
@@ -66,7 +54,7 @@ struct StackObj {
 };
 }
 
-extern "C" void sub_140e551b0(Struct_140e551b0_a1* a1) {
+extern "C" void sub_140e551b0(GASFnCall* a1) {
     if (!GASFnCall_CheckThisPtr((void**)a1, 0x1F)) {
         GASFnCall_ThisPtrError((char*)a1, "StyleSheet", 0, 0);
         return;

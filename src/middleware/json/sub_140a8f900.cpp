@@ -3,15 +3,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"
+#include "types/Json__CharReaderBuilder.h"
 
-namespace {
-// Struct_140a8f900_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a8f900_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140a8f900_a1) == 0x10, "Struct_140a8f900_a1 layout");
-}
 
 namespace {
 // Struct_140a8f900_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -126,7 +119,7 @@ struct StringVec {
 
 }  // namespace
 
-extern "C" bool sub_140a8f900(Struct_140a8f900_a1* a1, void** a2) {
+extern "C" bool sub_140a8f900(Json__CharReaderBuilder* a1, void** a2) {
     JsonValue localVal;
     Struct_140a8f900_target* target = (Struct_140a8f900_target*)(a2 ? a2 : reinterpret_cast<void**>(&localVal));
 

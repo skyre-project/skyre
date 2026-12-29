@@ -22,6 +22,7 @@
 #include "field_vcall_ref_lock_dyn_cast.h"
 #include "spin_guard_recursive_lock_call.h"
 #include "types/NiRefObject.h"
+#include "types/Crime.h"
 #include <intrin.h>
 #include "placeholder_slots.h"
 
@@ -59,15 +60,7 @@ extern "C" void AIProcess_ClearMovementStopped(void* proc);  // 1406f6dc0
 extern "C" void AIProcess_ClearObjectFromAcquireList_ea540(void* proc, void* who);  // 1406ea540
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned DAT_14219e55c;
-namespace {
-// Struct_14077f8d0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14077f8d0_item {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-};
-static_assert(sizeof(Struct_14077f8d0_item) == 0x10, "Struct_14077f8d0_item layout");
-}
+// Crime in sub_14077f8d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" void* AIProcess_GetCrimeReaction(AIProcess* comp);  // 140701340
 extern "C" void AIProcess_SetCrimeReaction(void* comp, char*);  // 140701320
 extern "C" void Crime_RemoveActorKnowList(void* item, unsigned* h);  // 1407b72f0
@@ -468,7 +461,7 @@ void ProcessLists::NullOutActorInCrimeList(TESForm* who /* src: GUESS (medium) *
         LNode* prev = 0;  // src: GUESS (medium)
         if (cur) {
             while (cur->next || cur->item) {
-                Struct_14077f8d0_item* item = (Struct_14077f8d0_item*)cur->item;  // src: GUESS (medium)
+                Crime* item = (Crime*)cur->item;  // src: GUESS (medium)
                 bool removed = false;  // src: GUESS (medium)
                 unsigned primaryId = item->unk0C;  // src: GUESS (medium)
                 RefGuard primaryRef;  // src: GUESS (medium)

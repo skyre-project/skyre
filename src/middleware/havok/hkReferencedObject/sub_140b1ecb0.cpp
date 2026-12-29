@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b1ecb0 -- copy one animation-graph variable value between the two value sets, by value type (bool/bitfield/int/float/ref/quat)
 #include "types/Struct_140aff450.h"
+#include "types/hkReferencedObject.h"
 #include "mem_tag_ref_rwlock_havok_alloc.h"
 #include "global_names.h"
 
@@ -53,15 +54,7 @@ struct Struct_140b1ecb0_puVar10 {
 static_assert(sizeof(Struct_140b1ecb0_puVar10) == 0x10, "Struct_140b1ecb0_puVar10 layout");
 }
 
-namespace {
-// Struct_140b1ecb0_l12: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkReferencedObject, field names from there)
-struct Struct_140b1ecb0_l12 {
-    unsigned char _pad_0[0x8];
-    short memSizeAndFlags;                        // 08
-    short referenceCount;                        // 0A
-};
-static_assert(sizeof(Struct_140b1ecb0_l12) == 0xC, "Struct_140b1ecb0_l12 layout");
-}
+// hkReferencedObject in sub_140b1ecb0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140b1ecb0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -169,7 +162,7 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
             if (((long long*)(((Struct_140b1ecb0_lVar17*)unk18)->unk30))[(long long)(int)*puVar16] == 0) {
                 long long u13 = o->unk08;
                 unsigned u8 = hkClass_getObjectSize(u13);
-                Struct_140b1ecb0_l12* l12 = (Struct_140b1ecb0_l12*)HkA(u8);
+                hkReferencedObject* l12 = (hkReferencedObject*)HkA(u8);
                 hkString_memSet((long long)l12, 0, u8);
                 l12->memSizeAndFlags = u8;
                 l12->referenceCount = 1;

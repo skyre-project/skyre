@@ -17,14 +17,7 @@ struct Struct_140c79a50_tls {
 static_assert(sizeof(Struct_140c79a50_tls) == 0x60, "Struct_140c79a50_tls layout");
 }
 
-namespace {
-// Struct_140c79a50_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c79a50_v11 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140c79a50_v11) == 0xA, "Struct_140c79a50_v11 layout");
-}
+// hkpGskBaseAgent in sub_140c79a50: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141a19958[];
@@ -43,8 +36,8 @@ extern "C" void* sub_140c79a50(Opaque_140c79a50_a1* bodyA, Opaque_140c79a50_a2* 
         return predGskfAgent;
     } else {
         Struct_140c79a50_tls* tls = (Struct_140c79a50_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Struct_140c79a50_v11* memory = (Struct_140c79a50_v11*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x40);
-        memory->unk08 = 0x40;
+        hkpGskBaseAgent* memory = (hkpGskBaseAgent*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x40);
+        memory->memSizeAndFlags = 0x40;
         return hkpGskBaseAgent_ctor(memory, bodyA, bodyB, 0);
     }
 }

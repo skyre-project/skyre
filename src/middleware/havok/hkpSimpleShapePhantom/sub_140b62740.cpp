@@ -7,14 +7,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140b62740_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b62740_v3 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140b62740_v3) == 0xA, "Struct_140b62740_v3 layout");
-}
+// hkpSimpleShapePhantom in sub_140b62740: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" void* hkpSimpleShapePhantom_ctor_62260(void** self, void* a, void* b, int c);  // 140b62260
 extern "C" void hkpWorldObject_copyProperties(void* self, hkpWorldObject* other);  // 140b4de90
@@ -24,8 +17,8 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" hkpSimpleShapePhantom* sub_140b62740(hkpSimpleShapePhantom* self) {
     void** obj = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
-    Struct_140b62740_v3* v3 = (Struct_140b62740_v3*)((hkMemoryAllocator*)obj)->blockAlloc(0x1c0);
-    v3->unk08 = 0x1c0;
+    hkpSimpleShapePhantom* v3 = (hkpSimpleShapePhantom*)((hkMemoryAllocator*)obj)->blockAlloc(0x1c0);
+    v3->memSizeAndFlags = 0x1c0;
     hkpSimpleShapePhantom* simpleShapePhantom = (hkpSimpleShapePhantom*)hkpSimpleShapePhantom_ctor_62260((void**)v3, (void*)self->collidable.shape, (char*)&self->motionState, (int)self->collidable.broadPhaseHandle.collisionFilterInfo);
     int memory = simpleShapePhantom->overlapListeners.capacityAndFlags;
     int m = memory & 0x3fffffff;

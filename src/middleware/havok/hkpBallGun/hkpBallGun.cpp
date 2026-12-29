@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/hkpRigidBody.h"
+#include "types/hkpSphereShape.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_140ba7190_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -25,15 +26,7 @@ struct Struct_140ba7190_oldBody {
 };
 static_assert(sizeof(Struct_140ba7190_oldBody) == 0x18, "Struct_140ba7190_oldBody layout");
 }
-namespace {
-// Struct_140ba7190_rawShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba7190_rawShape {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_140ba7190_rawShape) == 0x10, "Struct_140ba7190_rawShape layout");
-}
+// hkpSphereShape in sub_140ba7190: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 struct RefObj;
 
@@ -101,8 +94,8 @@ void hkpBallGun::fireGun_140ba7190(hkpWorld* a2, void* a3__p) {
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mem = tls->heap;
-    Struct_140ba7190_rawShape* rawShape = (Struct_140ba7190_rawShape*)mem->blockAlloc(0x38);
-    rawShape->unk08 = 0x38;
+    hkpSphereShape* rawShape = (hkpSphereShape*)mem->blockAlloc(0x38);
+    rawShape->memSizeAndFlags = 0x38;
 
     char* shape = hkpSphereShape_ctor((char*)rawShape, this->bulletRadius);
     float m = this->bulletMass;

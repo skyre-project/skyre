@@ -8,6 +8,8 @@
 #include "global_names.h"  // global names
 #include "polymorphic_object.h"
 #include "types/Struct_1412418c0.h"
+#include "types/_nested.h"
+#include "types/BSNavmeshInfo.h"
 #include <intrin.h>
 #include <windows.h>
 namespace {
@@ -34,14 +36,7 @@ struct BSNavmesh;
 struct Opaque_1411b66b0_newRef;
 // Opaque_1411b66b0_srcPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b66b0_srcPtr;
-namespace {
-// Struct_1411b66b0_rec: a record only this function uses, as far as it is known; src: SHAPE (used as BSNavmeshInfo by the code it comes from or goes to, field names from there)
-struct Struct_1411b66b0_rec {
-    unsigned char _pad_0[0x38];
-    void* cell;  // 38
-};
-static_assert(sizeof(Struct_1411b66b0_rec) == 0x40, "Struct_1411b66b0_rec layout");
-}
+// BSNavmeshInfo in sub_1411b66b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1411b66b0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b66b0_out {
@@ -91,14 +86,7 @@ static_assert(sizeof(Struct_1411b6760_oldRef) == 0x10, "Struct_1411b6760_oldRef 
 }
 // Opaque_1411b6760_srcPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b6760_srcPtr;
-namespace {
-// Struct_1411b6760_obj: a record only this function uses, as far as it is known; src: SHAPE (used as BSNavmeshInfo by the code it comes from or goes to, field names from there)
-struct Struct_1411b6760_obj {
-    unsigned char _pad_0[0x38];
-    void* cell;  // 38
-};
-static_assert(sizeof(Struct_1411b6760_obj) == 0x40, "Struct_1411b6760_obj layout");
-}
+// BSNavmeshInfo in sub_1411b6760: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1411b6760_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b6760_dst {
@@ -139,15 +127,6 @@ struct Struct_1411b6df0_req {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411b6df0_req) == 0x20, "Struct_1411b6df0_req layout");
-}
-namespace {
-// Struct_1411b6df0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411b6df0_self {
-    unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    long long unk18;                    // 18
-};
-static_assert(sizeof(Struct_1411b6df0_self) == 0x20, "Struct_1411b6df0_self layout");
 }
 extern "C" char BSTArray_CopyTo_b8840(void* a1, void* a2);
 extern "C" void BSTScrapArray_Push_b8a50(void* arr, void* val);
@@ -234,7 +213,7 @@ char* BSPathingLocation::ctor_b66b0(void* arLoc__p) {
     out->unk28 = arLoc->unk08;
     out->unk2A = 1;
     _ReadWriteBarrier();
-    Struct_1411b66b0_rec* rec = (Struct_1411b66b0_rec*)out->unk10;  // src: GUESS (medium) (object returned by sub_1411deea0)
+    BSNavmeshInfo* rec = (BSNavmeshInfo*)out->unk10;  // src: GUESS (medium) (object returned by sub_1411deea0)
     if (rec != nullptr) {
         Opaque_1411b66b0_newRef* newRef = (Opaque_1411b66b0_newRef*)rec->cell;  // src: GUESS (medium) (ref stored at +0x38)
         Opaque_1411b66b0_newRef* oldRef = (Opaque_1411b66b0_newRef*)out->unk20;  // src: GUESS (medium) (ref currently held at out+0x20)
@@ -263,7 +242,7 @@ char* BSPathingLocation::ctor_b6760(Struct_1412418c0* arLoc /* name src: FO4_PDB
     dst->unk18 = 0;
     dst->unk20 = 0;
     dst->unk28 = arLoc->unk08;
-    Struct_1411b6760_obj* obj = (Struct_1411b6760_obj*)dst->unk10;  // src: GUESS (medium)
+    BSNavmeshInfo* obj = (BSNavmeshInfo*)dst->unk10;  // src: GUESS (medium)
     dst->unk2A = 1;
     if (obj) {
         // Swap the refcounted pointer at dst+0x20 with obj+0x38, adjusting refcounts.
@@ -284,16 +263,16 @@ char* BSPathingLocation::ctor_b6760(Struct_1412418c0* arLoc /* name src: FO4_PDB
 // Clears a2->dword[0x18] when a2->qword[8] is set, dispatches to a1's sub-object, returns a2->dword[0x18] != 0.
 bool BSPathingLocation::GetNavMeshInfos(void* req__p) {
     SKD_FN(1411b6df0);
-    Struct_1411b6df0_self* owner /* src: GUESS (low) */ = (Struct_1411b6df0_self*)this;
+    clib::BSPathingLocation* owner /* src: GUESS (low) */ = (clib::BSPathingLocation*)this;
     Struct_1411b6df0_req* req /* src: GUESS (low) */ = (Struct_1411b6df0_req*)req__p;
-    Struct_1411b6df0_self* self = owner;  // src: GUESS (medium) (object the function works on)
+    clib::BSPathingLocation* self = owner;  // src: GUESS (medium) (object the function works on)
     Struct_1411b6df0_req* request = req;  // src: GUESS (medium) (request record)
     if (request->unk08)
         request->unk18 = 0;  // request is consumed once its flag word is set
-    if (self->unk10) {
-        BSTScrapArray_Push_b8a50(req, &self->unk10);
+    if (self->navMeshInfo) {
+        BSTScrapArray_Push_b8a50(req, &self->navMeshInfo);
     } else {
-        long long subobj = self->unk18;  // src: GUESS (low) (sub-object pointer)
+        long long subobj = (long long)self->navMeshInfoArray;  // src: GUESS (low) (sub-object pointer)
         if (subobj)
             BSTArray_CopyTo_b8840((void*)subobj, req);
     }

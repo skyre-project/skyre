@@ -9,6 +9,7 @@
 #include "types/hkaRagdollInstance.h"
 #include "types/BSFadeNode.h"
 #include "types/hkbCharacter.h"
+#include "types/hkpPositionConstraintMotor.h"
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
@@ -98,14 +99,7 @@ struct Struct_140bdb9d0_v31 {
 static_assert(sizeof(Struct_140bdb9d0_v31) == 0xB8, "Struct_140bdb9d0_v31 layout");
 }
 
-namespace {
-// Struct_140bdb9d0_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bdb9d0_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140bdb9d0_mem) == 0xA, "Struct_140bdb9d0_mem layout");
-}
+// hkpPositionConstraintMotor in sub_140bdb9d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140bdb9d0_v43: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -440,8 +434,8 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
                                         hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                                         hkMemoryAllocator* alloc58 = lifo->heap;
                                         Struct_140bdb9d0_vtbl58* vtbl58 = (Struct_140bdb9d0_vtbl58*)*(void**)alloc58;
-                                        Struct_140bdb9d0_mem* mem = (Struct_140bdb9d0_mem*)(*(char*(__fastcall**)(void*, int))((char*)vtbl58->unk08))(alloc58, 0x30);
-                                        mem->unk08 = 0x30;
+                                        hkpPositionConstraintMotor* mem = (hkpPositionConstraintMotor*)(*(char*(__fastcall**)(void*, int))((char*)vtbl58->unk08))(alloc58, 0x30);
+                                        mem->memSizeAndFlags = 0x30;
                                         constraintMotor = (Struct_140bdb9d0_v77*)mem;
                                         constraintMotor = (Struct_140bdb9d0_v77*)hkpPositionConstraintMotor_ctor((char*)mem, 0.0f);
                                         constraintMotor->unk20 = 0x3F4CCCCDu;

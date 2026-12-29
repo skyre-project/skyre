@@ -214,13 +214,7 @@ struct Opaque_140491990_q7;
 // Opaque_140491990_q8: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140491990_q8;
 
-namespace {
-// Struct_140491990_ammo: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of InventoryEntryData, field names from there)
-struct Struct_140491990_ammo {
-    void* object;  // 00
-};
-static_assert(sizeof(Struct_140491990_ammo) == 0x8, "Struct_140491990_ammo layout");
-}
+// InventoryEntryData in sub_140491990: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140491990_q10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -737,7 +731,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
     if (weap) {
         if ((((unsigned char)(weap->weaponData.animationType - 7)) & 0xfd) == 0 &&
             actor->GetCurrentAmmo() == nullptr) {
-            Struct_140491990_ammo* ammo = (Struct_140491990_ammo*)actor->GetBestUsableAmmo(weap);
+            InventoryEntryData* ammo = (InventoryEntryData*)actor->GetBestUsableAmmo(weap);
             if (ammo) {
                 TESBoundObject* form = (TESBoundObject*)(ammo->object);
                 Struct_1406de5c0* mgr = (Struct_1406de5c0*)ActorEquipManager_pInstance;

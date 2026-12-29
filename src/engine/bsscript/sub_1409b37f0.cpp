@@ -2,6 +2,7 @@
 // Locked ref-swap of a refcounted pair under a TLS tag (0x18); returns the saved tag word.
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -26,14 +27,7 @@ struct Struct_1409b37f0_oldBlock {
 static_assert(sizeof(Struct_1409b37f0_oldBlock) == 0x18, "Struct_1409b37f0_oldBlock layout");
 }
 
-namespace {
-// Struct_1409b37f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b37f0_self {
-    unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409b37f0_self) == 0xA8, "Struct_1409b37f0_self layout");
-}
+// SkyrimScript::FragmentSystem in sub_1409b37f0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1409b37f0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -68,13 +62,13 @@ struct TagScope {
 };
 }
 
-extern "C" unsigned sub_1409b37f0(Struct_1409b37f0_self* self /* src: GUESS (medium) */,
+extern "C" unsigned sub_1409b37f0(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (medium) */,
                                   unsigned flags /* src: GUESS (low) */,
                                   void* const* valueA /* src: GUESS (low) */,
                                   void* const* valueB /* src: GUESS (low) */) {
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block table
     TagScope tag((unsigned*)&threadLocals[g_tls_index]->allocTag);  // src: GUESS (medium) RAII tag set now, restored on return
-    BSRecursiveLock_Lock(&self->unkA0, 0);
+    BSRecursiveLock_Lock(&self->unk0A0, 0);
     Struct_1409b37f0_ref* ref = nullptr;  // src: GUESS (medium) pair holder filled by sub_1409b5d90
     SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(self, flags, &ref);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -102,7 +96,7 @@ extern "C" unsigned sub_1409b37f0(Struct_1409b37f0_self* self /* src: GUESS (med
         }
     }
     ReleaseRefCountedObject_b90e0(ref);
-    volatile long* lock = (volatile long*)&self->unkA0;  // src: GUESS (medium) recursive lock words
+    volatile long* lock = (volatile long*)&self->unk0A0;  // src: GUESS (medium) recursive lock words
     if (lock) {
         _mm_lfence();
         if (lock[0] == (long)GetCurrentThreadId()) {

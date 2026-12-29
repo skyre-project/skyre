@@ -65,19 +65,6 @@ static_assert(sizeof(Struct_141203f70_shared) == 0x10, "Struct_141203f70_shared 
 }
 // Opaque_141203c80_refPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141203c80_refPtr;
-namespace {
-// Struct_141203f70_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSPathingNode at the same offsets
-struct Struct_141203f70_src {
-    unsigned char _pad_0[0x30];
-    void* actionAtNode;                        // 30
-    int unk38;                          // 38
-    int unk3C;                          // 3C
-    int unk40;                          // 40
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_141203f70_src) == 0x48, "Struct_141203f70_src layout");
-}
 struct MemoryManager;
 extern "C" void* BSPathingLocation_ctor_b6600(void* dst, const void* src);
 extern "C" int MovementMessageActivateDoor_GetClassType();
@@ -117,8 +104,6 @@ struct Struct_1412041b0_slot {
     void* ptr;  // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount>::pPtr)
 };
 static_assert(sizeof(Struct_1412041b0_slot) == 0x8, "Struct_1412041b0_slot layout");
-}
-namespace {
 }
 
 // sub_141203e30  name: BSPathingNode::~BSPathingNode  // src: FO4_PDB (BSPathingNode::~BSPathingNode, obj order: same position between paired neighbours, sim 0.88)
@@ -169,7 +154,7 @@ __int64 BSPathingNode::Write(PathingStreamSaveGame* arStream /* name src: FO4_PD
 // sub_141203f70  name: BSPathingNode::Copy  // src: LE_MAP (?Copy@BSPathingNode@@QBEPAV1@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 Struct_1411b6600* BSPathingNode::Copy() {
     SKD_FN(141203f70);
-    Struct_141203f70_src* src /* src: GUESS (medium) */ = (Struct_141203f70_src*)this;
+    BSPathingNode* src /* src: GUESS (medium) */ = this;
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     Struct_1411b6600* copy = (Struct_1411b6600*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48ull, 0u, false);  // src: GUESS (medium)

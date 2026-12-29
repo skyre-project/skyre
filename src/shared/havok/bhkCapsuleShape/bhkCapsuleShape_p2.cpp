@@ -12,15 +12,7 @@
 #include "global_names.h"  // global names
 struct Opaque_141088a70_router;
 
-namespace {
-// Struct_141088a70_memory: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141088a70_memory {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_141088a70_memory) == 0x10, "Struct_141088a70_memory layout");
-}
+// hkpCapsuleShape in sub_141088a70: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_141088c00_tlsValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -95,8 +87,8 @@ bhkCapsuleShape* bhkCapsuleShape::Construct_141088a70(const float* startPoint /*
     unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
     core1_tlsAllocTag = 0x35;  // havok alloc tag for capsule shape
     Opaque_141088a70_router* router = (Opaque_141088a70_router*)(*(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));  // src: GUESS (medium)
-    Struct_141088a70_memory* memory = (Struct_141088a70_memory*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0x50);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
-    memory->unk08 = 0x50;
+    hkpCapsuleShape* memory = (hkpCapsuleShape*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0x50);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
+    memory->memSizeAndFlags = 0x50;
     hkpCapsuleShape* shape = hkpCapsuleShape_ctor_3b6e0(memory, startScaled, endScaled, radius * scale);  // src: GUESS (medium)
     this->SetReferencedObject(shape);
     hkReferencedObject_RemoveReference(shape);
@@ -112,8 +104,8 @@ void bhkCapsuleShape::CreateHavokShape(void* initA /* src: GUESS (low) */, void*
     unsigned allocSize = 0x50;  // src: GUESS (medium)
     hkMemoryRouter* tlsValue = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (medium)
     hkMemoryAllocator* pool = tlsValue->heap;  // src: GUESS (medium)
-    Struct_141088a70_memory* block = (Struct_141088a70_memory*)pool->blockAlloc(allocSize);  // src: GUESS (medium)
-    block->unk08 = allocSize;
+    hkpCapsuleShape* block = (hkpCapsuleShape*)pool->blockAlloc(allocSize);  // src: GUESS (medium)
+    block->memSizeAndFlags = allocSize;
     hkpCapsuleShape* built = hkpCapsuleShape_ctor_3b6e0(block, initA, initB, initF);  // src: GUESS (medium)
     this->SetReferencedObject(built);
     hkReferencedObject_RemoveReference(built);  // drops the local reference after handing it to this

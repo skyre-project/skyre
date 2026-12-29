@@ -2,20 +2,11 @@
 #include "types/BSScript__IStore.h"
 #include "types/Struct_141499f20.h"
 #include "types/CompiledScriptStringTable.h"
+#include "types/BSScript__UnlinkedTypes__InstructionStream.h"
 #include <stddef.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1414d8750_stream: a record only this function uses, as far as it is known; src: SHAPE (the class is BSScript::UnlinkedTypes::InstructionStream, field names from there)
-struct Struct_1414d8750_stream {
-    unsigned char _pad_0[0x8];
-    unsigned int numInstructions;  // 08
-    unsigned char _pad_C[0x1C];
-    void* currentInstruction;  // 28
-};
-static_assert(sizeof(Struct_1414d8750_stream) == 0x30, "Struct_1414d8750_stream layout");
-}
 
 namespace {
 // Struct_1414d8750_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -104,7 +95,7 @@ struct Store {
 };
 }
 
-extern "C" bool sub_1414d8750(Struct_1414d8750_stream* stream, CompiledScriptStringTable* strtab, Store* store, unsigned char major, unsigned char minor, char flag,
+extern "C" bool sub_1414d8750(BSScript__UnlinkedTypes__InstructionStream* stream, CompiledScriptStringTable* strtab, Store* store, unsigned char major, unsigned char minor, char flag,
                               const char* name, Struct_141499f20* logger) {
     char dest[1024];
     char buf[1088];

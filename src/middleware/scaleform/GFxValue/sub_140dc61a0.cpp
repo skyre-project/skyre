@@ -5,6 +5,7 @@
 #include "types/GASPropFlags.h"
 #include "types/GFxASCharacter.h"
 #include "types/GASEnvironment.h"
+#include "types/GFxMovieRoot.h"
 
 namespace {
 // Struct_140dc61a0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -15,16 +16,7 @@ struct Struct_140dc61a0_unkF0 {
 static_assert(sizeof(Struct_140dc61a0_unkF0) == 0x559, "Struct_140dc61a0_unkF0 layout");
 }
 
-namespace {
-// Struct_140dc61a0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GFxMovieRoot at the same offsets
-struct Struct_140dc61a0_v9 {
-    unsigned char _pad_0[0x25E0];
-    unsigned int Flags;  // 25E0
-    unsigned char _pad_25E4[0x4];
-};
-static_assert(sizeof(Struct_140dc61a0_v9) == 0x25E8, "Struct_140dc61a0_v9 layout");
-}
+// GFxMovieRoot in sub_140dc61a0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
 extern "C" bool GASValue_ToBool(char* p1, GASEnvironment* p2);  // 140d0dde0
@@ -36,7 +28,7 @@ extern "C" char sub_140dc61a0(char* self, GASEnvironment* environment, void** na
     if (((Struct_140dc61a0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk558 != 1)
         return GASObject_SetMember(self, environment, name, (char*)value, (char*)flags);
 
-    Struct_140dc61a0_v9* object = (Struct_140dc61a0_v9*)GASEnvironment_GetMovieRoot((char*)environment);
+    GFxMovieRoot* object = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)environment);
     const char* v10 = *(const char**)(*name);
 
     if (!crt_strcmp(v10, "disableFocusAutoRelease")) {

@@ -1,16 +1,9 @@
+#include "types/hkTrackerLayoutCalculator.h"
 // name: hkTrackerLayoutCalculator::calcTypeInfo  // src: FO4_PDB (order: between 140ac30a0 and 140ac35a0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 432, here 608)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ac3330: resolve the size/alignment/flags of a type-descriptor node into a 0xE-byte result record.
 // Returns 0 on success, 1 when the node cannot be resolved.
 
-namespace {
-// Struct_140ac3330_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkTrackerLayoutCalculator, field names from there)
-struct Struct_140ac3330_a1 {
-    unsigned char _pad_0[0x10];
-    unsigned char layoutMap[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ac3330_a1) == 0x18, "Struct_140ac3330_a1 layout");
-}
 
 namespace {
 // Struct_140ac3330_e: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -76,7 +69,7 @@ extern "C" char* hkMemoryTracker_getInstance();  // 140ac2240
 extern "C" char* hkMemoryTracker_findTypeDefinition(char* reg, void* key);  // 140ac20b0
 extern "C" char* hkTrackerLayoutCalculator_getLayout(char* self, unsigned int* node);  // 140ac2720
 
-extern "C" unsigned long long sub_140ac3330(Struct_140ac3330_a1* self, unsigned int* type /* src: GUESS (medium) */, Struct_140ac3330_a3* typeInfo /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_140ac3330(hkTrackerLayoutCalculator* self, unsigned int* type /* src: GUESS (medium) */, Struct_140ac3330_a3* typeInfo /* src: GUESS (medium) */) {
     unsigned int kind = *type;
     switch ((int)kind) {
     case 1:

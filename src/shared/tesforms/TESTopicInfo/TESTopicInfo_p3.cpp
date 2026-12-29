@@ -434,14 +434,7 @@ struct Struct_1403f2f20_cursor {
 };
 static_assert(sizeof(Struct_1403f2f20_cursor) == 0x10, "Struct_1403f2f20_cursor layout");
 }
-namespace {
-// Struct_1403f2f20_allocated: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403f2f20_allocated {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-};
-static_assert(sizeof(Struct_1403f2f20_allocated) == 0x10, "Struct_1403f2f20_allocated layout");
-}
+// TESTopicKeyEntry in sub_1403f2f20: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" char DAT_14209df40[];
 extern "C" void BSTScatterTable_Insert_f38c0(void* reg, void* a, void* b, void* c);  // 1403f38c0
 namespace {
@@ -1266,19 +1259,19 @@ void TESTopicInfo::AddValueToKeyedList(void* value__p) {
     Opaque_1403f2f20_value* value /* src: GUESS (medium) */ = (Opaque_1403f2f20_value*)value__p;
     if (!value) return;
     // list head: [0] = value slot, [1] = next node
-    Struct_1403f2f20_allocated* head = (Struct_1403f2f20_allocated*)::sub_1403f4a40(this);  // src: GUESS (medium)
+    TESTopicKeyEntry* head = (TESTopicKeyEntry*)::sub_1403f4a40(this);  // src: GUESS (medium)
     void* newHeadOut;  // src: GUESS (low)
     TESTopicInfo* registryKey;  // src: GUESS (low)
     TESTopicKeyEntry* registryHead;  // src: GUESS (low)
     if (!head) {
         // first use: allocate a head node and register it under key
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1403f2f20_allocated* allocated = (Struct_1403f2f20_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL, 0u, false);  // src: GUESS (medium)
+        TESTopicKeyEntry* allocated = (TESTopicKeyEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL, 0u, false);  // src: GUESS (medium)
         newHeadOut = allocated;
         head = allocated;
         if (allocated) {
-            allocated->unk00 = 0;
-            allocated->unk08 = 0;
+            allocated->value = 0;
+            allocated->next = 0;
         } else {
             head = 0;
         }
@@ -1288,22 +1281,22 @@ void TESTopicInfo::AddValueToKeyedList(void* value__p) {
     }
     // walk to the last node in the chain
     Struct_1403f2f20_cursor* cursor;  // src: GUESS (high)
-    for (cursor = (Struct_1403f2f20_cursor*)head->unk08; cursor; cursor = cursor->unk08) head = (Struct_1403f2f20_allocated*)cursor;
-    if (head->unk00) {
+    for (cursor = (Struct_1403f2f20_cursor*)head->next; cursor; cursor = cursor->unk08) head = (TESTopicKeyEntry*)cursor;
+    if (head->value) {
         // slot taken: allocate a new node and link it after the tail
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1403f2f20_allocated* newNode = (Struct_1403f2f20_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL, 0u, false);  // src: GUESS (medium)
+        TESTopicKeyEntry* newNode = (TESTopicKeyEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL, 0u, false);  // src: GUESS (medium)
         newHeadOut = newNode;
         if (newNode) {
-            newNode->unk00 = value;
-            newNode->unk08 = 0;
-            head->unk08 = newNode;
+            newNode->value = value;
+            newNode->next = 0;
+            head->next = newNode;
         } else {
-            head->unk08 = 0;
+            head->next = 0;
         }
     } else {
         // empty head: store the value directly
-        head->unk00 = value;
+        head->value = value;
     }
 }
 

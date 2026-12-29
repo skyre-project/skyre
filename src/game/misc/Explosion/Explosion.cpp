@@ -260,8 +260,6 @@ struct Struct_1407e45b0_refObj {
 static_assert(sizeof(Struct_1407e45b0_refObj) == 0xC0, "Struct_1407e45b0_refObj layout");
 }
 
-namespace {
-}
 
 namespace {
 // Struct_1407e5a70_processList: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -308,14 +306,7 @@ struct Struct_1407e6850_shape0 {
 static_assert(sizeof(Struct_1407e6850_shape0) == 0x18, "Struct_1407e6850_shape0 layout");
 }
 
-namespace {
-// Struct_1407e6850_shape: the part of an object this function uses; src: SHAPE (a view, passed to methods of bhkShape, field names from there)
-struct Struct_1407e6850_shape {
-    unsigned char _pad_0[0x20];
-    unsigned int materialID;  // 20
-};
-static_assert(sizeof(Struct_1407e6850_shape) == 0x24, "Struct_1407e6850_shape layout");
-}
+// bhkShape in sub_1407e6850: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1407e8080_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -372,8 +363,6 @@ struct Opaque_1407e6850_tmpOut;
 // Opaque_1407e86d0_vres: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407e86d0_vres;
 
-namespace {
-}
 
 namespace {
 // Struct_1407e5a70_procEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -397,8 +386,6 @@ struct Struct_1407e5a70_subNode {
 static_assert(sizeof(Struct_1407e5a70_subNode) == 0x168, "Struct_1407e5a70_subNode layout");
 }
 
-namespace {
-}
 
 namespace {
 struct Struct_1407e6850_cd;
@@ -414,11 +401,7 @@ struct Struct_1407e6850_rec {
 static_assert(sizeof(Struct_1407e6850_rec) == 0x20, "Struct_1407e6850_rec layout");
 }
 
-namespace {
-}
 
-namespace {
-}
 
 namespace {
 // Struct_1407e6850_cd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1991,7 +1974,7 @@ void Explosion::ApplyImpactDecals() {
                                                     } else {
                                                         Struct_1407e6850_shape0* shape0 = cd->unk00;
                                                         if (shape0) {
-                                                            Struct_1407e6850_shape* shape = (Struct_1407e6850_shape*)shape0->unk10;
+                                                            bhkShape* shape = (bhkShape*)shape0->unk10;
                                                             if (shape) {
                                                                 bodyMat = shape->materialID;
                                                                 ok = true;

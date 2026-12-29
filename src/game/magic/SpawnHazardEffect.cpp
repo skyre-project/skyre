@@ -11,20 +11,14 @@
 #include <stdint.h>
 #include "types/MemoryManager.h"
 #include "types/MagicItem.h"
+#include "types/Hazard.h"
 #include "global_names.h"  // global names
 struct ActiveEffect;
 struct EffectSetting;
 struct SpawnHazardEffect;
 struct TESObjectREFR;
 
-namespace {
-// Struct_140666c00_lookup: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140666c00_lookup {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-};
-static_assert(sizeof(Struct_140666c00_lookup) == 0x14, "Struct_140666c00_lookup layout");
-}
+// Hazard in sub_140666c00: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405bb090
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void SpawnHazardEffect_SpawnHazard(SpawnHazardEffect* a);  // 140666ed0
@@ -88,11 +82,11 @@ long long SpawnHazardEffect::Finish_140666c00() {
     SKD_FN(140666c00);
     long long ret = 0;  // src: GUESS (medium) (returned value, last flags or refcount)
     if (this->elapsedSeconds < this->duration) {
-        Struct_140666c00_lookup* lookup = 0;  // src: GUESS (medium) (out-param of sub_1405c8c10)
+        Hazard* lookup = 0;  // src: GUESS (medium) (out-param of sub_1405c8c10)
         ret = BSPointerHandleManagerInterface_GetSmartPointer_c8c10(&this->hazard, &lookup);  // src: GUESS (low) (hazard handle is the lookup key)
         TESObjectREFR* lookupRef = (TESObjectREFR*)lookup;  // src: GUESS (medium) (same value as lookup, kept as byte pointer)
         if (lookup) {
-            unsigned lookupFlags = lookup->unk10;  // src: GUESS (medium) (flags word at +0x10)
+            unsigned lookupFlags = lookup->formFlags;  // src: GUESS (medium) (flags word at +0x10)
             ret = lookupFlags >> 5;
             if ((lookupFlags & 0x20) == 0)
                 Hazard_Kill((TESObjectREFR*)lookup);

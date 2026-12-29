@@ -19,6 +19,7 @@
 #include "types/Struct_1406e0db0.h"
 #include "global_names.h"  // global names
 #include "types/ActorValueOwner.h"
+#include "types/_nested.h"
 namespace {
 // Struct_1406e0210_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e0210_self {
@@ -145,23 +146,6 @@ struct Struct_1406e0680_child {
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_1406e0680_child) == 0x28, "Struct_1406e0680_child layout");
-}
-namespace {
-// Struct_1406e0680_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of ActorPackage at the same offsets
-struct Struct_1406e0680_record {
-    unsigned char _pad_0[0x8];
-    Struct_1406e0680_child* package;    // 08  // src: FO4_PDB (confidence: high) (ActorPackage::pPackage)
-    void* data;                        // 10
-    unsigned int target;                 // 18
-    unsigned char currentProcedureIndex[0x4];           // 1C
-    unsigned char packageStartTime[0x4];           // 20
-    unsigned char modifiedPackageFlag[0x4];           // 24
-    unsigned char modifiedInterruptFlag[0x2];           // 28
-    unsigned char actorPackageFlags[0x1];           // 2A
-    unsigned char preferredSpeed[0x1];           // 2B only its address is used: extent unknown
-};
-static_assert(sizeof(Struct_1406e0680_record) == 0x30, "Struct_1406e0680_record layout");
 }
 extern "C" char* DAT_14219ded8;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
@@ -297,14 +281,14 @@ void ActorPackage::InitFromPackage(TESPackage* instance /* src: GUESS (medium) *
 // Serializes object fields through a stream/archive vtable and releases a refcounted helper.
 long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (medium) */) {
     SKD_FN(1406e0680);
-    Struct_1406e0680_record* record /* src: GUESS (low) */ = (Struct_1406e0680_record*)this;
+    clib::ActorPackage* record /* src: GUESS (low) */ = (clib::ActorPackage*)this;
     Actor* version = archive->GetActor();  // src: GUESS (low) [retyped version -> Actor: GUESS (confidence: low), read off the code]
     archive->WriteTag3((unsigned long long)record->package);
-    Struct_1406e0680_child* owner = record->package;  // src: GUESS (medium)
+    Struct_1406e0680_child* owner = (Struct_1406e0680_child*)record->package;  // src: GUESS (medium)
     s64 status = 0;  // src: GUESS (low)
     if (owner) {
         if (TESDataHandler_IsFormIDCreated((TESDataHandler*)g_pTESDataHandler, (char*)(unsigned long long)owner->unk14)) {
-            Struct_1406e0680_child* child = record->package;  // src: GUESS (medium)
+            Struct_1406e0680_child* child = (Struct_1406e0680_child*)record->package;  // src: GUESS (medium)
             char flagByte = child->unk24;  // src: GUESS (low)
             bool accepted = ((TESPackage*)child)->IsPackageOwner(version);  // src: GUESS (low)
             char flagValue = flagByte;  // src: GUESS (low)
@@ -312,7 +296,7 @@ long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (mediu
             flagByte = flagValue;
             archive->SaveDataEndian(&flagByte, 1);
             if (flagByte != (char)0xFF) {
-                Struct_1406e0680_child* subObj = record->package;  // src: GUESS (medium)
+                Struct_1406e0680_child* subObj = (Struct_1406e0680_child*)record->package;  // src: GUESS (medium)
                 ((TESForm*)subObj)->SaveGame(archive);
             }
         }

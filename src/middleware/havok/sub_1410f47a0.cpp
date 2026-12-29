@@ -2,18 +2,11 @@
 // sub_1410f47a0: hkgpConvexHull::getMajorAxesplanes computation from mass properties
 #include "types/hkError.h"
 #include "types/Struct_1410f3e00.h"
+#include "types/hkgpConvexHull.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1410f47a0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkgpConvexHull, field names from there)
-struct Struct_1410f47a0_a1 {
-    unsigned char _pad_0[0x10];
-    char* data;  // 10
-};
-static_assert(sizeof(Struct_1410f47a0_a1) == 0x18, "Struct_1410f47a0_a1 layout");
-}
 
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
@@ -28,7 +21,7 @@ extern "C" __m128 DAT_1419ba4a0;
 extern "C" __m128 DAT_1419ba4b0;
 extern "C" __m128 DAT_141b5c730;
 
-extern "C" __int64 sub_1410f47a0(Struct_1410f47a0_a1* a1, __m128* a2) {
+extern "C" __int64 sub_1410f47a0(hkgpConvexHull* a1, __m128* a2) {
     Struct_1410f3e00* v2 = (Struct_1410f3e00*)a1->data;
     int idx[4];
     union {

@@ -55,8 +55,6 @@ static_assert(sizeof(Struct_1408a9a40_data) == 0x18, "Struct_1408a9a40_data layo
 struct Pathing;
 // Opaque_1408a9a40_rng: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408a9a40_rng;
-namespace {
-}
 extern "C" __declspec(thread) char* ptr_tls6a0;
 extern "C" unsigned DAT_14325533c;
 extern "C" char DAT_1420a15b8[];
@@ -179,8 +177,6 @@ struct Struct_1408aa3c0_ctx {
 static_assert(sizeof(Struct_1408aa3c0_ctx) == 0x160, "Struct_1408aa3c0_ctx layout");
 }
 namespace {
-}
-namespace {
 // Struct_1408aa3c0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa3c0_threadData {
     unsigned char _pad_0[0x6A0];
@@ -224,28 +220,10 @@ struct RefGuard {
 };
 }
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_1408aa490_block: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorHover by the code it comes from or goes to, field names from there)
-struct Struct_1408aa490_block {
-    void* path;                        // 00
-    void* disableActionController;                        // 08
-    unsigned char hoverTimer[0x8];           // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408aa490_block) == 0x18, "Struct_1408aa490_block layout");
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-// Struct_1408aa4e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408aa4e0_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    float unk10;                        // 10
-};
-static_assert(sizeof(Struct_1408aa4e0_self) == 0x18, "Struct_1408aa4e0_self layout");
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
@@ -488,7 +466,7 @@ void CombatBehaviorHover::Exit() {
 // sub_1408aa490: forwards a1[0] and a1[1] to sub_140854fa0 with stream a2, then tail-calls sub_140736e90(&a1[0x10], a2).
 void CombatBehaviorHover::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408aa490);
-    Struct_1408aa490_block* block /* src: GUESS (medium) */ = (Struct_1408aa490_block*)this;
+    CombatBehaviorHover* block /* src: GUESS (medium) */ = this;
     CombatObject_Save(stream, block->path);
     CombatObject_Save(stream, block->disableActionController);
     AITimer_SaveGame(&block->hoverTimer, stream);
@@ -498,26 +476,26 @@ void CombatBehaviorHover::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
 // Refreshes two refcounted slots at holder+0 and holder+8 from the stream, then updates the float block at holder+0x10.
 void CombatBehaviorHover::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408aa4e0);
-    Struct_1408aa4e0_self* holder /* src: GUESS (medium) */ = (Struct_1408aa4e0_self*)this;
-    Struct_1408aa4e0_self* self = holder;  // src: GUESS (high)
+    CombatBehaviorHover* holder /* src: GUESS (medium) */ = this;
+    CombatBehaviorHover* self = holder;  // src: GUESS (high)
     CombatProjectileAimController* newFirst = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    NiRefObject* oldFirst = (NiRefObject*)self->unk00;  // src: GUESS (medium)
+    NiRefObject* oldFirst = (NiRefObject*)self->path;  // src: GUESS (medium)
     if (((char*)oldFirst) != (char*)newFirst) {
         if (newFirst)
             _InterlockedIncrement((volatile long*)&newFirst->_refCount);
-        self->unk00 = newFirst;
+        self->path = newFirst;
         // Release the previous object; its vtable slot 1 is the destructor.
         if (oldFirst && _InterlockedExchangeAdd((volatile long*)&oldFirst->_refCount, -1) == 1)
             oldFirst->DeleteThis();
     }
     CombatProjectileAimController* newSecond = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    NiRefObject* oldSecond = (NiRefObject*)self->unk08;  // src: GUESS (medium)
+    NiRefObject* oldSecond = (NiRefObject*)self->disableActionController;  // src: GUESS (medium)
     if (((char*)oldSecond) != (char*)newSecond) {
         if (newSecond)
             _InterlockedIncrement((volatile long*)&newSecond->_refCount);
-        self->unk08 = newSecond;
+        self->disableActionController = newSecond;
         if (oldSecond && _InterlockedExchangeAdd((volatile long*)&oldSecond->_refCount, -1) == 1)
             oldSecond->DeleteThis();
     }
-    AITimer_LoadGame(&self->unk10, stream);
+    AITimer_LoadGame(&self->hoverTimer, stream);
 }

@@ -3,16 +3,10 @@
 // sub_140d589f0: GFx movie clip transform / blend handler
 #include "types/GASFnCall.h"
 #include "types/GFxSprite.h"
+#include "types/GASMatrixObject.h"
 #include <stdint.h>
 
-namespace {
-// Struct_140d589f0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d589f0_v10 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d589f0_v10) == 0x28, "Struct_140d589f0_v10 layout");
-}
+// GASMatrixObject in sub_140d589f0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d589f0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -66,7 +60,7 @@ extern "C" void sub_140d589f0(GASFnCall* object /* src: GUESS (low) */) {
             int cmd = 0x42;
             if (object->NArgs > 1) {
                 char* matrixArgument = GASFnCall_Arg((char*)object, 1);
-                Struct_140d589f0_v10* matrixObject = (Struct_140d589f0_v10*)GASValue_ToObject(matrixArgument, (char*)(void*)object->Env);
+                GASMatrixObject* matrixObject = (GASMatrixObject*)GASValue_ToObject(matrixArgument, (char*)(void*)object->Env);
                 if (matrixObject) {
                     char* sub10 = (char*)&matrixObject->unk20;
                     if ((*(unsigned int (**)(void*))(*(char**)sub10 + 0x10))(sub10) == 0xF) {

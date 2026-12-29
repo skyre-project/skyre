@@ -16,14 +16,6 @@ struct Struct_140cc36a0_self_2 {
 };
 static_assert(sizeof(Struct_140cc36a0_self_2) == 0x48, "Struct_140cc36a0_self_2 layout");
 }
-namespace {
-// Struct_140cc36a0_self: a record only this function uses, as far as it is known; src: SHAPE (used as hkpGskfAgent by the code it comes from or goes to, field names from there)
-struct Struct_140cc36a0_self {
-    unsigned char _pad_0[0x42];
-    unsigned char manifold_numContactPoints;  // 42
-};
-static_assert(sizeof(Struct_140cc36a0_self) == 0x43, "Struct_140cc36a0_self layout");
-}
 
 // sub_140cc33f0  name: hkpGskfAgent::registerAgent  // src: LE_MAP (?registerAgent@hkpGskfAgent@@SAXPAVhkpCollisionDispatcher@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 5.4 above the next one)
 // sub_140cc33f0: zero a 16-bit slot, fill a 32-byte record via sub_140cc33b0, then forward it to sub_140b34770 with tag 0x13.
@@ -47,9 +39,9 @@ long long hkpGskfAgent::registerAgent(long long self /* src: GUESS (low) */) {
 // sub_140cc36a0: assigns a 16-bit value to the first free (0xFFFF) 8-byte slot in the array at +0x46
 void hkpGskfAgent::commitPotential_140cc36a0(uint16_t val) {
     SKD_FN(140cc36a0);
-    Struct_140cc36a0_self* self = (Struct_140cc36a0_self*)this;
+    hkpGskfAgent* self = this;
     int i = 0;
-    int64_t count = self->manifold_numContactPoints;
+    int64_t count = self->manifold.numContactPoints;
     if (count > 0) {
         uint16_t* p = &((Struct_140cc36a0_self_2*)self)->unk46;
         for (s64 j = 0; j < count; ++j, ++i, p += 4) {

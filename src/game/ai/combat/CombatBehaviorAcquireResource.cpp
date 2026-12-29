@@ -42,12 +42,8 @@ struct Struct_140871f40_obj {
 };
 static_assert(sizeof(Struct_140871f40_obj) == 0x160, "Struct_140871f40_obj layout");
 }
-namespace {
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" CombatBehaviorResource* CombatBehaviorController_GetResource(void* rcx, void* rdx, void* r8);  // 14086e370
-namespace {
-}
 extern "C" void CombatBehaviorThread_dtor(void* param_1);  // 140872c20
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 struct CombatBehaviorThread;
@@ -116,25 +112,7 @@ struct Struct_140872310_unk6A0 {
 };
 static_assert(sizeof(Struct_140872310_unk6A0) == 0x154, "Struct_140872310_unk6A0 layout");
 }
-namespace {
-struct Struct_140872310_parent;
-}
-namespace {
-// Struct_140872310_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140872310_parent {
-    unsigned char _pad_0[0x138];
-    void* unk138;  // 138
-};
-static_assert(sizeof(Struct_140872310_parent) == 0x140, "Struct_140872310_parent layout");
-}
-namespace {
-// Struct_140872310_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140872310_self {
-    unsigned char _pad_0[0x10];
-    Struct_140872310_parent* childThread;  // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorAcquireResource::pChildThread)
-};
-static_assert(sizeof(Struct_140872310_self) == 0x18, "Struct_140872310_self layout");
-}
+// CombatBehaviorThread in sub_140872310: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140872310_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140872310_tls {
@@ -153,16 +131,7 @@ __forceinline char* tls_block() {
 }
 // Opaque_140872420_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140872420_mem;
-namespace {
-// Struct_140872420_manager: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorThread by the code it comes from or goes to, field names from there)
-struct Struct_140872420_manager {
-    unsigned char _pad_0[0x138];
-    void* currentNode;  // 138
-    unsigned char _pad_140[0x18];
-    void* controller;  // 158
-};
-static_assert(sizeof(Struct_140872420_manager) == 0x160, "Struct_140872420_manager layout");
-}
+// CombatBehaviorThread in sub_140872420: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140872420_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatBehaviorAcquireResource at the same offsets
@@ -345,9 +314,9 @@ int CombatBehaviorAcquireResource::Update() {
 // sub_140872310: TLS-slot lookup; tail-dispatch to sub_140872fa0 or set flag bit 0x1 at +0x150 of the TLS object.
 void CombatBehaviorAcquireResource::Abort() {
     SKD_FN(140872310);
-    Struct_140872310_self* self /* src: GUESS (high) */ = (Struct_140872310_self*)this;
-    Struct_140872310_parent* parent = self->childThread;  // src: GUESS (medium) (pointer at +0x10 of self)
-    if (!parent || !parent->unk138) {
+    CombatBehaviorAcquireResource* self /* src: GUESS (high) */ = this;
+    CombatBehaviorThread* parent = (CombatBehaviorThread*)self->childThread;  // src: GUESS (medium) (pointer at +0x10 of self)
+    if (!parent || !parent->currentNode) {
         ((void (*)(void* self /* src: GUESS (medium) (per-thread object passed to Ascend) */))CombatBehaviorThread_Ascend)(((Struct_140872310_ret*)(tls_block()))->unk6A0);
         return;
     }
@@ -367,7 +336,7 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadGameBuffer* loadBuf /* src: 
     loadBuf->LoadStringA_140637c30(&ref.v);
     loadBuf->LoadDataEndian(&self->priority, 4);
     loadBuf->LoadDataEndian(&self->flags, 4);
-    Struct_140872420_manager* manager = (Struct_140872420_manager*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (medium)
+    CombatBehaviorThread* manager = (CombatBehaviorThread*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (medium)
     CombatBehaviorController_GetResource(manager->controller, &ref.v, self);
     if ((unsigned char)(self->flags >> 31)) {
         if (MemoryManager_Instance_uiinitFence != 2)

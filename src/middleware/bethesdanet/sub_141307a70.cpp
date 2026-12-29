@@ -4,17 +4,9 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/_Ref_count_obj.h"
 
-namespace {
-// Struct_141307a70_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141307a70_obj {
-    unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141307a70_obj) == 0x18, "Struct_141307a70_obj layout");
-}
+// _Ref_count_obj in sub_141307a70: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_141307a70_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -50,7 +42,7 @@ extern "C" void std_Ref_count_obj_ctor(void* self, void* p);  // 1413074d0
 extern "C" void sub_1413094c0(char* a, char* b);
 
 extern "C" void** sub_141307a70(void** a1, void* a2) {
-    Struct_141307a70_obj* obj = (Struct_141307a70_obj*)g_bnet_ModDetails_dtor_pItem(0xD8);
+    _Ref_count_obj* obj = (_Ref_count_obj*)g_bnet_ModDetails_dtor_pItem(0xD8);
     void* newBlock = obj;
     try {
         std_Ref_count_obj_ctor(obj, a2);
@@ -62,7 +54,7 @@ extern "C" void** sub_141307a70(void** a1, void* a2) {
             if (!v5 || v5->unk08 == 0) {
                 if (obj) {
                     _InterlockedIncrement((volatile long*)&obj->unk08);
-                    obj = (Struct_141307a70_obj*)a1[1];
+                    obj = (_Ref_count_obj*)a1[1];
                     if (obj)
                         _InterlockedIncrement((volatile long*)&obj->unk0C);
                 }

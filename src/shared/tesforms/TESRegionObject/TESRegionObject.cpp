@@ -133,22 +133,8 @@ struct Struct_1402573b0_rec {
 };
 static_assert(sizeof(Struct_1402573b0_rec) == 0x38, "Struct_1402573b0_rec layout");
 }
-namespace {
-// Struct_1402573b0_sourceInfo: a record only this function uses, as far as it is known; src: SHAPE (used as TESForm by the code it comes from or goes to, field names from there)
-struct Struct_1402573b0_sourceInfo {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14
-};
-static_assert(sizeof(Struct_1402573b0_sourceInfo) == 0x18, "Struct_1402573b0_sourceInfo layout");
-}
-namespace {
-// Struct_1402573b0_node_unk40: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1402573b0_node::unk40; used as TESRegionObjectList by the code it comes from or goes to, field names from there)
-struct Struct_1402573b0_node_unk40 {
-    unsigned char _pad_0[0x8];
-    unsigned char item[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402573b0_node_unk40) == 0x10, "Struct_1402573b0_node_unk40 layout");
-}
+// TESForm in sub_1402573b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
+// TESRegionObjectList in sub_1402573b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1402573b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402573b0_node {
@@ -172,7 +158,7 @@ struct Struct_1402573b0_node {
     unsigned char _pad_36[0x2];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x4];
-    Struct_1402573b0_node_unk40* unk40;  // 40
+    TESRegionObjectList* unk40;  // 40
 };
 static_assert(sizeof(Struct_1402573b0_node) == 0x48, "Struct_1402573b0_node layout");
 }
@@ -648,7 +634,7 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
     int recordIndex = apData->unk0C;  // src: GUESS (medium) (index of the new record)
     long long byteOffset = (long long)recordIndex * 0x34;  // src: GUESS (medium) (byte offset of the new record)
     Struct_1402573b0_rec* rec = (Struct_1402573b0_rec*)((char*)apData->unk00 + byteOffset);  // src: GUESS (medium) (new record)
-    Struct_1402573b0_sourceInfo* sourceInfo = (Struct_1402573b0_sourceInfo*)node->unk08;  // src: GUESS (low) (source info block)
+    TESForm* sourceInfo = (TESForm*)node->unk08;  // src: GUESS (low) (source info block)
     rec->unk04 = aiParentIndex;
     rec->unk00 = sourceInfo->formID;
     rec->unk08 = node->unk10;

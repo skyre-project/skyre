@@ -5,6 +5,7 @@
 #include "types/GFxStyledText.h"
 #include "global_names.h"  // global names
 #include "types/StyledTextBuffer.h"
+#include "types/GFxTextParagraph.h"
 
 namespace {
 // Struct_140e43140_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -26,25 +27,8 @@ struct Struct_140e43140_arr {
 static_assert(sizeof(Struct_140e43140_arr) == 0x10, "Struct_140e43140_arr layout");
 }
 
-namespace {
-// Struct_140e43140_dst: the part of an object this function uses; src: SHAPE (a view, passed to methods of GFxTextParagraph, field names from there)
-struct Struct_140e43140_dst {
-    unsigned char _pad_0[0x8];
-    unsigned long long Text_Size;  // 08
-    unsigned char _pad_10[0x8];
-    void* pFormat;  // 18
-};
-static_assert(sizeof(Struct_140e43140_dst) == 0x20, "Struct_140e43140_dst layout");
-}
+// GFxTextParagraph in sub_140e43140: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140e43140_lp: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxTextParagraph, field names from there)
-struct Struct_140e43140_lp {
-    unsigned char _pad_0[0x8];
-    unsigned long long Text_Size;  // 08
-};
-static_assert(sizeof(Struct_140e43140_lp) == 0x10, "Struct_140e43140_lp layout");
-}
 
 namespace {
 // Struct_140e43140_sp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -162,14 +146,14 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
         run = 0;
 
     if ((long long)source->Paragraphs_Size == 1) {
-        Struct_140e43140_dst* dst = (Struct_140e43140_dst*)Para((char*)arr, cur);  // src: GUESS (medium)
+        GFxTextParagraph* dst = (GFxTextParagraph*)Para((char*)arr, cur);  // src: GUESS (medium)
         Struct_140e43140_src* src = (Struct_140e43140_src*)*(char**)source->Paragraphs;  // src: GUESS (medium)
         StyledText_InsertStyledRange((char*)dst, (long long)self->pTextAllocator, (long long*)src, 0, offset, TrimLen((char*)src));
         if (offset == 0)
             GFxTextParagraph_SetFormat_45450((char*)dst, self->pTextAllocator, src->unk18);
         run += dst->Text_Size;
     } else {
-        Struct_140e43140_dst* dst = (Struct_140e43140_dst*)Para((char*)arr, cur);  // src: GUESS (medium)
+        GFxTextParagraph* dst = (GFxTextParagraph*)Para((char*)arr, cur);  // src: GUESS (medium)
         void* iter2[2] = {iter[0], iter[1]};  // rsp+0x40
         if (cur < arr->unk08)
             iter2[1] = (void*)(cur + 1);
@@ -245,11 +229,11 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
     }
 
     long long last = (long long)self->Paragraphs_Size - 1;  // src: GUESS (low)
-    Struct_140e43140_lp* lp = 0;  // src: GUESS (low)
+    GFxTextParagraph* lp = 0;  // src: GUESS (low)
     if (last >= 0 && last < (int)(long long)self->Paragraphs_Size)
-        lp = (Struct_140e43140_lp*)Para((char*)&self->Paragraphs, last);
+        lp = (GFxTextParagraph*)Para((char*)&self->Paragraphs, last);
     if (lp == 0)
-        lp = (Struct_140e43140_lp*)Scaleform_Render_Text_StyledText_AppendNewParagraph(self, 0);
+        lp = (GFxTextParagraph*)Scaleform_Render_Text_StyledText_AppendNewParagraph(self, 0);
     if (lp) {
         unsigned long long len = lp->Text_Size;  // src: GUESS (low)
         bool term = false;  // src: GUESS (low)

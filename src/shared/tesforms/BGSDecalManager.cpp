@@ -52,8 +52,6 @@ struct Struct_1401ff9d0_p {
 
 // Opaque_1401ff090_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401ff090_entry;
-namespace {
-}
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
@@ -94,14 +92,7 @@ struct Ref23 {
     }
 };
 }
-namespace {
-// Struct_1401ff9d0_n: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401ff9d0_n {
-    unsigned char _pad_0[0x30];
-    void* unk30;  // 30
-};
-static_assert(sizeof(Struct_1401ff9d0_n) == 0x38, "Struct_1401ff9d0_n layout");
-}
+// BGSDecalNode in sub_1401ff9d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 struct ShadowSceneNode;
 extern "C" long DAT_1421a3df0;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
@@ -200,8 +191,6 @@ struct Ref {
 };
 }
 struct BSTempEffectSimpleDecal;
-namespace {
-}
 namespace {
 // Struct_1401ffdf0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ffdf0_entry {
@@ -337,8 +326,6 @@ struct Elem {
         operator_delete_sized(ptr, sz);
     }
 };
-}
-namespace {
 }
 // 140ce0980
 namespace {
@@ -666,9 +653,9 @@ void BGSDecalManager::RemoveAllDecals(bool keepLive /* src: GUESS (medium) */) {
     PtrArr& pend /* src: GUESS (medium) */ = *(PtrArr*)&self->unk48;
     if (keepLive) {
         for (It it /* src: GUESS (medium) */ = pend.begin(); it != pend.end();) {
-            Struct_1401ff9d0_n* n /* src: GUESS (medium) */ = (Struct_1401ff9d0_n*)*it.p;
+            BGSDecalNode* n /* src: GUESS (medium) */ = (BGSDecalNode*)*it.p;
             if (!n) goto next;
-            if (n->unk30) {
+            if (n->parent) {
                 BGSDecalNode_RemoveTempDecals((BGSDecalNode*)n, 0);
                 if (((Struct_1401ff9d0_p*)(*it.p))->unk138 != 0) goto next;
                 g_pMainShadowSceneNode->RemoveObject((NiNode*)*it.p, true, true);
@@ -684,9 +671,9 @@ void BGSDecalManager::RemoveAllDecals(bool keepLive /* src: GUESS (medium) */) {
         }
     } else {
         for (unsigned i /* src: GUESS (high) */ = 0; i < pend.size; ++i) {
-            Struct_1401ff9d0_n* n /* src: GUESS (medium) */ = (Struct_1401ff9d0_n*)pend.data[i];
+            BGSDecalNode* n /* src: GUESS (medium) */ = (BGSDecalNode*)pend.data[i];
             if (n) {
-                void** r /* src: GUESS (medium) */ = (void**)n->unk30;
+                void** r /* src: GUESS (medium) */ = (void**)n->parent;
                 if (r) ((NiNode*)r)->DetachChild2((NiAVObject*)n);  // retail rdx = the child (DetachChild)
             }
         }

@@ -4,9 +4,9 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140d98ce0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d98ce0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxTextFormat, field names from there)
 struct Struct_140d98ce0_self {
-    int unk00;  // 00
+    int RefCount;  // 00
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140d98ce0_self) == 0x8, "Struct_140d98ce0_self layout");
@@ -16,7 +16,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140d98ce0(Struct_140d98ce0_self* self) {
     void* result;
-    if (--self->unk00 == 0) {
+    if (--self->RefCount == 0) {
         GFxTextFormat_dtor((char*)self);
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         return ((void* (*)(void*, char*))obj->vtbl->Free)(obj, (char*)self);

@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -13,16 +14,6 @@ struct Struct_ResetGuard_p {
 };
 }
 
-namespace {
-// Struct_140bd87a0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of hkArray at the same offsets
-struct Struct_140bd87a0_p {
-    void* data;                        // 00
-    unsigned int size;                 // 08
-    int capacityAndFlags;                          // 0C
-};
-static_assert(sizeof(Struct_140bd87a0_p) == 0x10, "Struct_140bd87a0_p layout");
-}
 
 extern "C" char DAT_1420bce08[];
 
@@ -36,8 +27,8 @@ struct ResetGuard {
 };
 }
 
-extern "C" __int64 sub_140bd87a0(Struct_140bd87a0_p* a1) {
-    Struct_140bd87a0_p* p = a1;
+extern "C" __int64 sub_140bd87a0(clib::hkArray* a1) {
+    clib::hkArray* p = a1;
     p->size = 0;
     ResetGuard g = {(char*)p};
     int v = p->capacityAndFlags;

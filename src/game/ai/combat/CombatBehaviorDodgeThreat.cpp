@@ -185,14 +185,6 @@ struct Struct_14087e8b0_unk158 {
 static_assert(sizeof(Struct_14087e8b0_unk158) == 0x28, "Struct_14087e8b0_unk158 layout");
 }
 namespace {
-// Struct_14087e8b0_holder: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorDodgeThreat by the code it comes from or goes to, field names from there)
-struct Struct_14087e8b0_holder {
-    void* path;                        // 00
-    unsigned char pathingRequest[0x8];           // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14087e8b0_holder) == 0x10, "Struct_14087e8b0_holder layout");
-}
-namespace {
 // Struct_14087e8b0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14087e8b0_ctx {
     unsigned char _pad_0[0x148];
@@ -321,7 +313,7 @@ void CombatBehaviorDodgeThreat::Update() {
 // sub_14087ea10: serialize two handles, two floats, an optional count, then dispatch vtable+0x60 on a scoped helper.
 void CombatBehaviorDodgeThreat::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14087ea10);
-    CombatBehaviorDodgeThreat* self /* src: GUESS (medium) */ = (CombatBehaviorDodgeThreat*)this;
+    CombatBehaviorDodgeThreat* self /* src: GUESS (medium) */ = this;
     CombatObject_Save(stream, (*(VObj**)&self->path));
     CombatObject_Save(stream, (*(VObj**)&self->aimController));
     AITimer_SaveGame(((float*)&self->waitTimer), stream);
@@ -356,7 +348,7 @@ void CombatBehaviorDodgeThreat::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (m
 // Reconstruct sub_14087e8b0: releases first handle and updates second member from TLS context and global map.
 void CombatBehaviorDodgeThreat::Exit() {
     SKD_FN(14087e8b0);
-    Struct_14087e8b0_holder* holder /* src: GUESS (medium) */ = (Struct_14087e8b0_holder*)this;
+    CombatBehaviorDodgeThreat* holder /* src: GUESS (medium) */ = this;
     NiRefObject* ref = (NiRefObject*)holder->path;  // src: GUESS (high)
     if (ref) {
         holder->path = nullptr;

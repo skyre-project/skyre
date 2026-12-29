@@ -14,16 +14,6 @@ struct Struct_140de8510_curTable {
 static_assert(sizeof(Struct_140de8510_curTable) == 0x30, "Struct_140de8510_curTable layout");
 }
 namespace {
-// Struct_140de8510_self: a record only this function uses, as far as it is known; src: SHAPE (used as GFxAmpViewStats by the code it comes from or goes to, field names from there)
-struct Struct_140de8510_self {
-    unsigned char _pad_0[0x58];
-    long long InstructionTimingsMap;  // 58
-    unsigned char _pad_60[0x10];
-    unsigned char ViewLock_cs[0x8];  // 70  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140de8510_self) == 0x78, "Struct_140de8510_self layout");
-}
-namespace {
 // Struct_140de8510_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de8510_table {
     unsigned char _pad_0[0x8];
@@ -40,7 +30,7 @@ extern "C" void* crt_memset(void*, int, unsigned long long);
 // Walks the slot table at +0x58 under the critical section at +0x70, zeroing each entry's buffer (memset) and skipping -2 free slots.
 void GFxAmpViewStats::ClearAmpInstructionStats() {
     SKD_FN(140de8510);
-    Struct_140de8510_self* self /* src: GUESS (high) */ = (Struct_140de8510_self*)this;
+    GFxAmpViewStats* self /* src: GUESS (high) */ = this;
     void* cs = &self->ViewLock_cs;  // src: GUESS (medium) critical section at +0x70
     EnterCriticalSection(&self->ViewLock_cs);
     long long* slotRoot = &self->InstructionTimingsMap;  // src: GUESS (medium) slot table head field

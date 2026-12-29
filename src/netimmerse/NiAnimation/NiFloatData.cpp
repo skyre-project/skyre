@@ -44,19 +44,6 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 struct Opaque_140f60d90_a2;
-namespace {
-// Struct_140f60d90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f60d90_self {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    int unk20;                          // 20
-    unsigned char unk24;                // 24
-    unsigned char _pad_25[0x3];
-};
-static_assert(sizeof(Struct_140f60d90_self) == 0x28, "Struct_140f60d90_self layout");
-}
 // sub_140f60df0: forwards this+0x10/0x20 and two floats to sub_140f606c0, then stores the 64-bit result back to this+0x18
 namespace {
 // Struct_140f60df0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -100,7 +87,7 @@ NiFloatData* NiFloatData::Construct() {
 }
 
 // sub_1402a8db0  name: NiFloatData::`scalar deleting destructor'  // src: FO4_PDB (order: between 1402a8ab0 and 1402a8e70; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)
-// sub_1402a8db0: calls sub_140f60ca0((NiFloatData*)this); if (deleteFlags & 1) sub_1415a743c(this, 0x28); returns this.
+// sub_1402a8db0: calls sub_140f60ca0this; if (deleteFlags & 1) sub_1415a743c(this, 0x28); returns this.
 NiFloatData* NiFloatData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402a8db0);
     this->Destruct();
@@ -235,19 +222,19 @@ NiFloatData* NiFloatData::CreateObject() {
 // sub_140f60d90: sets buffer pointer, counts, and element size on an object, or clears them if any argument is zero.
 void NiFloatData::SetAnim(void* a2__p, unsigned int elementCount /* src: GUESS (medium) */, int keySizeIndex /* src: GUESS (medium) */) {
     SKD_FN(140f60d90);
-    Struct_140f60d90_self* floatData /* src: GUESS (medium) */ = (Struct_140f60d90_self*)this;
+    NiFloatData* floatData /* src: GUESS (medium) */ = this;
     Opaque_140f60d90_a2* dataBuffer = (Opaque_140f60d90_a2*)a2__p;
-    Struct_140f60d90_self* self = floatData;
+    NiFloatData* self = floatData;
     if (dataBuffer && elementCount && keySizeIndex) {
-        self->unk24 = NiAnimationKey_ms_keysizes[keySizeIndex];
-        self->unk10 = elementCount;
-        self->unk18 = dataBuffer;
-        self->unk20 = keySizeIndex;
+        self->keySize = NiAnimationKey_ms_keysizes[keySizeIndex];
+        self->numKeys = elementCount;
+        self->keys = (NiFloatKey*)dataBuffer;
+        self->type = keySizeIndex;
     } else {
-        self->unk24 = 0;
-        self->unk10 = 0;
-        self->unk18 = 0;
-        self->unk20 = 0;
+        self->keySize = 0;
+        self->numKeys = 0;
+        self->keys = 0;
+        self->type = 0;
     }
 }
 

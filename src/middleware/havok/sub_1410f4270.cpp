@@ -1,6 +1,7 @@
 // name: hkgpConvexHull::getSurfaceArea  // src: FO4_PDB (order: between 1410f4190 and 1410f4350; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 186, here 218)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkError.h"
+#include "types/hkgpConvexHull.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -15,14 +16,6 @@ struct Struct_1410f4270_unk10 {
 static_assert(sizeof(Struct_1410f4270_unk10) == 0x1B8, "Struct_1410f4270_unk10 layout");
 }
 
-namespace {
-// Struct_1410f4270_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkgpConvexHull, field names from there)
-struct Struct_1410f4270_a1 {
-    unsigned char _pad_0[0x10];
-    char* data;  // 10
-};
-static_assert(sizeof(Struct_1410f4270_a1) == 0x18, "Struct_1410f4270_a1 layout");
-}
 
 namespace {
 // Struct_1410f4270_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -46,7 +39,7 @@ extern "C" char DAT_141a977b0[];
 extern "C" char DAT_141a97700[];
 extern "C" void* DAT_14325a898;
 
-extern "C" float sub_1410f4270(Struct_1410f4270_a1* self) {
+extern "C" float sub_1410f4270(hkgpConvexHull* self) {
     Struct_1410f4270_v1* unk10 = (Struct_1410f4270_v1*)self->data;
     if (unk10->unk1C4)
         return unk10->unk1B4;

@@ -26,6 +26,8 @@
 #include "types/CombatProjectileAimController.h"
 #include "ref_release.h"
 #include "types/CombatAimController.h"
+#include "types/CombatController.h"
+#include "types/CombatInventory.h"
 
 namespace {
 // Struct_1408980d0_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -51,8 +53,6 @@ struct Struct_1408980d0_x20 {
 };
 }
 namespace {
-}
-namespace {
 // Struct_140897b80_unk158_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140897b80_unk158_2 {
     unsigned char _pad_0[0x20];
@@ -61,13 +61,10 @@ struct Struct_140897b80_unk158_2 {
 static_assert(sizeof(Struct_140897b80_unk158_2) == 0x28, "Struct_140897b80_unk158_2 layout");
 }
 namespace {
-struct Struct_140897b80_state3;
-}
-namespace {
 // Struct_140897b80_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140897b80_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_140897b80_state3* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 static_assert(sizeof(Struct_140897b80_unk158) == 0x28, "Struct_140897b80_unk158 layout");
 }
@@ -95,36 +92,8 @@ struct Struct_140897b80_res28 {
 };
 static_assert(sizeof(Struct_140897b80_res28) == 0x108, "Struct_140897b80_res28 layout");
 }
-namespace {
-struct Struct_140897b80_subState;
-}
-namespace {
-// Struct_140897b80_state3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140897b80_state3 {
-    unsigned char _pad_0[0x10];
-    Struct_140897b80_subState* unk10;  // 10
-    unsigned char _pad_18[0x10];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
-    unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
-};
-static_assert(sizeof(Struct_140897b80_state3) == 0xE0, "Struct_140897b80_state3 layout");
-}
-namespace {
-// Struct_140897b80_subState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatInventory at the same offsets
-struct Struct_140897b80_subState {
-    unsigned char _pad_0[0x19C];
-    float maxRange;                       // 19C
-    float optimalMinRange;                       // 1A0
-    unsigned char _pad_1A4[0x4];
-};
-static_assert(sizeof(Struct_140897b80_subState) == 0x1A8, "Struct_140897b80_subState layout");
-}
+// CombatController in sub_140897b80: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
+// CombatInventory in sub_140897b80: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" unsigned int _tls_index;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -240,16 +209,6 @@ namespace {
 struct Struct_1408980d0_ctx;
 }
 namespace {
-// Struct_1408980d0_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatBehaviorChase at the same offsets
-struct Struct_1408980d0_args {
-    Struct_1408980d0_ctx* path;        // 00
-    Struct_1408980d0_params* targetLocationSearch;     // 08
-    void* targetLocationSearchResult;   // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorChase::spTargetLocationSearchResult)
-};
-static_assert(sizeof(Struct_1408980d0_args) == 0x18, "Struct_1408980d0_args layout");
-}
-namespace {
 // Struct_1408980d0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408980d0_cur {
     unsigned long long unk00;           // 00
@@ -316,8 +275,6 @@ struct Pair16 {
 
 }
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 namespace {
@@ -338,7 +295,7 @@ void CombatBehaviorChase::Enter() {
     SKD_FN(140897b80);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     Struct_140897b80_combatCtx* combatCtx = (Struct_140897b80_combatCtx*)tlsBase->unk6A0;  // src: GUESS (medium)
-    Struct_140897b80_state3* state1 = (combatCtx->unk158)->unk20;  // src: GUESS (low)
+    CombatController* state1 = (combatCtx->unk158)->unk20;  // src: GUESS (low)
 
     struct {
         unsigned int handle;
@@ -346,11 +303,11 @@ void CombatBehaviorChase::Enter() {
     } h1, h2;
 
     // Pick the first handle: either the cached pointer (flag at +0xC8 set) or the raw handle at +0x28.
-    if (state1->unkC8 != 0) {
-        h1.ptr = (char*)state1->unkD0;
+    if (state1->cacheCount != 0) {
+        h1.ptr = (char*)state1->cachedAttacker;
         h1.handle = 0;
     } else {
-        h1.handle = state1->unk28;
+        h1.handle = state1->attackerHandle;
         h1.ptr = nullptr;
     }
 
@@ -364,12 +321,12 @@ void CombatBehaviorChase::Enter() {
     pair1.ptr = h1.ptr;
 
     // Same resolution for the second handle, from the sibling state.
-    Struct_140897b80_state3* state2 = (combatCtx->unk158)->unk20;  // src: GUESS (low)
-    if (state2->unkC8 != 0) {
-        h2.ptr = (char*)state2->unkD8;
+    CombatController* state2 = (combatCtx->unk158)->unk20;  // src: GUESS (low)
+    if (state2->cacheCount != 0) {
+        h2.ptr = (char*)state2->cachedTarget;
         h2.handle = 0;
     } else {
-        h2.handle = state2->unk2C;
+        h2.handle = state2->targetHandle;
         h2.ptr = nullptr;
     }
 
@@ -382,8 +339,8 @@ void CombatBehaviorChase::Enter() {
     }
     pair2.ptr = h2.ptr;
 
-    Struct_140897b80_state3* state3 = (combatCtx->unk158)->unk20;  // src: GUESS (low)
-    Struct_140897b80_subState* subState = state3->unk10;  // src: GUESS (low)
+    CombatController* state3 = (combatCtx->unk158)->unk20;  // src: GUESS (low)
+    CombatInventory* subState = state3->inventory;  // src: GUESS (low)
     float distLimit = subState->maxRange;  // src: GUESS (medium)
     float speedOffset = subState->optimalMinRange;  // src: GUESS (medium)
 
@@ -480,12 +437,12 @@ void CombatBehaviorChase::Enter() {
 // sub_1408980d0: updates TLS render/shader state, scatter-table entry for DAT_1420b9ff0, and dispatches state commit
 void CombatBehaviorChase::Update() {
     SKD_FN(1408980d0);
-    Struct_1408980d0_args* args /* src: GUESS (medium) */ = (Struct_1408980d0_args*)this;
+    CombatBehaviorChase* args /* src: GUESS (medium) */ = this;
     CombatPath_Update((char*)args->path);
 
     RefGuard guard;  // src: GUESS (medium) RAII holder for a refcounted object
 
-    Struct_1408980d0_ctx* ctx = args->path;  // src: GUESS (low) args[0] record, shape only
+    Struct_1408980d0_ctx* ctx = (Struct_1408980d0_ctx*)args->path;  // src: GUESS (low) args[0] record, shape only
     if (ctx->unk18 == 1 &&
         ((ctx->unk14 - 1) & 0xFFFFFFFD) != 0 &&
         CombatTargetLocationSearchResult_GetResult((char*)args->targetLocationSearchResult, (char**)&guard.p)) {
@@ -504,10 +461,10 @@ void CombatBehaviorChase::Update() {
         }
     }
 
-    ctx = args->path;
+    ctx = (Struct_1408980d0_ctx*)args->path;
     if (ctx->unk14 - 1 <= 2 &&
         (*(unsigned char*)&ctx->unk30->unk2C & 1) != 0) {
-        Struct_1408980d0_params* params = args->targetLocationSearch;  // src: GUESS (medium) float at +0x60 read here
+        Struct_1408980d0_params* params = (Struct_1408980d0_params*)args->targetLocationSearch;  // src: GUESS (medium) float at +0x60 read here
         Pair16 tmp = *(Pair16*)((Struct_1408980d0_tls_6a0*)tls_6a0)->unk128;  // src: GUESS (low) TLS slot descriptor
         Opaque_1408980d0_target* target = (Opaque_1408980d0_target*)(tmp.base ? (void*)(*tmp.base + tmp.offset) : nullptr);  // src: GUESS (medium) object passed to ValidateFlankPath
         if (CombatBehaviorContextFlankingMovement_CheckShouldStop(target, params->unk60)) {
@@ -515,10 +472,10 @@ void CombatBehaviorChase::Update() {
         }
     }
 
-    ctx = args->path;
+    ctx = (Struct_1408980d0_ctx*)args->path;
     unsigned int state = ctx->unk14;  // src: GUESS (medium) state field at +0x14
     if (state == 5) {
-        Struct_1408980d0_params* params = args->targetLocationSearch;  // src: GUESS (medium) same param block as above
+        Struct_1408980d0_params* params = (Struct_1408980d0_params*)args->targetLocationSearch;  // src: GUESS (medium) same param block as above
         if (params->unk68 != 2) {
             float val = params->unk60;  // src: GUESS (medium) float param at +0x60
             Struct_1408d3930* tbl = (Struct_1408d3930*)((Struct_1408980d0_x20*)(((Struct_1408980d0_unk158*)(((Struct_1408980d0_tls_6a0*)tls_6a0)->unk158))->unk20))->unk18;  // src: GUESS (low) hash table in TLS chain

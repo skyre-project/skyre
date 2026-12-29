@@ -3,16 +3,10 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "types/ExtraDataList.h"
 struct BSExtraData;
 
-namespace {
-// Struct_14016d7e0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
-struct Struct_14016d7e0_a1 {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14016d7e0_a1) == 0x20, "Struct_14016d7e0_a1 layout");
-}
+// ExtraDataList in sub_14016d7e0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);  // 14017e840
 extern "C" void ExtraDataList_RemoveExtra(void* self, void* a, bool b);  // 14017fa30
@@ -29,7 +23,7 @@ struct LockGuard {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14016d7e0(Struct_14016d7e0_a1* owner /* src: GUESS (medium) */) {
+extern "C" void sub_14016d7e0(ExtraDataList* owner /* src: GUESS (medium) */) {
     char* monitorAddr = (char*)&owner->_lock;
     LockGuard g{monitorAddr};
     BSReadWriteLock_LockForWrite(monitorAddr);

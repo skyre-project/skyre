@@ -11,15 +11,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 
-namespace {
-// Struct_140ebf9f0_self: the fields this code uses; src: SHAPE (2 accesses, used as NiFile by the code it comes from or goes to, field names from there)
-struct Struct_140ebf9f0_self {
-    unsigned char _pad_0[0x20];
-    int bufferAllocSize;  // 20
-    unsigned char _pad_24[0x4];
-    unsigned int pos;  // 28
-};
-}
+// NiFile in sub_140ebf9f0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140ebf620_record: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -439,12 +431,12 @@ void BSFile::CheckIsGood() {
             if (size == -1) {
                 // size unknown: ask the object for it via vtable and cache it
                 allocSize = self->size();
-                ((Struct_140ebf9f0_self*)((long long*)self))->bufferAllocSize = allocSize;
+                ((NiFile*)((long long*)self))->bufferAllocSize = allocSize;
             }
             BSFile_AllocateBuffer(self, allocSize);
             if (size == -1) {
                 self->bufferReadSize = *(long long*)&self->bufferAllocSize;
-                ((Struct_140ebf9f0_self*)((long long*)self))->pos = 0;
+                ((NiFile*)((long long*)self))->pos = 0;
                 size = self->DiskRead((void*)(long long)self->buffer, (int)*(long long*)&self->bufferAllocSize);  // src: GUESS (low) read result
                 if (size != (int)*(long long*)&self->bufferAllocSize) self->isGood = false;
             }

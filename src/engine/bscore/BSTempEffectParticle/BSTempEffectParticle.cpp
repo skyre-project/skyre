@@ -344,17 +344,6 @@ struct Struct_1404af6e0_parent {
 static_assert(sizeof(Struct_1404af6e0_parent) == 0x20, "Struct_1404af6e0_parent layout");
 }
 namespace {
-// Struct_1404af6e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSTempEffectParticle at the same offsets
-struct Struct_1404af6e0_self {
-    unsigned char _pad_0[0x10];
-    float unk10;  // 10
-    unsigned char _pad_14[0x1C];
-    void* particleObject;  // 30
-};
-static_assert(sizeof(Struct_1404af6e0_self) == 0x38, "Struct_1404af6e0_self layout");
-}
-namespace {
 // Struct_1404af6e0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404af6e0_bucket {
     unsigned long long unk00;           // 00
@@ -971,7 +960,7 @@ void BSTempEffectParticle::StartSounds_1404af9d0() {
 // Walks a node list via vtable, resolves a hash-bucket entry, calls sub_140f57d50 and keeps max float at a1+0x10.
 void BSTempEffectParticle::ActivateSequenceByName(const char* name /* src: GUESS (medium) */) {
     SKD_FN(1404af6e0);
-    Struct_1404af6e0_self* self /* src: GUESS (medium) */ = (Struct_1404af6e0_self*)this;
+    BSTempEffectParticle* self /* src: GUESS (medium) */ = this;
     Struct_1404af6e0_parent* parent = (Struct_1404af6e0_parent*)self->particleObject;  // src: GUESS (medium) (holds list owner at +0x30)
     if (!parent) return;
     char* list = (char*)parent->unk18;  // src: GUESS (medium) (node list head)
@@ -1015,8 +1004,8 @@ void BSTempEffectParticle::ActivateSequenceByName(const char* name /* src: GUESS
         if (entry) {
             entry->Activate(0, 0, kFloat_1_copy10, 0.0f, 0, 0);
             float candidate = entry->endKeyTime;  // src: GUESS (medium) (float field of entry)
-            if (candidate > self->unk10)  // src: GUESS (medium) (running max at +0x10)
-                self->unk10 = candidate;
+            if (candidate > self->lifetime)  // src: GUESS (medium) (running max at +0x10)
+                self->lifetime = candidate;
         }
     }
 }

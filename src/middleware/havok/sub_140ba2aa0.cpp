@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // TtDashpot: blends two transform sets by a scaled float, updates a1[7], dispatches via vtable +0xA0, traces TLS records.
 #include "types/hkStepInfo.h"
+#include "types/hkpEntity.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -16,27 +17,8 @@ struct Struct_140ba2aa0_a1 {
 static_assert(sizeof(Struct_140ba2aa0_a1) == 0x58, "Struct_140ba2aa0_a1 layout");
 }
 
-namespace {
-// Struct_140ba2aa0_p1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
-struct Struct_140ba2aa0_p1 {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x20];         // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk170[0xC0];         // 170  src: SHAPE (embedded object: address only)
-    unsigned char unk230[0x8];          // 230  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ba2aa0_p1) == 0x238, "Struct_140ba2aa0_p1 layout");
-}
+// hkpEntity in sub_140ba2aa0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140ba2aa0_p2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
-struct Struct_140ba2aa0_p2 {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x20];         // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk170[0xC0];         // 170  src: SHAPE (embedded object: address only)
-    unsigned char unk230[0x8];          // 230  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ba2aa0_p2) == 0x238, "Struct_140ba2aa0_p2 layout");
-}
 
 namespace {
 // Struct_140ba2aa0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -97,17 +79,17 @@ extern "C" unsigned long long* sub_140ba2aa0(__m128* self, hkStepInfo* stepInfo)
         unk08->unk08 = t;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
-    Struct_140ba2aa0_p1* p1 = (Struct_140ba2aa0_p1*)self[3].m128_u64[0];
-    Struct_140ba2aa0_p2* p2 = (Struct_140ba2aa0_p2*)self[3].m128_u64[1];
+    hkpEntity* p1 = (hkpEntity*)self[3].m128_u64[0];
+    hkpEntity* p2 = (hkpEntity*)self[3].m128_u64[1];
     float impulseScale = stepInfo->deltaTime * 151.0f;
     __m128 v14, v15, negatedImpulse;
-    hkVector4_setTransformedPos_a71c0(&v14, &p1->unk170, ((Struct_140ba2aa0_a1*)self)->unk40);
-    hkVector4_setTransformedPos_a71c0(&v15, &p2->unk170, ((Struct_140ba2aa0_a1*)self)->unk50);
+    hkVector4_setTransformedPos_a71c0(&v14, &p1->motion.motionState, ((Struct_140ba2aa0_a1*)self)->unk40);
+    hkVector4_setTransformedPos_a71c0(&v15, &p2->motion.motionState, ((Struct_140ba2aa0_a1*)self)->unk50);
     float strengthScale = impulseScale * self[6].m128_f32[0];
     impulseScale = impulseScale * self[6].m128_f32[1];
     self[7] = _mm_add_ps(
         _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(impulseScale), _mm_set_ss(impulseScale), 0),
-                   _mm_sub_ps(*(__m128*)&p1->unk230, *(__m128*)&p2->unk230)),
+                   _mm_sub_ps(*(__m128*)&p1->motion.linearVelocity, *(__m128*)&p2->motion.linearVelocity)),
         _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(strengthScale), _mm_set_ss(strengthScale), 0),
                    _mm_sub_ps(v14, v15)));
     negatedImpulse = _mm_mul_ps(*(__m128*)kVec4_Neg1, self[7]);

@@ -12,6 +12,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 struct BGSStoryEventManager;
 struct TESForm;
 struct TESObjectREFR;
@@ -85,14 +86,6 @@ struct Struct_140532a80_a1_2 {
     unsigned char members[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140532a80_a1_2) == 0x10, "Struct_140532a80_a1_2 layout");
-}
-namespace {
-// Struct_140532a80_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140532a80_a1 {
-    unsigned char _pad_0[0x4];
-    unsigned int index;  // 04  // src: FO4_PDB (confidence: medium) (BGSStoryEvent::uiIndex)
-};
-static_assert(sizeof(Struct_140532a80_a1) == 0x8, "Struct_140532a80_a1 layout");
 }
 // Opaque_140532a80_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140532a80_mgr;
@@ -247,7 +240,7 @@ QuestAliasLoadContext* BGSStoryEvent::ctor(int* src /* src: GUESS (medium) */) {
 // sub_140532a80: serializes a condition/event parameter block and its typed argument array into BGSSaveGameBuffer
 void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medium) */) {
     SKD_FN(140532a80);
-    Struct_140532a80_a1* eventRecord = (Struct_140532a80_a1*)this;
+    clib::BGSStoryEvent* eventRecord = (clib::BGSStoryEvent*)this;
     Opaque_140532a80_mgr* mgr = (Opaque_140532a80_mgr*)BGSStoryEventManager_func();
     Struct_140532a80_def* def = (Struct_140532a80_def*)BGSStoryEventManager_GetEventData((BGSStoryEventManager*)mgr, (char*)(uintptr_t)eventRecord->index);
 

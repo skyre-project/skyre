@@ -19,14 +19,6 @@
 #include <intrin.h>
 #include "types/Struct_140929910.h"
 
-namespace {
-// Struct_140929240_self_2: the part of an object this function uses; src: SHAPE (a view, used as CreditsMenu by the code it comes from or goes to, field names from there)
-struct Struct_140929240_self_2 {
-    unsigned char _pad_0[0x30];
-    void* __vftable_GFxFunctionHandler_;  // 30
-};
-static_assert(sizeof(Struct_140929240_self_2) == 0x38, "Struct_140929240_self_2 layout");
-}
 
 namespace {
 // Struct_140929620_queue_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -37,8 +29,6 @@ struct Struct_140929620_queue_el {
 static_assert(sizeof(Struct_140929620_queue_el) == 0x20, "Struct_140929620_queue_el layout");
 }
 
-namespace {
-}
 
 namespace {
 // Struct_140929240_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -251,14 +241,6 @@ struct TargetObj {
     char* slot2;
 };
 }
-namespace {
-// Struct_140929e90_menu: the part of an object this function uses; src: SHAPE (a view, used as CreditsMenu by the code it comes from or goes to, field names from there)
-struct Struct_140929e90_menu {
-    unsigned char _pad_0[0x30];
-    void* __vftable_GFxFunctionHandler_;  // 30
-};
-static_assert(sizeof(Struct_140929e90_menu) == 0x38, "Struct_140929e90_menu layout");
-}
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct TagScope {
@@ -291,10 +273,10 @@ CreditsMenu* CreditsMenu::Construct() {
     SKD_FN(140929240);
     CreditsMenu* self = this;  // src: GUESS (high) (the object the constructor initialises)
     self->IMenu::Construct();
-    (((Struct_140929240_self_2*)self)->__vftable_GFxFunctionHandler_) = GRefCountImplCore_vftable;
+    (((CreditsMenu*)self)->__vftable_GFxFunctionHandler_) = GRefCountImplCore_vftable;
     self->handlerRefCount = 1;
     (*(void**)self) = CreditsMenu_vftable;
-    (((Struct_140929240_self_2*)self)->__vftable_GFxFunctionHandler_) = CreditsMenu_vftable_GFxFunctionHandler;
+    (((CreditsMenu*)self)->__vftable_GFxFunctionHandler_) = CreditsMenu_vftable_GFxFunctionHandler;
     BSScaleformManager_pInstance->LoadMovie(self, (void**)&(*(unsigned char(*)[32])(&self->uiMovie)), str_CreditsMenu, 1, kFloat_0p8_copy2);
     this->menuFlags = 1;
     this->inputContext = 1;
@@ -459,10 +441,10 @@ CreditsMenu* CreditsMenu::Construct_140929e90() {
     if (!menu)
         return nullptr;
     menu->IMenu::Construct();  // src: GUESS (low)
-    ((Struct_140929e90_menu*)menu)->__vftable_GFxFunctionHandler_ = GRefCountImplCore_vftable;
+    ((CreditsMenu*)menu)->__vftable_GFxFunctionHandler_ = GRefCountImplCore_vftable;
     menu->handlerRefCount = 1;
     *(void**)menu = CreditsMenu_vftable;
-    ((Struct_140929e90_menu*)menu)->__vftable_GFxFunctionHandler_ = CreditsMenu_vftable_GFxFunctionHandler;
+    ((CreditsMenu*)menu)->__vftable_GFxFunctionHandler_ = CreditsMenu_vftable_GFxFunctionHandler;
     // Load the credits movie into the menu's movie slot.
     BSScaleformManager_pInstance->LoadMovie(menu, &menu->uiMovie, str_CreditsMenu, 1, kFloat_0p8_copy2);  // src: GUESS (low)
     menu->menuFlags = 1;

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "types/GASValue.h"
+#include "types/GASObject.h"
 
 namespace {
 // Struct_140d884e0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -33,14 +34,7 @@ struct Struct_140d884e0_baseProto {
 static_assert(sizeof(Struct_140d884e0_baseProto) == 0x14, "Struct_140d884e0_baseProto layout");
 }
 
-namespace {
-// Struct_140d884e0_oldProto: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d884e0_oldProto {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-};
-static_assert(sizeof(Struct_140d884e0_oldProto) == 0x14, "Struct_140d884e0_oldProto layout");
-}
+// GASObject in sub_140d884e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d884e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -61,7 +55,7 @@ struct Struct_140d884e0_proto {
     unsigned char _pad_14[0xC];
     void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    Struct_140d884e0_oldProto* pProto;  // 30
+    GASObject* pProto;  // 30
     unsigned char _pad_38[0x30];
     unsigned long long unk68;           // 68
     unsigned long long unk70;           // 70
@@ -157,11 +151,11 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* a1, long long* a2) {
         if (baseProto) {
             baseProto->unk10 = (baseProto->unk10 + 1) & 0x8FFFFFFFu;
         }
-        Struct_140d884e0_oldProto* oldProto = proto->pProto;
+        GASObject* oldProto = proto->pProto;
         if (oldProto) {
-            unsigned int rc = oldProto->unk10;
+            unsigned int rc = oldProto->RefCount;
             if ((rc & 0x3FFFFFFu) != 0) {
-                oldProto->unk10 = rc - 1;
+                oldProto->RefCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)oldProto);
             }
         }

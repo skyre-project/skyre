@@ -28,15 +28,6 @@ struct Opaque_140bb7f20_extraArg3;
 // Opaque_140bb7f20_extraArg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb7f20_extraArg4;
 
-namespace {
-// Struct_140bb7cd0_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb7cd0_clone {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_140bb7cd0_clone) == 0x10, "Struct_140bb7cd0_clone layout");
-}
 
 namespace {
 // Struct_140bb7cd0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -243,8 +234,8 @@ void* BSEventOnFalseToTrueModifier::Clone() {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* memMgr = tls->heap;  // src: GUESS (low)
     unsigned int allocSize = 0xa0;  // src: GUESS (medium)
-    Struct_140bb7cd0_clone* clone = (Struct_140bb7cd0_clone*)memMgr->blockAlloc(allocSize);  // src: GUESS (medium)
-    clone->unk08 = allocSize;
+    BSEventOnFalseToTrueModifier* clone = (BSEventOnFalseToTrueModifier*)memMgr->blockAlloc(allocSize);  // src: GUESS (medium)
+    clone->memSizeAndFlags = allocSize;
     return BSEventOnFalseToTrueModifier_ctor_b7d70(clone, this);
 }
 

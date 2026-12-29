@@ -1,14 +1,8 @@
+#include "bs_bnet_operation.h"
 // name: bnet::MakeOperation_AndQueueCallback_1412dac30  // src: GUESS (confidence: medium) (makes an operation proxy with the error number, stores number and id in the callback and queues it for calling)
 // Moves the record at *a3 (obj ptr + cleanup fn) into a dispatcher; returns a1.
 
-namespace {
-// Struct_1412dac30_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperationProxy, field names from there)
-struct Struct_1412dac30_a1 {
-    unsigned char _pad_0[0x8];
-    long long operation;  // 08
-};
-static_assert(sizeof(Struct_1412dac30_a1) == 0x10, "Struct_1412dac30_a1 layout");
-}
+// AsyncOperationProxy in sub_1412dac30: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" void bnet_JobQueueSet_Push_dd9e0(void* self, void* rec);  // 1412dd9e0
 extern "C" void bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(void* self, long long p);  // 1412ed530
 extern "C" void* bnet_GetCallbackQueue(void* out);  // 14133f250
@@ -23,7 +17,7 @@ struct Rec {
 };
 }
 
-extern "C" long long sub_1412dac30(Struct_1412dac30_a1* self /* src: GUESS (medium) */, long long a2, long long* a3) {
+extern "C" long long sub_1412dac30(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long a2, long long* a3) {
     bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, a2);
     *(long long*)(*a3 + 0x90) = a2;
     *(long long*)(*a3 + 0x78) = self->operation;

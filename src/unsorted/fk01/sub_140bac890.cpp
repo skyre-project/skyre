@@ -10,14 +10,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140bac890_newData: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpLimitedHingeConstraintData, field names from there)
-struct Struct_140bac890_newData {
-    unsigned char _pad_0[0x20];
-    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140bac890_newData) == 0x28, "Struct_140bac890_newData layout");
-}
+// hkpLimitedHingeConstraintData in sub_140bac890: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140bac890_data: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -79,7 +72,7 @@ extern "C" hkpConstraintInstance* sub_140bac890(hkpConstraintInstance* sourceIns
     hkpEntity* entB = sourceInstance->entities[1];
 
     int type = data->getType();
-    Struct_140bac890_newData* newData;
+    hkpLimitedHingeConstraintData* newData;
 
     if (type != 2) {
         if (type != 7) {
@@ -114,7 +107,7 @@ extern "C" hkpConstraintInstance* sub_140bac890(hkpConstraintInstance* sourceIns
         }
 
         hkpRagdollConstraintData* raw = (hkpRagdollConstraintData*)hkThreadAlloc(0x180);  // src: GUESS (confidence: low) (read off the code: raw -> hkpRagdollConstraintData (ragdoll branch) and hkpLimitedHingeConstraintDa)
-        newData = (Struct_140bac890_newData*)hkpRagdollConstraintData_ctor_64e80(raw);
+        newData = (hkpLimitedHingeConstraintData*)hkpRagdollConstraintData_ctor_64e80(raw);
         hkpRagdollConstraintData_Atoms_ctor_ada00(((Struct_140bac890_data*)data)->unk20, &newData->atoms);
         sub_140b657f0(newData, motorSpec);
         sub_140b65840(newData, motorSpec);
@@ -122,7 +115,7 @@ extern "C" hkpConstraintInstance* sub_140bac890(hkpConstraintInstance* sourceIns
         hkpRagdollConstraintData_setMotorsEnabled(newData, nullptr, (char*)(uintptr_t)enableFlag);
     } else {
         hkpLimitedHingeConstraintData* raw = (hkpLimitedHingeConstraintData*)hkThreadAlloc(0x110);
-        newData = (Struct_140bac890_newData*)hkpLimitedHingeConstraintData_ctor(raw);
+        newData = (hkpLimitedHingeConstraintData*)hkpLimitedHingeConstraintData_ctor(raw);
         hkpLimitedHingeConstraintData_Atoms_ctor_ad9d0(((Struct_140bac890_data*)data)->unk20, &newData->atoms);
         hkpLimitedHingeConstraintData_setMotor(newData, motorSpec);
         hkpLimitedHingeConstraintData_setMotorEnabled(newData, nullptr, (char*)(uintptr_t)enableFlag);

@@ -633,23 +633,7 @@ struct Struct_1407276d0_refB {
 };
 static_assert(sizeof(Struct_1407276d0_refB) == 0xC, "Struct_1407276d0_refB layout");
 }
-namespace {
-// Struct_1407276d0_ownerHolder_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1407276d0_ownerHolder::unk08; used as MiddleHighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_1407276d0_ownerHolder_unk08 {
-    unsigned char _pad_0[0x198];
-    void* headDeferredHideLimb;  // 198
-};
-static_assert(sizeof(Struct_1407276d0_ownerHolder_unk08) == 0x1A0, "Struct_1407276d0_ownerHolder_unk08 layout");
-}
-namespace {
-// Struct_1407276d0_ownerHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of AIProcess at the same offsets
-struct Struct_1407276d0_ownerHolder {
-    unsigned char _pad_0[0x8];
-    Struct_1407276d0_ownerHolder_unk08* middleHigh;  // 08
-};
-static_assert(sizeof(Struct_1407276d0_ownerHolder) == 0x10, "Struct_1407276d0_ownerHolder layout");
-}
+// MiddleHighProcessData in sub_1407276d0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1407276d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407276d0_rec {
@@ -792,14 +776,7 @@ struct ListNode {
 }
 extern "C" void Actor_HandleFailedInteractionPackage(Actor* target);  // 1406d3ad0
 extern "C" void Actor_StopInteractingQuick(Actor* target, int flag);  // 1406d2a40
-namespace {
-// Struct_14072b3f0_l6: the part of an object this function uses; src: SHAPE (a view, passed to methods of bhkWorldObject, field names from there)
-struct Struct_14072b3f0_l6 {
-    unsigned char _pad_0[0x20];
-    void* world;  // 20
-};
-static_assert(sizeof(Struct_14072b3f0_l6) == 0x28, "Struct_14072b3f0_l6 layout");
-}
+// bhkWorldObject in sub_14072b3f0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_14072b3f0_l6b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14072b3f0_l6b {
@@ -1761,7 +1738,7 @@ void* AIProcess::TryReserveProjectileClones() {
 // sub_1407276d0  name: AIProcess::DeferHideDismemberedLimb  // src: FO4_PDB (AIProcess::DeferHideDismemberedLimb, exact hash of the masked bytes, unique on both sides)
 void AIProcess::DeferHideDismemberedLimb(int recordKind /* src: GUESS (low) */, void* refA__p, void* refB__p, char flag /* src: GUESS (low) */) {
     SKD_FN(1407276d0);
-    Struct_1407276d0_ownerHolder* ownerHolder /* src: GUESS (low) */ = (Struct_1407276d0_ownerHolder*)this;
+    AIProcess* ownerHolder /* src: GUESS (low) */ = this;
     Struct_1407276d0_refA* refA /* src: GUESS (low) */ = (Struct_1407276d0_refA*)refA__p;
     Struct_1407276d0_refB* refB /* src: GUESS (low) */ = (Struct_1407276d0_refB*)refB__p;
     if (ownerHolder->middleHigh) {
@@ -1802,7 +1779,7 @@ void AIProcess::DeferHideDismemberedLimb(int recordKind /* src: GUESS (low) */, 
         }
         // push the new record onto the owner's list head at +0x198
         rec->unk18 = ownerHolder->middleHigh->headDeferredHideLimb;
-        ownerHolder->middleHigh->headDeferredHideLimb = rec;
+        ownerHolder->middleHigh->headDeferredHideLimb = (DeferredHideLimb*)rec;
     }
 }
 
@@ -2121,7 +2098,7 @@ L45d:
     if (wornFlag == 0) {
         if (targetOk && (long long)((TESObjectREFR*)form)->Get3D2() != 0) {  // class: RECORDED (receiver seen in the original game)
             BSFadeNode* formNode = (BSFadeNode*)((TESObjectREFR*)form)->Get3D2();  // class: RECORDED (receiver seen in the original game)
-            Struct_14072b3f0_l6* bodyObject = (Struct_14072b3f0_l6*)BSFadeNode_FindCollisionObjectInHierarchy(formNode, 6);
+            bhkWorldObject* bodyObject = (bhkWorldObject*)BSFadeNode_FindCollisionObjectInHierarchy(formNode, 6);
             if (bodyObject != 0) {
                 long long* shapeObject = (long long*)bodyObject->world;
                 if (shapeObject != 0) {

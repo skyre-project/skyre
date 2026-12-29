@@ -7,16 +7,10 @@
 #include "types/hkaRagdollInstance.h"
 #include <intrin.h>
 #include "types/hkaSkeleton.h"
+#include "types/hkpEntity.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140bf45a0_rb: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
-struct Struct_140bf45a0_rb {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140bf45a0_rb) == 0x158, "Struct_140bf45a0_rb layout");
-}
+// hkpEntity in sub_140bf45a0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" float acosf_a98fa(float x);  // 1415a98fa: CRT acosf
 extern "C" void hkpRigidBody_setPosition_4cef0(void* rb, void* pos, void* rot);  // 140b4cef0: hkpRigidBody set position + rotation
@@ -110,7 +104,7 @@ extern "C" void sub_140bf45a0(hkaRagdollInstance* self, const QsT* curLocal, con
     __m128 invDt = _mm_set_ss(1.0f / dt);
     for (long long i = 0; i < count; ++i) {
         int idx = ((int*)self->boneToRigidBodyMap.data)[i];
-        Struct_140bf45a0_rb* rb = (Struct_140bf45a0_rb*)(idx >= 0 ? ((char**)self->rigidBodies.data)[idx] : nullptr);
+        hkpEntity* rb = (hkpEntity*)(idx >= 0 ? ((char**)self->rigidBodies.data)[idx] : nullptr);
         if (!rb)
             continue;
 

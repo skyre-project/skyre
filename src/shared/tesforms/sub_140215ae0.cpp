@@ -6,14 +6,7 @@
 struct TES;
 struct TESWorldSpace;
 
-namespace {
-// Struct_140215ae0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140215ae0_rec {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_140215ae0_rec) == 0x18, "Struct_140215ae0_rec layout");
-}
+// TESWorldSpace in sub_140215ae0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" void FormatString_27190(void*, const char*, ...);  // 140127190
 extern "C" TESWorldSpace* TES_GetWorldSpace(TES* tes);  // 1401a2610
 extern "C" TESWorldSpace* TESWorldSpace_GetParentWorld(void*, unsigned int);  // 14030e050
@@ -27,12 +20,12 @@ extern "C" void sub_140215ae0(float sizeBytes /* src: GUESS (medium) */, char* o
     unsigned int sizeBase = uActorMemoryBudgetCap_BudgetCaps;  // src: GUESS (medium)
     if (reduceBase == 0 && (sizeBase = fileBase, g_tes->interiorCell == 0)) {
         // Walk the tracked record chain; the last record's tail size is subtracted from the base.
-        for (Struct_140215ae0_rec* rec = (Struct_140215ae0_rec*)TES_GetWorldSpace(g_tes); rec != 0; rec = (Struct_140215ae0_rec*)TESWorldSpace_GetParentWorld(rec, 1)) {  // src: GUESS (low)
+        for (TESWorldSpace* rec = (TESWorldSpace*)TES_GetWorldSpace(g_tes); rec != 0; rec = (TESWorldSpace*)TESWorldSpace_GetParentWorld(rec, 1)) {  // src: GUESS (low)
             TESWorldSpace* nextRec = TESWorldSpace_GetParentWorld(rec, 1);  // src: GUESS (low)
             if (nextRec == 0) {
                 if (rec != 0) {
                     int tailSize = uCityLODBudgetAdjustment_BudgetCaps;  // src: GUESS (low)
-                    if (rec->unk14 == 0x3c) tailSize = uWastelandLODBudgetAdjustment_BudgetCaps;
+                    if (rec->formID == 0x3c) tailSize = uWastelandLODBudgetAdjustment_BudgetCaps;
                     sizeBase = fileBase - (unsigned int)tailSize;
                 }
                 break;

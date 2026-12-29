@@ -2,6 +2,7 @@
 // sub_14104fd20: batch-removes entities from Havok world, filters active motions via hkLocalArray, and releases entity refs
 #include "types/hkpWorld.h"
 #include "types/bhkSerializable.h"
+#include "types/hkpEntity.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -9,15 +10,7 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14104fd20_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104fd20_body {
-    unsigned char _pad_0[0x230];
-    unsigned char unk230[0x10];         // 230  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0x8];          // 240  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14104fd20_body) == 0x248, "Struct_14104fd20_body layout");
-}
+// hkpEntity in sub_14104fd20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14104fd20_ent: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -237,11 +230,11 @@ extern "C" void sub_14104fd20(bhkSerializable* a1, char** a2, int a3) {
                         ++localArr.m_size;
                     }
                     motion->unk20 &= 0xffefu;
-                    Struct_14104fd20_body* body = (Struct_14104fd20_body*)motion->unk10;
-                    const __m128* v1 = body ? (const __m128*)&body->unk230 : &kVec4_Zero_copy2;
+                    hkpEntity* body = (hkpEntity*)motion->unk10;
+                    const __m128* v1 = body ? (const __m128*)&body->motion.linearVelocity : &kVec4_Zero_copy2;
                     __m128 diff1 = _mm_and_ps(_mm_sub_ps(_mm_loadu_ps((const float*)v1), kVec4_Zero_copy2), kMask_AllA_copy2);
                     if ((_mm_movemask_ps(_mm_cmple_ps(diff1, kVec4_0p001)) & 7) == 7) {
-                        const __m128* v2 = body ? (const __m128*)&body->unk240 : &kVec4_Zero_copy2;
+                        const __m128* v2 = body ? (const __m128*)&body->motion.angularVelocity : &kVec4_Zero_copy2;
                         __m128 diff2 = _mm_and_ps(_mm_sub_ps(_mm_loadu_ps((const float*)v2), kVec4_Zero_copy2), kMask_AllA_copy2);
                         if ((_mm_movemask_ps(_mm_cmple_ps(diff2, kVec4_0p001)) & 7) == 7) {
                             goto after_body;

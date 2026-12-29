@@ -11,6 +11,7 @@
 #include "types/hkbStateMachine__TransitionInfoArray.h"
 #include "types/hkbStateMachine.h"
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkLifoAllocator.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -113,18 +114,7 @@ struct Struct_140ad03a0_rec {
 static_assert(sizeof(Struct_140ad03a0_rec) == 0x28, "Struct_140ad03a0_rec layout");
 }
 
-namespace {
-// Struct_140ad03a0_lifo: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
-struct Struct_140ad03a0_lifo {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10
-    unsigned char _pad_14[0x4];
-    char* cur;                        // 18
-    char* end;                        // 20
-    char* firstNonLifoEnd;                        // 28
-};
-static_assert(sizeof(Struct_140ad03a0_lifo) == 0x30, "Struct_140ad03a0_lifo layout");
-}
+// hkLifoAllocator in sub_140ad03a0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140ad03a0_a6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -326,9 +316,9 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* a2, char* a3
     kids.size = 0;
     kids.initCap = n;
     if (n) {
-        Struct_140ad03a0_lifo* lifo = (Struct_140ad03a0_lifo*)tlsRouter();
+        hkLifoAllocator* lifo = (hkLifoAllocator*)tlsRouter();
         int bytes = (0x10 * n + 0x7f) & 0xffffff80;
-        char* cur = lifo->cur;
+        char* cur = (char*)lifo->cur;
         char* end = cur + bytes;
         if (bytes > lifo->slabSize || end > lifo->end) {
             kids.data = (char*)hkLifoAllocator_allocateFromNewSlab(lifo, bytes);
@@ -514,7 +504,7 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* a2, char* a3
     if (kids.initData == kids.data) kids.size = 0;
     {
         int bytes = (0x10 * kids.initCap + 0x7f) & 0xffffff80;
-        Struct_140ad03a0_lifo* lifo = (Struct_140ad03a0_lifo*)tlsRouter();
+        hkLifoAllocator* lifo = (hkLifoAllocator*)tlsRouter();
         int rb = (bytes + 0xf) & 0xfffffff0;
         if (bytes > lifo->slabSize || kids.initData + rb != lifo->cur ||
             lifo->firstNonLifoEnd == kids.initData)

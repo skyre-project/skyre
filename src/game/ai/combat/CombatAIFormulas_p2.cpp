@@ -190,6 +190,8 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/UI.h"
 #include "types/CombatUtilities.h"
+#include "types/CombatInventory.h"
+#include "types/CombatState.h"
 #pragma pack(push, 1)
 #pragma pack(pop)
 extern "C" char DAT_141b5be28[];
@@ -207,22 +209,8 @@ extern "C" float crt_powf(float, float);  // 1415a98ca
 extern "C" float DAT_1420a15a0;
 extern "C" int DAT_143230774;
 extern "C" PlayerCharacter* DAT_143230778;
-namespace {
-// Struct_1408f1c90_inventory: the fields this code uses; src: SHAPE (1 accesses, used as CombatInventory by the code it comes from or goes to, field names from there)
-struct Struct_1408f1c90_inventory {
-    unsigned char _pad_0[0x1A0];
-    float optimalMinRange;  // 1A0
-};
-static_assert(sizeof(Struct_1408f1c90_inventory) == 0x1A4, "Struct_1408f1c90_inventory layout");
-}
-namespace {
-// Struct_1408f1c90_state: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408f1c90_state {
-    unsigned char _pad_0[0x28];
-    float unk28;  // 28
-};
-static_assert(sizeof(Struct_1408f1c90_state) == 0x2C, "Struct_1408f1c90_state layout");
-}
+// CombatInventory in sub_1408f1c90: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
+// CombatState in sub_1408f1c90: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" float CombatAIFormulas_Interpolate(float x, float y, float z, float w);  // 1408f1bd0
 extern "C" float CombatUtilities_CalculateAttackRange(Actor* rcx, Actor* rdx);  // 14086b240
 extern "C" char DAT_1420a1ca8[];
@@ -271,14 +259,7 @@ extern "C" float DAT_1420a2d58;
 extern "C" float DAT_1420a2d70;
 extern "C" float DAT_1420a2d88;
 extern "C" float DAT_1420a2da0;
-namespace {
-// Struct_1408f2720_state: the fields this code uses; src: SHAPE (1 accesses, used as CombatState by the code it comes from or goes to, field names from there)
-struct Struct_1408f2720_state {
-    unsigned char _pad_0[0x24];
-    float lastAttackTimeStamp;  // 24
-};
-static_assert(sizeof(Struct_1408f2720_state) == 0x28, "Struct_1408f2720_state layout");
-}
+// CombatState in sub_1408f2720: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" float MapRangeClamped(float a, float b, float c, float d, float e);  // 1408f1b90
 extern "C" bool CombatUtilities_IsActorUsingMagic(Actor* p);  // 140868e80
 extern "C" char DAT_1420a1750[];
@@ -401,13 +382,13 @@ void CombatAIFormulas::CalcAdvanceRanges(Actor* self, Actor* target /* src: GUES
     if (delta > 0.0f) {
         CombatController* controller = self->combatController;  // src: GUESS (medium)
         if (controller)
-            combatBias = ((Struct_1408f1c90_inventory*)controller->inventory)->optimalMinRange;
+            combatBias = ((CombatInventory*)controller->inventory)->optimalMinRange;
         // sub_14086b240 is Actor::GetCombatSearchRadius
         float otherValue = CombatUtilities_CalculateAttackRange(target, self);  // src: GUESS (low)
         CombatController* combatCtrl = self->combatController;  // src: GUESS (low)
         float limitValue;  // src: GUESS (low)
         if (combatCtrl)
-            limitValue = ((Struct_1408f1c90_state*)combatCtrl->state)->unk28;
+            limitValue = ((CombatState*)combatCtrl->state)->unk28;
         else
             limitValue = *(float*)kFloat_NegMax;
         // Fall back to the default pair when the computed values fall outside the allowed band
@@ -600,7 +581,7 @@ float CombatAIFormulas::CalcMeleeAttackChance(Actor* self /* src: GUESS (medium)
     }
     CombatController* combat = self->combatController;  // src: GUESS (high)
     if (combat) {
-        float dist = *(float*)AITimer_fTimer - ((Struct_1408f2720_state*)combat->state)->lastAttackTimeStamp;  // src: GUESS (low)
+        float dist = *(float*)AITimer_fTimer - ((CombatState*)combat->state)->lastAttackTimeStamp;  // src: GUESS (low)
         float clampMax = *(float*)fCombatAttackChanceLastAttackBonusTime;  // src: GUESS (low)
         float clampedDist = dist < clampMax ? dist : clampMax;  // src: GUESS (low)
         scale = scale * MapRangeClamped(clampedDist, 0.0f, clampMax, *(float*)kFloat_1_copy10, *(float*)fCombatAttackChanceLastAttackBonus);  // src: GUESS (low)

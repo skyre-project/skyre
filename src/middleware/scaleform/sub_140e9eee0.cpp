@@ -2,10 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 
 namespace {
-// Struct_140e9eee0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e9eee0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxGlyphSlotQueue, field names from there)
 struct Struct_140e9eee0_a1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char SlotQueue[0x8];           // 48  src: SHAPE (embedded object: address only)
     char* unk50;                        // 50
 };
 static_assert(sizeof(Struct_140e9eee0_a1) == 0x58, "Struct_140e9eee0_a1 layout");
@@ -38,7 +38,7 @@ extern "C" void GFxGlyphSlotQueue_computeGlyphArea(void* a1, void* p, int* out);
 
 extern "C" unsigned int sub_140e9eee0(Struct_140e9eee0_a1* self) {
     Struct_140e9eee0_v1* unk50 = (Struct_140e9eee0_v1*)self->unk50;
-    char* unk48 = (char*)&self->unk48;
+    char* unk48 = (char*)&self->SlotQueue;
     unsigned int i = 0;
     int copy;
     for (; (char*)unk50 != unk48; i += copy) {

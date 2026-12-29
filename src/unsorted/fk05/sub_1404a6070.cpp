@@ -4,6 +4,7 @@
 #include "types/MemoryManager.h"
 #include "types/TESQuest.h"
 #include "types/BGSBaseAlias.h"
+#include "types/PackageTarget.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -19,16 +20,6 @@ struct Struct_1404a6070_a3 {
 static_assert(sizeof(Struct_1404a6070_a3) == 0x78, "Struct_1404a6070_a3 layout");
 }
 
-namespace {
-// Struct_1404a6070_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is PackageTarget, field names from there)
-struct Struct_1404a6070_a1 {
-    unsigned char _pad_0[0x8];
-    int interruptTarg;  // 08
-    unsigned char _pad_C[0x4];
-    int value;  // 10
-};
-static_assert(sizeof(Struct_1404a6070_a1) == 0x14, "Struct_1404a6070_a1 layout");
-}
 
 namespace {
 // Struct_1404a6070_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -100,7 +91,7 @@ struct RefPtr {
 
 }  // namespace
 
-extern "C" void sub_1404a6070(Struct_1404a6070_a1* descriptor /* src: GUESS (low) */, BSStr* outText /* src: GUESS (low) */, Struct_1404a6070_a3* package /* src: GUESS (low) */) {
+extern "C" void sub_1404a6070(PackageTarget* descriptor /* src: GUESS (low) */, BSStr* outText /* src: GUESS (low) */, Struct_1404a6070_a3* package /* src: GUESS (low) */) {
     BSStrLocal str;
     switch (*(uint8_t*)descriptor) {
     case 0: {

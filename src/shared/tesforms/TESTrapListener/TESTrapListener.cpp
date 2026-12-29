@@ -305,14 +305,6 @@ static_assert(sizeof(Struct_140407f10_prev) == 0x18, "Struct_140407f10_prev layo
 // sub_140407f10 -- `this` is the hkpPhantomListener subobject
 // (secondary vtable, TESTrapListener + 0x28): remove (and virtually delete) the entry of the list at this+8 (TESTrapListener+0x30) whose +0x18 equals &rec->+0x20,
 // gated on a bit of the manager's mask (DAT_1421a3e00+0x3d0) selected by (rec+0x4c)&0x7f (bt r64,r64: mod 64).
-namespace {
-// Struct_140407f10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140407f10_self {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-};
-static_assert(sizeof(Struct_140407f10_self) == 0x10, "Struct_140407f10_self layout");
-}
 // 14017ebe0: BSPointerHandle::GetAndInvalidate
 namespace {
 struct RefObj {
@@ -662,8 +654,8 @@ char TESTrapListener::MatchesTriggerTypeForHandle(int* handleIn /* src: GUESS (m
 // sub_140407f10  name: TESTrapListener::phantomRemovedCallback  // src: LE_MAP (?phantomRemovedCallback@TESTrapListener@@MAEXPAVhkpPhantom@@@Z, matched by vtable slot 0x2 of TESTrapListener (+0x28))
 void TESTrapListener::phantomRemovedCallback(hkpPhantom* rec) {
     SKD_FN(140407f10);
-    Struct_140407f10_self* self = (Struct_140407f10_self*)this;
-    char* head = (char*)self->unk08;  // src: GUESS (medium) list head at +8
+    TESTrapListener* self = this;
+    char* head = (char*)self->zones;  // src: GUESS (medium) list head at +8
     hkpLinkedCollidable* key = &rec->collidable;  // src: GUESS (medium) key is &rec->+0x20
     if (!head) return;
     unsigned idx = key->broadPhaseHandle.collisionFilterInfo & 0x7f;  // src: GUESS (medium) mask bit index
@@ -676,7 +668,7 @@ void TESTrapListener::phantomRemovedCallback(hkpPhantom* rec) {
         if (!node) return;
     }
     if ((char*)node == head) {
-        self->unk08 = node->unk10;
+        self->zones = (ZoneTargetListEntry*)node->unk10;
     } else {
         Struct_140407f10_prev* prev = (Struct_140407f10_prev*)head;  // src: GUESS (medium) previous node
         for (;;) {
@@ -688,7 +680,7 @@ void TESTrapListener::phantomRemovedCallback(hkpPhantom* rec) {
             prev = (Struct_140407f10_prev*)next;
             if (!next) break;
         }
-        self->unk08 = head;
+        self->zones = (ZoneTargetListEntry*)head;
     }
     ((PolymorphicObject*)node)->DeletingDtor(1);
 }

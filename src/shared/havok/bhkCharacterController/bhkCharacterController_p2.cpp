@@ -16,6 +16,7 @@
 #include "types/bhkRefObject.h"
 #include "types/Character.h"
 #include "types/hkpWorldObject.h"
+#include "types/bhkShape.h"
 
 namespace {
 // Struct_141063e80_collB: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -208,14 +209,7 @@ struct Struct_1410646d0_self {
 };
 static_assert(sizeof(Struct_1410646d0_self) == 0x288, "Struct_1410646d0_self layout");
 }
-namespace {
-// Struct_1410646d0_linked: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410646d0_linked {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-static_assert(sizeof(Struct_1410646d0_linked) == 0x18, "Struct_1410646d0_linked layout");
-}
+// bhkShape in sub_1410646d0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" char DAT_1419ba670[];
 // Conditionally dispatches vtable calls on the object at this+0x270 when its flag byte (+0x38) differs from a2.
 namespace {
@@ -417,9 +411,9 @@ void bhkCharacterController::Jump(float jumpHeightRaw /* src: GUESS (medium) */)
 void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS (low) */) {
     SKD_FN(1410646d0);
     Struct_1410646d0_self* self /* src: GUESS (medium) */ = (Struct_1410646d0_self*)this;
-    Struct_1410646d0_linked* linked = (Struct_1410646d0_linked*)self->unk280;  // src: GUESS (medium)
+    bhkShape* linked = (bhkShape*)self->unk280;  // src: GUESS (medium)
     if (!linked) return;
-    Struct_1410646d0_block* block = (Struct_1410646d0_block*)linked->unk10;  // src: GUESS (medium)
+    Struct_1410646d0_block* block = (Struct_1410646d0_block*)linked->referencedObject;  // src: GUESS (medium)
     if (!block) return;
     if (block->unk18 != 5) return;
     float base = block->unk20;  // src: GUESS (medium)
@@ -437,12 +431,12 @@ void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS 
     lanesB[2] = zB;
     _mm_storeu_ps(&block->unk30, _mm_loadu_ps(lanesA));
     block->unk3C = baseBits;
-    Struct_1410646d0_block* block2 = (Struct_1410646d0_block*)linked->unk10;  // src: GUESS (medium)
+    Struct_1410646d0_block* block2 = (Struct_1410646d0_block*)linked->referencedObject;  // src: GUESS (medium)
     if (block2) {
         int tailBits = *(int*)&block2->unk20;  // src: GUESS (medium)
         _mm_storeu_ps(&block2->unk40, _mm_loadu_ps(lanesB));
         block2->unk4C = tailBits;
-        Struct_1410646d0_block* block3 = (Struct_1410646d0_block*)linked->unk10;  // src: GUESS (medium)
+        Struct_1410646d0_block* block3 = (Struct_1410646d0_block*)linked->referencedObject;  // src: GUESS (medium)
         if (block3)
             block3->unk20 = delta;
     }

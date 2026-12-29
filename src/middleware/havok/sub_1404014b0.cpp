@@ -7,6 +7,7 @@
 #include "types/hkpBroadPhase.h"
 #include "types/ahkpWorld.h"
 #include "types/TESObjectREFR.h"
+#include "types/hkLifoAllocator.h"
 #include <windows.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -78,19 +79,7 @@ struct Struct_1404014b0_v21 {
 static_assert(sizeof(Struct_1404014b0_v21) == 0x161, "Struct_1404014b0_v21 layout");
 }
 
-namespace {
-// Struct_1404014b0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of hkLifoAllocator at the same offsets
-struct Struct_1404014b0_t {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10
-    unsigned char _pad_14[0x4];
-    void* cur;  // 18
-    unsigned char _pad_20[0x8];
-    void* firstNonLifoEnd;  // 28
-};
-static_assert(sizeof(Struct_1404014b0_t) == 0x30, "Struct_1404014b0_t layout");
-}
+// hkLifoAllocator in sub_1404014b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1404014b0_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -266,7 +255,7 @@ extern "C" void sub_1404014b0(LoadedAreaBound* a1, __m128* a2, Struct_1404014b0_
         int sz = v2.size;
         if (v2.lifoPtr == v2.data) sz = 0;
         v2.size = sz;
-        Struct_1404014b0_t* t = (Struct_1404014b0_t*)tlsBlock();
+        hkLifoAllocator* t = (hkLifoAllocator*)tlsBlock();
         int v56 = (8 * v2.lifoCnt + 0x7f) & 0xffffff80;
         int v57 = (v56 + 0xf) & 0xfffffff0;
         if (v56 > t->slabSize || (char*)v2.lifoPtr + v57 != (char*)t->cur || (char*)t->firstNonLifoEnd == (char*)v2.lifoPtr)

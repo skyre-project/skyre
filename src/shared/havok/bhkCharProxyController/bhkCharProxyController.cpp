@@ -32,8 +32,6 @@
 #include "types/hkReferencedObject.h"
 #include "global_names.h"  // global names
 
-namespace {
-}
 
 namespace {
 // Struct_1410980a0_unk30: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -198,14 +196,7 @@ struct Opaque_141098fa0_entry;
 // Opaque_141099080_lockEnter: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141099080_lockEnter;
 
-namespace {
-// Struct_1410983e0_worldLockHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410983e0_worldLockHolder {
-    unsigned char _pad_0[0x430];
-    void* unk430;  // 430
-};
-static_assert(sizeof(Struct_1410983e0_worldLockHolder) == 0x438, "Struct_1410983e0_worldLockHolder layout");
-}
+// ahkpWorld in sub_1410983e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_141098730_newHandler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -300,7 +291,7 @@ namespace {
 struct Struct_141099080_proxyRef {
     Struct_141099080_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_1410983e0_worldLockHolder* unk10;  // 10
+    ahkpWorld* unk10;  // 10
 };
 static_assert(sizeof(Struct_141099080_proxyRef) == 0x18, "Struct_141099080_proxyRef layout");
 }
@@ -662,20 +653,20 @@ void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GU
 
     ahkpCharacterProxy* ownerRef = (ahkpCharacterProxy*)this->proxy.unk10;  // src: GUESS (low)
     if (ownerRef) {
-        Struct_1410983e0_worldLockHolder* worldObj = (Struct_1410983e0_worldLockHolder*)(char*)((bhkCharacterProxy*)sub)->GetWorld1();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-        char* lockHolder = worldObj ? (char*)worldObj->unk430 : 0;  // src: GUESS (low)
-        Struct_1410983e0_worldLockHolder* worldLockHolder = 0;  // src: GUESS (low)
+        ahkpWorld* worldObj = (ahkpWorld*)(char*)((bhkCharacterProxy*)sub)->GetWorld1();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+        char* lockHolder = worldObj ? (char*)worldObj->userData : 0;  // src: GUESS (low)
+        ahkpWorld* worldLockHolder = 0;  // src: GUESS (low)
         if (lockHolder) {
-            worldLockHolder = (Struct_1410983e0_worldLockHolder*)(char*)((bhkCharacterProxy*)lockHolder)->GetWorld2();  // class: GUESS (confidence: medium) (read, not recorded)
+            worldLockHolder = (ahkpWorld*)(char*)((bhkCharacterProxy*)lockHolder)->GetWorld2();  // class: GUESS (confidence: medium) (read, not recorded)
             if (worldLockHolder) {
-                char* l = (char*)worldLockHolder->unk430;  // src: GUESS (low)
+                char* l = (char*)worldLockHolder->userData;  // src: GUESS (low)
                 if (l)
                     bhkWorld_LockForWrite(l);
             }
         }
         hkArrayBase_hkpConstraintChainInstance_pushBack(ownerRef, this);  // src: GUESS (low)
         if (worldLockHolder) {
-            char* l = (char*)worldLockHolder->unk430;  // src: GUESS (low)
+            char* l = (char*)worldLockHolder->userData;  // src: GUESS (low)
             if (l)
                 bhkWorld_UnlockForWrite(l);
         }
@@ -747,8 +738,8 @@ void bhkCharProxyController::SetPositionImpl(char* pos /* src: GUESS (high) */, 
     if (!proxyObj)
         return;
     Struct_141098800_controller* controller = (Struct_141098800_controller*)(*(void**)&self->unk320);  // src: GUESS (low)
-    Struct_1410983e0_worldLockHolder* ctrlSub = (Struct_1410983e0_worldLockHolder*)(char*)((bhkSerializable*)&(*(void**)&self->unk320))->GetWorld1();  // src: GUESS (low)
-    bhkSerializable* charObj = (bhkSerializable*)(ctrlSub ? (char*)ctrlSub->unk430 : 0);  // src: GUESS (low)
+    ahkpWorld* ctrlSub = (ahkpWorld*)(char*)((bhkSerializable*)&(*(void**)&self->unk320))->GetWorld1();  // src: GUESS (low)
+    bhkSerializable* charObj = (bhkSerializable*)(ctrlSub ? (char*)ctrlSub->userData : 0);  // src: GUESS (low)
     ctrlFlag = 1;
     ahkpWorld* rbx;  // src: GUESS (low)
     if (charObj) {
@@ -786,16 +777,16 @@ void bhkCharProxyController::GetPositionImpl(char* outPos /* src: GUESS (high) *
     char* basePos = kVec4_Zero_copy2;  // src: GUESS (low)
     if (proxyObj) {
         bhkSerializable* bodyRef = (bhkSerializable*)&this->unk320;  // src: GUESS (low)
-        Struct_1410983e0_worldLockHolder* orient = (Struct_1410983e0_worldLockHolder*)bodyRef->GetWorld1();  // src: GUESS (low)
-        Struct_1410983e0_worldLockHolder* prevChild = 0;  // src: GUESS (low)
+        ahkpWorld* orient = (ahkpWorld*)bodyRef->GetWorld1();  // src: GUESS (low)
+        ahkpWorld* prevChild = 0;  // src: GUESS (low)
         bhkSerializable* shape;  // src: GUESS (low)
         if (orient)
-            shape = (bhkSerializable*)orient->unk430;
+            shape = (bhkSerializable*)orient->userData;
         else
             shape = 0;
         if (shape) {
             ahkpWorld* child = shape->GetWorld2();  // src: GUESS (low)
-            prevChild = (Struct_1410983e0_worldLockHolder*)child;
+            prevChild = (ahkpWorld*)child;
             if (child) {
                 Opaque_141098920_childShape* childShape = (Opaque_141098920_childShape*)child->userData;  // src: GUESS (low)
                 if (childShape)
@@ -804,7 +795,7 @@ void bhkCharProxyController::GetPositionImpl(char* outPos /* src: GUESS (high) *
         }
         basePos = sub_140b9dd80(proxyObj);
         if (prevChild) {
-            Opaque_141098920_childShape* prevShape = (Opaque_141098920_childShape*)prevChild->unk430;  // src: GUESS (low)
+            Opaque_141098920_childShape* prevShape = (Opaque_141098920_childShape*)prevChild->userData;  // src: GUESS (low)
             if (prevShape)
                 bhkWorld_UnlockForRead((char*)prevShape);
         }
@@ -933,9 +924,9 @@ char bhkCharProxyController::IntegrateStepImpl() {
     Opaque_141098c90_ctrlSubPtr* ctrlSubPtr = (Opaque_141098c90_ctrlSubPtr*)ctrlSub->referencedObject;  // src: GUESS (low)
     char ret = 1;  // src: GUESS (medium)
     if (ctrlSubPtr) {
-        Struct_1410983e0_worldLockHolder* subA = (Struct_1410983e0_worldLockHolder*)ctrlSub->GetWorld1();  // src: GUESS (low)
+        ahkpWorld* subA = (ahkpWorld*)ctrlSub->GetWorld1();  // src: GUESS (low)
         ahkpWorld* nodeB = 0;  // src: GUESS (low)
-        bhkSerializable* nodeA = (bhkSerializable*)(subA ? (char*)subA->unk430 : 0);  // src: GUESS (low)
+        bhkSerializable* nodeA = (bhkSerializable*)(subA ? (char*)subA->userData : 0);  // src: GUESS (low)
         if (nodeA) {
             nodeB = nodeA->GetWorld2();
             if (nodeB) {
@@ -1050,7 +1041,7 @@ unsigned int bhkCharProxyController::CheckPenetrationImpl() {
     bhkCharProxyController* outer = reinterpret_cast<bhkCharProxyController*>(reinterpret_cast<char*>(this) - 0x10);
     bool hit = false;  // src: GUESS (high) (loop stops at the first true result)
     Struct_141099080_proxyRef* proxyRef = 0;  // src: GUESS (low) (object returned by sub_140b9ddf0)
-    Struct_1410983e0_worldLockHolder* world = 0;  // src: GUESS (low) (object at proxyRef+0x10)
+    ahkpWorld* world = 0;  // src: GUESS (low) (object at proxyRef+0x10)
     unsigned long long proxyHandle = ((unsigned long long)outer->proxy.unk10);  // src: GUESS (medium) (raw proxy field at +0x340)
     if (proxyHandle) {
         proxyRef = (Struct_141099080_proxyRef*)hkpCharacterProxy_getShapePhantom((char*)proxyHandle);
@@ -1059,11 +1050,11 @@ unsigned int bhkCharProxyController::CheckPenetrationImpl() {
     }
     if (world) {
         TempColl pairs;  // src: GUESS (medium) (temp body-pair collector filled via vtable+0x90)
-        Opaque_141099080_lockEnter* lockEnter = (Opaque_141099080_lockEnter*)world->unk430;  // src: GUESS (low) (lock object taken before the fill)
+        Opaque_141099080_lockEnter* lockEnter = (Opaque_141099080_lockEnter*)world->userData;  // src: GUESS (low) (lock object taken before the fill)
         if (lockEnter)
             bhkWorld_LockForWrite((char*)lockEnter);
         (*(void(__fastcall**)(char*, TempColl*, void*))(proxyRef->unk00)->unk90)((char*)proxyRef, &pairs, nullptr);
-        Opaque_141099080_lockEnter* lockExit = (Opaque_141099080_lockEnter*)world->unk430;  // src: GUESS (low) (same lock object, released after the fill)
+        Opaque_141099080_lockEnter* lockExit = (Opaque_141099080_lockEnter*)world->userData;  // src: GUESS (low) (same lock object, released after the fill)
         if (lockExit)
             bhkWorld_UnlockForWrite((char*)lockExit);
         int i = 0;  // src: GUESS (high) (loop counter)

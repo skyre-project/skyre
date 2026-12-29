@@ -131,8 +131,6 @@ struct Struct_1411cfef0_vftable_IMovementQueryPathFollowing {
 static_assert(sizeof(Struct_1411cfef0_vftable_IMovementQueryPathFollowing) == 0x30, "Struct_1411cfef0_vftable_IMovementQueryPathFollowing layout");
 }
 
-namespace {
-}
 
 namespace {
 // Struct_1411da7e0_node0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -349,14 +347,6 @@ struct Struct_1411ced30_self_b {
 };
 }
 struct MovementAgentPathFollowerStandard;
-namespace {
-// Struct_1411ced30_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411ced30_self_2 {
-    unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
-};
-static_assert(sizeof(Struct_1411ced30_self_2) == 0xEC, "Struct_1411ced30_self_2 layout");
-}
 namespace {
 // Struct_1411ced30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ced30_self {
@@ -1061,9 +1051,9 @@ __int64 MovementAgentPathFollowerStandard::FindClosestPointOnPath_1411ced30(floa
     SKD_FN(1411ced30);
     Struct_1411ced30_self* self /* src: GUESS (high) */ = (Struct_1411ced30_self*)this;
     // Lock the state at +0xE8 for the duration of the query; released by LockGuard.
-    BSReadWriteLock_LockForRead(&((Struct_1411ced30_self_2*)self)->unkE8);
+    BSReadWriteLock_LockForRead(&((MovementAgentPathFollowerStandard*)self)->unkE8);
     LockGuard g;  // src: GUESS (low)
-    g.p = &((Struct_1411ced30_self_2*)self)->unkE8;
+    g.p = &((MovementAgentPathFollowerStandard*)self)->unkE8;
     unsigned char result = 0;  // src: GUESS (medium)
     int stateType = self->unkF0;  // src: GUESS (medium)
     if (((unsigned)(stateType - 1) <= 7 || stateType == 0xD)) {

@@ -3,16 +3,9 @@
 // sub_14134ee40: decode a JSON-escaped string (a2's text), then store the decoded text plus the
 // (line, column) pair into the owner's record (a1+0x23028) and dispatch through vtable +0x28/+0x30.
 #include "types/Struct_14134ee40.h"
+#include "bnet_request.h"
 
-namespace {
-// Struct_14134ee40_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_14134ee40_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-};
-static_assert(sizeof(Struct_14134ee40_a2) == 0x14, "Struct_14134ee40_a2 layout");
-}
+// HttpResponse in sub_14134ee40: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" char** bnet_HttpResponse_GetErrorMessage(void* src, void* tmp);  // 1413e07b0
 extern "C" void FixedString_Append_8baf0(void* strobj, const char* data, unsigned long long len);  // 14128baf0
 extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* p, int n, void* out);  // 141349ca0
@@ -26,7 +19,7 @@ struct Str {
 };
 }
 
-extern "C" long long sub_14134ee40(unsigned long long* a1, Struct_14134ee40_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_14134ee40(unsigned long long* a1, HttpResponse* object /* src: GUESS (low) */) {
     unsigned long long* copy = a1;
     char tmp[24];
     Str s;

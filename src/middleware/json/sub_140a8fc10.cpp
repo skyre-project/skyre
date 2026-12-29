@@ -3,15 +3,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"
+#include "types/Json__StreamWriterBuilder.h"
 
-namespace {
-// Struct_140a8fc10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a8fc10_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140a8fc10_a1) == 0x10, "Struct_140a8fc10_a1 layout");
-}
 
 extern "C" void DestroyStringRange(long long* first, long long* last);  // 14010ea70
 extern "C" int std_string_compare_10870(void* Buf1, void* Buf2);  // 140110870
@@ -136,7 +129,7 @@ struct StrVec {
 
 }  // namespace
 
-extern "C" bool sub_140a8fc10(Struct_140a8fc10_a1* a1, JsonValue* a2) {
+extern "C" bool sub_140a8fc10(Json__StreamWriterBuilder* a1, JsonValue* a2) {
     JsonValue defaultInvalid;
     JsonValue* invalid = a2 ? a2 : &defaultInvalid;
 

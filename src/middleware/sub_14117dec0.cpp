@@ -1,6 +1,7 @@
 // name: GMemoryHeapPT::checkIntegrity  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.730; declared void GMemoryHeapPT::checkIntegrity(void)const)
 // Enters CS at +0x98, calls sub_141191110(+0xC8 obj+0x38, +0xC8->+0x28), walks list at +0x90 calling vfunc +0x108, leaves CS.
 #include <windows.h>
+#include "types/GMemoryHeapPT.h"
 
 namespace {
 // Struct_14117dec0_self_3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -13,16 +14,6 @@ struct Struct_14117dec0_self_3 {
 static_assert(sizeof(Struct_14117dec0_self_3) == 0xA0, "Struct_14117dec0_self_3 layout");
 }
 
-namespace {
-// Struct_14117dec0_self_2: the part of an object this function uses; src: SHAPE (a view, the class is GMemoryHeapPT, field names from there)
-struct Struct_14117dec0_self_2 {
-    unsigned char _pad_0[0x90];
-    char* unk90;  // 90
-    unsigned char _pad_98[0x30];
-    char* pEngine;  // C8
-};
-static_assert(sizeof(Struct_14117dec0_self_2) == 0xD0, "Struct_14117dec0_self_2 layout");
-}
 
 namespace {
 // Struct_14117dec0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -55,7 +46,7 @@ struct Struct_14117dec0_self {
 static_assert(sizeof(Struct_14117dec0_self) == 0xD0, "Struct_14117dec0_self layout");
 }
 extern "C" void EmptyFunction_91110();  // 141191110
-extern "C" void sub_14117dec0(Struct_14117dec0_self_2* self) {
+extern "C" void sub_14117dec0(GMemoryHeapPT* self) {
     CRITICAL_SECTION* cs = (CRITICAL_SECTION*)((Struct_14117dec0_self_3*)self)->unk98;
     EnterCriticalSection(cs);
     Struct_14117dec0_c8* c8 = (Struct_14117dec0_c8*)self->pEngine;

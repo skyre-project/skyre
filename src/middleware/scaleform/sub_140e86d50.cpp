@@ -1,17 +1,10 @@
 #include "global_names.h"
+#include "types/GFxVertexArray.h"
 // name: GFxVertexArray::GetVertexOps  // src: GUESS (confidence: low) (the object for a vertex kind and index from the table, or a function static one)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e86d50: indexed slot getter over a growable array; on failure returns a lazily initialised static fallback slot
 
-namespace {
-// Struct_140e86d50_a1: the part of an object this function uses; src: SHAPE (a view, passed to methods of GFxVertexArray, field names from there)
-struct Struct_140e86d50_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned long long pData;           // 08
-    char* pVertexDesc;                        // 10
-};
-static_assert(sizeof(Struct_140e86d50_a1) == 0x18, "Struct_140e86d50_a1 layout");
-}
+// GFxVertexArray in sub_140e86d50: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140e86d50_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -40,7 +33,7 @@ extern "C" char DAT_1420ce930[];
 extern "C" int DAT_14327690c;
 extern "C" __declspec(thread) int boot_tls2a08;
 
-extern "C" unsigned long long* sub_140e86d50(Struct_140e86d50_a1* self /* src: GUESS (medium) */, Struct_140e86d50_a2* opsOut /* src: GUESS (medium) */) {
+extern "C" unsigned long long* sub_140e86d50(GFxVertexArray* self /* src: GUESS (medium) */, Struct_140e86d50_a2* opsOut /* src: GUESS (medium) */) {
     unsigned int vertexCount = ((unsigned int*)self)[0];
     if (((unsigned int*)self)[1] <= vertexCount) {
         GFxVertexArray_Reserve(self, vertexCount + 0x10, 0);
@@ -60,7 +53,7 @@ extern "C" unsigned long long* sub_140e86d50(Struct_140e86d50_a1* self /* src: G
     }
     Struct_140e86d50_d* d = (Struct_140e86d50_d*)self->pVertexDesc;
     ((unsigned int*)self)[0] = vertexCount + 1;
-    unsigned long long base = self->pData;
+    unsigned long long base = (unsigned long long)self->pData;
     unsigned int vertexOffset = vertexCount * d->unk04;
     opsOut->unk08 = d->unk08;
     opsOut->unk00 = base + vertexOffset;

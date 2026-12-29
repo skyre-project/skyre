@@ -2,17 +2,10 @@
 // Reconstructed sub_1414bd4f0: TLS-tagged virtual-dispatch lookup that resolves a ref-counted object into *a3 and returns success.
 #include "types/ScriptObjectHandleEntry.h"
 #include "types/MemoryManager.h"
+#include "types/BSScript__Internal__VirtualMachine.h"
 #include <windows.h>
 #include <intrin.h>
 
-namespace {
-// Struct_1414bd4f0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is BSScript::Internal::VirtualMachine, field names from there)
-struct Struct_1414bd4f0_self {
-    unsigned char _pad_0[0x93E0];
-    unsigned char objectsAwaitingCleanup[0x8];  // 93E0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1414bd4f0_self) == 0x93E8, "Struct_1414bd4f0_self layout");
-}
 
 namespace {
 struct TagScope {
@@ -42,7 +35,7 @@ extern "C" ScriptObjectHandleEntry* BSScript_Object_ctor(ScriptObjectHandleEntry
 extern "C" void BSScript_Object_Construct(void* p);  // 14148f420
 extern "C" unsigned int BSScript_PushBackObjectRef(void* self, void* p);  // 1414c8d30
 
-extern "C" bool sub_1414bd4f0(Struct_1414bd4f0_self* self /* src: GUESS (medium) */, long long query /* src: GUESS (low) */, ScriptObjectHandleEntry** outRef /* src: GUESS (medium) */) {
+extern "C" bool sub_1414bd4f0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, long long query /* src: GUESS (low) */, ScriptObjectHandleEntry** outRef /* src: GUESS (medium) */) {
     int* tagSlot = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
     TagScope tag(tagSlot);
     long long oldRef = (long long)*outRef;  // src: GUESS (medium)

@@ -2,6 +2,7 @@
 // sub_1409e5250: locked, optionally byte-swapped u32 write to a stream/buffer, then a sub_1409ea660 callback; returns success flag.
 #include <windows.h>
 #include <intrin.h>
+#include "types/BSStorage.h"
 
 namespace {
 // Struct_1409e5250_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -14,14 +15,7 @@ struct Struct_1409e5250_self {
 static_assert(sizeof(Struct_1409e5250_self) == 0x71C, "Struct_1409e5250_self layout");
 }
 
-namespace {
-// Struct_1409e5250_stream: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSStorage, field names from there)
-struct Struct_1409e5250_stream {
-    unsigned char _pad_0[0x10];
-    void* streamBuffer;  // 10
-};
-static_assert(sizeof(Struct_1409e5250_stream) == 0x18, "Struct_1409e5250_stream layout");
-}
+// BSStorage in sub_1409e5250: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 struct Struct_1409e5250_writePtr;
@@ -74,7 +68,7 @@ struct Ctx {
 }
 
 // Writes a u32 (byte-swapped if flagged) under the lock at self+0x718, then runs the callback.
-extern "C" __int64 sub_1409e5250(Struct_1409e5250_self* self /* src: GUESS (high) */, Opaque_1409e5250_userData* userData /* src: GUESS (low) */, Struct_1409e5250_stream* stream /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1409e5250(Struct_1409e5250_self* self /* src: GUESS (high) */, Opaque_1409e5250_userData* userData /* src: GUESS (low) */, BSStorage* stream /* src: GUESS (medium) */) {
     LockScope g(((char*)self));
     unsigned value = self->unk718;  // src: GUESS (high)
     if (((char*)stream)[0xC]) {

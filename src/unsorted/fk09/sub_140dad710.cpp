@@ -1,6 +1,7 @@
 // name: Point_normalize  // src: GUESS (confidence: medium) (Scales the x/y pair to a target length from an AS2 argument; otherwise returns "Point" or sets x/y p)
 // sub_140dad710: Scaleform GFx AS2 Point.normalize method implementation
 #include "types/GVClass_141a327d8.h"
+#include "types/GASFnCall.h"
 #include <math.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -27,19 +28,7 @@ struct Struct_140dad710_env {
 static_assert(sizeof(Struct_140dad710_env) == 0xF8, "Struct_140dad710_env layout");
 }
 
-namespace {
-// Struct_140dad710_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASFnCall at the same offsets
-struct Struct_140dad710_a1 {
-    unsigned char _pad_0[0x10];
-    void* ThisPtr;  // 10
-    unsigned char _pad_18[0x18];
-    void* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140dad710_a1) == 0x40, "Struct_140dad710_a1 layout");
-}
+// GASFnCall in sub_140dad710: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 struct Val {
@@ -60,7 +49,7 @@ extern "C" void GASPointObject_GetProperties_af2a0(void* a1, GASEnvironment* a2,
 extern "C" void GASPointObject_SetProperties_af960(void* a1, void* a2, void* a3);  // 140daf960
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140dad710(Struct_140dad710_a1* call /* src: GUESS (medium) */) {
+extern "C" void sub_140dad710(GASFnCall* call /* src: GUESS (medium) */) {
     if (!GASFnCall_CheckThisPtr((GASFnCall*)call, 0x10)) {
         GASFnCall_ThisPtrError(call, "Point", 0, 0);
         return;

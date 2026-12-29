@@ -2,6 +2,7 @@
 // Reconstruct sub_140b2d560: recursively clones Havok reflected object fields and sub-objects
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
+#include "types/hkaDefaultAnimationControl.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -45,14 +46,7 @@ struct Struct_140b2d560_dstMember {
 static_assert(sizeof(Struct_140b2d560_dstMember) == 0xB0, "Struct_140b2d560_dstMember layout");
 }
 
-namespace {
-// Struct_140b2d560_allocated: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b2d560_allocated {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140b2d560_allocated) == 0xA, "Struct_140b2d560_allocated layout");
-}
+// hkaDefaultAnimationControl in sub_140b2d560: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140b2d560_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -139,8 +133,8 @@ extern "C" void sub_140b2d560(Struct_140b2d560_a1* a1, char* a2, Map* a3) {
                         char* dstMember = dst + ((int)(intptr_t)memberPtr - (int)(intptr_t)a1);
                         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                         hkMemoryAllocator* mem = tls->heap;
-                        Struct_140b2d560_allocated* allocated = (Struct_140b2d560_allocated*)(long long*)mem->blockAlloc(0xC0);
-                        allocated->unk08 = 0xC0;
+                        hkaDefaultAnimationControl* allocated = (hkaDefaultAnimationControl*)(long long*)mem->blockAlloc(0xC0);
+                        allocated->memSizeAndFlags = 0xC0;
                         long long* cloned = hkaDefaultAnimationControl_ctor_f5ca0((long long*)allocated, subObj->unk38, 1, 0xFFFFFFFFu);
                         hkbClipGenerator_setAnimationControl(dstMember, cloned);
                         hkReferencedObject_RemoveReference((RefObj*)cloned);

@@ -3,6 +3,7 @@
 #include "types/GString__DataDesc.h"
 #include "types/GASValue.h"
 #include "types/GMemoryHeap.h"
+#include "types/GASFnCall.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -24,18 +25,7 @@ struct Struct_140d19530_unk30 {
 static_assert(sizeof(Struct_140d19530_unk30) == 0xF8, "Struct_140d19530_unk30 layout");
 }
 
-namespace {
-// Struct_140d19530_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
-struct Struct_140d19530_a1 {
-    unsigned char _pad_0[0x8];
-    char* Result;  // 08
-    unsigned char _pad_10[0x20];
-    long long Env;                    // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140d19530_a1) == 0x40, "Struct_140d19530_a1 layout");
-}
+// GASFnCall in sub_140d19530: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d19530_strObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -64,13 +54,13 @@ extern "C" char* GASFnCall_Arg(void* self, unsigned int idx);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 
-extern "C" void sub_140d19530(Struct_140d19530_a1* a1) {
+extern "C" void sub_140d19530(GASFnCall* a1) {
     unsigned char* res = (unsigned char*)a1->Result;
     GASValue_DropRefs((GASValue*)res);
     *res = 0;
 
     if (a1->NArgs == 1) {
-        long long ctx = a1->Env;
+        long long ctx = (long long)a1->Env;
         char* arg0 = GASFnCall_Arg(a1, 0);
         Struct_140d19530_strObj* strObj = 0;
         GASValue_ToStringImpl(arg0, (long long*)&strObj, ctx, -1, 0);

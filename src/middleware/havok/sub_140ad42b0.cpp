@@ -4,6 +4,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/Struct_140ad5030.h"
 #include "types/Struct_140ad42b0.h"
+#include "types/hkaFootPlacementIkSolver.h"
 #include <windows.h>
 #include <intrin.h>
 #include <math.h>
@@ -55,14 +56,7 @@ struct Struct_140ad42b0_s40 {
 static_assert(sizeof(Struct_140ad42b0_s40) == 0x38, "Struct_140ad42b0_s40 layout");
 }
 
-namespace {
-// Struct_140ad42b0_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ad42b0_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140ad42b0_mem) == 0xA, "Struct_140ad42b0_mem layout");
-}
+// hkaFootPlacementIkSolver in sub_140ad42b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140ad42b0_s50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -219,8 +213,8 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* a1, void** a2, void* a3) {
 
                 hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 hkMemoryAllocator* alloc = tls->heap;
-                Struct_140ad42b0_mem* mem = (Struct_140ad42b0_mem*)alloc->blockAlloc(0xF0);
-                mem->unk08 = 0xF0;
+                hkaFootPlacementIkSolver* mem = (hkaFootPlacementIkSolver*)alloc->blockAlloc(0xF0);
+                mem->memSizeAndFlags = 0xF0;
                 void* created = hkaFootPlacementIkSolver_ctor(mem, &cinfo);
 
                 ((Struct_140ad42b0_unk10*)((char*)a1->unk10 + outOff))->unk20 = created;

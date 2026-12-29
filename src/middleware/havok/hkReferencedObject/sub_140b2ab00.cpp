@@ -6,17 +6,9 @@
 #include "mem_tag_ref_rwlock_havok_alloc.h"
 #include "global_names.h"  // global names
 #include "types/hkMemoryRouter.h"
+#include "types/hkbBehaviorGraphData.h"
 
-namespace {
-// Struct_140b2ab00_d: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkbBehaviorGraphData, field names from there)
-struct Struct_140b2ab00_d {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6E];
-    void* stringData;  // 78
-};
-static_assert(sizeof(Struct_140b2ab00_d) == 0x80, "Struct_140b2ab00_d layout");
-}
+// hkbBehaviorGraphData in sub_140b2ab00: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned DAT_14325a844;
 extern "C" char vtbl_1419dd7a8[];
@@ -30,11 +22,11 @@ static __forceinline void* HkAlloc(int n) {
     return ((hkMemoryAllocator*)al)->blockAlloc(n);
 }
 extern "C" void sub_140b2ab00(hkbBehaviorGraph* self) {
-    Struct_140b2ab00_d* d = (Struct_140b2ab00_d*)self->data;
+    hkbBehaviorGraphData* d = (hkbBehaviorGraphData*)self->data;
     if (d == 0) {
-        d = (Struct_140b2ab00_d*)HkAlloc(0x80);
-        d->unk08 = 0x80;
-        d = (Struct_140b2ab00_d*)hkbBehaviorGraphData_ctor(d);
+        d = (hkbBehaviorGraphData*)HkAlloc(0x80);
+        d->memSizeAndFlags = 0x80;
+        d = (hkbBehaviorGraphData*)hkbBehaviorGraphData_ctor(d);
         hkbBehaviorGraph_setData(self, d);
         hkReferencedObject_RemoveReference(d);
     }

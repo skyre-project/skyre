@@ -4,6 +4,7 @@
 #include "types/Struct_140985670.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieRoot.h"
+#include "types/GASEnvironment.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -34,14 +35,7 @@ struct Struct_140d49150_unk24A8 {
 static_assert(sizeof(Struct_140d49150_unk24A8) == 0x18, "Struct_140d49150_unk24A8 layout");
 }
 
-namespace {
-// Struct_140d49150_env: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASEnvironment, field names from there)
-struct Struct_140d49150_env {
-    unsigned char _pad_0[0xF0];
-    unsigned char StringContext_pContext[0x8];  // F0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d49150_env) == 0xF8, "Struct_140d49150_env layout");
-}
+// GASEnvironment in sub_140d49150: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d49150_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -114,7 +108,7 @@ extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* a3, int a4, 
     if (!clip)
         return false;
 
-    Struct_140d49150_env* env = (Struct_140d49150_env*)((char* (*)(void*))clip->vtbl->vf1C)(clip);
+    GASEnvironment* env = (GASEnvironment*)((char* (*)(void*))clip->vtbl->vf1C)(clip);
     void* strMgr = ((Struct_140d49150_unkF0*)(*(uintptr_t*)&env->StringContext_pContext))->unk4F8;
     GASStringNode* pathNode = GASStringManager_CreateStringNode_09c80(strMgr, a3);
     GASStringNode* pathStr = pathNode;

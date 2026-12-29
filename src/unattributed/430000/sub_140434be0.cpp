@@ -1,5 +1,6 @@
 // name: BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,2>::DoGetBusyHandleCount  // src: LE_MAP (by vtable slot, confidence: high: slot 0x11 of BSQueuedResourceCollectionBase; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 #include "skd_ints.h"
+#include "types/BSQueuedResourceCollection.h"
 
 namespace {
 // Struct_140434be0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -10,21 +11,7 @@ struct Struct_140434be0_entry {
 static_assert(sizeof(Struct_140434be0_entry) == 0x10, "Struct_140434be0_entry layout");
 }
 
-namespace {
-// Struct_140434be0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSQueuedResourceCollection at the same offsets
-struct Struct_140434be0_self {
-    unsigned char _pad_0[0x58];
-    int entryCapacity;  // 58
-    unsigned char _pad_5C[0x4];
-    void* entryData;  // 60
-    unsigned char _pad_68[0x18];
-    unsigned int unk80;  // 80
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_140434be0_self) == 0x88, "Struct_140434be0_self layout");
-}
-extern "C" unsigned sub_140434be0(Struct_140434be0_self* self /* src: GUESS (medium) */) {
+extern "C" unsigned sub_140434be0(BSQueuedResourceCollection* self /* src: GUESS (medium) */) {
     unsigned listSize = self->unk80;  // src: GUESS (medium)
     unsigned matchCount = 0;  // src: GUESS (medium)
     if (listSize) {

@@ -3,17 +3,10 @@
 #include "types/GMemoryHeap.h"
 #include "types/StyledTextContextRecord.h"
 #include "types/BSTask.h"
+#include "types/GFxStyledText.h"
 #include "global_names.h"  // global names
 struct GMemoryHeap;
 
-namespace {
-// Struct_140e3e8f0_self: the part of an object this function uses; src: SHAPE (a view, the class is GFxStyledText, field names from there)
-struct Struct_140e3e8f0_self {
-    unsigned char _pad_0[0x10];
-    void* pTextAllocator;  // 10
-};
-static_assert(sizeof(Struct_140e3e8f0_self) == 0x18, "Struct_140e3e8f0_self layout");
-}
 
 namespace {
 // Struct_140e3e8f0_textFactory: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -58,7 +51,7 @@ extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a2ac58[];
 extern "C" unsigned long long* GFxValue_ctor_fcc30(void*, GMemoryHeap*);  // 140cfcc30
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
-extern "C" StyledTextContextRecord* sub_140e3e8f0(Struct_140e3e8f0_self* self /* src: GUESS (high) */) {
+extern "C" StyledTextContextRecord* sub_140e3e8f0(GFxStyledText* self /* src: GUESS (high) */) {
     void* result = self->pTextAllocator;  // src: GUESS (medium) (cached helper pointer at +0x10)
     if (result == 0) {
         Struct_140e3e8f0_textFactory* textFactory = (Struct_140e3e8f0_textFactory*)((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->GetAllocHeap((GMemoryHeap*)GMemory_pGlobalHeap, (void*)self);  // src: GUESS (low) (factory returned by global manager vcall)
@@ -87,7 +80,7 @@ extern "C" StyledTextContextRecord* sub_140e3e8f0(Struct_140e3e8f0_self* self /*
             result = textContext;
         }
         if (self->pTextAllocator != 0) GRefCountNTSImpl_Release(self->pTextAllocator);  // release previous value before replacing
-        self->pTextAllocator = result;
+        self->pTextAllocator = (GFxTextAllocator*)result;
     }
     return (StyledTextContextRecord*)result;
 }

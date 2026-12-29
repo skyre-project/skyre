@@ -85,14 +85,6 @@ struct KeyframeExclusive {
 extern "C" char DAT_1418bec10[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // sub_1404324e0: returns true if the float at +0x14 is 0.0f.
-namespace {
-// Struct_1404324e0_self: the part of an object this function uses; src: SHAPE (a view, used as BSFaceGenKeyframeExclusive by the code it comes from or goes to, field names from there)
-struct Struct_1404324e0_self {
-    unsigned char _pad_0[0x14];
-    float exclusiveValue;  // 14
-};
-static_assert(sizeof(Struct_1404324e0_self) == 0x18, "Struct_1404324e0_self layout");
-}
 
 // sub_140430b50  name: BSFaceGenKeyframeExclusive::Interpolate  // src: GUESS (confidence: medium) (blends two keyframes into self by clamped weight via vtable calls, folder class owns it)
 // locals: src: GUESS (confidence: low) (named from their use)
@@ -244,7 +236,7 @@ float BSFaceGenKeyframeExclusive::GetMaxValue() {
 // sub_1404324e0: returns true if the float at +0x14 is 0.0f.
 bool BSFaceGenKeyframeExclusive::IsZero() {
     SKD_FN(1404324e0);
-    const Struct_1404324e0_self* self = (const Struct_1404324e0_self*)this;
+    const BSFaceGenKeyframeExclusive* self = (const BSFaceGenKeyframeExclusive*)this;
     if (self->exclusiveValue != 0.0f)
         return false;
     return true;

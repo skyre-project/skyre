@@ -9,6 +9,7 @@
 #include "types/bhkCylinderShape.h"
 #include "types/bhkRefObject.h"
 #include "types/Struct_1410b04e0.h"
+#include "types/hkpCylinderShape.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -20,15 +21,7 @@ struct Struct_1410b0020_ctx {
 static_assert(sizeof(Struct_1410b0020_ctx) == 0x60, "Struct_1410b0020_ctx layout");
 }
 
-namespace {
-// Struct_1410b0020_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b0020_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_1410b0020_mem) == 0x10, "Struct_1410b0020_mem layout");
-}
+// hkpCylinderShape in sub_1410b0020: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
 extern "C" void* hkpCylinderShape_ctor_42980(void* mem, const void* a, const void* b, float c, float d);  // 140b42980
 extern "C" unsigned long DAT_14369a278;
@@ -59,8 +52,8 @@ void bhkCylinderShape::Init(void* dataA /* src: GUESS (low) */, void* dataB /* s
     TagScope tag((unsigned*)&tlsBlock->allocTag, 0x35);  // src: GUESS (medium) (RAII restore of TLS tag)
     hkMemoryRouter* ctx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* allocator = ctx->heap;  // src: GUESS (medium)
-    Struct_1410b0020_mem* mem = (Struct_1410b0020_mem*)allocator->blockAlloc(0x70);  // src: GUESS (medium)
-    mem->unk08 = 0x70;
+    hkpCylinderShape* mem = (hkpCylinderShape*)allocator->blockAlloc(0x70);  // src: GUESS (medium)
+    mem->memSizeAndFlags = 0x70;
     hkReferencedObject* created = (hkReferencedObject*)hkpCylinderShape_ctor_42980(mem, dataA, dataB, scale, hkConvexShapeDefaultRadius);  // src: GUESS (medium)
     this->SetReferencedObject(created);
     hkReferencedObject_RemoveReference(created);

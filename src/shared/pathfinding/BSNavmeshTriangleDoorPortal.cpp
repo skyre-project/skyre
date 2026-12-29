@@ -3,16 +3,7 @@
 #include "types/BSNavmeshTriangleDoorPortal.h"
 #include <stdint.h>
 #include "types/PathingStreamMasterFileRead.h"
-namespace {
-// Struct_1411ebc40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSNavmeshTriangleDoorPortal at the same offsets
-struct Struct_1411ebc40_self {
-    void* door;                        // 00
-    unsigned short owningTriangleIndex;               // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_1411ebc40_self) == 0x10, "Struct_1411ebc40_self layout");
-}
+#include "types/_nested.h"
 struct BSPathingStreamRead;
 namespace {
 // Struct_1411ebcb0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -38,7 +29,7 @@ static_assert(sizeof(Struct_1411ebc10_ref) == 0x8, "Struct_1411ebc10_ref layout"
 // sub_1411ebc40: serializes a 16-bit field at +0x8 and an optional polymorphic object at +0x0 to a stream
 void BSNavmeshTriangleDoorPortal::Write(void* stream) {
     SKD_FN(1411ebc40);
-    Struct_1411ebc40_self* self = (Struct_1411ebc40_self*)this;
+    clib::BSNavmeshTriangleDoorPortal* self = (clib::BSNavmeshTriangleDoorPortal*)this;
     (*(void (**)(void*, uint16_t))(*(char**)stream + 0x30))(stream, self->owningTriangleIndex);
     void* child = self->door;
     if (child) {

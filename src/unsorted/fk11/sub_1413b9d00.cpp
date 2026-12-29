@@ -2,6 +2,7 @@
 // sub_1413b9d00: unescapes string token and updates state at +0x23028
 #include <stdint.h>
 #include <stddef.h>
+#include "bnet_request.h"
 
 namespace {
 // Struct_1413b9d00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -12,16 +13,7 @@ struct Struct_1413b9d00_a1 {
 static_assert(sizeof(Struct_1413b9d00_a1) == 0x23030, "Struct_1413b9d00_a1 layout");
 }
 
-namespace {
-// Struct_1413b9d00_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_1413b9d00_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1413b9d00_a2) == 0x18, "Struct_1413b9d00_a2 layout");
-}
+// HttpResponse in sub_1413b9d00: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1413b9d00_pView: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -104,7 +96,7 @@ struct EntryData {
 
 }  // namespace
 
-extern "C" __int64 sub_1413b9d00(Struct_1413b9d00_a1* client /* src: GUESS (medium) */, Struct_1413b9d00_a2* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1413b9d00(Struct_1413b9d00_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long view[3];
     Struct_1413b9d00_pView* pView = (Struct_1413b9d00_pView*)bnet_HttpResponse_GetErrorMessage(reply, view);
 

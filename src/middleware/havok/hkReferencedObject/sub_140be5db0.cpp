@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/hkaDefaultAnimationControl.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -46,14 +47,7 @@ struct Struct_140be5db0_entry {
 static_assert(sizeof(Struct_140be5db0_entry) == 0xC, "Struct_140be5db0_entry layout");
 }
 
-namespace {
-// Struct_140be5db0_newMem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140be5db0_newMem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140be5db0_newMem) == 0xA, "Struct_140be5db0_newMem layout");
-}
+// hkaDefaultAnimationControl in sub_140be5db0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140be5db0_prop: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -387,8 +381,8 @@ extern "C" void sub_140be5db0(
 
                         hkMemoryRouter* tlsVal = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                         hkMemoryAllocator* allocMgr = tlsVal->heap;
-                        Struct_140be5db0_newMem* newMem = (Struct_140be5db0_newMem*)(long long*)allocMgr->blockAlloc(0xC0);
-                        newMem->unk08 = 0xC0;
+                        hkaDefaultAnimationControl* newMem = (hkaDefaultAnimationControl*)(long long*)allocMgr->blockAlloc(0xC0);
+                        newMem->memSizeAndFlags = 0xC0;
 
                         long long* constructed = hkaDefaultAnimationControl_ctor_f5ca0((long long*)newMem, (long long)prop, 1, 0xFFFFFFFF);
                         hkbClipGenerator_setAnimationControl(node, constructed);

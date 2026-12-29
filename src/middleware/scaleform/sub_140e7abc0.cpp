@@ -6,6 +6,7 @@
 #include "types/GFxScale9GridInfo.h"
 #include "types/GFxDisplayContext.h"
 #include "types/GFxMorphCharacterDef.h"
+#include "types/GFxMorphCharacterDef__Path.h"
 #include <stddef.h>
 
 namespace {
@@ -21,14 +22,7 @@ struct Struct_140e7abc0_unk20 {
 static_assert(sizeof(Struct_140e7abc0_unk20) == 0x78, "Struct_140e7abc0_unk20 layout");
 }
 
-namespace {
-// Struct_140e7abc0_v15: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxMorphCharacterDef::Path, field names from there)
-struct Struct_140e7abc0_v15 {
-    unsigned char _pad_0[0x30];
-    unsigned char NewShape;  // 30
-};
-static_assert(sizeof(Struct_140e7abc0_v15) == 0x31, "Struct_140e7abc0_v15 layout");
-}
+// GFxMorphCharacterDef::Path in sub_140e7abc0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140e7abc0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -73,7 +67,7 @@ extern "C" void sub_140e7abc0(GFxMorphCharacterDef* self, GFxMeshSet* meshSet, f
     if (n) {
         unsigned long long off = 0;
         do {
-            Struct_140e7abc0_v15* path = (Struct_140e7abc0_v15*)((char*)self->Paths + off);
+            GFxMorphCharacterDef__Path* path = (GFxMorphCharacterDef__Path*)((char*)self->Paths + off);
             if (path->NewShape) {
                 GFxShapeBase_AddShapeToMesh((char*)&self->Shape, (char*)meshSet, pcompoundShape, (char*)context, (char*)scale9GridInfo);
                 GCompoundShape_ctor(pcompoundShape);

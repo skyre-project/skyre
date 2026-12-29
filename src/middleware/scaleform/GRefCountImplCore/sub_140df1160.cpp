@@ -1,25 +1,10 @@
 // name: GFxMeshCacheManager::GFxMeshCacheManager  // src: LE_MAP (??0GFxMeshCacheManager@@QAE@_N@Z, matched by unique string "_Mesh_Cache")
 // sub_140df1160: construct mesh-cache owner object at a1 (refcount base, _Mesh_Cache allocator, 0xF8 cache with CS); returns a1.
 #include "types/GMemoryHeap.h"
+#include "types/GFxMeshCacheManager.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140df1160_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GFxMeshCacheManager at the same offsets
-struct Struct_140df1160_p {
-    void* __vftable;                        // 00
-    int RefCount;                          // 08
-    unsigned char _pad_C[0x4];
-    int SType;  // 10
-    unsigned char _pad_14[0x4];
-    void* pHeap;                        // 18
-    void* pRenderGen;                        // 20
-    void* pMeshCache;                        // 28
-    long long pRenEventHandler;                    // 30
-};
-static_assert(sizeof(Struct_140df1160_p) == 0x38, "Struct_140df1160_p layout");
-}
 
 namespace {
 // Struct_140df1160_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -85,8 +70,8 @@ struct MeshDesc {
 };
 }
 
-extern "C" void* sub_140df1160(Struct_140df1160_p* a1, unsigned char a2) {
-    Struct_140df1160_p* p = a1;
+extern "C" void* sub_140df1160(GFxMeshCacheManager* a1, unsigned char a2) {
+    GFxMeshCacheManager* p = a1;
     MeshDesc d;
 
     p->SType = 0x10;
@@ -109,12 +94,12 @@ extern "C" void* sub_140df1160(Struct_140df1160_p* a1, unsigned char a2) {
 
     GMemoryHeap* mgr = GMemory_pGlobalHeap;
     void* t = mgr->vtbl->CreateHeap(mgr, "_Mesh_Cache", &d.v12);
-    p->pHeap = t;
+    p->pHeap = (GMemoryHeap*)t;
 
     void* r = (*(void* (**)(void*, unsigned, unsigned))(*(char**)t + 0x50))(t, 0x680, 0);
     void* v5 = r ? GFxRenderGen_ctor(r, p->pHeap) : 0;
     void* rc = p->pHeap;
-    p->pRenderGen = v5;
+    p->pRenderGen = (GFxRenderGen*)v5;
 
     Struct_140df1160_s* s = (Struct_140df1160_s*)(*(void* (**)(void*, unsigned, unsigned))(*(char**)rc + 0x50))(rc, 0xF8, 0);
     if (s) {
@@ -177,7 +162,7 @@ extern "C" void* sub_140df1160(Struct_140df1160_p* a1, unsigned char a2) {
         void* m4 = s->unk18;
         (*(void (**)(void*, void*))(*(char**)m3 + 0x30))(m3, m4);
 
-        p->pMeshCache = s;
+        p->pMeshCache = (GFxMeshCache*)s;
     } else {
         p->pMeshCache = 0;
     }

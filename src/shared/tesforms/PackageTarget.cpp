@@ -21,14 +21,6 @@
 struct TESObjectREFR;
 struct TESQuest;
 namespace {
-// Struct_1404a5a30_handle: the part of an object this function uses; src: SHAPE (a view, used as PackageTarget by the code it comes from or goes to, field names from there)
-struct Struct_1404a5a30_handle {
-    unsigned char _pad_0[0x8];
-    unsigned int interruptTarg;  // 08
-};
-static_assert(sizeof(Struct_1404a5a30_handle) == 0xC, "Struct_1404a5a30_handle layout");
-}
-namespace {
 // Struct_1404a5a30_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404a5a30_ctx {
     void* unk00;                        // 00
@@ -42,18 +34,10 @@ extern "C" unsigned int* TESQuest_GetAliasedRef(TESQuest* a, void* tmp, unsigned
 extern "C" unsigned int* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* a, void* tmp);  // 1402f60c0
 extern "C" unsigned DAT_14219e55c;
 // sub_1404a5bd0: set the package data ref type tag (+0) and reset the payload (+8) to that type's default
-namespace {
-}
-namespace {
-}
-namespace {
-}
 extern "C" void PackageTarget_SetTargType(void* dst, unsigned int type);  // 1404a5bd0
 struct TESFile;
 struct TESForm;
 struct TESPackage;
-namespace {
-}
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);  // 1401e6d00
@@ -69,8 +53,6 @@ struct Struct_1404a6380_record_2 {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1404a6380_record_2) == 0x18, "Struct_1404a6380_record_2 layout");
-}
-namespace {
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, const TESForm* other, int flag);  // 140639b00
@@ -98,8 +80,6 @@ struct Struct_1404a64c0_record_2 {
 };
 static_assert(sizeof(Struct_1404a64c0_record_2) == 0x18, "Struct_1404a64c0_record_2 layout");
 }
-namespace {
-}
 extern "C" char desc_1420de278[];
 extern "C" char desc_1420db9f8[];
 // sub_1404a5b80: returns uint32 at +8 if byte at +0 is 5, else -1
@@ -118,7 +98,7 @@ static_assert(sizeof(Struct_1404a5b80_a1) == 0x10, "Struct_1404a5b80_a1 layout")
 // sub_1404a5a30 -- resolve a typed value-handle (kind byte at +0) into a 32-bit result via per-kind lookups
 unsigned* PackageTarget::GetRef(unsigned* result /* src: GUESS (medium) */, Struct_1404a5a30* ctx /* src: GUESS (low) */) {
     SKD_FN(1404a5a30);
-    Struct_1404a5a30_handle* handle /* src: GUESS (medium) */ = (Struct_1404a5a30_handle*)this;
+    PackageTarget* handle /* src: GUESS (medium) */ = this;
     unsigned tmp;  // src: GUESS (medium)
     unsigned kind = *(unsigned char*)handle;  // src: GUESS (high)
     *result = BSUntypedPointerHandle_16_10_hNull;

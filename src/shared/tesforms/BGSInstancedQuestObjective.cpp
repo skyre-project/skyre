@@ -15,16 +15,6 @@ extern "C" void* TESQuest_GetObjective(TESQuest*, int);  // 1403cff90
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de418[];
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_140391c40_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BGSInstancedQuestObjective at the same offsets
-struct Struct_140391c40_record {
-    unsigned char _pad_0[0x8];
-    int instanceID;                          // 08
-    int InstanceState;                          // 0C
-};
-static_assert(sizeof(Struct_140391c40_record) == 0x10, "Struct_140391c40_record layout");
-}
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);
 extern "C" void sub_140639b00_w5(char* s, unsigned long long other, int z);
@@ -54,7 +44,7 @@ void BGSInstancedQuestObjective::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
 // sub_140391c40: serialize a1 fields (qword from *(*a1+8), word from *(*a1+0x1c), two dwords) to stream a2
 void BGSInstancedQuestObjective::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140391c40);
-    Struct_140391c40_record* record /* src: GUESS (low) */ = (Struct_140391c40_record*)this;
+    clib::BGSInstancedQuestObjective* record /* src: GUESS (low) */ = (clib::BGSInstancedQuestObjective*)this;
     unsigned long long recordId = *(unsigned long long*)(*(char**)record + 8);  // src: GUESS (medium)
     int fieldWord = *(unsigned short*)(*(char**)record + 0x1c);  // src: GUESS (medium)
     int fieldA = record->instanceID;  // src: GUESS (low)

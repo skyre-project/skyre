@@ -5,16 +5,10 @@
 // Partial: transcribed from the decompiled control flow.
 #include "types/HavokCollidableRecord.h"
 #include "types/bhkRagdollPenetrationUtil.h"
+#include "types/bhkWorldObject.h"
 #include "skd_ints.h"
 
-namespace {
-// Struct_141060370_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141060370_body {
-    unsigned char _pad_0[0x10];
-    char* unk10;  // 10
-};
-static_assert(sizeof(Struct_141060370_body) == 0x18, "Struct_141060370_body layout");
-}
+// bhkWorldObject in sub_141060370: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_141060370_tagRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -68,13 +62,13 @@ extern "C" void sub_141060370(bhkRagdollPenetrationUtil* self /* src: GUESS (med
     unsigned int loopIdx = 0;  // src: GUESS (low)
     do {
         int idx = *(int*)((char*)idxRec->unk30 + byteOff);  // src: GUESS (medium)
-        Struct_141060370_body* body = (Struct_141060370_body*)zero;  // src: GUESS (medium)
+        bhkWorldObject* body = (bhkWorldObject*)zero;  // src: GUESS (medium)
         if (idx >= 0) {
             Struct_141060370_entry* entry = (Struct_141060370_entry*)((char**)idxRec->unk10)[(long long)idx];  // src: GUESS (medium)
-            if (entry != 0) body = (Struct_141060370_body*)entry->unk18;
+            if (entry != 0) body = (bhkWorldObject*)entry->unk18;
         }
         if (body != 0) {
-            Struct_141060370_tagRec* tagRec = (Struct_141060370_tagRec*)body->unk10;  // src: GUESS (medium)
+            Struct_141060370_tagRec* tagRec = (Struct_141060370_tagRec*)body->referencedObject;  // src: GUESS (medium)
             unsigned long long tagWord = zero;  // src: GUESS (medium)
             if (tagRec != 0 && (char*)tagRec != (char*)-0x20) tagWord = tagRec->unk4C;
             if (((tagWord >> 0xe) & 1) != 0) {

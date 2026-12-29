@@ -23,16 +23,6 @@ struct Struct_140ce48c0_held {
 static_assert(sizeof(Struct_140ce48c0_held) == 0xC, "Struct_140ce48c0_held layout");
 }
 namespace {
-}
-namespace {
-// Struct_140ce4920_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ce4920_dst {
-    long long storeBlock;               // 00  // src: FO4_PDB (confidence: high) (CompactingStore::Accessor::pStoreBlock)
-    long long address;                  // 08  // src: FO4_PDB (confidence: high) (CompactingStore::Accessor::pAddress)
-};
-static_assert(sizeof(Struct_140ce4920_dst) == 0x10, "Struct_140ce4920_dst layout");
-}
-namespace {
 // Struct_140ce4970_dstSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ce4970_dstSlot {
     long long storeBlock;               // 00  // src: FO4_PDB (confidence: high) (CompactingStore::Accessor::pStoreBlock)
@@ -67,8 +57,8 @@ void* CompactingStore__Accessor::Destruct_140ce48c0() {
 // sub_140ce4920  name: CompactingStore::Accessor::operator=  // src: FO4_PDB (CompactingStore::Accessor::operator=, Diaphora partial match (Local affinity, ratio 0.924), agrees with candidate rank 1)
 long long* CompactingStore__Accessor::sub_140ce4920(s64* aRhs /* name src: FO4_PDB */) {
     SKD_FN(140ce4920);
-    Struct_140ce4920_dst* dst /* src: GUESS (medium) */ = (Struct_140ce4920_dst*)this;
-    long long oldObj = dst->storeBlock;  // src: GUESS (medium)
+    CompactingStore__Accessor* dst /* src: GUESS (medium) */ = this;
+    long long oldObj = (long long)dst->storeBlock;  // src: GUESS (medium)
     long long newObj = *aRhs;  // src: GUESS (medium)
     if (oldObj != *aRhs) {
         if (oldObj) {
@@ -76,7 +66,7 @@ long long* CompactingStore__Accessor::sub_140ce4920(s64* aRhs /* name src: FO4_P
             _InterlockedDecrement((volatile long*)(oldObj + 8));
             newObj = *aRhs;
         }
-        dst->storeBlock = newObj;
+        dst->storeBlock = (void*)newObj;
         if (newObj) {
             dst->address = ((long long (*)(long long, long long*))CompactingStore_Accessor_BeginStoreBlockAccess)(newObj, aRhs);  // src: GUESS (low)
             return (long long*)dst;  // src: GUESS (low)

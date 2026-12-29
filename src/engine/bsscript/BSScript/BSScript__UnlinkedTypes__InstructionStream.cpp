@@ -15,6 +15,7 @@
 #include "types/BSScript__ByteCode__PackedInstructionStream.h"
 #include "types/Struct_1414d7d00.h"
 #include "types/BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor.h"
+#include "types/BSScript__ByteCode__Argument.h"
 #include "pex7_common.h"
 #include "array_element.h"
 #include "global_names.h"  // global names
@@ -45,8 +46,6 @@ struct Struct_1414d72d0_srcEntry {
 };
 static_assert(sizeof(Struct_1414d72d0_srcEntry) == 0x10, "Struct_1414d72d0_srcEntry layout");
 }
-namespace {
-}
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* BSScript_UnlinkedTypes_InstructionStream_AddArgument(void* self, void* value);  // 1414d8e40
@@ -72,8 +71,6 @@ struct Struct_1414d7400_block {
     Struct_1414d7400_unk18_el* unk18;  // 18
 };
 static_assert(sizeof(Struct_1414d7400_block) == 0x20, "Struct_1414d7400_block layout");
-}
-namespace {
 }
 namespace {
 struct TagScope_1414d7400 {
@@ -128,14 +125,6 @@ struct Struct_1414d76c0_unk18_el {
 static_assert(sizeof(Struct_1414d76c0_unk18_el) == 0xC, "Struct_1414d76c0_unk18_el layout");
 }
 namespace {
-// Struct_1414d76c0_descBase_2: the part of an object this function uses; src: SHAPE (a view, used as BSScript::UnlinkedTypes::InstructionStream by the code it comes from or goes to, field names from there)
-struct Struct_1414d76c0_descBase_2 {
-    unsigned char _pad_0[0x14];
-    int memberVarBitCount;  // 14
-};
-static_assert(sizeof(Struct_1414d76c0_descBase_2) == 0x18, "Struct_1414d76c0_descBase_2 layout");
-}
-namespace {
 // Struct_1414d76c0_descBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d76c0_descBase {
     unsigned char _pad_0[0x10];
@@ -146,22 +135,7 @@ static_assert(sizeof(Struct_1414d76c0_descBase) == 0x18, "Struct_1414d76c0_descB
 namespace {
 struct Struct_1414d76c0_entry;
 }
-namespace {
-// Struct_1414d76c0_funcDesc: a record only this function uses, as far as it is known; src: SHAPE (used as BSScript::UnlinkedTypes::InstructionStream by the code it comes from or goes to, field names from there)
-struct Struct_1414d76c0_funcDesc {
-    unsigned char _pad_0[0x30];
-    Struct_1414d76c0_entry* head;  // 30
-};
-static_assert(sizeof(Struct_1414d76c0_funcDesc) == 0x38, "Struct_1414d76c0_funcDesc layout");
-}
-namespace {
-// Struct_1414d76c0_varRec: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSScript::ByteCode::Argument, field names from there)
-struct Struct_1414d76c0_varRec {
-    int type;  // 00
-    unsigned char _pad_4[0x4];
-};
-static_assert(sizeof(Struct_1414d76c0_varRec) == 0x8, "Struct_1414d76c0_varRec layout");
-}
+// BSScript::ByteCode::Argument in sub_1414d76c0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 // Opaque_1414d76c0_lookupCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414d76c0_lookupCtx;
 namespace {
@@ -338,8 +312,6 @@ struct Struct_1414d8e40_block {
 };
 static_assert(sizeof(Struct_1414d8e40_block) == 0x28, "Struct_1414d8e40_block layout");
 }
-namespace {
-}
 extern "C" void* BSScript_Variable_ctor(void* dst, const void* src);  // 1414dc360
 // sub_1414d74d0 -- InstructionStream swap(a, b): exchange the 0x48 bytes of state field by field.
 namespace {
@@ -483,7 +455,7 @@ unsigned char BSScript__UnlinkedTypes__InstructionStream::Clear() {
 // Finally stores the bit widths needed to index the resolved parameter/variable counts into a1+0x10 / a1+0x14.
 unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(void* scriptData__p, void* lookupCtx__p, clib::BSTScatterTable* classMap /* src: GUESS (medium) */, BSScript__ErrorLogger* log /* src: GUESS (medium) */, const char** scriptName /* src: GUESS (medium) */, const char** funcName /* src: GUESS (medium) */) {
     SKD_FN(1414d76c0);
-    Struct_1414d76c0_funcDesc* funcDesc /* src: GUESS (low) */ = (Struct_1414d76c0_funcDesc*)this;
+    BSScript__UnlinkedTypes__InstructionStream* funcDesc /* src: GUESS (low) */ = this;
     Struct_1414d76c0_scriptData* scriptData /* src: GUESS (low) */ = (Struct_1414d76c0_scriptData*)scriptData__p;
     Opaque_1414d76c0_lookupCtx* lookupCtx /* src: GUESS (low) */ = (Opaque_1414d76c0_lookupCtx*)lookupCtx__p;
     unsigned long long retVal = (unsigned long long)scriptData;
@@ -492,13 +464,13 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
     unsigned maxLocalCount = 0;  // src: GUESS (medium)
     unsigned maxClassCount = 0;  // src: GUESS (medium)
     unsigned maxFixCount = 0;  // src: GUESS (medium)
-    Struct_1414d76c0_entry* entry = funcDesc->head;  // src: GUESS (medium)
+    Struct_1414d76c0_entry* entry = (Struct_1414d76c0_entry*)funcDesc->head;  // src: GUESS (medium)
     if (entry) {
         for (;;) {
             unsigned idx = 0;  // src: GUESS (medium)
             if (entry->unk10) {
                 for (;;) {
-                    Struct_1414d76c0_varRec* varRec = (Struct_1414d76c0_varRec*)(entry->unk18)[idx].unk00;  // src: GUESS (medium)
+                    BSScript__ByteCode__Argument* varRec = (BSScript__ByteCode__Argument*)(entry->unk18)[idx].unk00;  // src: GUESS (medium)
                     if (varRec->type == 1) {
                         FixStr fixName;  // src: GUESS (medium)
                         ((void (*)(void* dst, void* src))BSFixedString_ctor_b1040)(&fixName, InputEvent_QUserEvent_7eed0());
@@ -581,7 +553,7 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
         do
             retVal = (unsigned)(1 << ++bitsForVars);
         while ((unsigned)retVal < maxClassCount + 1);
-        ((Struct_1414d76c0_descBase_2*)descBase)->memberVarBitCount = bitsForVars;
+        ((BSScript__UnlinkedTypes__InstructionStream*)descBase)->memberVarBitCount = bitsForVars;
     }
     return retVal;  // src: GUESS (low)
 }

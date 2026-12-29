@@ -1,6 +1,7 @@
 // name: BSScript::Internal::ReadableTypeTable::GetSaveTypeInfo  // src: FO4_PDB (?GetSaveTypeInfo@ReadableTypeTable@Internal@BSScript@@AEAAAEAV?$BSTScrapHashMap@VBSFixedString@@V?$BSTSmartPointer@VSaveTypeInfo@ReadableTypeTable@Internal@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 5.3)
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
+#include "types/BSScript__Internal__ReadableTypeTable.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -13,13 +14,6 @@ struct Struct_1414ac460_obj_2 {
 static_assert(sizeof(Struct_1414ac460_obj_2) == 0x10, "Struct_1414ac460_obj_2 layout");
 }
 
-namespace {
-// Struct_1414ac460_slot: a record only this function uses, as far as it is known; src: SHAPE (the class is BSScript::Internal::ReadableTypeTable, field names from there)
-struct Struct_1414ac460_slot {
-    void* saveTypeInfo;  // 00
-};
-static_assert(sizeof(Struct_1414ac460_slot) == 0x8, "Struct_1414ac460_slot layout");
-}
 
 namespace {
 // Struct_1414ac460_rawBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -49,7 +43,7 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420d65e0[];
 
 // lazy-init: allocate 0x38-byte object (header heap ptr + vtable), publish via *slot
-extern "C" void** sub_1414ac460(Struct_1414ac460_slot* slot /* src: GUESS (medium) */) {
+extern "C" void** sub_1414ac460(BSScript__Internal__ReadableTypeTable* slot /* src: GUESS (medium) */) {
     if (slot->saveTypeInfo)
         return (void**)slot->saveTypeInfo;
     // once-guard: value 2 means the init routine has already run

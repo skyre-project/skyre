@@ -15,17 +15,6 @@ struct Struct_140438910_cursor {
 };
 static_assert(sizeof(Struct_140438910_cursor) == 0xC, "Struct_140438910_cursor layout");
 }
-namespace {
-// Struct_140438910_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSFaceGenBaseMorphExtraData at the same offsets
-struct Struct_140438910_self {
-    unsigned char _pad_0[0x18];
-    void* baseVerts;                        // 18
-    unsigned int vertsCount;                 // 20
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140438910_self) == 0x28, "Struct_140438910_self layout");
-}
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" int DAT_14369ac98;
@@ -35,7 +24,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 // sub_140438910: allocate and zero (count*12) record array from MM; store ptr at obj+0x18
 void* BSFaceGenBaseMorphExtraData::AllocateBaseVerts() {
     SKD_FN(140438910);
-    Struct_140438910_self* self /* src: GUESS (medium) */ = (Struct_140438910_self*)this;
+    BSFaceGenBaseMorphExtraData* self /* src: GUESS (medium) */ = this;
     unsigned count = self->vertsCount;  // src: GUESS (medium)
     if (!count) {
         self->baseVerts = 0;

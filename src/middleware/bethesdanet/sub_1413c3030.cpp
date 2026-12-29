@@ -2,6 +2,7 @@
 // sub_1413c3030: takes the error message of an HTTP response as JSON text, undoes its escapes into a 512-byte text
 // buffer, stores the response codes and the message in the request's result object, then reports the error through two virtual slots.
 #include <cstddef>
+#include "bnet_request.h"
 
 namespace {
 // Struct_1413c3030_text: a fixed text buffer of 512 chars with its length; src: SHAPE (Append sub_14128baf0 uses +8 and +0x10)
@@ -40,14 +41,7 @@ struct Struct_1413c3030_request {
 };
 static_assert(offsetof(Struct_1413c3030_request, unk23028) == 0x23028, "unk23028");
 
-// Struct_1413c3030_response: src: SHAPE
-// field names: those of HttpResponse at the same offsets
-struct Struct_1413c3030_response {
-    unsigned char _pad_0[0xC];
-    unsigned int status;                  // 0C
-    unsigned int code;                 // 10
-};
-static_assert(sizeof(Struct_1413c3030_response) == 0x14, "Struct_1413c3030_response layout");
+// HttpResponse in sub_1413c3030: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 // Struct_1413c3030_jsonText: pointer and length of a piece of JSON text; src: SHAPE
 struct Struct_1413c3030_jsonText {
@@ -58,7 +52,7 @@ struct Struct_1413c3030_jsonText {
 static_assert(sizeof(Struct_1413c3030_jsonText) == 0x18, "Struct_1413c3030_jsonText layout");
 }
 
-extern "C" const Struct_1413c3030_jsonText* bnet_HttpResponse_GetErrorMessage(Struct_1413c3030_response* response, Struct_1413c3030_jsonText* result);  // 1413e07b0
+extern "C" const Struct_1413c3030_jsonText* bnet_HttpResponse_GetErrorMessage(HttpResponse* response, Struct_1413c3030_jsonText* result);  // 1413e07b0
 extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long len, char* buf);  // 141349ca0
 extern "C" int crt_memcpy_s_c37d0(void* to, size_t room, const void* from, size_t size);  // 1413c37d0
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
@@ -101,7 +95,7 @@ typedef void* (*ErrorFn)(Struct_1413c3030_request*, unsigned int, unsigned int);
 typedef void (*ReportFn)(Struct_1413c3030_request*, void*);
 }
 
-extern "C" void sub_1413c3030(Struct_1413c3030_request* self /* src: GUESS (high) */, Struct_1413c3030_response* response /* src: GUESS (high) */) {
+extern "C" void sub_1413c3030(Struct_1413c3030_request* self /* src: GUESS (high) */, HttpResponse* response /* src: GUESS (high) */) {
     Struct_1413c3030_jsonText json;
     const Struct_1413c3030_jsonText* source = bnet_HttpResponse_GetErrorMessage(response, &json);
 

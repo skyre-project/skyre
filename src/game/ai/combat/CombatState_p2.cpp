@@ -22,6 +22,7 @@
 #include "types/TESForm.h"
 #include "types/Struct_14055f110.h"
 #include "types/TESBoundObject.h"
+#include "types/CombatGroup.h"
 
 namespace {
 // Struct_RefGuard_refBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -356,38 +357,7 @@ struct ScrapPtrArray : ScrapArray {
     }
 };
 }
-namespace {
-// Struct_1408564d0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408564d0_self_2 {
-    unsigned char _pad_0[0x9];
-    char unk09;  // 09
-};
-static_assert(sizeof(Struct_1408564d0_self_2) == 0xA, "Struct_1408564d0_self_2 layout");
-}
-namespace {
-// Struct_1408564d0_ownerState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408564d0_ownerState {
-    unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned char _pad_30[0x13];
-    char unk43;  // 43
-    unsigned char _pad_44[0x84];
-    unsigned int unkC8;  // C8
-    unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
-};
-static_assert(sizeof(Struct_1408564d0_ownerState) == 0xE0, "Struct_1408564d0_ownerState layout");
-}
-namespace {
-// Struct_1408564d0_self_unk98: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408564d0_self::unk98; used as CombatController by the code it comes from or goes to, field names from there)
-struct Struct_1408564d0_self_unk98 {
-    unsigned char _pad_0[0x2C];
-    unsigned int targetHandle;  // 2C
-};
-static_assert(sizeof(Struct_1408564d0_self_unk98) == 0x30, "Struct_1408564d0_self_unk98 layout");
-}
+// CombatController in sub_1408564d0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1408564d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408564d0_self {
@@ -404,7 +374,7 @@ struct Struct_1408564d0_self {
     float unk18;                         // 18
     float unk1C;                         // 1C
     unsigned char unk20[0x78];           // 20
-    Struct_1408564d0_self_unk98* unk98;  // 98
+    CombatController* unk98;  // 98
 };
 static_assert(sizeof(Struct_1408564d0_self) == 0xA0, "Struct_1408564d0_self layout");
 }
@@ -474,15 +444,7 @@ static_assert(sizeof(Struct_140856970_self) == 0x98, "Struct_140856970_self layo
 }
 extern "C" float BGSWorldLocation_GetDistanceSquared(const void* p, const void* q);  // 1402a0ef0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-namespace {
-// Struct_140856b90_node: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of CombatGroup, field names from there)
-struct Struct_140856b90_node {
-    unsigned char _pad_0[0xD0];
-    float targetCombatStrength;  // D0
-    unsigned char _pad_D4[0x4];
-};
-static_assert(sizeof(Struct_140856b90_node) == 0xD8, "Struct_140856b90_node layout");
-}
+// CombatGroup in sub_140856b90: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" __m128 CombatGroup_GetMemberCombatStrength(void* a, void* b);  // 14081f830
 extern "C" void CombatGroup_UpdateCombatStrength(void* a);  // 14081f4d0
 namespace {
@@ -509,20 +471,7 @@ struct Struct_140856ce0_target {
 };
 static_assert(sizeof(Struct_140856ce0_target) == 0xCC, "Struct_140856ce0_target layout");
 }
-namespace {
-// Struct_140856ce0_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatController at the same offsets
-struct Struct_140856ce0_subObj {
-    unsigned char _pad_0[0x28];
-    int attackerHandle;                          // 28
-    int targetHandle;                          // 2C
-    unsigned char _pad_30[0x98];
-    int cacheCount;  // C8
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;  // D0
-};
-static_assert(sizeof(Struct_140856ce0_subObj) == 0xD8, "Struct_140856ce0_subObj layout");
-}
+// CombatController in sub_140856ce0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" float TESAIForm_GetConfidenceLevel_dea40(float);  // 1401dea40
 // 1401dea40
 namespace {
@@ -744,19 +693,12 @@ struct AllocOut {
     uint32_t pad;
 };
 }
-namespace {
-// Struct_1408562e0_self_unk98: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408562e0_self::unk98; used as CombatController by the code it comes from or goes to, field names from there)
-struct Struct_1408562e0_self_unk98 {
-    unsigned char _pad_0[0x18];
-    char* blackboard;  // 18
-};
-static_assert(sizeof(Struct_1408562e0_self_unk98) == 0x20, "Struct_1408562e0_self_unk98 layout");
-}
+// CombatController in sub_1408562e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1408562e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408562e0_self {
     unsigned char _pad_0[0x98];
-    Struct_1408562e0_self_unk98* unk98;  // 98
+    CombatController* unk98;  // 98
 };
 static_assert(sizeof(Struct_1408562e0_self) == 0xA0, "Struct_1408562e0_self layout");
 }
@@ -806,21 +748,6 @@ struct Struct_140856750_q {
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140856750_q) == 0x48, "Struct_140856750_q layout");
-}
-namespace {
-// Struct_140856750_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatState at the same offsets
-struct Struct_140856750_a1 {
-    unsigned char _pad_0[0x7];
-    char unk07;  // 07
-    unsigned char _pad_8[0x2];
-    char unk0A;  // 0A
-    unsigned char _pad_B[0x11];
-    float unk1C;  // 1C
-    unsigned char _pad_20[0x78];
-    void* combatController;  // 98
-};
-static_assert(sizeof(Struct_140856750_a1) == 0xA0, "Struct_140856750_a1 layout");
 }
 extern "C" float DAT_1420a1648;
 extern "C" uint32_t DAT_143255840;
@@ -1129,26 +1056,26 @@ void CombatState::TargetChanged() {
     self->unk1C = kFloat_NegMax;
     self->unk0C = 0;
 
-    Struct_1408564d0_ownerState* ownerState = (Struct_1408564d0_ownerState*)self->unk98;  // src: GUESS (medium)
+    CombatController* ownerState = (CombatController*)self->unk98;  // src: GUESS (medium)
     HandleEntry ownerEntry;  // src: GUESS (medium)
-    if (ownerState->unkC8) {
-        ownerEntry.ptr = (char*)ownerState->unkD8;
+    if (ownerState->cacheCount) {
+        ownerEntry.ptr = (char*)ownerState->cachedTarget;
         ownerEntry.handle = 0;
     } else {
-        ownerEntry.handle = ownerState->unk2C;
+        ownerEntry.handle = ownerState->targetHandle;
         ownerEntry.ptr = 0;
     }
 
     RefGuard_1408564d0 targetGuard(ownerEntry);  // src: GUESS (medium)
     Actor* targetRef = (Actor*)(targetGuard.ptr);  // src: GUESS (medium)
     if (targetRef) {
-        Struct_1408564d0_ownerState* ownerState2 = (Struct_1408564d0_ownerState*)self->unk98;  // src: GUESS (medium)
+        CombatController* ownerState2 = (CombatController*)self->unk98;  // src: GUESS (medium)
         HandleEntry targetEntry;  // src: GUESS (medium)
-        if (ownerState2->unkC8) {
-            targetEntry.ptr = (char*)ownerState2->unkD0;
+        if (ownerState2->cacheCount) {
+            targetEntry.ptr = (char*)ownerState2->cachedAttacker;
             targetEntry.handle = 0;
         } else {
-            targetEntry.handle = ownerState2->unk28;
+            targetEntry.handle = ownerState2->attackerHandle;
             targetEntry.ptr = 0;
         }
 
@@ -1169,7 +1096,7 @@ void CombatState::TargetChanged() {
                 if (*flagsPtr) {
                     *(char*)&self->unk08 = stateEntry->hasLOS;
                     char stateFlag = stateEntry->has360LOS;  // src: GUESS (low)
-                    ((Struct_1408564d0_self_2*)self)->unk09 = stateFlag;
+                    ((CombatState*)self)->unk09 = stateFlag;
                     self->unk0C = stateEntry->losValue;
                     if (stateFlag) {
                         self->unk1C = (*(float*)&AITimer_fTimer);
@@ -1260,7 +1187,7 @@ void CombatState::UpdateThreatRatio() {
         *(unsigned*)self = 0x42C80000u;
         if ((*(float*)&AITimer_fTimer) - self->unk28 < 120.0f &&
             static_cast<ActorValueOwner&>(*target).GetActorValue(0) != 3.0f) {
-            Struct_140856b90_node* node = (Struct_140856b90_node*)*(char**)(*(char**)&self->unk98);  // src: GUESS (low)
+            CombatGroup* node = (CombatGroup*)*(char**)(*(char**)&self->unk98);  // src: GUESS (low)
             float distance = _mm_cvtss_f32(CombatGroup_GetMemberCombatStrength(node, target));  // src: GUESS (medium)
             CombatGroup_UpdateCombatStrength(node);
             float speed = node->targetCombatStrength;  // src: GUESS (medium)
@@ -1275,7 +1202,7 @@ void CombatState::UpdateThreatRatio() {
 unsigned int CombatState::CheckShouldFlee() {
     SKD_FN(140856ce0);
     CombatState* self /* src: GUESS (medium) */ = this;
-    Struct_140856ce0_subObj* subObj = (Struct_140856ce0_subObj*)self->combatController;  // src: GUESS (low) sub-object at +0x98
+    CombatController* subObj = (CombatController*)self->combatController;  // src: GUESS (low) sub-object at +0x98
     if (!subObj->targetHandle)
         return (unsigned int)(bool)(false);
     char* ref = nullptr;  // src: GUESS (medium) ref released on exit
@@ -1688,7 +1615,7 @@ long long CombatState::InitializeCachedFloatSlots() {
 // sub_140856750: checks elapsed time threshold, state flags, or nested object bitmask
 bool CombatState::CheckTargetEngaged() {
     SKD_FN(140856750);
-    Struct_140856750_a1* castState = (Struct_140856750_a1*)this;
+    CombatState* castState = this;
     if (AITimer_fTimer - castState->unk1C < fCombatTargetEngagedLastSeenTime)
         return true;
 
@@ -1704,7 +1631,7 @@ bool CombatState::CheckTargetEngaged() {
 // sub_1408568a0: append 0x20-byte record {float x3, qword ptr, float} to BSTArray at a1+0x80 (cap +0x88, size +0x90)
 long long CombatState::AppendRecord(void* srcRecord__p) {
     SKD_FN(1408568a0);
-    CombatState* self /* src: GUESS (low) */ = (CombatState*)this;
+    CombatState* self /* src: GUESS (low) */ = this;
     Struct_1408568a0_srcRecord* srcRecord /* src: GUESS (medium) */ = (Struct_1408568a0_srcRecord*)srcRecord__p;
     try {
         float tailValue = AITimer_fTimer;  // src: GUESS (low) constant loaded from global, stored at record +0x18

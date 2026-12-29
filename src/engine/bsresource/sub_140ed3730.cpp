@@ -4,6 +4,7 @@
 // (push via sub_140ed0dc0); then drop it from the pending-add list (+0x18).
 #include <windows.h>
 #include <intrin.h>
+#include "types/ListenerSet.h"
 
 namespace {
 // Struct_140ed3730_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -16,14 +17,6 @@ struct Struct_140ed3730_self_2 {
 static_assert(sizeof(Struct_140ed3730_self_2) == 0x50, "Struct_140ed3730_self_2 layout");
 }
 
-namespace {
-// Struct_140ed3730_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ed3730_self {
-    unsigned char _pad_0[0x50];
-    char unk50;  // 50
-};
-static_assert(sizeof(Struct_140ed3730_self) == 0x51, "Struct_140ed3730_self layout");
-}
 
 // Opaque_140ed3730_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ed3730_p;
@@ -77,7 +70,7 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (medium) */, unsigned idx /* sr
     --c->size;
 }
 }
-extern "C" void sub_140ed3730(Struct_140ed3730_self* self /* src: GUESS (medium) */, Opaque_140ed3730_p* p /* src: GUESS (medium) (listener to remove) */) {
+extern "C" void sub_140ed3730(ListenerSet* self /* src: GUESS (medium) */, Opaque_140ed3730_p* p /* src: GUESS (medium) (listener to remove) */) {
     if (!p) return;
     LockGuard g((char*)((Struct_140ed3730_self_2*)self)->unk48);  // src: GUESS (high) (guard for the lock at +0x48)
     if (self->unk50) {

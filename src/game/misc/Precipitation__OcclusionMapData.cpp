@@ -7,6 +7,7 @@
 #include "types/NiRefObject.h"
 #include "types/BSCullingProcess.h"
 #include "types/NiCamera.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include <windows.h>
 #include <stdint.h>
@@ -30,17 +31,6 @@ struct Struct_14040ffe0_unk50 {
 };
 static_assert(sizeof(Struct_14040ffe0_unk50) == 0x120, "Struct_14040ffe0_unk50 layout");
 }
-namespace {
-// Struct_14040ffe0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of Precipitation::OcclusionMapData at the same offsets
-struct Struct_14040ffe0_holder {
-    unsigned char _pad_0[0x40];
-    void* camera;                        // 40
-    void* accumulator;                        // 48
-    void* cullingProcess;                        // 50
-};
-static_assert(sizeof(Struct_14040ffe0_holder) == 0x58, "Struct_14040ffe0_holder layout");
-}
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 struct BSCullingProcess;
@@ -52,7 +42,7 @@ extern "C" unsigned char BSCullingProcess_ReserveObjectArray(BSCullingProcess* s
 // sub_14040ffe0  name: Precipitation::OcclusionMapData::OcclusionMapData  // src: FO4_PDB (??0OcclusionMapData@Precipitation@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 8.4)
 void** Precipitation__OcclusionMapData::OcclusionMapData() {
     SKD_FN(14040ffe0);
-    Struct_14040ffe0_holder* holder /* src: GUESS (medium) */ = (Struct_14040ffe0_holder*)this;
+    clib::Precipitation__OcclusionMapData* holder /* src: GUESS (medium) */ = (clib::Precipitation__OcclusionMapData*)this;
     holder->camera = 0;
     holder->accumulator = 0;
     if (MemoryManager_Instance_uiinitFence != 2)

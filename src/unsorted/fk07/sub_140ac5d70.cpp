@@ -5,6 +5,7 @@
 #include "types/hkTrackerTypeTreeCache.h"
 #include "types/hkTrackerTypeLayout.h"
 #include "types/hkTrackerArrayLayoutHandler.h"
+#include "types/hkTrackerLayoutCalculator.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -33,14 +34,7 @@ struct Struct_140ac5d70_a2 {
 static_assert(sizeof(Struct_140ac5d70_a2) == 0x28, "Struct_140ac5d70_a2 layout");
 }
 
-namespace {
-// Struct_140ac5d70_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkTrackerLayoutCalculator, field names from there)
-struct Struct_140ac5d70_a3 {
-    unsigned char _pad_0[0x30];
-    void* typeCache;  // 30
-};
-static_assert(sizeof(Struct_140ac5d70_a3) == 0x38, "Struct_140ac5d70_a3 layout");
-}
+// hkTrackerLayoutCalculator in sub_140ac5d70: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140ac5d70_subLayout: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -97,7 +91,7 @@ extern "C" unsigned long long hkTrackerLayoutCalculator_calcTypeInfo(hkTrackerLa
 extern "C" hkTrackerTypeTreeNode* hkTrackerTypeTreeCache_newNode(hkTrackerTypeTreeCache* a1, int a2);  // 140abe170
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);  // 140aa3780
 
-extern "C" hkTrackerTypeLayout* sub_140ac5d70(hkTrackerArrayLayoutHandler* a1, Struct_140ac5d70_a2* typeDesc /* src: GUESS (low) */, Struct_140ac5d70_a3* layoutCtx /* src: GUESS (low) */) {
+extern "C" hkTrackerTypeLayout* sub_140ac5d70(hkTrackerArrayLayoutHandler* a1, Struct_140ac5d70_a2* typeDesc /* src: GUESS (low) */, hkTrackerLayoutCalculator* layoutCtx /* src: GUESS (low) */) {
     unsigned int* elemType = (unsigned int*)typeDesc->unk20;
     int align = 8;
     int size = 16;

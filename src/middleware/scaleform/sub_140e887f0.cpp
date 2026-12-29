@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e887f0: generates bevel/corner vertices and triangles along a 2D segment
 #include <stdint.h>
+#include "types/GStrokerAA.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -23,26 +24,12 @@ struct Struct_140e887f0_a5 {
 static_assert(sizeof(Struct_140e887f0_a5) == 0x40, "Struct_140e887f0_a5 layout");
 }
 
-namespace {
-// Struct_140e887f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GStrokerAA at the same offsets
-struct Struct_140e887f0_a1 {
-    unsigned char _pad_0[0x10];
-    int StyleLeft;                          // 10
-    int StyleRight;                          // 14
-    unsigned char _pad_18[0x80];
-    unsigned int SolidL;                 // 98
-    unsigned int SolidR;                 // 9C
-    unsigned int TotalL;                 // A0
-    unsigned int TotalR;                 // A4
-};
-static_assert(sizeof(Struct_140e887f0_a1) == 0xA8, "Struct_140e887f0_a1 layout");
-}
+// GStrokerAA in sub_140e887f0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" long long GStrokerAA_addTriangle(char* a1, unsigned int a2, unsigned int a3, int a4);  // 140e87b80
 extern "C" unsigned int GStrokerAA_addVertex(void* a1, float a2, float a3, int a4);  // 140e87bf0
 
-extern "C" void sub_140e887f0(Struct_140e887f0_a1* self, float* firstVertex /* src: GUESS (medium) */, float* secondVertex /* src: GUESS (medium) */, float length /* src: GUESS (medium) */, Struct_140e887f0_a5* widths /* src: GUESS (medium) */, bool endFlag /* src: GUESS (medium) */) {
+extern "C" void sub_140e887f0(GStrokerAA* self, float* firstVertex /* src: GUESS (medium) */, float* secondVertex /* src: GUESS (medium) */, float length /* src: GUESS (medium) */, Struct_140e887f0_a5* widths /* src: GUESS (medium) */, bool endFlag /* src: GUESS (medium) */) {
     float startWidth = endFlag ? widths->unk04 : widths->unk00;
     float unk00, unk10, unk0C;
     if (endFlag) {

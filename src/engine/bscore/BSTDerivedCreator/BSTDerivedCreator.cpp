@@ -490,17 +490,7 @@ struct Struct_1407a75d0_obj {
 static_assert(sizeof(Struct_1407a75d0_obj) == 0x30, "Struct_1407a75d0_obj layout");
 }
 
-namespace {
-// Struct_1407a8280_agent: the part of an object this function uses; src: SHAPE (a view, used as MovementPlannerAgentKeepOffset by the code it comes from or goes to, field names from there)
-struct Struct_1407a8280_agent {
-    unsigned char _pad_0[0x18];
-    void* unk18;  // 18
-    unsigned char _pad_20[0x10];
-    unsigned int dataLock;  // 30
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_1407a8280_agent) == 0x38, "Struct_1407a8280_agent layout");
-}
+// MovementPlannerAgentKeepOffset in sub_1407a8280: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1407aa9a0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -631,27 +621,9 @@ struct Struct_141168f20_msgData {
 static_assert(sizeof(Struct_141168f20_msgData) == 0x28, "Struct_141168f20_msgData layout");
 }
 
-namespace {
-// Struct_141227b00_self: the part of an object this function uses; src: SHAPE (a view, used as MovementAgentPathFollowerFlight by the code it comes from or goes to, field names from there)
-struct Struct_141227b00_self {
-    unsigned char _pad_0[0x18];
-    char* __vftable_IMovementPlannerAgent_;                        // 18
-    char* __vftable_IMovementPathManagerAgent_;                        // 20
-    char* __vftable_IMovementQueryPathFollowing_;                        // 28
-    char* __vftable_IMovementQueryFlight_;                        // 30
-};
-static_assert(sizeof(Struct_141227b00_self) == 0x38, "Struct_141227b00_self layout");
-}
+// MovementAgentPathFollowerFlight in sub_141227b00: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_1412306f0_arbiter: the part of an object this function uses; src: SHAPE (a view, used as MovementTweenerArbiter by the code it comes from or goes to, field names from there)
-struct Struct_1412306f0_arbiter {
-    unsigned char _pad_0[0x18];
-    void* __vftable_IMovementSetTweener_;                        // 18
-    void* __vftable_IMovementQueryTweener_;                        // 20
-};
-static_assert(sizeof(Struct_1412306f0_arbiter) == 0x28, "Struct_1412306f0_arbiter layout");
-}
+// MovementTweenerArbiter in sub_1412306f0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1412371b0_msg: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -5576,7 +5548,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentKeepOffset() {
         return 0;
     agent->Construct();  // src: GUESS (low)
     (*(void**)agent) = MovementPlannerAgentKeepOffset_vftable;
-    ((Struct_1407a8280_agent*)agent)->unk18 = MovementPlannerAgentKeepOffset_vftable_IMovementPlannerAgent;
+    ((MovementPlannerAgentKeepOffset*)agent)->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentKeepOffset_vftable_IMovementPlannerAgent;
     *(void**)&static_cast<IMovementSetKeepOffsetFromActor&>(*agent) = MovementPlannerAgentKeepOffset_vftable_IMovementSetKeepOffsetFromActor;
     agent->movementController = 0;
     BSReadWriteLock_ctor(&agent->dataLock);  // src: GUESS (low)
@@ -10988,10 +10960,10 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerFlight() {
     self->MovementAgent::Construct();
     // vtable-style pointers and cleared fields
     (*(char**)self) = MovementAgentPathFollowerFlight_vftable;
-    ((Struct_141227b00_self*)self)->__vftable_IMovementPlannerAgent_ = MovementAgentPathFollowerFlight_vftable_IMovementPlannerAgent;
-    ((Struct_141227b00_self*)self)->__vftable_IMovementPathManagerAgent_ = MovementAgentPathFollowerFlight_vftable_IMovementPathManagerAgent;
-    ((Struct_141227b00_self*)self)->__vftable_IMovementQueryPathFollowing_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing;
-    ((Struct_141227b00_self*)self)->__vftable_IMovementQueryFlight_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight;
+    ((MovementAgentPathFollowerFlight*)self)->__vftable_IMovementPlannerAgent_ = MovementAgentPathFollowerFlight_vftable_IMovementPlannerAgent;
+    ((MovementAgentPathFollowerFlight*)self)->__vftable_IMovementPathManagerAgent_ = MovementAgentPathFollowerFlight_vftable_IMovementPathManagerAgent;
+    ((MovementAgentPathFollowerFlight*)self)->__vftable_IMovementQueryPathFollowing_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing;
+    ((MovementAgentPathFollowerFlight*)self)->__vftable_IMovementQueryFlight_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight;
     *(void**)&self->unk38 = 0;
     self->request = 0;
     self->path = 0;
@@ -11333,8 +11305,8 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementTweenerArbiter() {
             return 0;
         MovementArbiter_ctor_207f0((MovementArbiter*)arbiter);  // MovementArbiter::MovementArbiter base ctor, src: GUESS (low)
         (*(void**)arbiter) = MovementTweenerArbiter_vftable;
-        ((Struct_1412306f0_arbiter*)arbiter)->__vftable_IMovementSetTweener_ = MovementTweenerArbiter_vftable_IMovementSetTweener;
-        ((Struct_1412306f0_arbiter*)arbiter)->__vftable_IMovementQueryTweener_ = MovementTweenerArbiter_vftable_IMovementQueryTweener;
+        ((MovementTweenerArbiter*)arbiter)->__vftable_IMovementSetTweener_ = MovementTweenerArbiter_vftable_IMovementSetTweener;
+        ((MovementTweenerArbiter*)arbiter)->__vftable_IMovementQueryTweener_ = MovementTweenerArbiter_vftable_IMovementQueryTweener;
         *(unsigned long long*)&arbiter->unk4C = 0;
         arbiter->unk54 = 0;
         arbiter->unk80 = 0;

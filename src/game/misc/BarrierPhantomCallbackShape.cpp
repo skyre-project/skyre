@@ -4,6 +4,7 @@
 #include "types/Projectile.h"
 #include "types/BarrierPhantomCallbackShape.h"
 #include "types/TESObjectREFR.h"
+#include "types/Projectile__ImpactData.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -28,15 +29,7 @@ struct Struct_1407de9e0_owner {
 static_assert(sizeof(Struct_1407de9e0_owner) == 0x200, "Struct_1407de9e0_owner layout");
 }
 
-namespace {
-// Struct_1407de820_spawned: a record only this function uses, as far as it is known; src: SHAPE (used as Projectile::ImpactData by the code it comes from or goes to, field names from there)
-struct Struct_1407de820_spawned {
-    unsigned char _pad_0[0xC];
-    unsigned char normal[0x28];          // 0C  src: SHAPE (embedded object: address only)
-    int collisionLayer;                          // 34
-};
-static_assert(sizeof(Struct_1407de820_spawned) == 0x38, "Struct_1407de820_spawned layout");
-}
+// Projectile::ImpactData in sub_1407de820: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 typedef uint32_t u32;
 struct IAllocatorFunctor;
 extern "C" unsigned int DAT_14219e55c;
@@ -123,7 +116,7 @@ void BarrierPhantomCallbackShape::phantomEnterEvent(char* collidable /* src: GUE
 
         typedef char* (*VFunc5E8)(char*, char*, char*, float*, char*, unsigned int, bool);
         VFunc5E8 spawnSound = *(VFunc5E8*)(*(char**)projectile + 0x5E8);  // src: GUESS (low)
-        Struct_1407de820_spawned* spawned = (Struct_1407de820_spawned*)spawnSound((char*)projectile, (char*)target, (char*)&target->data.location, negVelocity, targetCollidable, 0xFFFFFFFF, false);  // src: GUESS (low)
+        Projectile__ImpactData* spawned = (Projectile__ImpactData*)spawnSound((char*)projectile, (char*)target, (char*)&target->data.location, negVelocity, targetCollidable, 0xFFFFFFFF, false);  // src: GUESS (low)
         if (spawned) {
             u32 resultKey = sub_1407f7180(spawned);  // src: GUESS (low)
             bool hitFlag;  // src: GUESS (low)

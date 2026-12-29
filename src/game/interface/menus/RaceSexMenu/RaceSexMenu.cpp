@@ -1233,11 +1233,6 @@ struct Struct_140969c10_menu_a_e140 {
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140969c10_menu_a_e140) == 0x18, "Struct_140969c10_menu_a_e140 layout");
-// Struct_140969c10_menu_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_140969c10_menu_a {
-    unsigned char _pad_0[0x140];
-    Struct_140969c10_menu_a_e140 unk140[1];  // 140
-};
 }
 struct BGSHeadPart;
 namespace {
@@ -1343,13 +1338,6 @@ struct Struct_14096a320_data {
 static_assert(sizeof(Struct_14096a320_data) == 0x30, "Struct_14096a320_data layout");
 }
 extern "C" void* RaceSexMenu_SetSliderValue(RaceSexMenu* self, float x, unsigned int y);  // 14096cbd0
-namespace {
-// Struct_14096a390_obj_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14096a390_obj_h {
-    unsigned char _pad_0[0x140];
-    unsigned char unk140[0x8];  // 140
-};
-}
 namespace {
 // Struct_14096a390_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14096a390_info {
@@ -1941,7 +1929,7 @@ char RaceSexMenu::IsTargetValid(int* obj /* src: GUESS (medium) */) {
 // sub_140723510; self+0x172 tracks "was moving". Always returns 1.
 char RaceSexMenu::ProcessThumbstick(ButtonEvent* event) {
     SKD_FN(14096b140);
-    RaceSexMenu* self /* src: GUESS (medium) */ = (RaceSexMenu*)this;
+    RaceSexMenu* self /* src: GUESS (medium) */ = this;
     float lookAt[3];  // [rsp+0x30] // src: GUESS (medium)
     float target[3];  // [rsp+0x20] // src: GUESS (medium)
     float rotY[9];  // [rsp+0x40] // src: GUESS (medium)
@@ -2731,12 +2719,12 @@ long long RaceSexMenu::ChangeDoubleMorph() {
         unsigned entryIdx = menu->unk188;  // src: GUESS (low)
         Struct_140969c10_req* req = (Struct_140969c10_req*)*(char**)&self->_args;  // src: GUESS (low)
         unsigned idx = (unsigned)(long long)req->unk28;  // src: GUESS (medium)
-        if (idx < *(unsigned*)&ARRAY_ELEMENT(Struct_140969c10_unk00_el, (*(char**)&ARRAY_ELEMENT(Struct_140969c10_menu_a_e140, ((Struct_140969c10_menu_a*)menu)->unk140, tableIdx)->unk00), entryIdx)->unk18) {
+        if (idx < *(unsigned*)&ARRAY_ELEMENT(Struct_140969c10_unk00_el, (*(char**)&ARRAY_ELEMENT(Struct_140969c10_menu_a_e140, ((RaceSexMenu*)menu)->racesBySex, tableIdx)->unk00), entryIdx)->unk18) {
             RaceSexMenu_SetOptionSliderValue((RaceSexMenu*)menu, req->unk10, idx);
             tableIdx = menu->unk198;
             entryIdx = menu->unk188;
         }
-        entryBase = *(long long*)&ARRAY_ELEMENT(Struct_140969c10_menu_a_e140, ((Struct_140969c10_menu_a*)menu)->unk140, tableIdx)->unk00;
+        entryBase = *(long long*)&ARRAY_ELEMENT(Struct_140969c10_menu_a_e140, ((RaceSexMenu*)menu)->racesBySex, tableIdx)->unk00;
         ARRAY_ELEMENT(Struct_140969c10_entryBase_el, entryBase, entryIdx)->unk21 = 1;
     }
     return entryBase;  // src: GUESS (low)
@@ -2824,7 +2812,7 @@ void RaceSexMenu::ChangeMaskColor() {
         obj->SetEntryValue((long long)info->unk10, (long long)info->unk28);
         ((long long (*)(void* self /* src: GUESS (medium) */))RaceSexMenu_OnTintingDataChanged)(obj);
         unsigned long long index1 = obj->sex;  // src: GUESS (low)
-        char* record = ((char**)((Struct_14096a390_obj_h*)obj)->unk140)[(index1 * 3)];  // src: GUESS (low)
+        char* record = ((char**)((RaceSexMenu*)obj)->racesBySex)[(index1 * 3)];  // src: GUESS (low)
         unsigned long long index2 = (*(unsigned*)&obj->raceIndex);  // src: GUESS (low)
         record[(index2 * 5) * 8 + 0x21] = 1;
     }

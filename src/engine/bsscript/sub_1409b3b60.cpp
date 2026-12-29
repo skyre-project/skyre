@@ -1,6 +1,7 @@
 // name: BSScript::Internal::VirtualMachine::AddOrUpdateStringPairEntry  // src: GUESS (confidence: low) (locks self+0xA0, finds or creates refcounted scatter-table node by key, then swaps in a new payload )
 // sub_1409b3b60: looks up or creates a refcounted entry in a scatter table under lock and assigns a pair of BSFixedStrings.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -8,14 +9,7 @@
 #include <new>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1409b3b60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b3b60_self {
-    unsigned char _pad_0[0xA0];
-    unsigned int unkA0;  // A0
-};
-static_assert(sizeof(Struct_1409b3b60_self) == 0xA4, "Struct_1409b3b60_self layout");
-}
+// SkyrimScript::FragmentSystem in sub_1409b3b60: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 // Opaque_1409b3b60_dummyOut: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409b3b60_dummyOut;
@@ -147,13 +141,13 @@ struct ScatterEntry {
 
 }  // namespace
 
-extern "C" void sub_1409b3b60(Struct_1409b3b60_self* self /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, unsigned int key /* src: GUESS (medium) */, void* const* str1Src /* src: GUESS (medium) */, void* const* str2Src /* src: GUESS (medium) */) {
+extern "C" void sub_1409b3b60(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, unsigned int key /* src: GUESS (medium) */, void* const* str1Src /* src: GUESS (medium) */, void* const* str2Src /* src: GUESS (medium) */) {
     unsigned* tlsPtr = &core1_tlsAllocTag;
     unsigned oldTag = *tlsPtr;
     *tlsPtr = 0x18;
 
     {
-        LockGuard lock((unsigned*)&self->unkA0);
+        LockGuard lock((unsigned*)&self->unk0A0);
 
         SubTablePtr subTable;
         SkyrimScript_FragmentSystem_GetOrCreateSceneFragments((char*)self, index, &subTable.p);

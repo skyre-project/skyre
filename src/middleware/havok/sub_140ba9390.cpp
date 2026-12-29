@@ -4,6 +4,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpPhysicsSystemWithContacts.h"
+#include "types/hkpSerializedAgentNnEntry.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -28,14 +29,7 @@ struct Struct_140ba9390_vtbl {
 static_assert(sizeof(Struct_140ba9390_vtbl) == 0x28, "Struct_140ba9390_vtbl layout");
 }
 
-namespace {
-// Struct_140ba9390_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba9390_raw {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140ba9390_raw) == 0xA, "Struct_140ba9390_raw layout");
-}
+// hkpSerializedAgentNnEntry in sub_140ba9390: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 struct hkpSaveContactPointsUtil__SavePointsInput;  // src: HAVOK_SDK (no layout known, the code only passes it on)
 
@@ -126,8 +120,8 @@ extern "C" void sub_140ba9390(hkpSaveContactPointsUtil__SavePointsInput* a1, hkp
                             do {
                                 hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                                 hkMemoryAllocator* allocObj = tls->heap;
-                                Struct_140ba9390_raw* raw = (Struct_140ba9390_raw*)allocObj->blockAlloc(0x170);
-                                raw->unk08 = 0x170;
+                                hkpSerializedAgentNnEntry* raw = (hkpSerializedAgentNnEntry*)allocObj->blockAlloc(0x170);
+                                raw->memSizeAndFlags = 0x170;
                                 RefObj* obj = hkpSerializedAgentNnEntry_ctor(raw);
                                 if (!hkpSaveContactPointsUtil_serializeCollisionEntry(a1, ptr, (uint64_t)(void*)a2->collisionInput, obj)) {
                                     hkpPhysicsSystemWithContacts_addContact((char*)a3, (char*)obj);

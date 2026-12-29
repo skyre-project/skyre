@@ -8,6 +8,7 @@
 #include "types/Struct_140d271d0.h"
 #include "types/Struct_140d654e0.h"
 #include "types/GMemoryHeap.h"
+#include "types/GFxMovieDataDef__LoadTaskData.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -35,14 +36,7 @@ struct Struct_140d64a60_a2_el {
 static_assert(sizeof(Struct_140d64a60_a2_el) == 0x18, "Struct_140d64a60_a2_el layout");
 }
 
-namespace {
-// Struct_140d64a60_a2_unk38: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d64a60_a2::unk38; used as GFxMovieDataDef::LoadTaskData by the code it comes from or goes to, field names from there)
-struct Struct_140d64a60_a2_unk38 {
-    unsigned char _pad_0[0x48];
-    unsigned long long FileURL;  // 48
-};
-static_assert(sizeof(Struct_140d64a60_a2_unk38) == 0x50, "Struct_140d64a60_a2_unk38 layout");
-}
+// GFxMovieDataDef::LoadTaskData in sub_140d64a60: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d64a60_a2_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d64a60_a2::unk18; class not known)
@@ -59,7 +53,7 @@ struct Struct_140d64a60_a2 {
     unsigned char _pad_0[0x18];
     Struct_140d64a60_a2_unk18* unk18;  // 18
     unsigned char _pad_20[0x18];
-    Struct_140d64a60_a2_unk38* unk38;  // 38
+    GFxMovieDataDef__LoadTaskData* unk38;  // 38
     unsigned char _pad_40[0x8];
     unsigned char unk48[0x348];         // 48  src: SHAPE (embedded object: address only)
     unsigned int unk390;                // 390

@@ -17,6 +17,7 @@
 #include "types/CombatBehaviorTreeNodeObject.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
+#include "types/CombatInventory.h"
 
 namespace {
 // Struct_1408835e0_newProc: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -52,14 +53,7 @@ struct Struct_1408835e0_unk158 {
 };
 static_assert(sizeof(Struct_1408835e0_unk158) == 0x28, "Struct_1408835e0_unk158 layout");
 }
-namespace {
-// Struct_1408835e0_inventory: the part of an object this function uses; src: SHAPE (a view, used as CombatInventory by the code it comes from or goes to, field names from there)
-struct Struct_1408835e0_inventory {
-    unsigned char _pad_0[0x1A0];
-    float optimalMinRange;  // 1A0
-};
-static_assert(sizeof(Struct_1408835e0_inventory) == 0x1A4, "Struct_1408835e0_inventory layout");
-}
+// CombatInventory in sub_1408835e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1408835e0_subObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408835e0_subObj {
@@ -244,7 +238,7 @@ void CombatBehaviorSurround::Enter() {
     guardB.copy = (char*)actorB;
 
     CombatController* combatCtx = (CombatController*)(actorMgr->unk158)->unk20;  // src: GUESS (low)
-    float baseDist = ((Struct_1408835e0_inventory*)combatCtx->inventory)->optimalMinRange;  // src: GUESS (medium)
+    float baseDist = ((CombatInventory*)combatCtx->inventory)->optimalMinRange;  // src: GUESS (medium)
     float distOut = 0.0f;  // src: GUESS (medium)
     float unusedOut = 0.0f;  // src: GUESS (low)
     CombatAIFormulas_CalcAdvanceRanges(actorA, actorB, &distOut, &unusedOut);

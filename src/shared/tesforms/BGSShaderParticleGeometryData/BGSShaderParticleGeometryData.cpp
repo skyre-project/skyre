@@ -33,14 +33,7 @@ struct Struct_14029f130_threadBlock {
 static_assert(sizeof(Struct_14029f130_threadBlock) == 0x76C, "Struct_14029f130_threadBlock layout");
 }
 
-namespace {
-// Struct_14029f4e0_tex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14029f4e0_tex {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-static_assert(sizeof(Struct_14029f4e0_tex) == 0xC, "Struct_14029f4e0_tex layout");
-}
+// NiSourceTexture in sub_14029f4e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14029f4e0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -599,19 +592,19 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
     else
         src = "textures\\effects\\FXSmokeSoftSub.dds";
     BSShaderManager_GetTexture(src, 1, (void**)&texHolder, 0);
-    Struct_14029f4e0_tex* tex = (Struct_14029f4e0_tex*)texHolder;  // src: GUESS (medium)
+    NiSourceTexture* tex = (NiSourceTexture*)texHolder;  // src: GUESS (medium)
     if (!tex) {
         NiSourceTexture* g = g_pNiSourceTexture_12;  // src: GUESS (medium)
         if (g) {
             _InterlockedIncrement((volatile long*)&g->_refCount);
-            tex = (Struct_14029f4e0_tex*)g;
+            tex = (NiSourceTexture*)g;
             texHolder = (char*)g;
         }
     }
     NiSourceTexture* prevTex = emitter->particleShaderTexture;  // src: GUESS (medium)
     if ((char*)prevTex != (char*)tex) {
         if (tex)
-            _InterlockedIncrement((volatile long*)&tex->unk08);
+            _InterlockedIncrement((volatile long*)&tex->_refCount);
         *(char**)&emitter->particleShaderTexture = (char*)tex;
         Release((char*)prevTex);
     }

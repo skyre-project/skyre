@@ -48,6 +48,7 @@
 #include "ni_point_copy.h"
 #include "types/MapMarkerData.h"
 #include "types/FxDelegateArgs.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_14099c180_unk08: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -315,17 +316,7 @@ struct Struct_14099d2d0_arr2 {
 static_assert(sizeof(Struct_14099d2d0_arr2) == 0x18, "Struct_14099d2d0_arr2 layout");
 }
 
-namespace {
-// Struct_14099d2d0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of MapMenuMarker at the same offsets
-struct Struct_14099d2d0_item {
-    void* fullName;  // 00
-    unsigned char _pad_8[0x10];
-    unsigned int type;                 // 18
-    unsigned int door;                 // 1C
-};
-static_assert(sizeof(Struct_14099d2d0_item) == 0x20, "Struct_14099d2d0_item layout");
-}
+// MapMenuMarker in sub_14099d2d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14099d2d0_arr1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1822,7 +1813,7 @@ void MapMenu::RefreshMapMarkers() {
         unsigned total = this->mapMarkers.size;
         if (total) {
             do {
-                Struct_14099d2d0_item* item = (Struct_14099d2d0_item*)(arr1->unk00)[(uint64_t)i].unk00;
+                clib::MapMenuMarker* item = (clib::MapMenuMarker*)(arr1->unk00)[(uint64_t)i].unk00;
                 char* base = (char*)arr2->unk00;
                 Struct_14020d100* displayName = (Struct_14020d100*)sub_14099a4d0((char*)item);
                 char* trimmedName = SkipIDTagPrefix((char**)displayName);

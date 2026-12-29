@@ -2,6 +2,7 @@
 // Layout: types/BSResource__CacheDrive.h
 #include "polymorphic_object.h"
 #include "types/BSResource__CacheDrive.h"
+#include "types/BSResource__CacheDrive__Impl.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -16,14 +17,7 @@ struct Struct_140ed8180_owned {
 static_assert(sizeof(Struct_140ed8180_owned) == 0x58, "Struct_140ed8180_owned layout");
 }
 
-namespace {
-// Struct_140ed8250_refObj: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSResource::CacheDrive::Impl, field names from there)
-struct Struct_140ed8250_refObj {
-    unsigned char _pad_0[0x50];
-    int refCount;  // 50
-};
-static_assert(sizeof(Struct_140ed8250_refObj) == 0x54, "Struct_140ed8250_refObj layout");
-}
+// BSResource::CacheDrive::Impl in sub_140ed8250: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140ed8180_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -110,7 +104,7 @@ void BSResource__CacheDrive::ReleaseOrForwardRequest() {
     if (subObj) {
         int state = subObj->unk70;  // src: GUESS (medium) state field of the sub-object
         _ReadWriteBarrier();
-        Struct_140ed8250_refObj* refObj = (Struct_140ed8250_refObj*)this->impl;  // src: GUESS (low) reloaded after the barrier
+        BSResource__CacheDrive__Impl* refObj = (BSResource__CacheDrive__Impl*)this->impl;  // src: GUESS (low) reloaded after the barrier
         if (state == 4) {
             if (refObj) {
                 // drop our reference, then release the object if this was the last one

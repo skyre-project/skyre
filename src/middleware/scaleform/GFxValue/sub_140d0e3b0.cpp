@@ -2,6 +2,7 @@
 // sub_140d0e3b0: resolve a Scaleform GFx Value / GASValue to an object pointer.
 #include <stdint.h>
 #include "types/GFxValueTaggedSlot.h"
+#include "types/GASEnvironment.h"
 
 namespace {
 // Struct_140d0e3b0_res: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -12,14 +13,7 @@ struct Struct_140d0e3b0_res {
 static_assert(sizeof(Struct_140d0e3b0_res) == 0x14, "Struct_140d0e3b0_res layout");
 }
 
-namespace {
-// Struct_140d0e3b0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASEnvironment, field names from there)
-struct Struct_140d0e3b0_a2 {
-    unsigned char _pad_0[0xE8];
-    char* Target;  // E8
-};
-static_assert(sizeof(Struct_140d0e3b0_a2) == 0xF0, "Struct_140d0e3b0_a2 layout");
-}
+// GASEnvironment in sub_140d0e3b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d0e3b0_scope: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -34,8 +28,9 @@ static_assert(sizeof(Struct_140d0e3b0_scope) == 0xA0, "Struct_140d0e3b0_scope la
 
 namespace {
 // Struct_140d0e3b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASValue at the same offsets
 struct Struct_140d0e3b0_a1 {
-    unsigned char unk00;  // 00
+    unsigned char T;  // 00
     unsigned char _pad_1[0x7];
     void* unk08;  // 08
 };
@@ -61,7 +56,7 @@ extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" GFxValueTaggedSlot* GASValue_ResolveFunctionName(char* a1, char* a2, char* a3);  // 140d0d4c0
 extern "C" void GASEnvironment_LogScriptError(char* a1, const char* a2, ...);  // 140d2b910
-extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, Struct_140d0e3b0_a2* a2);
+extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, GASEnvironment* a2);
 
 namespace {
 
@@ -90,8 +85,8 @@ struct GetterFrame {
 
 }  // namespace
 
-extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, Struct_140d0e3b0_a2* a2) {
-    unsigned char tag = a1->unk00;
+extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, GASEnvironment* a2) {
+    unsigned char tag = a1->T;
     switch (tag) {
     case 6:
         return (char*)a1->unk08;
@@ -102,14 +97,14 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, Struct_140d0e3b0_a2* a2)
         return 0;
     }
     case 9:
-        if (a1->unk00 == 9) {
+        if (a1->T == 9) {
             Struct_140d0e3b0_scope* scope = (Struct_140d0e3b0_scope*)a2->Target;
             if (scope) {
                 int cnt = scope->unk08 + 1;
                 GFxVal val19;
                 val19.type = 0;
                 scope->unk08 = cnt;
-                if (a1->unk00 == 9) {
+                if (a1->T == 9) {
                     Struct_140d0e3b0_inner* inner = (Struct_140d0e3b0_inner*)a1->unk08;
                     char* getter = (char*)inner->unk20;
                     if (getter) {

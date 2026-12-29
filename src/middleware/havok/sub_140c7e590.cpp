@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Havok hkpSymmetricAgent<hkpBvTreeAgent> factory: allocate 0x50-byte agent, init via sub_140c7d920.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpBvTreeAgent.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -41,14 +42,7 @@ struct Struct_140c7e590_a2 {
 static_assert(sizeof(Struct_140c7e590_a2) == 0x18, "Struct_140c7e590_a2 layout");
 }
 
-namespace {
-// Struct_140c7e590_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c7e590_v6 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140c7e590_v6) == 0xA, "Struct_140c7e590_v6 layout");
-}
+// hkpBvTreeAgent in sub_140c7e590: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140c7e590_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -75,8 +69,8 @@ extern "C" void* sub_140c7e590(Struct_140c7e590_a1* bodyA, Struct_140c7e590_a2* 
         return result;
     } else {
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Struct_140c7e590_v6* memory = (Struct_140c7e590_v6*)((hkMemoryAllocator*)(tls[0xB]))->blockAlloc(0x50);
-        memory->unk08 = 0x50;
+        hkpBvTreeAgent* memory = (hkpBvTreeAgent*)((hkMemoryAllocator*)(tls[0xB]))->blockAlloc(0x50);
+        memory->memSizeAndFlags = 0x50;
         return hkpBvTreeAgent_ctor(memory, mgr);
     }
 }

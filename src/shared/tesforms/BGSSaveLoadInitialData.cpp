@@ -23,6 +23,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BSHandleRefObject.h"
 #include "types/Explosion.h"
+#include "types/BGSProjectile.h"
 
 namespace {
 // Struct_1406210b0_ref_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -369,14 +370,7 @@ struct Struct_1406218e0_refFromVtbl {
 };
 static_assert(sizeof(Struct_1406218e0_refFromVtbl) == 0x48, "Struct_1406218e0_refFromVtbl layout");
 }
-namespace {
-// Struct_1406218e0_boundObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406218e0_boundObject {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_1406218e0_boundObject) == 0x1B, "Struct_1406218e0_boundObject layout");
-}
+// BGSProjectile in sub_1406218e0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1406218e0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406218e0_ref {
@@ -922,7 +916,7 @@ TESObjectREFR* BGSSaveLoadInitialData::CreateReference(unsigned formId /* src: G
             ref = (Struct_1406218e0_ref*)((char* (*)(unsigned formId))TESForm_GetFormByNumericID)(formId);
         TESForm* boundForm = (TESForm*)((char* (*)(unsigned formId))TESForm_GetFormByNumericID)(placement->unk04);  // src: GUESS (medium)
         TESObjectREFR* newRef = 0;  // src: GUESS (low) [retyped newRef -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-        Struct_1406218e0_boundObject* boundObject = (Struct_1406218e0_boundObject*)RTDynamicCast_a97da(boundForm, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);  // src: GUESS (high)
+        BGSProjectile* boundObject = (BGSProjectile*)RTDynamicCast_a97da(boundForm, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);  // src: GUESS (high)
         if (!boundObject) {
             ((void (*)(const char* fmt, ...))SaveGameWarning)("Bound object %08X no longer exists.  Reference %08X will not be created.", placement->unk04, formId);
             return nullptr;
@@ -949,7 +943,7 @@ TESObjectREFR* BGSSaveLoadInitialData::CreateReference(unsigned formId /* src: G
             Explosion* newRefOut = 0;  // src: GUESS (low)
             char refType = 0x3D;  // src: GUESS (medium)
             Explosion* ownedRef = 0;  // src: GUESS (medium)
-            unsigned char formType = boundObject->unk1A;  // src: GUESS (medium)
+            unsigned char formType = boundObject->formType;  // src: GUESS (medium)
             if (formType == 0x2B) {
                 refType = 0x3E;
             } else if (formType == 0x32) {

@@ -86,14 +86,7 @@ struct Struct_140ae9b60_result {
 static_assert(sizeof(Struct_140ae9b60_result) == 0x1C, "Struct_140ae9b60_result layout");
 }
 
-namespace {
-// Struct_140ae7820_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ae7820_v6 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140ae7820_v6) == 0xA, "Struct_140ae7820_v6 layout");
-}
+// hkaDefaultAnimationControl in sub_140ae7820: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140ae7820_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -255,8 +248,8 @@ char* hkbClipGenerator::ctor(hkbClipGenerator* clipGenerator) {
     if (clipGenerator->animationControl) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
-        Struct_140ae7820_v6* memory = (Struct_140ae7820_v6*)obj->blockAlloc(0xC0);
-        memory->unk08 = 0xC0;
+        hkaDefaultAnimationControl* memory = (hkaDefaultAnimationControl*)obj->blockAlloc(0xC0);
+        memory->memSizeAndFlags = 0xC0;
         if (!clipGenerator->userData)
             binding = *(long long*)&clipGenerator->animationControl->binding;
         Struct_140ae7820_v8* defaultAnimationControl = (Struct_140ae7820_v8*)hkaDefaultAnimationControl_ctor_f5ca0((long long*)memory, binding, 1, 2);

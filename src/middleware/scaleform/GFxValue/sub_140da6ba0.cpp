@@ -2,22 +2,10 @@
 // sub_140da6ba0: Scaleform GFx Rectangle::intersects implementation
 #include <intrin.h>
 #include <stdint.h>
+#include "types/GASFnCall.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-namespace {
-// Struct_140da6ba0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASFnCall at the same offsets
-struct Struct_140da6ba0_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;                        // 08
-    void* ThisPtr;                        // 10
-    unsigned char _pad_18[0x18];
-    void* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140da6ba0_a1) == 0x40, "Struct_140da6ba0_a1 layout");
-}
+// GASFnCall in sub_140da6ba0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
@@ -39,7 +27,7 @@ extern "C" long long GFxObject_GetRectangleProperties(char* a1, char* a2, char* 
 extern "C" void GASRectangleObject_GetProperties_a8cf0(char* a1, char* a2, double* a3);  // 140da8cf0
 
 }  // namespace
-extern "C" void sub_140da6ba0(Struct_140da6ba0_a1* a1) {
+extern "C" void sub_140da6ba0(GASFnCall* a1) {
     if (!GASFnCall_CheckThisPtr(reinterpret_cast<void**>(a1), 0x11)) {
         GASFnCall_ThisPtrError((char*)a1, "Rectangle", 0, 0);
         return;

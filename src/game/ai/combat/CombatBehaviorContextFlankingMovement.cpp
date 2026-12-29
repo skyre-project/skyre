@@ -35,8 +35,6 @@ struct Struct_140896e80_unk6A0 {
 static_assert(sizeof(Struct_140896e80_unk6A0) == 0x160, "Struct_140896e80_unk6A0 layout");
 }
 namespace {
-}
-namespace {
 // Struct_140896e80_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140896e80_ctx {
     unsigned char _pad_0[0x28];
@@ -78,13 +76,6 @@ struct RefGuard {
     }
 };
 
-}
-namespace {
-// Struct_1408970d0_slot: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorContextFlankingMovement by the code it comes from or goes to, field names from there)
-struct Struct_1408970d0_slot {
-    void* targetLocation;  // 00
-};
-static_assert(sizeof(Struct_1408970d0_slot) == 0x8, "Struct_1408970d0_slot layout");
 }
 namespace {
 // Struct_1408970d0_oldTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -161,7 +152,7 @@ unsigned int CombatBehaviorContextFlankingMovement::CheckShouldStop(float range 
 // sub_1408970d0  name: CombatBehaviorContextFlankingMovement::LoadGame  // src: FO4_PDB (?LoadGame@CombatBehaviorContextFlankingMovement@@QEAAXPEAVBGSLoadFormBuffer@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.5, 3.9 above the next one)
 void* CombatBehaviorContextFlankingMovement::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408970d0);
-    Struct_1408970d0_slot* slot /* src: GUESS (medium) */ = (Struct_1408970d0_slot*)this;
+    CombatBehaviorContextFlankingMovement* slot /* src: GUESS (medium) */ = this;
     CombatProjectileAimController* target = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_1408970d0_oldTarget* oldTarget = (Struct_1408970d0_oldTarget*)slot->targetLocation;  // src: GUESS (medium)
     if ((void*)oldTarget != target) {

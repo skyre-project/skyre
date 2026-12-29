@@ -1,6 +1,7 @@
 // name: bnet::Mods::GetCuratedListRequest::StoreErrorMessage  // src: GUESS (confidence: medium) (unescapes a token string into a 512-byte fixed buffer and updates the parser error/location state)
 // sub_14135abf0: unescapes a token string into a 512-byte fixed buffer and updates the parser error/location state
 #include "types/Struct_14134ee40.h"
+#include "bnet_request.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -24,15 +25,7 @@ struct Struct_14135abf0_a1 {
 static_assert(sizeof(Struct_14135abf0_a1) == 0x23030, "Struct_14135abf0_a1 layout");
 }
 
-namespace {
-// Struct_14135abf0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_14135abf0_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-};
-static_assert(sizeof(Struct_14135abf0_a2) == 0x14, "Struct_14135abf0_a2 layout");
-}
+// HttpResponse in sub_14135abf0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long len, char* buf);  // 141349ca0
@@ -99,7 +92,7 @@ struct Record {
 
 }  // namespace
 
-extern "C" long long sub_14135abf0(Struct_14135abf0_a1* a1, Struct_14135abf0_a2* a2) {
+extern "C" long long sub_14135abf0(Struct_14135abf0_a1* a1, HttpResponse* a2) {
     long long span[3];
     long long* r = bnet_HttpResponse_GetErrorMessage((char*)a2, span);
 

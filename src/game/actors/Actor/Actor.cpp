@@ -201,6 +201,7 @@
 #include "types/CombatPathT_Generic_SearchWander_Standard_None.h"
 #include "types/BSAnimationUpdateData.h"
 #include "types/CombatPathT_Generic_FindTargetLocation_Standard_Ref.h"
+#include "types/CombatState.h"
 
 namespace {
 // Struct_1406c4e20_g_ActorValueList_ctor_pTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -700,14 +701,7 @@ struct Struct_1406c8e80_this {
 static_assert(sizeof(Struct_1406c8e80_this) == 0x207, "Struct_1406c8e80_this layout");
 }
 
-namespace {
-// Struct_1406c98f0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406c98f0_state {
-    unsigned char _pad_0[0x7];
-    char unk07;                         // 07
-};
-static_assert(sizeof(Struct_1406c98f0_state) == 0x8, "Struct_1406c98f0_state layout");
-}
+// CombatState in sub_1406c98f0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1406ca1c0_slotData: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -15222,7 +15216,7 @@ int Actor::UpdateCombat() {
                     this->InitiateGetUpPackage();
                 }
                 process = this->currentProcess;
-                if (((Struct_1406c98f0_state*)combatCtrl->state)->unk07) {
+                if (((CombatState*)combatCtrl->state)->unk07) {
                     if (*AIProcess_GetCurrentHeadTrackTarget(process, (unsigned*)handleBuf, 3) != stamp) {
                         outRef = 0;
                         BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)&handle, (long long*)(&outRef));

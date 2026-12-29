@@ -4,6 +4,7 @@
 #include "types/hkMemoryRouter.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/RagdollConstraintMotorRecord.h"
+#include "types/hkpPositionConstraintMotor.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -36,15 +37,7 @@ struct Struct_141076e20_handlerCtx {
 static_assert(sizeof(Struct_141076e20_handlerCtx) == 0x18, "Struct_141076e20_handlerCtx layout");
 }
 
-namespace {
-// Struct_141076e20_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141076e20_rec {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_141076e20_rec) == 0x10, "Struct_141076e20_rec layout");
-}
+// hkpPositionConstraintMotor in sub_141076e20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_141076e20_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -96,8 +89,8 @@ extern "C" char sub_141076e20(char* unusedArg /* src: GUESS (high) */, Struct_14
     } else {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread allocator context
         char* memMgr = (char*)tls->heap;  // src: GUESS (low) allocator object
-        Struct_141076e20_rec* rec = (Struct_141076e20_rec*)((hkMemoryAllocator*)memMgr)->blockAlloc(0x30);  // src: GUESS (medium) 0x30-byte record
-        rec->unk08 = 0x30;
+        hkpPositionConstraintMotor* rec = (hkpPositionConstraintMotor*)((hkMemoryAllocator*)memMgr)->blockAlloc(0x30);  // src: GUESS (medium) 0x30-byte record
+        rec->memSizeAndFlags = 0x30;
         RagdollConstraintMotorRecord* record = hkpPositionConstraintMotor_ctor(rec);  // src: GUESS (low) initialised record
         // float tuning constants stored into the record
         record->tau = 0x3F4CCCCD;

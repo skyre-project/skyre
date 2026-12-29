@@ -1,6 +1,7 @@
 // name: CombatBehaviorStack::Allocate  // src: GUESS (confidence: high) (grows the behaviour stack buffer by 0x20 bytes, constructs the object there, returns buffer plus offset)
 // Grow-and-append buffer reserve (size+0x20 check), publishes {self,oldsize} to out, inits tail record.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 
 namespace {
@@ -26,16 +27,6 @@ struct Struct_140874bc0_result {
 static_assert(sizeof(Struct_140874bc0_result) == 0x10, "Struct_140874bc0_result layout");
 }
 
-namespace {
-// Struct_140874bc0_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatBehaviorStack at the same offsets
-struct Struct_140874bc0_buf {
-    void* buffer;                        // 00
-    unsigned int bufferSize;                 // 08
-    unsigned int size;                 // 0C
-};
-static_assert(sizeof(Struct_140874bc0_buf) == 0x10, "Struct_140874bc0_buf layout");
-}
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -48,8 +39,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 
-extern "C" void* sub_140874bc0(Struct_140874bc0_buf* self, Struct_140874bc0_result* outRec /* src: GUESS (medium) */) {
-    Struct_140874bc0_buf* buf = self;  // src: GUESS (medium) — the buffer object at self
+extern "C" void* sub_140874bc0(clib::CombatBehaviorStack* self, Struct_140874bc0_result* outRec /* src: GUESS (medium) */) {
+    clib::CombatBehaviorStack* buf = self;  // src: GUESS (medium) — the buffer object at self
     Struct_140874bc0_result* result = outRec;  // src: GUESS (medium) — out record {buf, oldCount}
     unsigned needed = buf->size + 0x20;  // src: GUESS (high) — used count + 0x20 reserve
     if (needed > buf->bufferSize) {
@@ -62,7 +53,7 @@ extern "C" void* sub_140874bc0(Struct_140874bc0_buf* self, Struct_140874bc0_resu
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_140874bc0_newData* newData = (Opaque_140874bc0_newData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCap, 0, 0);  // src: GUESS (medium)
-        buf->buffer = newData;
+        buf->buffer = (char*)newData;
         if (oldData) {
             crt_memcpy_s_0c240(newData, buf->bufferSize, oldData, buf->size);
             if (MemoryManager_Instance_uiinitFence != 2)

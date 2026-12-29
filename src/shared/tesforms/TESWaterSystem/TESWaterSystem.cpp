@@ -177,14 +177,7 @@ struct Struct_14052afb0_unk128 {
 static_assert(sizeof(Struct_14052afb0_unk128) == 0x20, "Struct_14052afb0_unk128 layout");
 }
 
-namespace {
-// Struct_14052afb0_ent: the part of an object this function uses; src: SHAPE (a view, passed to methods of TESWaterReflections, field names from there)
-struct Struct_14052afb0_ent {
-    unsigned char _pad_0[0x10];
-    unsigned short flags;  // 10
-};
-static_assert(sizeof(Struct_14052afb0_ent) == 0x12, "Struct_14052afb0_ent layout");
-}
+// TESWaterReflections in sub_14052afb0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14052afb0_cand: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1298,10 +1291,10 @@ char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, 
     if (useSky) {
         reflectIndex = 0;
         if (self_->waterReflections.size) {
-            Struct_14052afb0_ent* ent = 0;
+            TESWaterReflections* ent = 0;
             for (;;) {
                 char* ar = (char*)self_->waterReflections.data;
-                ent = (Struct_14052afb0_ent*)((char**)ar)[reflectIndex];
+                ent = (TESWaterReflections*)((char**)ar)[reflectIndex];
                 unsigned char b = *(unsigned char*)&ent->flags;
                 unsigned char bit = isLocal ? (b >> 1) : (b >> 2);
                 if (bit & 1) break;
@@ -1367,9 +1360,9 @@ L75:
         reflectQuality |= 0x520;
     }
     {
-        Struct_14052afb0_ent* ent = (Struct_14052afb0_ent*)MemoryManager_Allocate_0b9f0(0x88);
+        TESWaterReflections* ent = (TESWaterReflections*)MemoryManager_Allocate_0b9f0(0x88);
         if (ent)
-            ent = (Struct_14052afb0_ent*)TESWaterReflections_ctor(ent, &wobj->unk10, mat, reflectQuality, path);
+            ent = (TESWaterReflections*)TESWaterReflections_ctor(ent, &wobj->unk10, mat, reflectQuality, path);
         addrefN((char*)ent);
         if (!this->playerUnderwater && !isLocal)
             ent->flags |= 1;

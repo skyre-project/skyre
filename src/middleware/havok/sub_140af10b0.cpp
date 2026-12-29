@@ -3,6 +3,7 @@
 // sub_140af10b0: Havok behavior node clone/activate/update traversal
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
+#include "types/hkReferencedObject.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -93,14 +94,7 @@ struct Struct_140af10b0_cur {
 static_assert(sizeof(Struct_140af10b0_cur) == 0xC, "Struct_140af10b0_cur layout");
 }
 
-namespace {
-// Struct_140af10b0_v11: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkReferencedObject, field names from there)
-struct Struct_140af10b0_v11 {
-    unsigned char _pad_0[0xA];
-    unsigned short referenceCount;  // 0A
-};
-static_assert(sizeof(Struct_140af10b0_v11) == 0xC, "Struct_140af10b0_v11 layout");
-}
+// hkReferencedObject in sub_140af10b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140af10b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -224,7 +218,7 @@ extern "C" __int64 sub_140af10b0(
     bool a9) {
     char* unk58 = a1;
     char* v10 = a1;
-    Struct_140af10b0_v11* v11 = (Struct_140af10b0_v11*)a1;
+    hkReferencedObject* v11 = (hkReferencedObject*)a1;
     __int64 oldNodeIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(object, a1, 0xFFFFFFFFFFFFFFFFULL);
     __int64 savedOldIndex = oldNodeIndex;
 
@@ -242,7 +236,7 @@ extern "C" __int64 sub_140af10b0(
             cur->unk08 = __rdtsc();
             tls[1] = (uint64_t)cur + 0x10;
         }
-        v11 = (Struct_140af10b0_v11*)hkbBehaviorGraph_getOrCreateNodeClone(((Struct_140af10b0_a2*)(*a2))->unk58, v10);
+        v11 = (hkReferencedObject*)hkbBehaviorGraph_getOrCreateNodeClone(((Struct_140af10b0_a2*)(*a2))->unk58, v10);
         unk58 = (char*)v11;
         uint64_t* tls2 = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140af10b0_cur* cur2 = (Struct_140af10b0_cur*)tls2[1];
@@ -252,7 +246,7 @@ extern "C" __int64 sub_140af10b0(
             tls2[1] = (uint64_t)cur2 + 0x10;
         }
     } else {
-        v11 = (Struct_140af10b0_v11*)((Struct_140af10b0_nodeInfos_el*)(*nodeInfos))[(int)oldNodeIndex].unk58;
+        v11 = (hkReferencedObject*)((Struct_140af10b0_nodeInfos_el*)(*nodeInfos))[(int)oldNodeIndex].unk58;
         unk58 = (char*)v11;
     }
 
@@ -389,7 +383,7 @@ extern "C" __int64 sub_140af10b0(
                 offset += 0x10;
             } while (index < savedSize);
         }
-        v11 = (Struct_140af10b0_v11*)unk58;
+        v11 = (hkReferencedObject*)unk58;
         v10 = a1;
     }
 

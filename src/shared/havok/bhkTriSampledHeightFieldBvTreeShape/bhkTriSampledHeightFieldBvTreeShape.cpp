@@ -18,6 +18,7 @@
 #include <new>
 #include "types/BSStream.h"
 #include "types/NiStream.h"
+#include "types/hkpCompressedSampledHeightFieldShape.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
@@ -55,15 +56,7 @@ struct Opaque_1410937f0_nodeA;
 // Opaque_1410937f0_shapeB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410937f0_shapeB;
 
-namespace {
-// Struct_1410937f0_f1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410937f0_f1 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_1410937f0_f1) == 0x10, "Struct_1410937f0_f1 layout");
-}
+// hkpCompressedSampledHeightFieldShape in sub_1410937f0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1410937f0_t1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -370,8 +363,8 @@ void** bhkTriSampledHeightFieldBvTreeShape::Init(void* src /* src: GUESS (medium
 
     hkMemoryRouter* routerA = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
     hkMemoryAllocator* heapA = routerA->heap;  // src: GUESS (low)
-    Struct_1410937f0_f1* compressedBlock = (Struct_1410937f0_f1*)heapA->blockAlloc(0x90);  // src: GUESS (low)
-    compressedBlock->unk08 = 0x90;
+    hkpCompressedSampledHeightFieldShape* compressedBlock = (hkpCompressedSampledHeightFieldShape*)heapA->blockAlloc(0x90);  // src: GUESS (low)
+    compressedBlock->memSizeAndFlags = 0x90;
     Opaque_1410937f0_nodeA* nodeA = (Opaque_1410937f0_nodeA*)hkpCompressedSampledHeightFieldShape_ctor_48490(compressedBlock, &buf);  // src: GUESS (low)
 
     hkMemoryRouter* routerB = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)

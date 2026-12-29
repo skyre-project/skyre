@@ -150,14 +150,7 @@ struct Struct_140220120_resolved {
 };
 static_assert(sizeof(Struct_140220120_resolved) == 0x10, "Struct_140220120_resolved layout");
 }
-namespace {
-// Struct_140220120_srcSeq: a record only this function uses, as far as it is known; src: SHAPE (used as NiControllerSequence by the code it comes from or goes to, field names from there)
-struct Struct_140220120_srcSeq {
-    unsigned char _pad_0[0x10];
-    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140220120_srcSeq) == 0x18, "Struct_140220120_srcSeq layout");
-}
+// NiControllerSequence in sub_140220120: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140220120_initBlob: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140220120_initBlob {
@@ -558,7 +551,7 @@ __int64 BSAnimGroupSequence::CopyWithRefcountedPtr(Struct_14021fea0* dst /* src:
 long long BSAnimGroupSequence::Create_140220120(char* srcName /* src: GUESS (low) */, volatile int** outRef /* src: GUESS (medium) */) {
     SKD_FN(140220120);
     NiStream* srcMgr /* src: GUESS (low) */ = (NiStream*)this;
-    Struct_140220120_srcSeq* srcSeq = 0;  // src: GUESS (medium) resolved source sequence
+    NiControllerSequence* srcSeq = 0;  // src: GUESS (medium) resolved source sequence
     NiControllerSequence_CreateSequenceFromFile_55750(srcMgr, (unsigned int)srcName, &srcSeq);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

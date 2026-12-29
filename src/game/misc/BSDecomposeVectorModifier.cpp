@@ -38,15 +38,6 @@ struct Opaque_140bb64e0_arg3;
 // Opaque_140bb64e0_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb64e0_arg4;
 
-namespace {
-// Struct_140bb6400_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb6400_rec {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_140bb6400_rec) == 0x10, "Struct_140bb6400_rec layout");
-}
 
 namespace {
 // Struct_140bb6400_tlsCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -137,8 +128,8 @@ void* BSDecomposeVectorModifier::Clone() {
     SKD_FN(140bb6400);
     hkMemoryRouter* tlsCtx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low) per-thread context from TLS slot
     hkMemoryAllocator* allocator = tlsCtx->heap;  // src: GUESS (medium) object whose vtable slot 1 allocates
-    Struct_140bb6400_rec* rec = (Struct_140bb6400_rec*)allocator->blockAlloc(0x70);  // src: GUESS (medium) record passed to sub_140bb6470
-    rec->unk08 = 0x70;  // tag word stamped on the new record
+    BSDecomposeVectorModifier* rec = (BSDecomposeVectorModifier*)allocator->blockAlloc(0x70);  // src: GUESS (medium) record passed to sub_140bb6470
+    rec->memSizeAndFlags = 0x70;  // tag word stamped on the new record
     return BSDecomposeVectorModifier_ctor_b6470(rec, this);
 }
 

@@ -1249,14 +1249,6 @@ namespace {
 struct Struct_140721710_owner;
 }
 namespace {
-// Struct_140721710_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140721710_holder {
-    unsigned char _pad_0[0x8];
-    Struct_140721710_owner* middleHigh;  // 08  // src: FO4_PDB (confidence: medium) (AIProcess::pMiddleHigh)
-};
-static_assert(sizeof(Struct_140721710_holder) == 0x10, "Struct_140721710_holder layout");
-}
-namespace {
 // Struct_140721710_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140721710_owner {
     unsigned char _pad_0[0xF8];
@@ -1290,14 +1282,6 @@ static_assert(sizeof(Struct_140721780_oldManager) == 0x10, "Struct_140721780_old
 }
 namespace {
 struct Struct_140721780_target;
-}
-namespace {
-// Struct_140721780_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140721780_holder {
-    unsigned char _pad_0[0x8];
-    Struct_140721780_target* middleHigh;  // 08  // src: FO4_PDB (confidence: medium) (AIProcess::pMiddleHigh)
-};
-static_assert(sizeof(Struct_140721780_holder) == 0x10, "Struct_140721780_holder layout");
 }
 namespace {
 // Struct_140721780_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1514,8 +1498,6 @@ struct Struct_140727130_self_unk08 {
 static_assert(sizeof(Struct_140727130_self_unk08) == 0x320, "Struct_140727130_self_unk08 layout");
 }
 namespace {
-}
-namespace {
 // Struct_140727130_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140727130_target {
     unsigned char _pad_0[0x2FC];
@@ -1545,24 +1527,16 @@ struct NiAVObject;
 struct NiNode;
 namespace {
 struct Struct_1407277f0_nextNode;
-struct Struct_1407277f0_ownerData;
 }
 namespace {
 // Struct_1407277f0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as AIProcess by the code it comes from or goes to, field names from there)
 struct Struct_1407277f0_owner {
     unsigned char _pad_0[0x8];
-    Struct_1407277f0_ownerData* middleHigh;  // 08
+    MiddleHighProcessData* middleHigh;  // 08
 };
 static_assert(sizeof(Struct_1407277f0_owner) == 0x10, "Struct_1407277f0_owner layout");
 }
-namespace {
-// Struct_1407277f0_ownerData: a record only this function uses, as far as it is known; src: SHAPE (used as MiddleHighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_1407277f0_ownerData {
-    unsigned char _pad_0[0x198];
-    Struct_1407277f0_nextNode* headDeferredHideLimb;  // 198
-};
-static_assert(sizeof(Struct_1407277f0_ownerData) == 0x1A0, "Struct_1407277f0_ownerData layout");
-}
+// MiddleHighProcessData in sub_1407277f0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1407277f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407277f0_node {
@@ -1600,16 +1574,7 @@ static_assert(sizeof(Struct_140727c70_owner) == 0xA0, "Struct_140727c70_owner la
 }
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
-namespace {
-// Struct_1407282d0_ret: a record only this function uses, as far as it is known; src: SHAPE (used as MiddleHighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_1407282d0_ret {
-    unsigned char _pad_0[0x288];
-    long long perkData;  // 288
-};
-static_assert(sizeof(Struct_1407282d0_ret) == 0x290, "Struct_1407282d0_ret layout");
-}
-namespace {
-}
+// MiddleHighProcessData in sub_1407282d0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1407282d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407282d0_entry {
@@ -1629,8 +1594,6 @@ struct Struct_140728490_refObj {
     unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140728490_refObj) == 0x140, "Struct_140728490_refObj layout");
-}
-namespace {
 }
 extern "C" char DAT_141922858[];
 extern "C" void BGSPerkRankArray_ForEachPerk(BGSPerkRankArray* self, void* obj);  // 1401db3d0
@@ -1710,16 +1673,7 @@ struct PtrGuard {
 };
 }
 extern "C" float DAT_1420b7140;
-namespace {
-// Struct_14072b9f0_timerOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14072b9f0_timerOwner {
-    unsigned char _pad_0[0x204];
-    float mountDismountSafetyTimer;  // 204  // src: FO4_PDB (confidence: high) (MiddleHighProcessData::fMountDismountSafetyTimer)
-};
-static_assert(sizeof(Struct_14072b9f0_timerOwner) == 0x208, "Struct_14072b9f0_timerOwner layout");
-}
-namespace {
-}
+// MiddleHighProcessData in sub_14072b9f0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 // 140686420
 namespace {
 struct RefGuard_14072b9f0 {
@@ -3998,9 +3952,9 @@ void AIProcess::RemoveAllQueuedItems() {
 // sub_140721710: refcounted smart-pointer retarget from a1->+8->+0xF8 into *a2; returns non-null
 bool AIProcess::GetAnimationEventResponse(void* smartPtr__p) {
     SKD_FN(140721710);
-    Struct_140721710_holder* holder /* src: GUESS (low) */ = (Struct_140721710_holder*)this;
+    AIProcess* holder /* src: GUESS (low) */ = this;
     Struct_140721710_smartPtr* smartPtr /* src: GUESS (medium) */ = (Struct_140721710_smartPtr*)smartPtr__p;
-    Struct_140721710_owner* owner = holder->middleHigh;  // src: GUESS (medium)
+    Struct_140721710_owner* owner = (Struct_140721710_owner*)holder->middleHigh;  // src: GUESS (medium)
     if (!owner)
         return false;
     BSResponse* newPtr = (BSResponse*)owner->animResponse;  // src: GUESS (medium)
@@ -4022,9 +3976,9 @@ bool AIProcess::GetAnimationEventResponse(void* smartPtr__p) {
 // sub_140721780  name: AIProcess::SetAnimationEventResponse  // src: LE_MAP (?SetAnimationEventResponse@AIProcess@@QAE_NABV?$BSTSmartPointer@V?$BSResponse@VBSFixedStringCI@@VActor@@V1@VDoNothingUnhandledPolicy@@@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 char AIProcess::SetAnimationEventResponse(void* newRef__p) {
     SKD_FN(140721780);
-    Struct_140721780_holder* holder /* src: GUESS (low) */ = (Struct_140721780_holder*)this;
+    AIProcess* holder /* src: GUESS (low) */ = this;
     Struct_140721780_newRef* newRef /* src: GUESS (medium) */ = (Struct_140721780_newRef*)newRef__p;
-    Struct_140721780_target* target = holder->middleHigh;  // src: GUESS (medium)
+    Struct_140721780_target* target = (Struct_140721780_target*)holder->middleHigh;  // src: GUESS (medium)
     if (!target) return 0;
     Struct_140721780_newManager* newManager = (Struct_140721780_newManager*)newRef->ptr;  // src: GUESS (medium)
     Struct_140721780_oldManager* oldManager = (Struct_140721780_oldManager*)target->animResponse;  // src: GUESS (medium)
@@ -4361,7 +4315,7 @@ void* AIProcess::UpdateDeferredHideDismemberedLimbs(Actor* ctx /* src: GUESS (lo
     SKD_FN(1407277f0);
     Struct_1407277f0_owner* owner /* src: GUESS (low) */ = (Struct_1407277f0_owner*)this;
     void* result = 0;
-    Struct_1407277f0_ownerData* ownerData = owner->middleHigh;  // src: GUESS (low)
+    MiddleHighProcessData* ownerData = owner->middleHigh;  // src: GUESS (low)
     if (!ownerData)
         return result;
     Struct_1405574f0* settings = (Struct_1405574f0*)(*(char**)&VATS_pInstance);  // src: GUESS (low)
@@ -4398,7 +4352,7 @@ loop: {
     if (prevNode)
         prevNode->unk18 = nextNode;
     else
-        owner->middleHigh->headDeferredHideLimb = (Struct_1407277f0_nextNode*)nextNode;  // src: GUESS (confidence: low) (read off the code: member Struct_1407277f0_nextNode*)
+        owner->middleHigh->headDeferredHideLimb = (DeferredHideLimb*)nextNode;  // src: GUESS (confidence: low) (read off the code: member Struct_1407277f0_nextNode*)
     node = (Struct_1407277f0_node*)*nextSlot;
     // release the node's own ref object, freeing it when the last ref drops
     NiRefObject* nodeRef = (NiRefObject*)expiredNode->unk10;  // src: GUESS (low)
@@ -4459,26 +4413,26 @@ __int64 AIProcess::AddActorToDeadBodyArray(unsigned int* value /* src: GUESS (me
 long long AIProcess::RemovePerkEntry(unsigned char* form /* src: GUESS (medium) */) {
     SKD_FN(1407282d0);
     AIProcess* self /* src: GUESS (medium) */ = this;
-    Struct_1407282d0_ret* ret = (Struct_1407282d0_ret*)self->middleHigh;  // src: GUESS (low)
+    MiddleHighProcessData* ret = (MiddleHighProcessData*)self->middleHigh;  // src: GUESS (low)
     if (ret) {
         if (ret->perkData) {
             if (form) {
                 // virtual call at slot 4 returns a type code; only code 2 is handled here
-                ret = (Struct_1407282d0_ret*)((long long (*)(unsigned char*))(*(const BGSPerkEntry_vtbl**)form)->GetType)(form);
+                ret = (MiddleHighProcessData*)((long long (*)(unsigned char*))(*(const BGSPerkEntry_vtbl**)form)->GetType)(form);
                 if ((int)(long long)ret == 2) {
                     unsigned char formKey = form[0x10];  // src: GUESS (low)
                     if (formKey < 0x5C) {
                         s64 bucketIdx = 3LL * formKey;  // src: GUESS (low)
-                        ret = (Struct_1407282d0_ret*)self->middleHigh;
+                        ret = (MiddleHighProcessData*)self->middleHigh;
                         unsigned int foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
-                        long long table = ret->perkData;  // src: GUESS (medium)
+                        long long table = (long long)ret->perkData;  // src: GUESS (medium)
                         unsigned int count = *(unsigned int*)(table + 8 * bucketIdx + 0x10);  // src: GUESS (medium)
                         Struct_1407282d0_entry* entry = (Struct_1407282d0_entry*)(table + 8 * bucketIdx);  // src: GUESS (medium)
                         unsigned int i = 0;  // src: GUESS (medium)
                         while (i < count) {
                             if (foundIdx != 0xFFFFFFFF)
                                 break;
-                            ret = (Struct_1407282d0_ret*)entry->unk00;
+                            ret = (MiddleHighProcessData*)entry->unk00;
                             foundIdx = i;
                             unsigned int prev = i++;  // src: GUESS (low)
                             if (*(unsigned char**)(entry->unk00 + 8 * (long long)prev) != form)
@@ -4703,18 +4657,18 @@ void AIProcess::StartDeferredKillTimer() {
 void AIProcess::UpdateMountDismountTimer(Actor* actor /* src: GUESS (high) (passed to Actor::GetMount) */, float dt /* src: GUESS (medium) (subtracted from timer each call) */) {
     SKD_FN(14072b9f0);
     AIProcess* self = this;
-    Struct_14072b9f0_timerOwner* timerOwner = (Struct_14072b9f0_timerOwner*)self->middleHigh;  // src: GUESS (medium)
-    if (timerOwner && timerOwner->mountDismountSafetyTimer > 0.0f) {
+    MiddleHighProcessData* timerOwner = (MiddleHighProcessData*)self->middleHigh;  // src: GUESS (medium)
+    if (timerOwner && timerOwner->headHeightOffset > 0.0f) {
         RefGuard_14072b9f0 mountRefGuard;  // src: GUESS (low) (scoped ref release)
         // Timer only ticks down while the actor has no mount flags set in the ref.
         if (!actor->GetMount(&mountRefGuard.ref) || (*(unsigned int*)&static_cast<ActorState&>(*(Actor*)mountRefGuard.ref).actorState1 & 0x1C0000) == 0) {
-            Struct_14072b9f0_timerOwner* owner = (Struct_14072b9f0_timerOwner*)self->middleHigh;  // src: GUESS (medium)
-            owner->mountDismountSafetyTimer = owner->mountDismountSafetyTimer - dt;
+            MiddleHighProcessData* owner = (MiddleHighProcessData*)self->middleHigh;  // src: GUESS (medium)
+            owner->headHeightOffset = owner->headHeightOffset - dt;
         }
-        Struct_14072b9f0_timerOwner* ownerAfter = (Struct_14072b9f0_timerOwner*)self->middleHigh;  // src: GUESS (medium)
-        if (ownerAfter->mountDismountSafetyTimer <= 0.0f) {
+        MiddleHighProcessData* ownerAfter = (MiddleHighProcessData*)self->middleHigh;  // src: GUESS (medium)
+        if (ownerAfter->headHeightOffset <= 0.0f) {
             // Timer expired: reset to -FLT_MAX and notify the actor.
-            *(unsigned int*)&ownerAfter->mountDismountSafetyTimer = 0xFF7FFFFFu;
+            *(unsigned int*)&ownerAfter->headHeightOffset = 0xFF7FFFFFu;
             Actor_SetMountDismount(actor, 0);
         }
     }

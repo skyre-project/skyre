@@ -7,6 +7,7 @@
 #include "types/GASEnvironment.h"
 #include "types/Struct_140d57e90.h"
 #include "types/GASFnCall.h"
+#include "types/GFxASCharacter.h"
 
 namespace {
 // Struct_140d5f5e0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,14 +38,7 @@ struct Struct_140d5f5e0_v5 {
 static_assert(sizeof(Struct_140d5f5e0_v5) == 0x1C, "Struct_140d5f5e0_v5 layout");
 }
 
-namespace {
-// Struct_140d5f5e0_v9: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxASCharacter, field names from there)
-struct Struct_140d5f5e0_v9 {
-    unsigned char _pad_0[0x8];
-    int RefCount;  // 08
-};
-static_assert(sizeof(Struct_140d5f5e0_v9) == 0xC, "Struct_140d5f5e0_v9 layout");
-}
+// GFxASCharacter in sub_140d5f5e0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" char* GASFnCall_Arg(char* a1, int idx);  // 140d0c7f0
 extern "C" void GASValue_ToStringImpl(char* v, long long* out, char* ctx, unsigned n, unsigned char flag);  // 140d0ead0
 extern "C" unsigned char GASGlobalContext_FindRegisteredClass(char* ctxf0, char* ctx, long long* str, void* pair);  // 140d24c60
@@ -114,9 +108,9 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
     if (object->unk18) {
         unsigned char registeredClass = GASGlobalContext_FindRegisteredClass(thisInterface, (char*)&fnCall->Env->StringContext_pContext, &className, &pctorFunction);
         long long thisPtr = (long long)fnCall->ThisPtr;
-        Struct_140d5f5e0_v9* v9;
+        GFxASCharacter* v9;
         if (registeredClass) {
-            v9 = (Struct_140d5f5e0_v9*)GASObjectInterface_ToSprite_14810(thisPtr);
+            v9 = (GFxASCharacter*)GASObjectInterface_ToSprite_14810(thisPtr);
             if (v9)
                 ++v9->RefCount;
             long long psrcObj = pctorFunction.a ? pctorFunction.a + 0x20 : 0;
@@ -145,7 +139,7 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
             GFxMovieRoot_ActionEntry_Execute(&e2, r2);
             GFxMovieRoot_ActionEntry_dtor(&e2);
         } else {
-            v9 = (Struct_140d5f5e0_v9*)GASObjectInterface_ToSprite_14810(thisPtr);
+            v9 = (GFxASCharacter*)GASObjectInterface_ToSprite_14810(thisPtr);
             if (v9)
                 ++v9->RefCount;  // swapfixA: retail AddRefs here too (balanced by the trailing sub_140cf3270(v9))
             Ev e3;

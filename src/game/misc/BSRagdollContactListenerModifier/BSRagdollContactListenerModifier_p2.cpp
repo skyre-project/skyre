@@ -45,15 +45,7 @@ struct Struct_140bb2790_srcShape {
 static_assert(sizeof(Struct_140bb2790_srcShape) == 0x18, "Struct_140bb2790_srcShape layout");
 }
 
-namespace {
-// Struct_140bb2790_newBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb2790_newBlock {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_140bb2790_newBlock) == 0x10, "Struct_140bb2790_newBlock layout");
-}
+// hkbBoneIndexArray in sub_140bb2790: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140bb2790_shapeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -97,8 +89,6 @@ extern "C" char DAT_141a03038[];
 extern "C" char DAT_141a03108[];
 extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
 extern "C" void* hkbBoneIndexArray_ctor(void* a, void* b);  // 140b16830
-namespace {
-}
 extern "C" char DAT_1419c0800[];
 extern "C" char* hkStringPtr_ctor_a77c0(void* a);  // 140aa77c0
 extern "C" long long BSRagdollContactListenerModifier_UpdateContactListeners(RagdollContactModifierHolder* a1, BSRagdollContactListenerModifier* a2, bool a3);  // 140bb1c50
@@ -300,8 +290,8 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::Construct_14
         if (shapeData && shapeData->unk18 > 0) {
             Struct_140bb2790_tlsSlots* tlsSlots = (Struct_140bb2790_tlsSlots*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (low)
             void* memMgr = tlsSlots->unk58;  // src: GUESS (low)
-            Struct_140bb2790_newBlock* newBlock = (Struct_140bb2790_newBlock*)(*(void* (**)(void*, unsigned int))(*(char**)memMgr + 8))(memMgr, 0x40);  // src: GUESS (low)
-            newBlock->unk08 = 0x40;
+            hkbBoneIndexArray* newBlock = (hkbBoneIndexArray*)(*(void* (**)(void*, unsigned int))(*(char**)memMgr + 8))(memMgr, 0x40);  // src: GUESS (low)
+            newBlock->memSizeAndFlags = 0x40;
             void* newShape = hkbBoneIndexArray_ctor(newBlock, src->bones);  // src: GUESS (low)
             char* oldShape = (char*)this->bones;  // src: GUESS (low)
             if (oldShape && oldShape != (char*)newShape)

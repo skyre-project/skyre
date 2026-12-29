@@ -56,18 +56,7 @@ struct Struct_14087dcb0_a1 {
 };
 static_assert(sizeof(Struct_14087dcb0_a1) == 0x30, "Struct_14087dcb0_a1 layout");
 }
-namespace {
-// Struct_14087dcb0_arg2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14087dcb0_arg2 {
-    unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
-    unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
-    unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
-};
-static_assert(sizeof(Struct_14087dcb0_arg2) == 0xD8, "Struct_14087dcb0_arg2 layout");
-}
+// CombatController in sub_14087dcb0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_14087dcb0_curTlsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087dcb0_curTlsObj {
@@ -252,15 +241,15 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
     SKD_FN(14087dcb0);
     Struct_14087dcb0_tls* tls = (Struct_14087dcb0_tls*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_14087dcb0_curTlsObj* tlsObj = (Struct_14087dcb0_curTlsObj*)tls->unk6A0;
-    Struct_14087dcb0_arg2* mgr = (Struct_14087dcb0_arg2*)(tlsObj->unk158)->unk20;
+    CombatController* mgr = (CombatController*)(tlsObj->unk158)->unk20;
 
     HandlePair hp;
     char* actor;
-    if (mgr->unkC8 != 0) {
-        actor = (char*)mgr->unkD0;
+    if (mgr->cacheCount != 0) {
+        actor = (char*)mgr->cachedAttacker;
         hp.handle = 0;
     } else {
-        hp.handle = mgr->unk28;
+        hp.handle = mgr->attackerHandle;
         actor = nullptr;
     }
     hp.ptr = actor;
@@ -439,7 +428,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                         Struct_140809ee0* mem = (Struct_140809ee0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
                         RefObj* newGoal = nullptr;
                         if (mem) {
-                            Struct_14087dcb0_arg2* aimOwner = (Struct_14087dcb0_arg2*)*(char**)(((Struct_14087dcb0_unk6A0*)tls->unk6A0)->unk158 + 0x20);
+                            CombatController* aimOwner = (CombatController*)*(char**)(((Struct_14087dcb0_unk6A0*)tls->unk6A0)->unk158 + 0x20);
                             newGoal = (RefObj*)CombatAimController_ctor_09ee0(mem, aimOwner, 1);
                         }
                         AssignRefObj((RefObj**)&((uint64_t*)((Struct_14087dcb0_a1*)this))[2], newGoal);

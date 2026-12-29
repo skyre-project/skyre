@@ -21,6 +21,7 @@
 #include "types/PathingDoor.h"
 #include "types/TESForm.h"
 #include "types/NavMesh.h"
+#include "types/BSNavmeshInfo.h"
 #include <float.h>
 #include <math.h>
 #include <string.h>
@@ -113,14 +114,7 @@ struct Pathing;
 // Opaque_1404bc570_errors: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404bc570_errors;
 
-namespace {
-// Struct_1404bc570_nm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404bc570_nm {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-};
-static_assert(sizeof(Struct_1404bc570_nm) == 0x8, "Struct_1404bc570_nm layout");
-}
+// BSNavmeshInfo in sub_1404bc570: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1404bc570_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -298,7 +292,7 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
                 continue;
             }
             Struct_1404bc570_other* other = 0;  // NiPointer<BSNavmesh>
-            Struct_1404bc570_nm* nm = (Struct_1404bc570_nm*)LookupForm(rec->unk04);
+            BSNavmeshInfo* nm = (BSNavmeshInfo*)LookupForm(rec->unk04);
             if (!nm || !BSNavmeshInfo_GetNavMesh((char*)nm, (char**)&other)) {
                 BSNavmesh_DeleteExtraEdgeInfo(bs, *ep);
                 bad = true;

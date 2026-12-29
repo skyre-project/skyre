@@ -2,17 +2,11 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpSimpleConstraintContactMgr.h"
+#include "types/hkpBvAgent.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140c7b5d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c7b5d0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140c7b5d0_obj) == 0xA, "Struct_140c7b5d0_obj layout");
-}
+// hkpBvAgent in sub_140c7b5d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" void* hkpBvAgent_ctor(void*, void*, void*, void*, void*);  // 140c7b510
 extern "C" unsigned DAT_14325a844;
@@ -25,7 +19,7 @@ extern "C" void* sub_140c7b5d0(Opaque_140c7b5d0_a1* a1, Opaque_140c7b5d0_a2* a2,
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     unsigned short sz = 0x28;
-    Struct_140c7b5d0_obj* obj = (Struct_140c7b5d0_obj*)(char*)mm->blockAlloc(sz);
-    obj->unk08 = sz;
+    hkpBvAgent* obj = (hkpBvAgent*)(char*)mm->blockAlloc(sz);
+    obj->memSizeAndFlags = sz;
     return hkpBvAgent_ctor(obj, a1, a2, a3, a4);
 }

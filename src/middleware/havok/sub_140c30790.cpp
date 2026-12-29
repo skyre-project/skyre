@@ -7,6 +7,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_140c2fc10.h"
+#include "types/hkpCapsuleShape.h"
 #include <windows.h>
 #include <xmmintrin.h>
 #include <stdint.h>
@@ -26,14 +27,7 @@ struct Struct_140c30790_a1 {
 static_assert(sizeof(Struct_140c30790_a1) == 0x88, "Struct_140c30790_a1 layout");
 }
 
-namespace {
-// Struct_140c30790_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c30790_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140c30790_mem) == 0xA, "Struct_140c30790_mem layout");
-}
+// hkpCapsuleShape in sub_140c30790: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140c30790_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -108,8 +102,8 @@ extern "C" float sub_140c30790(Struct_140c2fc10* a1, char* a2, unsigned char* a3
             Struct_140c30790_shape* shape = (Struct_140c30790_shape*)(*slot)->shape;
             hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* alloc = router->heap;
-            Struct_140c30790_mem* mem = (Struct_140c30790_mem*)(char*)alloc->blockAlloc(0x50);
-            mem->unk08 = 0x50;
+            hkpCapsuleShape* mem = (hkpCapsuleShape*)(char*)alloc->blockAlloc(0x50);
+            mem->memSizeAndFlags = 0x50;
             float r = shape->unk20;
             r = (hkpCylinderShape_GetCylRadius((char*)shape) + r) + 0.002f;
             void* cap = hkpCapsuleShape_ctor_3b6e0(mem, (const __m128*)&shape->unk30, (const __m128*)&shape->unk40, r);

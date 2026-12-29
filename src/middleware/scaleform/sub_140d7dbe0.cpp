@@ -1,6 +1,7 @@
 // name: GFxMovieDataDef::LoadTaskData::BeginSWFLoading  // src: GUESS (confidence: medium) (takes over the movie's header and the file attributes, then signals the waiting threads)
 // Copies a 0x48-byte record from a2 into this+0x50..0x70, calls sub_140df67f0 on this+0x78, then re-inits via sub_140e14600/720 and tail-calls sub_140e14e40.
 #include <windows.h>
+#include "types/GFxLoadUpdateSync.h"
 
 namespace {
 // Struct_140d7dbe0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -11,14 +12,7 @@ struct Struct_140d7dbe0_v6 {
 static_assert(sizeof(Struct_140d7dbe0_v6) == 0x18, "Struct_140d7dbe0_v6 layout");
 }
 
-namespace {
-// Struct_140d7dbe0_a1_unkE8: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d7dbe0_a1::unkE8; used as GFxLoadUpdateSync by the code it comes from or goes to, field names from there)
-struct Struct_140d7dbe0_a1_unkE8 {
-    unsigned char _pad_0[0x38];
-    unsigned char WC[0x8];  // 38  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d7dbe0_a1_unkE8) == 0x40, "Struct_140d7dbe0_a1_unkE8 layout");
-}
+// GFxLoadUpdateSync in sub_140d7dbe0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d7dbe0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -38,7 +32,7 @@ struct Struct_140d7dbe0_a1 {
     int unkD4;                          // D4
     unsigned int unkD8;                 // D8
     unsigned char _pad_DC[0xC];
-    Struct_140d7dbe0_a1_unkE8* unkE8;  // E8
+    GFxLoadUpdateSync* unkE8;  // E8
 };
 static_assert(sizeof(Struct_140d7dbe0_a1) == 0xF0, "Struct_140d7dbe0_a1 layout");
 }

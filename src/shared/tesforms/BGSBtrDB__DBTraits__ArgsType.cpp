@@ -14,8 +14,6 @@ struct Struct_140510210_unk00 {
 };
 static_assert(sizeof(Struct_140510210_unk00) == 0x10, "Struct_140510210_unk00 layout");
 }
-namespace {
-}
 extern "C" int BGSTerrainUtils_BuildDiffuseTextureFileName(void* out, unsigned int size, const char* src, short a4, short a5, int a6);
 extern "C" int BGSTerrainUtils_BuildNormalTextureFileName(void* out, unsigned int size, const char* src, short a4, short a5, int a6);
 extern "C" int BSTextureDB_Request(const char* name, void* out, bool p3, char p4, unsigned int p5, unsigned int p6, unsigned char p7);
@@ -38,15 +36,6 @@ struct Struct_140510380_srcRecord {
 static_assert(sizeof(Struct_140510380_srcRecord) == 0x20, "Struct_140510380_srcRecord layout");
 }
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);
-namespace {
-// Struct_140510400_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSBtrDB::DBTraits::ArgsType by the code it comes from or goes to, field names from there)
-struct Struct_140510400_self {
-    unsigned char _pad_0[0x10];
-    unsigned char diffuse[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char normal[0x8];           // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140510400_self) == 0x20, "Struct_140510400_self layout");
-}
 extern "C" long long BSResource_WaitForStreamReady(void* p, bool b);
 extern "C" char DAT_1431fd0a0[];
 
@@ -102,7 +91,7 @@ char* BGSBtrDB__DBTraits__ArgsType::sub_140510380(void* srcRecord__p) {
 // sub_140510400  name: BGSBtrDB::DBTraits::ArgsType::WaitForTextures  // src: FO4_PDB (BGSBtrDB::DBTraits::ArgsType::WaitForTextures, Diaphora partial match (Local affinity, ratio 0.746), agrees with candidate rank 1)
 long long BGSBtrDB__DBTraits__ArgsType::WaitForTextures() {
     SKD_FN(140510400);
-    Struct_140510400_self* self = (Struct_140510400_self*)this;
+    BGSBtrDB__DBTraits__ArgsType* self = this;
     BSResource_WaitForStreamReady(&self->diffuse, true);
     BSResource_WaitForStreamReady(&self->normal, true);
     return BSResource_WaitForStreamReady(BGSTerrainChunk_NoiseTextureHandle, true);

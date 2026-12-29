@@ -45,15 +45,6 @@ static_assert(sizeof(Struct_140bbbd30_owner) == 0x28, "Struct_140bbbd30_owner la
 // Opaque_140bbbf00_held: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bbbf00_held;
 
-namespace {
-// Struct_140bbbcd0_tagged: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bbbcd0_tagged {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_140bbbcd0_tagged) == 0x10, "Struct_140bbbcd0_tagged layout");
-}
 
 namespace {
 // Struct_140bbbcd0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -154,8 +145,8 @@ void* BSTimerModifier::Clone() {
     hkMemoryRouter* tlsBlock = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low) (TLS block pointer)
     unsigned int tag = 0x70;  // src: GUESS (medium) (value stored and passed to the vcall)
     hkMemoryAllocator* tlsObj = tlsBlock->heap;  // src: GUESS (medium) (object at TLS offset 0x58)
-    Struct_140bbbcd0_tagged* tagged = (Struct_140bbbcd0_tagged*)tlsObj->blockAlloc(tag);  // src: GUESS (low) (vcall result)
-    tagged->unk08 = 0x70;
+    BSTimerModifier* tagged = (BSTimerModifier*)tlsObj->blockAlloc(tag);  // src: GUESS (low) (vcall result)
+    tagged->memSizeAndFlags = 0x70;
     return BSTimerModifier_ctor_bbe60(tagged, this);
 }
 

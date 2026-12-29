@@ -77,15 +77,7 @@ struct Struct_1407ad450_this {
 static_assert(sizeof(Struct_1407ad450_this) == 0x20, "Struct_1407ad450_this layout");
 }
 
-namespace {
-// Struct_1407adfc0_child: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of LookHandler, field names from there)
-struct Struct_1407adfc0_child {
-    unsigned char _pad_0[0xB0];
-    int activeSixaxisID;  // B0
-    unsigned char _pad_B4[0x4];
-};
-static_assert(sizeof(Struct_1407adfc0_child) == 0xB8, "Struct_1407adfc0_child layout");
-}
+// LookHandler in sub_1407adfc0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1407adfc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -371,8 +363,6 @@ struct Struct_1407b0010_DAT_1431a5720 {
     int unk20;  // 20
 };
 static_assert(sizeof(Struct_1407b0010_DAT_1431a5720) == 0x24, "Struct_1407b0010_DAT_1431a5720 layout");
-}
-namespace {
 }
 namespace {
 // Struct_1407b0010_entryNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -786,7 +776,7 @@ BSEventNotifyControl PlayerControls::ProcessEvent(char* ctx /* src: GUESS (low) 
     if (((Struct_1407adfc0_a1*)ctx)->unk08) {
         // self - 0x10 is the base of the enclosing object
         PlayerControls_SetupHeldStatesForForceRelease((char*)self - 0x10);
-        Struct_1407adfc0_child* child = (Struct_1407adfc0_child*)self->actorArrayLock;  // src: GUESS (medium)
+        LookHandler* child = (LookHandler*)self->actorArrayLock;  // src: GUESS (medium)
         if (child && child->activeSixaxisID != -1) {
             LookHandler_ResetSixaxis(child);
             return BSEventNotifyControl::kContinue;

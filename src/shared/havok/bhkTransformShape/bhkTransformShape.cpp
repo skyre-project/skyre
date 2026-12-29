@@ -231,15 +231,7 @@ struct Struct_1410b38a0_refData {
 static_assert(sizeof(Struct_1410b38a0_refData) == 0x18, "Struct_1410b38a0_refData layout");
 }
 
-namespace {
-// Struct_1410b3e20_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b3e20_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_1410b3e20_mem) == 0x10, "Struct_1410b3e20_mem layout");
-}
+// hkpTransformShape in sub_1410b3e20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1410b3e20_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -689,8 +681,8 @@ void bhkTransformShape::Init_1410b3e20(char* transform /* src: GUESS (medium) (m
 
     hkMemoryRouter* tlsVal = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (TLS allocator block)
     hkMemoryAllocator* allocObj = tlsVal->heap;  // src: GUESS (medium) (allocator object from TLS block)
-    Struct_1410b3e20_mem* mem = (Struct_1410b3e20_mem*)allocObj->blockAlloc(0x90);  // src: GUESS (medium) (raw 0x90-byte allocation)
-    mem->unk08 = 0x90;
+    hkpTransformShape* mem = (hkpTransformShape*)allocObj->blockAlloc(0x90);  // src: GUESS (medium) (raw 0x90-byte allocation)
+    mem->memSizeAndFlags = 0x90;
 
     // Gather the 4x4 matrix, transposed into four column registers.
     __m128 m[4];  // src: GUESS (medium) (transposed matrix rows)

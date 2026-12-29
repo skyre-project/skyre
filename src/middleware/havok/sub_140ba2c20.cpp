@@ -3,6 +3,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpAction.h"
+#include "types/hkpDashpotAction.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -57,14 +58,7 @@ struct Struct_140ba2c20_res {
 static_assert(sizeof(Struct_140ba2c20_res) == 0x78, "Struct_140ba2c20_res layout");
 }
 
-namespace {
-// Struct_140ba2c20_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba2c20_v6 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140ba2c20_v6) == 0xA, "Struct_140ba2c20_v6 layout");
-}
+// hkpDashpotAction in sub_140ba2c20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140ba2c20_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -84,8 +78,8 @@ extern "C" hkpAction* /* src: LE_MAP */ sub_140ba2c20(Struct_140ba2c20_a1* a1, S
         return nullptr;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    Struct_140ba2c20_v6* v6 = (Struct_140ba2c20_v6*)obj->blockAlloc(0x80);
-    v6->unk08 = 0x80;
+    hkpDashpotAction* v6 = (hkpDashpotAction*)obj->blockAlloc(0x80);
+    v6->memSizeAndFlags = 0x80;
     Struct_140ba2c20_res* res = (Struct_140ba2c20_res*)hkpDashpotAction_ctor(v6, a2->unk00->unk00, a2->unk00->unk08, a1->unk20);
     (*(__m128*)&res->unk40) = *(__m128*)a1->point;
     (*(__m128*)&res->unk50) = *(__m128*)a1->unk50;

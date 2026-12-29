@@ -3,6 +3,7 @@
 // response's two codes into the error record of the owner object, then asks the object to map and report the codes.
 #include <cstddef>
 #include <cstdint>
+#include "bnet_request.h"
 
 namespace {
 // a fixed-capacity string as this function fills it; src: SHAPE (unk<offset>)
@@ -42,13 +43,7 @@ struct Struct_1413c4a60_self {
 static_assert(offsetof(Struct_1413c4a60_self, unk23028) == 0x23028, "unk23028");
 
 // src: SHAPE (unk<offset>)
-// field names: those of HttpResponse at the same offsets
-struct Struct_1413c4a60_response {
-    unsigned char _pad_0[0xC];
-    unsigned int status;                 // 0C
-    unsigned int code;                 // 10
-};
-static_assert(offsetof(Struct_1413c4a60_response, code) == 0x10, "unk10");
+// HttpResponse in sub_1413c4a60: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 // the JSON text sub_1413e07b0 hands back; src: SHAPE (unk<offset>)
 struct Struct_1413c4a60_text {
@@ -59,7 +54,7 @@ struct Struct_1413c4a60_text {
 static_assert(sizeof(Struct_1413c4a60_text) == 0x18, "Struct_1413c4a60_text layout");
 }
 
-extern "C" Struct_1413c4a60_text* bnet_HttpResponse_GetErrorMessage(Struct_1413c4a60_response* response, Struct_1413c4a60_text* result);  // 1413e07b0
+extern "C" Struct_1413c4a60_text* bnet_HttpResponse_GetErrorMessage(HttpResponse* response, Struct_1413c4a60_text* result);  // 1413e07b0
 extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long len, Struct_1413c4a60_fixedString* out);  // 141349ca0
 extern "C" int crt_memcpy_s_c4d50(void* to, size_t room, const void* from, size_t size);  // 1413c4d50
 extern "C" void FixedString_Append_8baf0(Struct_1413c4a60_fixedString* self, const void* src, unsigned long long n);  // 14128baf0
@@ -93,7 +88,7 @@ __forceinline char UnescapedChar(char c) {
 }
 }
 
-extern "C" void sub_1413c4a60(Struct_1413c4a60_self* self /* src: GUESS (high) */, Struct_1413c4a60_response* response /* src: GUESS (high) */) {
+extern "C" void sub_1413c4a60(Struct_1413c4a60_self* self /* src: GUESS (high) */, HttpResponse* response /* src: GUESS (high) */) {
     Struct_1413c4a60_text textBuffer;
     const Struct_1413c4a60_text* text = bnet_HttpResponse_GetErrorMessage(response, &textBuffer);
 

@@ -1,21 +1,9 @@
+#include "types/GASFnCall.h"
 // name: GASRectangleProto::ContainsRectangle  // src: GUESS (confidence: medium) (ActionScript Rectangle.containsRectangle: whether the first argument lies inside)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140da6250: bounds-test four cached extents against a1->0x30 rect; store result into a1->8 object.
 
-namespace {
-// Struct_140da6250_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASFnCall at the same offsets
-struct Struct_140da6250_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;                        // 08
-    void* ThisPtr;                        // 10
-    unsigned char _pad_18[0x18];
-    void* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140da6250_a1) == 0x40, "Struct_140da6250_a1 layout");
-}
+// GASFnCall in sub_140da6250: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140da6250_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -47,7 +35,7 @@ struct Obj {
 };
 }
 
-extern "C" void sub_140da6250(Struct_140da6250_a1* object /* src: GUESS (low) */) {
+extern "C" void sub_140da6250(GASFnCall* object /* src: GUESS (low) */) {
     if (object->NArgs > 0) {
         char* v2 = GASFnCall_Arg((char*)object, 0);
         long long otherObject = GASValue_ToObject(v2, (long long*)object->Env);

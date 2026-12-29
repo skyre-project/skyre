@@ -2,19 +2,10 @@
 // sub_140d0b5b0: tag-dispatched node release / intrusive-list insert (char result)
 #include "types/GRefCountBaseGC_323.h"
 #include "types/GRefCountCollector_323.h"
+#include "types/GASValue.h"
 
 namespace {
 struct Struct_140d0b5b0_v4;
-}
-namespace {
-// Struct_140d0b5b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASValue at the same offsets
-struct Struct_140d0b5b0_a1 {
-    unsigned char T;  // 00
-    unsigned char _pad_1[0x7];
-    Struct_140d0b5b0_v4* unk08;  // 08
-};
-static_assert(sizeof(Struct_140d0b5b0_a1) == 0x10, "Struct_140d0b5b0_a1 layout");
 }
 
 namespace {
@@ -32,7 +23,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GRefCountCollector_323_RemoveFromRoots(GRefCountCollector_323* pool, char* e);  // 140cf6f90
 extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool);  // 140d159d0
 
-extern "C" char sub_140d0b5b0(Struct_140d0b5b0_a1* self, GRefCountCollector_323* prcc) {
+extern "C" char sub_140d0b5b0(GASValue* self, GRefCountCollector_323* prcc) {
     unsigned char tag = self->T;
     Struct_140d0b5b0_v4* unk08;
     if (tag == 8) {
@@ -40,13 +31,13 @@ extern "C" char sub_140d0b5b0(Struct_140d0b5b0_a1* self, GRefCountCollector_323*
         return tag;
     }
     if (tag == 6) {
-        unk08 = self->unk08;
+        unk08 = (Struct_140d0b5b0_v4*)self->unk08;
         if (!unk08)
             return tag;
     } else {
         if (tag != 9)
             return tag;
-        unk08 = self->unk08;
+        unk08 = (Struct_140d0b5b0_v4*)self->unk08;
     }
     if ((--unk08->unk10 & 0x3FFFFFF) != 0) {
         GRefCountBaseGC_323_ReleaseInternal((char*)unk08);

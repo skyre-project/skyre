@@ -7,6 +7,7 @@
 #include "types/BSBoneSwitchGeneratorBoneData.h"
 #include <windows.h>
 #include "types/hkbVariableBindingSet.h"
+#include "types/hkbBoneWeightArray.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -19,24 +20,8 @@ struct Struct_140bb3880_dst {
 static_assert(sizeof(Struct_140bb3880_dst) == 0x10, "Struct_140bb3880_dst layout");
 }
 
-namespace {
-// Struct_140bb3880_srcExtra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb3880_srcExtra {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-static_assert(sizeof(Struct_140bb3880_srcExtra) == 0x18, "Struct_140bb3880_srcExtra layout");
-}
+// hkbBoneWeightArray in sub_140bb3880: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140bb3880_allocated: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb3880_allocated {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_140bb3880_allocated) == 0x10, "Struct_140bb3880_allocated layout");
-}
 
 namespace {
 // Struct_140bb3880_threadLocal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -88,15 +73,15 @@ BSBoneSwitchGeneratorBoneData* BSBoneSwitchGeneratorBoneData::Construct(BSBoneSw
     this->generator = src->generator;
     this->boneWeight = 0;
     hkReferencedObject_AddReference((char*)this->generator);  // src: GUESS (low)
-    Struct_140bb3880_srcExtra* srcExtra = (Struct_140bb3880_srcExtra*)src->boneWeight;  // src: GUESS (medium)
+    hkbBoneWeightArray* srcExtra = (hkbBoneWeightArray*)src->boneWeight;  // src: GUESS (medium)
     if (!srcExtra)
         return (BSBoneSwitchGeneratorBoneData*)dst;  // src: GUESS (low)
-    if (srcExtra->unk10) {
+    if (srcExtra->variableBindingSet) {
         // Thread-local allocator path: allocate a 0x40-byte block and copy into it.
         hkMemoryRouter* threadLocal = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
         char* memMgr = (char*)threadLocal->heap;  // src: GUESS (low)
-        Struct_140bb3880_allocated* allocated = (Struct_140bb3880_allocated*)((hkMemoryAllocator*)memMgr)->blockAlloc(0x40);  // src: GUESS (low)
-        allocated->unk08 = 0x40;
+        hkbBoneWeightArray* allocated = (hkbBoneWeightArray*)((hkMemoryAllocator*)memMgr)->blockAlloc(0x40);  // src: GUESS (low)
+        allocated->memSizeAndFlags = 0x40;
         char* copied = hkbBoneWeightArray_ctor((char*)allocated, (char*)src->boneWeight);  // src: GUESS (low)
         char* oldExtra = (char*)this->boneWeight;  // src: GUESS (medium)
         char* newExtra = copied;  // src: GUESS (medium)

@@ -2,6 +2,7 @@
 // sub_14135bc70: unescapes a string span into a 512-byte fixed buffer, stores a dual-string entry at a1+0x23028, and invokes vfuncs +0x28/+0x30.
 #include <stdint.h>
 #include <stddef.h>
+#include "bnet_request.h"
 
 namespace {
 // Struct_14135bc70_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -50,16 +51,7 @@ struct Struct_14135bc70_dst {
 static_assert(sizeof(Struct_14135bc70_dst) == 0xA0, "Struct_14135bc70_dst layout");
 }
 
-namespace {
-// Struct_14135bc70_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_14135bc70_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14135bc70_a2) == 0x18, "Struct_14135bc70_a2 layout");
-}
+// HttpResponse in sub_14135bc70: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14135bc70_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -134,7 +126,7 @@ struct Entry512 {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_14135bc70(Struct_14135bc70_a1* client /* src: GUESS (medium) */, Struct_14135bc70_a2* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14135bc70(Struct_14135bc70_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span[3];
     Struct_14135bc70_s* s = (Struct_14135bc70_s*)bnet_HttpResponse_GetErrorMessage((char*)reply, span);
 

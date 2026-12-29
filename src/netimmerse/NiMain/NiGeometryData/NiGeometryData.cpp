@@ -109,19 +109,6 @@ static_assert(sizeof(Struct_140efa980_self) == 0x30, "Struct_140efa980_self layo
 // Opaque_140efaae0_oldArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140efaae0_oldArray;
 struct MemoryManager;
-namespace {
-// Struct_140efaae0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of NiGeometryData at the same offsets
-struct Struct_140efaae0_obj {
-    unsigned char _pad_0[0x10];
-    unsigned short vertices;  // 10
-    unsigned char _pad_12[0x4];
-    unsigned short dataFlags;  // 16
-    unsigned char _pad_18[0x18];
-    void* normal;  // 30
-};
-static_assert(sizeof(Struct_140efaae0_obj) == 0x38, "Struct_140efaae0_obj layout");
-}
 // Opaque_14041b290_glareColors: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14041b290_glareColors;
 extern "C" int NiGeometryData_VertexCompare(const void* self, uint16_t first, uint16_t second, const void* positions, const void* normals, const void* colors, const void* textures);  // 140efb320
@@ -138,20 +125,6 @@ struct Struct_140eface0_self {
 static_assert(sizeof(Struct_140eface0_self) == 0x40, "Struct_140eface0_self layout");
 }
 extern "C" char DAT_1420ceee0[];
-namespace {
-// Struct_140efb210_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of NiGeometryData at the same offsets
-struct Struct_140efb210_node {
-    unsigned char _pad_0[0x10];
-    unsigned short vertices;  // 10
-    unsigned char _pad_12[0x16];
-    long long vertex;                    // 28
-    long long normal;                    // 30
-    long long color;                    // 38
-    long long texture;                    // 40
-};
-static_assert(sizeof(Struct_140efb210_node) == 0x48, "Struct_140efb210_node layout");
-}
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 
 // sub_140ef9cc0  name: NiGeometryData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
@@ -735,7 +708,7 @@ void NiGeometryData::CreateVertices(char zeroFill /* src: GUESS (medium) */) {
 // sub_140efaae0: set the 16-bit type field at +0x16 and reallocate the 12-byte-element array at +0x30 (copy, zero-fill when a2 != 0, free old).
 void NiGeometryData::StoreNormalBinormalTangent(int newType /* src: GUESS (medium) */) {
     SKD_FN(140efaae0);
-    Struct_140efaae0_obj* obj /* src: GUESS (medium) */ = (Struct_140efaae0_obj*)this;
+    NiGeometryData* obj /* src: GUESS (medium) */ = this;
     unsigned short flags16 = obj->dataFlags;  // src: GUESS (medium)
     if ((unsigned int)(flags16 & 0xF000) != (unsigned int)newType) {
         bool noArray = obj->normal == 0;  // src: GUESS (medium)
@@ -767,7 +740,7 @@ void NiGeometryData::StoreNormalBinormalTangent(int newType /* src: GUESS (mediu
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             MemoryManager_Instance_cbuffer.Deallocate(oldArrayPtr, true);
-            obj->normal = newArray;
+            obj->normal = (NiPoint3*)newArray;
         }
     }
 }
@@ -880,7 +853,7 @@ void NiGeometryData::AllocateVertexColors(bool clear /* src: GUESS (medium) */) 
 // sub_140efb210: allocate two u16 index arrays (count = a1->u16[0x10]), identity-fill the first, call sub_140efb9c0 with masked a1 fields, then scatter inverse indices into the second.
 __int64 NiGeometryData::IndexSort(s64* identityIdx /* src: GUESS (medium) */, s64* inverseIdx /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     SKD_FN(140efb210);
-    Struct_140efb210_node* node /* src: GUESS (low) */ = (Struct_140efb210_node*)this;
+    NiGeometryData* node /* src: GUESS (low) */ = this;
     unsigned short count = node->vertices;  // src: GUESS (medium)
     *identityIdx = crt_NiMalloc(2LL * count);
     unsigned short inverseCounter = 0;  // src: GUESS (medium)
@@ -895,10 +868,10 @@ __int64 NiGeometryData::IndexSort(s64* identityIdx /* src: GUESS (medium) */, s6
     }
     __int64 fieldA = 0, fieldB = 0, fieldC = 0, fieldD = 0;  // src: GUESS (low)
     // flags bits select which optional node fields are passed through
-    if ((flags & 1) != 0) fieldA = node->vertex;
-    if ((flags & 2) != 0) fieldB = node->normal;
-    if ((flags & 4) != 0) fieldC = node->color;
-    if ((flags & 8) != 0) fieldD = node->texture;
+    if ((flags & 1) != 0) fieldA = (long long)node->vertex;
+    if ((flags & 2) != 0) fieldB = (long long)node->normal;
+    if ((flags & 4) != 0) fieldC = (long long)node->color;
+    if ((flags & 8) != 0) fieldD = (long long)node->texture;
     __int64 sortResult = ((long long (*)(long long, long long, unsigned int, unsigned int, long long, long long, long long, long long))NiGeometryData_IndexQSort)((__int64)node, *identityIdx, 0, (unsigned int)count - 1, fieldA, fieldB, fieldC, fieldD);  // src: GUESS (medium)
     if (count) {
         __int64 byteOff2 = 0;  // src: GUESS (medium)

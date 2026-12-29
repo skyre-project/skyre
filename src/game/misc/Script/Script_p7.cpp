@@ -59,6 +59,7 @@
 #include "types/NiRefObject.h"
 #include "types/BSFaceGenAnimationData.h"
 #include "types/TESDataHandler.h"
+#include "types/BSFaceGenNiNode.h"
 // Opaque_14032fc30_arg1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14032fc30_arg1;
 // Opaque_14032fc30_arg2: an object the code only passes on; src: SHAPE (class not known)
@@ -769,18 +770,7 @@ extern "C" TESForm* TESForm_GetFormByEditorID(const char* name);  // 1401e5a30
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e66f8[];
 extern "C" void* DAT_143252a30;
-namespace {
-// Struct_1403782e0_proc: the part of an object this function uses; src: SHAPE (a view, passed to methods of BSFaceGenNiNode, field names from there)
-struct Struct_1403782e0_proc {
-    unsigned char _pad_0[0x30];
-    long long unk30;  // 30
-    unsigned char _pad_38[0x124];
-    unsigned int refHandle;                // 15C
-    unsigned short flags_160;              // 160
-    unsigned char _pad_162[0x6];
-};
-static_assert(sizeof(Struct_1403782e0_proc) == 0x168, "Struct_1403782e0_proc layout");
-}
+// BSFaceGenNiNode in sub_1403782e0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 struct RefObj_1403782e0 {
     void** vtbl;
@@ -2599,7 +2589,7 @@ char Script::ModifyFaceGen(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB *
         BSFaceGenManager_pInstance[0x58] = 1;
     } else if (!_stricmp(input, "coord")) {
         if (idx == -1) {
-            Struct_1403782e0_proc* proc = (Struct_1403782e0_proc*)apRefObject->GetFaceNode();  // src: GUESS (medium) - proc object from refr vfunc
+            BSFaceGenNiNode* proc = (BSFaceGenNiNode*)apRefObject->GetFaceNode();  // src: GUESS (medium) - proc object from refr vfunc
             unsigned int v;  // src: GUESS (medium) - coord value
             if ((apRefObject->_refCount & 0x3FF) != 0) {
                 unsigned int out;  // src: GUESS (medium) - out param of sub_14017e4b0
@@ -2615,11 +2605,11 @@ char Script::ModifyFaceGen(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB *
             AIProcess* refProcess = apRefObject->currentProcess;  // src: GUESS (low) - linked object at 0xf8
             void** object3D = (void**)apRefObject->Get3D2();  // src: GUESS (low) - object from refr vfunc
             if (object3D && (*(long long (**)(void**))((char*)*object3D + 0x18))(object3D)) {
-                Struct_1403782e0_proc* proc = (Struct_1403782e0_proc*)apRefObject->GetFaceNode();  // src: GUESS (medium) - proc object from refr vfunc
-                if (proc && proc->unk30) {
+                BSFaceGenNiNode* proc = (BSFaceGenNiNode*)apRefObject->GetFaceNode();  // src: GUESS (medium) - proc object from refr vfunc
+                if (proc && proc->parent) {
                     RecurseAndRemoveObjectsFromPalette((long long*)proc, nullptr);
                     sub_140727b00((char*)refProcess, nullptr);
-                    char* faceBaseObj = (char*)proc->unk30;  // src: GUESS (low) - child object at proc+0x30
+                    char* faceBaseObj = (char*)proc->parent;  // src: GUESS (low) - child object at proc+0x30
                     (*(void (**)(char*, char*))(*(char**)faceBaseObj + 0x1c0))(faceBaseObj, (char*)proc);
                 }
             }
@@ -2635,7 +2625,7 @@ char Script::ModifyFaceGen(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB *
             } arg68 = {0.0f, 0};  // src: GUESS (low) - float/int argument pair
             NiAVObject_Update(object3D, &arg68);
         } else if (idx == 1) {
-            Struct_1403782e0_proc* proc = (Struct_1403782e0_proc*)apRefObject->GetFaceNode();  // src: GUESS (medium) - proc object from refr vfunc
+            BSFaceGenNiNode* proc = (BSFaceGenNiNode*)apRefObject->GetFaceNode();  // src: GUESS (medium) - proc object from refr vfunc
             unsigned int out;  // src: GUESS (medium) - out param of sub_140687400
             unsigned int* res = ((Actor*)apRefObject)->GetActorHandle(&out);  // src: GUESS (medium) - result pointer
             proc->refHandle = *res;

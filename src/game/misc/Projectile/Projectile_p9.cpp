@@ -20,17 +20,12 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "types/bhkRefObject.h"
+#include "types/hkpEntity.h"
 #include <new>
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-namespace {
-// Struct_140802310_body: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
-struct Struct_140802310_body {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
-};
-}
+// hkpEntity in sub_140802310: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140802310_entity: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140802310_entity {
@@ -198,7 +193,7 @@ void Projectile::ApplyImpactForce(float* hitPos /* src: GUESS (medium) */, float
     dir = _mm_mul_ps(v, _mm_shuffle_ps(magVec, magVec, 0));
 
     WorldLockGuard guard(world);  // src: GUESS (medium)
-    Struct_140802310_body* body = (Struct_140802310_body*)*(char**)&holder->referencedObject;  // src: GUESS (medium)
+    hkpEntity* body = (hkpEntity*)*(char**)&holder->referencedObject;  // src: GUESS (medium)
     hkpEntity_Activate((char*)body);
     char* motion = (char*)&body->motion;  // src: GUESS (medium)
     ((hkpMotion*)motion)->applyPointImpulse((void*)&dir, (void*)&pos);  // class: RECORDED (receiver seen in the original game)

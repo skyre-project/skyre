@@ -1,16 +1,9 @@
 // name: NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary  // src: LE_MAP (?SaveBinary@NiAGDDataBlock@NiAdditionalGeometryData@@QAEXAAVNiStream@@PAVNiAGDDataStream@2@IG@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f1ce40: sort vertex element descriptors, group into streams, and write stream layouts and data
 #include "types/NiStream.h"
+#include "types/NiAdditionalGeometryData__NiAGDDataBlock.h"
 #include <stdint.h>
 
-namespace {
-// Struct_140f1ce40_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is NiAdditionalGeometryData::NiAGDDataBlock, field names from there)
-struct Struct_140f1ce40_a1 {
-    unsigned char _pad_0[0x8];
-    void* pucDataBlock;  // 08
-};
-static_assert(sizeof(Struct_140f1ce40_a1) == 0x10, "Struct_140f1ce40_a1 layout");
-}
 
 namespace {
 
@@ -39,7 +32,7 @@ static __forceinline void WriteStream(void* ctx, const void* data, uint32_t byte
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_140f1ce40(const Struct_140f1ce40_a1* source /* src: GUESS (low) */, NiStream* stream /* src: GUESS (low) */, const ElemDesc* descriptors /* src: GUESS (low) */, uint32_t descriptorCount /* src: GUESS (low) */, uint16_t elementCount /* src: GUESS (low) */) {
+extern "C" void sub_140f1ce40(const NiAdditionalGeometryData__NiAGDDataBlock* source /* src: GUESS (low) */, NiStream* stream /* src: GUESS (low) */, const ElemDesc* descriptors /* src: GUESS (low) */, uint32_t descriptorCount /* src: GUESS (low) */, uint16_t elementCount /* src: GUESS (low) */) {
     uint32_t elemSize4 = 4;
     WriteStream(stream, source, 4, &elemSize4, 1);
 

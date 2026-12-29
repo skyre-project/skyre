@@ -24,15 +24,6 @@ static_assert(sizeof(Struct_141124000_p) == 0x50, "Struct_141124000_p layout");
 extern "C" char vtbl_141a98580[];
 extern "C" char vtbl_141a985a0[];
 namespace {
-// Struct_141124360_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141124360_block {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_141124360_block) == 0x10, "Struct_141124360_block layout");
-}
-namespace {
 // Struct_141124360_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141124360_tls {
     unsigned char _pad_0[0x58];
@@ -66,8 +57,8 @@ void* hkRemoteObjectProcess::create() {
     SKD_FN(141124360);
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (high) (TlsGetValue slot)
     char* obj = (char*)tls->heap;  // src: GUESS (medium) (allocator object stored at +0x58)
-    Struct_141124360_block* block = (Struct_141124360_block*)((hkMemoryAllocator*)obj)->blockAlloc(0x50);  // src: GUESS (medium) (allocated 0x50-byte block)
-    block->unk08 = 0x50;  // tag word stores the block size
+    hkRemoteObjectProcess* block = (hkRemoteObjectProcess*)((hkMemoryAllocator*)obj)->blockAlloc(0x50);  // src: GUESS (medium) (allocated 0x50-byte block)
+    block->memSizeAndFlags = 0x50;  // tag word stores the block size
     char* result = (char*)hkRemoteObjectProcess_ctor(block);  // src: GUESS (medium) (init result)
     if (result) result += 0x10;  // success: return payload past the header
     return result;

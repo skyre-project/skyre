@@ -428,14 +428,6 @@ struct Struct_14030f470_chain {
 };
 static_assert(sizeof(Struct_14030f470_chain) == 0x10, "Struct_14030f470_chain layout");
 }
-namespace {
-// Struct_14030f470_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14030f470_owner {
-    unsigned char _pad_0[0xF0];
-    void* unkF0;  // F0
-};
-static_assert(sizeof(Struct_14030f470_owner) == 0xF8, "Struct_14030f470_owner layout");
-}
 typedef void (*sub_14017f6b0_cb_t)(long long, void*);
 extern "C" unsigned int DAT_14369a278;
 extern "C" void BSSimpleList_Clear_7f6b0(long long* list, sub_14017f6b0_cb_t cb, void* arg);
@@ -1023,13 +1015,13 @@ long long TESWorldSpace::TESObject_14030e320() {
 // Tears down the hash table at a1+0xF0 (free list nodes, vcall-delete the table) under TLS tag 0x6B.
 void* TESWorldSpace::ClearFormHashTable() {
     SKD_FN(14030f470);
-    Struct_14030f470_owner* self /* src: GUESS (high) */ = (Struct_14030f470_owner*)this;
-    Struct_14030f470_owner* owner = self;  // src: GUESS (medium) same object as self, holds the table at +0xF0
+    TESWorldSpace* self /* src: GUESS (high) */ = this;
+    TESWorldSpace* owner = self;  // src: GUESS (medium) same object as self, holds the table at +0xF0
     void** threadLocals = (void**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
     unsigned* tagSlot = (unsigned*)((char*)threadLocals[g_tls_index] + 0x768);  // src: GUESS (medium) per-thread tag word
     TagScope_14030f470 scope(tagSlot, 0x6B);  // src: GUESS (medium) RAII restore of the tag word
     void* ret = threadLocals;  // src: GUESS (low) default return value
-    Struct_14030f470_tableObj* table = (Struct_14030f470_tableObj*)owner->unkF0;  // src: GUESS (medium) hash table object
+    Struct_14030f470_tableObj* table = (Struct_14030f470_tableObj*)owner->overlappedMultiboundMap;  // src: GUESS (medium) hash table object
     if (table) {
         unsigned bucketIdx = 0;  // src: GUESS (medium) bucket scan index
         unsigned bucketCount = table->unk08;  // src: GUESS (medium) bucket count
@@ -1042,7 +1034,7 @@ void* TESWorldSpace::ClearFormHashTable() {
                 if (++bucketIdx >= bucketCount) goto LABEL_20;
             }
             do {
-                Struct_14030f470_tableObj* curTable = (Struct_14030f470_tableObj*)owner->unkF0;  // src: GUESS (medium) table reloaded each pass
+                Struct_14030f470_tableObj* curTable = (Struct_14030f470_tableObj*)owner->overlappedMultiboundMap;  // src: GUESS (medium) table reloaded each pass
                 Struct_14030f470_chain* chain = (Struct_14030f470_chain*)node->unk10;  // src: GUESS (medium) per-entry node list head
                 if (node->unk00) {
                     node = (Struct_14030f470_tableObj*)node->unk00;
@@ -1079,10 +1071,10 @@ void* TESWorldSpace::ClearFormHashTable() {
             } while (node);
         }
     LABEL_20:
-        ret = (void*)NiTMapBase_RemoveAll_15600(owner->unkF0);  // src: GUESS (low)
-        Struct_14030f470_tableObj* tableObj = (Struct_14030f470_tableObj*)owner->unkF0;  // src: GUESS (medium) table object for vcall delete
+        ret = (void*)NiTMapBase_RemoveAll_15600(owner->overlappedMultiboundMap);  // src: GUESS (low)
+        Struct_14030f470_tableObj* tableObj = (Struct_14030f470_tableObj*)owner->overlappedMultiboundMap;  // src: GUESS (medium) table object for vcall delete
         if (tableObj) ret = (void*)((PolymorphicObject*)tableObj)->DeletingDtor(1);
-        owner->unkF0 = nullptr;
+        owner->overlappedMultiboundMap = nullptr;
     }
     return ret;  // src: GUESS (low)
 }

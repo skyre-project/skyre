@@ -4,16 +4,9 @@
 // then stores the text plus the token's two position ints into the parser target object found at
 // a1[0x4605], and finally invokes two virtual callbacks on a1 (slot 0x28 then 0x30).
 #include "types/Struct_14134ee40.h"
+#include "bnet_request.h"
 
-namespace {
-// Struct_141350950_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_141350950_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-};
-static_assert(sizeof(Struct_141350950_a2) == 0x14, "Struct_141350950_a2 layout");
-}
+// HttpResponse in sub_141350950: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" void* bnet_HttpResponse_GetErrorMessage(void* tok, void* tmp);  // 1413e07b0
 extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* p, int n, void* out);  // 141349ca0
 extern "C" void crt_memcpy_s_50cf0(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 141350cf0
@@ -29,7 +22,7 @@ struct FStr {
 };
 }
 
-extern "C" void* sub_141350950(unsigned long long* a1, Struct_141350950_a2* a2) {
+extern "C" void* sub_141350950(unsigned long long* a1, HttpResponse* a2) {
     char tmp[24];
     char uOut[8];
     char esc;

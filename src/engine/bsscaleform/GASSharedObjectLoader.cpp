@@ -63,20 +63,6 @@ struct Struct_140dcdd30_v8 {
 static_assert(sizeof(Struct_140dcdd30_v8) == 0xF8, "Struct_140dcdd30_v8 layout");
 }
 namespace {
-// Struct_140dcdd30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140dcdd30_a1 {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned char unk38;                // 38
-    unsigned char _pad_39[0x7];
-};
-static_assert(sizeof(Struct_140dcdd30_a1) == 0x40, "Struct_140dcdd30_a1 layout");
-}
-namespace {
 struct Obj;
 }
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);
@@ -93,7 +79,7 @@ extern "C" void GArrayDataBase_Reserve_ce1f0(void** a1, void* a2, unsigned long 
 // sub_140dcdd30: Scaleform object creation, property/array assignment, stack push, and release
 void GASSharedObjectLoader::PushObject(u64* namePtr /* src: GUESS (medium) */) {
     SKD_FN(140dcdd30);
-    Struct_140dcdd30_a1* object /* src: GUESS (low) */ = (Struct_140dcdd30_a1*)this;
+    GASSharedObjectLoader* object /* src: GUESS (low) */ = this;
     unsigned char valueStorage[0x30];
     char propertyFlags;
     Struct_140dcdd30_v12* stringNode;

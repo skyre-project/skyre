@@ -10,20 +10,14 @@
 #include "global_names.h"  // global names
 #include "types/MagicItem.h"
 #include "types/CombatInventoryItemMagicT.h"
+#include "types/CombatInventory.h"
 #include <stdint.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 struct Actor;
 struct CombatController;
 struct CombatMagicCaster;
 
-namespace {
-// Struct_1408364d0_inventory: the part of an object this function uses; src: SHAPE (a view, used as CombatInventory by the code it comes from or goes to, field names from there)
-struct Struct_1408364d0_inventory {
-    unsigned char _pad_0[0x1B0];
-    float effectiveDistanceMin;  // 1B0
-};
-static_assert(sizeof(Struct_1408364d0_inventory) == 0x1B4, "Struct_1408364d0_inventory layout");
-}
+// CombatInventory in sub_1408364d0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" float DAT_1420a87b0;
 extern "C" float DAT_1420a2e48;
 extern "C" float DAT_1420a2a88;
@@ -97,7 +91,7 @@ bool CombatMagicCasterCloak::CheckStartCast(CombatController* ctx) {
         return false;
     float k = fBSUnitsPerFoot;
     float range = EffectItem_GetMagnitude(this->inventoryItem->effect) * k + fCombatMagicCloakDistanceMin;
-    float have = ((Struct_1408364d0_inventory*)ctx->inventory)->effectiveDistanceMin;
+    float have = ((CombatInventory*)ctx->inventory)->effectiveDistanceMin;
     if (!(have >= range))
         return true;
     float st = this->inventoryItem->tacticalDuration;

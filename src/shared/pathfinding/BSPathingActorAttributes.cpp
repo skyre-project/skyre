@@ -4,19 +4,8 @@
 #include "types/PathingLockData.h"
 #include "types/PathingStreamSaveGame.h"
 #include "types/PathingStreamLoadGame.h"
+#include "types/_nested.h"
 #include <windows.h>
-namespace {
-// Struct_141244890_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSPathingActorAttributes at the same offsets
-struct Struct_141244890_node {
-    float radius;                        // 00
-    float height;                        // 04
-    void* lockData;                        // 08
-    unsigned int data;                 // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141244890_node) == 0x18, "Struct_141244890_node layout");
-}
 struct PathingStreamLoadGame;
 namespace {
 // Struct_141244920_dest: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -36,7 +25,7 @@ extern "C" char sub_1412304c0(PathingStreamLoadGame* a, void* b);
 // sub_141244890: visitor dispatch on a1 fields (float, float, uint, optional child) into a2 vtable, tail-calls a2 slot 11.
 long long BSPathingActorAttributes::Write(PathingStreamSaveGame* arStream /* name src: FO4_PDB */) {
     SKD_FN(141244890);
-    Struct_141244890_node* node /* src: GUESS (low) */ = (Struct_141244890_node*)this;
+    clib::BSPathingActorAttributes* node /* src: GUESS (low) */ = (clib::BSPathingActorAttributes*)this;
     arStream->DoWrite_1(node->radius);
     arStream->DoWrite_1(node->height);
     arStream->DoWrite_4(node->data);

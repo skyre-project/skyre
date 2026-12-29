@@ -2,17 +2,9 @@
 // sub_14139fec0: JSON string token unescape and dispatch
 #include <stddef.h>
 #include <stdint.h>
+#include "bnet_request.h"
 
-namespace {
-// Struct_14139fec0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_14139fec0_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14139fec0_a2) == 0x18, "Struct_14139fec0_a2 layout");
-}
+// HttpResponse in sub_14139fec0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14139fec0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -98,7 +90,7 @@ struct TokenPair {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_14139fec0(void* client /* src: GUESS (medium) */, Struct_14139fec0_a2* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14139fec0(void* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span[3];
     Struct_14139fec0_s* s = (Struct_14139fec0_s*)bnet_HttpResponse_GetErrorMessage(reply, span);
 
