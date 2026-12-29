@@ -107,7 +107,7 @@ extern "C" long long* sub_1409d2180(long long* ret /* src: GUESS (medium) */,
                 }
                 if (refHold && _InterlockedExchangeAdd(refHold, -1) == 1) {
                     BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)refHoldOrig);
-                    operator_delete_sized((void*)refHoldOrig, 0x36);
+                    operator_delete_sized((void*)refHoldOrig, 0x38);
                 }
                 goto LABEL_26;
             }

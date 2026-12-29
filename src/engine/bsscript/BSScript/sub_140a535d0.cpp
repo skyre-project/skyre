@@ -113,7 +113,7 @@ extern "C" long long* sub_140a535d0(long long* result /* src: GUESS (medium) */,
                 }
                 if (c && _InterlockedExchangeAdd(c, -1) == 1) {
                     BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)cb);
-                    operator_delete_sized(cb, 0x36);
+                    operator_delete_sized(cb, 0x38);
                 }
             }
         }

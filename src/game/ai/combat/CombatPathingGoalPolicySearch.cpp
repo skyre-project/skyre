@@ -309,7 +309,7 @@ long long CombatPathingGoalPolicySearch::sub_1408c9bc0(void* arPolicy__p) {
         if (oldTail) {
             if (_InterlockedExchangeAdd((volatile long*)&((Struct_1408c9bc0_unk38*)oldTail)->unk70[0], -1) == 1) {
                 ((long long (*)(void*))BSPathingLOSMap_dtor)(oldTail);
-                return ((long long (*)(void*, int))operator_delete_sized)(oldTail, 0x76);
+                return ((long long (*)(void*, int))operator_delete_sized)(oldTail, 0x78);
             }
         }
     }

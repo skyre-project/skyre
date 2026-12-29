@@ -628,7 +628,7 @@ extern "C" void sub_140cf27a0(void* a) { sub_140eb1100(a); }
 extern "C" void sub_140cfa380(void* a) { sub_140cfa270(a); }
 extern "C" int sub_140cfc310(void* a, void* b) { return sub_1415a9876(a, b); }
 extern "C" void sub_140cfe2e0(char* a) { ((void(*)(char*, unsigned int))sub_140cff340)(a, 0); }
-extern "C" void sub_140cfebe0(char* a, char* b) { ((void(*)(char*))sub_140d048a0)(b); }
+extern "C" int sub_140cfebe0(char* a, char* b) { return ((int(*)(char*))sub_140d048a0)(b); }
 // Struct_140d0cfd0_a: the fields this function uses; src: SHAPE (class not known)
 namespace {
 struct Struct_140d0cfd0_a {
@@ -636,7 +636,7 @@ struct Struct_140d0cfd0_a {
     void* unk30;                        // 30
 };
 }
-extern "C" void sub_140d0cfd0(char* a) { ((void(*)(void*))sub_140d27ac0)(((Struct_140d0cfd0_a*)a)->unk30); }
+extern "C" void* sub_140d0cfd0(char* a) { return ((void*(*)(void*))sub_140d27ac0)(((Struct_140d0cfd0_a*)a)->unk30); }
 extern "C" void sub_140d78530(char* a) { ((void(*)(char*, unsigned int))sub_140d78540)(a, 0x1u); }
 extern "C" void* sub_140dacb70(void* a, void* b) { return sub_140dabe60(a, b); }
 extern "C" void sub_140df6de0(char* a, char* b) { ((void(*)(char*))sub_140cf31e0)(b); }

@@ -176,7 +176,7 @@ done_lookup:
             slot->unk00 = nullptr;
             if (_InterlockedExchangeAdd((volatile long*)((Struct_1407aa3f0_sub*)sub)->unk18, -1) == 1) {
                 BSTArray_dtor_6cf60((long long*)sub);
-                operator_delete_sized(sub, 0x1e);
+                operator_delete_sized(sub, 0x20);
             }
         }
         ((Struct_1407aa3f0_outRef*)(*outRef))->unkC0 = fWarpRequestActorRadius_Pathfinding;  // reset float field at +0xC0 of the assigned object

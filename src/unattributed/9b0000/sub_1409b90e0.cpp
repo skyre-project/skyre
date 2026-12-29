@@ -48,7 +48,7 @@ extern "C" void sub_1409b90e0(Struct_1409b5d90* self /* src: GUESS (medium) refc
         if (subObj08 && _InterlockedExchangeAdd(&subObj08->unk00, -1) == 1) {
             BSFixedString_Release((char*)&subObj08->unk10);
             BSFixedString_Release((char*)&subObj08->unk08);
-            operator_delete_sized((void*)subObj08, 0x16);
+            operator_delete_sized((void*)subObj08, 0x18);
         }
         operator_delete_sized(self, 0x78);
     }

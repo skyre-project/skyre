@@ -517,7 +517,7 @@ bool BSScript__LinkerProcessor::InheritedFunctionMatch(void* ref /* src: GUESS (
     }
     if (ownedCount && _InterlockedExchangeAdd(ownedCount, -1) == 1) {
         BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)releasedObj);
-        ((void (*)(void* block, unsigned long long size))operator_delete_sized)((void*)releasedObj, 0x3a);  // retail frees (p, size); this was sub_1415a743c() with no arguments
+        ((void (*)(void* block, unsigned long long size))operator_delete_sized)((void*)releasedObj, 0x38);  // retail frees (p, size); this was sub_1415a743c() with no arguments
     }
     return result;
 }

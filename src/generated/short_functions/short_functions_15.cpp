@@ -2736,8 +2736,8 @@ extern "C" unsigned int sub_1402310d0(char* a) {
     }
     return 0;
 }
-extern "C" void sub_140239600(char* a, char* b, void* c) {  // the added parameters are handed on in the same registers
-    ((void(*)(char*, char*, void*))sub_140240fe0)(b, a, c); return;
+extern "C" int sub_140239600(char* a, char* b, void* c) {  // the added parameters are handed on in the same registers
+    return ((int(*)(char*, char*, void*))sub_140240fe0)(b, a, c);
 }
 #pragma optimize("t", on)
 extern "C" void sub_14023e450(char* a) {
@@ -2983,9 +2983,9 @@ extern "C" unsigned int sub_140261270(char* a, char* b) {
     return (unsigned int)(t1 >> 5);
 }
 #pragma optimize("", on)
-extern "C" void sub_140261310(char* a) {
+extern "C" unsigned sub_140261310(char* a) {
     unsigned int t1 = *(unsigned int*)(a + 0xe0);
-    ((void(*)(unsigned long long))sub_14041d3f0)((unsigned long long)(t1)); return;
+    return ((unsigned(*)(unsigned long long))sub_14041d3f0)((unsigned long long)(t1));
 }
 extern "C" float sub_140261fc0(char* a) {
     *(unsigned long long*)(a + 0x80) = (unsigned long long)(0);
