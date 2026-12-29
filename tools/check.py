@@ -24,10 +24,11 @@ What it does
 
 --match also compares each function with the original, by the hashes in units/match_hashes.csv (tools/codehash.py says how
 they are made). It needs no game files, only capstone, a disassembler: pip install capstone. A function that was identical
-to the original and no longer is, is an error; every other change of the compiled code is only listed.
+to the original and no longer is, is an error; every other change of the compiled code is only listed. For functions with
+the original's code it also compares what their calls and data references point to.
 
 Exit code 0 = identical (or nothing to build), 1 = differences or units/units.csv out of step (tools/units.py), 2 = a unit failed to compile, 3 = setup error.
-With --match: 0 = no function stopped being identical to the original, 1 = at least one did, or units/units.csv is out of step.
+With --match: 0 = no function stopped being like the original, 1 = at least one did, or units/units.csv is out of step.
 A change only to comments / whitespace still builds (cheap); `--list` shows the scope first.
 The toolset: `cl` 19.16 on PATH, or vcvars64.bat found through vswhere (or SKYRE_VCVARS=<path to vcvars64.bat>).
 """
@@ -473,20 +474,48 @@ class Original:
         self.hash = {int(r["va"], 16): r["hash"] for r in rows("match_hashes.csv")}
         self.tls = {r["variable"]: int(r["offset"], 16) for r in rows("tls_offsets.csv")}
         self.state = {int(r["va"], 16): r.get("match") for r in rows("units.csv")}
+        self.targets, self.names = {int(r["va"], 16): r["targets"] for r in rows("match_hashes.csv") if r.get("targets")}, None
 
     def functions(self, objs):
-        """{address: hash of our code} of all functions in these objects"""
+        """{address: hash of our code} of all functions in these objects. After the hash of a function with the original's
+        code follow its references to something else than in the original: "hash|+2b name;+40 name". "|hidden": no other file
+        can call it"""
         out = {}
+        if self.targets and not self.names:
+            self.names = self.lib.Names(ROOT)
+        for obj in objs if self.targets else ():
+            self.names.add_object(obj)
         for obj in objs:
-            for va, (code, known) in self.lib.functions(obj, self.tls).items():
-                out.setdefault(va, self.lib.ours(va, code, known))
+            hidden = set()
+            for va, (code, known) in self.lib.functions(obj, self.tls, hidden=hidden).items():
+                if va in out:
+                    continue
+                out[va] = self.lib.ours(va, code, known)
+                if out[va] == self.hash.get(va) and va in self.targets:
+                    wrong = self.lib.refs_ours(va, code, known, self.names, self.targets[va])
+                    if wrong:
+                        out[va] += "|" + ";".join("+%x %s" % w for w in wrong)
+                if va in hidden:
+                    out[va] += "|hidden"
         return out
 
     def report(self, head, base):
         """prints what changed; -> how many functions stopped being identical to the original"""
         gained, lost, other, small, same = [], [], [], [], 0
+        wrong, worse, hidden = [], [], []
         for va in sorted(set(head) | set(base)):
-            want, h, b = self.hash.get(va), head.get(va), base.get(va)
+            want, (h, *hx), (b, *bx) = self.hash.get(va), (head.get(va) or "").split("|"), (base.get(va) or "").split("|")
+            h, b = h or None, b or None
+            if "hidden" in hx and "hidden" not in bx:
+                hidden.append(va)
+            refs = [x for x in hx if x != "hidden"]
+            if refs and refs != [x for x in bx if x != "hidden"]:
+                # the number of wrong references decides: a rename must not look like a new mistake
+                before = len(bx[0].split(";")) if bx and bx[0] != "hidden" else 0
+                if b != want:
+                    wrong.append((va, refs[0]))
+                elif len(refs[0].split(";")) > before:
+                    worse.append((va, refs[0]))
             if want == "small" or want is None:
                 # no hash to compare with. Ours of `main` was identical if the scorer said so, and then a change loses that
                 if h != b:
@@ -505,7 +534,12 @@ class Original:
                 print("  sub_%x  %s%s" % (va, text, "" if va in head else " (no source in your change)"))
             if len(L) > 200:
                 print("  ... and %d more" % (len(L) - 200))
-        return len(lost)
+        for L, text in ((worse, "NO LONGER refers to what the original does"), (wrong, "has the original's code now, but refers to something else")):
+            for va, refs in L[:200]:
+                print("  sub_%x  %s: %s" % (va, text, refs.replace(";", ", ")))
+        for va in hidden:
+            print("  sub_%x  CANNOT BE REACHED from other files: it is static or in an unnamed namespace" % va)
+        return len(lost) + len(worse) + len(hidden)
 
 
 # ------------------------------------------------------------------------------------------------ main
@@ -520,7 +554,7 @@ def verdict(fn_diff, other, nfn, nunits, original, code):
     for k in ([] if original else fn_diff[:200]) + other[:50]:
         print("  " + k + (" data/section differs" if k in other else ""))
     if original:
-        print("NOT OK: %d function(s) stopped being byte-identical to the original" % lost if lost else "OK: no function stopped being byte-identical to the original")
+        print("NOT OK: %d function(s) stopped being like the original, see above" % lost if lost else "OK: no function stopped being byte-identical to the original")
         return 1 if lost else 0
     return 1
 
@@ -668,7 +702,7 @@ def main():
         for k in other[:50]:
             print("  %-40s %s" % ("%s #%d" % (k[1], k[2]), "data/other section differs"))
         if original:
-            print("NOT OK: %d function(s) stopped being byte-identical to the original" % lost if lost else "OK: no function stopped being byte-identical to the original")
+            print("NOT OK: %d function(s) stopped being like the original, see above" % lost if lost else "OK: no function stopped being byte-identical to the original")
             return 1 if lost or step.returncode else 0
         return 1
     finally:
